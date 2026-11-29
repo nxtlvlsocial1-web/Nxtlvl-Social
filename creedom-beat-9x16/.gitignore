@@ -1,0 +1,5 @@
+# client media / licensed music: not for git
+assets/img/logo_creedom.png
+assets/music/
+renders/
+.hyperframes/
