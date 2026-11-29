@@ -191,63 +191,44 @@ const qTex = ctex(32, 40, (g) => { ptext(g, "?", 16, 2, 34, "#ffd84a", "center",
 const qmark = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 4), basic(0xffffff, { map: qTex.tex, transparent: true })); qmark.position.set(-6.0, 3.4, -GS * 2.3); world.add(qmark);
 const whereTex = ctex(64, 20, (g) => { g.fillStyle = "#1a1020"; g.fillRect(0, 0, 64, 20); ptext(g, "WHERE", 32, 5, 10, "#ffd84a", "center", null); }); whereTex.redraw(1);
 const whereSign = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.8), basic(0xffffff, { map: whereTex.tex })); whereSign.position.set(-6.5, 6.3, -GS * 1.7); world.add(whereSign);
-// Cree, Creedom's mascot, in 3D: built to the model sheet (bean body, no neck, wider at the bottom; eyes 31% down,
-// 23% of his width each, centres 36% apart; pale-pink eye rims, big glossy pupils, two catchlights; small open beak)
-function creeFace(happy) {
-  return ctex(1024, 512, (g) => {
-    const U = 1024, cx = U / 2;                                   // the face sits at u = 0.5 (front)
-    const eyeY = 512 * 0.31, sep = 0.118 * U / 2, er = 0.047 * U;
-    // blush
-    g.fillStyle = "rgba(255,170,210,0.75)";
-    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(cx + sx * (sep + er * 0.9), eyeY + er * 1.55, er * 0.75, er * 0.42, 0, 0, Math.PI * 2); g.fill(); }
-    for (const sx of [-1, 1]) {
-      const x = cx + sx * sep;
-      if (happy) {                                                // happy ^^ eyes
-        g.strokeStyle = "#1a0f14"; g.lineWidth = er * 0.32; g.lineCap = "round";
-        g.beginPath(); g.arc(x, eyeY + er * 0.35, er * 0.8, Math.PI * 1.12, Math.PI * 1.88); g.stroke();
-      } else {
-        g.fillStyle = "#f6d8e6"; g.beginPath(); g.ellipse(x, eyeY, er * 1.12, er * 1.18, 0, 0, Math.PI * 2); g.fill();   // pale-pink rim
-        g.fillStyle = "#ffffff"; g.beginPath(); g.ellipse(x, eyeY, er, er * 1.06, 0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#0b0b0b"; g.beginPath(); g.ellipse(x + sx * er * 0.08, eyeY + er * 0.06, er * 0.74, er * 0.8, 0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x + er * 0.28, eyeY - er * 0.3, er * 0.27, 0, Math.PI * 2); g.fill();   // big catchlight, upper right
-        g.beginPath(); g.arc(x - er * 0.26, eyeY + er * 0.36, er * 0.12, 0, Math.PI * 2); g.fill();                         // small, lower left
-      }
-    }
-    // beak: small rounded yellow-orange, open in a smile, red inside
-    const by = eyeY + er * 1.05, bw = er * 0.9;
-    g.fillStyle = "#F2A516"; g.beginPath(); g.moveTo(cx - bw, by); g.quadraticCurveTo(cx, by - bw * 0.55, cx + bw, by); g.quadraticCurveTo(cx, by + bw * 0.25, cx - bw, by); g.fill();
-    g.fillStyle = "#FFC21A"; g.beginPath(); g.moveTo(cx - bw * 0.92, by - 2); g.quadraticCurveTo(cx, by - bw * 0.48, cx + bw * 0.92, by - 2); g.quadraticCurveTo(cx, by + bw * 0.12, cx - bw * 0.92, by - 2); g.fill();
-    g.fillStyle = "#D81F3C"; g.beginPath(); g.moveTo(cx - bw * 0.6, by + 2); g.quadraticCurveTo(cx, by + bw * 0.95, cx + bw * 0.6, by + 2); g.closePath(); g.fill();
-    g.fillStyle = "#FFC21A"; g.beginPath(); g.moveTo(cx - bw * 0.62, by + 2); g.quadraticCurveTo(cx, by + bw * 1.15, cx + bw * 0.62, by + 2); g.quadraticCurveTo(cx, by + bw * 0.98, cx - bw * 0.62, by + 2); g.fill();
-  });
-}
-const CREE_OPEN = creeFace(false), CREE_HAPPY = creeFace(true);
-// egg / bean profile: widest about two-thirds down, round top, flat-ish bottom
-const creeProfile = []; for (let i = 0; i <= 24; i++) { const a = -Math.PI / 2 + (i / 24) * Math.PI; const y = Math.sin(a); const k = y < -0.2 ? 1.0 : 1 - 0.13 * (y + 0.2); creeProfile.push(new THREE.Vector2(Math.max(0.001, Math.cos(a) * 0.74 * k), (y + 1) * 0.72)); }
-const creeBodyGeo = new THREE.LatheGeometry(creeProfile, 40, -Math.PI, Math.PI * 2);
-const creeMat = () => new THREE.MeshLambertMaterial({ color: 0xF343A2, emissive: 0x6a0d40 });
+// Cree, Creedom's mascot: the client's own artwork (13 official poses), standing in the 3D world as a camera-facing
+// cut-out (feet on the ground, squash and stretch on the beat). His pose follows the story.
+const POSE_NAMES = ["cheer", "mag", "point", "proud", "shock", "walk", "wave", "stand"];
+const POSE = {};
+const poseLoads = POSE_NAMES.map((n) => new Promise((res) => {
+  new THREE.TextureLoader().load(`assets/img/poses/${n}.png`, (tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.minFilter = THREE.LinearMipmapLinearFilter; tx.magFilter = THREE.LinearFilter; POSE[n] = tx; res(); }, undefined, () => res());
+}));
+const creeGeo = new THREE.PlaneGeometry(1.9, 1.9); creeGeo.translate(0, 0.95 - 0.08, 0);   // origin at his feet
 function makeCree() {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(creeBodyGeo, creeMat()); body.position.y = -0.72; g.add(body);
-  const faceMat = new THREE.MeshBasicMaterial({ map: CREE_OPEN.tex, transparent: true, alphaTest: 0.02 });
-  const face = new THREE.Mesh(creeBodyGeo, faceMat); face.scale.setScalar(1.006); face.position.y = -0.72 * 1.006; g.add(face);
-  for (const sx of [-1, 1]) {
-    const pivot = new THREE.Group(); pivot.position.set(sx * 0.66, -0.12, 0.02); pivot.name = sx < 0 ? "wl" : "wr"; g.add(pivot);
-    const wing = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), creeMat()); wing.scale.set(0.62, 1.15, 0.7); wing.position.set(sx * 0.08, -0.12, 0); pivot.add(wing);
-    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), new THREE.MeshLambertMaterial({ color: 0xFFC21A, emissive: 0x5a3a00 })); foot.scale.set(1.15, 0.55, 1.55); foot.position.set(sx * 0.27, -0.72, 0.16); g.add(foot);
-  }
-  g.userData = { faceMat };
+  const m = new THREE.Mesh(creeGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04 }));
+  g.add(m);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.42, 20), new THREE.MeshBasicMaterial({ color: 0x0a0414, transparent: true, opacity: 0.35, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.scale.set(1.3, 0.6, 1); shadow.position.y = 0.01;
+  g.userData = { m, shadow };
   return g;
 }
-const cree = makeCree(); world.add(cree);
-const creeEnd = makeCree(); room.add(creeEnd); creeEnd.scale.setScalar(0.55);
-function creeExpress(c, t, waveArm = false) {
-  const k = beatK(t), e = hit(t);
-  c.userData.faceMat.map = (k % 4 === 2 || (k % 8 === 5)) ? CREE_HAPPY.tex : CREE_OPEN.tex;
-  const wl = c.getObjectByName("wl"), wr = c.getObjectByName("wr");
-  const fl = Math.sin(t * 16) * 0.35;
-  wl.rotation.z = -0.25 - fl * 0.5; wr.rotation.z = waveArm ? 2.0 + Math.sin(t * 12) * 0.4 : 0.25 + fl * 0.5;
-  wr.children[0].position.set(waveArm ? 0.16 : 0.08, waveArm ? -0.2 : -0.12, waveArm ? 0.1 : 0);
+const cree = makeCree(); world.add(cree); world.add(cree.userData.shadow);
+const creeEnd = makeCree(); room.add(creeEnd); room.add(creeEnd.userData.shadow);
+function poseFor(t) {
+  const k = beatK(t);
+  if (t >= D[11]) return "wave";
+  if (t < D[6]) return "wave";
+  if (t < D[7]) return "mag";
+  if (t < bt(7, 2)) return "shock";
+  if (t < D[8]) return "point";
+  if (t < D[9]) return k % 2 ? "proud" : "cheer";
+  return k % 4 === 0 ? "cheer" : "walk";
+}
+// place Cree: (x, groundY, z) are his feet; hopH is how high he lifts between beats
+function placeCree(c, t, x, groundY, z, size, hopH, mirror = false) {
+  const e = hit(t), hy = hop(t, hopH);
+  c.position.set(x, groundY + hy, z);
+  c.quaternion.copy(camera.quaternion);
+  const sq = 0.09 * e;
+  c.userData.m.scale.set((mirror ? -1 : 1) * size * (1 + sq), size * (1 - sq), 1);
+  c.userData.m.material.map = POSE[poseFor(t)] || null; c.userData.m.material.needsUpdate = true;
+  const sh = c.userData.shadow; sh.visible = c.visible; sh.position.set(x, groundY + 0.01, z); const ss = size * (1 - hy * 0.25); sh.scale.set(1.3 * ss, 0.6 * ss, 1);
 }
 const beam = new THREE.Mesh(new THREE.ConeGeometry(1.4, 1, 16, 1, true), basic(COL.pink, { transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }));
 beam.geometry.translate(0, -0.5, 0); beam.geometry.rotateX(-Math.PI / 2); world.add(beam);
@@ -338,23 +319,21 @@ function worldPose(t) {
   // Cree flies in, then scans one gate per beat
   cree.visible = t >= D[6] - 0.3 && t < D[11];
   if (cree.visible) {
-    let cx = 2.6, cy = 2.4, cz = -3.2;
-    if (t < D[6]) { const f = pr(t, D[6] - 0.3, 0.3, "out"); cx = lerp(8, 2.6, f); cy = lerp(9, 2.4, f); }
-    if (t >= D[9]) { cx = 3.3; cz = -4 + Math.min(0, (crowdLead - 2.5) * 0.9); cy = 2.6; }
-    cy += hop(t, 0.35);
-    cree.position.set(cx, cy, cz);
-    cree.rotation.y = t < D[7] ? -0.35 : -0.25;
-    const sq = 0.1 * e; cree.scale.set(1 + sq, 1 - sq, 1 + sq);
-    creeExpress(cree, t);
-  }
+    let cx = 2.4, cz = -3.2, gy = 0;
+    if (t < D[6]) { const f = pr(t, D[6] - 0.3, 0.3, "out"); cx = lerp(7, 2.4, f); gy = lerp(6, 0, f); }
+    let size = 1.9;
+    if (t >= bt(7, 2) && t < D[9]) { cx = 0.95; cz = -GS * 2 + 1.4; size = 1.15; }        // under the card, pointing at it
+    if (t >= D[9]) { cx = 1.6; cz = crowdLead - 1.2; size = 1.5; }                          // walks with the crowd
+    placeCree(cree, t, cx, gy, cz, size, 0.35, t >= bt(7, 2) && t < D[8]);
+  } else { cree.userData.shadow.visible = false; }
   const scanning = t >= D[6] && t < D[7];
   beam.visible = scanning;
   if (scanning) {
     const [kk, p] = phase(t);
     const tf = clamp(kk - kidx(6, 0) + E.sm(p), 0, 3.4);
     const target = new THREE.Vector3(0, 1.4, -GS * (1 + tf));
-    beam.position.copy(cree.position); beam.lookAt(target);
-    beam.scale.set(1, 1, cree.position.distanceTo(target));
+    const src = cree.position.clone().add(new THREE.Vector3(-0.55, 1.35, 0)); beam.position.copy(src); beam.lookAt(target);
+    beam.scale.set(1, 1, src.distanceTo(target));
     beam.material.opacity = 0.25 + 0.2 * e;
   }
   // flag card -> fix card
@@ -405,7 +384,7 @@ function roomPose(t) {
   sweat.visible = t >= D[1]; sweat.position.y = 0.95 - ((t * 0.8) % 0.5);
   dust.rotation.y = t * 0.05; dust.position.y = Math.sin(t * 0.7) * 0.05;
   creeEnd.visible = end;
-  if (end) { const sq = 0.1 * e; creeEnd.position.set(0.4, 0.42 + hop(t, 0.18), 0.45); creeEnd.rotation.y = -0.35; creeEnd.scale.set(0.55 * (1 + sq), 0.55 * (1 - sq), 0.55 * (1 + sq)); creeExpress(creeEnd, t, true); }
+  if (end) placeCree(creeEnd, t, 0.78, 0, 0.12, 0.85, 0.1); else creeEnd.userData.shadow.visible = false;
 }
 
 // camera: one continuous move per section, pushing in on whatever just arrived; FOV punches on the beat
@@ -423,7 +402,7 @@ function poseCamera(t) {
       [bt(3, 1), [1.6, 2.4, -6.8], "io"], [D[4] - 0.05, [1.4, 2.3, -7.2], "sm"],           // zoom on gate 0:02 as they leave
       [bt(4, 1), [6.2, 4.6, -3.5], "io"], [D[5] - 0.05, [5.6, 4.4, -5], "sm"],             // swing to the side: the ridge rises
       [bt(5, 1), [3.6, 6.4, -1.5], "io"], [D[6] - 0.05, [2.6, 6.6, -3.2], "sm"],           // push toward the cliff, the ?
-      [bt(6, 0) + 0.15, [1.4, 3.1, 1.6], "io"], [D[7] - 0.05, [1.8, 3.6, 0.4], "sm"],      // Cree arrives, then follow the beam
+      [bt(6, 0) + 0.15, [0.5, 1.9, 2.6], "io"], [D[7] - 0.05, [-0.4, 2.6, 2.2], "sm"],     // Cree arrives, then follow the beam
       [D[7] + 0.4, [0, 9.5, 5], "out"], [bt(7, 2), [0, 9.0, 4.5], "sm"],                   // 0: pull back high
       [bt(7, 3), [0.4, 2.9, -6.5], "io"], [D[9] - 0.05, [0.3, 2.9, -6.8], "sm"],           // zoom onto the flag card, hold through the fix
     ];
@@ -438,7 +417,7 @@ function poseCamera(t) {
       [bt(3, 1), [0, 1.4, -12]], [D[4] - 0.05, [0, 1.4, -12]],
       [bt(4, 1), [-6.5, 2.6, -11]], [D[5] - 0.05, [-6.5, 2.4, -12]],
       [bt(5, 1), [-6.2, 2.6, -13]], [D[6] - 0.05, [-6.2, 2.9, -13]],
-      [bt(6, 0) + 0.15, [2.4, 3.2, -3.2]], [D[7] - 0.05, [0, 2.4, -15]],
+      [bt(6, 0) + 0.15, [1.9, 1.1, -3.2]], [D[7] - 0.05, [0.8, 1.4, -10]],
       [D[7] + 0.4, [0, 0, -12]], [bt(7, 2), [0, 0, -12]],
       [bt(7, 3), [0.2, 2.5, -12]], [D[9] - 0.05, [0.2, 2.5, -12]],
     ];
@@ -481,7 +460,7 @@ window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
   if (!logoImg.complete) await new Promise((r) => { logoImg.onload = r; logoImg.onerror = r; });
   // redraw every text texture now that the pixel font is in
   [screenTex, faceTex, vFace, qTex, whereTex, cardTex, scoreTex].forEach((o) => { o.key = null; });
-  CREE_OPEN.redraw(1); CREE_HAPPY.redraw(1);
+  await Promise.all(poseLoads);
   gates.forEach((g) => { g.lt.key = null; });
   screenTex.redraw("reel", "reel"); faceTex.redraw("n", "n"); vFace.redraw("sad", "sad"); qTex.redraw(1); whereTex.redraw(1);
   ready = true;
