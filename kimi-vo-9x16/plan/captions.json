@@ -1,0 +1,148 @@
+[
+ [
+  [
+   0.3,
+   "Two point eight trillion parameters, on your PC. No server."
+  ]
+ ],
+ [
+  [
+   3.6,
+   "It's a free repo"
+  ],
+  [
+   4.2,
+   "called Colibri."
+  ]
+ ],
+ [
+  [
+   5.0,
+   "It runs DeepSeek,"
+  ],
+  [
+   6.0,
+   "Qwen and Kimi K3."
+  ]
+ ],
+ [
+  [
+   7.8,
+   "Some models need"
+  ],
+  [
+   8.4,
+   "just eight gigs of RAM."
+  ]
+ ],
+ [
+  [
+   10.1,
+   "The trick?"
+  ]
+ ],
+ [
+  [
+   10.8,
+   "These models are made"
+  ],
+  [
+   11.6,
+   "of tiny experts,"
+  ],
+  [
+   12.6,
+   "and only a few fire"
+  ],
+  [
+   13.75,
+   "on each word."
+  ]
+ ],
+ [
+  [
+   15.1,
+   "So Colibri keeps"
+  ],
+  [
+   15.9,
+   "the core [in](/ˈɪn/) RAM,"
+  ],
+  [
+   17.0,
+   "the rest on your SSD,"
+  ],
+  [
+   18.3,
+   "and pulls in only"
+  ],
+  [
+   19.2,
+   "the experts each word needs."
+  ]
+ ],
+ [
+  [
+   21.45,
+   "[Where](/wˈɛɹ/) they [sit](/sˈɪt/) changes the speed."
+  ]
+ ],
+ [
+  [
+   23.0,
+   "Never the answer."
+  ]
+ ],
+ [
+  [
+   24.4,
+   "DeepSeek V four Flash,"
+  ],
+  [
+   25.4,
+   "sixteen gigs."
+  ],
+  [
+   26.0,
+   "Kimi K3, thirty two."
+  ],
+  [
+   27.1,
+   "Qwen's coder,"
+  ],
+  [
+   27.8,
+   "just eight."
+  ]
+ ],
+ [
+  [
+   28.8,
+   "Windows, Mac or Linux."
+  ]
+ ],
+ [
+  [
+   30.2,
+   "One file checks your PC"
+  ],
+  [
+   31.4,
+   "and picks the model"
+  ],
+  [
+   32.4,
+   "for you."
+  ]
+ ],
+ [
+  [
+   33.75,
+   "Comment Colibri,"
+  ],
+  [
+   35.2,
+   "and I'll send you the repo."
+  ]
+ ]
+]
