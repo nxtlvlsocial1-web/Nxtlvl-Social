@@ -1,6 +1,6 @@
 # Post description (Creedom's own Instagram, @creedom.ai)
 
-"The Thumb Test": 8-bit pixel-art challenge, music only, every picture change on the beat (median 0.013 s off the beat grid).
+"The Thumb Test": 8-bit pixel-art challenge, music only, smooth beat sync: every beat is a hit that eases out, characters land on the beat, 8-bit kick on every beat (motion profile matches the reference: 24% still frames, peak on the beat).
 CTA: install / test your reel (no comment keyword, no auto-DM). Music and SFX: Epidemic Sound via the Higgsfield account, no credit needed.
 
 ```
@@ -20,7 +20,7 @@ how to keep viewers watching reels, reel retention tips, why people skip my reel
 
 ## Notes
 
-- Final: `renders/creedom_thumb-test_reels_9x16_v1_42fps.mp4` (1080x1920, 42 fps, 29.3 s).
-- Cover: `renders/creedom_thumb-test_reels_9x16_v1_cover.png`.
-- Pixel art drawn in code (build/render.py); Cree drawn as a pixel version of the mascot. Fonts: Press Start 2P and Silkscreen (OFL).
+- Final: `renders/creedom_thumb-test_reels_9x16_v2_42fps.mp4` (1080x1920, 42 fps, 29.3 s).
+- Cover: `renders/creedom_thumb-test_reels_9x16_v2_cover.png`.
+- Pixel art drawn in code (build/render2.py on build/render_v1.py sprites); drums generated on the beat grid (build/drums.py); Cree drawn as a pixel version of the mascot. Fonts: Press Start 2P and Silkscreen (OFL).
 - Viewer counts are illustrations, labelled EXAMPLE.
