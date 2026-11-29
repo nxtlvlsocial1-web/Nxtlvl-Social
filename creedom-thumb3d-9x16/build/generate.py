@@ -11,7 +11,7 @@ A = json.loads((P / "plan/audiomap.json").read_text())
 B, D = A["grid"]["beats_sec"], A["grid"]["downbeats_sec"]
 DUR = 29.3
 bt = lambda bar, b: B[3 + 4 * bar + b]
-S1 = bt(1, 2)
+S1 = D[1]
 COUNT = [B[3 + 2 * k] for k in range(15)]          # 15 -> 0; the 0 lands on D[7]
 
 TL, SFX = [], []
@@ -28,24 +28,18 @@ def sfx(kind, t, gain=0):
 # ---------------------------------------------------------------- text blocks
 YEL, PINK = "#ffd84a", "#ff8ccc"
 BLOCKS = [
-    (0, D[0], "DON'T", "SCROLL", "TILL ZERO", None),
-    (D[0], D[1], "YOUR THUMB", "", "WANTS TO MOVE", None),
-    (D[1], S1, "SO DO YOUR", "", "VIEWERS'", None),
-    (S1, D[2], "INSIDE YOUR REEL:", "", "1 GATE = 1 SEC", None),
-    (D[2], D[3], "THESE ARE", "", "YOUR VIEWERS", None),
-    (D[3], D[4], "MOST LEFT", "", "AT 0:02", "EXAMPLE"),
-    (D[4], D[5], "INSTAGRAM SHOWS", "", "YOU WHERE", None),
-    (D[5], D[6], "BUT NOT", "", "WHY", None),
-    (D[6], D[7], "CREEDOM WATCHES", "", "EVERY SECOND", None),
-    (D[7], bt(7, 2), "DID YOU", "", "MAKE IT?", None),
-    (bt(7, 2), D[8], "YOUR VIEWERS", "", "DIDN'T", None),
-    (D[8], D[9], "IT TELLS YOU", "", "THE FIX", None),
+    (0, D[1], "WHY PEOPLE", "", "SKIP YOUR REEL", None),
+    (D[1], D[3], "EACH GATE", "", "= 1 SECOND", None),
+    (D[3], D[5], "MOST LEAVE", "", "AT 0:02", "EXAMPLE"),
+    (D[5], D[6], "INSTAGRAM WON'T", "", "TELL YOU WHY", None),
+    (D[6], D[7], "CREEDOM CHECKS", "", "EVERY SECOND", None),
+    (D[7], D[8], "FOUND", "", "THE PROBLEM", None),
+    (D[8], D[9], "IT SHOWS", "", "THE FIX", None),
     (D[9], D[10], "NOW THEY", "", "STAY", "EXAMPLE"),
-    (D[10], D[11], "CHECKED BEFORE", "", "YOU POST", None),
-    (D[11], DUR + 1, "TEST YOUR REEL", "", "CREEDOM.AI", None),
+    (D[10], DUR + 1, "TEST YOUR REEL", "", "CREEDOM.AI", None),
 ]
-HI = {"SCROLL": YEL, "ZERO": YEL, "MOVE": YEL, "VIEWERS'": YEL, "SEC": YEL, "VIEWERS": YEL, "0:02": YEL, "WHERE": YEL,
-      "WHY": PINK, "SECOND": PINK, "IT?": YEL, "DIDN'T": "#ff5a64", "FIX": PINK, "STAY": YEL, "POST": PINK, "CREEDOM.AI": YEL, "CREEDOM": PINK}
+HI = {"SKIP": "#ff5a64", "SECOND": YEL, "WHY": "#ff5a64", "PROBLEM": "#ff5a64", "SCROLL": YEL, "ZERO": YEL, "MOVE": YEL, "VIEWERS'": YEL, "SEC": YEL, "VIEWERS": YEL, "0:02": YEL, "WHERE": YEL,
+       "IT?": YEL, "DIDN'T": "#ff5a64", "FIX": PINK, "STAY": YEL, "POST": PINK, "CREEDOM.AI": YEL, "CREEDOM": PINK}
 
 
 def colour_words(s):
@@ -66,16 +60,22 @@ for n, (t0, t1, l1, l1b, l2, chip) in enumerate(BLOCKS):
 for k, t in enumerate(B):
     amp = 1.07 if (k - 3) % 4 == 0 else 1.04
     js(f'tl.fromTo("#txt", {{scale: {amp}}}, {{scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false}}, {t:.3f});')
-for n, t in enumerate(COUNT):
-    v = 14 - n
-    js(f'tl.set("#cnt", {{textContent: "{v}", color: "{YEL if v <= 3 else "#fff6fb"}"}}, {t:.3f});')
-    js(f'tl.fromTo("#cnt", {{scale: 1.5}}, {{scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: false}}, {t:.3f});')
-    sfx("coin", t, -17)
-js(f'tl.fromTo("#cnt", {{scale: 2.2}}, {{scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false}}, {D[7]:.3f});')
-js(f'tl.set("#cnt", {{opacity: 0}}, {bt(7, 2):.3f});')
+# WATCHING counter: 8 people start, most leave at 0:02, they come back after the fix
+js(f'tl.fromTo("#wch", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false}}, {D[1] + 0.1:.3f});')
+js(f'tl.set("#wch", {{opacity: 0}}, {D[10] - 0.01:.3f});')
+steps = [(bt(3, 0), 6), (bt(3, 1), 5), (bt(3, 2), 4), (bt(3, 3), 2)]
+up = [B[3 + 4 * 9 + k] for k in range(4)]
+up = [up[0], (up[0] + up[1]) / 2, up[1], (up[1] + up[2]) / 2, up[2], (up[2] + up[3]) / 2]
+steps += [(t, 3 + n) for n, t in enumerate(up)]
+for t, v in steps:
+    col = "#ff5a64" if v <= 4 else ("#ffd84a" if v < 8 else "#fff6fb")
+    js(f'tl.set("#wn", {{textContent: "{v}", color: "{col}"}}, {t:.3f});')
+    js(f'tl.fromTo("#wn", {{scale: 1.6}}, {{scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: false}}, {t:.3f});')
+    sfx("hurt" if t < D[5] else "coin", t, -11 if t < D[5] else -12)
+js(f'tl.set("#wn", {{textContent: "8", color: "#fff6fb"}}, {D[9] - 0.05:.3f});') if False else None
 
 # flashes: into the phone, the zero, the fix, back out
-for t, a in ((S1 - 0.03, 0.95), (D[7], 0.85), (D[8], 0.6), (D[11], 0.9)):
+for t, a in ((S1 - 0.03, 0.95), (D[7], 0.5), (D[8], 0.6), (D[10], 0.9)):
     js(f'tl.fromTo("#flash", {{opacity: {a}}}, {{opacity: 0, duration: 0.28, ease: "power2.out", immediateRender: false}}, {t:.3f});')
 
 # the 3D layer follows the timeline
@@ -83,18 +83,13 @@ js(f'(() => {{ let cur = 0; const R = {{ t(v) {{ if (v === undefined) return cur
    f'tl.fromTo(R, {{t: 0}}, {{t: {DUR:.2f}, duration: {DUR:.2f}, ease: "none", immediateRender: false}}, 0); }})();')
 
 # ---------------------------------------------------------------- sound events (mixed by build/mix.py)
-sfx("jump", bt(1, 0), -10); sfx("jump", bt(1, 2) - 0.1, -6)
-for b in range(4):
-    sfx("hurt", bt(3, b), -11)
-sfx("jump", D[6] - 0.3, -6)
-for b in range(4):
+sfx("jump", bt(0, 2), -8)
+sfx("jump", D[6] - 0.2, -7)
+for b in (2, 3):
     sfx("coin", bt(6, b), -12)
-sfx("hurt", bt(6, 3) + 0.05, -8)
 sfx("hurt", D[7], -6)
-sfx("powerup", D[8] + 0.3, -6)
-for k in range(10):
-    sfx("coin", B[3 + 4 * 8 + 2] + 0.58 * k + 0.05 if 3 + 4 * 8 + 2 + k >= len(B) else B[3 + 4 * 8 + 2 + k], -12)
-sfx("complete", D[11], -5)
+sfx("powerup", D[8], -6)
+sfx("complete", D[10], -5)
 
 CSS = """
 @font-face { font-family: Pix; src: url("assets/fonts/PressStart2P.woff2"); }
@@ -105,14 +100,17 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1d103
 #hdr { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(rgba(18,8,32,.94) 0%, rgba(18,8,32,.86) 62%, rgba(18,8,32,0) 100%); }
 #scan { position: absolute; inset: 0; background: repeating-linear-gradient(rgba(0,0,0,0) 0 3px, rgba(0,0,0,.12) 3px 4px); pointer-events: none; }
 #vig { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 50%, rgba(0,0,0,0) 60%, rgba(10,4,20,.45) 100%); }
-#txt { position: absolute; left: 0; right: 0; top: 380px; height: 260px; transform-origin: 540px 120px; }
+#txt { position: absolute; left: 0; right: 0; top: 410px; height: 260px; transform-origin: 540px 120px; }
 .tb { position: absolute; left: 40px; right: 40px; top: 0; text-align: center; opacity: 0; color: #fff6fb;
   text-shadow: 6px 6px 0 #1a1020, -3px -3px 0 #1a1020, 3px -3px 0 #1a1020, -3px 3px 0 #1a1020; }
 .l1 { font-size: 40px; line-height: 1.3; }
 .l2 { font-size: 56px; line-height: 1.4; margin-top: 10px; }
 .l2.big { font-size: 72px; }
 .chip { display: inline-block; margin-top: 18px; font-size: 22px; background: #F343A2; color: #fff; padding: 10px 18px 8px; text-shadow: none; }
-#cnt { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 120px; color: #fff6fb;
+#wch { position: absolute; left: 0; right: 0; top: 250px; text-align: center; opacity: 0; }
+#wch span { display: block; font-size: 26px; color: #ffc6e0; text-shadow: 4px 4px 0 #1a1020; }
+#wn { display: inline-block; margin-top: 8px; font-size: 96px; font-weight: normal; color: #fff6fb; text-shadow: 8px 8px 0 #F343A2, -4px -4px 0 #1a1020, 4px -4px 0 #1a1020, -4px 4px 0 #1a1020; transform-origin: 50% 50%; }
+#cnt { display: none; position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 120px; color: #fff6fb;
   text-shadow: 9px 9px 0 #F343A2, -4px -4px 0 #1a1020, 4px -4px 0 #1a1020, -4px 4px 0 #1a1020; transform-origin: 540px 60px; }
 #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
 """
@@ -131,7 +129,7 @@ html = f"""<!doctype html>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR:.2f}" data-fps="42" data-width="1080" data-height="1920">
   <canvas id="gl3d" width="360" height="640"></canvas>
   <div id="hdr"></div><div id="scan"></div><div id="vig"></div>
-  <div id="cnt">15</div>
+  <div id="wch"><span>WATCHING</span><b id="wn">8</b></div>
   <div id="txt">{"".join(html_blocks)}</div>
   <div id="flash"></div>
 </div>

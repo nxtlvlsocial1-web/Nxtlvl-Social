@@ -1,48 +1,8 @@
 [
 {
-"kind": "coin",
-"t": 2.043,
-"gain": -17
-},
-{
-"kind": "coin",
+"kind": "jump",
 "t": 3.204,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 4.342,
-"gain": -17
-},
-{
-"kind": "jump",
-"t": 4.342,
-"gain": -10
-},
-{
-"kind": "jump",
-"t": 5.403,
-"gain": -6
-},
-{
-"kind": "coin",
-"t": 5.503,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 6.664,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 7.825,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 8.986,
-"gain": -17
+"gain": -8
 },
 {
 "kind": "hurt",
@@ -55,11 +15,6 @@
 "gain": -11
 },
 {
-"kind": "coin",
-"t": 10.124,
-"gain": -17
-},
-{
 "kind": "hurt",
 "t": 10.124,
 "gain": -11
@@ -70,49 +25,9 @@
 "gain": -11
 },
 {
-"kind": "coin",
-"t": 11.285,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 12.446,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 13.584,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 14.745,
-"gain": -17
-},
-{
 "kind": "jump",
-"t": 15.606,
-"gain": -6
-},
-{
-"kind": "coin",
-"t": 15.906,
-"gain": -17
-},
-{
-"kind": "coin",
-"t": 15.906,
-"gain": -12
-},
-{
-"kind": "coin",
-"t": 16.463,
-"gain": -12
-},
-{
-"kind": "coin",
-"t": 17.043,
-"gain": -17
+"t": 15.706,
+"gain": -7
 },
 {
 "kind": "coin",
@@ -126,37 +41,22 @@
 },
 {
 "kind": "hurt",
-"t": 17.674,
-"gain": -8
-},
-{
-"kind": "coin",
-"t": 18.204,
-"gain": -17
-},
-{
-"kind": "hurt",
 "t": 18.204,
 "gain": -6
 },
 {
 "kind": "powerup",
-"t": 20.803,
+"t": 20.503,
 "gain": -6
 },
 {
 "kind": "coin",
-"t": 21.664,
-"gain": -12
-},
-{
-"kind": "coin",
-"t": 22.245,
-"gain": -12
-},
-{
-"kind": "coin",
 "t": 22.825,
+"gain": -12
+},
+{
+"kind": "coin",
+"t": 23.115,
 "gain": -12
 },
 {
@@ -166,37 +66,22 @@
 },
 {
 "kind": "coin",
+"t": 23.684,
+"gain": -12
+},
+{
+"kind": "coin",
 "t": 23.963,
 "gain": -12
 },
 {
 "kind": "coin",
-"t": 24.543,
-"gain": -12
-},
-{
-"kind": "coin",
-"t": 25.124,
-"gain": -12
-},
-{
-"kind": "coin",
-"t": 25.704,
-"gain": -12
-},
-{
-"kind": "coin",
-"t": 26.285,
-"gain": -12
-},
-{
-"kind": "coin",
-"t": 26.865,
+"t": 24.253,
 "gain": -12
 },
 {
 "kind": "complete",
-"t": 27.446,
+"t": 25.124,
 "gain": -5
 }
 ]

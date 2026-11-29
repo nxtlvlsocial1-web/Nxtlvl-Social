@@ -212,10 +212,9 @@ const cree = makeCree(); world.add(cree); world.add(cree.userData.shadow);
 const creeEnd = makeCree(); room.add(creeEnd); room.add(creeEnd.userData.shadow);
 function poseFor(t) {
   const k = beatK(t);
-  if (t >= D[11]) return "wave";
-  if (t < D[6]) return "wave";
+  if (t >= D[10]) return "wave";
+  if (t < bt(6, 2)) return "walk";
   if (t < D[7]) return "mag";
-  if (t < bt(7, 2)) return "shock";
   if (t < D[8]) return "point";
   if (t < D[9]) return k % 2 ? "proud" : "cheer";
   return k % 4 === 0 ? "cheer" : "walk";
@@ -253,33 +252,36 @@ const scoreTex = ctex(140, 90, (g, v) => {
 });
 const scorePanel = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.06), basic(0xffffff, { map: scoreTex.tex, transparent: true, depthTest: false })); scorePanel.renderOrder = 10; world.add(scorePanel);
 
-// =============================================================== POSES (all functions of t)
-const S1 = bt(1, 2);                         // fly into the phone ends here: the world appears
-const RUN1 = kidx(2, 0), RUN2 = kidx(8, 2), DROPK = [kidx(3, 0), kidx(3, 1), kidx(3, 2), kidx(3, 3)];
-const inWorld = (t) => t >= S1 && t < D[11];
+// =============================================================== POSES v2: one idea per shot (all functions of t)
+// 0-D1 room + dive | D1-D3 each gate = 1 second | D3-D5 most leave at 0:02 | D5-D6 Instagram won't tell you why
+// D6-D8 Cree finds it | D8-D10 the fix, they stay | D10- end card
+const S1 = D[1];                                // the dive into the phone lands on bar 1: the world appears
+const END = D[10];
+const RUN1 = kidx(2, 0), RUN2 = kidx(9, 0), DROPK = [kidx(3, 0), kidx(3, 1), kidx(3, 2), kidx(3, 3)];
+const inWorld = (t) => t >= S1 && t < END;
+const DIM = 0x5a3478;                           // the world is dim; red = the problem; pink = Creedom's fix
+// hide the props this version doesn't use
+[ridge, qmark, whereSign, scorePanel].forEach((o) => { o.visible = false; });
 
 function crowdPose(t) {
-  const run2 = t >= bt(8, 2);
-  let lead = 0;
+  const run2 = t >= D[9];
+  let lead = 2.5;
   viewers.forEach((v, i) => {
     const x = -1.35 + v.lane * 0.9 + (v.row % 2) * 0.25;
     let z, y = 0, rotY = Math.PI, vis = true, sc = 1;
-    if (t < D[2]) { z = 2.5 + v.row * 1.1; }                 // waiting at the start
-    else if (!run2) {
-      const s = stepsSince(t, RUN1, 4);                         // 4 beats to reach the 0:02 gate
+    if (!run2) {
+      const s = stepsSince(t, RUN1, 4);
       z = 2.5 + v.row * 1.1 - s * ((GS * 2 + 2.5 - 0.6) / 4);
-      y = s < 4 ? hop(t, 0.35) : hop(t, 0.08);
+      y = s > 0 && s < 4 ? hop(t, 0.35) : hop(t, 0.06);
       if (!KEEP.has(i)) {
         const kd = DROPK[v.lane];
         const [k] = phase(t);
         if (k >= kd) {
           const ft = t - B[kd];
-          rotY = 0;                                               // turns round to face us (sad face)
-          z += ft * 7; y = Math.abs(Math.sin(ft * 9)) * 0.4; sc = Math.max(0, 1 - ft / 0.7);
+          rotY = 0; z += ft * 7; y = Math.abs(Math.sin(ft * 9)) * 0.4; sc = Math.max(0, 1 - ft / 0.7);
           if (ft > 0.7) vis = false;
         }
       }
-      if (t >= D[8] && !KEEP.has(i)) vis = false;
     } else {
       const s = stepsSince(t, RUN2);
       z = 2.5 + v.row * 1.1 - s * 3.4; y = hop(t, 0.35);
@@ -289,7 +291,6 @@ function crowdPose(t) {
     const [, p] = phase(t); const sw = Math.sin(p * Math.PI) * 0.12;
     v.legL.position.y = 0.13 + (beatK(t) % 2 ? sw : 0); v.legR.position.y = 0.13 + (beatK(t) % 2 ? 0 : sw);
   });
-  // puffs at the beat each leaver goes
   puffs.forEach((pf, j) => {
     const kd = DROPK[j % 4]; const ft = t - B[kd];
     pf.visible = !run2 && ft >= 0 && ft < 0.35;
@@ -300,69 +301,56 @@ function crowdPose(t) {
 
 function worldPose(t) {
   const e = hit(t), k = beatK(t);
-  lamps.forEach((l) => { const on = (l.i + (l.side > 0 ? 1 : 0) + Math.max(0, k)) % 2 === 0; const b = on ? 0.35 + 0.65 * e : 0.25; l.head.material.color.setRGB(1 * b + 0.15, 0.85 * b + 0.1, 0.3 * b); });
+  lamps.forEach((l) => { const on = (l.i + (l.side > 0 ? 1 : 0) + Math.max(0, k)) % 2 === 0; const b = on ? 0.25 + 0.45 * e : 0.18; l.head.material.color.setRGB(b + 0.12, 0.8 * b + 0.08, 0.3 * b + 0.05); });
+  const problem = t >= D[4] && t < D[8], fixed = t >= D[8];
   gates.forEach((gt, i) => {
-    const pulse = 1 + 0.06 * e;
+    const hero = i === 1;
+    const pulse = 1 + (hero && (problem || fixed) ? 0.08 : 0.03) * e;
     gt.g.scale.set(pulse, pulse, 1);
-    let c = COL.pink;
-    if (i === 1 && t >= bt(6, 3) && t < D[8]) c = (k % 2 ? COL.red : 0xff5a64);
-    if (i === 1 && t >= D[8]) c = COL.yel;
-    if (t >= D[6] && t < D[7] && i === clamp(k - kidx(6, 0), 0, 3)) c = COL.white;
+    let c = DIM;
+    if (hero && problem) c = (k % 2 ? COL.red : 0xff5a64);
+    if (hero && fixed) c = COL.pink;
+    if (t >= D[6] && t < D[7] && i === clamp(k - kidx(6, 0), 0, 1) && !(hero && problem)) c = 0xd8c8f0;   // the scan passing
     gt.mat.color.set(c);
-    gt.lt.redraw(i === 1 && t >= bt(6, 3) ? (t >= D[8] ? "y" : "r") : "p", i === 1 && t >= bt(6, 3) ? (t >= D[8] ? "#ffd84a" : "#eb3c46") : "#ffc6e0");
+    const key = hero ? (fixed ? "f" : problem ? "r" : "n") : "d";
+    gt.lt.redraw(key, hero ? (fixed ? "#ffc6e0" : problem ? "#ff5a64" : "#ffd84a") : "#8a6aa8");
+    gt.g.visible = i < 6;
   });
-  // retention ridge rises, ? pops
-  const rise = pr(t, D[4] - 0.1, 0.7, "back");
-  ridge.visible = t >= D[4] - 0.1; ridge.scale.y = Math.max(0.001, rise * (1 + 0.03 * e));
-  whereSign.visible = t >= bt(4, 2) && t < D[5]; whereSign.scale.setScalar(pr(t, bt(4, 2), 0.25, "back"));
-  qmark.visible = t >= D[5] && t < D[6] + 0.3; qmark.scale.setScalar(pr(t, D[5], 0.3, "back") * (1 + 0.1 * e)); qmark.position.y = 3.4 + hop(t, 0.3);
-  // Cree flies in, then scans one gate per beat
-  cree.visible = t >= D[6] - 0.3 && t < D[11];
+  // Cree walks up with his magnifier, finds 0:02, stands under the card, then walks with the crowd
+  cree.visible = t >= D[6] - 0.2 && t < END;
   if (cree.visible) {
-    let cx = 2.4, cz = -3.2, gy = 0;
-    if (t < D[6]) { const f = pr(t, D[6] - 0.3, 0.3, "out"); cx = lerp(7, 2.4, f); gy = lerp(6, 0, f); }
-    let size = 1.9;
-    if (t >= bt(7, 2) && t < D[9]) { cx = 0.95; cz = -GS * 2 + 1.4; size = 1.15; }        // under the card, pointing at it
-    if (t >= D[9]) { cx = 1.6; cz = crowdLead - 1.2; size = 1.5; }                          // walks with the crowd
-    placeCree(cree, t, cx, gy, cz, size, 0.35, t >= bt(7, 2) && t < D[8]);
+    let cx, cz, size = 1.6;
+    if (t < D[7]) { const f = pr(t, D[6] - 0.2, D[7] - D[6], "sm"); cx = lerp(3.6, 1.7, f); cz = lerp(-3.5, -9.4, f); }
+    else if (t < D[9]) { cx = 0.95; cz = -GS * 2 + 1.4; size = 1.15; }
+    else { cx = 1.6; cz = crowdLead - 1.2; size = 1.5; }
+    placeCree(cree, t, cx, 0, cz, size, 0.3, t >= D[7] && t < D[8]);
   } else { cree.userData.shadow.visible = false; }
-  const scanning = t >= D[6] && t < D[7];
+  const scanning = t >= bt(6, 2) && t < D[7];
   beam.visible = scanning;
   if (scanning) {
     const [kk, p] = phase(t);
-    const tf = clamp(kk - kidx(6, 0) + E.sm(p), 0, 3.4);
-    const target = new THREE.Vector3(0, 1.4, -GS * (1 + tf));
-    const src = cree.position.clone().add(new THREE.Vector3(-0.55, 1.35, 0)); beam.position.copy(src); beam.lookAt(target);
-    beam.scale.set(1, 1, src.distanceTo(target));
-    beam.material.opacity = 0.25 + 0.2 * e;
+    const tf = clamp(kk - kidx(6, 2) + E.sm(p), 0, 1);
+    const target = new THREE.Vector3(0, 1.6, -GS * (1 + tf));
+    const src = cree.position.clone().add(new THREE.Vector3(-0.45, 1.2, 0)); beam.position.copy(src); beam.lookAt(target);
+    beam.scale.set(1, 1, src.distanceTo(target)); beam.material.opacity = 0.25 + 0.2 * e;
   }
-  // flag card -> fix card
-  card.visible = t >= bt(7, 2) && t < D[9];
+  card.visible = t >= D[7] && t < D[9];
   if (card.visible) {
-    cardTex.redraw(t >= bt(8, 0) + 0.3 ? "fix" : "flag", t >= bt(8, 0) + 0.3 ? "fix" : "flag");
-    const s = pr(t, bt(7, 2), 0.3, "back") * (t >= bt(8, 0) + 0.3 ? pr(t, bt(8, 0) + 0.3, 0.25, "back") : 1);
+    const fix = t >= D[8];
+    cardTex.redraw(fix ? "fix" : "flag", fix ? "fix" : "flag");
+    const s = pr(t, D[7], 0.3, "back") * (fix ? pr(t, D[8], 0.25, "back") : 1);
     card.scale.setScalar(Math.max(0.001, s) * (1 + 0.04 * e));
     card.position.set(0.2, 2.1 + hop(t, 0.08), -GS * 2 + 0.4);
     card.quaternion.copy(camera.quaternion);
   }
-  sparks.visible = t >= D[8] && t < D[11];
+  sparks.visible = fixed && t < END;
   if (sparks.visible) { sparks.material.opacity = 0.5 + 0.5 * Math.sin(t * 14); sparks.position.y = (t * 0.6) % 1; }
-  scorePanel.visible = t >= D[10] - 0.1 && t < D[11];
-  if (scorePanel.visible) {
-    const v = (4.2 * pr(t, D[10], 0.9, "out")).toFixed(1);
-    scoreTex.redraw(v, v);
-    scorePanel.scale.setScalar(pr(t, D[10] - 0.1, 0.3, "back") * (1 + 0.04 * e));
-    scorePanel.position.set(0, 3.6 + hop(t, 0.1), crowdLead - 1.0);
-    scorePanel.quaternion.copy(camera.quaternion);
-  }
-  // other billboards face the camera
-  [qmark, whereSign].forEach((b) => b.quaternion.copy(camera.quaternion));
 }
 
-let crowdLead = 0;
+let crowdLead = 2.5;
 function roomPose(t) {
   const e = hit(t), k = beatK(t);
-  const end = t >= D[11];
+  const end = t >= END;
   screenTex.redraw(end ? "logo" : "reel", end ? "logo" : "reel");
   if (end && logoImg.complete && screenTex.key === "logo" && !screenTex.logoDone) {
     const g = screenTex.g; g.fillStyle = "#fdf1f6"; g.fillRect(0, 0, 90, 176);
@@ -373,66 +361,58 @@ function roomPose(t) {
   if (!end) screenTex.logoDone = false;
   phone.scale.set(1 + 0.02 * e, 1 - 0.02 * e, 1);
   screenGlow.position.set(-0.3, 1, 0.8); screenGlow.intensity = 2.2 + 2.5 * e;
-  // the thumb: idle bob, squash on every beat, leans in toward the screen on the beats of bar 1-2
   let lean = 0;
   if (t >= D[0] && t < S1) { const [, p] = phase(t); lean = Math.sin(clamp(p * 2) * Math.PI) * (k % 2 === 0 ? 0.32 : 0.12); }
   thumb.visible = !end;
   thumb.position.set(0.62 - lean, hop(t, 0.12), 0.45);
   thumb.rotation.z = lean * 0.6;
   const sq = 0.08 * e; thumbBody.scale.set(1 + sq, 1 - sq, 1 + sq);
-  faceTex.redraw(t >= D[1] && k % 2 === 0 ? "look" : "n", t >= D[1] && k % 2 === 0 ? "look" : "n");
-  sweat.visible = t >= D[1]; sweat.position.y = 0.95 - ((t * 0.8) % 0.5);
+  faceTex.redraw(t >= D[0] && k % 2 === 0 ? "look" : "n", t >= D[0] && k % 2 === 0 ? "look" : "n");
+  sweat.visible = t >= D[0]; sweat.position.y = 0.95 - ((t * 0.8) % 0.5);
   dust.rotation.y = t * 0.05; dust.position.y = Math.sin(t * 0.7) * 0.05;
   creeEnd.visible = end;
   if (end) placeCree(creeEnd, t, 0.78, 0, 0.12, 0.85, 0.1); else creeEnd.userData.shadow.visible = false;
 }
 
-// camera: one continuous move per section, pushing in on whatever just arrived; FOV punches on the beat
+// one camera language: behind the viewers, with three purposeful zooms (gate 0:02, Cree, the card)
 function poseCamera(t) {
   let pos, look, fov = 50;
   if (t < S1) {
-    pos = kf(t, [[0, [0.2, 1.25, 4.6]], [D[0], [0.35, 1.2, 3.3], "sm"], [D[1], [0.8, 1.15, 1.75], "io"], [D[1] + 0.35, [0.15, 1.05, 1.6], "io"], [S1, [-0.3, 0.93, 0.18], "in"]]);
-    look = kf(t, [[0, [0.1, 1.0, 0]], [D[0], [0.3, 1.0, 0]], [D[1], [0.62, 0.95, 0.45], "io"], [D[1] + 0.35, [-0.3, 0.93, 0], "io"], [S1, [-0.3, 0.93, 0], "in"]]);
-    fov = kf(t, [[0, 50], [D[1] + 0.35, 46], [S1, 30, "in"]]);
-  } else if (t < D[11]) {
-    const L = crowdLead;
-    const keys = [
-      [S1, [0, 14, 10]], [D[2], [0, 3.2, 7.5], "out"],                                      // fly in over the gates, settle behind the crowd
-      [D[3] - 0.05, [0.2, 2.0, -5.5], "io"],                                                 // follow the crowd toward 0:02
-      [bt(3, 1), [1.6, 2.4, -6.8], "io"], [D[4] - 0.05, [1.4, 2.3, -7.2], "sm"],           // zoom on gate 0:02 as they leave
-      [bt(4, 1), [6.2, 4.6, -3.5], "io"], [D[5] - 0.05, [5.6, 4.4, -5], "sm"],             // swing to the side: the ridge rises
-      [bt(5, 1), [3.6, 6.4, -1.5], "io"], [D[6] - 0.05, [2.6, 6.6, -3.2], "sm"],           // push toward the cliff, the ?
-      [bt(6, 0) + 0.15, [0.5, 1.9, 2.6], "io"], [D[7] - 0.05, [-0.4, 2.6, 2.2], "sm"],     // Cree arrives, then follow the beam
-      [D[7] + 0.4, [0, 9.5, 5], "out"], [bt(7, 2), [0, 9.0, 4.5], "sm"],                   // 0: pull back high
-      [bt(7, 3), [0.4, 2.9, -6.5], "io"], [D[9] - 0.05, [0.3, 2.9, -6.8], "sm"],           // zoom onto the flag card, hold through the fix
-    ];
-    if (t < D[9]) { pos = kf(t, keys); }
-    else {                                                                                  // follow the march, then rise above it
-      const follow = [0.4, 2.3, L + 5.2], rise = [0.4, 5.6, L + 7.5];
-      pos = kf(t, [[D[9], [0.3, 2.9, -6.8]], [D[9] + 0.5, follow, "io"], [D[10] - 0.05, follow, "lin"], [D[10] + 0.5, rise, "io"], [D[11], rise, "lin"]]);
-      if (t > D[9] + 0.5) pos = (t < D[10] - 0.05) ? follow : (t < D[10] + 0.5 ? kf(t, [[D[10] - 0.05, follow], [D[10] + 0.5, rise, "io"]]) : rise);
+    pos = kf(t, [[0, [0.2, 1.25, 4.6]], [D[0], [0.45, 1.15, 2.7], "sm"], [bt(0, 2), [0.1, 1.02, 1.6], "io"], [S1, [-0.3, 0.93, 0.18], "in"]]);
+    look = kf(t, [[0, [0.1, 1.0, 0]], [D[0], [0.45, 0.95, 0.3], "sm"], [bt(0, 2), [-0.3, 0.93, 0], "io"], [S1, [-0.3, 0.93, 0], "in"]]);
+    fov = kf(t, [[0, 50], [bt(0, 2), 46], [S1, 30, "in"]]);
+  } else if (t < END) {
+    if (t < D[9]) {
+      pos = kf(t, [
+        [S1, [0, 11, 9]], [D[2] - 0.05, [0, 3.0, 7.2], "out"],                  // land behind the crowd
+        [D[3] - 0.05, [0.2, 2.4, -0.8], "io"],                                  // follow them up the road
+        [D[4], [0.3, 2.15, -1.2], "sm"],                                        // the whole gate 0:02 in frame as they leave
+        [D[5] - 0.05, [0.3, 2.1, -1.9], "lin"],
+        [D[6] - 0.05, [0.3, 2.05, -2.6], "lin"],                                // hold on the empty, red gate
+        [bt(6, 1), [1.6, 2.2, -2.6], "io"], [D[7] - 0.05, [1.1, 2.3, -4.4], "sm"], // Cree walks up with the magnifier
+        [D[7] + 0.35, [0.4, 2.9, -6.8], "io"], [D[9] - 0.05, [0.3, 2.9, -7.0], "lin"], // zoom onto the card, hold through the fix
+      ]);
+      look = kf(t, [
+        [S1, [0, 0, -14]], [D[2] - 0.05, [0, 1.1, -6]], [D[3] - 0.05, [0, 1.3, -12]],
+        [D[4], [0, 2.6, -12]], [D[5] - 0.05, [0, 2.7, -12]], [D[6] - 0.05, [0, 2.75, -12]],
+        [bt(6, 1), [1.6, 1.2, -8.5]], [D[7] - 0.05, [0.6, 1.5, -12]],
+        [D[7] + 0.35, [0.2, 2.5, -12]], [D[9] - 0.05, [0.2, 2.5, -12]],
+      ]);
+    } else {
+      const L = crowdLead, follow = [0.4, 2.4, L + 5.4];
+      pos = kf(t, [[D[9], [0.3, 2.9, -7.0]], [D[9] + 0.45, follow, "io"]]);
+      if (t > D[9] + 0.45) pos = follow;
+      look = kf(t, [[D[9], [0.2, 2.5, -12]], [D[9] + 0.45, [0, 1.2, L - 6], "io"]]);
+      if (t > D[9] + 0.45) look = [0, 1.2, L - 6];
     }
-    const lk = [
-      [S1, [0, 0, -18]], [D[2], [0, 1, -6]], [D[3] - 0.05, [0, 1.1, -12]],
-      [bt(3, 1), [0, 1.4, -12]], [D[4] - 0.05, [0, 1.4, -12]],
-      [bt(4, 1), [-6.5, 2.6, -11]], [D[5] - 0.05, [-6.5, 2.4, -12]],
-      [bt(5, 1), [-6.2, 2.6, -13]], [D[6] - 0.05, [-6.2, 2.9, -13]],
-      [bt(6, 0) + 0.15, [1.9, 1.1, -3.2]], [D[7] - 0.05, [0.8, 1.4, -10]],
-      [D[7] + 0.4, [0, 0, -12]], [bt(7, 2), [0, 0, -12]],
-      [bt(7, 3), [0.2, 2.5, -12]], [D[9] - 0.05, [0.2, 2.5, -12]],
-    ];
-    look = t < D[9] ? kf(t, lk) : (t < D[10] ? [0, 1.2, L - 6] : [0, 3.4, L - 6]);
-    if (t >= D[9] && t < D[9] + 0.5) look = kf(t, [[D[9], [0.2, 2.5, -12]], [D[9] + 0.5, [0, 1.2, L - 6], "io"]]);
-    fov = 50;
   } else {
-    pos = kf(t, [[D[11], [-0.3, 0.95, 0.5]], [D[11] + 0.9, [0.2, 1.3, 3.6], "out"], [C.dur, [0.2, 1.35, 3.9], "lin"]]);
+    pos = kf(t, [[END, [-0.3, 0.95, 0.5]], [END + 0.9, [0.2, 1.3, 3.6], "out"], [C.dur, [0.2, 1.35, 4.0], "lin"]]);
     look = [0.05, 0.85, 0];
-    fov = 50;
   }
   const e = hit(t);
-  camera.fov = fov - 2.2 * e;
+  camera.fov = fov - 2.0 * e;
   const [k] = phase(t);
-  const sh = (k - 3) % 4 === 0 ? e * 0.03 : 0;
+  const sh = (k - 3) % 4 === 0 ? e * 0.025 : 0;
   camera.position.set(pos[0] + sh, pos[1] + sh * 0.6, pos[2]);
   camera.lookAt(look[0], look[1], look[2]);
   camera.updateProjectionMatrix();
@@ -444,7 +424,7 @@ function renderAt(t) {
   t = Math.max(0, Math.min(t, C.dur));
   const w = inWorld(t);
   room.visible = !w; world.visible = w;
-  scene.fog = w ? new THREE.Fog(0x2a1448, 18, 75) : null;
+  scene.fog = w ? new THREE.Fog(0x22103a, 14, 40) : null;
   if (w) crowdLead = crowdPose(t);
   poseCamera(t);
   if (w) worldPose(t); else roomPose(t);
