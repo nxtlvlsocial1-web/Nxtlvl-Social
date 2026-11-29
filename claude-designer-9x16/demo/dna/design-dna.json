@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "name": "Kettlewick: Vellum day book",
+    "description": "Editorial parchment landing page for a small-batch coffee subscription: warm vellum paper, near-black brown ink, one indigo pigment accent, blackletter display type over a clean grotesk, ledger rules and double rules instead of shadows. Hex values were measured from the screenshots; the page's OKLCH tokens are converted to hex alongside them.",
+    "source_references": [
+      "/home/user/Nxtlvl-Social/claude-designer-9x16/demo/skills/index.html",
+      "/home/user/Nxtlvl-Social/claude-designer-9x16/assets/img/shots/skills_top.png (1280x800 at 2x)",
+      "/home/user/Nxtlvl-Social/claude-designer-9x16/assets/img/shots/skills_full.png (full page at 2x)"
+    ],
+    "created_at": "2026-11-29"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "complementary (warm parchment neutrals against a single cool indigo accent, hue 268)",
+      "primary": {
+        "hex": "#261a12",
+        "role": "Ink: headlines, body text, selected option cells, double rules (--color-ink, oklch(23% 0.025 55))"
+      },
+      "secondary": {
+        "hex": "#e7d9c3",
+        "role": "Paper 2: order-slip card and statement band surface (measured on full page; token --color-paper-2 oklch(90% 0.032 80) = #e9dcc7)"
+      },
+      "accent": {
+        "hex": "#2942ab",
+        "role": "Indigo pigment: primary CTA button, ledger index numerals, link hover, full-bleed closing band (--color-accent, oklch(43% 0.17 268)); hover deepens to #1b2e87"
+      },
+      "neutral": {
+        "scale": ["#f3eada", "#e9dcc7", "#decfb7", "#bcab96", "#62554a", "#3a2d24", "#261a12"],
+        "usage": "Lightest to darkest: paper (page background), paper-2 (cards, bands), paper-3 (pressed/hover cells), rule (hairline dividers), muted (labels, legends, legal), ink-2 (secondary body, table cells), ink (all foreground text on paper, contrasting with the measured #f3eada background). Text on the indigo field uses accent-ink #f5eee0."
+      },
+      "semantic": {
+        "success": "#21763c",
+        "warning": "#62554a",
+        "error": "#be2323",
+        "info": "#3856c8"
+      },
+      "surface": {
+        "background": "#f3eada",
+        "card": "#e9dcc7",
+        "elevated": "#decfb7"
+      },
+      "contrast_strategy": "high contrast, dark-on-light dominant: brown-black ink on parchment, inverted to cream (#f5eee0) on the indigo field for the close; hierarchy through rules and paper tints, never shadows",
+      "css_tokens_hex": {
+        "--color-paper": "#f3eada",
+        "--color-paper-2": "#e9dcc7",
+        "--color-paper-3": "#decfb7",
+        "--color-ink": "#261a12",
+        "--color-ink-2": "#3a2d24",
+        "--color-muted": "#62554a",
+        "--color-rule": "#bcab96",
+        "--color-accent": "#2942ab",
+        "--color-accent-deep": "#1b2e87",
+        "--color-accent-soft": "#d1dbf3",
+        "--color-accent-ink": "#f5eee0",
+        "--color-focus": "#3856c8",
+        "--color-error": "#be2323",
+        "--color-success": "#21763c"
+      },
+      "measurement": {
+        "k": 8,
+        "sampling": {
+          "method": "deterministic_stratified",
+          "max_pixels": 160000,
+          "sampled_pixels": 160000
+        },
+        "source": "skills_full.png (2560x6978)"
+      },
+      "measured_palette": [
+        { "hex": "#f3eada", "coverage": 0.6933, "role": "background" },
+        { "hex": "#e7d9c3", "coverage": 0.1557, "role": "secondary (paper-2 card and statement band)" },
+        { "hex": "#2942ab", "coverage": 0.1212, "role": "accent" },
+        { "hex": "#281c14", "coverage": 0.0212, "role": "text" },
+        { "hex": "#baac9a", "coverage": 0.0039, "role": "rule (hairline dividers)" },
+        { "hex": "#5f5248", "coverage": 0.0028, "role": "muted text" },
+        { "hex": "#8b8073", "coverage": 0.0016, "role": "anti-aliasing between ink and paper" },
+        { "hex": "#818cc2", "coverage": 0.0003, "role": "anti-aliasing between accent and paper" }
+      ],
+      "measured_palette_top": {
+        "source": "skills_top.png (2560x1600), k 8, deterministic_stratified, 160000 sampled pixels",
+        "palette": [
+          { "hex": "#f0e6d5", "coverage": 0.9227, "role": "background (blend of paper and paper-2 slip)" },
+          { "hex": "#261a12", "coverage": 0.0415, "role": "text" },
+          { "hex": "#2942ab", "coverage": 0.0244, "role": "accent" },
+          { "hex": "#61554a", "coverage": 0.0054, "role": "muted text" },
+          { "hex": "#bfb19f", "coverage": 0.0036, "role": "rule" },
+          { "hex": "#8e8275", "coverage": 0.0021, "role": "anti-aliasing" },
+          { "hex": "#a3a9ca", "coverage": 0.0001, "role": "anti-aliasing (accent)" },
+          { "hex": "#5b6db8", "coverage": 0.0001, "role": "anti-aliasing (accent)" }
+        ]
+      }
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "clamp(2.75rem, 5vw + 1rem, 5.25rem)", "weight": "600", "line_height": "0.92", "tracking": "-0.01em" },
+        "heading_1": { "size": "clamp(2rem, 2.5vw + 1rem, 3.5rem)", "weight": "600", "line_height": "0.92", "tracking": "-0.01em" },
+        "heading_2": { "size": "clamp(2.25rem, 4vw + 0.5rem, 3.75rem)", "weight": "400 (Grenze statement) / 600 (Grenze Gotisch close line)", "line_height": "1.02 / 1", "tracking": "0" },
+        "heading_3": { "size": "clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem)", "weight": "600", "line_height": "1.2", "tracking": "0" },
+        "body": { "size": "1rem", "weight": "400", "line_height": "1.55", "tracking": "0" },
+        "body_small": { "size": "0.875rem", "weight": "500", "line_height": "1.55", "tracking": "0" },
+        "caption": { "size": "0.8125rem", "weight": "400", "line_height": "1.55", "tracking": "0" },
+        "overline": { "size": "0.875rem", "weight": "500", "line_height": "1.55", "tracking": "0 (sentence-case muted labels, no uppercase overlines)" }
+      },
+      "font_families": {
+        "heading": "\"Grenze Gotisch\", ui-serif, Georgia, serif (weight 600)",
+        "body": "\"Hanken Grotesk\", ui-sans-serif, system-ui, sans-serif (400, 500, 600)",
+        "mono": "none; numerals use font-variant-numeric: tabular-nums. Outlier statement face: \"Grenze\", ui-serif, Georgia, serif (400)"
+      },
+      "font_style_notes": "Condensed blackletter (Grenze Gotisch 600) for display, wordmark, order line and ledger numerals, set tight at line-height 0.92 with -0.01em tracking; the transitional Grenze roman carries the one statement line; Hanken Grotesk, a neutral humanist-geometric sans, does all reading and UI text. Lead text clamp(1.125rem, 0.35vw + 1rem, 1.375rem) at 1.45. Fixed steps: 0.8125, 0.875, 1, 1.25, 1.5625, 1.953, 2.441rem (1.25 ratio)."
+    },
+    "spacing": {
+      "base_unit": "8px (scale starts at 2px and 4px)",
+      "scale": ["2px", "4px", "8px", "12px", "16px", "24px", "40px", "64px", "96px", "144px"],
+      "content_density": "spacious",
+      "section_rhythm": "Section gaps of 120px / 144px / 176px (s / default / l) on desktop, falling to 80/96/120px below 60rem and 56/72/96px below 40rem; sections alternate long and short gaps, e.g. coffees 144px top 120px bottom, how 176px top 144px bottom"
+    },
+    "layout": {
+      "grid_system": "CSS grid with fractional splits: hero 5fr/6fr, section head 5fr/6fr, how 4fr/8fr, index rows 3fr/5fr, close 8fr/4fr",
+      "max_content_width": "1440px",
+      "columns": "12-unit fractional grid, rendered as 2 columns per section",
+      "gutter": "64px page gutter (24px below 60rem, 16px below 40rem); 32px column gap (16px below 40rem)",
+      "breakpoints": ["40rem (640px)", "60rem (960px)"],
+      "alignment_tendency": "asymmetric, left-aligned, edge-aligned nav (wordmark left, two links right)"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "2px",
+        "medium": "2px",
+        "large": "2px",
+        "pill": "2px (no true pills; dashed placeholder fills use 3px)"
+      },
+      "border_usage": "bold borders as structure: 4px double ink rules under the nav, on top of the order slip, ledger head and footer; 1px solid ink on buttons; 1px hairlines in the muted grid behind option cells",
+      "divider_style": "1px solid rule colour (#bcab96) between rows and terms; 4px double ink rule for section mastheads; 1px dashed muted border around unfilled values"
+    },
+    "elevation": {
+      "shadow_style": "none",
+      "levels": {
+        "low": "none (--shadow-card: none)",
+        "medium": "none; paper-2 tint (#e9dcc7) separates the slip from the page",
+        "high": "none; z-index scale only (raised 10, dropdown 100, sticky 200, sticky-nav 300, modal 400, toast 500, tooltip 600)"
+      },
+      "depth_cues": "color intensity and rules: paper tints step from #f3eada to #e9dcc7 to #decfb7, double rules mark tops of objects, a fractal-noise fibre texture sits on the statement band"
+    },
+    "iconography": {
+      "style": "none; type-only interface (no icons, no imagery)",
+      "stroke_weight": "n/a; rules are 1px and 4px double",
+      "size_scale": "n/a",
+      "preferred_set": "none"
+    },
+    "motion": {
+      "easing": {
+        "ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "ease-in": "cubic-bezier(0.7, 0, 0.84, 0)",
+        "ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)"
+      },
+      "duration_scale": {
+        "micro": "120ms",
+        "normal": "220ms",
+        "macro": "420ms"
+      },
+      "settle_duration": "300ms",
+      "stagger": "50ms",
+      "entrance_pattern": "One hero settle on first paint via @starting-style: opacity 0 and translateY(8px) to rest over 300ms ease-out, delayed by index x 50ms (h1, lead, link, slip = 0, 50, 100, 150ms). Reduced motion: opacity only over 220ms, no movement.",
+      "exit_pattern": "none; no exit animations or scroll reveals",
+      "press_feedback": "scale(0.97) on :active for buttons and option cells, 120ms ease-out",
+      "philosophy": "minimal functional: the theme keeps still; one entrance settle plus press and hover colour-step feedback only"
+    },
+    "components": {
+      "button_style": "Rectangular, 2px radius, 52px tall, 0 24px padding, 1px ink border, Hanken Grotesk 500 1rem. Primary: full-width indigo #2942ab fill with cream #f5eee0 text, hover #1b2e87. Line button: 44px, transparent, pressed state paper-3. On-field button: cream outline on indigo.",
+      "input_style": "Segmented radio cells: a grid of 48px-tall paper cells separated by 1px muted hairlines; the checked cell inverts to ink fill with paper text; hover paper-3",
+      "card_style": "The order slip: paper-2 (#e9dcc7) panel, 40px padding, 4px double ink rule on top, 2px radius, no shadow",
+      "navigation_pattern": "Edge-aligned top bar 5rem tall: blackletter wordmark left, two bold text links right, 4px double ink rule beneath; links underline in accent on hover",
+      "modal_style": "none on page; would follow the slip: paper-2 panel with a double top rule, no shadow",
+      "list_style": "Ledger table with double rule head, 1px rule rows, big indigo blackletter index numerals (2.441rem); 'how' rows as an index with blackletter h3 left and lead text right",
+      "component_notes": "Dashed 'fill' spans mark honest blanks (price, roast day) instead of invented values. Footer is a mast: big blackletter wordmark over a rule and links. Closing band is a full-bleed indigo pigment field repeating the live order line."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["warm", "crafted", "calm", "confident", "old-world"],
+      "visual_metaphor": "A shop day book or order ledger on vellum: the order is written out as one line in blackletter, like a hand-kept entry",
+      "era_influence": "Old-world printed ledger and blackletter signage rendered with modern editorial web restraint",
+      "genre": "editorial artisanal commerce (small-batch subscription)",
+      "personality_traits": ["meticulous", "honest", "unhurried", "plain-spoken"],
+      "adjectives": ["parchment", "ledger", "blackletter", "inked", "pigment", "editorial", "tactile"]
+    },
+    "visual_language": {
+      "complexity": "minimal",
+      "ornamentation": "subtle accents (double rules, blackletter, paper fibre texture)",
+      "whitespace_usage": "generous; hero fills the viewport minus the nav, 120-176px section gaps",
+      "visual_weight_distribution": "heavy blackletter headline left balanced by the tinted order slip right; weight drops into a light ledger, then a full indigo field at the close",
+      "focal_strategy": "single hero element: the order slip and its blackletter order line",
+      "contrast_level": "high",
+      "texture_usage": "SVG fractal-noise paper fibre on the statement band only, multiply blend at 0.5 opacity"
+    },
+    "composition": {
+      "hierarchy_method": "typographic hierarchy plus scale contrast (blackletter display vs. grotesk body)",
+      "balance_type": "asymmetric",
+      "flow_direction": "top-to-bottom, left-to-right in two-column splits",
+      "grouping_strategy": "rules and tinted panels group content; ledger rows and index rows",
+      "negative_space_role": "Lets the dense blackletter breathe and frames the slip as an object on a desk"
+    },
+    "imagery": {
+      "photo_treatment": "none; no photography",
+      "illustration_style": "none",
+      "graphic_elements": "4px double rules, 1px hairlines, dashed placeholder boxes, indigo blackletter numerals",
+      "pattern_usage": "procedural paper-fibre noise (feTurbulence) on one band",
+      "image_shape": "n/a"
+    },
+    "interaction_feel": {
+      "feedback_style": "Colour steps and a 0.97 press scale; checked cells invert to ink",
+      "hover_behavior": "one signal per element: background colour step on buttons and cells, accent underline and colour on links; only on hover-capable fine pointers",
+      "transition_personality": "snappy (120ms ease-out)",
+      "loading_style": "aria-busy progress cursor; plain-text status lines, never a fake success",
+      "microinteraction_density": "low"
+    },
+    "brand_voice_in_ui": {
+      "tone": "plain, warm, exact",
+      "formality": "conversational but restrained (British spelling: fortnightly)",
+      "cta_style": "direct imperative (\"Start the subscription\", \"Change the order\")",
+      "empty_state_approach": "Honest blanks shown as dashed boxes: \"price to come\", \"roast day to be confirmed\"",
+      "error_tone": "Matter-of-fact: \"Nothing was sent: checkout is not connected yet.\" / \"That did not go through. Try again in a minute.\""
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "subtle-accent",
+      "performance_tier": "lightweight",
+      "fallback_strategy": "reduce to CSS; prefers-reduced-motion cuts animations to 0.01ms and keeps an opacity-only settle on .keep-motion elements",
+      "primary_technology": "CSS only (@starting-style transitions, inline SVG noise filter)"
+    },
+    "background_effects": {
+      "type": "noise-field",
+      "description": "Paper-fibre texture on the statement band: an SVG data-URI feTurbulence fractalNoise pattern tinted brown by a colour matrix, laid over paper-2 with multiply blend",
+      "technology": "inline SVG filter (feTurbulence + feColorMatrix) as CSS background-image on ::before",
+      "params": {
+        "color_palette": ["#e9dcc7", "rgb(0.62, 0.52, 0.36) at alpha 0.3"],
+        "speed": "static",
+        "density": "baseFrequency 0.004 0.02, numOctaves 4, seed 4, 400x400 stitched tile",
+        "opacity": "0.5 (--fibre)",
+        "blend_mode": "multiply"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not present",
+      "technology": "none",
+      "params": { "count": "0", "shape": "n/a", "size_range": "n/a", "movement_pattern": "n/a", "color_behavior": "n/a", "interaction": "none", "spawn_area": "n/a" }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not present",
+      "technology": "none",
+      "params": { "renderer": "n/a", "lighting": "n/a", "camera": "n/a", "materials": "n/a", "geometry": "n/a", "post_processing": [], "interaction_model": "n/a" }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not present (the fibre noise is an SVG filter, not a shader)",
+      "technology": "none",
+      "params": { "uniforms": "n/a", "vertex_manipulation": "n/a", "fragment_output": "n/a", "noise_type": "n/a", "distortion": "n/a" }
+    },
+    "scroll_effects": {
+      "parallax": { "enabled": false, "layers": "0", "depth_range": "n/a", "speed_curve": "n/a" },
+      "scroll_triggered_animations": { "enabled": false, "trigger_points": "none", "animation_type": "none (no scroll reveal by design)", "scrub_behavior": "n/a" },
+      "scroll_morphing": { "enabled": false, "description": "Only smooth scroll-behavior and a smooth scrollIntoView back to the order slip when a coffee is picked from the ledger" }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "No split-text effects; the hero text block settles in by element (h1, lead, link) and the order line swaps text instantly as options change",
+      "technology": "CSS @starting-style transitions",
+      "params": {
+        "split_strategy": "by-element (not by char or word)",
+        "animation_per_unit": "opacity 0 to 1, translateY(8px) to 0, 300ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "stagger": "50ms",
+        "effect_style": "quiet settle"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Default cursor; pointer on cells, not-allowed when disabled, progress when busy",
+      "params": { "shape": "system", "size": "system", "blend_mode": "normal", "trail": "none", "interaction_zone": "n/a" }
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "No images on the page",
+      "technology": "none",
+      "params": { "filter_pipeline": "none", "hover_transform": "none", "reveal_animation": "none", "distortion_type": "none" }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "none",
+      "params": { "blur_radius": "0", "transparency": "opaque", "border_treatment": "double ink rules", "shadow_type": "none", "light_source_angle": "n/a" }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "No canvas",
+      "technology": "none",
+      "params": { "draw_method": "n/a", "animation_loop": "n/a", "color_scheme": "n/a", "responsiveness": "n/a", "interaction": "n/a" }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "SVG used only as a static noise texture",
+      "params": { "animation_method": "none", "path_morphing": "none", "stroke_animation": "none", "filter_effects": "feTurbulence fractalNoise + feColorMatrix (static)" }
+    },
+    "composite_notes": "The look rests on print devices, not effects: 4px double ink rules, hairline ledger rows, tinted parchment panels and blackletter type. The only rendered texture is the static SVG paper-fibre band. Motion is one 300ms ease-out settle staggered 50ms across four hero elements, plus 120ms colour-step hover and 0.97 press feedback. Screenshot measurement of the top viewport reads #f0e6d5 because the paper (#f3eada) and slip (#e9dcc7) blend into one cluster; the full-page measurement separates them and matches the CSS tokens."
+  }
+}

@@ -1,4 +1,4 @@
-"""Sound for the NXTLVLSOCIAL.AI Claude plugins reel (from the advisor reel): the voice (assets/audio/vo.wav, -16 LUFS) on top; the bed "Funky Nurykabe
+"""Sound for the NXTLVLSOCIAL.AI Claude designer reel (from the plugins reel): the voice (assets/audio/vo.wav, -16 LUFS) on top; the bed "Funky Nurykabe
 (Spinningmerkaba Mix)" by ccMixter (Jamendo 1468789, CC BY 3.0, credit in the post) sidechained under it; sound effects
 fetched fresh from Openverse for this reel (plan/sfx_library.json, plan/sfx_credits.txt: CC0, plus two CC BY credited
 in the post), peak-normalised per kind. Master: two-pass loudnorm to -14 LUFS, -1.5 dBTP.
@@ -31,7 +31,7 @@ KINDS = {
     "typing": (["typing"], -17, 1.6), "typing_soft": (["typing"], -21, 1.4), "thump": (["impact"], -18, .45),
     # v2 (owner: "better SFX"): Openverse CC0 additions
     "coin": (["coin"], -15, .3), "flip": (["whoosh_deep"], -13, .7), "whoosh_soft": (["whoosh_a"], -18, .5), "scan": (["scan"], -19, 1.0),
-    "shimmer": (["shimmer"], -18, 1.6), "shimmer_soft": (["shimmer"], -22, 1.2), "bass": (["bass"], -11, .4), "revbass": (["revbass"], -22, 1.25),
+    "shimmer": (["shimmer"], -18, 1.6), "shimmer_soft": (["shimmer"], -22, 1.2), "bass": (["bass"], -11, .4), "buzz": (["beep"], -15, .45), "revbass": (["revbass"], -22, 1.25),
 }
 
 

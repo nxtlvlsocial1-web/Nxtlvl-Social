@@ -1,69 +1,77 @@
 {
- "duration": 27.63,
+ "duration": 33.31,
  "takes": [
   {
    "line": "g1",
    "take": 0,
-   "heard": "Same prompt same Claude the only difference five free skills",
+   "heard": "Same prompt same Claude only one has five free skills",
    "errors": 0,
-   "pitch_spread_hz": 110,
-   "dynamics": 0.588
+   "pitch_spread_hz": 115,
+   "dynamics": 0.523
   },
   {
    "line": "g2",
    "take": 0,
-   "heard": "Hallmark designed this one with its anti -slop checks.",
-   "errors": 0,
-   "pitch_spread_hz": 99,
-   "dynamics": 0.579
+   "heard": "Without them, Claude made up a 4 .9 -star rating and a fake review.",
+   "errors": 2,
+   "pitch_spread_hz": 85,
+   "dynamics": 0.529
   },
   {
    "line": "g3",
    "take": 0,
-   "heard": "Animate made it move, using Emil Kowalska's rules.",
-   "errors": 1,
-   "pitch_spread_hz": 119,
-   "dynamics": 0.546
+   "heard": "With Hallmark, it put the order form first and faked nothing.",
+   "errors": 0,
+   "pitch_spread_hz": 125,
+   "dynamics": 0.518
   },
   {
    "line": "g4",
    "take": 0,
-   "heard": "DesignDNA turns any site you love into a style file Claude can reuse.",
-   "errors": 2,
-   "pitch_spread_hz": 116,
-   "dynamics": 0.546
+   "heard": "Animate tuned every press and hover, using Emil Kowalski's rules.",
+   "errors": 0,
+   "pitch_spread_hz": 121,
+   "dynamics": 0.551
   },
   {
    "line": "g5",
    "take": 0,
-   "heard": "Canvas Design from Anthropic made the poster.",
-   "errors": 0,
-   "pitch_spread_hz": 129,
-   "dynamics": 0.532
+   "heard": "Design DNA, turn the page into a style file Claude can reuse.",
+   "errors": 1,
+   "pitch_spread_hz": 97,
+   "dynamics": 0.519
   },
   {
    "line": "g6",
    "take": 0,
-   "heard": "And Hyperframes made this whole video.",
+   "heard": "Canvas Design from Anthropic made the poster.",
    "errors": 0,
-   "pitch_spread_hz": 144,
-   "dynamics": 0.479
+   "pitch_spread_hz": 128,
+   "dynamics": 0.533
   },
   {
    "line": "g7",
    "take": 0,
-   "heard": "Send this to the friend whose AI sites all look the same",
+   "heard": "And Hyperframes made this whole video.",
    "errors": 0,
-   "pitch_spread_hz": 108,
-   "dynamics": 0.526
+   "pitch_spread_hz": 209,
+   "dynamics": 0.478
   },
   {
    "line": "g8",
    "take": 0,
+   "heard": "Send this to the friend whose AI sites all look the same.",
+   "errors": 0,
+   "pitch_spread_hz": 105,
+   "dynamics": 0.527
+  },
+  {
+   "line": "g9",
+   "take": 0,
    "heard": "Comment Design, and I'll send you all five.",
    "errors": 0,
-   "pitch_spread_hz": 139,
-   "dynamics": 0.519
+   "pitch_spread_hz": 140,
+   "dynamics": 0.498
   }
  ]
 }

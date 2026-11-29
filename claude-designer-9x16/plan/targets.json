@@ -1,0 +1,65 @@
+{
+ "t_plain_hero": {
+  "x": 184,
+  "y": 383.15625,
+  "w": 1081.125,
+  "h": 588.75,
+  "W": 2560,
+  "H": 2600,
+  "url": "demo/plain/index.html"
+ },
+ "t_plain_rating": {
+  "x": 1441.125,
+  "y": 1040.96875,
+  "w": 400.6875,
+  "h": 158.375,
+  "W": 2560,
+  "H": 2600,
+  "url": "demo/plain/index.html"
+ },
+ "t_plain_review": {
+  "x": 238,
+  "y": 1039.40625,
+  "w": 418,
+  "h": 34,
+  "W": 2560,
+  "H": 2600,
+  "url": "demo/plain/index.html"
+ },
+ "t_skills_hero": {
+  "x": 128,
+  "y": 1027.03125,
+  "w": 960,
+  "h": 441.5625,
+  "W": 2560,
+  "H": 2600,
+  "url": "demo/skills/index.html"
+ },
+ "t_skills_order": {
+  "x": 1360,
+  "y": 1040.9375,
+  "w": 992,
+  "h": 43.375,
+  "W": 2560,
+  "H": 2600,
+  "url": "demo/skills/index.html"
+ },
+ "t_skills_price": {
+  "x": 2134.40625,
+  "y": 1040.8125,
+  "w": 217.59375,
+  "h": 46,
+  "W": 2560,
+  "H": 2600,
+  "url": "demo/skills/index.html"
+ },
+ "t_skills_button": {
+  "x": 1360,
+  "y": 1040.40625,
+  "w": 992,
+  "h": 104,
+  "W": 2560,
+  "H": 2600,
+  "url": "demo/skills/index.html"
+ }
+}

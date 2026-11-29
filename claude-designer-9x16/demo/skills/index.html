@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick, small-batch coffee by subscription</title>
+<meta name="description" content="Kettlewick roasts coffee a few bags at a time and posts it on your schedule: choose the coffee, how many bags and how often.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: day book (named fingerprint: counter hero, ledger table, statement band, index rows, field close) · genre: editorial · theme: Vellum (deal: manual, 1/3 of vellum, spore, solstice) · job: buy · draw: manual
+ * hero: Counter · nav: edge-aligned, the wordmark and two links, double rule under · footer: mast, the wordmark over the links · imagery: none (brief allows no external images; no library photos, no drawn illustration) · signature: the order written as one ledger line in Grenze Gotisch, rebuilt as you choose · vellum: parchment
+ * axes: light 94 82/blackletter Grenze Gotisch/cool 268 · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, the brief gives only a name and "small-batch"; the hero is the order itself as a sentence, the coffees are named samples, the roast day and price are honest blanks */
+/* Hallmark · motion: the theme keeps still; the brief asked for entrance and feedback, so one hero settle and press/hover feedback only, no scroll reveal */
+
+/* tokens: Vellum (parchment) plus the shared Hallmark scale */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --stagger: 50ms; --dur-settle: 300ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(94% 0.024 82); --color-paper-2: oklch(90% 0.032 80); --color-paper-3: oklch(86% 0.036 78);
+  --color-ink: oklch(23% 0.025 55); --color-ink-2: oklch(31% 0.024 58); --color-muted: oklch(46% 0.024 64);
+  --color-rule: oklch(75% 0.035 72);
+  --color-accent: oklch(43% 0.17 268); --color-accent-deep: oklch(35% 0.15 268); --color-accent-soft: oklch(89% 0.035 268); --color-accent-ink: oklch(95% 0.02 82);
+  --color-focus: oklch(50% 0.18 268); --color-field: var(--color-accent); --color-focus-on-field: oklch(95% 0.02 82);
+  --font-display: "Grenze Gotisch", ui-serif, Georgia, serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Grenze", ui-serif, Georgia, serif;
+  --radius-card: 2px; --radius-pill: 2px; --rule-hair: 1px; --rule-double: 4px; --shadow-card: none;
+  --tracking-display: -0.01em; --display-weight: 600; --fibre: 0.5;
+  --nav-h: 5rem;
+}
+
+/* base: what the Floor already decided */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 0.92; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* page */
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+.nav { border-bottom: var(--rule-double) double var(--color-ink); }
+.nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-h); }
+.wordmark { font: var(--display-weight) var(--text-2xl)/1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
+.nav__links { display: flex; gap: var(--space-lg); }
+.nav__links a, .textlink { font-weight: 600; text-decoration: underline; text-decoration-color: transparent; white-space: nowrap; transition: text-decoration-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.textlink { text-decoration-color: var(--color-rule); }
+
+/* hero: Counter, the order slip is the visual */
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; min-height: calc(100dvh - var(--nav-h)); padding-block: var(--space-2xl); }
+.hero__text { display: grid; gap: var(--space-lg); justify-items: start; }
+.hero__text .textlink { margin-top: var(--space-xs); }
+
+/* the one entrance: a settle on first paint, cheapest tool (@starting-style), visible by default */
+.settle { transition: opacity var(--dur-settle) var(--ease-out), transform var(--dur-settle) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+@starting-style { .settle { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .settle.keep-motion { transition: opacity var(--dur-short) var(--ease-out); transition-delay: 0ms; }
+  @starting-style { .settle.keep-motion { opacity: 0; transform: none; } }
+}
+
+.slip { position: relative; isolation: isolate; display: grid; gap: var(--space-lg); padding: var(--space-xl); background: var(--color-paper-2); border-top: var(--rule-double) double var(--color-ink); border-radius: var(--radius-card); }
+.choice { margin: 0; padding: 0; border: 0; min-width: 0; }
+.choice legend, .slip__label, .ledger th[scope="col"], .terms dt { padding: 0; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.choice legend { margin-bottom: var(--space-xs); }
+.cells { display: grid; gap: var(--rule-hair); padding: var(--rule-hair); background: var(--color-muted); border-radius: var(--radius-card); }
+.cells--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cells--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cells input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.cells label { display: flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: var(--space-xs); background: var(--color-paper); color: var(--color-ink); font-weight: 500; white-space: nowrap; cursor: pointer; user-select: none;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.cells label:active { transform: scale(0.97); }
+.cells input:checked + label { background: var(--color-ink); color: var(--color-paper); }
+.cells input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; position: relative; z-index: var(--z-raised); }
+.cells input:disabled + label { opacity: 0.55; cursor: not-allowed; }
+.slip__pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); }
+.slip__answer { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.order-line { display: block; font: var(--display-weight) var(--text-2xl)/1 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; min-height: 1lh; }
+.terms { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); margin: 0; padding-block: var(--space-sm); border-block: var(--rule-hair) solid var(--color-rule); }
+.terms dd { margin: 0; }
+.fill { padding: 0 0.25em; border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); border-radius: 3px; color: var(--color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.slip__help, .close__help { min-height: 1lh; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* controls, eight states each */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 52px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn--primary { width: 100%; background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--line { min-height: 44px; padding: 0 var(--space-md); }
+.btn--line[aria-pressed="true"] { background: var(--color-paper-3); border-color: var(--color-ink); }
+.btn--onfield { border-color: var(--color-accent-ink); color: var(--color-accent-ink); }
+.btn--onfield:focus-visible, .band--pigment .textlink:focus-visible { outline-color: var(--color-focus-on-field); }
+
+/* hover only where a pointer can hover: one signal per element, a colour step */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+  .btn--line:hover { background: var(--color-paper-2); }
+  .btn--line[aria-pressed="true"]:hover { background: var(--color-paper-3); }
+  .btn--onfield:hover { background: var(--color-accent-deep); }
+  .cells input:not(:checked) + label:hover { background: var(--color-paper-3); }
+  .nav__links a:hover, .textlink:hover, .foot__links a:hover { text-decoration-color: var(--color-accent); color: var(--color-accent); }
+  .band--pigment .textlink:hover { color: var(--color-accent-ink); text-decoration-color: var(--color-accent-ink); }
+}
+
+/* this month's coffees: the day book */
+.coffees { padding-block: var(--section-gap) var(--section-gap-s); }
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
+.head .lead { color: var(--color-ink-2); }
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger thead tr { border-top: var(--rule-double) double var(--color-ink); }
+.ledger th, .ledger td { padding: var(--space-md) var(--space-md) var(--space-md) 0; text-align: left; vertical-align: middle; }
+.ledger th[scope="col"] { white-space: nowrap; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-ink); }
+.ledger tbody tr { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.ledger td:last-child, .ledger th:last-child { padding-right: 0; text-align: right; }
+.ledger .idx { width: 4rem; font: var(--display-weight) var(--text-3xl)/1 var(--font-display); color: var(--color-accent); font-variant-numeric: tabular-nums lining-nums; }
+.ledger th[scope="row"] { font-weight: 600; font-size: var(--text-title); line-height: 1.2; }
+.ledger th[scope="row"] small { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.ledger td { color: var(--color-ink-2); }
+
+/* statement on the fibre band */
+.statement { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.statement__text { max-width: 42ch; font: 400 var(--text-display-s)/1.02 var(--font-outlier); text-wrap: balance; }
+.fibre { position: relative; isolation: isolate; }
+.fibre::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--fibre); mix-blend-mode: multiply; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.02' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.52 0 0 0 0 0.36 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"); }
+
+/* how a subscription runs: rows as an index */
+.how { padding-block: var(--section-gap-l) var(--section-gap); }
+.how__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
+.how h2 { max-width: 10ch; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.rows li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rows h3 { font: var(--display-weight) var(--text-3xl)/0.92 var(--font-display); letter-spacing: var(--tracking-display); }
+.rows p { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; max-width: 40ch; }
+
+/* the close on the pigment field: the order again */
+.band--pigment { padding-block: var(--section-gap-s); background: var(--color-field); color: var(--color-accent-ink); }
+.close__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
+.close__line { max-width: 18ch; font-size: var(--text-display-s); line-height: 1; }
+.close__text { display: grid; gap: var(--space-lg); }
+.close__text p { font-size: var(--text-lead); max-width: 40ch; }
+.close__actions { display: grid; gap: var(--space-md); justify-items: start; }
+.band--pigment .textlink { text-decoration-color: color-mix(in oklch, var(--color-accent-ink) 50%, transparent); }
+.close__help { color: var(--color-accent-ink); }
+
+/* footer: mast */
+.foot { padding-block: var(--space-3xl) var(--space-xl); border-top: var(--rule-double) double var(--color-ink); }
+.foot__mark { font: var(--display-weight) var(--text-section)/0.92 var(--font-display); letter-spacing: var(--tracking-display); }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.foot__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
+.foot__links a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.foot__legal { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* below 60rem everything stacks in reading order */
+@media (max-width: 60rem) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
+  .head, .how__grid, .close__grid { grid-template-columns: minmax(0, 1fr); }
+  .head { gap: var(--space-md); }
+  .how h2 { max-width: 20ch; margin-bottom: var(--space-lg); }
+}
+@media (max-width: 40rem) {
+  .nav__links { gap: var(--space-md); }
+  .slip { padding: var(--space-lg) var(--space-md); }
+  .cells--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slip__pair { grid-template-columns: minmax(0, 1fr); }
+  .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-lg); }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ledger, .ledger tbody, .ledger tr { display: block; }
+  .ledger tbody { border-top: var(--rule-double) double var(--color-ink); }
+  .ledger tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-md); padding-block: var(--space-lg); }
+  .ledger th, .ledger td { display: block; padding: 0; text-align: left; }
+  .ledger .idx { grid-row: span 5; width: auto; font-size: var(--text-2xl); }
+  .ledger td[data-label] { display: flex; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-xs); }
+  .ledger td[data-label]::before { content: attr(data-label); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+  .ledger td:last-child { padding-top: var(--space-md); text-align: left; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="#top" aria-label="Kettlewick, home">Kettlewick</a>
+    <nav class="nav__links" aria-label="Page">
+      <a href="#coffees">Coffees</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title" class="settle keep-motion" style="--i:0">Coffee roasted a few bags at a time.</h1>
+        <p class="lead settle keep-motion" style="--i:1">Choose the coffee, how many bags and how often they come.</p>
+        <a class="textlink settle keep-motion" style="--i:2" href="#coffees">See this month’s coffees</a>
+      </div>
+
+      <form class="slip settle keep-motion" style="--i:3" id="order" data-endpoint="" novalidate aria-label="Your subscription">
+        <fieldset class="choice">
+          <legend>Coffee</legend>
+          <div class="cells cells--4">
+            <input type="radio" name="coffee" id="c-guji" value="Guji" checked><label for="c-guji">Guji</label>
+            <input type="radio" name="coffee" id="c-narino" value="Nariño"><label for="c-narino">Nariño</label>
+            <input type="radio" name="coffee" id="c-kirinyaga" value="Kirinyaga"><label for="c-kirinyaga">Kirinyaga</label>
+            <input type="radio" name="coffee" id="c-mogiana" value="Mogiana"><label for="c-mogiana">Mogiana</label>
+          </div>
+        </fieldset>
+        <div class="slip__pair">
+          <fieldset class="choice">
+            <legend>Bags each time</legend>
+            <div class="cells cells--3">
+              <input type="radio" name="bags" id="b-1" value="1" checked><label for="b-1">1</label>
+              <input type="radio" name="bags" id="b-2" value="2"><label for="b-2">2</label>
+              <input type="radio" name="bags" id="b-3" value="3"><label for="b-3">3</label>
+            </div>
+          </fieldset>
+          <fieldset class="choice">
+            <legend>How often</legend>
+            <div class="cells cells--3">
+              <input type="radio" name="often" id="o-week" value="week"><label for="o-week">Weekly</label>
+              <input type="radio" name="often" id="o-fortnight" value="fortnight" checked><label for="o-fortnight">Fortnightly</label>
+              <input type="radio" name="often" id="o-month" value="month"><label for="o-month">Monthly</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="slip__answer">
+          <label class="slip__label" for="order-line">Your order</label>
+          <output class="order-line" id="order-line" for="c-guji b-1 o-fortnight">One bag of Guji, every fortnight.</output>
+        </div>
+        <dl class="terms">
+          <dt>Price per delivery</dt>
+          <dd><span class="fill" data-fill="price">price to come</span></dd>
+        </dl>
+        <button class="btn btn--primary" type="submit">Start the subscription</button>
+        <p class="slip__help" id="order-help" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="coffees" id="coffees" aria-labelledby="coffees-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="coffees-title">This month’s coffees</h2>
+        <p class="lead">Choose one here and it goes straight into your order.</p>
+      </div>
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Number</span></th>
+            <th scope="col">Coffee</th>
+            <th scope="col">Process</th>
+            <th scope="col">Tastes of</th>
+            <th scope="col">Roast</th>
+            <th scope="col"><span class="visually-hidden">Add to order</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="idx">1</td>
+            <th scope="row">Guji<small>Ethiopia</small></th>
+            <td data-label="Process">Washed</td>
+            <td data-label="Tastes of">Bergamot, peach</td>
+            <td data-label="Roast">Light</td>
+            <td><button class="btn btn--line" type="button" data-pick="c-guji" aria-pressed="true">In your order</button></td>
+          </tr>
+          <tr>
+            <td class="idx">2</td>
+            <th scope="row">Nariño<small>Colombia</small></th>
+            <td data-label="Process">Washed</td>
+            <td data-label="Tastes of">Red apple, panela</td>
+            <td data-label="Roast">Medium</td>
+            <td><button class="btn btn--line" type="button" data-pick="c-narino" aria-pressed="false">Choose Nariño</button></td>
+          </tr>
+          <tr>
+            <td class="idx">3</td>
+            <th scope="row">Kirinyaga<small>Kenya</small></th>
+            <td data-label="Process">Washed</td>
+            <td data-label="Tastes of">Blackcurrant, grapefruit</td>
+            <td data-label="Roast">Light</td>
+            <td><button class="btn btn--line" type="button" data-pick="c-kirinyaga" aria-pressed="false">Choose Kirinyaga</button></td>
+          </tr>
+          <tr>
+            <td class="idx">4</td>
+            <th scope="row">Mogiana<small>Brazil</small></th>
+            <td data-label="Process">Natural</td>
+            <td data-label="Tastes of">Cocoa, hazelnut</td>
+            <td data-label="Roast">Medium</td>
+            <td><button class="btn btn--line" type="button" data-pick="c-mogiana" aria-pressed="false">Choose Mogiana</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="statement fibre" aria-label="Small batches">
+    <div class="container">
+      <p class="statement__text">Small batches mean every roast is watched from first crack to the cooling tray.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="container how__grid">
+      <h2 id="how-title">How a subscription runs</h2>
+      <ol class="rows">
+        <li><h3>Choose</h3><p>Set the coffee, the bags and the rhythm in the order slip.</p></li>
+        <li><h3>Roast</h3><p>Your bags go into the batch roasted on <span class="fill" data-fill="roast-day">roast day to be confirmed</span>.</p></li>
+        <li><h3>Post</h3><p>Bagged, sealed and sent to your door.</p></li>
+        <li><h3>Change</h3><p>Skip a delivery, pause, or switch coffee before the next roast.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band--pigment" aria-labelledby="close-line">
+    <div class="container close__grid">
+      <div class="close__text">
+        <h2 class="close__line" id="close-line">One bag of Guji, every fortnight.</h2>
+        <p>Start it as it stands, or change any part of it first.</p>
+      </div>
+      <div class="close__actions">
+        <button class="btn btn--onfield" type="submit" form="order">Start the subscription</button>
+        <a class="textlink" href="#order">Change the order</a>
+        <p class="close__help" id="close-help" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mark">Kettlewick</p>
+    <div class="foot__row">
+      <nav class="foot__links" aria-label="Footer">
+        <a href="#coffees">This month’s coffees</a>
+        <a href="#how">How it works</a>
+        <a href="#order">Your order</a>
+      </nav>
+      <p class="foot__legal">Kettlewick, small-batch coffee by subscription.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById('order');
+  const line = document.getElementById('order-line');
+  const closeLine = document.getElementById('close-line');
+  const words = { 1: 'One bag', 2: 'Two bags', 3: 'Three bags' };
+  const picks = document.querySelectorAll('[data-pick]');
+
+  // The order line swaps instantly: it changes as fast as the visitor clicks, and the checked cell is already the feedback.
+  const render = () => {
+    const d = new FormData(form);
+    const text = `${words[d.get('bags')]} of ${d.get('coffee')}, every ${d.get('often')}.`;
+    line.textContent = text;
+    closeLine.textContent = text;
+    picks.forEach((b) => {
+      const on = document.getElementById(b.dataset.pick).checked;
+      const name = document.getElementById(b.dataset.pick).value;
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? 'In your order' : `Choose ${name}`;
+    });
+  };
+  form.addEventListener('change', render);
+
+  // Choosing from the table carries the visitor back to the slip (spatial: the choice lands where it is kept).
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  picks.forEach((b) => b.addEventListener('click', () => {
+    const input = document.getElementById(b.dataset.pick);
+    input.checked = true;
+    render();
+    form.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+  }));
+
+  // No checkout is connected yet: say so plainly, never print a success.
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fromClose = e.submitter && e.submitter.closest('.band--pigment');
+    const help = document.getElementById(fromClose ? 'close-help' : 'order-help');
+    document.getElementById(fromClose ? 'order-help' : 'close-help').textContent = '';
+    if (!form.dataset.endpoint) { help.textContent = 'Nothing was sent: checkout is not connected yet.'; return; }
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { help.textContent = r.ok ? 'Your order went through.' : 'That did not go through. Try again in a minute.'; })
+      .catch(() => { help.textContent = 'That did not go through. Try again in a minute.'; });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

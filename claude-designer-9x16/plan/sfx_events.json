@@ -1,0 +1,262 @@
+[
+{
+"type": "click",
+"t": 0.2
+},
+{
+"type": "click",
+"t": 0.32
+},
+{
+"type": "click",
+"t": 0.44
+},
+{
+"type": "click",
+"t": 0.56
+},
+{
+"type": "click",
+"t": 0.68
+},
+{
+"type": "click",
+"t": 0.8
+},
+{
+"type": "click",
+"t": 0.92
+},
+{
+"type": "click",
+"t": 1.04
+},
+{
+"type": "click",
+"t": 1.16
+},
+{
+"type": "click",
+"t": 1.28
+},
+{
+"type": "click",
+"t": 1.4
+},
+{
+"type": "whoosh_big",
+"t": 1.51
+},
+{
+"type": "click",
+"t": 1.52
+},
+{
+"type": "pop",
+"t": 1.71
+},
+{
+"type": "pop",
+"t": 1.81
+},
+{
+"type": "whoosh",
+"t": 4.1
+},
+{
+"type": "buzz",
+"t": 5.77
+},
+{
+"type": "revbass",
+"t": 7.52
+},
+{
+"type": "buzz",
+"t": 8.11
+},
+{
+"type": "whoosh",
+"t": 8.62
+},
+{
+"type": "bass",
+"t": 8.77
+},
+{
+"type": "scan",
+"t": 10.01
+},
+{
+"type": "chime",
+"t": 10.61
+},
+{
+"type": "revbass",
+"t": 11.21
+},
+{
+"type": "upgrade",
+"t": 11.95
+},
+{
+"type": "whoosh",
+"t": 12.31
+},
+{
+"type": "bass",
+"t": 12.46
+},
+{
+"type": "click",
+"t": 12.86
+},
+{
+"type": "click",
+"t": 13.76
+},
+{
+"type": "swish",
+"t": 13.84
+},
+{
+"type": "click",
+"t": 14.66
+},
+{
+"type": "click",
+"t": 15.56
+},
+{
+"type": "revbass",
+"t": 15.65
+},
+{
+"type": "whoosh",
+"t": 16.75
+},
+{
+"type": "bass",
+"t": 16.9
+},
+{
+"type": "pop",
+"t": 17.15
+},
+{
+"type": "pop",
+"t": 17.25
+},
+{
+"type": "pop",
+"t": 17.35
+},
+{
+"type": "pop",
+"t": 17.45
+},
+{
+"type": "pop",
+"t": 17.55
+},
+{
+"type": "shimmer_soft",
+"t": 19.24
+},
+{
+"type": "revbass",
+"t": 20.07
+},
+{
+"type": "whoosh",
+"t": 21.17
+},
+{
+"type": "bass",
+"t": 21.32
+},
+{
+"type": "flip",
+"t": 21.32
+},
+{
+"type": "thump",
+"t": 21.92
+},
+{
+"type": "revbass",
+"t": 23.23
+},
+{
+"type": "whoosh",
+"t": 24.33
+},
+{
+"type": "bass",
+"t": 24.48
+},
+{
+"type": "typing_soft",
+"t": 24.68
+},
+{
+"type": "notify",
+"t": 25.48
+},
+{
+"type": "whoosh",
+"t": 26.88
+},
+{
+"type": "pop",
+"t": 27.23
+},
+{
+"type": "pop",
+"t": 27.33
+},
+{
+"type": "pop",
+"t": 27.43
+},
+{
+"type": "pop",
+"t": 27.53
+},
+{
+"type": "whoosh",
+"t": 30.54
+},
+{
+"type": "click",
+"t": 31.06
+},
+{
+"type": "click",
+"t": 31.11
+},
+{
+"type": "click",
+"t": 31.16
+},
+{
+"type": "click",
+"t": 31.21
+},
+{
+"type": "click",
+"t": 31.26
+},
+{
+"type": "click",
+"t": 31.31
+},
+{
+"type": "impact_soft",
+"t": 31.66
+},
+{
+"type": "shimmer_soft",
+"t": 31.71
+}
+]

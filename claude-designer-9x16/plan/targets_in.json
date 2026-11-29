@@ -1,0 +1,9 @@
+[
+ {"id": "t_plain_hero", "url": "demo/plain/index.html", "find": "Roasted on"},
+ {"id": "t_plain_rating", "url": "demo/plain/index.html", "find": "2,300\\+ subscribers"},
+ {"id": "t_plain_review", "url": "demo/plain/index.html", "find": "Maya R\\."},
+ {"id": "t_skills_hero", "url": "demo/skills/index.html", "find": "a few bags"},
+ {"id": "t_skills_order", "url": "demo/skills/index.html", "find": "Your order"},
+ {"id": "t_skills_price", "url": "demo/skills/index.html", "find": "price to come"},
+ {"id": "t_skills_button", "url": "demo/skills/index.html", "find": "Start the subscription"}
+]

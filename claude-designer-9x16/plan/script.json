@@ -2,56 +2,63 @@
  {
   "id": "g1",
   "beat": "hook 70 (before/after)",
-  "text": "Same prompt. Same Claude. The only difference? Five free skills.",
+  "text": "Same prompt. Same Claude. Only one has five free skills.",
   "ex": 0.7,
   "at": null
  },
  {
   "id": "g2",
-  "beat": "first peak",
-  "text": "Hallmark designed this one, with its anti-slop checks.",
+  "beat": "first peak (the contrast)",
+  "text": "Without them, Claude made up a 4.9 star rating, and a fake review.",
   "ex": 0.7,
   "at": null,
-  "say": "Hallmark designed this one, with its anti-slop checks."
+  "say": "Without them, Claude made up a four point nine star rating, and a fake review."
  },
  {
   "id": "g3",
-  "beat": "release",
-  "text": "Animate made it move, using Emil Kowalski's rules.",
+  "beat": "peak",
+  "text": "With Hallmark, it put the order form first, and faked nothing.",
   "ex": 0.7,
   "at": null
  },
  {
   "id": "g4",
-  "beat": "peak",
-  "text": "Design DNA turns any site you love into a style file Claude can reuse.",
+  "beat": "release",
+  "text": "Animate tuned every press and hover, using Emil Kowalski's rules.",
   "ex": 0.7,
-  "at": null,
-  "say": "Design D N A turns any site you love into a style file Claude can reuse."
+  "at": null
  },
  {
   "id": "g5",
+  "beat": "peak",
+  "text": "Design DNA turned the page into a style file Claude can reuse.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Design D N A turned the page into a style file Claude can reuse."
+ },
+ {
+  "id": "g6",
   "beat": "release",
   "text": "Canvas Design, from Anthropic, made the poster.",
   "ex": 0.7,
   "at": null
  },
  {
-  "id": "g6",
+  "id": "g7",
   "beat": "twist",
   "text": "And HyperFrames made this whole video.",
   "ex": 0.7,
   "at": null
  },
  {
-  "id": "g7",
+  "id": "g8",
   "beat": "share trigger",
   "text": "Send this to the friend whose AI sites all look the same.",
   "ex": 0.7,
   "at": null
  },
  {
-  "id": "g8",
+  "id": "g9",
   "beat": "CTA",
   "text": "Comment DESIGN, and I'll send you all five.",
   "ex": 0.7,

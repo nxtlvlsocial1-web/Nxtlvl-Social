@@ -1,0 +1,272 @@
+[
+{
+"t": 0.2,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 0.32,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 0.44,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 0.56,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 0.68,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 0.8,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 0.92,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 1.04,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 1.28,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 1.51,
+"kind": "whoosh_big",
+"file": "whoosh_big_whoosh_deep.wav"
+},
+{
+"t": 1.52,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 1.71,
+"kind": "pop",
+"file": "pop_pop.wav"
+},
+{
+"t": 4.1,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 5.77,
+"kind": "buzz",
+"file": "buzz_beep.wav"
+},
+{
+"t": 7.52,
+"kind": "revbass",
+"file": "revbass_revbass.wav"
+},
+{
+"t": 8.11,
+"kind": "buzz",
+"file": "buzz_beep.wav"
+},
+{
+"t": 8.62,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 8.77,
+"kind": "bass",
+"file": "bass_bass.wav"
+},
+{
+"t": 10.01,
+"kind": "scan",
+"file": "scan_scan.wav"
+},
+{
+"t": 10.61,
+"kind": "chime",
+"file": "chime_chime.wav"
+},
+{
+"t": 11.21,
+"kind": "revbass",
+"file": "revbass_revbass.wav"
+},
+{
+"t": 11.95,
+"kind": "upgrade",
+"file": "upgrade_upgrade.wav"
+},
+{
+"t": 12.31,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 12.46,
+"kind": "bass",
+"file": "bass_bass.wav"
+},
+{
+"t": 12.86,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 13.76,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 13.84,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 14.66,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 15.56,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 15.65,
+"kind": "revbass",
+"file": "revbass_revbass.wav"
+},
+{
+"t": 16.75,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 16.9,
+"kind": "bass",
+"file": "bass_bass.wav"
+},
+{
+"t": 17.15,
+"kind": "pop",
+"file": "pop_pop.wav"
+},
+{
+"t": 17.35,
+"kind": "pop",
+"file": "pop_pop.wav"
+},
+{
+"t": 17.55,
+"kind": "pop",
+"file": "pop_pop.wav"
+},
+{
+"t": 19.24,
+"kind": "shimmer_soft",
+"file": "shimmer_soft_shimmer.wav"
+},
+{
+"t": 20.07,
+"kind": "revbass",
+"file": "revbass_revbass.wav"
+},
+{
+"t": 21.17,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 21.32,
+"kind": "bass",
+"file": "bass_bass.wav"
+},
+{
+"t": 21.32,
+"kind": "flip",
+"file": "flip_whoosh_deep.wav"
+},
+{
+"t": 21.92,
+"kind": "thump",
+"file": "thump_impact.wav"
+},
+{
+"t": 23.23,
+"kind": "revbass",
+"file": "revbass_revbass.wav"
+},
+{
+"t": 24.33,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 24.48,
+"kind": "bass",
+"file": "bass_bass.wav"
+},
+{
+"t": 24.68,
+"kind": "typing_soft",
+"file": "typing_soft_typing.wav"
+},
+{
+"t": 25.48,
+"kind": "notify",
+"file": "notify_notify.wav"
+},
+{
+"t": 26.88,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 27.23,
+"kind": "pop",
+"file": "pop_pop.wav"
+},
+{
+"t": 27.43,
+"kind": "pop",
+"file": "pop_pop.wav"
+},
+{
+"t": 30.54,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 31.06,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 31.21,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 31.66,
+"kind": "impact_soft",
+"file": "impact_soft_impact.wav"
+},
+{
+"t": 31.71,
+"kind": "shimmer_soft",
+"file": "shimmer_soft_shimmer.wav"
+}
+]
