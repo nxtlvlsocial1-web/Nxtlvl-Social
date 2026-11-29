@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Ely Tarot Christmas reading 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js",
+          "three/addons/": "./assets/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+@font-face { font-family: "Cinzel"; font-weight: 400 900; src: url("assets/fonts/Cinzel.ttf"); }
+@font-face { font-family: "Playfair"; font-style: italic; font-weight: 400 900; src: url("assets/fonts/PlayfairItalic.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url("assets/fonts/Inter.ttf"); }
+/* Ely Tarot: site theme #13072E, logo gradient gold -> rose -> violet */
+:root { --night: #13072e; --gold: #f5c35a; --rose: #f06bb4; --violet: #a678f0; --cream: #fff4e6; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Inter"; color: var(--cream); background: var(--night); }
+.full { position: absolute; inset: 0; }
+.abs { position: absolute; }
+#gl { width: 1080px; height: 1920px; display: block; }
+#vignette { background: radial-gradient(115% 75% at 50% 48%, rgba(0,0,0,0) 55%, rgba(8,2,22,.6) 100%); }
+#grain { opacity: .05; mix-blend-mode: overlay; }
+#topShade { background: linear-gradient(180deg, rgba(10,3,26,.55) 0%, rgba(10,3,26,0) 34%); }
+
+.hl { position: absolute; left: 60px; width: 960px; text-align: center; white-space: nowrap; }
+.shadow { text-shadow: 0 6px 30px rgba(10,2,30,.7), 0 2px 6px rgba(10,2,30,.5); }
+.cz { font-family: "Cinzel"; font-weight: 700; }
+.goldtx { background: linear-gradient(180deg, #fff6d6 0%, #ffd77a 45%, #f0a83a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none !important; filter: drop-shadow(0 3px 2px rgba(20,5,40,.85)) drop-shadow(0 0 22px rgba(245,170,60,.55)); }
+.it { font-family: "Playfair"; font-style: italic; font-weight: 700; }
+.line { display: block; }
+
+.cap { position: absolute; left: 70px; width: 940px; top: 1340px; text-align: center; opacity: 0; }
+.cap span { display: inline-block; padding: 14px 30px 12px; border-radius: 22px; background: rgba(19,7,46,.78); border: 1px solid rgba(245,195,90,.25);
+  font: 700 44px/1.3 "Inter"; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.cap em { font-style: normal; color: var(--gold); }
+
+/* number badges that follow the 3D cards (positioned by elyscene.js) */
+.num { position: absolute; left: -999px; top: -999px; width: 0; height: 0; }
+.num b { position: absolute; left: -48px; top: 0; width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0;
+  background: radial-gradient(circle at 35% 30%, #fff3c8, #f5c35a 55%, #c98a22); color: var(--night); font: 700 54px/1 "Cinzel"; box-shadow: 0 0 30px rgba(245,195,90,.7); }
+
+.tag { display: inline-block; margin-top: 18px; padding: 10px 26px 9px; border-radius: 999px; background: rgba(19,7,46,.7); border: 1px solid rgba(245,195,90,.5);
+  font: 600 34px/1 "Inter"; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; }
+
+#logoWrap { left: 460px; top: 255px; width: 160px; height: 160px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle, #fffaf0 0%, #fff1dc 62%, #f6dcae 100%); box-shadow: 0 0 0 4px rgba(245,195,90,.7), 0 0 50px rgba(245,195,90,.55); }
+#logo { width: 138px; height: 138px; }
+#ctaName { top: 428px; font-size: 66px; letter-spacing: .14em; }
+#ctaLine { top: 1060px; font-size: 54px; color: #fff; }
+#btn { left: 170px; top: 1150px; width: 740px; height: 132px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #ffe39a 0%, #f5c35a 40%, #e08a2a 100%); color: var(--night); font: 800 66px/1 "Inter"; letter-spacing: -.01em;
+  box-shadow: 0 0 0 4px rgba(255,240,200,.25), 0 24px 60px rgba(245,170,60,.45), inset 0 3px 0 rgba(255,255,255,.6); }
+#bio { left: 60px; width: 960px; top: 1330px; text-align: center; font: 700 42px/1.2 "Inter"; color: #fff; opacity: 0; }
+#bio svg { width: 34px; height: 34px; vertical-align: -5px; margin-left: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1080" data-height="1920">
+
+      <div id="world" class="clip full" data-start="0" data-duration="27" data-track-index="0">
+        <canvas id="gl" width="1080" height="1920"></canvas>
+      </div>
+      <div id="topShade" class="clip full" data-start="0" data-duration="27" data-track-index="1"></div>
+
+      <!-- number badges under the cards -->
+      <div id="nums" class="clip full" data-start="2.4" data-duration="3.6" data-track-index="2" data-layout-ignore>
+        <div class="num" data-card="0"><b id="n1">1</b></div>
+        <div class="num" data-card="1"><b id="n2">2</b></div>
+        <div class="num" data-card="2"><b id="n3">3</b></div>
+      </div>
+
+      <!-- hook 0 - 2.5 (on screen from frame 0) -->
+      <div id="s1" class="clip full" data-start="0" data-duration="2.55" data-track-index="3">
+        <div id="h1" class="hl shadow" style="top:290px">
+          <span class="line it" id="h1a" style="font-size:70px">Your Christmas</span>
+          <span class="line cz goldtx" id="h1b" style="font-size:132px; line-height:1.05">TAROT</span>
+          <span class="line cz goldtx" id="h1c" style="font-size:96px; line-height:1.05">MESSAGE</span>
+          <span class="line it" id="h1d" style="font-size:58px; margin-top:6px">is here</span>
+        </div>
+      </div>
+      <!-- pick a card 2.5 - 5.8 -->
+      <div id="s2" class="clip full" data-start="2.45" data-duration="3.4" data-track-index="3">
+        <div id="h2" class="hl shadow" style="top:300px">
+          <span class="line cz goldtx" id="h2a" style="font-size:120px">PICK A CARD</span>
+          <span class="line it" id="h2b" style="font-size:64px; margin-top:10px">1, 2 or 3?</span>
+          <span class="line" id="h2c" style="margin-top:22px"><span class="tag">Comment your number</span></span>
+        </div>
+      </div>
+      <!-- card reveals -->
+      <div id="s3" class="clip full" data-start="5.75" data-duration="4.3" data-track-index="3">
+        <div id="r1" class="hl shadow" style="top:290px">
+          <span class="line it" style="font-size:52px">Card 1</span>
+          <span class="line cz goldtx" id="r1t" style="font-size:118px">THE STAR</span>
+          <span class="line"><span class="tag" id="r1g">Hope · Wishes</span></span>
+        </div>
+      </div>
+      <div id="s4" class="clip full" data-start="10.05" data-duration="4.4" data-track-index="3">
+        <div id="r2" class="hl shadow" style="top:290px">
+          <span class="line it" style="font-size:52px">Card 2</span>
+          <span class="line cz goldtx" id="r2t" style="font-size:118px">THE SUN</span>
+          <span class="line"><span class="tag" id="r2g">Joy · Home</span></span>
+        </div>
+      </div>
+      <div id="s5" class="clip full" data-start="14.45" data-duration="5.5" data-track-index="3">
+        <div id="r3" class="hl shadow" style="top:290px">
+          <span class="line it" style="font-size:52px">Card 3</span>
+          <span class="line cz goldtx" id="r3t" style="font-size:84px; line-height:1.1">WHEEL OF</span>
+          <span class="line cz goldtx" id="r3u" style="font-size:84px; line-height:1.1">FORTUNE</span>
+          <span class="line"><span class="tag" id="r3g">Luck · Change</span></span>
+        </div>
+      </div>
+      <!-- CTA 19.9 - 27 -->
+      <div id="s6" class="clip full" data-start="19.9" data-duration="7.1" data-track-index="4">
+        <div id="logoWrap" class="abs"><img id="logo" src="assets/img/logo.png" alt="Ely Tarot logo" /></div>
+        <div id="ctaName" class="hl shadow cz goldtx">ELY TAROT</div>
+        <div id="ctaLine" class="hl shadow it">Get your full Christmas reading</div>
+        <div id="btn" class="abs">elytarot.com</div>
+        <div id="bio" class="abs">Link in bio<svg viewBox="0 0 40 40"><path d="M20 6v26M8 21l12 12 12-12" stroke="#f5c35a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div id="caps" class="clip full" data-start="0" data-duration="27" data-track-index="6">
+        <div class="cap" data-t="0.20,2.36"><span>Your Christmas tarot message is here.</span></div>
+        <div class="cap" data-t="2.53,4.50"><span>Pick a card. <em>One, two, or three.</em></span></div>
+        <div class="cap" data-t="5.80,7.22"><span>Card one. <em>The Star.</em></span></div>
+        <div class="cap" data-t="7.30,9.60"><span>A quiet wish is finally being answered.</span></div>
+        <div class="cap" data-t="10.09,11.49"><span>Card two. <em>The Sun.</em></span></div>
+        <div class="cap" data-t="11.57,14.00"><span>Joy and warmth are coming home this Christmas.</span></div>
+        <div class="cap" data-t="14.48,16.48"><span>Card three. <em>The Wheel of Fortune.</em></span></div>
+        <div class="cap" data-t="16.57,19.78"><span>Luck is turning your way, so say yes to the unexpected.</span></div>
+        <div class="cap" data-t="20.32,23.80"><span>Want your full Christmas reading? Visit <em>elytarot.com</em></span></div>
+      </div>
+
+      <svg id="grain" class="clip full" data-start="0" data-duration="27" data-track-index="7" viewBox="0 0 1080 1920">
+        <filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="1080" height="1920" filter="url(#nz)"/>
+      </svg>
+      <div id="vignette" class="clip full" data-start="0" data-duration="27" data-track-index="8"></div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="27" data-track-index="9" data-volume="1"></audio>
+    </div>
+
+    <script type="module" src="elyscene.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      const capEls = Array.from(document.querySelectorAll(".cap"));
+      capEls.forEach((c, i) => {
+        const [a, b] = c.dataset.t.split(",").map(Number);
+        const next = capEls[i + 1] ? Number(capEls[i + 1].dataset.t.split(",")[0]) : 99;
+        tl.fromTo(c, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.2, ease: E }, a - 0.05);
+        tl.to(c, { opacity: 0, duration: 0.12, ease: "power1.in" }, Math.min(b + 0.05, next - 0.2));
+      });
+
+      // hook (headline already on screen at frame 0)
+      tl.fromTo("#h1b", { scale: 1.1 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0);
+      tl.fromTo(["#h1a", "#h1d"], { y: 10 }, { y: 0, duration: 0.8, ease: E }, 0);
+      tl.to("#h1", { opacity: 0, y: -24, duration: 0.25, ease: "power2.in" }, 2.3);
+
+      // pick a card
+      tl.fromTo("#h2a", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 2.5);
+      tl.fromTo("#h2b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 3.2);
+      tl.fromTo("#h2c", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 4.2);
+      tl.fromTo("#h2c", { scale: 1 }, { scale: 1.06, duration: 0.3, ease: "sine.inOut", repeat: 3, yoyo: true, immediateRender: false }, 4.55);
+      tl.to("#h2", { opacity: 0, y: -24, duration: 0.25 }, 5.55);
+      [["#n1", 3.34], ["#n2", 3.6], ["#n3", 4.03]].forEach(([s, t]) => {
+        tl.fromTo(s, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, t - 0.05);
+      });
+      tl.to(["#n1", "#n2", "#n3"], { opacity: 0, scale: 0.6, duration: 0.25 }, 5.6);
+
+      // reveals
+      const reveal = (root, tSel, extra, tagSel, t0, out) => {
+        tl.fromTo(root + " .it", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, t0 - 0.6);
+        tl.fromTo([tSel, ...extra], { opacity: 0, scale: 0.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)", stagger: 0.08 }, t0 + 0.1);
+        tl.fromTo(tagSel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, t0 + 0.6);
+        tl.to(root, { opacity: 0, y: -20, duration: 0.25 }, out);
+      };
+      reveal("#r1", "#r1t", [], "#r1g", 6.45, 9.75);
+      reveal("#r2", "#r2t", [], "#r2g", 10.8, 14.15);
+      reveal("#r3", "#r3t", ["#r3u"], "#r3g", 15.05, 19.7);
+
+      // CTA
+      tl.fromTo("#logoWrap", { opacity: 0, scale: 0.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }, 20.4);
+      tl.fromTo("#logoWrap", { boxShadow: "0 0 0 4px rgba(245,195,90,.7), 0 0 30px rgba(245,195,90,.35)" }, { boxShadow: "0 0 0 4px rgba(245,195,90,.9), 0 0 70px rgba(245,195,90,.8)", duration: 0.9, ease: "sine.inOut", repeat: 5, yoyo: true, immediateRender: false }, 21.0);
+      tl.fromTo("#ctaName", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 20.65);
+      tl.fromTo("#ctaLine", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 21.0);
+      tl.fromTo("#btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 22.1);
+      tl.fromTo("#btn", { scale: 1 }, { scale: 1.06, duration: 0.45, ease: "sine.inOut", repeat: 8, yoyo: true, immediateRender: false }, 22.6);
+      tl.fromTo("#bio", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 23.95);
+      tl.fromTo("#bio svg", { y: 0 }, { y: 9, duration: 0.4, ease: "sine.inOut", repeat: 6, yoyo: true }, 24.3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
