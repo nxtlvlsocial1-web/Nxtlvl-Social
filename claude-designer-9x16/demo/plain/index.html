@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kettlewick | Small-Batch Coffee Subscription</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f1e8;
+    --paper: #fffaf3;
+    --espresso: #2b1d14;
+    --roast: #5a3a26;
+    --caramel: #c8834a;
+    --sage: #7d8b6a;
+    --muted: #7a6a5d;
+    --line: #e6dccd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--espresso);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+  /* Nav */
+  nav { padding: 24px 0; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; }
+  .logo svg { width: 30px; height: 30px; }
+  .nav-links { display: flex; gap: 32px; font-size: 15px; color: var(--roast); }
+  .nav-links a:hover { color: var(--caramel); }
+  .btn {
+    display: inline-block; padding: 14px 28px; border-radius: 999px;
+    font-weight: 600; font-size: 15px; transition: transform .15s, background .15s;
+  }
+  .btn-primary { background: var(--espresso); color: var(--paper); }
+  .btn-primary:hover { background: var(--roast); transform: translateY(-1px); }
+  .btn-ghost { border: 1.5px solid var(--espresso); }
+  .btn-ghost:hover { background: var(--espresso); color: var(--paper); }
+  .btn-sm { padding: 10px 20px; font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: 64px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; color: var(--caramel); margin-bottom: 18px; }
+  .hero h1 { font-size: 64px; font-weight: 600; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--roast); }
+  .hero p { font-size: 19px; color: var(--muted); max-width: 500px; margin-bottom: 36px; }
+  .hero-ctas { display: flex; gap: 14px; align-items: center; }
+  .hero-note { margin-top: 22px; font-size: 14px; color: var(--muted); }
+  .hero-art {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 28px;
+    background: radial-gradient(circle at 30% 25%, #e9c9a3 0%, #c8834a 45%, #5a3a26 100%);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .hero-art svg { width: 72%; height: auto; }
+  .badge {
+    position: absolute; bottom: 24px; left: 24px; background: var(--paper);
+    padding: 14px 18px; border-radius: 16px; font-size: 14px; box-shadow: 0 10px 30px rgba(43,29,20,.18);
+  }
+  .badge strong { display: block; font-family: 'Fraunces', serif; font-size: 18px; }
+
+  /* Strip */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; background: var(--paper); }
+  .strip .wrap { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+  .strip span::before { content: "\2022"; color: var(--caramel); margin-right: 10px; }
+
+  section { padding: 104px 0; }
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+  .section-head h2 { font-size: 44px; font-weight: 600; margin-bottom: 16px; }
+  .section-head p { color: var(--muted); font-size: 17px; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 36px 32px; }
+  .step-num { font-family: 'Fraunces', serif; font-size: 15px; color: var(--caramel); font-weight: 700; margin-bottom: 20px; }
+  .step h3 { font-size: 24px; margin-bottom: 10px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* This month */
+  .featured { background: var(--espresso); color: var(--paper); }
+  .featured .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .bag {
+    aspect-ratio: 4 / 5; border-radius: 24px; background: #3a2819;
+    display: grid; place-items: center;
+  }
+  .bag svg { width: 60%; }
+  .featured .eyebrow { color: #e0a874; }
+  .featured h2 { font-size: 48px; font-weight: 600; margin-bottom: 8px; }
+  .origin { color: #cbb9a6; margin-bottom: 28px; }
+  .featured p.desc { color: #e4d6c6; font-size: 17px; margin-bottom: 32px; }
+  .notes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .notes span { border: 1px solid #6b5140; border-radius: 999px; padding: 6px 16px; font-size: 14px; color: #f0e2d2; }
+  .specs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #4a3527; padding-top: 24px; }
+  .specs div small { display: block; color: #a8927e; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+  .specs div strong { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; }
+
+  /* Plans */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
+  .plan { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 40px 34px; display: flex; flex-direction: column; }
+  .plan.popular { border: 2px solid var(--caramel); position: relative; box-shadow: 0 20px 50px rgba(90,58,38,.12); }
+  .plan.popular::before {
+    content: "Most popular"; position: absolute; top: -13px; left: 34px; background: var(--caramel);
+    color: var(--paper); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+  }
+  .plan h3 { font-size: 26px; margin-bottom: 6px; }
+  .plan .sub { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+  .price { font-family: 'Fraunces', serif; font-size: 48px; font-weight: 700; }
+  .price small { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .plan ul { list-style: none; margin: 26px 0 34px; flex: 1; }
+  .plan li { padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .plan li::before { content: "\2713"; color: var(--sage); font-weight: 700; margin-right: 10px; }
+  .plan .btn { text-align: center; }
+
+  /* Testimonials */
+  .quotes { background: var(--paper); }
+  .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  blockquote { border-left: 3px solid var(--caramel); padding: 4px 0 4px 24px; }
+  blockquote p { font-family: 'Fraunces', serif; font-size: 20px; line-height: 1.45; margin-bottom: 16px; }
+  blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: "+"; font-size: 22px; color: var(--caramel); line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin-top: 12px; color: var(--muted); }
+
+  /* CTA */
+  .cta { padding: 0 0 104px; }
+  .cta-box {
+    background: var(--caramel); color: var(--paper); border-radius: 28px; padding: 72px;
+    display: flex; justify-content: space-between; align-items: center; gap: 40px;
+  }
+  .cta-box h2 { font-size: 40px; font-weight: 600; max-width: 520px; }
+  .cta-form { display: flex; gap: 10px; }
+  .cta-form input {
+    padding: 14px 20px; border-radius: 999px; border: none; font: inherit; font-size: 15px; width: 280px;
+  }
+  .cta-form button { border: none; cursor: pointer; font-family: inherit; }
+  .cta-msg { margin-top: 10px; font-size: 14px; min-height: 20px; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; }
+  footer .links { display: flex; gap: 24px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <ellipse cx="16" cy="16" rx="10" ry="14" fill="#5a3a26" transform="rotate(-25 16 16)"/>
+        <path d="M11 6 C 17 12, 15 20, 21 26" stroke="#f7f1e8" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>
+      Kettlewick
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#coffee">This month</a>
+      <a href="#plans">Plans</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#plans" class="btn btn-primary btn-sm">Start subscription</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Small-batch coffee subscription</div>
+      <h1>Roasted on Monday.<br>In your cup by <em>Thursday.</em></h1>
+      <p>Kettlewick sources single-origin beans from small farms, roasts them in 12-pound batches, and ships them to your door while they're still at their peak.</p>
+      <div class="hero-ctas">
+        <a href="#plans" class="btn btn-primary">Choose your plan</a>
+        <a href="#coffee" class="btn btn-ghost">See this month's roast</a>
+      </div>
+      <div class="hero-note">Free shipping. Skip, pause or cancel anytime.</div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <ellipse cx="100" cy="168" rx="70" ry="10" fill="rgba(43,29,20,.35)"/>
+        <path d="M40 80 h110 v50 a45 45 0 0 1 -45 45 h-20 a45 45 0 0 1 -45 -45 z" fill="#fffaf3"/>
+        <path d="M150 92 h10 a18 18 0 0 1 0 36 h-12" stroke="#fffaf3" stroke-width="9" fill="none"/>
+        <ellipse cx="95" cy="80" rx="55" ry="10" fill="#3a2819"/>
+        <path d="M78 58 c-8 -12 8 -18 0 -32" stroke="#fffaf3" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"/>
+        <path d="M98 54 c-8 -12 8 -18 0 -32" stroke="#fffaf3" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+        <path d="M118 58 c-8 -12 8 -18 0 -32" stroke="#fffaf3" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"/>
+      </svg>
+      <div class="badge"><strong>4.9 / 5</strong>from 2,300+ subscribers</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Direct-trade sourcing</span>
+    <span>Roasted to order</span>
+    <span>Compostable packaging</span>
+    <span>Whole bean or ground</span>
+    <span>Ships within 48 hours</span>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Great coffee, without the guesswork</h2>
+      <p>Tell us how you brew and what you like. We'll handle the rest, one fresh bag at a time.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Take the taste quiz</h3>
+        <p>Two minutes on your brew method and flavor preferences: bright and fruity, rich and chocolatey, or somewhere between.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>We roast your batch</h3>
+        <p>Every order is roasted in small batches the week it ships, so nothing sits on a warehouse shelf.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Brew, sip, repeat</h3>
+        <p>Fresh bags arrive on your schedule with tasting notes and brew tips. Rate each one and we'll refine your picks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coffee" class="featured">
+  <div class="wrap">
+    <div class="bag">
+      <svg viewBox="0 0 160 200" aria-hidden="true">
+        <path d="M30 30 h100 l8 160 h-116 z" fill="#c8834a"/>
+        <rect x="30" y="20" width="100" height="16" rx="3" fill="#a96a36"/>
+        <rect x="46" y="78" width="68" height="80" rx="6" fill="#fffaf3"/>
+        <text x="80" y="104" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-weight="700" fill="#2b1d14">KETTLEWICK</text>
+        <line x1="56" y1="114" x2="104" y2="114" stroke="#c8834a" stroke-width="1.5"/>
+        <text x="80" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5a3a26">HUILA, COLOMBIA</text>
+        <text x="80" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" fill="#7a6a5d">Medium roast</text>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">This month's roast</div>
+      <h2>Finca El Mirador</h2>
+      <div class="origin">Huila, Colombia &middot; Washed Caturra &middot; 1,750 m</div>
+      <p class="desc">Grown by the Ortiz family on a hillside farm in southern Huila. Sweet and balanced, with a juicy acidity that holds up beautifully as pour-over or espresso.</p>
+      <div class="notes">
+        <span>Red apple</span><span>Panela</span><span>Milk chocolate</span><span>Orange zest</span>
+      </div>
+      <div class="specs">
+        <div><small>Roast</small><strong>Medium</strong></div>
+        <div><small>Batch</small><strong>#214</strong></div>
+        <div><small>Best for</small><strong>Pour-over</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pick your pace</h2>
+      <p>Every plan includes free shipping and fresh-roasted beans. Change or cancel whenever you like.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>The Taster</h3>
+        <div class="sub">For the occasional brewer</div>
+        <div class="price">$16 <small>/ bag, monthly</small></div>
+        <ul>
+          <li>One 12 oz bag per month</li>
+          <li>Rotating single origin</li>
+          <li>Tasting notes card</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Start with Taster</a>
+      </div>
+      <div class="plan popular">
+        <h3>The Regular</h3>
+        <div class="sub">For the daily cup</div>
+        <div class="price">$15 <small>/ bag, every 2 weeks</small></div>
+        <ul>
+          <li>One 12 oz bag every two weeks</li>
+          <li>Personalized to your taste quiz</li>
+          <li>Early access to micro-lots</li>
+          <li>10% off brewing gear</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Start with Regular</a>
+      </div>
+      <div class="plan">
+        <h3>The Household</h3>
+        <div class="sub">For shared kitchens and offices</div>
+        <div class="price">$28 <small>/ 2 bags, every 2 weeks</small></div>
+        <ul>
+          <li>Two 12 oz bags every two weeks</li>
+          <li>Mix two different origins</li>
+          <li>Early access to micro-lots</li>
+          <li>15% off brewing gear</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Start with Household</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From our subscribers</h2>
+    </div>
+    <div class="quote-grid">
+      <blockquote>
+        <p>"I didn't know coffee could taste like this at home. The roast date on every bag says it all."</p>
+        <cite>Maya R., subscriber since 2023</cite>
+      </blockquote>
+      <blockquote>
+        <p>"The quiz nailed it. Every bag has been something I'd happily buy again."</p>
+        <cite>Daniel K., Regular plan</cite>
+      </blockquote>
+      <blockquote>
+        <p>"Pausing for vacation took ten seconds. That's how a subscription should work."</p>
+        <cite>Priya S., Household plan</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How fresh is the coffee?</summary>
+        <p>We roast every Monday and ship within 48 hours. Each bag is stamped with its roast date, and most arrive within 3 to 5 days of roasting.</p>
+      </details>
+      <details>
+        <summary>Can I get ground coffee?</summary>
+        <p>Yes. Choose whole bean or pick a grind for espresso, drip, pour-over, French press or cold brew when you sign up, and change it anytime.</p>
+      </details>
+      <details>
+        <summary>How do I skip or cancel?</summary>
+        <p>From your account page, in one click. No phone calls, no fees, no questions.</p>
+      </details>
+      <details>
+        <summary>Where do you ship?</summary>
+        <p>Anywhere in the continental US, with free standard shipping on every subscription order.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Get 50% off your first bag.</h2>
+      <div>
+        <form class="cta-form" id="signup">
+          <input type="email" placeholder="you@example.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary">Claim offer</button>
+        </form>
+        <div class="cta-msg" id="cta-msg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 Kettlewick Coffee Co. Roasted in small batches.</div>
+    <div class="links">
+      <a href="#">Shipping</a>
+      <a href="#">Wholesale</a>
+      <a href="#">Contact</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('signup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('cta-msg').textContent = "You're in. Check your inbox for your code.";
+    this.reset();
+  });
+</script>
+</body>
+</html>
