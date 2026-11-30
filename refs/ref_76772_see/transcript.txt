@@ -1,0 +1,17 @@
+  0.0-  5.6 Five GitHub repos that turn Claude code into a full video editor, and the last one has
+  5.6-  8.0 almost 93,000 stars.
+  8.3- 11.6 First is Animate, with 2,300 stars.
+ 11.8- 17.2 Type slash animate with your idea, and it animates it in code, in seven styles like
+ 17.2- 19.8 cut paper, pixel art, and math explainers.
+ 20.1- 23.8 Second is Open Motion, with 17,000 stars.
+ 23.9- 29.1 Give it any video, and it copies the shots, transitions, and pacing, then rebuilds
+ 29.1- 31.2 it with your logo, colors, and fonts.
+ 31.5- 34.9 Third is Video Use, with 31,000 stars.
+ 35.1- 40.3 It edits your real footage by reading the transcript, so it cuts the ums and bad takes
+ 40.3- 41.5 right between your words.
+ 41.8- 47.1 Fourth is Open Montage, with 72,000 stars, and it needs no footage.
+ 47.3- 52.2 Give it a topic, and it writes the script, makes the visuals, voiceover, and music,
+ 52.3- 53.7 and edits it all together.
+ 53.7- 59.1 And the last one is Hyperframes from HeyGen, with almost 93,000 stars.
+ 59.4- 62.8 Paste a website link, and it turns the whole site into a video.
+ 63.1- 65.6 Comment, edit, and I'll send you all five links.
