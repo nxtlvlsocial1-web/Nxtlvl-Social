@@ -26,7 +26,7 @@ TEMPO = float(os.environ.get("VO_TEMPO", "1.05"))
 GAP_SCALE = 1.0
 LEAD = .05         # the cold open hits at once
 # pause after each line (s): peaks get room to land, the list moves fast
-GAP = {"g1": .4, "g2": .3, "g3": .35, "g4": .3, "g5": .3, "g6": .3, "g7": .45, "g8": .3}
+GAP = {"g1": .45, "g2": .35, "g3": .35, "g4": .35, "g5": .35, "g6": .45, "g7": .3}
 
 
 NUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "mcp": "m c p", "unslop": "unslop", "anthropics": "anthropic"}
@@ -40,7 +40,7 @@ def norm(w):
 def spoken(text):
     """Whisper writes numbers and names its own way ("GTA6", "8 -hour", "10"): compare in spoken words"""
     t = text
-    for a, b in (("4.9", "four point nine"), ("DNA", "d n a"), ("MCP", "m c p"),
+    for a, b in (("93,000", "ninety three thousand"), ("93000", "ninety three thousand"), ("OpenMotion", "open motion"), ("OpenMontage", "open montage"), ("video-use", "video use"), ("HeyGen", "hey gen"),
                  ("Un-slop", "unslop"), ("Unslop", "unslop"), ("vibe-coded", "vibe coded"), ("open-sourced", "open sourced"), ("/", "slash ")):
         t = t.replace(a, b)
     t = t.replace("-", " ")

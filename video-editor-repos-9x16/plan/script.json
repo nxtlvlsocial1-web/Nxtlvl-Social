@@ -1,0 +1,65 @@
+[
+ {
+  "id": "g1",
+  "beat": "hook 70 (number + open loop)",
+  "text": "Five free GitHub repos that turn Claude Code into a full video editor. The last one has 93,000 stars.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Five free GitHub repos that turn Claude Code into a full video editor. The last one has ninety three thousand stars."
+ },
+ {
+  "id": "g2",
+  "beat": "first peak",
+  "text": "One: Animate. Type /animate with your idea, and it animates it in code, in styles like cut paper and pixel art.",
+  "ex": 0.7,
+  "at": null,
+  "say": "One: Animate. Type slash animate with your idea, and it animates it in code, in styles like cut paper and pixel art."
+ },
+ {
+  "id": "g3",
+  "beat": "peak",
+  "text": "Two: OpenMotion. Give it a reference video, and it rebuilds the shots, transitions and pacing with your own brand.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Two: Open Motion. Give it a reference video, and it rebuilds the shots, transitions and pacing with your own brand."
+ },
+ {
+  "id": "g4",
+  "beat": "release",
+  "text": "Three: video-use. It edits your real footage from the transcript, and cuts the ums and bad takes.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Three: video use. It edits your real footage from the transcript, and cuts the ums and bad takes."
+ },
+ {
+  "id": "g5",
+  "beat": "peak",
+  "text": "Four: OpenMontage. No footage needed. Give it a topic, and it writes the script, finds visuals, voices it and edits it.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Four: Open Montage. No footage needed. Give it a topic, and it writes the script, finds visuals, voices it, and edits it."
+ },
+ {
+  "id": "g6",
+  "beat": "payoff",
+  "text": "And five: HyperFrames by HeyGen. Paste your website link, and it turns it into a launch video.",
+  "ex": 0.7,
+  "at": null,
+  "say": "And five: HyperFrames, by Hey Gen. Paste your website link, and it turns it into a launch video."
+ },
+ {
+  "id": "g7",
+  "beat": "share trigger",
+  "text": "Send this to the friend still editing by hand.",
+  "ex": 0.7,
+  "at": null
+ },
+ {
+  "id": "g8",
+  "beat": "CTA",
+  "text": "Comment EDIT, and I'll send you all five.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Comment edit, and I'll send you all five."
+ }
+]

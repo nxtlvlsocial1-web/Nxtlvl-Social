@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>NXTLVL video editor repos 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: Mont; font-weight: 100 900; src: url("assets/fonts/montserrat.ttf"); }
+@font-face { font-family: Serif; font-style: italic; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); }
+@font-face { font-family: Mono; font-weight: 700; src: url("assets/fonts/JetBrainsMono-Bold.ttf"); }
+@font-face { font-family: Inter; font-weight: 600; src: url("assets/fonts/inter-latin-600-normal.woff2"); }
+@font-face { font-family: Inter; font-weight: 700; src: url("assets/fonts/inter-latin-700-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0716; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Inter; font-weight: 600; color: #fff; }
+.bg { position: absolute; inset: 0; }
+#bgDark, #bgDark2 { background: radial-gradient(60% 40% at 50% 55%, rgba(101,22,199,.45), rgba(0,0,0,0) 70%), radial-gradient(50% 30% at 15% 10%, rgba(167,91,252,.25), rgba(0,0,0,0) 70%), #0b0716; }
+#bgDark2 { clip-path: circle(0% at 50% 52%); }
+#bgLight { background: radial-gradient(70% 50% at 50% 50%, #fdfcff, #ece7f6 75%, #e2dbf0); clip-path: circle(0% at 50% 52%); }
+.grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+#bar { position: absolute; left: 64px; right: 64px; top: 252px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+#brand { display: flex; align-items: center; gap: 14px; font-family: Mono; font-size: 24px; letter-spacing: .14em; color: rgba(255,255,255,.75); }
+#root.light #brand { color: #140a2e; }
+#brand i { width: 46px; height: 46px; border-radius: 13px; background: #140a2e; display: grid; place-items: center; box-shadow: 0 0 0 2px rgba(255,255,255,.15); }
+#brand i img { width: 34px; height: 34px; }
+.cap { position: absolute; left: 50px; right: 50px; top: 340px; text-align: center; opacity: 0; z-index: 15; font-family: Mont; font-weight: 800; font-size: 68px; letter-spacing: -.03em; line-height: 1.12; color: #fff; }
+#root.light .cap { color: #140a2e; }
+.cw { display: inline-block; opacity: 0; }
+.cw.acc { position: relative; font-family: Serif; font-style: italic; font-weight: 400; font-size: 80px; letter-spacing: -.01em; color: #b687f9; padding: 0 10px; }
+#root.light .cw.acc { color: #6516c7; }
+.bx { position: absolute; left: 0; right: 0; top: 6px; bottom: 2px; border: 3px solid #a75bfc; background: rgba(167,91,252,.12); transform-origin: 0 50%; opacity: 0; pointer-events: none; }
+.bx u { position: absolute; width: 12px; height: 12px; background: #fff; border: 3px solid #a75bfc; }
+.bx u:nth-child(1) { left: -8px; top: -8px; } .bx u:nth-child(2) { right: -8px; top: -8px; } .bx u:nth-child(3) { left: -8px; bottom: -8px; } .bx u:nth-child(4) { right: -8px; bottom: -8px; }
+#steps { position: absolute; left: 0; right: 0; top: 520px; display: flex; justify-content: center; gap: 14px; z-index: 12; opacity: 0; }
+.stp { height: 52px; min-width: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #140a2e;
+  box-shadow: 0 6px 16px rgba(40,20,90,.12), 0 0 0 2px rgba(101,22,199,.15); font-family: Mono; font-size: 24px; padding: 0 16px; transition: none; }
+.stp .nm { display: none; font-family: Inter; font-weight: 700; font-size: 26px; } .stp .ck { display: none; width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.stp.on { background: #6516c7; color: #fff; } .stp.on .nm { display: inline; }
+.stp.done { background: #140a2e; } .stp.done .n { display: none; } .stp.done .ck { display: block; }
+#stage { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 45%; z-index: 10; }
+.scn { top: 110px !important; }
+.scn { position: absolute; inset: 0; opacity: 0; transform-style: preserve-3d; }
+.card { position: absolute; left: 90px; right: 90px; background: #fff; color: #140a2e; border-radius: 30px; padding: 30px 34px; opacity: 0;
+  box-shadow: 0 30px 70px rgba(40,20,90,.18), 0 0 0 2px rgba(20,10,46,.06); }
+.card small { display: block; font-family: Mono; font-size: 22px; letter-spacing: .06em; color: #615a78; margin-bottom: 14px; }
+.repo { top: 640px; }
+.rh { display: flex; align-items: center; gap: 16px; } .rh .av { width: 58px; height: 58px; border-radius: 50%; background: #140a2e; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 28px; }
+.rh b { font-size: 36px; } .rh em { font-style: normal; font-size: 20px; border: 2px solid #ddd6ea; color: #6b6385; border-radius: 99px; padding: 2px 12px; }
+.repo p { font-size: 30px; line-height: 1.35; color: #3a3352; margin: 20px 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; } .tags span { font-size: 22px; color: #6516c7; background: #efe7ff; border-radius: 99px; padding: 6px 16px; }
+.rf { display: flex; gap: 28px; align-items: center; margin-top: 22px; font-size: 24px; color: #6b6385; }
+.rf i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #a75bfc; margin-right: 8px; }
+.rf .st { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 34px; color: #140a2e; } .rf .st svg { width: 34px; height: 34px; fill: #ffc23d; }
+.prompt { top: 660px; } #pr0 { top: 1000px; } .prompt .in { font-family: Mono; font-size: 30px; min-height: 80px; color: #140a2e; }
+.typ { white-space: pre-wrap; } .caret { display: inline-block; width: 4px; height: 34px; background: #6516c7; vertical-align: middle; margin-left: 4px; }
+.send { position: absolute; right: 28px; bottom: 24px; width: 54px; height: 54px; border-radius: 16px; background: #6516c7; color: #fff; display: grid; place-items: center; font-size: 30px; }
+.code { top: 940px; background: #120c22; color: #e6defa; } .code small { color: #8a83a8; }
+.ln { font-family: Mono; font-size: 26px; line-height: 1.7; opacity: 0; } .ln em { font-style: normal; color: #5d5578; margin-right: 22px; }
+.tiles { position: absolute; left: 70px; right: 70px; top: 650px; display: flex; gap: 22px; opacity: 0; transform-style: preserve-3d; }
+.tile { position: relative; flex: 1; height: 520px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(40,20,90,.18); opacity: 0; }
+.tile span { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-weight: 700; font-size: 26px; color: #140a2e; }
+.tile.cut { background: #ffe9d6; } .cut div { position: absolute; left: -10%; right: -10%; border-radius: 50% 50% 0 0; }
+.cut .c1 { bottom: 0; height: 46%; background: #f4a259; } .cut .c2 { bottom: 0; height: 30%; background: #bc4b51; } .cut .c3 { top: 22%; left: 34%; right: 34%; height: 70px; border-radius: 50%; background: #5b8e7d; }
+.tile.pix { background: #1b1236; } .pix i { position: absolute; width: 12.5%; height: 12.5%; } .pix span { color: #fff; }
+.tile.mth { background: #f7f5ff; } .mth svg { position: absolute; left: 8%; top: 18%; width: 84%; }
+.player { top: 650px; } .vid { position: relative; height: 330px; border-radius: 18px; background: linear-gradient(135deg, #2ec4b6, #8fd8a0); overflow: hidden; }
+.vid .bar1 { position: absolute; left: 10%; top: 30%; width: 60%; height: 34px; border-radius: 8px; background: rgba(255,255,255,.85); } .vid .bar2 { position: absolute; left: 10%; top: 48%; width: 40%; height: 24px; border-radius: 8px; background: rgba(255,255,255,.6); }
+.vid .dot { position: absolute; left: 10%; bottom: 14%; width: 60px; height: 60px; border-radius: 50%; background: #fff; }
+.prog { height: 8px; border-radius: 4px; background: #eee9f6; margin-top: 18px; overflow: hidden; } .prog i { display: block; height: 100%; background: #e5484d; transform-origin: 0 50%; }
+.chips3 { position: absolute; left: 0; right: 0; top: 1160px; display: flex; justify-content: center; gap: 16px; }
+.chips3 span { opacity: 0; font-weight: 700; font-size: 30px; padding: 12px 24px; border-radius: 16px; background: #140a2e; color: #fff; }
+.kit { top: 1250px; padding: 22px 30px; } .kr { display: flex; align-items: center; gap: 16px; } .kr .lg { width: 56px; height: 56px; border-radius: 14px; background: #140a2e; display: grid; place-items: center; } .kr .lg img { width: 40px; }
+.kr i { width: 44px; height: 44px; border-radius: 50%; } .kr b { margin-left: auto; font-family: Mont; font-weight: 800; font-size: 30px; }
+.trans { top: 650px; } .trans p { font-size: 40px; line-height: 1.5; color: #140a2e; } .trans .w { display: inline-block; margin-right: 10px; }
+.trans.strike .w.x { text-decoration: line-through; text-decoration-thickness: 4px; }
+.tline { top: 1130px; padding: 26px; height: 120px; background: #120c22; } .tline .t1, .tline .t2 { position: absolute; left: 26px; right: 26px; top: 26px; bottom: 26px; display: flex; gap: 4px; transform-origin: 0 50%; }
+.tline .t2 { opacity: 0; } .tline i { display: block; height: 100%; border-radius: 6px; background: #a75bfc; }
+.tp { position: relative; min-height: 240px; } .tp p { position: absolute; left: 0; right: 0; top: 0; } .tp .p2 { opacity: 0; }
+.empty { top: 700px; left: 240px; right: 240px; text-align: center; } .eb svg { width: 120px; height: 120px; } .eb b { display: block; font-size: 34px; color: #8a8299; margin-top: 10px; }
+#pr3 { top: 650px; }
+.checks { top: 860px; padding: 20px 30px; } .checks .row { display: flex; align-items: center; gap: 20px; height: 98px; border-bottom: 2px solid #f0ecf7; opacity: .25; }
+.checks .row:last-child { border: 0; } .row b { width: 190px; font-size: 32px; } .viz { flex: 1; display: flex; gap: 6px; align-items: center; height: 60px; }
+.viz i { flex: 1; border-radius: 4px; background: #e9e2f7; height: 40%; } .v1 i { height: 100%; border-radius: 10px; background: linear-gradient(135deg, #6516c7, #a75bfc); }
+.v2 i:nth-child(odd) { height: 90%; background: #a75bfc; } .v2 i:nth-child(even) { height: 45%; background: #a75bfc; } .v3 i { height: 70%; background: #140a2e; }
+.row svg { width: 44px; height: 44px; fill: none; stroke: #d9d2e8; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.row.ok svg { stroke: #22b35e; }
+.url { top: 650px; } .url .in { font-family: Mono; font-size: 34px; color: #6516c7; min-height: 50px; }
+.site { top: 850px; padding: 0; overflow: hidden; } .sb { height: 48px; background: #f1eff6; display: flex; gap: 10px; align-items: center; padding: 0 20px; } .sb i { width: 14px; height: 14px; border-radius: 50%; background: #d9d2e8; }
+.sh { padding: 46px; height: 380px; background: linear-gradient(160deg, #fbfaff, #efe7ff); } .sh b { font-family: Mont; font-weight: 800; font-size: 54px; } .sh span { display: block; height: 22px; width: 70%; border-radius: 8px; background: #ddd2f3; margin-top: 22px; }
+.sh .s2 { width: 50%; } .sh em { display: inline-block; margin-top: 34px; font-style: normal; color: #fff; background: #6516c7; border-radius: 14px; padding: 14px 26px; font-size: 26px; }
+.film { position: absolute; left: 70px; right: 70px; top: 760px; height: 560px; } .fr { position: absolute; top: 40px; width: 220px; height: 390px; border-radius: 20px; background: #140a2e; padding: 10px; opacity: 0; box-shadow: 0 24px 50px rgba(40,20,90,.25); }
+.fr:nth-child(1) { left: 0; } .fr:nth-child(2) { left: 240px; } .fr:nth-child(3) { left: 480px; } .fr:nth-child(4) { left: 720px; } .fb { width: 100%; height: 100%; border-radius: 12px; }
+.play { position: absolute; left: 50%; top: 235px; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: #fff; color: #6516c7; display: grid; place-items: center; font-size: 48px; opacity: 0; box-shadow: 0 20px 50px rgba(40,20,90,.3); }
+.mp4 { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-family: Mono; font-size: 30px; color: #140a2e; opacity: 0; }
+#sc5 .mini { position: absolute; left: 400px; top: 820px; width: 280px; height: 300px; border-radius: 26px; background: #fff; color: #140a2e; padding: 28px; opacity: 0; box-shadow: 0 24px 60px rgba(40,20,90,.2); }
+.mini b { display: block; font-size: 30px; } .mini span { display: flex; align-items: center; gap: 8px; margin-top: 150px; font-size: 40px; font-weight: 700; } .mini svg { width: 40px; height: 40px; fill: #ffc23d; }
+#intro { position: absolute; inset: 0; z-index: 9; perspective: 1400px; }
+.badge { position: absolute; left: 0; top: 0; width: 220px; height: 60px; border-radius: 16px; background: rgba(255,255,255,.08); border: 2px solid rgba(182,135,249,.5); color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 24px; opacity: 0; }
+.badge b { color: #ffc23d; font-family: Mono; }
+#editor { position: absolute; left: 110px; right: 110px; top: 620px; height: 470px; border-radius: 26px; background: #120c22; border: 2px solid rgba(182,135,249,.35); padding: 18px; opacity: 1; transform-origin: 50% 100%; box-shadow: 0 40px 100px rgba(101,22,199,.35); }
+.ed-top { display: flex; align-items: center; gap: 8px; color: #b9b0d6; font-size: 20px; } .ed-top i { width: 12px; height: 12px; border-radius: 50%; background: #3a3058; } .ed-top span { margin-left: 10px; }
+.ed-top em { margin-left: auto; font-style: normal; color: #fff; background: #6516c7; border-radius: 99px; padding: 4px 12px; }
+.ed-view { display: flex; gap: 12px; margin: 14px 0; height: 200px; } .ed-frame { flex: 2; border-radius: 12px; background: linear-gradient(160deg, #ff9a62, #c03d7a 55%, #3b1c6e); }
+.ed-side { flex: 1; display: flex; flex-direction: column; gap: 10px; } .ed-side s { flex: 1; border-radius: 10px; background: #221a3a; }
+.ed-tl { position: relative; } .trk { position: relative; height: 34px; margin-bottom: 8px; border-radius: 8px; background: #1c1530; } .trk u { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; background: #a75bfc; }
+.trk:nth-child(2) u { background: #4cc9a6; } .trk:nth-child(3) u { background: #f4a259; }
+.wave { display: flex; gap: 3px; align-items: center; height: 60px; } .wave i { flex: 1; border-radius: 3px; background: #b687f9; }
+.ph { position: absolute; left: 4%; top: -6px; bottom: -6px; width: 4px; background: #e5484d; border-radius: 2px; }
+#star93 { position: absolute; left: 0; right: 0; top: 1150px; display: flex; justify-content: center; align-items: center; gap: 18px; opacity: 0; }
+#star93 svg { width: 110px; height: 110px; filter: drop-shadow(0 0 30px rgba(255,194,61,.5)); } #star93 b { font-family: Mont; font-weight: 800; font-size: 120px; letter-spacing: -.04em; color: #ffc23d; font-variant-numeric: tabular-nums; }
+.spark { position: absolute; left: 540px; top: 1210px; width: 16px; height: 16px; border-radius: 50%; background: #ffc23d; opacity: 0; }
+#mascot { position: absolute; left: 0; top: 0; width: 160px; height: 130px; z-index: 14; } #mascot svg { width: 160px; height: 130px; filter: drop-shadow(0 10px 14px rgba(40,20,90,.3)); }
+#cta { position: absolute; inset: 0; z-index: 11; perspective: 1400px; }
+#cbox { position: absolute; left: 90px; right: 90px; top: 620px; height: 132px; border-radius: 66px; opacity: 0; display: flex; align-items: center; gap: 24px;
+  padding: 0 38px 0 26px; background: #fff; color: #140a2e; box-shadow: 0 30px 80px rgba(0,0,0,.4), 0 0 0 3px #6516c7; }
+#cbox .av, .dmh .av { width: 80px; height: 80px; border-radius: 50%; background: #140a2e; display: grid; place-items: center; flex: none; } #cbox .av img, .dmh .av img { width: 54px; }
+#cbox .tx { flex: 1; font-family: Mont; font-weight: 800; font-size: 56px; letter-spacing: .04em; } #cbox .tx span { opacity: 0; }
+#cpost { font-size: 36px; color: #8a8299; }
+#dm { position: absolute; left: 90px; right: 90px; top: 800px; border-radius: 30px; background: #fff; color: #140a2e; padding: 28px 34px; opacity: 0; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+.dmh { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; } .dmh .av { width: 60px; height: 60px; } .dmh .av img { width: 40px; } .dmh b { font-size: 30px; } .dmh em { font-style: normal; color: #8a8299; font-size: 24px; }
+.lk { font-family: Mono; font-size: 24px; color: #6516c7; padding: 12px 0; border-top: 2px solid #f0ecf7; opacity: 0; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.72" data-fps="30" data-width="1080" data-height="1920">
+      <div class="bg" id="bgDark"></div><div class="bg" id="bgLight"></div><div class="bg" id="bgDark2"></div><div class="grain"></div>
+      <div id="bar"><div id="brand"><i><img src="assets/img/logo-mark.svg" alt=""></i>NXTLVLSOCIAL.AI</div></div>
+      <div id="stage"><div id="intro"><div class="badge" id="bd0"><b>#1</b>animate</div><div class="badge" id="bd1"><b>#2</b>openmotion</div><div class="badge" id="bd2"><b>#3</b>video-use</div><div class="badge" id="bd3"><b>#4</b>OpenMontage</div><div class="badge" id="bd4"><b>#5</b>hyperframes</div><div id="editor"><div class="ed-top"><i></i><i></i><i></i><span>Claude Code</span><em>video editor</em></div><div class="ed-view"><div class="ed-frame"></div><div class="ed-side"><s></s><s></s><s></s></div></div><div class="ed-tl"><div class="trk"><u style="left:2%;width:30%"></u><u style="left:35%;width:40%"></u></div><div class="trk"><u style="left:10%;width:25%"></u><u style="left:38%;width:35%"></u></div><div class="trk"><u style="left:0%;width:60%"></u><u style="left:63%;width:30%"></u></div><div class="wave"><i style="height:12%"></i><i style="height:49%"></i><i style="height:26%"></i><i style="height:63%"></i><i style="height:40%"></i><i style="height:17%"></i><i style="height:54%"></i><i style="height:31%"></i><i style="height:68%"></i><i style="height:45%"></i><i style="height:22%"></i><i style="height:59%"></i><i style="height:36%"></i><i style="height:13%"></i><i style="height:50%"></i><i style="height:27%"></i><i style="height:64%"></i><i style="height:41%"></i><i style="height:18%"></i><i style="height:55%"></i><i style="height:32%"></i><i style="height:69%"></i><i style="height:46%"></i><i style="height:23%"></i><i style="height:60%"></i><i style="height:37%"></i><i style="height:14%"></i><i style="height:51%"></i><i style="height:28%"></i><i style="height:65%"></i><i style="height:42%"></i><i style="height:19%"></i><i style="height:56%"></i><i style="height:33%"></i><i style="height:70%"></i><i style="height:47%"></i><i style="height:24%"></i><i style="height:61%"></i><i style="height:38%"></i><i style="height:15%"></i><i style="height:52%"></i><i style="height:29%"></i><i style="height:66%"></i><i style="height:43%"></i><i style="height:20%"></i><i style="height:57%"></i><i style="height:34%"></i><i style="height:71%"></i></div><div class="ph"></div></div></div><div id="star93"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffc23d"/></svg><b id="n93">0</b></div><i class="spark" id="sp0"></i><i class="spark" id="sp1"></i><i class="spark" id="sp2"></i><i class="spark" id="sp3"></i><i class="spark" id="sp4"></i><i class="spark" id="sp5"></i><i class="spark" id="sp6"></i><i class="spark" id="sp7"></i><i class="spark" id="sp8"></i><i class="spark" id="sp9"></i><i class="spark" id="sp10"></i><i class="spark" id="sp11"></i><i class="spark" id="sp12"></i><i class="spark" id="sp13"></i><i class="spark" id="sp14"></i><i class="spark" id="sp15"></i><i class="spark" id="sp16"></i><i class="spark" id="sp17"></i></div>
+<div class="scn" id="sc0"><div class="card repo" id="rc0"><div class="rh"><span class="av">C</span><b>cth9191 / animate</b><em>Public</em></div><p>A Claude Code skill that makes short animated videos entirely in code.</p><div class="tags"><span>claude-code-skill</span><span>motion-graphics</span><span>canvas</span></div><div class="rf"><span><i></i>JavaScript</span><span>MIT</span><span class="st"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><b id="sn0">0</b></span></div></div><div class="card prompt" id="pr0"><small>Claude Code</small><div class="in"><span class="typ" id="ty0"></span><i class="caret"></i></div><b class="send">&#8593;</b></div><div class="card code" id="cd0"><small>scene.js</small><div class="ln" id="ln0"><em>1</em>// a rocket launch, cut paper style</div><div class="ln" id="ln1"><em>2</em>function frame(t) {</div><div class="ln" id="ln2"><em>3</em>  layer(sky, t * 0.2)</div><div class="ln" id="ln3"><em>4</em>  drawRocket(ease(t), PAPER)</div><div class="ln" id="ln4"><em>5</em>}</div></div><div class="tiles" id="tl0"><div class="tile cut"><div class="c1"></div><div class="c2"></div><div class="c3"></div><span>cut paper</span></div><div class="tile pix"><i style="left:37.5%;top:37.5%;background:#ffc23d"></i><i style="left:50.0%;top:37.5%;background:#ffc23d"></i><i style="left:25.0%;top:50.0%;background:#a75bfc"></i><i style="left:37.5%;top:50.0%;background:#6516c7"></i><i style="left:50.0%;top:50.0%;background:#6516c7"></i><i style="left:62.5%;top:50.0%;background:#a75bfc"></i><i style="left:37.5%;top:62.5%;background:#6516c7"></i><i style="left:50.0%;top:62.5%;background:#6516c7"></i><i style="left:12.5%;top:87.5%;background:#140a2e"></i><i style="left:25.0%;top:87.5%;background:#140a2e"></i><i style="left:37.5%;top:87.5%;background:#140a2e"></i><i style="left:50.0%;top:87.5%;background:#140a2e"></i><i style="left:62.5%;top:87.5%;background:#140a2e"></i><i style="left:75.0%;top:87.5%;background:#140a2e"></i><span>pixel art</span></div><div class="tile mth"><svg viewBox="0 0 100 70"><path d="M8 62H94M8 62V6" stroke="#140a2e" stroke-width="2" fill="none"/><path id="sine" d="M8 36 C20 6, 32 6, 44 36 S68 66, 80 36 S92 14, 96 20" stroke="#6516c7" stroke-width="3" fill="none"/></svg><span>math explainer</span></div></div></div>
+<div class="scn" id="sc1"><div class="card repo" id="rc1"><div class="rh"><span class="av">N</span><b>nexu-io / openmotion</b><em>Public</em></div><p>An agentic video studio: recreate a reference video with your own brand kit.</p><div class="tags"><span>video-editing</span><span>motion-graphics</span><span>agent-skills</span></div><div class="rf"><span><i></i>TypeScript</span><span>Apache-2.0</span><span class="st"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><b id="sn1">0</b></span></div></div><div class="card player" id="pl1"><small>reference.mp4</small><div class="vid" id="vid1"><div class="bar1"></div><div class="bar2"></div><div class="dot"></div></div><div class="prog"><i id="pg1"></i></div></div><div class="chips3" id="ch1"><span>shots</span><span>transitions</span><span>pacing</span></div><div class="card kit" id="kit1"><small>your brand kit</small><div class="kr"><span class="lg"><img src="assets/img/logo-mark.svg" alt=""></span><i style="background:#6516c7"></i><i style="background:#a75bfc"></i><i style="background:#140a2e"></i><b>Montserrat</b></div></div></div>
+<div class="scn" id="sc2"><div class="card repo" id="rc2"><div class="rh"><span class="av">B</span><b>browser-use / video-use</b><em>Public</em></div><p>Edit videos with Claude Code. Drop raw footage in a folder, get final.mp4 back.</p><div class="tags"><span>video-editing</span><span>transcript</span><span>ffmpeg</span></div><div class="rf"><span><i></i>Python</span><span>MIT</span><span class="st"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><b id="sn2">0</b></span></div></div><div class="card trans" id="tr2"><small>transcript</small><div class="tp"><p class="p1"><span class="w">So,</span> <span class="w x">um,</span> <span class="w">today</span> <span class="w">I'm</span> <span class="w">showing</span> <span class="w">you</span> <span class="w">this</span> <span class="w">tool</span> <span class="w x">that...</span> <span class="w x">wait,</span> <span class="w x">let</span> <span class="w x">me</span> <span class="w x">redo</span> <span class="w x">that.</span> <span class="w">This</span> <span class="w">tool</span> <span class="w">edits</span> <span class="w">your</span> <span class="w">video.</span></p><p class="p2"><span class="w">So,</span> <span class="w">today</span> <span class="w">I'm</span> <span class="w">showing</span> <span class="w">you</span> <span class="w">this</span> <span class="w">tool</span> <span class="w">This</span> <span class="w">tool</span> <span class="w">edits</span> <span class="w">your</span> <span class="w">video.</span></p></div></div><div class="card tline" id="tlx2"><div class="t1"><i class="" style="width:6.800000000000001%"></i><i class="x" style="width:6.800000000000001%"></i><i class="" style="width:10.0%"></i><i class="" style="width:6.800000000000001%"></i><i class="" style="width:13.200000000000001%"></i><i class="" style="width:6.800000000000001%"></i><i class="" style="width:8.4%"></i><i class="" style="width:8.4%"></i><i class="x" style="width:13.200000000000001%"></i><i class="x" style="width:10.0%"></i><i class="x" style="width:6.800000000000001%"></i><i class="x" style="width:5.2%"></i><i class="x" style="width:8.4%"></i><i class="x" style="width:10.0%"></i><i class="" style="width:8.4%"></i><i class="" style="width:8.4%"></i><i class="" style="width:10.0%"></i><i class="" style="width:8.4%"></i><i class="" style="width:11.600000000000001%"></i></div><div class="t2"><i style="width:6.800000000000001%"></i><i style="width:10.0%"></i><i style="width:6.800000000000001%"></i><i style="width:13.200000000000001%"></i><i style="width:6.800000000000001%"></i><i style="width:8.4%"></i><i style="width:8.4%"></i><i style="width:8.4%"></i><i style="width:8.4%"></i><i style="width:10.0%"></i><i style="width:8.4%"></i><i style="width:11.600000000000001%"></i></div></div></div>
+<div class="scn" id="sc3"><div class="card repo" id="rc3"><div class="rh"><span class="av">O</span><b>OpenMontageInc / OpenMontage</b><em>Public</em></div><p>The first open-source, agentic video production system.</p><div class="tags"><span>agentic</span><span>text-to-video</span><span>narration</span></div><div class="rf"><span><i></i>Python</span><span>AGPL-3.0</span><span class="st"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><b id="sn3">0</b></span></div></div><div class="card empty" id="em3"><small>footage/</small><div class="eb"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-2h6l2 2h4v12H3z M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7" fill="none" stroke="#8a8299" stroke-width="1.6"/></svg><b>0 clips</b></div></div><div class="card prompt" id="pr3"><small>topic</small><div class="in"><span class="typ" id="ty3"></span><i class="caret"></i></div><b class="send">&#8593;</b></div><div class="card checks" id="ck3"><div class="row" id="rw0"><b>Script</b><span class="viz v0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="row" id="rw1"><b>Visuals</b><span class="viz v1"><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="row" id="rw2"><b>Voiceover</b><span class="viz v2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="row" id="rw3"><b>Edit</b><span class="viz v3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div></div>
+<div class="scn" id="sc4"><div class="card repo" id="rc4"><div class="rh"><span class="av">H</span><b>heygen-com / hyperframes</b><em>Public</em></div><p>The open-source AI video editor. Write HTML. Render video. Built for agents.</p><div class="tags"><span>html-to-video</span><span>agents</span><span>rendering</span></div><div class="rf"><span><i></i>TypeScript</span><span>Apache-2.0</span><span class="st"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><b id="sn4">0</b></span></div></div><div class="card url" id="ur4"><small>paste a link</small><div class="in"><span class="typ" id="ty4"></span><i class="caret"></i></div></div><div class="card site" id="si4"><div class="sb"><i></i><i></i><i></i></div><div class="sh"><b>Your product</b><span></span><span class="s2"></span><em>Get started</em></div></div><div class="film" id="fm4"><div class="fr" id="fr0"><div class="fb" style="background:linear-gradient(135deg,#6516c7,#a75bfc)"></div></div><div class="fr" id="fr1"><div class="fb" style="background:#140a2e"></div></div><div class="fr" id="fr2"><div class="fb" style="background:linear-gradient(135deg,#a75bfc,#ffd6f5)"></div></div><div class="fr" id="fr3"><div class="fb" style="background:linear-gradient(135deg,#140a2e,#6516c7)"></div></div><div class="play">&#9654;</div><b class="mp4">launch.mp4</b></div></div>
+<div class="scn" id="sc5"><div class="mini" id="mn0"><b>animate</b><span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>2.6k</span></div><div class="mini" id="mn1"><b>openmotion</b><span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>18k</span></div><div class="mini" id="mn2"><b>video-use</b><span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>32k</span></div><div class="mini" id="mn3"><b>OpenMontage</b><span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>85k</span></div><div class="mini" id="mn4"><b>hyperframes</b><span><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>93k</span></div></div>
+<div id="cta"><div id="cbox"><div class="av"><img src="assets/img/logo-mark.svg" alt=""></div><div class="tx"><span id="ck0">E</span><span id="ck1">D</span><span id="ck2">I</span><span id="ck3">T</span></div><b id="cpost">Post</b></div><div id="dm"><div class="dmh"><span class="av"><img src="assets/img/logo-mark.svg" alt=""></span><b>nxtlvlsocial.ai</b><em>here are all 5 links</em></div><div class="lk" id="lk0">github.com/cth9191/animate</div><div class="lk" id="lk1">github.com/nexu-io/openmotion</div><div class="lk" id="lk2">github.com/browser-use/video-use</div><div class="lk" id="lk3">github.com/OpenMontageInc/OpenMontage</div><div class="lk" id="lk4">github.com/heygen-com/hyperframes</div></div></div></div>
+      <div id="mascot"><svg viewBox="0 0 16 13" shape-rendering="crispEdges"><rect x="7" y="0" width="1.02" height="1.02" fill="#ffc23d"/><rect x="6" y="1" width="1.02" height="1.02" fill="#ffc23d"/><rect x="7" y="1" width="1.02" height="1.02" fill="#ffc23d"/><rect x="8" y="1" width="1.02" height="1.02" fill="#ffc23d"/><rect x="7" y="2" width="1.02" height="1.02" fill="#ffc23d"/><rect x="7" y="3" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="6" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="4" width="1.02" height="1.02" fill="#6516c7"/><rect x="3" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="5" width="1.02" height="1.02" fill="#a75bfc"/><rect x="5" y="5" width="1.02" height="1.02" fill="#a75bfc"/><rect x="6" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="12" y="5" width="1.02" height="1.02" fill="#6516c7"/><rect x="2" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="3" y="6" width="1.02" height="1.02" fill="#a75bfc"/><rect x="4" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="6" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="12" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="13" y="6" width="1.02" height="1.02" fill="#6516c7"/><rect x="2" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="3" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="6" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="12" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="13" y="7" width="1.02" height="1.02" fill="#6516c7"/><rect x="2" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="3" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="6" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="12" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="13" y="8" width="1.02" height="1.02" fill="#6516c7"/><rect x="2" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="3" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="6" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="12" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="13" y="9" width="1.02" height="1.02" fill="#6516c7"/><rect x="2" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="3" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="6" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="12" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="13" y="10" width="1.02" height="1.02" fill="#6516c7"/><rect x="3" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="6" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="7" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="8" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="9" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="12" y="11" width="1.02" height="1.02" fill="#6516c7"/><rect x="4" y="12" width="1.02" height="1.02" fill="#6516c7"/><rect x="5" y="12" width="1.02" height="1.02" fill="#6516c7"/><rect x="10" y="12" width="1.02" height="1.02" fill="#6516c7"/><rect x="11" y="12" width="1.02" height="1.02" fill="#6516c7"/><g class="eo"><rect x="4" y="7" width="2" height="2" fill="#fff"/><rect x="5" y="8" width="1" height="1" fill="#140a2e"/><rect x="10" y="7" width="2" height="2" fill="#fff"/><rect x="11" y="8" width="1" height="1" fill="#140a2e"/></g><g class="eh" opacity="0"><rect x="4" y="8" width="1" height="1" fill="#fff"/><rect x="5" y="7" width="1" height="1" fill="#fff"/><rect x="6" y="8" width="1" height="1" fill="#fff"/><rect x="10" y="8" width="1" height="1" fill="#fff"/><rect x="11" y="7" width="1" height="1" fill="#fff"/><rect x="12" y="8" width="1" height="1" fill="#fff"/></g><g class="ew" opacity="0"><rect x="4" y="6" width="3" height="3" fill="#fff"/><rect x="5" y="7" width="1" height="1" fill="#140a2e"/><rect x="9" y="6" width="3" height="3" fill="#fff"/><rect x="10" y="7" width="1" height="1" fill="#140a2e"/></g><rect class="mo" x="7" y="10" width="2" height="1" fill="#140a2e"/><g class="arm"><rect x="14" y="8" width="2" height="1" fill="#6516c7"/><rect x="15" y="6" width="1" height="2" fill="#6516c7"/></g></svg></div>
+<div id="steps"><div class="stp" id="stp0"><span class="n">1</span><span class="nm">Animate</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="stp" id="stp1"><span class="n">2</span><span class="nm">OpenMotion</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="stp" id="stp2"><span class="n">3</span><span class="nm">video-use</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="stp" id="stp3"><span class="n">4</span><span class="nm">OpenMontage</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="stp" id="stp4"><span class="n">5</span><span class="nm">HyperFrames</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="cap" id="cp0"><span class="cw" id="cw0_0">Five</span> <span class="cw" id="cw0_1">free</span> <span class="cw acc" id="cw0_2">GitHub<i class="bx"><u></u><u></u><u></u><u></u></i></span> <span class="cw" id="cw0_3">repos</span></div>
+<div class="cap" id="cp1"><span class="cw" id="cw1_0">that</span> <span class="cw" id="cw1_1">turn</span> <span class="cw" id="cw1_2">Claude</span> <span class="cw" id="cw1_3">Code</span></div>
+<div class="cap" id="cp2"><span class="cw" id="cw2_0">into</span> <span class="cw" id="cw2_1">a</span> <span class="cw" id="cw2_2">full</span> <span class="cw acc" id="cw2_3">video<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp3"><span class="cw acc" id="cw3_0">editor.<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp4"><span class="cw" id="cw4_0">The</span> <span class="cw" id="cw4_1">last</span> <span class="cw" id="cw4_2">one</span> <span class="cw" id="cw4_3">has</span></div>
+<div class="cap" id="cp5"><span class="cw acc" id="cw5_0">93,000<i class="bx"><u></u><u></u><u></u><u></u></i></span> <span class="cw" id="cw5_1">stars.</span></div>
+<div class="cap" id="cp6"><span class="cw" id="cw6_0">One:</span></div>
+<div class="cap" id="cp7"><span class="cw acc" id="cw7_0">Animate.<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp8"><span class="cw" id="cw8_0">Type</span> <span class="cw acc" id="cw8_1">/animate<i class="bx"><u></u><u></u><u></u><u></u></i></span> <span class="cw" id="cw8_2">with</span> <span class="cw" id="cw8_3">your</span></div>
+<div class="cap" id="cp9"><span class="cw" id="cw9_0">idea,</span></div>
+<div class="cap" id="cp10"><span class="cw" id="cw10_0">and</span> <span class="cw" id="cw10_1">it</span> <span class="cw" id="cw10_2">animates</span> <span class="cw" id="cw10_3">it</span></div>
+<div class="cap" id="cp11"><span class="cw" id="cw11_0">in</span> <span class="cw acc" id="cw11_1">code,<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp12"><span class="cw" id="cw12_0">in</span> <span class="cw" id="cw12_1">styles</span> <span class="cw" id="cw12_2">like</span> <span class="cw" id="cw12_3">cut</span></div>
+<div class="cap" id="cp13"><span class="cw" id="cw13_0">paper</span> <span class="cw" id="cw13_1">and</span> <span class="cw" id="cw13_2">pixel</span> <span class="cw" id="cw13_3">art.</span></div>
+<div class="cap" id="cp14"><span class="cw" id="cw14_0">Two:</span></div>
+<div class="cap" id="cp15"><span class="cw acc" id="cw15_0">OpenMotion.<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp16"><span class="cw" id="cw16_0">Give</span> <span class="cw" id="cw16_1">it</span> <span class="cw" id="cw16_2">a</span> <span class="cw acc" id="cw16_3">reference<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp17"><span class="cw" id="cw17_0">video,</span></div>
+<div class="cap" id="cp18"><span class="cw" id="cw18_0">and</span> <span class="cw" id="cw18_1">it</span> <span class="cw" id="cw18_2">rebuilds</span> <span class="cw" id="cw18_3">the</span></div>
+<div class="cap" id="cp19"><span class="cw" id="cw19_0">shots,</span></div>
+<div class="cap" id="cp20"><span class="cw" id="cw20_0">transitions</span></div>
+<div class="cap" id="cp21"><span class="cw" id="cw21_0">and</span> <span class="cw" id="cw21_1">pacing</span> <span class="cw" id="cw21_2">with</span> <span class="cw" id="cw21_3">your</span></div>
+<div class="cap" id="cp22"><span class="cw" id="cw22_0">own</span> <span class="cw acc" id="cw22_1">brand.<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp23"><span class="cw" id="cw23_0">Three:</span></div>
+<div class="cap" id="cp24"><span class="cw acc" id="cw24_0">video-use.<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp25"><span class="cw" id="cw25_0">It</span> <span class="cw" id="cw25_1">edits</span> <span class="cw" id="cw25_2">your</span> <span class="cw" id="cw25_3">real</span></div>
+<div class="cap" id="cp26"><span class="cw" id="cw26_0">footage</span> <span class="cw" id="cw26_1">from</span> <span class="cw" id="cw26_2">the</span> <span class="cw acc" id="cw26_3">transcript,<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp27"><span class="cw" id="cw27_0">and</span> <span class="cw" id="cw27_1">cuts</span> <span class="cw" id="cw27_2">the</span> <span class="cw acc" id="cw27_3">ums<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp28"><span class="cw" id="cw28_0">and</span> <span class="cw" id="cw28_1">bad</span> <span class="cw" id="cw28_2">takes.</span></div>
+<div class="cap" id="cp29"><span class="cw" id="cw29_0">Four:</span></div>
+<div class="cap" id="cp30"><span class="cw acc" id="cw30_0">OpenMontage.<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp31"><span class="cw" id="cw31_0">No</span> <span class="cw" id="cw31_1">footage</span> <span class="cw" id="cw31_2">needed.</span></div>
+<div class="cap" id="cp32"><span class="cw" id="cw32_0">Give</span> <span class="cw" id="cw32_1">it</span> <span class="cw" id="cw32_2">a</span> <span class="cw acc" id="cw32_3">topic,<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp33"><span class="cw" id="cw33_0">and</span> <span class="cw" id="cw33_1">it</span> <span class="cw" id="cw33_2">writes</span> <span class="cw" id="cw33_3">the</span></div>
+<div class="cap" id="cp34"><span class="cw acc" id="cw34_0">script,<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp35"><span class="cw" id="cw35_0">finds</span> <span class="cw" id="cw35_1">visuals,</span></div>
+<div class="cap" id="cp36"><span class="cw" id="cw36_0">voices</span> <span class="cw" id="cw36_1">it</span> <span class="cw" id="cw36_2">and</span> <span class="cw" id="cw36_3">edits</span></div>
+<div class="cap" id="cp37"><span class="cw" id="cw37_0">it.</span></div>
+<div class="cap" id="cp38"><span class="cw" id="cw38_0">And</span> <span class="cw" id="cw38_1">five:</span></div>
+<div class="cap" id="cp39"><span class="cw acc" id="cw39_0">HyperFrames<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp40"><span class="cw" id="cw40_0">by</span> <span class="cw" id="cw40_1">HeyGen.</span></div>
+<div class="cap" id="cp41"><span class="cw" id="cw41_0">Paste</span> <span class="cw" id="cw41_1">your</span> <span class="cw" id="cw41_2">website</span> <span class="cw" id="cw41_3">link,</span></div>
+<div class="cap" id="cp42"><span class="cw" id="cw42_0">and</span> <span class="cw" id="cw42_1">it</span> <span class="cw" id="cw42_2">turns</span> <span class="cw" id="cw42_3">it</span></div>
+<div class="cap" id="cp43"><span class="cw" id="cw43_0">into</span> <span class="cw" id="cw43_1">a</span> <span class="cw acc" id="cw43_2">launch<i class="bx"><u></u><u></u><u></u><u></u></i></span> <span class="cw" id="cw43_3">video.</span></div>
+<div class="cap" id="cp44"><span class="cw" id="cw44_0">Send</span> <span class="cw" id="cw44_1">this</span> <span class="cw" id="cw44_2">to</span> <span class="cw" id="cw44_3">the</span></div>
+<div class="cap" id="cp45"><span class="cw" id="cw45_0">friend</span></div>
+<div class="cap" id="cp46"><span class="cw" id="cw46_0">still</span> <span class="cw" id="cw46_1">editing</span> <span class="cw" id="cw46_2">by</span> <span class="cw acc" id="cw46_3">hand.<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp47"><span class="cw" id="cw47_0">Comment</span> <span class="cw acc" id="cw47_1">EDIT,<i class="bx"><u></u><u></u><u></u><u></u></i></span></div>
+<div class="cap" id="cp48"><span class="cw" id="cw48_0">and</span> <span class="cw" id="cw48_1">I'll</span> <span class="cw" id="cw48_2">send</span> <span class="cw" id="cw48_3">you</span></div>
+<div class="cap" id="cp49"><span class="cw" id="cw49_0">all</span> <span class="cw" id="cw49_1">five.</span></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({paused: true});
+      tl.fromTo("#bgLight", {clipPath: 'circle(0% at 50% 52%)'}, {...{clipPath: 'circle(140% at 50% 52%)'}, duration: 0.7, ease: "power3.inOut", immediateRender: false}, 7.707);
+      tl.fromTo("#bgDark2", {clipPath: 'circle(0% at 50% 52%)'}, {...{clipPath: 'circle(140% at 50% 52%)'}, duration: 0.6, ease: "power3.inOut", immediateRender: false}, 43.860);
+      tl.call(() => document.getElementById("root").classList.add("light"), null, 8.057); tl.call(() => document.getElementById("root").classList.remove("light"), null, 8.047);
+      tl.call(() => document.getElementById("root").classList.remove("light"), null, 44.160); tl.call(() => document.getElementById("root").classList.add("light"), null, 44.150);
+      tl.set("#mascot", {x: 460, y: 1330}, 0.000);
+      tl.set("#mascot .eo", {opacity: 1}, 0.000);
+      tl.set("#mascot .eh", {opacity: 0}, 0.000);
+      tl.set("#mascot .ew", {opacity: 0}, 0.000);
+      tl.fromTo("#mascot", {}, {...{x: 460, y: 1330}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 5.475);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 5.475);
+      tl.set("#mascot .eo", {opacity: 0}, 5.475);
+      tl.set("#mascot .eh", {opacity: 0}, 5.475);
+      tl.set("#mascot .ew", {opacity: 1}, 5.475);
+      tl.fromTo("#mascot", {}, {...{x: 850, y: 1130}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 8.057);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 8.057);
+      tl.set("#mascot .eo", {opacity: 1}, 8.057);
+      tl.set("#mascot .eh", {opacity: 0}, 8.057);
+      tl.set("#mascot .ew", {opacity: 0}, 8.057);
+      tl.fromTo("#mascot", {}, {...{x: 850, y: 1300}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 11.943);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 11.943);
+      tl.set("#mascot .eo", {opacity: 0}, 11.943);
+      tl.set("#mascot .eh", {opacity: 1}, 11.943);
+      tl.set("#mascot .ew", {opacity: 0}, 11.943);
+      tl.fromTo("#mascot", {}, {...{x: 70, y: 1310}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 15.632);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 15.632);
+      tl.set("#mascot .eo", {opacity: 1}, 15.632);
+      tl.set("#mascot .eh", {opacity: 0}, 15.632);
+      tl.set("#mascot .ew", {opacity: 0}, 15.632);
+      tl.fromTo("#mascot", {}, {...{x: 70, y: 1310}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 21.274);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 21.274);
+      tl.set("#mascot .eo", {opacity: 0}, 21.274);
+      tl.set("#mascot .eh", {opacity: 1}, 21.274);
+      tl.set("#mascot .ew", {opacity: 0}, 21.274);
+      tl.fromTo("#mascot", {}, {...{x: 850, y: 1310}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 22.547);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 22.547);
+      tl.set("#mascot .eo", {opacity: 1}, 22.547);
+      tl.set("#mascot .eh", {opacity: 0}, 22.547);
+      tl.set("#mascot .ew", {opacity: 0}, 22.547);
+      tl.fromTo("#mascot", {}, {...{x: 850, y: 1310}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 26.585);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 26.585);
+      tl.set("#mascot .eo", {opacity: 0}, 26.585);
+      tl.set("#mascot .eh", {opacity: 0}, 26.585);
+      tl.set("#mascot .ew", {opacity: 1}, 26.585);
+      tl.fromTo("#mascot", {}, {...{x: 870, y: 1300}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 28.481);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 28.481);
+      tl.set("#mascot .eo", {opacity: 1}, 28.481);
+      tl.set("#mascot .eh", {opacity: 0}, 28.481);
+      tl.set("#mascot .ew", {opacity: 0}, 28.481);
+      tl.fromTo("#mascot", {}, {...{x: 870, y: 1380}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 34.425);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 34.425);
+      tl.set("#mascot .eo", {opacity: 0}, 34.425);
+      tl.set("#mascot .eh", {opacity: 1}, 34.425);
+      tl.set("#mascot .ew", {opacity: 0}, 34.425);
+      tl.fromTo("#mascot", {}, {...{x: 850, y: 1130}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 35.358);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 35.358);
+      tl.set("#mascot .eo", {opacity: 0}, 35.358);
+      tl.set("#mascot .eh", {opacity: 0}, 35.358);
+      tl.set("#mascot .ew", {opacity: 1}, 35.358);
+      tl.fromTo("#mascot", {}, {...{x: 850, y: 1330}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 40.245);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 40.245);
+      tl.set("#mascot .eo", {opacity: 0}, 40.245);
+      tl.set("#mascot .eh", {opacity: 1}, 40.245);
+      tl.set("#mascot .ew", {opacity: 0}, 40.245);
+      tl.fromTo("#mascot", {}, {...{x: 460, y: 1330}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 41.349);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 41.349);
+      tl.set("#mascot .eo", {opacity: 1}, 41.349);
+      tl.set("#mascot .eh", {opacity: 0}, 41.349);
+      tl.set("#mascot .ew", {opacity: 0}, 41.349);
+      tl.fromTo("#mascot", {}, {...{x: 860, y: 1250}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 44.160);
+      tl.fromTo("#mascot svg", {y: 0}, {...{y: -38, yoyo: true, repeat: 1}, duration: 0.45, ease: "power2.out", immediateRender: false}, 44.160);
+      tl.set("#mascot .eo", {opacity: 0}, 44.160);
+      tl.set("#mascot .eh", {opacity: 1}, 44.160);
+      tl.set("#mascot .ew", {opacity: 0}, 44.160);
+      tl.to("#mascot .arm", {rotation: -35, svgOrigin: "14 8", duration: .18, yoyo: true, repeat: 132, ease: "sine.inOut"}, 0);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 1.600);
+      tl.set("#mascot .eo", {scaleY: 1}, 1.720);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 4.700);
+      tl.set("#mascot .eo", {scaleY: 1}, 4.820);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 7.800);
+      tl.set("#mascot .eo", {scaleY: 1}, 7.920);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 10.900);
+      tl.set("#mascot .eo", {scaleY: 1}, 11.020);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 14.000);
+      tl.set("#mascot .eo", {scaleY: 1}, 14.120);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 17.100);
+      tl.set("#mascot .eo", {scaleY: 1}, 17.220);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 20.200);
+      tl.set("#mascot .eo", {scaleY: 1}, 20.320);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 23.300);
+      tl.set("#mascot .eo", {scaleY: 1}, 23.420);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 26.400);
+      tl.set("#mascot .eo", {scaleY: 1}, 26.520);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 29.500);
+      tl.set("#mascot .eo", {scaleY: 1}, 29.620);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 32.600);
+      tl.set("#mascot .eo", {scaleY: 1}, 32.720);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 35.700);
+      tl.set("#mascot .eo", {scaleY: 1}, 35.820);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 38.800);
+      tl.set("#mascot .eo", {scaleY: 1}, 38.920);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 41.900);
+      tl.set("#mascot .eo", {scaleY: 1}, 42.020);
+      tl.set("#mascot .eo", {scaleY: .15, svgOrigin: '8 8'}, 45.000);
+      tl.set("#mascot .eo", {scaleY: 1}, 45.120);
+      tl.set("#bd0", {opacity: 1}, 0.000);
+      tl.set("#bd1", {opacity: 1}, 0.000);
+      tl.set("#bd2", {opacity: 1}, 0.000);
+      tl.set("#bd3", {opacity: 1}, 0.000);
+      tl.set("#bd4", {opacity: 1}, 0.000);
+      const ORB = {a: 0}; tl.to(ORB, {a: 1, duration: 8.06, ease: "none", onUpdate: () => { for (let i = 0; i < 5; i++) { const a = (i / 5 + ORB.a * .35) * Math.PI * 2;
+  const el = document.getElementById("bd" + i); const sc = .8 + .2 * Math.sin(a); el.style.transform = "translate(" + (540 + Math.cos(a) * 330 - 110) + "px," + (1000 + Math.sin(a) * 150 - 30) + "px) scale(" + sc + ")"; el.style.zIndex = Math.sin(a) > 0 ? 6 : 2; } }}, 0);
+      tl.fromTo("#editor", {opacity: .6, rotationX: 55, y: 80, scale: .9}, {...{opacity: 1, rotationX: 18, y: 0, scale: 1}, duration: 0.8, ease: "power3.out", immediateRender: false}, 0.000);
+      tl.fromTo("#editor .ph", {x: 0}, {x: 720, duration: 8.06, ease: "none", immediateRender: false}, 0);
+      tl.fromTo("#star93", {opacity: 0, scale: .4}, {...{opacity: 1, scale: 1}, duration: 0.5, ease: "back.out(2.2)", immediateRender: false}, 5.325);
+      const N93 = {v: 0}; tl.to(N93, {v: 93000, duration: 1.0, ease: "power2.out", onUpdate: () => { document.getElementById("n93").textContent = Math.round(N93.v).toLocaleString("en-US"); }}, 5.575);
+      tl.fromTo("#sp0", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 300, y: 0, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp1", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 282, y: 75, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp2", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 230, y: 141, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp3", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 150, y: 191, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp4", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 52, y: 217, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp5", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -52, y: 217, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp6", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -150, y: 191, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp7", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -230, y: 141, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp8", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -282, y: 75, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp9", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -300, y: 0, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp10", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -282, y: -75, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp11", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -230, y: -141, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp12", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -150, y: -191, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp13", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: -52, y: -217, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp14", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 52, y: -217, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp15", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 150, y: -191, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp16", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 230, y: -141, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.fromTo("#sp17", {opacity: 1, x: 0, y: 0, scale: 1}, {...{opacity: 0, x: 282, y: -75, scale: .3}, duration: 0.9, ease: "power2.out", immediateRender: false}, 6.075);
+      tl.to("#intro", {...{opacity: 0, scale: .92}, duration: 0.35, ease: "power2.in"}, 7.707);
+      tl.fromTo("#steps", {opacity: 0, y: -20}, {...{opacity: 1, y: 0}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 8.007);
+      tl.call(() => { const e = document.getElementById("stp0"); e.classList.add("on"); e.classList.remove("done"); }, null, 8.057);
+      tl.call(() => { const e = document.getElementById("stp0"); e.classList.remove("on"); }, null, 8.047);
+      tl.call(() => { const e = document.getElementById("stp0"); e.classList.remove("on"); e.classList.add("done"); }, null, 15.632);
+      tl.call(() => { const e = document.getElementById("stp0"); e.classList.add("on"); e.classList.remove("done"); }, null, 15.622);
+      tl.call(() => { const e = document.getElementById("stp1"); e.classList.add("on"); e.classList.remove("done"); }, null, 15.632);
+      tl.call(() => { const e = document.getElementById("stp1"); e.classList.remove("on"); }, null, 15.622);
+      tl.call(() => { const e = document.getElementById("stp1"); e.classList.remove("on"); e.classList.add("done"); }, null, 22.547);
+      tl.call(() => { const e = document.getElementById("stp1"); e.classList.add("on"); e.classList.remove("done"); }, null, 22.537);
+      tl.call(() => { const e = document.getElementById("stp2"); e.classList.add("on"); e.classList.remove("done"); }, null, 22.547);
+      tl.call(() => { const e = document.getElementById("stp2"); e.classList.remove("on"); }, null, 22.537);
+      tl.call(() => { const e = document.getElementById("stp2"); e.classList.remove("on"); e.classList.add("done"); }, null, 28.481);
+      tl.call(() => { const e = document.getElementById("stp2"); e.classList.add("on"); e.classList.remove("done"); }, null, 28.471);
+      tl.call(() => { const e = document.getElementById("stp3"); e.classList.add("on"); e.classList.remove("done"); }, null, 28.481);
+      tl.call(() => { const e = document.getElementById("stp3"); e.classList.remove("on"); }, null, 28.471);
+      tl.call(() => { const e = document.getElementById("stp3"); e.classList.remove("on"); e.classList.add("done"); }, null, 35.358);
+      tl.call(() => { const e = document.getElementById("stp3"); e.classList.add("on"); e.classList.remove("done"); }, null, 35.348);
+      tl.call(() => { const e = document.getElementById("stp4"); e.classList.add("on"); e.classList.remove("done"); }, null, 35.358);
+      tl.call(() => { const e = document.getElementById("stp4"); e.classList.remove("on"); }, null, 35.348);
+      tl.call(() => { const e = document.getElementById("stp4"); e.classList.remove("on"); e.classList.add("done"); }, null, 41.349);
+      tl.call(() => { const e = document.getElementById("stp4"); e.classList.add("on"); e.classList.remove("done"); }, null, 41.339);
+      tl.to("#steps", {...{opacity: 0, y: -20}, duration: 0.3, ease: "power2.in"}, 41.149);
+      tl.set("#sc0", {opacity: 1}, 7.857);
+      tl.fromTo("#rc0", {opacity: 0, rotationY: -70, x: -160, z: -300}, {...{opacity: 1, rotationY: 0, x: 0, z: 0}, duration: 0.6, ease: "back.out(1.3)", immediateRender: false}, 7.907);
+      (() => { const o = {v: 0}; tl.to(o, {v: 2600.0, duration: .9, ease: "power2.out", onUpdate: () => { const v = o.v; document.getElementById("sn0").textContent = v >= 1000 ? (v / 1000).toFixed(v < 10000 ? 1 : 0) + "k" : Math.round(v); }}, 8.407); })();
+      tl.fromTo("#sc0", {opacity: 1, rotationY: 0, x: 0}, {...{opacity: 0, rotationY: 50, x: 200}, duration: 0.3, ease: "power2.in", immediateRender: false}, 15.332);
+      tl.fromTo("#pr0", {opacity: 0, y: 60, rotationX: -40}, {...{opacity: 1, y: 0, rotationX: 0}, duration: 0.5, ease: "back.out(1.5)", immediateRender: false}, 9.242);
+      (() => { const s = "/animate a rocket launch, cut paper style"; const o = {v: 0}; tl.to(o, {v: s.length, duration: 1.3, ease: "none", onUpdate: () => { document.getElementById("ty0").textContent = s.slice(0, Math.round(o.v)); }}, 9.542); })();
+      tl.to("#rc0", {...{y: -40, scale: .9, opacity: .0}, duration: 0.5, ease: "power2.in"}, 11.343);
+      tl.to("#pr0", {...{y: -340}, duration: 0.55, ease: "power3.inOut"}, 11.343);
+      tl.fromTo("#cd0", {opacity: 0, rotationX: 60, y: 80}, {...{opacity: 1, rotationX: 0, y: 0}, duration: 0.5, ease: "back.out(1.4)", immediateRender: false}, 11.543);
+      tl.fromTo("#ln0", {opacity: 0, x: -30}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 11.743);
+      tl.fromTo("#ln1", {opacity: 0, x: -30}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 11.843);
+      tl.fromTo("#ln2", {opacity: 0, x: -30}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 11.943);
+      tl.fromTo("#ln3", {opacity: 0, x: -30}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 12.043);
+      tl.fromTo("#ln4", {opacity: 0, x: -30}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 12.143);
+      tl.to("#pr0", {...{opacity: 0, y: -40}, duration: 0.3, ease: "power2.in"}, 12.317);
+      tl.to("#cd0", {...{opacity: 0, y: -40}, duration: 0.3, ease: "power2.in"}, 12.317);
+      tl.fromTo("#tl0", {opacity: 0}, {...{opacity: 1}, duration: 0.4, ease: "power3.out", immediateRender: false}, 12.517);
+      tl.fromTo("#tl0 .tile:nth-child(1)", {opacity: 0, rotationY: 90, scale: .7}, {...{opacity: 1, rotationY: 0, scale: 1}, duration: 0.55, ease: "back.out(1.6)", immediateRender: false}, 12.617);
+      tl.fromTo("#tl0 .tile:nth-child(2)", {opacity: 0, rotationY: 90, scale: .7}, {...{opacity: 1, rotationY: 0, scale: 1}, duration: 0.55, ease: "back.out(1.6)", immediateRender: false}, 12.937);
+      tl.fromTo("#tl0 .tile:nth-child(3)", {opacity: 0, rotationY: 90, scale: .7}, {...{opacity: 1, rotationY: 0, scale: 1}, duration: 0.55, ease: "back.out(1.6)", immediateRender: false}, 13.257);
+      tl.fromTo("#sine", {strokeDasharray: 200, strokeDashoffset: 200}, {strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut", immediateRender: false}, 13.317);
+      tl.fromTo("#tl0 .c1", {y: 40}, {y: 0, duration: .6, ease: "back.out(2)", immediateRender: false}, 12.717); tl.fromTo("#tl0 .c2", {y: 60}, {y: 0, duration: .7, ease: "back.out(2)", immediateRender: false}, 12.817); tl.fromTo("#tl0 .c3", {y: -50, rotation: -20}, {y: 0, rotation: 0, duration: .7, ease: "back.out(2)", immediateRender: false}, 12.917);
+      tl.set("#sc1", {opacity: 1}, 15.432);
+      tl.fromTo("#rc1", {opacity: 0, rotationY: -70, x: -160, z: -300}, {...{opacity: 1, rotationY: 0, x: 0, z: 0}, duration: 0.6, ease: "back.out(1.3)", immediateRender: false}, 15.482);
+      (() => { const o = {v: 0}; tl.to(o, {v: 18000.0, duration: .9, ease: "power2.out", onUpdate: () => { const v = o.v; document.getElementById("sn1").textContent = v >= 1000 ? (v / 1000).toFixed(v < 10000 ? 1 : 0) + "k" : Math.round(v); }}, 15.982); })();
+      tl.fromTo("#sc1", {opacity: 1, rotationY: 0, x: 0}, {...{opacity: 0, rotationY: 50, x: 200}, duration: 0.3, ease: "power2.in", immediateRender: false}, 22.247);
+      tl.to("#rc1", {...{y: -40, scale: .9, opacity: 0}, duration: 0.45, ease: "power2.in"}, 16.868);
+      tl.fromTo("#pl1", {opacity: 0, rotationX: 50, y: 80}, {...{opacity: 1, rotationX: 0, y: 0}, duration: 0.55, ease: "back.out(1.4)", immediateRender: false}, 17.018);
+      tl.fromTo("#pg1", {scaleX: 0}, {scaleX: 1, duration: 3.91, ease: "none", immediateRender: false}, 17.368);
+      tl.fromTo("#vid1 .dot", {x: 0}, {x: 560, duration: 1.2, yoyo: true, repeat: 3, ease: "power2.inOut", immediateRender: false}, 17.368);
+      tl.fromTo("#ch1 span:nth-child(1)", {opacity: 0, y: 30, scale: .7}, {...{opacity: 1, y: 0, scale: 1}, duration: 0.4, ease: "back.out(2)", immediateRender: false}, 18.669);
+      tl.fromTo("#ch1 span:nth-child(2)", {opacity: 0, y: 30, scale: .7}, {...{opacity: 1, y: 0, scale: 1}, duration: 0.4, ease: "back.out(2)", immediateRender: false}, 18.969);
+      tl.fromTo("#ch1 span:nth-child(3)", {opacity: 0, y: 30, scale: .7}, {...{opacity: 1, y: 0, scale: 1}, duration: 0.4, ease: "back.out(2)", immediateRender: false}, 19.269);
+      tl.fromTo("#kit1", {opacity: 0, x: 200, rotationY: -60}, {...{opacity: 1, x: 0, rotationY: 0}, duration: 0.5, ease: "back.out(1.5)", immediateRender: false}, 20.574);
+      tl.to("#vid1", {background: "linear-gradient(135deg, #6516c7, #a75bfc)", duration: .6, ease: "power2.inOut"}, 21.274);
+      tl.set("#sc2", {opacity: 1}, 22.347);
+      tl.fromTo("#rc2", {opacity: 0, rotationY: -70, x: -160, z: -300}, {...{opacity: 1, rotationY: 0, x: 0, z: 0}, duration: 0.6, ease: "back.out(1.3)", immediateRender: false}, 22.397);
+      (() => { const o = {v: 0}; tl.to(o, {v: 32000.0, duration: .9, ease: "power2.out", onUpdate: () => { const v = o.v; document.getElementById("sn2").textContent = v >= 1000 ? (v / 1000).toFixed(v < 10000 ? 1 : 0) + "k" : Math.round(v); }}, 22.897); })();
+      tl.fromTo("#sc2", {opacity: 1, rotationY: 0, x: 0}, {...{opacity: 0, rotationY: 50, x: 200}, duration: 0.3, ease: "power2.in", immediateRender: false}, 28.181);
+      tl.to("#rc2", {...{y: -40, scale: .9, opacity: 0}, duration: 0.45, ease: "power2.in"}, 24.783);
+      tl.fromTo("#tr2", {opacity: 0, rotationX: 50, y: 80}, {...{opacity: 1, rotationX: 0, y: 0}, duration: 0.55, ease: "back.out(1.4)", immediateRender: false}, 24.933);
+      tl.fromTo("#tlx2", {opacity: 0, y: 60}, {...{opacity: 1, y: 0}, duration: 0.55, ease: "back.out(1.4)", immediateRender: false}, 25.083);
+      tl.to("#tr2 .p1 .w.x", {color: "#e5484d", duration: .2, stagger: .05}, 26.285);
+      tl.call(() => document.getElementById("tr2").classList.add("strike"), null, 26.285); tl.call(() => document.getElementById("tr2").classList.remove("strike"), null, 26.275);
+      tl.to("#tr2 .p1 .w.x", {opacity: 0, scale: .6, duration: .3, stagger: .03, ease: "power2.in"}, 26.985);
+      tl.to("#tr2 .p1", {opacity: 0, duration: .25}, 27.435); tl.fromTo("#tr2 .p2", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .35, ease: "power3.out", immediateRender: false}, 27.485);
+      tl.to("#tlx2 .t1 i.x", {background: "#e5484d", duration: .2}, 26.285); tl.to("#tlx2 .t1 i.x", {scaleY: 0, opacity: 0, duration: .3, stagger: .03, ease: "power2.in"}, 26.985);
+      tl.to("#tlx2 .t1", {opacity: 0, duration: .25}, 27.435); tl.fromTo("#tlx2 .t2", {opacity: 0, scaleX: 1.15}, {opacity: 1, scaleX: 1, duration: .4, ease: "power3.out", immediateRender: false}, 27.485);
+      tl.set("#sc3", {opacity: 1}, 28.281);
+      tl.fromTo("#rc3", {opacity: 0, rotationY: -70, x: -160, z: -300}, {...{opacity: 1, rotationY: 0, x: 0, z: 0}, duration: 0.6, ease: "back.out(1.3)", immediateRender: false}, 28.331);
+      (() => { const o = {v: 0}; tl.to(o, {v: 85000.0, duration: .9, ease: "power2.out", onUpdate: () => { const v = o.v; document.getElementById("sn3").textContent = v >= 1000 ? (v / 1000).toFixed(v < 10000 ? 1 : 0) + "k" : Math.round(v); }}, 28.831); })();
+      tl.fromTo("#sc3", {opacity: 1, rotationY: 0, x: 0}, {...{opacity: 0, rotationY: 50, x: 200}, duration: 0.3, ease: "power2.in", immediateRender: false}, 35.058);
+      tl.to("#rc3", {...{y: -40, scale: .9, opacity: 0}, duration: 0.4, ease: "power2.in"}, 29.050);
+      tl.fromTo("#em3", {opacity: 0, scale: .7}, {...{opacity: 1, scale: 1}, duration: 0.5, ease: "back.out(1.8)", immediateRender: false}, 29.200);
+      tl.to("#em3", {...{opacity: 0, scale: .8}, duration: 0.3, ease: "power2.in"}, 30.999);
+      tl.fromTo("#pr3", {opacity: 0, y: 60}, {...{opacity: 1, y: 0}, duration: 0.45, ease: "back.out(1.5)", immediateRender: false}, 31.049);
+      (() => { const s = "why is the sky blue?"; const o = {v: 0}; tl.to(o, {v: s.length, duration: .9, ease: "none", onUpdate: () => { document.getElementById("ty3").textContent = s.slice(0, Math.round(o.v)); }}, 31.349); })();
+      tl.fromTo("#ck3", {opacity: 0, rotationX: 50, y: 80}, {...{opacity: 1, rotationX: 0, y: 0}, duration: 0.5, ease: "back.out(1.4)", immediateRender: false}, 31.968);
+      tl.fromTo("#rw0", {opacity: .25}, {...{opacity: 1}, duration: 0.35, ease: "power3.out", immediateRender: false}, 32.218);
+      tl.call(() => document.getElementById("rw0").classList.add("ok"), null, 32.468); tl.call(() => document.getElementById("rw0").classList.remove("ok"), null, 32.458);
+      tl.fromTo("#rw1", {opacity: .25}, {...{opacity: 1}, duration: 0.35, ease: "power3.out", immediateRender: false}, 32.973);
+      tl.call(() => document.getElementById("rw1").classList.add("ok"), null, 33.223); tl.call(() => document.getElementById("rw1").classList.remove("ok"), null, 33.213);
+      tl.fromTo("#rw2", {opacity: .25}, {...{opacity: 1}, duration: 0.35, ease: "power3.out", immediateRender: false}, 33.369);
+      tl.call(() => document.getElementById("rw2").classList.add("ok"), null, 33.619); tl.call(() => document.getElementById("rw2").classList.remove("ok"), null, 33.609);
+      tl.fromTo("#rw3", {opacity: .25}, {...{opacity: 1}, duration: 0.35, ease: "power3.out", immediateRender: false}, 34.275);
+      tl.call(() => document.getElementById("rw3").classList.add("ok"), null, 34.525); tl.call(() => document.getElementById("rw3").classList.remove("ok"), null, 34.515);
+      tl.set("#sc4", {opacity: 1}, 35.158);
+      tl.fromTo("#rc4", {opacity: 0, rotationY: -70, x: -160, z: -300}, {...{opacity: 1, rotationY: 0, x: 0, z: 0}, duration: 0.6, ease: "back.out(1.3)", immediateRender: false}, 35.208);
+      (() => { const o = {v: 0}; tl.to(o, {v: 93000.0, duration: .9, ease: "power2.out", onUpdate: () => { const v = o.v; document.getElementById("sn4").textContent = v >= 1000 ? (v / 1000).toFixed(v < 10000 ? 1 : 0) + "k" : Math.round(v); }}, 35.708); })();
+      tl.fromTo("#sc4", {opacity: 1, rotationY: 0, x: 0}, {...{opacity: 0, rotationY: 50, x: 200}, duration: 0.3, ease: "power2.in", immediateRender: false}, 41.049);
+      tl.to("#rc4", {...{y: -40, scale: .9, opacity: 0}, duration: 0.4, ease: "power2.in"}, 37.456);
+      tl.fromTo("#ur4", {opacity: 0, y: 60}, {...{opacity: 1, y: 0}, duration: 0.45, ease: "back.out(1.5)", immediateRender: false}, 37.556);
+      tl.call(() => { document.getElementById("ty4").textContent = ""; }, null, 37.546); tl.call(() => { document.getElementById("ty4").textContent = "https://yourproduct.com"; }, null, 38.156);
+      tl.fromTo("#si4", {opacity: 0, rotationX: 50, y: 80}, {...{opacity: 1, rotationX: 0, y: 0}, duration: 0.55, ease: "back.out(1.4)", immediateRender: false}, 38.356);
+      tl.to("#si4", {...{opacity: 0, scale: .6, rotationY: 40}, duration: 0.35, ease: "power2.in"}, 39.645);
+      tl.fromTo("#fr0", {opacity: 0, y: 120, rotationZ: -10}, {...{opacity: 1, y: 0, rotationZ: 0}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 39.795);
+      tl.fromTo("#fr1", {opacity: 0, y: 120, rotationZ: -10}, {...{opacity: 1, y: 0, rotationZ: 0}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 39.895);
+      tl.fromTo("#fr2", {opacity: 0, y: 120, rotationZ: -10}, {...{opacity: 1, y: 0, rotationZ: 0}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 39.995);
+      tl.fromTo("#fr3", {opacity: 0, y: 120, rotationZ: -10}, {...{opacity: 1, y: 0, rotationZ: 0}, duration: 0.5, ease: "back.out(1.6)", immediateRender: false}, 40.095);
+      tl.fromTo("#fm4 .play", {opacity: 0, scale: .3}, {...{opacity: 1, scale: 1}, duration: 0.4, ease: "back.out(2.4)", immediateRender: false}, 40.445);
+      tl.fromTo("#fm4 .mp4", {opacity: 0, y: 20}, {...{opacity: 1, y: 0}, duration: 0.4, ease: "power3.out", immediateRender: false}, 40.545);
+      tl.set("#sc5", {opacity: 1}, 41.149);
+      tl.fromTo("#mn0", {opacity: 0, y: 200, rotation: 0}, {...{opacity: 1, y: 52, rotation: -14, x: -300}, duration: 0.55, ease: "back.out(1.5)", immediateRender: false}, 41.249);
+      tl.fromTo("#mn1", {opacity: 0, y: 200, rotation: 0}, {...{opacity: 1, y: 26, rotation: -7, x: -150}, duration: 0.55, ease: "back.out(1.5)", immediateRender: false}, 41.319);
+      tl.fromTo("#mn2", {opacity: 0, y: 200, rotation: 0}, {...{opacity: 1, y: 0, rotation: 0, x: 0}, duration: 0.55, ease: "back.out(1.5)", immediateRender: false}, 41.389);
+      tl.fromTo("#mn3", {opacity: 0, y: 200, rotation: 0}, {...{opacity: 1, y: 26, rotation: 7, x: 150}, duration: 0.55, ease: "back.out(1.5)", immediateRender: false}, 41.459);
+      tl.fromTo("#mn4", {opacity: 0, y: 200, rotation: 0}, {...{opacity: 1, y: 52, rotation: 14, x: 300}, duration: 0.55, ease: "back.out(1.5)", immediateRender: false}, 41.529);
+      tl.to("#sc5", {...{opacity: 0, scale: .9}, duration: 0.3, ease: "power2.in"}, 43.860);
+      tl.fromTo("#cbox", {opacity: 0, y: 50, scale: .92}, {...{opacity: 1, y: 0, scale: 1}, duration: 0.45, ease: "back.out(1.8)", immediateRender: false}, 44.110);
+      tl.fromTo("#ck0", {opacity: 0}, {...{opacity: 1}, duration: 0.04, ease: "none", immediateRender: false}, 44.539);
+      tl.fromTo("#ck1", {opacity: 0}, {...{opacity: 1}, duration: 0.04, ease: "none", immediateRender: false}, 44.599);
+      tl.fromTo("#ck2", {opacity: 0}, {...{opacity: 1}, duration: 0.04, ease: "none", immediateRender: false}, 44.659);
+      tl.fromTo("#ck3", {opacity: 0}, {...{opacity: 1}, duration: 0.04, ease: "none", immediateRender: false}, 44.719);
+      tl.fromTo("#cpost", {color: '#8a8299'}, {...{color: '#6516c7'}, duration: 0.25, ease: "power2.out", immediateRender: false}, 44.939);
+      tl.fromTo("#dm", {opacity: 0, y: 80, rotationX: 40}, {...{opacity: 1, y: 0, rotationX: 0}, duration: 0.55, ease: "back.out(1.5)", immediateRender: false}, 45.089);
+      tl.fromTo("#lk0", {opacity: 0, x: -20}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 45.389);
+      tl.fromTo("#lk1", {opacity: 0, x: -20}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 45.479);
+      tl.fromTo("#lk2", {opacity: 0, x: -20}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 45.569);
+      tl.fromTo("#lk3", {opacity: 0, x: -20}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 45.659);
+      tl.fromTo("#lk4", {opacity: 0, x: -20}, {...{opacity: 1, x: 0}, duration: 0.3, ease: "power3.out", immediateRender: false}, 45.749);
+      tl.set("#cp0", {opacity: 1}, 0.000);
+      tl.fromTo("#cw0_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 0.000);
+      tl.fromTo("#cw0_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 0.514);
+      tl.fromTo("#cw0_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 0.797);
+      tl.fromTo("#cw0_2 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 0.927);
+      tl.fromTo("#cw0_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 1.080);
+      tl.to("#cp0", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 1.613);
+      tl.set("#cp1", {opacity: 1}, 1.683);
+      tl.fromTo("#cw1_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 1.703);
+      tl.fromTo("#cw1_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 1.967);
+      tl.fromTo("#cw1_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 2.269);
+      tl.fromTo("#cw1_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 2.552);
+      tl.to("#cp1", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 2.764);
+      tl.set("#cp2", {opacity: 1}, 2.834);
+      tl.fromTo("#cw2_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 2.854);
+      tl.fromTo("#cw2_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 3.118);
+      tl.fromTo("#cw2_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 3.307);
+      tl.fromTo("#cw2_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 3.514);
+      tl.fromTo("#cw2_3 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 3.644);
+      tl.to("#cp2", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 3.670);
+      tl.set("#cp3", {opacity: 1}, 3.740);
+      tl.fromTo("#cw3_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 3.760);
+      tl.fromTo("#cw3_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 3.890);
+      tl.to("#cp3", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 4.597);
+      tl.set("#cp4", {opacity: 1}, 4.702);
+      tl.fromTo("#cw4_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 4.722);
+      tl.fromTo("#cw4_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 4.835);
+      tl.fromTo("#cw4_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 5.062);
+      tl.fromTo("#cw4_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 5.288);
+      tl.to("#cp4", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 5.405);
+      tl.set("#cp5", {opacity: 1}, 5.475);
+      tl.fromTo("#cw5_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 5.495);
+      tl.fromTo("#cw5_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 5.625);
+      tl.fromTo("#cw5_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 6.646);
+      tl.to("#cp5", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 7.389);
+      tl.set("#cp6", {opacity: 1}, 7.957);
+      tl.fromTo("#cw6_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 7.977);
+      tl.to("#cp6", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 8.132);
+      tl.set("#cp7", {opacity: 1}, 8.202);
+      tl.fromTo("#cw7_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 8.222);
+      tl.fromTo("#cw7_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 8.352);
+      tl.to("#cp7", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 8.965);
+      tl.set("#cp8", {opacity: 1}, 9.145);
+      tl.fromTo("#cw8_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 9.165);
+      tl.fromTo("#cw8_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 9.562);
+      tl.fromTo("#cw8_1 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 9.692);
+      tl.fromTo("#cw8_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 9.995);
+      tl.fromTo("#cw8_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 10.203);
+      tl.to("#cp8", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 10.245);
+      tl.set("#cp9", {opacity: 1}, 10.315);
+      tl.fromTo("#cw9_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 10.335);
+      tl.to("#cp9", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 10.868);
+      tl.set("#cp10", {opacity: 1}, 10.938);
+      tl.fromTo("#cw10_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 10.958);
+      tl.fromTo("#cw10_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 11.109);
+      tl.fromTo("#cw10_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 11.203);
+      tl.fromTo("#cw10_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 11.637);
+      tl.to("#cp10", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 11.641);
+      tl.set("#cp11", {opacity: 1}, 11.711);
+      tl.fromTo("#cw11_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 11.731);
+      tl.fromTo("#cw11_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 11.863);
+      tl.fromTo("#cw11_1 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 11.993);
+      tl.to("#cp11", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 12.453);
+      tl.set("#cp12", {opacity: 1}, 12.523);
+      tl.fromTo("#cw12_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 12.543);
+      tl.fromTo("#cw12_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 12.637);
+      tl.fromTo("#cw12_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 12.939);
+      tl.fromTo("#cw12_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 13.297);
+      tl.to("#cp12", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 13.434);
+      tl.set("#cp13", {opacity: 1}, 13.504);
+      tl.fromTo("#cw13_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 13.524);
+      tl.fromTo("#cw13_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 13.788);
+      tl.fromTo("#cw13_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 14.090);
+      tl.fromTo("#cw13_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 14.354);
+      tl.to("#cp13", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 15.097);
+      tl.set("#cp14", {opacity: 1}, 15.532);
+      tl.fromTo("#cw14_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 15.552);
+      tl.to("#cp14", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 15.682);
+      tl.set("#cp15", {opacity: 1}, 15.532);
+      tl.fromTo("#cw15_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 15.552);
+      tl.fromTo("#cw15_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 15.682);
+      tl.to("#cp15", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 16.972);
+      tl.set("#cp16", {opacity: 1}, 17.042);
+      tl.fromTo("#cw16_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 17.062);
+      tl.fromTo("#cw16_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 17.118);
+      tl.fromTo("#cw16_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 17.194);
+      tl.fromTo("#cw16_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 17.288);
+      tl.fromTo("#cw16_3 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 17.418);
+      tl.to("#cp16", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 17.462);
+      tl.set("#cp17", {opacity: 1}, 17.532);
+      tl.fromTo("#cw17_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 17.552);
+      tl.to("#cp17", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 17.839);
+      tl.set("#cp18", {opacity: 1}, 17.909);
+      tl.fromTo("#cw18_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 17.929);
+      tl.fromTo("#cw18_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 18.345);
+      tl.fromTo("#cw18_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 18.439);
+      tl.fromTo("#cw18_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 18.911);
+      tl.to("#cp18", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 18.915);
+      tl.set("#cp19", {opacity: 1}, 18.985);
+      tl.fromTo("#cw19_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 19.005);
+      tl.to("#cp19", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 19.613);
+      tl.set("#cp20", {opacity: 1}, 19.683);
+      tl.fromTo("#cw20_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 19.703);
+      tl.to("#cp20", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 20.255);
+      tl.set("#cp21", {opacity: 1}, 20.325);
+      tl.fromTo("#cw21_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 20.345);
+      tl.fromTo("#cw21_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 20.420);
+      tl.fromTo("#cw21_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 20.665);
+      tl.fromTo("#cw21_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 20.911);
+      tl.to("#cp21", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 20.934);
+      tl.set("#cp22", {opacity: 1}, 21.004);
+      tl.fromTo("#cw22_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 21.024);
+      tl.fromTo("#cw22_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 21.194);
+      tl.fromTo("#cw22_1 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 21.324);
+      tl.to("#cp22", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 21.955);
+      tl.set("#cp23", {opacity: 1}, 22.447);
+      tl.fromTo("#cw23_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 22.467);
+      tl.to("#cp23", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 22.597);
+      tl.set("#cp24", {opacity: 1}, 22.447);
+      tl.fromTo("#cw24_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 22.467);
+      tl.fromTo("#cw24_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 22.597);
+      tl.to("#cp24", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 23.811);
+      tl.set("#cp25", {opacity: 1}, 23.881);
+      tl.fromTo("#cw25_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 23.901);
+      tl.fromTo("#cw25_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 23.901);
+      tl.fromTo("#cw25_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 24.146);
+      tl.fromTo("#cw25_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 24.316);
+      tl.to("#cp25", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 24.434);
+      tl.set("#cp26", {opacity: 1}, 24.504);
+      tl.fromTo("#cw26_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 24.524);
+      tl.fromTo("#cw26_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 24.845);
+      tl.fromTo("#cw26_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 25.071);
+      tl.fromTo("#cw26_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 25.203);
+      tl.fromTo("#cw26_3 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 25.333);
+      tl.to("#cp26", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 25.547);
+      tl.set("#cp27", {opacity: 1}, 25.617);
+      tl.fromTo("#cw27_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 25.637);
+      tl.fromTo("#cw27_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 26.090);
+      tl.fromTo("#cw27_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 26.297);
+      tl.fromTo("#cw27_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 26.505);
+      tl.fromTo("#cw27_3 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 26.635);
+      tl.to("#cp27", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 26.736);
+      tl.set("#cp28", {opacity: 1}, 26.806);
+      tl.fromTo("#cw28_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 26.826);
+      tl.fromTo("#cw28_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 26.977);
+      tl.fromTo("#cw28_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 27.203);
+      tl.to("#cp28", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 27.946);
+      tl.set("#cp29", {opacity: 1}, 28.381);
+      tl.fromTo("#cw29_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 28.401);
+      tl.to("#cp29", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 28.531);
+      tl.set("#cp30", {opacity: 1}, 28.381);
+      tl.fromTo("#cw30_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 28.401);
+      tl.fromTo("#cw30_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 28.531);
+      tl.to("#cp30", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 29.330);
+      tl.set("#cp31", {opacity: 1}, 29.400);
+      tl.fromTo("#cw31_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 29.420);
+      tl.fromTo("#cw31_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 29.892);
+      tl.fromTo("#cw31_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 30.175);
+      tl.to("#cp31", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 30.500);
+      tl.set("#cp32", {opacity: 1}, 30.570);
+      tl.fromTo("#cw32_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 30.590);
+      tl.fromTo("#cw32_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 31.099);
+      tl.fromTo("#cw32_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 31.175);
+      tl.fromTo("#cw32_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 31.269);
+      tl.fromTo("#cw32_3 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 31.399);
+      tl.to("#cp32", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 31.481);
+      tl.set("#cp33", {opacity: 1}, 31.551);
+      tl.fromTo("#cw33_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 31.571);
+      tl.fromTo("#cw33_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 31.816);
+      tl.fromTo("#cw33_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 31.911);
+      tl.fromTo("#cw33_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 32.118);
+      tl.to("#cp33", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 32.198);
+      tl.set("#cp34", {opacity: 1}, 32.268);
+      tl.fromTo("#cw34_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 32.288);
+      tl.fromTo("#cw34_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 32.418);
+      tl.to("#cp34", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 32.481);
+      tl.set("#cp35", {opacity: 1}, 32.551);
+      tl.fromTo("#cw35_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 32.571);
+      tl.fromTo("#cw35_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 33.043);
+      tl.to("#cp35", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 33.349);
+      tl.set("#cp36", {opacity: 1}, 33.419);
+      tl.fromTo("#cw36_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 33.439);
+      tl.fromTo("#cw36_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 33.873);
+      tl.fromTo("#cw36_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 34.175);
+      tl.fromTo("#cw36_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 34.345);
+      tl.to("#cp36", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 34.500);
+      tl.set("#cp37", {opacity: 1}, 34.570);
+      tl.fromTo("#cw37_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 34.590);
+      tl.to("#cp37", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 35.188);
+      tl.set("#cp38", {opacity: 1}, 35.258);
+      tl.fromTo("#cw38_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 35.278);
+      tl.fromTo("#cw38_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 35.675);
+      tl.to("#cp38", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 36.455);
+      tl.set("#cp39", {opacity: 1}, 36.579);
+      tl.fromTo("#cw39_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 36.599);
+      tl.fromTo("#cw39_0 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 36.729);
+      tl.to("#cp39", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 37.245);
+      tl.set("#cp40", {opacity: 1}, 37.315);
+      tl.fromTo("#cw40_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 37.335);
+      tl.fromTo("#cw40_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 37.429);
+      tl.to("#cp40", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 37.736);
+      tl.set("#cp41", {opacity: 1}, 37.806);
+      tl.fromTo("#cw41_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 37.826);
+      tl.fromTo("#cw41_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 38.109);
+      tl.fromTo("#cw41_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 38.297);
+      tl.fromTo("#cw41_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 38.543);
+      tl.to("#cp41", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 39.113);
+      tl.set("#cp42", {opacity: 1}, 39.183);
+      tl.fromTo("#cw42_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 39.203);
+      tl.fromTo("#cw42_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 39.373);
+      tl.fromTo("#cw42_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 39.467);
+      tl.fromTo("#cw42_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 39.675);
+      tl.to("#cp42", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 39.736);
+      tl.set("#cp43", {opacity: 1}, 39.806);
+      tl.fromTo("#cw43_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 39.826);
+      tl.fromTo("#cw43_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 40.014);
+      tl.fromTo("#cw43_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 40.165);
+      tl.fromTo("#cw43_2 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 40.295);
+      tl.fromTo("#cw43_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 40.411);
+      tl.to("#cp43", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 41.179);
+      tl.set("#cp44", {opacity: 1}, 41.249);
+      tl.fromTo("#cw44_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 41.269);
+      tl.fromTo("#cw44_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 41.703);
+      tl.fromTo("#cw44_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 41.854);
+      tl.fromTo("#cw44_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 42.005);
+      tl.to("#cp44", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 42.009);
+      tl.set("#cp45", {opacity: 1}, 42.079);
+      tl.fromTo("#cw45_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 42.099);
+      tl.to("#cp45", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 42.670);
+      tl.set("#cp46", {opacity: 1}, 42.740);
+      tl.fromTo("#cw46_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 42.760);
+      tl.fromTo("#cw46_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 42.854);
+      tl.fromTo("#cw46_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 43.175);
+      tl.fromTo("#cw46_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 43.401);
+      tl.fromTo("#cw46_3 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 43.531);
+      tl.to("#cp46", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 43.990);
+      tl.set("#cp47", {opacity: 1}, 44.060);
+      tl.fromTo("#cw47_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 44.080);
+      tl.fromTo("#cw47_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 44.609);
+      tl.fromTo("#cw47_1 .bx", {scaleX: 0, opacity: 0}, {...{scaleX: 1, opacity: 1}, duration: 0.3, ease: "power3.out", immediateRender: false}, 44.739);
+      tl.to("#cp47", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 45.104);
+      tl.set("#cp48", {opacity: 1}, 45.174);
+      tl.fromTo("#cw48_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 45.194);
+      tl.fromTo("#cw48_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 45.269);
+      tl.fromTo("#cw48_2", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 45.420);
+      tl.fromTo("#cw48_3", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 45.571);
+      tl.to("#cp48", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 45.632);
+      tl.set("#cp49", {opacity: 1}, 45.702);
+      tl.fromTo("#cw49_0", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 45.722);
+      tl.fromTo("#cw49_1", {opacity: 0, y: 34, filter: 'blur(8px)'}, {...{opacity: 1, y: 0, filter: 'blur(0px)'}, duration: 0.3, ease: "back.out(2)", immediateRender: false}, 45.854);
+      tl.to("#cp49", {...{opacity: 0, y: -16}, duration: 0.07, ease: "power2.in"}, 46.547);
+      tl.set({}, {}, 47.72);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
