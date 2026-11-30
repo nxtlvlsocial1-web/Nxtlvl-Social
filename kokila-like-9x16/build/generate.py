@@ -60,12 +60,10 @@ def show(sel, t0, t1):
 SPLIT_END = 36                       # the split runs through line 2 ("...everything you do.")
 REF_SHARE = .40                      # owner rule (2026-11-18): 60 % her full frame, 40 % reference footage
 # top half of the split: (first word, clip, in-point s)
-TOP_CLIPS = [(0, "t_care", 5.5),         # No matter how good you are (a woman helping an elderly man)
-             (6, "t_helpup", 4.4),       # or how much good you do, (a man helping another up off the ground)
-             (12, "t_bullied", .5),      # there will always be people who won't like you. (kids laughing at a girl)
-             (21, "t_complain2", 1.0),   # They'll complain about you, (coworkers complaining at a man at his desk)
-             (25, "t_talk", 3.0),        # talk about you (two coworkers talking about him)
-             (28, "t_wrong", 2.0)]       # and find something wrong in everything you do. (a man jabbing at her work)
+# v3 (owner, 2026-11-30): the whole hook split shows one clip of Rahul Gandhi, taken from a viral Instagram reel
+# (owner's choice, option B: used as found, credited "Clip: social media"; the original outlet is not identifiable)
+TOP_CLIPS = [(0, "t_rahul", 0.0)]        # No matter how good you are ... in everything you do.
+CREDIT = "Clip: social media"
 # full-screen reference shots after the split: (first word, end word, clip, in-point s)
 FULL_REFS = [(60, 62, "f_tears", 2.0),   # their insecurities, (a woman wiping tears at the mirror)
              (79, 83, "f_stairs", 2.0),   # (Keep) doing good, keep growing (climbing stairs, step by step)
@@ -118,6 +116,9 @@ def layout():
         show(f"#{vid}", t0, t1)
         if i:
             CUES.append((t0, "swish"))
+    if CREDIT:
+        POST.append(f'<div id="credit">{CREDIT}</div>')
+        show("#credit", 0, ts)
     js('tl.fromTo("#hook .hb", {scale: 1.12}, {scale: 1, duration: .35, ease: "back.out(2)", immediateRender: false}, 0);')
     CUES.append((0.0, "boom"))
     # full: her face, a jump-cut punch-in on alternate lines, a few full-screen reference shots
@@ -160,6 +161,8 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 #fullin video, #hold {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }}
 #hold {{ opacity: 0; }}
 .fullref {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform-origin: 50% 50%; }}
+#credit {{ position: absolute; left: 28px; top: 700px; z-index: 7; background: rgba(0,0,0,.55); color: #fff; font: 600 24px/1 "Fredoka";
+  padding: 7px 14px 8px; border-radius: 10px; opacity: 0; }}
 .cap {{ position: absolute; left: 0; width: {FW}px; text-align: center; opacity: 0; z-index: 9; }}
 .cap span {{ display: inline-block; background: #fff; color: #000; font: 600 46px/1 "Fredoka"; padding: 10px 20px 12px; border-radius: 12px;
   letter-spacing: -.005em; }}
