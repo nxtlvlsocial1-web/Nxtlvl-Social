@@ -25,20 +25,22 @@ yaar Diptesh, yeh hona chahiye, yeh kami nahi, yeh kami nahi, yeh, yeh, yeh, wha
 directly DM kar sakte ho. Your suggestions are always welcome to me. I love to do for the better design for your
 kids, for India, to the world. Thanks so much!
 
-## Beats
+## Beats (draft 2: three layouts, one transition)
 
-| Time        | Beat                         | On screen                                                        |
-| ----------- | ---------------------------- | ---------------------------------------------------------------- |
-| 0.0-1.2     | Hook                         | "THE WEBSITE IS LIVE" sticker slams on "live", punch-in, flash   |
-| 1.2-4.6     | Waitlist                     | sign-up card types, button taps to "YOU'RE IN", 20% OFF stamp, "ON LAUNCH DAY" |
-| 4.9-6.6     | Second thing                 | "AND THE 1ST > 2ND THING" roller                                 |
-| 6.6-9.8     | DM me                        | DM card (typing dots, two parent messages), "DM ME!" sticker      |
-| 10.0-16.3   | Koi bhi suggestion           | idea bubble, "DIPTESH that's me!" tag with comic zoom, six idea chips |
-| 16.3-21.4   | Parents                      | "Aap parent ho?", "DM karo" button, paper plane, "ALWAYS WELCOME" + heart |
-| 22.3-25.9   | Better design                | speaker to a face circle on lemon; blurred "Kids' bags today..." collage gets an X; backpack line drawing, "BETTER DESIGN" |
-| 26.0-28.6   | India to the world           | "FOR INDIA" (tricolour bar), arrow, spinning globe "WORLD"       |
-| 28.7-29.8   | Thanks                       | hearts float up                                                  |
-| 29.8-33.0   | End card                     | lemon wipe; logo, "Join the waitlist", "20% OFF AT LAUNCH", "Link in bio", "DM us your ideas" |
+Owner's notes on draft 1: too many transitions, use split screen for some parts and full screen for others, nothing
+tilted, everything aligned; the website is iamlemon.in. Draft 2 uses one move only (the lemon panel slides up or down),
+no rotation, shakes, bounces, confetti or flashes, and centred elements on a 90 px margin grid.
+
+| Time        | Layout                         | On screen                                                       |
+| ----------- | ------------------------------ | --------------------------------------------------------------- |
+| 0.0-0.5     | full screen                    | captions only                                                   |
+| 0.5-4.6     | split (speaker top, panel 860) | browser window at iamlemon.in: LIVE, email typed, YOU'RE IN, 20% OFF at launch |
+| 4.6-6.6     | full screen                    | captions only, slow push-in                                     |
+| 6.6-16.1    | split                          | DM window (typing, two parent messages), then "Koi bhi suggestion?" with a 2x3 grid of ideas |
+| 16.1-22.1   | full screen                    | one centred pill: "Parent ho? DM karo", then "Ideas always welcome" |
+| 22.1-26.0   | full-screen graphic            | "Kids' bags today..." (blurred collage, X), then the backpack draws, "BETTER DESIGN" |
+| 26.0-29.8   | full screen                    | one centred pill: "For India" (tricolour), then "India to the world" |
+| 29.8-33.0   | full-screen graphic (end card) | logo, "Join the waitlist at", iamlemon.in, 20% OFF AT LAUNCH, "DM us your ideas" |
 
 ## Customizations
 
@@ -52,4 +54,4 @@ kids, for India, to the world. Thanks so much!
 
 - Safe zones: house rule (top 250, bottom 400, 60 px sides); captions also keep 110 px off the right edge for the
   Reels action buttons. The CLI's stricter TikTok/Shorts bands are reported as warnings by `check`.
-- No website URL was given, so the CTA is "Link in bio".
+- Website: iamlemon.in (on the browser window and the end card).

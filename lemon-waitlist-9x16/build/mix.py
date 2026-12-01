@@ -154,78 +154,29 @@ for k in range(6):
 
 CUES = []
 add = lambda t, n, g=0.0, p=0.0: CUES.append((t, n, g, p))
-# hook: the sticker, then LIVE slams in
-add(0.22, "pop", -10)
-add(0.78, "whoosh_short", -13)
-add(0.93, "impact", -5); add(0.95, "ding_hi", -17, 0.3)
-add(1.22, "whoosh", -12, 0.5)
-# waitlist card, typing, tap, 20% stamp, ribbon
-add(1.26, "whoosh_short", -13, -0.2)
-for i in range(0, 15, 2):
-    add(1.62 + i * 0.03, "key", -19, 0.1)
-add(2.26, "tick", -9); add(2.34, "ding", -12)
-add(2.68, "whoosh_short", -11, 0.4)
-add(2.86, "impact", -4, 0.3)
-for k in range(6):
-    add(2.92 + k * 0.05, "pop_hi", -21, -0.6 + 0.25 * k)
-add(3.45, "zip", -15, 0.4)
-add(4.55, "whoosh", -13)
-# the second thing
-add(4.9, "pop", -10)
-add(5.36, "whoosh_short", -15); add(5.43, "pop_hi", -8); add(6.04, "impact_small", -10)
-add(6.5, "whoosh_short", -15)
-# DM
-add(6.66, "whoosh", -12)
-add(7.0, "pop_lo", -17); add(7.59, "pop_hi", -9, 0.6)
-add(7.62, "whoosh_short", -16, 0.3); add(7.62, "pop", -10, 0.2)
-add(8.3, "pop", -12, 0.2)
-add(9.8, "whoosh", -14)
-# suggestions
-add(10.02, "pop", -9)
-add(10.1, "ding", -15)
-add(12.12, "boing", -8, -0.2); add(12.14, "pop", -13, -0.5)
+# one soft whoosh per layout change (the lemon panel sliding up or down)
+for t in (0.5, 4.55, 6.56, 16.08, 22.1, 25.95, 29.75):
+    add(t, "whoosh", -15)
+# split 1: website live, waitlist
+add(0.93, "ding_hi", -19)
+for i in range(0, 15, 3):
+    add(1.62 + i * 0.03, "key", -22, 0.1)
+add(2.26, "tick", -13); add(2.34, "ding", -16)
+add(2.86, "pop_hi", -13)
+# split 2: DM, suggestions
+add(7.62, "pop", -15, 0.2); add(8.3, "pop", -16, 0.2)
+add(10.02, "pop_lo", -17)
 for k, t in enumerate([12.76, 13.7, 14.5, 15.02, 15.26, 15.54]):
-    add(t, f"pop{k}", -10, (-0.4, 0.4)[k % 2])
-add(15.56, "sparkle", -17)
-add(16.1, "whoosh", -13)
+    add(t, f"pop{k}", -16, (-0.3, 0.3)[k % 2])
 # parents
-add(16.38, "pop", -9)
-add(17.44, "pop_hi", -12)
-add(17.85, "tick", -10); add(17.9, "whoosh_long", -9, 0.5)
-add(18.82, "whoosh_short", -15)
-add(19.92, "pop_hi", -12)
-add(20.42, "ding", -10, 0.4)
-for k in range(5):
-    add(20.47 + k * 0.05, "pop_hi", -22, 0.2 + 0.15 * k)
-add(21.2, "whoosh", -13)
-# picture-in-picture, the bags, better design
-add(22.3, "whoosh_long", -8, 0.3)
-add(22.5, "whoosh_short", -13, -0.2)
-add(22.75, "pop", -15, 0.5)
-add(23.56, "whoosh_short", -14)
-add(23.7, "impact", -5)
-add(24.08, "whoosh", -10, -0.5)
-add(24.22, "zip", -15); add(24.55, "zip", -17)
-add(24.75, "pop_hi", -16)
-add(25.2, "sparkle", -14)
-add(25.75, "whoosh_short", -15)
-add(25.85, "whoosh_long", -11, 0.3)
-# India, the world, thanks
-add(26.12, "pop", -9)
-add(26.85, "whoosh_short", -15)
-add(27.9, "whoosh_short", -12, 0.4)
-add(27.94, "impact", -6); add(27.96, "ding", -15, 0.4)
-add(28.62, "whoosh_short", -16)
-for k in range(4):
-    add(28.72 + k * 0.12, "pop_lo", -19, (-0.5, 0.5)[k % 2])
+add(16.6, "pop_lo", -18); add(19.9, "pop_lo", -18)
+# bags today, better design
+add(23.7, "impact_small", -12)
+add(24.2, "zip", -19)
+# India, the world
+add(26.15, "pop_lo", -18); add(27.94, "ding", -17)
 # end card
-add(29.75, "whoosh_long", -7)
-add(30.15, "impact_small", -8)
-add(30.45, "impact", -9)
-for k in range(6):
-    add(30.65 + k * 0.05, "pop_hi", -21, -0.6 + 0.25 * k)
-add(30.8, "pop_hi", -9)
-add(30.95, "ding", -12)
+add(30.5, "pop_hi", -15); add(30.9, "ding", -15)
 
 
 def write_wav(path, data):
