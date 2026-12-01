@@ -2,6 +2,7 @@
 
 No CTA keyword was given for this reel, so the description opens on the hook (her rule: no CTA unless given).
 No music in the video. Sound effects are CC0 (no credit needed); stock clips are Pexels (no credit needed).
+v3: the hook split shows a Rahul Gandhi clip from social media, so the post carries a clip credit line.
 
 ```
 Not everyone will like you.
@@ -17,6 +18,7 @@ But their opinion is not a reflection of who you are. Sometimes it is a reflecti
 You don't need everyone to like you. You just need to like yourself.
 
 Dr S Kokila
+Clip in the opening: social media
 
 #selflove #mentalhealth #selfworth #confidence #mindset
 not everyone will like you, how to deal with criticism, self worth, people talking behind your back, dealing with negative people, self love quotes, mental health tips, doctor advice
