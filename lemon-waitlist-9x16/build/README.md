@@ -2,8 +2,8 @@
 
 Run everything from the project root.
 
-1. Footage: the client clip (IMG_5147.mov, not in git) re-encoded with a light grade and a keyframe every frame-second:
-   `ffmpeg -i IMG_5147.mov -an -vf "eq=contrast=1.05:saturation=1.12:gamma=0.98,unsharp=5:5:0.35" -c:v libx264 -crf 17 -g 30 -keyint_min 30 -pix_fmt yuv420p -movflags +faststart -r 30 assets/video/a-roll.mp4`
+1. Footage: the client clip (IMG_5147.mov, iPhone HLG HDR, not in git) tone-mapped to SDR BT.709 (an HDR source sends the renderer down its slow layered-HDR path), lightly graded, a keyframe every second:
+   `ffmpeg -i IMG_5147.mov -an -vf "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=contrast=1.05:saturation=1.12:gamma=0.98,unsharp=5:5:0.35" -c:v libx264 -crf 17 -g 30 -keyint_min 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -r 30 assets/video/a-roll.mp4`
 2. Voice: the clip's own audio, cleaned:
    `ffmpeg -i IMG_5147.mov -vn -af "highpass=f=80,afftdn=nf=-32,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=3,alimiter=limit=0.89" -ar 48000 -ac 1 assets/audio/voice.wav`
 3. Word timings: `npx hyperframes transcribe` with `small.en` for the English and `small --language hi` for the Hinglish
