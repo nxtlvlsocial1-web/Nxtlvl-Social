@@ -1,0 +1,53 @@
+[
+ {
+  "id": "g1",
+  "beat": "hook 70 (proof on frame 1)",
+  "text": "This Claude skill makes unlimited videos, in any style.",
+  "ex": 0.7,
+  "at": null
+ },
+ {
+  "id": "g2",
+  "beat": "contrast",
+  "text": "And you're probably thinking, making one must be really hard. Honestly? It is.",
+  "ex": 0.7,
+  "at": null
+ },
+ {
+  "id": "g3",
+  "beat": "peak (real number)",
+  "text": "Our last reel had over 500 timed animations.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Our last reel had over five hundred timed animations."
+ },
+ {
+  "id": "g4",
+  "beat": "reveal",
+  "text": "So I set Claude up with one free skill: HyperFrames.",
+  "ex": 0.7,
+  "at": null
+ },
+ {
+  "id": "g5",
+  "beat": "payoff",
+  "text": "Now I just ask for the video, and Claude builds the whole thing. Script, scenes, captions, render.",
+  "ex": 0.7,
+  "at": null
+ },
+ {
+  "id": "g6",
+  "beat": "punch",
+  "text": "No editing. Just one chat.",
+  "ex": 0.7,
+  "at": null
+ },
+ {
+  "id": "g7",
+  "beat": "CTA",
+  "text": "Comment VIDEO, and I'll send it to you.",
+  "ex": 0.7,
+  "at": null,
+  "say": "Comment video, and I'll send it to you."
+ }
+]

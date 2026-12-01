@@ -1,0 +1,61 @@
+{
+ "duration": 25.83,
+ "takes": [
+  {
+   "line": "g1",
+   "take": 0,
+   "heard": "This Claude skill makes unlimited videos in any style.",
+   "errors": 0,
+   "pitch_spread_hz": 122,
+   "dynamics": 0.591
+  },
+  {
+   "line": "g2",
+   "take": 0,
+   "heard": "you're probably thinking making one must be really hard. Honestly, it is.",
+   "errors": 1,
+   "pitch_spread_hz": 104,
+   "dynamics": 0.53
+  },
+  {
+   "line": "g3",
+   "take": 0,
+   "heard": "Our last reel had over 500 timed animations.",
+   "errors": 0,
+   "pitch_spread_hz": 128,
+   "dynamics": 0.489
+  },
+  {
+   "line": "g4",
+   "take": 0,
+   "heard": "So I set Claude up with one free skill, Hyper Frames.",
+   "errors": 2,
+   "pitch_spread_hz": 171,
+   "dynamics": 0.609
+  },
+  {
+   "line": "g5",
+   "take": 0,
+   "heard": "Now I just ask for the video, and Claude builds the whole thing. Script, scenes, captions, render.",
+   "errors": 0,
+   "pitch_spread_hz": 154,
+   "dynamics": 0.54
+  },
+  {
+   "line": "g6",
+   "take": 0,
+   "heard": "No editing, just one chat.",
+   "errors": 0,
+   "pitch_spread_hz": 198,
+   "dynamics": 0.505
+  },
+  {
+   "line": "g7",
+   "take": 0,
+   "heard": "Comment video, and I'll send it to you.",
+   "errors": 0,
+   "pitch_spread_hz": 143,
+   "dynamics": 0.475
+  }
+ ]
+}

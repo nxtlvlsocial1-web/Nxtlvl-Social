@@ -1,0 +1,6 @@
+  0.0-  4.7 This Claude skill makes unlimited In This Town videos, in any style, and you're probably
+  4.7-  8.8 thinking making one must be extremely hard, and honestly, it is.
+  8.8- 11.9 So I spent three days setting up a Claude skill that does it for you.
+ 11.9- 14.8 Now you just ask for the video, and Claude makes the whole thing.
+ 14.8- 16.3 No editing, just one chat.
+ 16.3- 17.9 So comment town, and I'll send it to you.
