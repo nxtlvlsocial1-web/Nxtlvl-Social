@@ -9,5 +9,5 @@ Status: provisional. Only a 96 px logo was supplied (logo-96.webp / logo-96.png)
   on a light cream disc (#FFF6E8) with a gold ring, as in elytarot-xmas-9x16.
 - Type used: Cinzel (titles, card names), Playfair Display italic (soft lines), Inter (UI, URL). All SIL OFL.
 - Tone: warm, mystical, reassuring; no fear-based predictions. English.
-- Projects: elytarot-xmas-9x16/ (Christmas pick-a-card reel, 27 s, 3D); elytarot-guidance-9x16/ ("Ask Ely" brand reel, 30.5 s, glowing 3D).
+- Projects: elytarot-xmas-9x16/ (Christmas pick-a-card reel, 27 s, 3D); elytarot-guidance-9x16/ ("Ask Ely" brand reel, 30.5 s, glowing 3D); elytarot-xmas-guidance-9x16/ (Christmas "Ask Ely", 29.5 s).
 - Closing tagline: "When You Need Divine Guidance, Ask Ely."
