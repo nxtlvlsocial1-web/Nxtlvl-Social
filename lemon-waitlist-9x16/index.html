@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Fredoka"; font-weight: 500; src: url("assets/fonts/fredoka-latin-500-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Fredoka"; font-weight: 600; src: url("assets/fonts/fredoka-latin-600-normal.woff2") format("woff2"); font-display: block; }
+      @font-face { font-family: "Fredoka"; font-weight: 700; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-display: block; }
+      :root {
+        --lemon: #ffdd2e; --zest: #fff4b0; --navy: #1b1f4b; --leaf: #2fbf71;
+        --berry: #ff5c7a; --berry2: #e0335a; --sky: #4aa8ff; --sky2: #1f6fd1; --white: #ffffff; --ink2: #6b6f8f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Fredoka", sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+      .abs { position: absolute; }
+      .lemonbg { background-color: var(--lemon); background-image: radial-gradient(rgba(255, 255, 255, 0.55) 7px, transparent 8px); background-size: 64px 64px; }
+
+      /* camera: zoom / picture-in-picture wrapper around the footage */
+      #cam { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+      #shake { position: absolute; inset: 0; }
+      #aroll { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #vign { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, transparent 55%, rgba(10, 12, 40, 0.28) 100%); }
+      #bgfill { z-index: 0; }
+      #pipring { z-index: 2; }
+      .ring { position: absolute; left: 676px; top: 326px; width: 288px; height: 288px; border-radius: 50%; border: 10px solid var(--navy); box-shadow: 0 0 0 8px var(--white), 0 18px 40px rgba(27, 31, 75, 0.35); }
+
+      /* logo bug */
+      #bug { z-index: 6; }
+      .bugpill { position: absolute; left: 60px; top: 264px; width: 196px; height: 100px; border-radius: 30px; background: var(--navy); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(10, 12, 40, 0.3); }
+      .bugpill img { width: 150px; height: 72px; display: block; }
+
+      .cards { z-index: 5; }
+      .card { position: absolute; left: 110px; top: 985px; width: 860px; height: 330px; border-radius: 40px; background: var(--white); box-shadow: 0 22px 50px rgba(10, 12, 40, 0.35); overflow: hidden; }
+      .txt-navy { color: var(--navy); }
+
+      /* hook sticker */
+      #live-wrap { position: absolute; left: 220px; top: 1020px; width: 640px; height: 320px; }
+      #live-rays { position: absolute; left: 20px; top: -140px; width: 600px; height: 600px; }
+      #live-plate { position: absolute; inset: 0; z-index: 0; border-radius: 44px; background: var(--lemon); box-shadow: 0 0 0 10px var(--navy), 0 26px 50px rgba(10, 12, 40, 0.4); }
+      #live-top { position: absolute; z-index: 2; left: 0; right: 0; top: 34px; text-align: center; font-weight: 600; font-size: 50px; color: var(--navy); letter-spacing: 2px; }
+      #live-row { position: absolute; z-index: 2; left: 0; right: 0; top: 96px; height: 190px; display: flex; align-items: center; justify-content: center; gap: 26px; }
+      #live-dot { width: 54px; height: 54px; border-radius: 50%; background: var(--berry); box-shadow: 0 0 0 10px rgba(255, 92, 122, 0.3); }
+      #live-word { font-weight: 700; font-size: 176px; line-height: 1; color: var(--navy); letter-spacing: 4px; }
+
+      /* waitlist */
+      .w-head { position: absolute; left: 36px; top: 30px; right: 36px; height: 62px; display: flex; align-items: center; justify-content: space-between; }
+      .w-head img { width: 129px; height: 62px; }
+      .pill-open { display: flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 999px; background: #e9f9f0; color: #17804a; font-weight: 600; font-size: 30px; }
+      .pill-open i { width: 16px; height: 16px; border-radius: 50%; background: var(--leaf); display: block; }
+      .w-input { position: absolute; left: 36px; right: 36px; top: 112px; height: 86px; border-radius: 24px; border: 4px solid #e4e6f0; display: flex; align-items: center; padding: 0 28px; font-size: 38px; font-weight: 500; color: var(--navy); }
+      .w-ph { position: absolute; left: 32px; top: 0; bottom: 0; display: flex; align-items: center; color: #a3a7bf; }
+      #w-typed { display: flex; }
+      #w-typed span { opacity: 0; }
+      #w-caret { width: 4px; height: 46px; background: var(--navy); margin-left: 4px; }
+      .w-btn { position: absolute; left: 36px; right: 36px; top: 218px; height: 90px; border-radius: 26px; background: var(--lemon); overflow: hidden; }
+      .w-btn-a, .w-btn-b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 700; font-size: 44px; letter-spacing: 1px; }
+      .w-btn-a { color: var(--navy); }
+      .w-btn-b { color: var(--white); background: var(--leaf); opacity: 0; }
+      #w-tap { position: absolute; left: 640px; top: 1210px; width: 90px; height: 90px; border-radius: 50%; border: 8px solid var(--navy); opacity: 0; }
+      #stamp { position: absolute; left: 755px; top: 820px; width: 250px; height: 250px; }
+      .st-disc { position: absolute; inset: 0; border-radius: 50%; background: var(--berry2); box-shadow: 0 16px 34px rgba(150, 20, 50, 0.4); }
+      .st-ring { position: absolute; inset: 16px; border-radius: 50%; border: 5px dashed rgba(255, 255, 255, 0.85); }
+      .st-num { position: absolute; left: 0; right: 0; top: 50px; text-align: center; color: var(--white); font-weight: 700; font-size: 100px; line-height: 1; }
+      .st-off { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: var(--white); font-weight: 700; font-size: 50px; letter-spacing: 6px; line-height: 1; }
+      #ribbon { position: absolute; left: 740px; top: 1062px; width: 280px; height: 58px; border-radius: 16px; background: var(--navy); color: var(--lemon); font-weight: 700; font-size: 30px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; }
+
+      /* second thing */
+      #two { position: absolute; left: 150px; top: 1035px; width: 780px; height: 230px; }
+      #two-plate { position: absolute; inset: 0; border-radius: 40px; background: var(--lemon); box-shadow: 0 0 0 10px var(--navy), 0 24px 46px rgba(10, 12, 40, 0.4); }
+      #two-k { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 44px; font-weight: 600; color: var(--navy); letter-spacing: 4px; }
+      #two-row { position: absolute; left: 0; right: 0; top: 74px; height: 140px; display: flex; align-items: center; justify-content: center; gap: 28px; }
+      #two-word { font-weight: 700; font-size: 116px; line-height: 1; color: var(--navy); }
+      #two-win { position: relative; width: 236px; height: 140px; border-radius: 34px; background: var(--navy); overflow: hidden; }
+      .two-d { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 100px; color: var(--lemon); line-height: 1; }
+
+      /* DM */
+      .dm-head { position: absolute; left: 32px; top: 26px; right: 32px; height: 80px; display: flex; align-items: center; gap: 18px; }
+      .dm-av { width: 78px; height: 78px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+      .dm-name { font-weight: 700; font-size: 40px; color: var(--navy); line-height: 1.05; }
+      .dm-sub { font-weight: 500; font-size: 28px; color: var(--ink2); line-height: 1.1; }
+      .dm-tag { margin-left: auto; padding: 8px 20px; border-radius: 999px; background: #eaf4ff; color: #1f6fc4; font-weight: 600; font-size: 28px; }
+      .dm-line { position: absolute; left: 32px; right: 32px; top: 120px; height: 3px; background: #eef0f6; }
+      .bub { position: absolute; right: 36px; height: 76px; border-radius: 38px 38px 10px 38px; background: var(--sky2); color: var(--white); font-weight: 600; font-size: 36px; display: flex; align-items: center; padding: 0 30px; white-space: nowrap; }
+      #dm-dots { top: 146px; width: 140px; justify-content: center; gap: 12px; padding: 0; }
+      #dm-dots i { width: 16px; height: 16px; border-radius: 50%; background: var(--white); display: block; }
+      #dm-b1 { top: 146px; opacity: 0; }
+      #dm-b2 { top: 234px; opacity: 0; }
+      #dmme { position: absolute; left: 800px; top: 440px; width: 220px; height: 112px; border-radius: 30px; background: var(--lemon); box-shadow: 0 0 0 7px var(--navy), 0 14px 30px rgba(10, 12, 40, 0.35); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 46px; color: var(--navy); }
+
+      /* suggestions */
+      #sug-head { position: absolute; left: 190px; top: 975px; width: 700px; height: 100px; }
+      #sug-plate { position: absolute; inset: 0; border-radius: 30px; background: var(--lemon); box-shadow: 0 0 0 7px var(--navy), 0 16px 34px rgba(10, 12, 40, 0.35); display: flex; align-items: center; justify-content: center; gap: 18px; font-weight: 700; font-size: 56px; color: var(--navy); }
+      #sug-tail { position: absolute; left: 92px; top: 92px; width: 60px; height: 44px; }
+      .chip { position: absolute; height: 74px; border-radius: 999px; background: var(--white); box-shadow: 0 10px 24px rgba(10, 12, 40, 0.3); display: flex; align-items: center; gap: 14px; padding: 0 28px 0 12px; font-weight: 600; font-size: 38px; color: var(--navy); white-space: nowrap; }
+      .chip b { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--leaf); }
+      .chip.more b { background: var(--lemon); }
+      #nametag { position: absolute; left: 60px; top: 860px; width: 280px; height: 116px; border-radius: 30px; background: var(--navy); box-shadow: 0 14px 30px rgba(10, 12, 40, 0.35); }
+      #nt-a { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-weight: 700; font-size: 50px; color: var(--lemon); letter-spacing: 2px; line-height: 1.1; }
+      #nt-b { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-weight: 500; font-size: 28px; color: var(--white); line-height: 1.1; }
+      #nt-arrow { position: absolute; left: 300px; top: 820px; width: 110px; height: 90px; }
+
+      /* parents */
+      #par { position: absolute; left: 110px; top: 985px; width: 860px; height: 330px; }
+      #par-plate { position: absolute; inset: 0; border-radius: 40px; background: var(--lemon); box-shadow: 0 0 0 10px var(--navy), 0 24px 46px rgba(10, 12, 40, 0.4); }
+      #par-a { position: absolute; inset: 0; }
+      #par-k { position: absolute; left: 44px; top: 34px; padding: 8px 22px; border-radius: 999px; background: var(--navy); color: var(--white); font-weight: 600; font-size: 30px; letter-spacing: 3px; }
+      #par-q { position: absolute; left: 44px; top: 84px; font-weight: 700; font-size: 88px; color: var(--navy); line-height: 1.1; white-space: nowrap; }
+      #par-btn { position: absolute; left: 44px; top: 200px; width: 420px; height: 96px; border-radius: 30px; background: var(--navy); display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--white); font-weight: 700; font-size: 52px; }
+      #par-plane { position: absolute; left: 110px; top: 1210px; width: 64px; height: 64px; }
+      #par-b { position: absolute; inset: 0; opacity: 0; }
+      #par-b1 { position: absolute; left: 0; right: 0; top: 58px; text-align: center; font-weight: 600; font-size: 54px; color: var(--navy); }
+      #par-b2 { position: absolute; left: 0; right: 0; top: 146px; text-align: center; font-weight: 700; font-size: 82px; color: var(--navy); line-height: 1.1; white-space: nowrap; }
+      #par-heart { position: absolute; left: 860px; top: 925px; width: 130px; height: 120px; }
+
+      /* collage + better design */
+      #col { position: absolute; left: 60px; top: 655px; width: 960px; height: 610px; border-radius: 40px; background: var(--white); box-shadow: 0 24px 50px rgba(10, 12, 40, 0.3); overflow: hidden; }
+      #col-lab { position: absolute; left: 40px; top: 26px; font-weight: 600; font-size: 50px; color: var(--navy); }
+      #col-img { position: absolute; left: 30px; top: 100px; width: 900px; height: 480px; border-radius: 26px; object-fit: cover; }
+      #col-grey { position: absolute; left: 30px; top: 100px; width: 900px; height: 480px; border-radius: 26px; background: rgba(27, 31, 75, 0.45); opacity: 0; }
+      #col-x { position: absolute; left: 240px; top: 690px; width: 600px; height: 520px; }
+      #bet-bag { position: absolute; left: 340px; top: 640px; width: 400px; height: 440px; }
+      #bet-h { position: absolute; left: 0; right: 0; top: 1100px; height: 140px; display: flex; justify-content: center; gap: 30px; font-weight: 700; font-size: 112px; line-height: 1.2; color: var(--navy); }
+      #bet-h span { display: block; }
+      #bet-sq { position: absolute; left: 470px; top: 1236px; width: 460px; height: 40px; }
+      .spark { position: absolute; width: 70px; height: 70px; }
+
+      /* india / world */
+      #ind { position: absolute; left: 270px; top: 1050px; width: 540px; height: 150px; }
+      #ind-plate { position: absolute; inset: 0; border-radius: 40px; background: var(--white); box-shadow: 0 0 0 8px var(--navy), 0 20px 40px rgba(10, 12, 40, 0.35); }
+      #ind-t { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-weight: 700; font-size: 82px; color: var(--navy); line-height: 1.1; }
+      #ind-bar { position: absolute; left: 120px; right: 120px; top: 116px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #ff9933 0 33.3%, #ffffff 33.3% 66.6%, #138808 66.6% 100%); box-shadow: 0 0 0 2px rgba(27, 31, 75, 0.15); }
+      #ind-arrow { position: absolute; left: 518px; top: 1080px; width: 96px; height: 80px; }
+      #wor { position: absolute; left: 618px; top: 1046px; width: 382px; height: 160px; }
+      #wor-plate { position: absolute; inset: 0; border-radius: 40px; background: var(--lemon); box-shadow: 0 0 0 8px var(--navy), 0 20px 40px rgba(10, 12, 40, 0.35); }
+      #wor-globe { position: absolute; left: 20px; top: 22px; width: 116px; height: 116px; }
+      #wor-t { position: absolute; left: 140px; right: 12px; top: 44px; text-align: center; font-weight: 700; font-size: 64px; color: var(--navy); line-height: 1.1; }
+
+      /* hearts at the thank-you */
+      .heart { position: absolute; width: 104px; height: 96px; opacity: 0; }
+
+      /* captions */
+      #caps { z-index: 8; }
+      .chunk { position: absolute; left: 80px; right: 110px; top: 1340px; height: 170px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; column-gap: 28px; row-gap: 0; opacity: 0; }
+      .w { display: inline-block; font-weight: 700; font-size: 70px; line-height: 1.12; color: var(--white); -webkit-text-stroke: 13px var(--navy); paint-order: stroke fill; text-shadow: 0 7px 0 rgba(27, 31, 75, 0.75); }
+
+      /* fx */
+      #fx { z-index: 9; }
+      .cf { position: absolute; width: 22px; height: 30px; border-radius: 6px; opacity: 0; }
+      #flash { position: absolute; inset: 0; background: var(--white); opacity: 0; }
+
+      /* end card */
+      #end { z-index: 10; }
+      #wipe { position: absolute; left: 440px; top: 1000px; width: 200px; height: 200px; border-radius: 50%; background: var(--lemon); }
+      #end-bg { position: absolute; inset: 0; opacity: 0; z-index: 0; }
+      #end-logo, #end-l1, #end-badge, #end-link, #end-dm { z-index: 2; }
+      #end-logo { position: absolute; left: 230px; top: 470px; width: 620px; height: 297px; }
+      #end-l1 { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-weight: 700; font-size: 100px; color: var(--navy); line-height: 1.1; }
+      #end-badge { position: absolute; left: 240px; top: 1000px; width: 600px; height: 110px; border-radius: 999px; background: var(--berry2); color: var(--white); font-weight: 700; font-size: 58px; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(150, 20, 50, 0.35); }
+      #end-link { position: absolute; left: 300px; top: 1150px; width: 480px; height: 110px; border-radius: 999px; background: var(--navy); color: var(--white); font-weight: 700; font-size: 58px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+      #end-dm { position: absolute; left: 0; right: 0; top: 1300px; display: flex; align-items: center; justify-content: center; gap: 14px; font-weight: 600; font-size: 44px; color: var(--navy); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33" data-width="1080" data-height="1920">
+      <!-- lemon backdrop, only seen while the speaker is in picture-in-picture -->
+      <div id="bgfill" class="layer lemonbg clip" data-start="22" data-duration="4.5" data-track-index="0"></div>
+
+      <!-- the footage (muted: its voice is in the mix) -->
+      <div id="cam">
+        <div id="shake">
+          <video id="aroll" class="clip" src="assets/video/a-roll.mp4" muted playsinline data-start="0" data-duration="30.367" data-track-index="1"></video>
+          <div id="vign"></div>
+        </div>
+      </div>
+
+      <div id="pipring" class="layer clip" data-start="22" data-duration="4.5" data-track-index="2"><div class="ring" id="ring"></div></div>
+
+      <!-- 0.2-4.9 hook sticker, then the corner LIVE badge -->
+      <div id="c-live" class="layer cards clip" data-start="0" data-duration="4.9" data-track-index="3">
+        <div id="live-wrap">
+          <svg id="live-rays" viewBox="-300 -300 600 600"><g id="rays-g" fill="#fff4b0"></g></svg>
+          <div id="live-plate"></div>
+          <div id="live-top">THE WEBSITE IS</div>
+          <div id="live-row"><div id="live-dot"></div><div id="live-word">LIVE</div></div>
+        </div>
+      </div>
+
+      <!-- 1.2-4.9 waitlist card, 20% stamp -->
+      <div id="c-wait" class="layer cards clip" data-start="1.2" data-duration="3.7" data-track-index="4">
+        <div class="card" id="w-card">
+          <div class="w-head"><img src="assets/img/logo-navy.png" alt="i am lemon" /><div class="pill-open"><i></i>WAITLIST OPEN</div></div>
+          <div class="w-input"><div class="w-ph" id="w-ph">Your email</div><div id="w-typed"></div><div id="w-caret"></div></div>
+          <div class="w-btn" id="w-btn">
+            <div class="w-btn-a">JOIN THE WAITLIST
+              <svg width="44" height="44" viewBox="0 0 44 44"><path d="M8 22h26M24 11l11 11-11 11" fill="none" stroke="#1b1f4b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <div class="w-btn-b" id="w-btn-b">
+              <svg width="48" height="48" viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              YOU'RE IN!
+            </div>
+          </div>
+        </div>
+        <div id="w-tap"></div>
+        <div id="stamp"><div class="st-disc"></div><div class="st-ring"></div><div class="st-num" id="st-num">20%</div><div class="st-off">OFF</div></div>
+        <div id="ribbon">ON LAUNCH DAY</div>
+      </div>
+
+      <!-- 4.85-6.75 the second thing -->
+      <div id="c-two" class="layer cards clip" data-start="4.85" data-duration="1.9" data-track-index="5">
+        <div id="two">
+          <div id="two-plate"></div>
+          <div id="two-k">AND THE</div>
+          <div id="two-row"><div id="two-win" data-layout-allow-overflow><div class="two-d" id="two-1">1ST</div><div class="two-d" id="two-2">2ND</div></div><div id="two-word">THING</div></div>
+        </div>
+      </div>
+
+      <!-- 6.6-9.8 DM card + DM ME sticker -->
+      <div id="c-dm" class="layer cards clip" data-start="6.6" data-duration="3.5" data-track-index="6">
+        <div class="card" id="dm-card">
+          <div class="dm-head">
+            <div class="dm-av"><img src="assets/img/logo-white.png" alt="" style="width: 62px; height: 30px" /></div>
+            <div><div class="dm-name">Diptesh</div><div class="dm-sub">i am lemon</div></div>
+            <div class="dm-tag">Message</div>
+          </div>
+          <div class="dm-line"></div>
+          <div class="bub" id="dm-dots"><i></i><i></i><i></i></div>
+          <div class="bub" id="dm-b1">Hi Diptesh! I have an idea</div>
+          <div class="bub" id="dm-b2">for my kid's bag</div>
+        </div>
+        <div id="dmme">
+          <svg width="52" height="52" viewBox="0 0 52 52"><path d="M6 24 46 6 34 46 25 29z" fill="#fff" stroke="#1b1f4b" stroke-width="5" stroke-linejoin="round" /><path d="M25 29 46 6" stroke="#1b1f4b" stroke-width="5" stroke-linecap="round" /></svg>
+          DM ME!
+        </div>
+      </div>
+
+      <!-- 9.6-16.35 suggestions -->
+      <div id="c-sug" class="layer cards clip" data-start="10" data-duration="6.35" data-track-index="7">
+        <div id="sug-head">
+          <svg id="sug-tail" viewBox="0 0 60 44"><path d="M4 0 L56 0 L14 42 Z" fill="#ffdd2e" stroke="#1b1f4b" stroke-width="7" stroke-linejoin="round" /></svg>
+          <div id="sug-plate">
+            <svg id="bulb" data-layout-allow-overflow width="66" height="66" viewBox="0 0 66 66"><circle id="bulb-glow" cx="33" cy="27" r="30" fill="#ffffff" opacity="0" /><path d="M33 8c-11 0-19 8-19 18 0 7 4 11 7 15 2 2 3 5 3 8h18c0-3 1-6 3-8 3-4 7-8 7-15 0-10-8-18-19-18z" fill="#ffffff" stroke="#1b1f4b" stroke-width="5" stroke-linejoin="round" /><path d="M25 55h16M27 61h12" stroke="#1b1f4b" stroke-width="5" stroke-linecap="round" /></svg>
+            Koi bhi suggestion?
+          </div>
+        </div>
+        <div class="chip" id="chip0" style="left: 110px; top: 1100px"><b><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></b>Lighter bag</div>
+        <div class="chip" id="chip1" style="left: 560px; top: 1100px"><b><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></b>Comfy straps</div>
+        <div class="chip" id="chip2" style="left: 70px; top: 1180px"><b><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></b>Bottle pocket</div>
+        <div class="chip" id="chip3" style="left: 560px; top: 1180px"><b><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></b>More pockets</div>
+        <div class="chip" id="chip4" style="left: 150px; top: 1260px"><b><svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 16l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></b>Rain-proof</div>
+        <div class="chip more" id="chip5" style="left: 560px; top: 1260px"><b><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 6v18M6 15h18" fill="none" stroke="#1b1f4b" stroke-width="5" stroke-linecap="round" /></svg></b>Anything!</div>
+        <div id="nametag"><div id="nt-a">DIPTESH</div><div id="nt-b">that's me!</div></div>
+        <svg id="nt-arrow" viewBox="0 0 110 90"><path id="nt-arrow-p" d="M8 78 Q40 70 70 30" fill="none" stroke="#1b1f4b" stroke-width="9" stroke-linecap="round" /><path id="nt-arrow-h" d="M52 26 L74 24 L76 48" fill="none" stroke="#1b1f4b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </div>
+
+      <!-- 16.3-21.45 parents -->
+      <div id="c-par" class="layer cards clip" data-start="16.3" data-duration="5.15" data-track-index="8">
+        <div id="par">
+          <div id="par-plate"></div>
+          <div id="par-a">
+            <div id="par-k">PARENTS</div>
+            <div id="par-q">Aap parent ho?</div>
+            <div id="par-btn"><svg width="56" height="56" viewBox="0 0 52 52"><path d="M6 24 46 6 34 46 25 29z" fill="#ffdd2e" stroke="#ffdd2e" stroke-width="4" stroke-linejoin="round" /><path d="M25 29 46 6" stroke="#1b1f4b" stroke-width="4" stroke-linecap="round" /></svg>DM karo</div>
+          </div>
+          <div id="par-b">
+            <div id="par-b1">Your suggestions are</div>
+            <div id="par-b2">ALWAYS WELCOME</div>
+          </div>
+        </div>
+        <svg id="par-plane" viewBox="0 0 52 52"><path d="M6 24 46 6 34 46 25 29z" fill="#ffffff" stroke="#1b1f4b" stroke-width="4" stroke-linejoin="round" /><path d="M25 29 46 6" stroke="#1b1f4b" stroke-width="4" stroke-linecap="round" /></svg>
+        <svg id="par-heart" viewBox="0 0 130 120"><path d="M65 112 C20 80 6 58 6 36 C6 18 20 6 37 6 C50 6 60 13 65 24 C70 13 80 6 93 6 C110 6 124 18 124 36 C124 58 110 80 65 112Z" fill="#ff5c7a" stroke="#1b1f4b" stroke-width="7" stroke-linejoin="round" /><path d="M32 30 Q36 20 46 19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.8" /></svg>
+      </div>
+
+      <!-- 22.4-24.5 what kids carry today (soft-blurred: third-party characters) -->
+      <div id="c-col" class="layer cards clip" data-start="22.4" data-duration="2.1" data-track-index="9">
+        <div id="col">
+          <div id="col-lab">Kids' bags today...</div>
+          <img id="col-img" src="assets/img/collage-soft.jpg" alt="" />
+          <div id="col-grey"></div>
+        </div>
+        <svg id="col-x" viewBox="0 0 600 520"><g id="col-x-g"><path d="M110 90 L490 430" stroke="#1b1f4b" stroke-width="96" stroke-linecap="round" /><path d="M490 90 L110 430" stroke="#1b1f4b" stroke-width="96" stroke-linecap="round" /><path d="M110 90 L490 430" stroke="#ff5c7a" stroke-width="70" stroke-linecap="round" /><path d="M490 90 L110 430" stroke="#ff5c7a" stroke-width="70" stroke-linecap="round" /></g></svg>
+      </div>
+
+      <!-- 24.1-26.3 better design -->
+      <div id="c-bet" class="layer cards clip" data-start="24.1" data-duration="2.2" data-track-index="10">
+        <svg id="bet-bag" viewBox="0 0 400 440">
+          <g id="bag-fill" opacity="0">
+            <rect x="80" y="80" width="240" height="330" rx="70" fill="#ffffff" />
+            <rect x="120" y="240" width="160" height="125" rx="32" fill="#fff4b0" />
+            <circle cx="200" cy="318" r="24" fill="#ffdd2e" />
+            <path d="M200 296 q12 -10 20 -2" fill="none" stroke="#2fbf71" stroke-width="7" stroke-linecap="round" />
+          </g>
+          <g fill="none" stroke="#1b1f4b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+            <path class="draw" pathLength="1" d="M160 82 Q160 30 200 30 Q240 30 240 82" />
+            <rect class="draw" pathLength="1" x="80" y="80" width="240" height="330" rx="70" />
+            <path class="draw" pathLength="1" d="M96 165 Q200 215 304 165" />
+            <rect class="draw" pathLength="1" x="120" y="240" width="160" height="125" rx="32" />
+            <path class="draw" pathLength="1" d="M140 272 H260" />
+            <path class="draw" pathLength="1" d="M80 150 Q40 240 80 340" />
+            <path class="draw" pathLength="1" d="M320 150 Q360 240 320 340" />
+          </g>
+        </svg>
+        <svg class="spark" id="sp0" style="left: 250px; top: 650px" viewBox="0 0 70 70"><path d="M35 2 L42 28 L68 35 L42 42 L35 68 L28 42 L2 35 L28 28Z" fill="#ffffff" stroke="#1b1f4b" stroke-width="5" stroke-linejoin="round" /></svg>
+        <svg class="spark" id="sp1" style="left: 770px; top: 720px" viewBox="0 0 70 70"><path d="M35 2 L42 28 L68 35 L42 42 L35 68 L28 42 L2 35 L28 28Z" fill="#ff5c7a" stroke="#1b1f4b" stroke-width="5" stroke-linejoin="round" /></svg>
+        <svg class="spark" id="sp2" style="left: 230px; top: 960px" viewBox="0 0 70 70"><path d="M35 2 L42 28 L68 35 L42 42 L35 68 L28 42 L2 35 L28 28Z" fill="#4aa8ff" stroke="#1b1f4b" stroke-width="5" stroke-linejoin="round" /></svg>
+        <svg class="spark" id="sp3" style="left: 790px; top: 980px" viewBox="0 0 70 70"><path d="M35 2 L42 28 L68 35 L42 42 L35 68 L28 42 L2 35 L28 28Z" fill="#ffffff" stroke="#1b1f4b" stroke-width="5" stroke-linejoin="round" /></svg>
+        <div id="bet-h"><span id="bet-h1">BETTER</span><span id="bet-h2">DESIGN</span></div>
+        <svg id="bet-sq" viewBox="0 0 460 40"><path id="bet-sq-p" pathLength="1" d="M6 24 Q40 4 76 22 T150 22 T224 22 T298 22 T372 22 T454 20" fill="none" stroke="#ff5c7a" stroke-width="10" stroke-linecap="round" /></svg>
+      </div>
+
+      <!-- 26.0-28.95 for India, to the world -->
+      <div id="c-ind" class="layer cards clip" data-start="26" data-duration="3.8" data-track-index="11">
+        <div id="ind"><div id="ind-plate"></div><div id="ind-t">FOR INDIA</div><div id="ind-bar"></div></div>
+        <svg id="ind-arrow" viewBox="0 0 110 90"><path id="ind-arrow-p" pathLength="1" d="M6 60 Q50 10 96 46" fill="none" stroke="#1b1f4b" stroke-width="9" stroke-linecap="round" /><path id="ind-arrow-h" d="M76 30 L98 48 L74 62" fill="none" stroke="#1b1f4b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div id="wor">
+          <div id="wor-plate"></div>
+          <svg id="wor-globe" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="#4aa8ff" stroke="#1b1f4b" stroke-width="7" />
+            <ellipse id="glb-m" cx="60" cy="60" rx="24" ry="52" fill="none" stroke="#1b1f4b" stroke-width="6" />
+            <path d="M8 60 H112 M18 32 H102 M18 88 H102" fill="none" stroke="#1b1f4b" stroke-width="5" />
+            <path id="glb-land" d="M38 24 q14 -6 20 6 q-4 12 6 16 q10 6 2 18 q-8 8 -18 2 q-6 -12 -14 -8 q-8 -14 4 -34z" fill="#2fbf71" stroke="#1b1f4b" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+          <div id="wor-t">WORLD</div>
+        </div>
+        <svg class="heart" id="ht0" style="left: 840px; top: 1240px" viewBox="0 0 130 120"><path d="M65 112 C20 80 6 58 6 36 C6 18 20 6 37 6 C50 6 60 13 65 24 C70 13 80 6 93 6 C110 6 124 18 124 36 C124 58 110 80 65 112Z" fill="#ff5c7a" stroke="#1b1f4b" stroke-width="8" /></svg>
+        <svg class="heart" id="ht1" style="left: 930px; top: 1180px" viewBox="0 0 130 120"><path d="M65 112 C20 80 6 58 6 36 C6 18 20 6 37 6 C50 6 60 13 65 24 C70 13 80 6 93 6 C110 6 124 18 124 36 C124 58 110 80 65 112Z" fill="#ffdd2e" stroke="#1b1f4b" stroke-width="8" /></svg>
+        <svg class="heart" id="ht2" style="left: 90px; top: 1230px" viewBox="0 0 130 120"><path d="M65 112 C20 80 6 58 6 36 C6 18 20 6 37 6 C50 6 60 13 65 24 C70 13 80 6 93 6 C110 6 124 18 124 36 C124 58 110 80 65 112Z" fill="#ff5c7a" stroke="#1b1f4b" stroke-width="8" /></svg>
+        <svg class="heart" id="ht3" style="left: 170px; top: 1170px" viewBox="0 0 130 120"><path d="M65 112 C20 80 6 58 6 36 C6 18 20 6 37 6 C50 6 60 13 65 24 C70 13 80 6 93 6 C110 6 124 18 124 36 C124 58 110 80 65 112Z" fill="#4aa8ff" stroke="#1b1f4b" stroke-width="8" /></svg>
+      </div>
+
+      <!-- logo bug -->
+      <div id="bug" class="layer clip" data-start="0" data-duration="29.9" data-track-index="12"><div class="bugpill" id="bugpill"><img src="assets/img/logo-white.png" alt="i am lemon" /></div></div>
+
+      <!-- captions -->
+      <div id="caps" class="layer clip" data-start="0" data-duration="29.95" data-track-index="13"></div>
+
+      <!-- confetti and flashes -->
+      <div id="fx" class="layer clip" data-start="0" data-duration="33" data-track-index="14"><div id="flash"></div></div>
+
+      <!-- 29.8-32.4 end card -->
+      <div id="end" class="layer clip" data-start="29.8" data-duration="3.2" data-track-index="15">
+        <div id="wipe" data-layout-allow-overflow></div>
+        <div id="end-bg" class="lemonbg"></div>
+        <img id="end-logo" src="assets/img/logo-navy.png" alt="i am lemon" />
+        <div id="end-l1">Join the waitlist</div>
+        <div id="end-badge">20% OFF AT LAUNCH</div>
+        <div id="end-link">Link in bio<svg width="50" height="50" viewBox="0 0 44 44"><path d="M8 22h26M24 11l11 11-11 11" fill="none" stroke="#ffdd2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        <div id="end-dm"><svg width="48" height="48" viewBox="0 0 52 52"><path d="M6 24 46 6 34 46 25 29z" fill="#ffffff" stroke="#1b1f4b" stroke-width="5" stroke-linejoin="round" /><path d="M25 29 46 6" stroke="#1b1f4b" stroke-width="5" stroke-linecap="round" /></svg>DM us your ideas</div>
+      </div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="33" data-track-index="16" data-volume="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        // ---------- spoken words (seconds), "|" starts a new caption chunk ----------
+        const WORDS = [
+          ["|Hey", 0.0, 0.1], ["hi,", 0.1, 0.22], ["the", 0.22, 0.33], ["website", 0.33, 0.69],
+          ["|is", 0.8, 0.93], ["live!", 0.93, 1.22],
+          ["|You", 1.22, 1.49], ["can", 1.49, 1.76], ["join", 1.76, 2.12], ["waitlist", 2.12, 2.45],
+          ["|for", 2.5, 2.6], ["the", 2.6, 2.74], ["20%", 2.86, 3.31], ["off", 3.37, 3.5],
+          ["|whenever", 3.5, 3.84], ["we", 3.84, 3.91], ["drop", 3.97, 4.1], ["our", 4.18, 4.24], ["product.", 4.24, 4.57],
+          ["|And", 4.9, 5.2], ["the", 5.2, 5.34], ["second", 5.43, 6.04], ["thing,", 6.04, 6.57],
+          ["|You", 6.66, 6.86], ["can", 6.87, 7.12], ["always", 7.12, 7.59], ["DM", 7.59, 7.77], ["me", 7.77, 7.92],
+          ["|if", 7.92, 8.06], ["you", 8.06, 8.19], ["have", 8.19, 8.4], ["anything", 8.41, 8.85],
+          ["|in", 8.85, 8.96], ["your", 8.96, 9.17], ["mind,", 9.18, 9.44], ["like...", 9.44, 9.62],
+          ["|Koi", 9.62, 9.86], ["bhi", 9.86, 10.1], ["suggestion", 10.1, 11.01], ["ho,", 11.12, 11.3],
+          ["|aapko", 11.3, 11.4], ["lag", 11.4, 11.46], ["raha", 11.46, 11.52], ["hai", 11.52, 11.58], ["ki", 11.58, 11.74], ["yaar", 11.74, 12.04], ["Diptesh,", 12.12, 12.66],
+          ["|yeh", 12.76, 12.9], ["hona", 12.9, 13.2], ["chahiye,", 13.28, 13.54],
+          ["|yeh", 13.7, 13.8], ["kami", 13.8, 13.95], ["nahi,", 14.08, 14.3],
+          ["|yeh", 14.5, 14.58], ["kami", 14.58, 14.7], ["nahi,", 14.7, 14.85],
+          ["|yeh,", 15.02, 15.18], ["yeh,", 15.26, 15.4], ["yeh,", 15.4, 15.54],
+          ["|whatever", 15.54, 15.82], ["things.", 15.82, 16.1],
+          ["|Aap", 16.4, 16.58], ["agar", 16.58, 16.8], ["parent", 16.8, 17.15], ["ho,", 17.15, 17.4],
+          ["|directly", 17.44, 17.85], ["DM", 17.85, 18.22], ["kar", 18.22, 18.36], ["sakte", 18.36, 18.56], ["ho.", 18.56, 18.8],
+          ["|Your", 18.88, 19.04], ["suggestions", 19.04, 19.68], ["are", 19.68, 19.92],
+          ["|always", 19.92, 20.34], ["welcome", 20.42, 20.81], ["to", 20.89, 21.04], ["me.", 21.04, 21.2],
+          ["|I", 21.86, 22.05], ["love", 22.05, 22.56], ["to", 22.78, 22.9], ["do", 22.94, 23.18],
+          ["|for", 23.28, 23.52], ["the", 23.52, 23.7], ["better", 23.7, 24.21], ["design", 24.26, 24.74],
+          ["|for", 24.74, 24.97], ["your", 25.04, 25.2], ["kids,", 25.2, 25.66],
+          ["|for", 25.73, 26.0], ["India,", 26.1, 26.7],
+          ["|to", 26.88, 27.43], ["the", 27.43, 27.94], ["world.", 27.94, 28.6],
+          ["|Thanks", 28.7, 29.2], ["so", 29.2, 29.4], ["much!", 29.4, 29.8],
+        ];
+        const CAPS_END = 29.9;
+
+        const tl = gsap.timeline({ paused: true });
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+        const LEMON = "#ffdd2e", WHITE = "#ffffff";
+
+        // seeded random (deterministic)
+        let seed = 20261201;
+        const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+        // ---------- captions ----------
+        const caps = $("#caps");
+        const chunks = [];
+        WORDS.forEach(([raw, s, e]) => {
+          if (raw.startsWith("|")) chunks.push({ words: [] });
+          chunks[chunks.length - 1].words.push({ text: raw.replace("|", ""), s, e });
+        });
+        chunks.forEach((c, ci) => {
+          const el = document.createElement("div");
+          el.className = "chunk";
+          c.words.forEach((w) => {
+            const sp = document.createElement("span");
+            sp.className = "w";
+            sp.textContent = w.text;
+            el.appendChild(sp);
+            w.el = sp;
+          });
+          caps.appendChild(el);
+          c.el = el;
+          c.s = c.words[0].s;
+          c.e = c.words[c.words.length - 1].e;
+        });
+        chunks.forEach((c, ci) => {
+          const next = chunks[ci + 1];
+          const nextS = next ? next.s : CAPS_END;
+          const end = nextS - c.e > 0.9 ? c.e + 0.45 : nextS;
+          tl.set(c.el, { opacity: 1 }, c.s);
+          tl.fromTo(c.el, { scale: 0.86, y: 18 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2.4)" }, c.s);
+          tl.set(c.el, { opacity: 0 }, Math.min(end, CAPS_END));
+          c.words.forEach((w, wi) => {
+            tl.fromTo(w.el, { color: WHITE, scale: 1 }, { color: LEMON, scale: 1.06, duration: 0.07, ease: "power2.out", immediateRender: false }, w.s);
+            const nw = c.words[wi + 1];
+            if (nw) tl.to(w.el, { color: WHITE, scale: 1, duration: 0.07 }, nw.s);
+          });
+        });
+
+        // ---------- camera (zoom, shake, picture-in-picture) ----------
+        const cam = $("#cam"), shake = $("#shake");
+        const FULL = "circle(1500px at 510px 640px)", PIP = "circle(300px at 510px 640px)";
+        gsap.set(cam, { transformOrigin: "510px 640px", scale: 1, x: 0, y: 0, clipPath: FULL });
+        const zoom = (t, s, d, ease) => tl.to(cam, { scale: s, duration: d, ease: ease || "power3.out" }, t);
+        const jolt = (t, a) => {
+          a = a || 10;
+          tl.to(shake, { x: a, y: -a * 0.6, duration: 0.04, ease: "none" }, t);
+          tl.to(shake, { x: -a * 0.8, y: a * 0.5, duration: 0.05, ease: "none" }, t + 0.04);
+          tl.to(shake, { x: a * 0.4, y: -a * 0.3, duration: 0.05, ease: "none" }, t + 0.09);
+          tl.to(shake, { x: 0, y: 0, duration: 0.08, ease: "power2.out" }, t + 0.14);
+        };
+        zoom(0, 1.04, 0.9, "sine.inOut");
+        zoom(0.93, 1.15, 0.16); jolt(0.93, 12);
+        zoom(1.25, 1.02, 0.45, "power2.inOut");
+        zoom(2.86, 1.1, 0.14); jolt(2.86, 10);
+        zoom(3.5, 1.0, 0.7, "power2.inOut");
+        zoom(4.9, 1.08, 1.6, "sine.inOut");
+        zoom(6.62, 1.0, 0.25, "power2.out");
+        zoom(6.9, 1.05, 2.6, "sine.inOut");
+        zoom(9.6, 1.02, 0.35, "power2.inOut");
+        zoom(12.12, 1.17, 0.18); jolt(12.12, 8);
+        zoom(12.72, 1.03, 0.45, "power2.inOut");
+        [15.02, 15.26, 15.4].forEach((t, i) => { zoom(t, 1.06 + i * 0.015, 0.07); zoom(t + 0.08, 1.03, 0.1, "power2.out"); });
+        zoom(16.4, 1.1, 0.8, "power2.out");
+        zoom(18.88, 1.0, 0.5, "power2.inOut");
+        zoom(20.42, 1.05, 0.12); zoom(20.6, 1.02, 0.4, "power2.out");
+        zoom(21.6, 1.04, 0.6, "sine.inOut");
+        // into picture-in-picture (face circle top right) and back
+        tl.to(cam, { scale: 0.48, x: 310, y: -170, clipPath: PIP, duration: 0.55, ease: "power3.inOut" }, 22.3);
+        tl.fromTo("#ring", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 22.75);
+        tl.to("#ring", { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1 }, 24.26);
+        tl.to("#ring", { opacity: 0, scale: 0.9, duration: 0.2 }, 25.8);
+        tl.to(cam, { scale: 1, x: 0, y: 0, clipPath: FULL, duration: 0.5, ease: "power3.inOut" }, 25.85);
+        zoom(27.94, 1.12, 0.16); jolt(27.94, 9);
+        zoom(28.6, 1.02, 0.5, "power2.inOut");
+
+        // logo bug
+        tl.fromTo("#bugpill", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 0.05);
+        tl.to("#bugpill", { rotation: -6, duration: 0.12, yoyo: true, repeat: 1 }, 2.86);
+        tl.to("#bugpill", { opacity: 0, scale: 0.8, duration: 0.2 }, 29.65);
+
+        // ---------- hook: THE WEBSITE IS LIVE ----------
+        const rays = $("#rays-g");
+        for (let i = 0; i < 16; i++) {
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", "M0 0 L-20 -290 L20 -290 Z");
+          p.setAttribute("transform", "rotate(" + i * 22.5 + ")");
+          rays.appendChild(p);
+        }
+        tl.fromTo("#live-wrap", { scale: 0.3, rotation: -14, opacity: 0 }, { scale: 1, rotation: -3, opacity: 1, duration: 0.36, ease: "back.out(2)" }, 0.22);
+        tl.set("#live-row", { scale: 0, opacity: 0 }, 0);
+        tl.fromTo("#live-row", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.out", immediateRender: false }, 0.93);
+        tl.fromTo("#live-rays", { scale: 0, rotation: 0 }, { scale: 1, rotation: 40, duration: 0.6, ease: "power3.out" }, 0.93);
+        tl.fromTo("#live-rays", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 0.93);
+        tl.to("#live-dot", { scale: 1.25, duration: 0.25, yoyo: true, repeat: 7, ease: "sine.inOut" }, 1.0);
+        tl.to("#live-wrap", { x: 360, y: -850, scale: 0.36, rotation: 4, duration: 0.45, ease: "power3.inOut" }, 1.24);
+        tl.to("#live-rays", { opacity: 0, duration: 0.2 }, 1.24);
+        tl.to("#live-top", { opacity: 0, duration: 0.15 }, 1.24);
+        tl.to("#live-row", { y: -40, duration: 0.45, ease: "power3.inOut" }, 1.24);
+        tl.to("#live-wrap", { opacity: 0, scale: 0.2, duration: 0.25, ease: "power2.in" }, 4.55);
+
+        // ---------- waitlist + 20% off ----------
+        tl.fromTo("#w-card", { y: 90, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.7)" }, 1.25);
+        const typed = "you@example.com";
+        const tw = $("#w-typed");
+        typed.split("").forEach((ch, i) => {
+          const s = document.createElement("span");
+          s.textContent = ch;
+          tw.appendChild(s);
+          tl.set(s, { opacity: 1 }, 1.62 + i * 0.03);
+        });
+        tl.set("#w-ph", { opacity: 0 }, 1.62);
+        tl.to("#w-caret", { opacity: 0, duration: 0.01, yoyo: true, repeat: 5, repeatDelay: 0.22 }, 1.3);
+        tl.fromTo("#w-tap", { scale: 0.4, opacity: 0 }, { scale: 1.3, opacity: 1, duration: 0.18, ease: "power2.out" }, 2.22);
+        tl.to("#w-tap", { scale: 1.8, opacity: 0, duration: 0.25 }, 2.4);
+        tl.to("#w-btn", { scale: 0.94, duration: 0.08 }, 2.26);
+        tl.to("#w-btn", { scale: 1, duration: 0.2, ease: "back.out(3)" }, 2.34);
+        tl.to("#w-btn-b", { opacity: 1, duration: 0.12 }, 2.32);
+        tl.to(".w-btn-a", { opacity: 0, duration: 0.1 }, 2.32);
+        tl.to(".pill-open", { opacity: 0, x: 30, duration: 0.2 }, 2.6);
+        tl.fromTo("#stamp", { scale: 2.8, rotation: -45, opacity: 0 }, { scale: 1, rotation: -12, opacity: 1, duration: 0.2, ease: "power4.in" }, 2.7);
+        tl.to("#stamp", { scale: 1.08, duration: 0.08, yoyo: true, repeat: 1 }, 2.9);
+        const num = { v: 0 };
+        tl.to(num, { v: 20, duration: 0.42, ease: "power2.out", onUpdate: () => { $("#st-num").textContent = Math.round(num.v) + "%"; } }, 2.86);
+        tl.fromTo("#ribbon", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 3.45);
+        tl.to("#stamp", { rotation: -6, duration: 0.5, ease: "sine.inOut" }, 3.45);
+        tl.to(["#w-card", "#stamp", "#ribbon"], { y: 120, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 4.55);
+
+        // ---------- the second thing ----------
+        tl.fromTo("#two", { scale: 0.5, opacity: 0, rotation: 4 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.35, ease: "back.out(2)" }, 4.9);
+        tl.set("#two-2", { yPercent: 110 }, 0);
+        tl.to("#two-1", { yPercent: -110, duration: 0.22, ease: "power3.in" }, 5.38);
+        tl.to("#two-2", { yPercent: 0, duration: 0.3, ease: "back.out(2.2)" }, 5.43);
+        tl.to("#two", { scale: 1.08, duration: 0.1, yoyo: true, repeat: 1 }, 5.45);
+        tl.to("#two", { rotation: 2, scale: 1.05, duration: 0.12, yoyo: true, repeat: 1 }, 6.04);
+        tl.to("#two", { scale: 0.6, opacity: 0, duration: 0.22, ease: "power2.in" }, 6.5);
+
+        // ---------- DM ----------
+        tl.fromTo("#dm-card", { y: 90, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }, 6.66);
+        tl.fromTo("#dm-dots", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2)" }, 7.0);
+        $$("#dm-dots i").forEach((d, i) => tl.to(d, { y: -10, duration: 0.14, yoyo: true, repeat: 3, ease: "sine.inOut" }, 7.05 + i * 0.07));
+        tl.to("#dm-dots", { opacity: 0, scale: 0.6, duration: 0.1 }, 7.56);
+        tl.fromTo("#dm-b1", { scale: 0.4, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.28, ease: "back.out(2)" }, 7.62);
+        tl.fromTo("#dm-b2", { scale: 0.4, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.28, ease: "back.out(2)" }, 8.3);
+        tl.fromTo("#dmme", { scale: 0, rotation: -20 }, { scale: 1, rotation: 8, duration: 0.32, ease: "back.out(2.6)" }, 7.59);
+        tl.to("#dmme", { rotation: 3, duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut" }, 7.95);
+        tl.to(["#dm-card", "#dmme"], { y: 100, opacity: 0, duration: 0.25, ease: "power2.in" }, 9.8);
+
+        // ---------- suggestions ----------
+        tl.fromTo("#sug-head", { scale: 0.4, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.35, ease: "back.out(2.2)" }, 10.02);
+        tl.to("#bulb-glow", { opacity: 0.95, duration: 0.15 }, 10.1);
+        tl.to("#bulb", { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1 }, 10.1);
+        const chipT = [12.76, 13.7, 14.5, 15.02, 15.26, 15.54];
+        const chipR = [-3, 2, 2, -2, -3, 3];
+        chipT.forEach((t, i) => {
+          tl.fromTo("#chip" + i, { scale: 0, opacity: 0, rotation: chipR[i] * 4 }, { scale: 1, opacity: 1, rotation: chipR[i], duration: 0.26, ease: "back.out(2.6)" }, t);
+        });
+        tl.fromTo("#nametag", { scale: 0, rotation: 10, opacity: 0 }, { scale: 1, rotation: -4, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 12.12);
+        tl.fromTo("#nt-arrow", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 12.25);
+        tl.to(["#nametag", "#nt-arrow"], { opacity: 0, scale: 0.7, duration: 0.2 }, 13.35);
+        tl.to(["#sug-head", ".chip"], { y: 90, opacity: 0, duration: 0.26, ease: "power2.in", stagger: 0.02 }, 16.1);
+
+        // ---------- parents ----------
+        tl.fromTo("#par", { scale: 0.6, opacity: 0, rotation: 4 }, { scale: 1, opacity: 1, rotation: -1.5, duration: 0.36, ease: "back.out(1.9)" }, 16.38);
+        tl.fromTo("#par-q", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 16.45);
+        tl.fromTo("#par-btn", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 17.44);
+        tl.to("#par-btn", { scale: 0.92, duration: 0.07, yoyo: true, repeat: 1 }, 17.85);
+        tl.fromTo("#par-plane", { x: 0, y: 0, rotation: 0, opacity: 0, scale: 1 }, { opacity: 1, duration: 0.05 }, 17.86);
+        tl.to("#par-plane", { x: 880, y: -760, rotation: 25, scale: 1.8, duration: 0.7, ease: "power2.in" }, 17.9);
+        tl.set("#par-plane", { opacity: 0 }, 18.62);
+        tl.to("#par-a", { opacity: 0, y: -30, duration: 0.2 }, 18.82);
+        tl.fromTo("#par-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 18.88);
+        tl.fromTo("#par-b2", { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 19.92);
+        tl.fromTo("#par-heart", { scale: 0, rotation: -30, opacity: 0 }, { scale: 1, rotation: 12, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 20.42);
+        tl.to("#par-heart", { scale: 1.15, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, 20.75);
+        tl.to(["#par", "#par-heart"], { y: 100, opacity: 0, duration: 0.25, ease: "power2.in" }, 21.2);
+
+        // ---------- kids' bags today ... better design ----------
+        tl.fromTo("#col", { y: 260, opacity: 0, rotation: 3 }, { y: 0, opacity: 1, rotation: -1, duration: 0.45, ease: "back.out(1.5)" }, 22.5);
+        tl.fromTo("#col-x", { scale: 1.8, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.18, ease: "power4.in" }, 23.6);
+        tl.to("#col-grey", { opacity: 1, duration: 0.2 }, 23.7);
+        tl.to("#col", { x: 10, duration: 0.05, yoyo: true, repeat: 3 }, 23.78);
+        tl.to(["#col", "#col-x"], { x: -1150, rotation: -10, duration: 0.4, ease: "power3.in" }, 24.08);
+        tl.set(".draw", { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+        tl.to(".draw", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: 0.05 }, 24.22);
+        tl.to("#bag-fill", { opacity: 1, duration: 0.3 }, 24.7);
+        tl.fromTo("#bet-bag", { scale: 0.8 }, { scale: 1, duration: 0.6, ease: "back.out(2)" }, 24.22);
+        tl.fromTo("#bet-h1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 23.7 + 0.5);
+        tl.fromTo("#bet-h2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 24.26 + 0.1);
+        tl.set("#bet-sq-p", { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+        tl.to("#bet-sq-p", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 24.55);
+        $$(".spark").forEach((s, i) => {
+          tl.fromTo(s, { scale: 0, rotation: -60, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 25.2 + i * 0.07);
+        });
+        tl.to("#bet-bag", { rotation: -5, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 25.2);
+        tl.to(["#bet-bag", "#bet-h", "#bet-sq", ".spark"], { scale: 0.8, opacity: 0, duration: 0.25, ease: "power2.in" }, 25.75);
+
+        // ---------- for India, to the world ----------
+        tl.fromTo("#ind", { scale: 0.4, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.32, ease: "back.out(2.4)" }, 26.12);
+        tl.fromTo("#ind-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 26.3);
+        tl.to("#ind", { x: -235, scale: 0.8, rotation: -3, duration: 0.45, ease: "power3.inOut" }, 26.85);
+        tl.set("#ind-arrow-p", { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+        tl.set("#ind-arrow-h", { opacity: 0 }, 0);
+        tl.to("#ind-arrow-p", { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut" }, 27.05);
+        tl.to("#ind-arrow-h", { opacity: 1, duration: 0.1 }, 27.9);
+        tl.fromTo("#wor", { scale: 0, opacity: 0, rotation: 12 }, { scale: 1, opacity: 1, rotation: 2, duration: 0.3, ease: "back.out(2.6)" }, 27.94);
+        tl.fromTo("#glb-m", { scaleX: 1 }, { scaleX: -1, duration: 0.5, ease: "none", repeat: 2, transformOrigin: "50% 50%" }, 27.94);
+        tl.fromTo("#glb-land", { x: -30 }, { x: 30, duration: 1.0, ease: "none", repeat: 1 }, 27.94);
+        tl.to(["#ind", "#ind-arrow", "#wor"], { scale: 0.7, opacity: 0, duration: 0.25, ease: "power2.in" }, 28.62);
+        $$(".heart").forEach((h, i) => {
+          const t0 = 28.72 + i * 0.12;
+          tl.fromTo(h, { y: 0, scale: 0.3, opacity: 0, rotation: (i % 2 ? 1 : -1) * 15 }, { y: -320 - i * 30, scale: 1, opacity: 1, rotation: (i % 2 ? -1 : 1) * 10, duration: 0.9, ease: "power2.out" }, t0);
+          tl.to(h, { opacity: 0, duration: 0.25 }, t0 + 0.75);
+        });
+
+        // ---------- confetti bursts ----------
+        const fx = $("#fx");
+        const COLORS = ["#ffdd2e", "#ff5c7a", "#4aa8ff", "#2fbf71", "#ffffff"];
+        const burst = (t, cx, cy, n, spread, a0, a1, lift) => {
+          a0 = a0 === undefined ? 0 : a0; a1 = a1 === undefined ? Math.PI * 2 : a1; lift = lift === undefined ? 120 : lift;
+          for (let i = 0; i < n; i++) {
+            const d = document.createElement("div");
+            d.className = "cf";
+            d.style.left = cx - 11 + "px";
+            d.style.top = cy - 15 + "px";
+            d.style.background = COLORS[i % COLORS.length];
+            if (i % 3 === 0) d.style.borderRadius = "50%";
+            fx.appendChild(d);
+            const a = a0 + rnd() * (a1 - a0), r = spread * (0.45 + rnd() * 0.55);
+            const dx = Math.cos(a) * r, dy = Math.sin(a) * r * 0.8 - lift;
+            tl.fromTo(d, { x: 0, y: 0, scale: 0, rotation: 0, opacity: 1 }, { x: dx, y: dy, scale: 0.8 + rnd() * 0.6, rotation: rnd() * 540 - 270, duration: 0.55, ease: "power3.out" }, t);
+            tl.to(d, { y: dy + 260 + rnd() * 140, rotation: "+=" + (rnd() * 300 - 150), opacity: 0, duration: 0.75, ease: "power1.in" }, t + 0.55);
+          }
+        };
+        burst(2.9, 880, 945, 24, 260, -1.2, 1.6, 0);
+        burst(20.45, 925, 985, 20, 240, -1.3, 1.7, 0);
+        burst(24.75, 540, 860, 22, 380);
+        burst(30.62, 540, 1055, 34, 520);
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.35, duration: 0.04 }, 0.93);
+        tl.to("#flash", { opacity: 0, duration: 0.18 }, 0.97);
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.25, duration: 0.04, immediateRender: false }, 27.94);
+        tl.to("#flash", { opacity: 0, duration: 0.18 }, 27.98);
+
+        // ---------- end card ----------
+        tl.fromTo("#wipe", { scale: 0 }, { scale: 24, duration: 0.5, ease: "power3.in" }, 29.8);
+        tl.to("#end-bg", { opacity: 1, duration: 0.01 }, 30.3);
+        tl.fromTo("#end-logo", { scale: 0.5, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)" }, 30.15);
+        tl.fromTo("#end-l1", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 30.42);
+        tl.fromTo("#end-badge", { scale: 1.8, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.22, ease: "power4.in" }, 30.45);
+        tl.fromTo("#end-link", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, 30.8);
+        tl.fromTo("#end-dm", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 30.95);
+        tl.to("#end-logo", { y: -12, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 31.0);
+        tl.to("#end-link", { scale: 1.06, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 31.3);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

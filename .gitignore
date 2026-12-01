@@ -166,3 +166,14 @@ creators100x-plan-9x16/cover/plate.png
 creators100x-plan-9x16/build/music_cand/
 creators100x-plan-9x16/.media/
 clip-math-9x16/assets/audio/*.wav
+
+lemon-waitlist-9x16/assets/video/
+lemon-waitlist-9x16/assets/audio/voice.wav
+lemon-waitlist-9x16/assets/audio/mix.wav
+lemon-waitlist-9x16/assets/audio/music_s*.wav
+lemon-waitlist-9x16/assets/sfx/
+lemon-waitlist-9x16/build/asr/audio.wav
+lemon-waitlist-9x16/build/asr/hi.wav
+lemon-waitlist-9x16/renders/
+lemon-waitlist-9x16/.hyperframes/
+lemon-waitlist-9x16/.transcode-cache/
