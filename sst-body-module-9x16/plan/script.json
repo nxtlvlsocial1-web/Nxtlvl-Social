@@ -1,0 +1,62 @@
+[
+ {
+  "id": "g1",
+  "beat": "01 question (curious)",
+  "text": "Is there something which you would like to understand about your own body, while exercising?",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "at": null,
+  "say": "Is there something... which you would like to understand about your own body, while exercising?"
+ },
+ {
+  "id": "g2",
+  "beat": "02 sports context (purposeful)",
+  "text": "Built for international cricket and other sports.",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "at": 6.0
+ },
+ {
+  "id": "g3",
+  "beat": "03 beginner objection (conversational)",
+  "text": "But wait. I am a beginner, can I use the system?",
+  "ex": 0.7,
+  "cfg": 0.4,
+  "at": 10.9,
+  "say": "But wait. I am a beginner... can I use the system?"
+ },
+ {
+  "id": "g4",
+  "beat": "04 commitment (firm, encouraging)",
+  "text": "Yes, only if you possess the commitment to take it up and complete the process.",
+  "ex": 0.65,
+  "cfg": 0.4,
+  "at": 15.8,
+  "say": "Yes. Only if you possess the commitment... to take it up, and complete the process."
+ },
+ {
+  "id": "g5",
+  "beat": "05 credibility question",
+  "text": "But wait, has this module been tested by players?",
+  "ex": 0.65,
+  "cfg": 0.42,
+  "at": 23.1
+ },
+ {
+  "id": "g6",
+  "beat": "05 credibility answer (confident, understated)",
+  "text": "Yes. Many players have tested the SST module.",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "at": 26.7,
+  "say": "Yes. Many players have tested the S S T module."
+ },
+ {
+  "id": "g7",
+  "beat": "06 CTA",
+  "text": "Want to understand more? Get in touch with Sports Science Technology.",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "at": 31.7
+ }
+]

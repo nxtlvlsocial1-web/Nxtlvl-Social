@@ -1,0 +1,111 @@
+{
+ "dur": 40.22,
+ "card": 31.55,
+ "shots": [
+  {
+   "id": "s00",
+   "src": "4761423",
+   "t": 0.0,
+   "d": 2.25,
+   "what": "S1 chalked hand, dark gym (motion in the first second)"
+  },
+  {
+   "id": "s01",
+   "src": "853820",
+   "t": 1.75,
+   "d": 2.15,
+   "what": "S1 tying a shoe"
+  },
+  {
+   "id": "s02",
+   "src": "8533114",
+   "t": 3.4,
+   "d": 2.95,
+   "what": "S1 hand to the line, set, go"
+  },
+  {
+   "id": "s03",
+   "src": "15172075",
+   "t": 5.85,
+   "d": 2.65,
+   "what": "S2 cricketer batting at the crease"
+  },
+  {
+   "id": "s04",
+   "src": "6237084",
+   "t": 8.0,
+   "d": 1.75,
+   "what": "S2 bowler runs in and bowls"
+  },
+  {
+   "id": "s05",
+   "src": "6077689",
+   "t": 9.25,
+   "d": 1.95,
+   "what": "S2 agility ladder drill"
+  },
+  {
+   "id": "s06",
+   "src": "4367640",
+   "t": 10.7,
+   "d": 1.88,
+   "what": "S3 a gym-goer looks over the training floor"
+  },
+  {
+   "id": "s07",
+   "src": "8459966",
+   "t": 12.08,
+   "d": 4.07,
+   "what": "S3 recreational athlete warming up"
+  },
+  {
+   "id": "s08",
+   "src": "6455107",
+   "t": 15.65,
+   "d": 2.65,
+   "what": "S4 coach gives guidance"
+  },
+  {
+   "id": "s09",
+   "src": "8745654",
+   "t": 17.8,
+   "d": 3.0,
+   "what": "S4 coach and athlete drill on the mitts"
+  },
+  {
+   "id": "s10",
+   "src": "6388432",
+   "t": 20.3,
+   "d": 3.15,
+   "what": "S4 box jumps, repeated"
+  },
+  {
+   "id": "s11",
+   "src": "6767306",
+   "t": 22.95,
+   "d": 2.75,
+   "what": "S5 coach raises the whistle"
+  },
+  {
+   "id": "s12",
+   "src": "8456204",
+   "t": 25.2,
+   "d": 2.2,
+   "what": "S5 sprinter sets for a timed start"
+  },
+  {
+   "id": "s13",
+   "src": "3195530",
+   "t": 26.9,
+   "d": 2.28,
+   "what": "S5 trainer sets up the session beside an athlete"
+  },
+  {
+   "id": "s14",
+   "src": "8533114",
+   "t": 28.68,
+   "d": 3.77,
+   "what": "S5 the sprinter runs toward camera"
+  }
+ ]
+}

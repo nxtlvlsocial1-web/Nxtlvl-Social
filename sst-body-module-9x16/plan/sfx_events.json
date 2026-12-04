@@ -1,0 +1,50 @@
+[
+{
+"type": "swish",
+"t": 0.3
+},
+{
+"type": "whoosh_soft",
+"t": 5.8
+},
+{
+"type": "swish",
+"t": 5.95
+},
+{
+"type": "whoosh_soft",
+"t": 10.65
+},
+{
+"type": "swish",
+"t": 10.85
+},
+{
+"type": "whoosh_soft",
+"t": 15.6
+},
+{
+"type": "swish",
+"t": 15.75
+},
+{
+"type": "whoosh_soft",
+"t": 22.9
+},
+{
+"type": "swish",
+"t": 26.6
+},
+{
+"type": "impact_soft",
+"t": 27.58
+},
+{
+"type": "riser_low",
+"t": 30.55
+},
+{
+"type": "whoosh_soft",
+"t": 31.55
+}
+]

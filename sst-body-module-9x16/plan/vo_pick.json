@@ -1,0 +1,229 @@
+{
+ "duration": 36.34,
+ "takes": [
+  {
+   "line": "g1",
+   "take": 0,
+   "heard": "Is there something which you would like to understand about your own body while exercising?",
+   "errors": 0,
+   "pitch_spread_hz": 76,
+   "dynamics": 0.562
+  },
+  {
+   "line": "g1",
+   "take": 1,
+   "heard": "Is there something which you would like to understand about your own body while exercising?",
+   "errors": 0,
+   "pitch_spread_hz": 76,
+   "dynamics": 0.552
+  },
+  {
+   "line": "g1",
+   "take": 2,
+   "heard": "Is there something which you would like to understand about your own body while exercising?",
+   "errors": 0,
+   "pitch_spread_hz": 72,
+   "dynamics": 0.552
+  },
+  {
+   "line": "g1",
+   "take": 3,
+   "heard": "Is there something which you would like to understand about your own body while exercising?",
+   "errors": 0,
+   "pitch_spread_hz": 57,
+   "dynamics": 0.476
+  },
+  {
+   "line": "g2",
+   "take": 0,
+   "heard": "built for international cricket and other sports.",
+   "errors": 0,
+   "pitch_spread_hz": 65,
+   "dynamics": 0.552
+  },
+  {
+   "line": "g2",
+   "take": 1,
+   "heard": "cricket and other sports.",
+   "errors": 3,
+   "pitch_spread_hz": 32,
+   "dynamics": 0.618
+  },
+  {
+   "line": "g2",
+   "take": 2,
+   "heard": "Built for international cricket and other sports.",
+   "errors": 0,
+   "pitch_spread_hz": 57,
+   "dynamics": 0.539
+  },
+  {
+   "line": "g2",
+   "take": 3,
+   "heard": "Built for international cricket and other sports.",
+   "errors": 0,
+   "pitch_spread_hz": 41,
+   "dynamics": 0.567
+  },
+  {
+   "line": "g3",
+   "take": 0,
+   "heard": "But wait, I am a beginner. Can I use the system?",
+   "errors": 0,
+   "pitch_spread_hz": 92,
+   "dynamics": 0.467
+  },
+  {
+   "line": "g3",
+   "take": 1,
+   "heard": "But wait, I am a beginner, can I use the system?",
+   "errors": 0,
+   "pitch_spread_hz": 121,
+   "dynamics": 0.484
+  },
+  {
+   "line": "g3",
+   "take": 2,
+   "heard": "But wait, I am a beginner, can I use the system?",
+   "errors": 0,
+   "pitch_spread_hz": 68,
+   "dynamics": 0.524
+  },
+  {
+   "line": "g3",
+   "take": 3,
+   "heard": "But wait, I am a beginner, can I use the system?",
+   "errors": 0,
+   "pitch_spread_hz": 72,
+   "dynamics": 0.454
+  },
+  {
+   "line": "g4",
+   "take": 0,
+   "heard": "Yes, only if you possess the commitment to take it up and complete the process.",
+   "errors": 0,
+   "pitch_spread_hz": 116,
+   "dynamics": 0.625
+  },
+  {
+   "line": "g4",
+   "take": 1,
+   "heard": "Yes, only if you possess the commitment to take it up and complete the process.",
+   "errors": 0,
+   "pitch_spread_hz": 94,
+   "dynamics": 0.63
+  },
+  {
+   "line": "g4",
+   "take": 2,
+   "heard": "Yes, only if you possess the commitment to take it up and complete the process.",
+   "errors": 0,
+   "pitch_spread_hz": 72,
+   "dynamics": 0.617
+  },
+  {
+   "line": "g4",
+   "take": 3,
+   "heard": "Yes, only if you possess the commitment to take it up and complete the process.",
+   "errors": 0,
+   "pitch_spread_hz": 78,
+   "dynamics": 0.633
+  },
+  {
+   "line": "g5",
+   "take": 0,
+   "heard": "But wait, has this module been tested by players?",
+   "errors": 0,
+   "pitch_spread_hz": 58,
+   "dynamics": 0.512
+  },
+  {
+   "line": "g5",
+   "take": 1,
+   "heard": "But wait, has this module been tested by players?",
+   "errors": 0,
+   "pitch_spread_hz": 56,
+   "dynamics": 0.54
+  },
+  {
+   "line": "g5",
+   "take": 2,
+   "heard": "But wait, has this module been tested by players?",
+   "errors": 0,
+   "pitch_spread_hz": 59,
+   "dynamics": 0.561
+  },
+  {
+   "line": "g5",
+   "take": 3,
+   "heard": "But wait, has this module been tested by players?",
+   "errors": 0,
+   "pitch_spread_hz": 67,
+   "dynamics": 0.538
+  },
+  {
+   "line": "g6",
+   "take": 0,
+   "heard": "Um, yes, many players have tested the SST module.",
+   "errors": 1,
+   "pitch_spread_hz": 63,
+   "dynamics": 0.574
+  },
+  {
+   "line": "g6",
+   "take": 1,
+   "heard": "Yes, many players have tested the SST module.",
+   "errors": 0,
+   "pitch_spread_hz": 51,
+   "dynamics": 0.637
+  },
+  {
+   "line": "g6",
+   "take": 2,
+   "heard": "Ha, yes, many players have tested the SST module.",
+   "errors": 1,
+   "pitch_spread_hz": 72,
+   "dynamics": 0.651
+  },
+  {
+   "line": "g6",
+   "take": 3,
+   "heard": "Hi, yes, many players have tested the SST module.",
+   "errors": 1,
+   "pitch_spread_hz": 76,
+   "dynamics": 0.611
+  },
+  {
+   "line": "g7",
+   "take": 0,
+   "heard": "Want to understand more? Get in touch with Sports Science Technology.",
+   "errors": 0,
+   "pitch_spread_hz": 73,
+   "dynamics": 0.557
+  },
+  {
+   "line": "g7",
+   "take": 1,
+   "heard": "Want to understand more? Get in touch with Sports Science Technology.",
+   "errors": 0,
+   "pitch_spread_hz": 78,
+   "dynamics": 0.551
+  },
+  {
+   "line": "g7",
+   "take": 2,
+   "heard": "Want to understand more? Get in touch with Sports Science Technology.",
+   "errors": 0,
+   "pitch_spread_hz": 84,
+   "dynamics": 0.502
+  },
+  {
+   "line": "g7",
+   "take": 3,
+   "heard": "Want to understand more? Get in touch with Sports Science Technology.",
+   "errors": 0,
+   "pitch_spread_hz": 81,
+   "dynamics": 0.628
+  }
+ ]
+}
