@@ -13,7 +13,7 @@ start = {}
 for w in W:
     start.setdefault(w["line"], w["t0"])
 END = max(w["t1"] for w in W)
-DUR = round(END + 4.3, 2)      # the end card holds for 4 s (brief: at least 2)
+DUR = round(END + 5.2, 2)      # the end card holds for about 9 s (brief: at least 2); keeps the reel inside 40-45 s
 CARD = round(start["j08"] - .15, 2)
 SHOTS = json.load(open(os.path.join(ROOT, "footage", "shots.json")))
 SX = {str(s["id"]): s.get("subject_x_fraction", .5) for s in SHOTS}
