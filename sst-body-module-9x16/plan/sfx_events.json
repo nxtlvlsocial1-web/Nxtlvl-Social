@@ -5,46 +5,46 @@
 },
 {
 "type": "whoosh_soft",
-"t": 5.8
+"t": 6.274
 },
 {
 "type": "swish",
-"t": 5.95
+"t": 6.424
 },
 {
 "type": "whoosh_soft",
-"t": 10.65
+"t": 10.841
 },
 {
 "type": "swish",
-"t": 10.85
+"t": 11.041
 },
 {
 "type": "whoosh_soft",
-"t": 15.6
+"t": 15.201
 },
 {
 "type": "swish",
-"t": 15.75
+"t": 15.351
 },
 {
 "type": "whoosh_soft",
-"t": 22.9
+"t": 22.095
 },
 {
 "type": "swish",
-"t": 26.6
+"t": 25.875
 },
 {
 "type": "impact_soft",
-"t": 27.58
+"t": 26.852
 },
 {
 "type": "riser_low",
-"t": 30.55
+"t": 29.91
 },
 {
 "type": "whoosh_soft",
-"t": 31.55
+"t": 30.91
 }
 ]

@@ -1,111 +1,111 @@
 {
- "dur": 40.22,
- "card": 31.55,
+ "dur": 40.13,
+ "card": 30.91,
  "shots": [
   {
    "id": "s00",
-   "src": "4761423",
+   "src": "39959841",
    "t": 0.0,
-   "d": 2.25,
-   "what": "S1 chalked hand, dark gym (motion in the first second)"
+   "d": 2.4,
+   "what": "S1 a hand turns a worn cricket ball in low light"
   },
   {
    "id": "s01",
-   "src": "853820",
-   "t": 1.75,
-   "d": 2.15,
-   "what": "S1 tying a shoe"
+   "src": "4745632",
+   "t": 1.9,
+   "d": 2.2,
+   "what": "S1 hands chalk up, dark"
   },
   {
    "id": "s02",
-   "src": "8533114",
-   "t": 3.4,
-   "d": 2.95,
-   "what": "S1 hand to the line, set, go"
+   "src": "7672123",
+   "t": 3.6,
+   "d": 3.22,
+   "what": "S1 an athlete breathes against a brick wall"
   },
   {
    "id": "s03",
-   "src": "15172075",
-   "t": 5.85,
-   "d": 2.65,
-   "what": "S2 cricketer batting at the crease"
+   "src": "38997475",
+   "t": 6.324,
+   "d": 2.25,
+   "what": "S2 batter in helmet and pads at the stumps"
   },
   {
    "id": "s04",
-   "src": "6237084",
-   "t": 8.0,
-   "d": 1.75,
-   "what": "S2 bowler runs in and bowls"
+   "src": "37317943",
+   "t": 8.074,
+   "d": 2.0,
+   "what": "S2 bowler delivers in the nets"
   },
   {
    "id": "s05",
-   "src": "6077689",
-   "t": 9.25,
-   "d": 1.95,
-   "what": "S2 agility ladder drill"
+   "src": "37115439",
+   "t": 9.574,
+   "d": 1.82,
+   "what": "S2 stumps at the crease, batter and bowler beyond"
   },
   {
    "id": "s06",
-   "src": "4367640",
-   "t": 10.7,
-   "d": 1.88,
-   "what": "S3 a gym-goer looks over the training floor"
+   "src": "35829195",
+   "t": 10.891,
+   "d": 2.63,
+   "what": "S3 tying running shoes on a track"
   },
   {
    "id": "s07",
-   "src": "8459966",
-   "t": 12.08,
-   "d": 4.07,
-   "what": "S3 recreational athlete warming up"
+   "src": "6454294",
+   "t": 13.024,
+   "d": 2.73,
+   "what": "S3 a trainer guides a newcomer through lunges"
   },
   {
    "id": "s08",
-   "src": "6455107",
-   "t": 15.65,
-   "d": 2.65,
-   "what": "S4 coach gives guidance"
+   "src": "3196218",
+   "t": 15.251,
+   "d": 3.05,
+   "what": "S4 resistance sprint, towing a sled"
   },
   {
    "id": "s09",
-   "src": "8745654",
-   "t": 17.8,
-   "d": 3.0,
-   "what": "S4 coach and athlete drill on the mitts"
+   "src": "9033213",
+   "t": 17.801,
+   "d": 2.4,
+   "what": "S4 box jumps"
   },
   {
    "id": "s10",
-   "src": "6388432",
-   "t": 20.3,
-   "d": 3.15,
-   "what": "S4 box jumps, repeated"
+   "src": "32259382",
+   "t": 19.701,
+   "d": 2.94,
+   "what": "S4 a sprinter drives out of the start"
   },
   {
    "id": "s11",
-   "src": "6767306",
-   "t": 22.95,
-   "d": 2.75,
-   "what": "S5 coach raises the whistle"
+   "src": "35804207",
+   "t": 22.145,
+   "d": 2.85,
+   "what": "S5 batter in the nets, seen through the netting"
   },
   {
    "id": "s12",
-   "src": "8456204",
-   "t": 25.2,
-   "d": 2.2,
-   "what": "S5 sprinter sets for a timed start"
+   "src": "39959840",
+   "t": 24.495,
+   "d": 1.88,
+   "what": "S5 a worn cricket ball, close, low light"
   },
   {
    "id": "s13",
-   "src": "3195530",
-   "t": 26.9,
-   "d": 2.28,
-   "what": "S5 trainer sets up the session beside an athlete"
+   "src": "37264421",
+   "t": 25.875,
+   "d": 2.88,
+   "what": "S5 an athlete sprints toward camera"
   },
   {
    "id": "s14",
-   "src": "8533114",
-   "t": 28.68,
-   "d": 3.77,
-   "what": "S5 the sprinter runs toward camera"
+   "src": "6572833",
+   "t": 28.252,
+   "d": 3.56,
+   "what": "S5 an athlete, hands on hips, looks into camera"
   }
  ]
 }

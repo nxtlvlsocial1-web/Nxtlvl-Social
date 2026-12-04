@@ -1,24 +1,27 @@
-# Sports Science Technology: Body Understanding & Module Introduction (Instagram / Facebook Reels, 9:16, 40.2 s), v1 draft
+# Sports Science Technology: Body Understanding & Module Introduction (Instagram / Facebook Reels, 9:16, 40.1 s), v2 final
 
 Brief: brief/brief.pdf ("SST_Body_Understanding_Module_Reel_Editor_Brief"). Question-led premium sports documentary, 40-45 s,
 English voiceover plus subtitles, client wording preserved, official logo exactly as supplied, red / blue / white accents
 on deep navy.
 
-Build: voice build/vo_cb.py + vo_pick.py (the approved SST voice, mature and assured, 0 word errors on Whisper), footage
-build/prep.py (15 Pexels clips, one navy documentary grade), composition build/generate.py (HyperFrames + GSAP), sound
-build/sfx_mix.py.
+v2 (owner): the owner's ElevenLabs voiceover (George, "Seasoned, Calm, Resonant", v4) replaces the earlier voice, and
+all footage is new: 15 Pexels clips, none used on an SST reel before (footage/pexels2/pexels.json).
+
+Build: voice build/vo_george.py (the take cut per line at its Whisper word times, word-perfect, slowed 6 % and spaced
+with documentary pauses), footage build/prep.py (one navy documentary grade), composition build/generate.py
+(HyperFrames + GSAP), sound build/sfx_mix.py.
 
 ## Script (client wording, unchanged) and scenes
 
 | Time | Voiceover | On screen |
 |---|---|---|
 | 0.0 | Is there something which you would like to understand about your own body, while exercising? | WHAT WOULD YOU LIKE TO UNDERSTAND ABOUT YOUR BODY? (a simple line-drawn body outline, no readings) |
-| 6.0 | Built for international cricket and other sports. | BUILT FOR INTERNATIONAL CRICKET & OTHER SPORTS (batter, bowler, agility drill) |
-| 10.9 | But wait. I am a beginner, can I use the system? | BUT I'M A BEGINNER. CAN I USE THE SYSTEM? (music dips before "But wait") |
-| 15.8 | Yes, only if you possess the commitment to take it up and complete the process. | YES - IF YOU HAVE THE COMMITMENT TO COMPLETE THE PROCESS (COMMITMENT in red, COMPLETE THE PROCESS in blue) |
-| 23.1 | But wait, has this module been tested by players? | (coach and sprinter; second music dip) |
-| 26.7 | Yes. Many players have tested the SST module. | TESTED BY MANY PLAYERS (restrained hit on "Many") |
-| 31.7 | Want to understand more? Get in touch with Sports Science Technology. | End card: official logo, WANT TO KNOW MORE? / CONNECT WITH SST, held 8.5 s |
+| 6.5 | Built for international cricket and other sports. | BUILT FOR INTERNATIONAL CRICKET & OTHER SPORTS (batter in pads, bowler in the nets, stumps at the crease) |
+| 11.1 | But wait. I am a beginner, can I use the system? | BUT I'M A BEGINNER. CAN I USE THE SYSTEM? (shoes laced, a trainer guides a newcomer; music dips before "But wait") |
+| 15.4 | Yes, only if you possess the commitment to take it up and complete the process. | YES - IF YOU HAVE THE COMMITMENT TO COMPLETE THE PROCESS (sled sprint, box jumps, a sprint start; COMMITMENT in red, COMPLETE THE PROCESS in blue) |
+| 22.3 | But wait, has this module been tested by players? | (batter in the nets, the worn ball; second music dip) |
+| 26.0 | Yes. Many players have tested the SST module. | TESTED BY MANY PLAYERS (an athlete sprints at camera, another looks into it; restrained hit on "Many") |
+| 31.1 | Want to understand more? Get in touch with Sports Science Technology. | End card: official logo, WANT TO KNOW MORE? / CONNECT WITH SST, held 9 s |
 
 Claim boundary kept: "many players" only. No numbers, names, performance, injury, diagnosis or scientific-validation
 claims; no dashboards, readings, scans or testimonials.
@@ -67,17 +70,17 @@ The DM steps are a placeholder until SST confirms its link and how enquiries are
    currently says CONNECT WITH SST with no contact line; one line is ready to add under it.
 2. Real footage of athletes using or testing the module, and approved cricket footage, if they have it. The draft uses
    licensed Pexels stock (free for commercial use, no attribution required) as stand-ins; any shot can be swapped.
-   Some stock shows small equipment brand marks (a bat maker's logo on pads, a club crest on training kit); flag any
-   SST would rather avoid.
+   Some stock shows small brand marks (a bat maker's name on a bat and gloves, shoe stripes); flag any SST would
+   rather avoid.
 3. The logo as PNG / SVG / AI. The draft uses the supplied JPG on a white card, unaltered.
 
-## Deliverables on approval
+## Deliverables
 
-- Final subtitled master: sst_body-understanding_reels_9x16_v1_final.mp4 (1080x1920, H.264, 30 fps, -14 LUFS).
+- Final subtitled master: sst_body-understanding_reels_9x16_v2_final.mp4 (1080x1920, H.264, 30 fps, -14 LUFS).
 - Optional clean version without burned-in subtitles (headlines and end card stay).
 - Thumbnail: UNDERSTAND YOUR BODY WHILE EXERCISING?
 
 Notes:
-- The voiceover is synthetic (the voice already approved on SST's earlier reels); turn on the AI label when posting.
+- The voiceover is synthetic (ElevenLabs, generated on the owner's account); turn on the AI label when posting.
 - Credits: music Jamendo 1670593, CC BY 3.0 (credited in the post); sound effects from Openverse, all CC0
   ("Swipe Whoosh" by qubodup, "Cinematic Impact" by Rizzard, "Energy Riser" by magnuswaker).
