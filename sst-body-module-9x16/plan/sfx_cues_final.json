@@ -1,0 +1,62 @@
+[
+{
+"t": 0.3,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 5.8,
+"kind": "whoosh_soft",
+"file": "whoosh_soft_whoosh_a.wav"
+},
+{
+"t": 5.95,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 10.65,
+"kind": "whoosh_soft",
+"file": "whoosh_soft_whoosh_a.wav"
+},
+{
+"t": 10.85,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 15.6,
+"kind": "whoosh_soft",
+"file": "whoosh_soft_whoosh_a.wav"
+},
+{
+"t": 15.75,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 22.9,
+"kind": "whoosh_soft",
+"file": "whoosh_soft_whoosh_a.wav"
+},
+{
+"t": 26.6,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 27.58,
+"kind": "impact_soft",
+"file": "impact_soft_impact.wav"
+},
+{
+"t": 30.55,
+"kind": "riser_low",
+"file": "riser_low_riser.wav"
+},
+{
+"t": 31.55,
+"kind": "whoosh_soft",
+"file": "whoosh_soft_whoosh_a.wav"
+}
+]
