@@ -21,6 +21,8 @@ MUSIC_LUFS = float(os.environ.get("MUSIC_LUFS", "-24"))   # an upbeat bed well u
 # brief: the music dips just before each "But wait" and comes back under the question
 _W = json.load(open(os.path.join(ROOT, "plan", "words.json")))
 DIPS = [(w["t0"] - .55, w["t0"] + .7) for w in _W if w["w"].lower().strip(".,:") == "but"]
+# and a light one under "the system?" (the bed masked the soft "the" on the draft)
+DIPS += [(w["t0"] - .25, w["t1"] + .15) for w in _W if w["line"] == "j03" and w["w"].lower().strip("?,") in ("the", "system")]
 DIP_EXPR = "1" + "".join(f"-0.95*clip((t-{a:.2f})/0.12,0,1)*clip(({b:.2f}-t)/0.2,0,1)" for a, b in DIPS)
 # kind -> (files, peak dBFS, max length s)
 KINDS = {
