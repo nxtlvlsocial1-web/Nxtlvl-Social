@@ -31,11 +31,7 @@ PLAN = [("39959841", 0.5, 0.0, "S1 a hand turns a worn cricket ball in low light
         ("6454294", 1.0, start["j03"] + 1.0, "S3 a trainer guides a newcomer through lunges"),
         ("3196218", 2.0, start["j04"] - .15, "S4 resistance sprint, towing a sled"),
         ("9033213", 1.0, start["j04"] + 2.4, "S4 box jumps"),
-        ("32259382", 0.0, start["j04"] + 4.3, "S4 a sprinter drives out of the start"),
-        ("35804207", 0.0, start["j05"] - .15, "S5 batter in the nets, seen through the netting"),
-        ("39959840", 1.0, start["j05"] + 2.2, "S5 a worn cricket ball, close, low light"),
-        ("37264421", 2.0, start["j06"] - .1, "S5 an athlete sprints toward camera"),
-        ("6572833", 2.0, start["j07"] + 1.4, "S5 an athlete, hands on hips, looks into camera")]
+        ("32259382", 0.0, start["j04"] + 4.3, "S4 a sprinter drives out of the start (holds to the end card)")]
 GRADE = ("eq=contrast=1.08:saturation=.86:gamma=.96,colorbalance=bs=.06:bm=.03:rh=-.02,"
          "curves=master='0/0.03 0.5/0.47 1/0.97',vignette=PI/4.6")
 

@@ -28,23 +28,11 @@
 "t": 15.351
 },
 {
-"type": "whoosh_soft",
-"t": 22.095
-},
-{
-"type": "swish",
-"t": 25.875
-},
-{
-"type": "impact_soft",
-"t": 26.852
-},
-{
 "type": "riser_low",
-"t": 29.91
+"t": 20.95
 },
 {
 "type": "whoosh_soft",
-"t": 30.91
+"t": 21.95
 }
 ]

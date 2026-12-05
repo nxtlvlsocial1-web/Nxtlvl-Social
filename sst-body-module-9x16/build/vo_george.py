@@ -30,7 +30,10 @@ LINES = [("j00", "Is there something which you would like to understand about yo
          ("j08", "Want to understand more?"),
          ("j09", "Get in touch with Sports Science Technology.")]
 # pause after each line, word end to next word start, on the final timeline (s)
-GAP = {"j00": 1.4, "j01": 2.0, "j02": .55, "j03": 1.1, "j04": 2.0, "j05": .85, "j06": .6, "j07": 1.8, "j08": .6}
+GAP = {"j00": 1.4, "j01": 2.0, "j02": .55, "j03": 1.1, "j04": 1.8, "j08": .6}
+# owner: the players-tested exchange is skipped ("it was not what was written"); the take still holds it, so its words are
+# matched (to keep the cut points right) but never placed
+SKIP = {"j05", "j06", "j07"}
 
 
 def run(cmd):
@@ -62,6 +65,8 @@ def main():
         next_start = groups[k + 1][1][0]["t0"] if k + 1 < len(groups) else g[-1]["t1"] + .4
         s0 = max(prev_end + (g[0]["t0"] - prev_end) / 2, g[0]["t0"] - .12) if k else max(0.0, g[0]["t0"] - .05)
         s1 = min(g[-1]["t1"] + .2, g[-1]["t1"] + (next_start - g[-1]["t1"]) / 2)
+        if lid in SKIP:
+            continue
         seg = os.path.join(work, f"{lid}.wav")
         run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}", "-i", SRC, "-af",
              f"aresample=48000,rubberband=tempo={TEMPO}:pitchq=quality,afade=t=in:d=0.01,afade=t=out:st={(s1 - s0) / TEMPO - .03:.3f}:d=0.03",
@@ -87,8 +92,10 @@ def main():
          f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true", "-ar", "48000", "-ac", "1",
          os.path.join(a, "vo.wav")])
     json.dump(words, open(os.path.join(p, "words.json"), "w"), indent=0)
-    json.dump(dict(LINES), open(os.path.join(p, "sentences.json"), "w"), indent=1)
+    json.dump({k: v for k, v in LINES if k not in SKIP}, open(os.path.join(p, "sentences.json"), "w"), indent=1)
     for lid, _ in LINES:
+        if lid in SKIP:
+            continue
         w = [x for x in words if x["line"] == lid]
         print(f"{lid} {w[0]['t0']:6.2f}-{w[-1]['t1']:6.2f}  {' '.join(x['w'] for x in w)}")
     print(f"voice ends {words[-1]['t1']:.2f} s")

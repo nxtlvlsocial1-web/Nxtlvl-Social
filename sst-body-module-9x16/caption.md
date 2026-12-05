@@ -1,11 +1,15 @@
-# Sports Science Technology: Body Understanding & Module Introduction (Instagram / Facebook Reels, 9:16, 40.1 s), v2 final
+# Sports Science Technology: Body Understanding & Module Introduction (Instagram / Facebook Reels, 9:16, 31.2 s), v3 final
 
 Brief: brief/brief.pdf ("SST_Body_Understanding_Module_Reel_Editor_Brief"). Question-led premium sports documentary, 40-45 s,
 English voiceover plus subtitles, client wording preserved, official logo exactly as supplied, red / blue / white accents
 on deep navy.
 
 v2 (owner): the owner's ElevenLabs voiceover (George, "Seasoned, Calm, Resonant", v4) replaces the earlier voice, and
-all footage is new: 15 Pexels clips, none used on an SST reel before (footage/pexels2/pexels.json).
+all footage is new: Pexels clips none used on an SST reel before (footage/pexels2/pexels.json).
+
+v3 (owner): the players-tested exchange is skipped, as it was not in the client's own wording ("But wait, has this
+module been tested by players?" / "Yes. Many players have tested the SST module." and the TESTED BY MANY PLAYERS
+headline). The reel now runs 31.2 s, under the brief's 40-45 s; the owner's call.
 
 Build: voice build/vo_george.py (the take cut per line at its Whisper word times, word-perfect, slowed 6 % and spaced
 with documentary pauses), footage build/prep.py (one navy documentary grade), composition build/generate.py
@@ -19,12 +23,10 @@ with documentary pauses), footage build/prep.py (one navy documentary grade), co
 | 6.5 | Built for international cricket and other sports. | BUILT FOR INTERNATIONAL CRICKET & OTHER SPORTS (batter in pads, bowler in the nets, stumps at the crease) |
 | 11.1 | But wait. I am a beginner, can I use the system? | BUT I'M A BEGINNER. CAN I USE THE SYSTEM? (shoes laced, a trainer guides a newcomer; music dips before "But wait") |
 | 15.4 | Yes, only if you possess the commitment to take it up and complete the process. | YES - IF YOU HAVE THE COMMITMENT TO COMPLETE THE PROCESS (sled sprint, box jumps, a sprint start; COMMITMENT in red, COMPLETE THE PROCESS in blue) |
-| 22.3 | But wait, has this module been tested by players? | (batter in the nets, the worn ball; second music dip) |
-| 26.0 | Yes. Many players have tested the SST module. | TESTED BY MANY PLAYERS (an athlete sprints at camera, another looks into it; restrained hit on "Many") |
-| 31.1 | Want to understand more? Get in touch with Sports Science Technology. | End card: official logo, WANT TO KNOW MORE? / CONNECT WITH SST, held 9 s |
+| 22.1 | Want to understand more? Get in touch with Sports Science Technology. | End card: official logo, WANT TO KNOW MORE? / CONNECT WITH SST, held 9 s |
 
-Claim boundary kept: "many players" only. No numbers, names, performance, injury, diagnosis or scientific-validation
-claims; no dashboards, readings, scans or testimonials.
+Claim boundary kept: no testing, numbers, names, performance, injury, diagnosis or scientific-validation claims; no
+dashboards, readings, scans or testimonials.
 
 Hook variants to test (client wording only):
 - A (built): open on the question, "Is there something which you would like to understand about your own body, while exercising?"
@@ -41,8 +43,6 @@ Is there something you would like to understand about your own body while exerci
 Sports Science Technology is built for international cricket and other sports.
 
 Beginner? You can use the system, if you have the commitment to take it up and complete the process.
-
-Many players have tested the SST module.
 
 Want to understand more? Get in touch with Sports Science Technology.
 
@@ -76,7 +76,7 @@ The DM steps are a placeholder until SST confirms its link and how enquiries are
 
 ## Deliverables
 
-- Final subtitled master: sst_body-understanding_reels_9x16_v2_final.mp4 (1080x1920, H.264, 30 fps, -14 LUFS).
+- Final subtitled master: sst_body-understanding_reels_9x16_v3_final.mp4 (1080x1920, H.264, 30 fps, -14 LUFS).
 - Optional clean version without burned-in subtitles (headlines and end card stay).
 - Thumbnail: UNDERSTAND YOUR BODY WHILE EXERCISING?
 

@@ -64,8 +64,8 @@ for k, s in enumerate(E["shots"]):
 HEADS = [("j00", "WHAT WOULD YOU LIKE TO UNDERSTAND", "ABOUT YOUR BODY?", 0.35, wt("j00", "about"), start["j01"]),
          ("j01", "BUILT FOR INTERNATIONAL CRICKET", "&amp; OTHER SPORTS", start["j01"], wt("j01", "and"), start["j02"]),
          ("j02", "BUT I'M A BEGINNER.", "CAN I USE THE SYSTEM?", start["j02"], wt("j03", "can"), start["j04"]),
-         ("j04", 'YES &#8212; IF YOU HAVE THE <em class="r">COMMITMENT</em>', 'TO <em class="b">COMPLETE THE PROCESS</em>.', start["j04"], wt("j04", "complete"), start["j05"]),
-         ("j06", "TESTED BY", "MANY PLAYERS", start["j06"] - .05, wt("j07", "many"), CARD)]
+         ("j04", 'YES &#8212; IF YOU HAVE THE <em class="r">COMMITMENT</em>', 'TO <em class="b">COMPLETE THE PROCESS</em>.', start["j04"], wt("j04", "complete"), CARD)]
+# (owner: the TESTED BY MANY PLAYERS beat is skipped with its voice lines)
 for k, (lid, a, b, t0, tb, t1) in enumerate(HEADS):
     HTML.append(f'<div class="hd" id="hd{k}"><div class="ln a"><span>{a}</span></div><div class="ln b"><span>{b}</span></div><i class="bar"></i></div>')
     js(f'tl.set("#hd{k}", {{opacity: 1}}, {t0:.3f});')
@@ -77,9 +77,7 @@ for k, (lid, a, b, t0, tb, t1) in enumerate(HEADS):
 # restrained emphasis on the commitment line (the brief: emphasise COMMITMENT and COMPLETE THE PROCESS)
 ft("#hd3 em.r", wt("j04", "commitment"), .5, "{backgroundSize: '0% 100%'}", "{backgroundSize: '100% 100%'}", "power2.out")
 ft("#hd3 em.b", wt("j04", "complete"), .5, "{backgroundSize: '0% 100%'}", "{backgroundSize: '100% 100%'}", "power2.out")
-# the proof line lands with a single understated accent
-ft("#hd4 .b span", wt("j07", "many") + .5, .5, "{scale: 1}", "{scale: 1.05, transformOrigin: '0% 50%'}", "power2.out")
-sfx("impact_soft", wt("j07", "many")); sfx("riser_low", CARD - 1.0)
+sfx("riser_low", CARD - 1.0)
 
 # ------------------------------------------------------------------ the body/movement outline (restrained; no readings)
 # a thin line figure that draws itself in the hook, beside the question; purely illustrative

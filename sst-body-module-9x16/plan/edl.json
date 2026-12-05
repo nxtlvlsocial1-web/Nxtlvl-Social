@@ -1,6 +1,6 @@
 {
- "dur": 40.13,
- "card": 30.91,
+ "dur": 31.17,
+ "card": 21.95,
  "shots": [
   {
    "id": "s00",
@@ -76,36 +76,8 @@
    "id": "s10",
    "src": "32259382",
    "t": 19.701,
-   "d": 2.94,
-   "what": "S4 a sprinter drives out of the start"
-  },
-  {
-   "id": "s11",
-   "src": "35804207",
-   "t": 22.145,
-   "d": 2.85,
-   "what": "S5 batter in the nets, seen through the netting"
-  },
-  {
-   "id": "s12",
-   "src": "39959840",
-   "t": 24.495,
-   "d": 1.88,
-   "what": "S5 a worn cricket ball, close, low light"
-  },
-  {
-   "id": "s13",
-   "src": "37264421",
-   "t": 25.875,
-   "d": 2.88,
-   "what": "S5 an athlete sprints toward camera"
-  },
-  {
-   "id": "s14",
-   "src": "6572833",
-   "t": 28.252,
-   "d": 3.56,
-   "what": "S5 an athlete, hands on hips, looks into camera"
+   "d": 3.15,
+   "what": "S4 a sprinter drives out of the start (holds to the end card)"
   }
  ]
 }
