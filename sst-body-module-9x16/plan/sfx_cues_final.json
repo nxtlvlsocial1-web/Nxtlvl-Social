@@ -35,27 +35,12 @@
 "file": "swish_whoosh_a.wav"
 },
 {
-"t": 22.095,
-"kind": "whoosh_soft",
-"file": "whoosh_soft_whoosh_a.wav"
-},
-{
-"t": 25.875,
-"kind": "swish",
-"file": "swish_whoosh_a.wav"
-},
-{
-"t": 26.852,
-"kind": "impact_soft",
-"file": "impact_soft_impact.wav"
-},
-{
-"t": 29.91,
+"t": 20.95,
 "kind": "riser_low",
 "file": "riser_low_riser.wav"
 },
 {
-"t": 30.91,
+"t": 21.95,
 "kind": "whoosh_soft",
 "file": "whoosh_soft_whoosh_a.wav"
 }
