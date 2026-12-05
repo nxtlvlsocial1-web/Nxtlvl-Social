@@ -31,3 +31,5 @@
 - [Home](https://nxtlvlsocial.ai/)
 - [About](https://nxtlvlsocial.ai/about)
 - [Contact](https://nxtlvlsocial.ai/contact)
+- [Privacy policy](https://nxtlvlsocial.ai/privacy)
+- [Terms of service](https://nxtlvlsocial.ai/terms)

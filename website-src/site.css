@@ -960,3 +960,6 @@ body::before, .sparks, .hero-art .orb, #agents::before, #services::before, .glow
 /* small lift on buttons */
 .btn:hover { transform: translateY(-1px); } .btn:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { .js .ind li { opacity: 1; transform: none; } .beam { transform: translateX(-50%) scaleX(1); } .js-motion .words span { transform: none; } }
+
+/* company line in the footer (shown once the company is incorporated) */
+footer .company { margin-top: 28px; font-size: 13px; line-height: 1.6; color: var(--text-3); max-width: 100ch; }

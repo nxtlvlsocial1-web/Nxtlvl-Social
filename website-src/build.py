@@ -14,7 +14,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..', 'website'))
 SITE = 'https://nxtlvlsocial.ai'
 EMAIL = 'connect@nxtlvlsocial.ai'
-UPDATED = '2026-11-26'
+UPDATED = '2026-12-05'
+# Legal entity. Nxtlvl Social is the brand; the company is Nxtlvl AI Private Limited (registration applied for, December 2026).
+# Fill in CIN and ADDRESS from the certificate of incorporation: the footer line, legalName and policy wording switch on by themselves.
+COMPANY = {
+    'name': 'Nxtlvl AI Private Limited',
+    'cin': '',          # e.g. U62099XX2026PTC123456, from the certificate of incorporation
+    'address': '',      # registered office, one line
+    'phone': '',        # e.g. +91 95608 12726
+}
+INCORPORATED = bool(COMPANY['cin'])
+LEGAL_NAME = COMPANY['name'] if INCORPORATED else 'Nxtlvl Social'
+WE = f"{COMPANY['name']}, trading as Nxtlvl Social" if INCORPORATED else 'Nxtlvl Social'
+
+def legal_line():
+    """The company details Indian company law asks a website to show, once the company exists."""
+    if not INCORPORATED:
+        return ''
+    bits = [f"Nxtlvl Social is a brand of {COMPANY['name']}", f"CIN {COMPANY['cin']}", f"Registered office: {COMPANY['address']}", EMAIL]
+    if COMPANY['phone']:
+        bits.append(COMPANY['phone'])
+    return '<p class="company">' + ' · '.join(e(b) for b in bits) + '</p>'
+
 INSTAGRAM = [('Instagram · @ai.nxtlvl', 'https://www.instagram.com/ai.nxtlvl/'), ('Instagram · @nxtlvlledits', 'https://www.instagram.com/nxtlvlledits/')]
 STAR = json.load(open(os.path.join(HERE, 'star.json')))
 e = html.escape
@@ -110,12 +131,13 @@ def footer():
   <div class="fcols">
     <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social home">{logo_html("fl")}</a><p>An AI marketing and automation agency in India. Marketing, automation, creative production and websites on one monthly subscription, made with AI and finished by people.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
-    <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/#faq">Questions</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/#faq">Questions</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
     <div><h2>Follow</h2><ul>{social}</ul></div>
     <div><h2>Write to us</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
   </div>
   <div class="bigmark" aria-hidden="true"><span class="word">{wordmark_svg()}</span></div>
-  <div class="legal"><span>© 2026 Nxtlvl Social · AI-driven marketing, automation and creative services, India</span><span>Made with AI, finished by people.</span></div>
+  {legal_line()}
+  <div class="legal"><span>© 2026 {e(LEGAL_NAME)} · AI-driven marketing, automation and creative services, India</span><span>Made with AI, finished by people.</span></div>
 </footer>'''
 
 def faq_block(items, title='Questions, answered'):
@@ -157,6 +179,9 @@ ORG = {
     'slogan': 'AI-driven growth for modern brands', 'areaServed': {'@type': 'Country', 'name': 'India'},
     'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': EMAIL, 'areaServed': 'IN', 'availableLanguage': ['English', 'Hindi']},
     'sameAs': [u for _, u in INSTAGRAM],
+    **({'legalName': COMPANY['name'], 'identifier': {'@type': 'PropertyValue', 'propertyID': 'CIN', 'value': COMPANY['cin']},
+        'address': {'@type': 'PostalAddress', 'streetAddress': COMPANY['address'], 'addressCountry': 'IN'}} if INCORPORATED else {}),
+    'brand': {'@type': 'Brand', 'name': 'Nxtlvl Social'},
     'knowsAbout': ['AI marketing', 'Social media management', 'Performance marketing', 'Search engine optimisation', 'Answer engine optimisation',
                    'Marketing automation', 'WhatsApp automation', 'Instagram DM automation', 'Video editing', 'Product photography', 'Graphic design', 'Website development'],
     'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'AI-driven growth services', 'itemListElement': [
@@ -661,6 +686,56 @@ def contact():
                 'Book a free 20-minute strategy call with Nxtlvl Social for AI marketing, automation, creative production or a new website. We reply within one business day.',
                 body, '/contact', crumbs, [faq_schema(CONTACT_FAQ)], page_type='ContactPage')
 
+def legal_page(path, title, desc, h1, lead, sections, updated='5 December 2026'):
+    crumbs = [('/', 'Home'), (path, h1)]
+    body_html = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{x}</p>' if not x.startswith('<') else x for x in ps) for h, ps in sections)
+    body = f"""
+<section class="frame" data-sec aria-labelledby="ph-h"><div class="ph" style="grid-template-columns:1fr">
+  <div class="tile main" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h">{e(h1)}</h1><p class="lead soft">{lead}</p><p class="meta"><span>Last updated {updated}</span><span>{e(WE)}</span></p></div>
+</div></section>
+<section class="sec frame" style="padding-top:48px" data-sec><div class="prose" data-rise style="max-width:72ch">{body_html}</div></section>
+"""
+    return page(path, title, desc, body, '', crumbs)
+
+PRIVACY = [
+    ('What this policy covers', [f'This policy explains what {WE} ("we") collects when you use {SITE} or contact us, why, and the choices you have. It is written to meet India\'s Digital Personal Data Protection Act, 2023, and we apply it to everyone who uses the site, wherever they are.']),
+    ('What we collect', ['<ul><li><strong>What you send us.</strong> When you book a call or write to us, we receive the details you enter: your name, business name, work email, what you need and your message. If you email us or message us on Instagram or WhatsApp, we receive what you send and your contact details.</li>'
+                         '<li><strong>Technical logs.</strong> Our hosting provider, Cloudflare, records standard server logs (IP address, browser type, pages requested, time) to serve the site and protect it from abuse. We do not use these to identify you.</li>'
+                         '<li><strong>Nothing else.</strong> The site sets no cookies and runs no analytics, advertising pixels or tracking scripts. Fonts and images are served from our own domain.</li></ul>']),
+    ('How we use it', ['<ul><li>To reply to your enquiry, set up the call you asked for and send you the scope and quote you requested.</li><li>To deliver and support services you buy from us, and to invoice you.</li><li>To keep the site secure and working.</li></ul>',
+                       'We do not sell personal data, and we do not add you to marketing lists unless you ask to receive updates. If you do, every email will include a way to stop.']),
+    ('Who else sees it', ['Form submissions are delivered to our inbox by Resend, an email delivery service, and stored in our business email (Google Workspace). The site is served by Cloudflare. When you contact us on Instagram or WhatsApp, Meta processes those messages under its own terms. If you become a client, we may use tools such as Google Sheets or a CRM to track your project; we will tell you which. These providers process data on our instructions and may store it outside India under their own safeguards.']),
+    ('How long we keep it', ['Enquiries are kept for up to 24 months so we can follow up and answer later questions, then deleted. Client records are kept for the length of the engagement plus the period Indian tax and company law requires (currently eight years for accounting records). You can ask us to delete your enquiry earlier at any time.']),
+    ('Your rights', [f'You can ask us for a copy of the personal data we hold about you, ask us to correct or delete it, withdraw consent you gave earlier, or raise a grievance. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with "Privacy" in the subject line; we reply within 30 days. If you are not satisfied with our response, you may complain to the Data Protection Board of India.']),
+    ('Children', ['Our services are for businesses. We do not knowingly collect personal data from anyone under 18; if you believe a child has sent us data, tell us and we will delete it.']),
+    ('Changes', ['When we change this policy we update the date at the top. Material changes will be announced on this page before they take effect.']),
+    ('Contact', [f'{e(WE)}. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.' + (f' Registered office: {e(COMPANY["address"])}.' if INCORPORATED else '')]),
+]
+
+TERMS = [
+    ('Who we are', [f'These terms govern the use of {SITE} and the services of {WE} ("we", "us"). Using the site or booking a call means you accept them. A signed scope or quote adds the specifics of your engagement and takes precedence where the two differ.']),
+    ('What we offer', ['We provide AI-driven marketing, business automation, creative production and website development to businesses, on monthly subscriptions and project quotes. Every engagement starts with a written scope that sets out deliverables, timelines, monthly fees and what is excluded. Nothing on the site is a binding offer until you have accepted a written scope.']),
+    ('Subscriptions and payment', ['<ul><li>Monthly plans are billed in advance and renew each month until you tell us to stop. You can change the scope, pause or stop at the end of any billing month by writing to us before it ends.</li><li>Fees are quoted in Indian rupees unless the quote says otherwise, exclusive of GST and other taxes, which are added where applicable.</li><li>Advertising spend on Meta, Google or any other platform is paid by you to the platform directly and is never part of our fee.</li><li>Invoices are due within 7 days. We may pause work on overdue accounts after giving notice.</li></ul>']),
+    ('Your part', ['You give us timely access to the accounts, brand assets, footage, products and approvals the scope needs, and you confirm you have the right to use everything you give us. You approve content before it goes live; once approved, you are responsible for its publication. You remain responsible for your own legal compliance, including advertising rules, platform policies and consumer law in your market.']),
+    ('Automation and platforms', ['Automations on WhatsApp, Instagram and other platforms are built on the platforms\' official tools and follow their policies, including message opt-in rules. Platforms change their rules, rates and features without notice; we will adapt within the scope, but we cannot guarantee any platform\'s availability, pricing or behaviour.']),
+    ('AI-assisted work', ['We use AI systems for research, first drafts, variations and repetitive tasks. A person reviews every output before it reaches you, and nothing is published without your approval. AI-generated material may not qualify for copyright protection in every jurisdiction; where exclusivity matters, tell us and we will plan the work accordingly.']),
+    ('Ownership', ['Once invoices for a deliverable are paid, you own the final files, source files, accounts and systems we set up for you. We keep ownership of our pre-existing tools, templates, methods and the Nxtlvl growth platform, and give you a licence to use them within your deliverables. Unless you ask us not to, we may name you as a client and show the work in our portfolio.']),
+    ('Results', ['We work to the goals agreed in the scope and report on them every month. Marketing results depend on your product, market, budget and the platforms, so we do not promise specific follower counts, leads, rankings or sales.']),
+    ('Liability', ['To the extent the law allows, our total liability for any claim arising from a service is limited to the fees you paid us for that service in the three months before the claim, and we are not liable for indirect losses such as lost profits or data. Nothing in these terms limits liability for fraud or for anything that cannot be limited by law.']),
+    ('Confidentiality', ['Each side keeps the other\'s non-public business information confidential and uses it only for the engagement. This survives the end of the engagement.']),
+    ('Ending an engagement', ['Either side can end a monthly plan at the end of a billing month. We can end an engagement immediately if invoices remain unpaid after notice, or if we are asked to do anything unlawful or against a platform\'s policies. On ending, we hand over paid-for work and access within 14 days.']),
+    ('Law and disputes', ['These terms are governed by the laws of India. We will try to resolve any disagreement by discussion first; failing that, the courts at the place of our registered office in India have jurisdiction.']),
+    ('Contact', [f'{e(WE)}. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.' + (f' Registered office: {e(COMPANY["address"])}.' if INCORPORATED else '')]),
+]
+
+def privacy():
+    return legal_page('/privacy', 'Privacy Policy | Nxtlvl Social', 'How Nxtlvl Social collects and uses personal data when you use the site or contact us, and the rights you have under India\'s DPDP Act.',
+                      'Privacy policy', 'What we collect, why, and the choices you have. Short version: only what you send us, no cookies, no tracking.', PRIVACY)
+
+def terms():
+    return legal_page('/terms', 'Terms of Service | Nxtlvl Social', 'The terms for using the Nxtlvl Social website and services: subscriptions, payment, approvals, ownership, results and liability.',
+                      'Terms of service', 'The ground rules for working with us. Your written scope adds the specifics.', TERMS)
+
 def not_found():
     body = f'''<section class="frame" data-sec aria-labelledby="nf-h"><div class="ph"><div class="tile main" style="grid-column:1/-1"><h1 id="nf-h">This page took a different route</h1>
 <p class="lead soft">The page you are looking for has moved or no longer exists.</p>
@@ -806,7 +881,7 @@ def guides_hub():
 
 # ---------------------------------------------------------------- write
 def main():
-    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub()}
+    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub(), 'privacy.html': privacy(), 'terms.html': terms()}
     os.makedirs(os.path.join(OUT, 'guides'), exist_ok=True)
     for g in GUIDES:
         pages[f'guides/{g["slug"]}.html'] = guide_page(g)
@@ -817,7 +892,7 @@ def main():
             f.write(content)
     for asset in ('site.css', 'site.js'):
         shutil.copy(os.path.join(HERE, asset), os.path.join(OUT, asset))
-    urls = ['/', '/ai-marketing', '/ai-automation', '/creative-studio', '/website-development', '/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/about', '/contact']
+    urls = ['/', '/ai-marketing', '/ai-automation', '/creative-studio', '/website-development', '/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/about', '/contact', '/privacy', '/terms']
     with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                 ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -858,6 +933,8 @@ LLMS = f"""# Nxtlvl Social
 - [Home]({SITE}/)
 - [About]({SITE}/about)
 - [Contact]({SITE}/contact)
+- [Privacy policy]({SITE}/privacy)
+- [Terms of service]({SITE}/terms)
 """
 
 if __name__ == '__main__':
