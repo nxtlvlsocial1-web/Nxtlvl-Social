@@ -4,7 +4,8 @@ Reference for anyone working on Nxtlvl material. Not shown on the website unless
 
 ## Structure
 
-- **Nxtlvl AI Private Limited**: the legal entity. Incorporation applied for in December 2026; the CIN and registered
+- **Nxtlvl AI Private Limited**: the legal entity, registered in the Information Technology sector (the AI agent system
+  is the product; marketing, automation and creative services are how it is delivered). Incorporation applied for in December 2026; the CIN and registered
   office go into `COMPANY` in `website-src/build.py` once the certificate arrives, which switches on the company line.
 - **Nxtlvl Social** (nxtlvlsocial.ai): the brand for AI-driven marketing, automation, creative and website services.
 - **@ai.nxtlvl**: the Instagram page (AI and growth content); **@nxtlvlledits**: the editing account.
