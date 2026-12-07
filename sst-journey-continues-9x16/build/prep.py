@@ -1,37 +1,60 @@
-"""SST body-understanding reel: cut, crop and grade the Pexels footage (Pexels licence; footage/pexels/pexels.json) into
+"""SST "The Journey Continues" (9:16): cut, crop and grade the Pexels footage (Pexels licence; plan/footage.json) into
 1080x1920 shots timed to the voice (plan/words.json), and write plan/edl.json. One navy documentary grade on every shot
 (cool shadows, lifted contrast, a soft vignette) so stock from different shooters reads as one film.
 python3 build/prep.py
 """
 import json
 import os
+import re
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = json.load(open(os.path.join(ROOT, "plan", "words.json")))
-start = {}
+start, LW = {}, {}
 for w in W:
     start.setdefault(w["line"], w["t0"])
+    LW.setdefault(w["line"], []).append(w)
+S3, S4, S5 = start["j05"], start["j07"], start["j09"]
+
+
+def wt(line, word, nth=1):
+    """start time of the nth word in a sentence that begins with `word`"""
+    hits = [w["t0"] for w in LW[line] if re.sub(r"[^a-z]", "", w["w"].lower()).startswith(word)]
+    if len(hits) < nth:
+        raise SystemExit(f"{word} x{nth} not in {line}")
+    return hits[nth - 1]
 END = max(w["t1"] for w in W)
-DUR = round(END + 5.2, 2)      # the end card holds for about 9 s (brief: at least 2); keeps the reel inside 40-45 s
-CARD = round(start["j08"] - .15, 2)
-# v2 (owner: "use different reference videos, these are used before"): 15 new Pexels clips, none used on an SST reel
-# before (footage/pexels2/, credits in footage/pexels2/pexels.json); the subject's x position in each landscape frame
-FOOT = os.path.join(ROOT, "footage", "pexels2")
-SX = {"39959840": .5, "39959841": .4, "4745632": .45, "37115439": .45, "3196218": .55, "32259382": .5, "6572833": .5}
+DUR = round(END + 2.4, 2)          # the name lands, the title line follows, a short hold: about 58-59.5 s (brief 55-60)
+CARD = round(start["j11"] - .4, 2)  # brief S6: the end card carries "The work continues. The vision moves forward." and the name
+# owner: "different new footage": 21 Pexels clips, none used on an SST reel before (plan/footage.json); the subject's x
+# position in each landscape frame
+FOOT = os.path.join(ROOT, "footage", "pexels")
+SX = {"39425741": .55, "6734222": .5, "9617184": .62, "6100411": .4, "33222598": .72, "9617513": .5, "10620276": .62,
+      "36017452": .32, "32336493": .5, "6346221": .45, "7948198": .62, "32788087": .45, "9618046": .7, "32156317": .62,
+      "6944071": .22, "35649915": .5}
 
 # (id, in-point s, starts at, what)  scene by scene, per the brief's storyboard
-PLAN = [("39959841", 0.5, 0.0, "S1 a hand turns a worn cricket ball in low light"),
-        ("4745632", 1.0, 1.9, "S1 hands chalk up, dark"),
-        ("7672123", 3.5, 3.6, "S1 an athlete breathes against a brick wall"),
-        ("38997475", 0.5, start["j01"] - .15, "S2 batter in helmet and pads at the stumps"),
-        ("37317943", 4.0, start["j01"] + 1.6, "S2 bowler delivers in the nets"),
-        ("37115439", 2.0, start["j01"] + 3.1, "S2 stumps at the crease, batter and bowler beyond"),
-        ("35829195", 0.5, start["j02"] - .2, "S3 tying running shoes on a track"),
-        ("6454294", 1.0, start["j03"] + 1.0, "S3 a trainer guides a newcomer through lunges"),
-        ("3196218", 2.0, start["j04"] - .15, "S4 resistance sprint, towing a sled"),
-        ("9033213", 1.0, start["j04"] + 2.4, "S4 box jumps"),
-        ("32259382", 0.0, start["j04"] + 4.3, "S4 a sprinter drives out of the start (holds to the end card)")]
+PLAN = [("7612013", 1.0, 0.0, "S1 a fountain pen moves over a page in low light"),
+        ("39425741", 2.0, start["j01"] - .2, "S1 a hand writes in a journal, warm lamp"),
+        ("6734222", 4.0, start["j01"] + 1.7, "S1 a hand and a notebook in cold blue light"),
+        ("9617184", 2.0, start["j02"] - .2, "S2 drawing plans at a desk lamp"),
+        ("6100411", 3.0, start["j03"] - .15, "S2 pinning notes to a planning board"),
+        ("33222598", 2.0, start["j03"] + 1.3, "S2 sketching an idea beside a laptop"),
+        ("9617513", 3.0, start["j04"] - .15, "S2 studying a large plan, backlit"),
+        ("10620276", 0.0, S3 - .6, "S3 a face lit blue by a screen, darkness around"),
+        ("19532053", 3.0, start["j06"] - .2, "S3 a laptop in a dark room, light through blinds"),
+        ("36017452", 0.5, wt("j06", "tracking") - .1, "S3 a phone lights up on a bedside table (screen unreadable)"),
+        ("32336493", 0.0, wt("j06", "harassment") - .1, "S3 a network of light points (symbolic)"),
+        ("6346221", 1.5, wt("j06", "attempts") - .1, "S3 a woman's face in blue screen light, concerned"),
+        ("7948198", 4.0, S4 - .2, "S4 a man in profile in the dark, street lights behind"),
+        ("32788087", 3.0, wt("j07", "when", 2) - .1, "S4 a silhouette at a desk under a lamp"),
+        ("9618046", 0.0, wt("j07", "question") - .15, "S4 head in hand over papers"),
+        ("32156317", 0.0, start["j08"] - .15, "S4 opening a journal: the choice to continue"),
+        ("6944071", 8.0, S5 - .4, "S5 curtains open, light enters the room"),
+        ("35649915", 6.0, S5 + 2.2, "S5 sunrise through a studio window"),
+        ("7236875", 1.0, start["j10"] - .1, "S5 hands open a laptop on a wooden desk"),
+        ("6754817", 1.0, start["j10"] + 2.0, "S5 walking to a lit workstation"),
+        ("10577869", 1.0, start["j10"] + 3.9, "S5 a long corridor toward the light (holds to the end card)")]
 GRADE = ("eq=contrast=1.08:saturation=.86:gamma=.96,colorbalance=bs=.06:bm=.03:rh=-.02,"
          "curves=master='0/0.03 0.5/0.47 1/0.97',vignette=PI/4.6")
 

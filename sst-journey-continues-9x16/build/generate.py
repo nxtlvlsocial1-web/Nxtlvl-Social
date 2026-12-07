@@ -7,7 +7,7 @@ Owner's changes to the brief: no "far from over" anywhere; the brand is said and
 (the closing line is the name; the end card reads SPORTS SCIENCE TECHNOLOGY / THE JOURNEY CONTINUES., the brief's title).
 The allegation stays exactly as the brief attributes it ("A published account describes alleged ..."), with the brief's
 on-screen attribution, readable; the disruption visuals are symbolic only (no fake evidence, messages or people).
-Footage: Pexels (licence in footage/pexels/pexels.json), graded by build/prep.py.
+Footage: Pexels (licence and list in plan/footage.json), graded by build/prep.py.
 python3 build/prep.py && python3 build/generate.py
 """
 import json
