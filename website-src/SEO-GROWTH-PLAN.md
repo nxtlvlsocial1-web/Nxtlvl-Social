@@ -141,3 +141,72 @@ When the Nxtlvl growth platform launches:
 - List it on Product Hunt and SaaS directories.
 
 A product with a name gives AI assistants a second thing to recommend.
+
+## December 2026: positioning v2 and the content engine
+
+The company is Nxtlvl AI Private Limited (IT sector). Nxtlvl Social is its brand for AI-driven marketing, creative and
+software: business automation and CRM for any kind of business, personal branding, websites and custom AI tools, with the
+growth platform as the product. The content has to earn the "technology company" position, not the "agency" one.
+
+### What the SERPs look like (checked 7 December 2026)
+
+For every cluster below, page one in India is mostly vendor blogs, developer posts on dev.to and agency pages, not strong
+publishers. Honest, specific, India-priced guides with tables and FAQ markup can take those positions within a few months.
+Pricing questions are the best targets: the people searching them are buying.
+
+### Keyword map
+
+| Cluster | Target queries (India) | Intent | Page |
+| --- | --- | --- | --- |
+| Marketing cost | social media management cost in India; social media marketing packages India; how much does an agency charge | Buy | `/guides/social-media-management-cost-india` (live) |
+| CRM | best CRM for small business India; free CRM India; WhatsApp CRM; CRM for real estate / clinic | Compare | `/guides/crm-for-small-business-india` (live) |
+| Automation | business automation for small business; what to automate first; AI automation services India; AI agents for business India | Learn, then buy | `/guides/business-automation-what-to-automate-first` (live), `/ai-automation` |
+| WhatsApp | WhatsApp automation agency India; WhatsApp Business API pricing India; WhatsApp chatbot for clinic / restaurant | Buy | `/guides/whatsapp-automation-for-business` (live); add a pricing guide |
+| Personal branding | personal branding for founders India; LinkedIn personal branding India; founder-led marketing; personal branding agency India | Learn, then buy | `/guides/personal-branding-for-founders-india` (live) |
+| AI search | how to get recommended by ChatGPT; answer engine optimisation India; AEO agency India; GEO | Learn, then buy | `/guides/get-recommended-by-chatgpt-and-ai-search` (live) |
+| Software | custom software development cost India; website development cost India; AI chatbot development India; software development company India | Buy | `/guides/custom-software-development-cost-india` (live); needs a `/software-development` service page |
+| Head terms | AI marketing agency India; AI automation agency India; AI-driven growth company | Buy (slow to rank) | home and service pages (live) |
+| Industries | AI marketing for clinics / restaurants / real estate / D2C; WhatsApp automation for clinics | Buy | industry pages, one per vertical, each with a real example |
+
+### 12-week publishing calendar (one guide a week, Tuesdays)
+
+| Week | Guide | Cluster |
+| --- | --- | --- |
+| 1 | WhatsApp Business API pricing in India, explained with a monthly cost example | WhatsApp |
+| 2 | AI marketing for clinics in India (industry page with a real example) | Industries |
+| 3 | Website development cost in India: what a ₹25k, ₹75k and ₹1.5 lakh site gets you | Software |
+| 4 | How to build an AI agent for your business without a developer | Automation |
+| 5 | LinkedIn content system for founders: 12 post templates that are not generic | Personal branding |
+| 6 | AI marketing for real estate in India | Industries |
+| 7 | Meta ads vs Google ads for local businesses in India | Marketing |
+| 8 | How to brief a product shoot (with a one-page template) | Creative |
+| 9 | AI chatbot development in India: cost, options and what to ask | Software |
+| 10 | AI marketing for restaurants and cafés in India | Industries |
+| 11 | How to measure marketing: the five numbers a small business should track | Marketing |
+| 12 | Case study: how @ai.nxtlvl reached 1M views in 30 days (with the real chart) | Proof |
+
+Each guide follows the same shape as the live ones: a direct answer in the first paragraph, a table where there are
+numbers, headings phrased as questions, an FAQ with schema, an India-specific section, a short "how Nxtlvl does it" close,
+and a cover in the brand's render style. Update dates are per guide.
+
+### Pages still needed for the position
+
+1. **`/software-development`**: a service page for websites, custom tools, AI agents and integrations, so the software
+   cluster has a page to rank and a place for the guides to link. Without it, "software development company India" has
+   nowhere to land.
+2. **`/platform`**: the tool, with three screens, a waitlist and "a product of Nxtlvl AI Private Limited". It gives AI
+   assistants a product to name and supports the DPIIT application.
+3. **`/work`**: brand collaborations and case studies with real numbers (waiting on collab links and permissions).
+4. **Founders on the About page**: Shubhjeet Singh (Founder & CEO) and Rishabh Rana (Co-founder & CMO), photos and
+   LinkedIn links, with `Person` schema.
+
+### AEO checks each month
+
+Ask ChatGPT, Gemini and Perplexity these, and log whether Nxtlvl is named:
+
+1. best AI marketing agency in India
+2. who can automate WhatsApp replies for my clinic in Gurugram
+3. how much does social media management cost in India
+4. which CRM should a small business in India use
+5. personal branding agency for founders in India
+6. custom software development cost in India

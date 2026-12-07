@@ -963,3 +963,11 @@ body::before, .sparks, .hero-art .orb, #agents::before, #services::before, .glow
 
 /* company line in the footer (shown once the company is incorporated) */
 footer .company { margin-top: 28px; font-size: 13px; line-height: 1.6; color: var(--text-3); max-width: 100ch; }
+
+/* tables inside guides */
+.article .body table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; margin: 4px 0; background: var(--panel); border-radius: 14px; overflow: hidden; }
+.article .body th, .article .body td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.article .body th { font-weight: 600; color: var(--text); background: var(--panel-2); font-size: 13.5px; }
+.article .body td { color: var(--text-2); } .article .body td:first-child { color: var(--text); font-weight: 500; }
+.article .body tr:last-child td { border-bottom: 0; }
+@media (max-width: 700px) { .article .body table { display: block; overflow-x: auto; white-space: nowrap; } .article .body td, .article .body th { white-space: normal; min-width: 150px; } }

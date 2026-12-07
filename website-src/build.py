@@ -266,7 +266,7 @@ FRAG = {
 def home():
     a = icon('arrow')
     INDUSTRIES_HTML = ''.join(f'<a class="tile ind" href="{u}" data-rise><img src="/img/ind-{im}-480.webp" srcset="/img/ind-{im}-480.webp 480w, /img/ind-{im}-800.webp 800w" sizes="(max-width: 700px) 100vw, 33vw" width="480" height="360" loading="lazy" decoding="async" alt="{alt}"><h3>{t}</h3><p>{d}</p><ul>' + ''.join(f'<li>{x}</li>' for x in tags) + '</ul></a>' for (t, d, tags, u), (im, alt) in zip(INDUSTRIES, IND_IMG))
-    GUIDE_CARDS = guide_cards()
+    GUIDE_CARDS = guide_cards(['social-media-management-cost-india', 'business-automation-what-to-automate-first', 'get-recommended-by-chatgpt-and-ai-search'])
     feed0 = [('pen', 'Content Agent', 'Drafted 3 hooks for the festive reel', 'now'), ('b:instagram', 'Reply Agent', 'Answered "price?" on Instagram in 4 s', '1m'),
              ('mega', 'Ads Agent', 'Shifted ₹2,000 to the better creative', '3m'), ('film', 'Edit Agent', 'Reel v2 ready: 0:28, captions on', '6m'), ('b:meta', 'Meta lead ad', 'New lead: Rahul, 2 BHK, Baner, call today', '8m'), ('b:whatsapp', 'Automation', 'Hot lead sent to the owner on WhatsApp', '9m')]
     feed = ''.join(f'<div class="row-f"><span class="av">{icon(i)}</span><div><b>{w}</b><small>{t}</small></div><em>{m}</em></div>' for i, w, t, m in feed0)
@@ -834,8 +834,9 @@ def video_schema(name):
 
 from guides import GUIDES
 
-def guide_cards():
-    return ''.join(f'<a class="tile guide" href="/guides/{g["slug"]}" data-rise><img src="/img/guide-{g["slug"]}-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tag">{g["tag"]} · {g["read"]}</span><h3>{g["h1"]}</h3><p>{g["desc"]}</p><span class="go">Read the guide {icon("arrow")}</span></a>' for g in GUIDES)
+def guide_cards(slugs=None):
+    picked = [g for g in GUIDES if g['slug'] in slugs] if slugs else GUIDES
+    return ''.join(f'<a class="tile guide" href="/guides/{g["slug"]}" data-rise><img src="/img/guide-{g["slug"]}-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tag">{g["tag"]} · {g["read"]}</span><h3>{g["h1"]}</h3><p>{g["desc"]}</p><span class="go">Read the guide {icon("arrow")}</span></a>' for g in picked)
 
 def guide_page(g):
     path = f'/guides/{g["slug"]}'
@@ -848,7 +849,7 @@ def guide_page(g):
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph" style="grid-template-columns:1fr">
   <div class="tile main" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h" style="max-width:20ch">{g["h1"]}</h1>
-    <p class="meta"><span>{g["tag"]}</span><span>{g["read"]}</span><span>By the Nxtlvl Social team</span><span>Updated 20 November 2026</span></p></div>
+    <p class="meta"><span>{g["tag"]}</span><span>{g["read"]}</span><span>By the Nxtlvl Social team</span><span>Updated {g.get('updated', '20 November 2026')}</span></p></div>
 </div></section>
 <div class="frame cover" data-rise><img src="/img/guide-{g["slug"]}-1280.webp" srcset="/img/guide-{g["slug"]}-640.webp 640w, /img/guide-{g["slug"]}-1280.webp 1280w" sizes="(max-width: 1280px) 100vw, 1280px" width="1280" height="720" alt="{g["cover_alt"]}" fetchpriority="high"></div>
 <section class="sec frame" style="padding-top:48px" data-sec><div class="article">
@@ -867,17 +868,18 @@ def guides_hub():
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
   <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">Guides to AI-driven growth</h1>
-    <p class="lead">Practical, plain-language guides on AI marketing, WhatsApp and Instagram automation and content for businesses in India.</p></div>
+    <p class="lead">Plain-language guides on AI marketing, business automation and CRM, personal branding, AI search and the real cost of software, for businesses in India.</p></div>
   <aside class="tile night aside" data-rise><h2>Start here</h2><dl><div><dt>New to AI marketing?</dt><dd><a href="/guides/ai-marketing-for-small-business-india">AI marketing for small businesses</a></dd></div>
     <div><dt>Drowning in WhatsApp messages?</dt><dd><a href="/guides/whatsapp-automation-for-business">WhatsApp automation for business</a></dd></div>
-    <div><dt>Too many DMs?</dt><dd><a href="/guides/instagram-dm-automation">Instagram DM automation</a></dd></div></dl></aside>
+    <div><dt>Comparing agency quotes?</dt><dd><a href="/guides/social-media-management-cost-india">What social media management costs</a></dd></div>
+    <div><dt>Leads slipping through?</dt><dd><a href="/guides/business-automation-what-to-automate-first">What to automate first</a></dd></div></dl></aside>
 </div></section>
 <section class="sec frame" data-sec aria-label="All guides"><div class="guides">{guide_cards()}</div></section>
 {close_row()}
 '''
     coll = {'@type': 'CollectionPage', '@id': f'{SITE}/guides#list', 'name': 'Guides to AI-driven growth', 'hasPart': [{'@type': 'Article', 'headline': g['title'], 'url': f'{SITE}/guides/{g["slug"]}'} for g in GUIDES]}
     return page('/guides', 'AI Marketing & Automation Guides for Indian Businesses | Nxtlvl',
-                'Practical guides on AI marketing, WhatsApp automation, Instagram DM automation and content for small businesses and brands in India.', body, '/guides', crumbs, [coll])
+                'Practical guides on AI marketing costs, WhatsApp and Instagram automation, CRM, personal branding, AI search and software costs for businesses in India.', body, '/guides', crumbs, [coll])
 
 # ---------------------------------------------------------------- write
 def main():
@@ -900,6 +902,7 @@ def main():
         f.write(LLMS)
     print('wrote', ', '.join(sorted(pages)))
 
+GUIDE_LINES = "\n".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}): {g['desc']}" for g in GUIDES)
 LLMS = f"""# Nxtlvl Social
 
 > Nxtlvl Social (Next Level Social) is an AI-driven growth company in India. It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
@@ -924,9 +927,7 @@ LLMS = f"""# Nxtlvl Social
 
 ## Guides
 
-- [WhatsApp automation for business]({SITE}/guides/whatsapp-automation-for-business)
-- [Instagram DM automation]({SITE}/guides/instagram-dm-automation)
-- [AI marketing for small businesses in India]({SITE}/guides/ai-marketing-for-small-business-india)
+{GUIDE_LINES}
 
 ## Pages
 

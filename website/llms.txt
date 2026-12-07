@@ -22,9 +22,15 @@
 
 ## Guides
 
-- [WhatsApp automation for business](https://nxtlvlsocial.ai/guides/whatsapp-automation-for-business)
-- [Instagram DM automation](https://nxtlvlsocial.ai/guides/instagram-dm-automation)
-- [AI marketing for small businesses in India](https://nxtlvlsocial.ai/guides/ai-marketing-for-small-business-india)
+- [WhatsApp automation for business](https://nxtlvlsocial.ai/guides/whatsapp-automation-for-business): How WhatsApp automation works for Indian businesses: the Business app vs the Business Platform, what to automate, the rules to follow and how to set it up.
+- [Instagram DM automation](https://nxtlvlsocial.ai/guides/instagram-dm-automation): Instagram DM automation explained: what Meta allows, comment-to-DM triggers, the 24-hour reply window, best uses for Indian brands and how to set it up safely.
+- [AI marketing for small businesses in India](https://nxtlvlsocial.ai/guides/ai-marketing-for-small-business-india): A practical starting point for AI marketing in India: what AI does well, where people still matter, a 30-day plan and the mistakes to avoid.
+- [How much does social media management cost in India?](https://nxtlvlsocial.ai/guides/social-media-management-cost-india): Real 2026 price ranges for social media management in India: freelancers, agencies and AI-driven teams, what each includes, what drives the price and how to compare quotes.
+- [CRM for small business in India](https://nxtlvlsocial.ai/guides/crm-for-small-business-india): Which CRM a small Indian business actually needs in 2026: WhatsApp-first vs classic CRMs, a comparison of Zoho, Bigin, Kylas, HubSpot and sheets, and a one-week setup plan.
+- [Business automation: what to automate first](https://nxtlvlsocial.ai/guides/business-automation-what-to-automate-first): A practical order of operations for automating a small business in India: the five processes that pay back fastest, what AI adds, what to keep human, and a 30-day plan that works for clinics, shops, agencies and services alike.
+- [Personal branding for founders in India](https://nxtlvlsocial.ai/guides/personal-branding-for-founders-india): How founders in India build a personal brand that brings customers, hires and partners: choosing the platform, three content pillars, a two-hour weekly routine, what to outsource, and the numbers that matter.
+- [How to get recommended by ChatGPT and AI search](https://nxtlvlsocial.ai/guides/get-recommended-by-chatgpt-and-ai-search): Answer engine optimisation (AEO) for Indian businesses: how AI assistants choose who to recommend, the eight things that make your business citable, a 90-day plan and how to measure whether it is working.
+- [Custom software development cost in India](https://nxtlvlsocial.ai/guides/custom-software-development-cost-india): What custom software really costs in India in 2026: price ranges for websites, web apps, CRMs, WhatsApp bots and AI tools, the hourly rates behind them, what drives the number up and how to scope a project you can afford.
 
 ## Pages
 
