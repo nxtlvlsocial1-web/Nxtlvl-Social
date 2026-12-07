@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="hi" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Ely Tarot Hindi sanket 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js",
+          "three/addons/": "./assets/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+@font-face { font-family: "Cinzel"; font-weight: 400 900; src: url("assets/fonts/Cinzel.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url("assets/fonts/Inter.ttf"); }
+@font-face { font-family: "Baloo"; font-weight: 400 800; src: url("assets/fonts/Baloo2.ttf"); }
+@font-face { font-family: "Mukta"; font-weight: 500; src: url("assets/fonts/Mukta-Medium.ttf"); }
+@font-face { font-family: "Mukta"; font-weight: 700; src: url("assets/fonts/Mukta-Bold.ttf"); }
+@font-face { font-family: "Mukta"; font-weight: 800; src: url("assets/fonts/Mukta-ExtraBold.ttf"); }
+/* Ely Tarot: site theme #13072E, logo gold -> rose -> violet (brands/elytarot/brand.md) */
+:root { --night: #13072e; --gold: #f5c35a; --rose: #f06bb4; --violet: #a678f0; --cream: #fff4e6; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05030c; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Mukta", "Inter"; color: var(--cream); background: #05030c; }
+.full { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: saturate(1.06) contrast(1.06) brightness(.88); transform-origin: 50% 45%; }
+#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; mix-blend-mode: screen; }
+#tint { background: linear-gradient(180deg, rgba(19,7,46,.74) 0%, rgba(19,7,46,.22) 32%, rgba(40,10,60,.06) 55%, rgba(19,7,46,.5) 76%, rgba(10,3,26,.8) 100%); }
+#mood { background: radial-gradient(90% 60% at 50% 40%, rgba(240,107,180,.10), rgba(90,40,160,.18) 70%); mix-blend-mode: soft-light; }
+#vignette { background: radial-gradient(115% 75% at 50% 46%, rgba(0,0,0,0) 55%, rgba(4,1,12,.6) 100%); }
+#grain { opacity: .05; mix-blend-mode: overlay; }
+#flash { background: radial-gradient(circle at 50% 48%, #fffaf0 0%, #ffe6b0 40%, rgba(245,195,90,.0) 85%); opacity: 0; mix-blend-mode: screen; }
+
+.hl { position: absolute; left: 50px; width: 980px; text-align: center; }
+.line { display: block; }
+.hh { font-family: "Baloo"; font-weight: 800; line-height: 1.12; }
+.gold { background: linear-gradient(180deg, #fff6d6 0%, #ffd77a 45%, #f0a83a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 2px rgba(10,3,30,.9)) drop-shadow(0 0 22px rgba(245,170,60,.5)); }
+.wh { color: #fff8ec; text-shadow: 0 4px 22px rgba(6,2,20,.85), 0 0 2px rgba(6,2,20,.9); }
+.sub { font-family: "Mukta"; font-weight: 700; color: #fff8ec; text-shadow: 0 4px 22px rgba(6,2,20,.9); }
+.cz { font-family: "Cinzel"; font-weight: 700; letter-spacing: .1em; color: var(--gold); text-shadow: 0 3px 16px rgba(6,2,20,.9); }
+.pill { display: inline-block; padding: 10px 30px 8px; border-radius: 999px; background: rgba(12,4,30,.72); border: 1.5px solid rgba(245,195,90,.6); }
+.q { position: absolute; font: 800 120px/1 "Baloo"; color: rgba(255,230,180,.9); text-shadow: 0 0 30px rgba(245,170,60,.8); opacity: 0; }
+
+.cap { position: absolute; left: 60px; width: 960px; top: 1350px; text-align: center; opacity: 0; }
+.cap span { display: inline-block; padding: 12px 28px 10px; border-radius: 22px; background: rgba(12,4,30,.74); border: 1px solid rgba(245,195,90,.22);
+  font: 700 42px/1.38 "Mukta"; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.cap em { font-style: normal; color: var(--gold); }
+
+.lab { position: absolute; left: -999px; top: -999px; width: 0; height: 0; }
+.lab b { position: absolute; left: -170px; width: 340px; top: 4px; text-align: center; opacity: 0; }
+.lab i { display: inline-block; font-style: normal; padding: 8px 18px 6px; border-radius: 999px; background: rgba(12,4,30,.78); border: 1.5px solid rgba(245,195,90,.65);
+  font: 700 32px/1.25 "Mukta"; color: var(--gold); white-space: nowrap; }
+
+/* phone mock-up ("Ely Tarot खोलिए") */
+#phone { left: 330px; top: 470px; width: 420px; height: 840px; border-radius: 58px; background: #0b0518; border: 10px solid #2a2240;
+  box-shadow: 0 0 0 2px rgba(245,195,90,.5), 0 40px 90px rgba(0,0,0,.6), 0 0 80px rgba(166,120,240,.35); overflow: hidden; opacity: 0; }
+#screen { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 25%, #3a1670 0%, #1a0840 55%, #13072e 100%); }
+#notch { position: absolute; left: 140px; top: 14px; width: 120px; height: 30px; border-radius: 20px; background: #05030c; }
+#pLogo { position: absolute; left: 135px; top: 120px; width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle, #fffaf0 0%, #fff1dc 62%, #f6dcae 100%); box-shadow: 0 0 0 3px rgba(245,195,90,.75), 0 0 40px rgba(245,195,90,.6); }
+#pLogo img { width: 112px; height: 112px; }
+#pName { position: absolute; left: 0; width: 100%; top: 278px; text-align: center; font: 700 40px/1 "Cinzel"; letter-spacing: .12em; }
+#pAsk { position: absolute; left: 34px; width: 332px; top: 380px; height: 84px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1.5px solid rgba(245,195,90,.45);
+  font: 500 30px/84px "Mukta"; color: rgba(255,244,230,.8); padding-left: 24px; white-space: nowrap; overflow: hidden; }
+#pBtn { position: absolute; left: 34px; width: 332px; top: 500px; height: 84px; border-radius: 999px; background: linear-gradient(135deg, #ffe39a 0%, #f5c35a 45%, #e08a2a 100%);
+  font: 800 34px/84px "Mukta"; color: var(--night); text-align: center; }
+#pCards { position: absolute; left: 0; width: 100%; top: 630px; display: flex; justify-content: center; gap: 16px; }
+#pCards s { width: 78px; height: 130px; border-radius: 8px; background: linear-gradient(160deg, #2c0f5c, #13072e); border: 2px solid #e2b04a; }
+#tap { position: absolute; left: 200px; top: 542px; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: rgba(255,255,255,.75); opacity: 0; }
+
+#logoWrap { left: 455px; top: 190px; width: 170px; height: 170px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0;
+  background: radial-gradient(circle, #fffaf0 0%, #fff1dc 62%, #f6dcae 100%); box-shadow: 0 0 0 4px rgba(245,195,90,.75), 0 0 60px rgba(245,195,90,.6); }
+#logo { width: 146px; height: 146px; }
+#elyMini { left: 490px; top: 250px; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle, #fffaf0 0%, #fff1dc 62%, #f6dcae 100%); box-shadow: 0 0 0 3px rgba(245,195,90,.75), 0 0 40px rgba(245,195,90,.6); }
+#elyMini img { width: 86px; height: 86px; }
+#btn { left: 170px; top: 1300px; width: 740px; height: 124px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #ffe39a 0%, #f5c35a 40%, #e08a2a 100%); color: var(--night); font: 800 62px/1 "Inter";
+  box-shadow: 0 0 0 4px rgba(255,240,200,.25), 0 24px 60px rgba(245,170,60,.45), inset 0 3px 0 rgba(255,255,255,.6); opacity: 0; }
+#bio { left: 60px; width: 960px; top: 1460px; text-align: center; font: 700 42px/1.2 "Inter"; color: #fff; opacity: 0; }
+#bio svg { width: 34px; height: 34px; vertical-align: -5px; margin-left: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="87" data-width="1080" data-height="1920">
+
+      <!-- footage (Pexels licence, plan/credits.md) -->
+      <video id="v1" class="clip shot" src="assets/video/pexels/8627754.mp4" muted playsinline data-start="0" data-duration="3.6" data-media-start="0.5" data-track-index="0" style="object-position:50% 40%"></video>
+      <video id="v2" class="clip shot" src="assets/video/pexels/6269163.mp4" muted playsinline data-start="3.6" data-duration="3.6" data-media-start="3.4" data-track-index="0" style="object-position:50% 50%"></video>
+      <video id="v3" class="clip shot" src="assets/video/pexels/4584803.mp4" muted playsinline data-start="7.2" data-duration="3.8" data-media-start="0.5" data-track-index="0" style="object-position:48% 50%"></video>
+      <video id="v4" class="clip shot" src="assets/video/pexels/8555700.mp4" muted playsinline data-start="11.0" data-duration="1.7" data-media-start="2.0" data-track-index="0" style="object-position:50% 50%"></video>
+      <video id="v5" class="clip shot" src="assets/video/pexels/8849046.mp4" muted playsinline data-start="12.7" data-duration="2.85" data-media-start="1.0" data-track-index="0" style="object-position:50% 50%"></video>
+      <video id="v6" class="clip shot" src="assets/video/pexels/16998437.mp4" muted playsinline data-start="15.55" data-duration="2.05" data-media-start="1.0" data-track-index="0" style="object-position:50% 50%"></video>
+      <video id="v7" class="clip shot" src="assets/video/pexels/4584803.mp4" muted playsinline data-start="45.7" data-duration="3.4" data-media-start="3.3" data-track-index="0" style="object-position:48% 50%"></video>
+      <video id="v8" class="clip shot" src="assets/video/pexels/4071182.mp4" muted playsinline data-start="52.1" data-duration="3.1" data-media-start="3.0" data-track-index="0" style="object-position:62% 50%"></video>
+      <video id="v9" class="clip shot" src="assets/video/pexels/13929582.mp4" muted playsinline data-start="59.4" data-duration="1.7" data-media-start="1.0" data-track-index="0" style="object-position:50% 40%"></video>
+      <video id="v10" class="clip shot" src="assets/video/pexels/7179779.mp4" muted playsinline data-start="75.1" data-duration="3.2" data-media-start="5.0" data-track-index="0" style="object-position:50% 50%"></video>
+      <video id="v11" class="clip shot" src="assets/video/pexels/7689253.mp4" muted playsinline data-start="78.3" data-duration="3.2" data-media-start="3.0" data-track-index="0" style="object-position:50% 50%"></video>
+
+      <div id="mood" class="clip full" data-start="0" data-duration="87" data-track-index="1" data-layout-ignore></div>
+      <div id="tint" class="clip full" data-start="0" data-duration="87" data-track-index="1" data-layout-ignore></div>
+      <div id="world" class="clip full" data-start="0" data-duration="87" data-track-index="2" data-layout-ignore>
+        <canvas id="gl" width="1080" height="1920"></canvas>
+      </div>
+      <div id="flash" class="clip full" data-start="0" data-duration="87" data-track-index="2" data-layout-ignore></div>
+
+      <!-- labels pinned under the three knowledge cards (positioned by cardscene.js) -->
+      <div id="labs" class="clip full" data-start="39.5" data-duration="6.2" data-track-index="3" data-layout-ignore>
+        <div class="lab" data-card3d="2"><b id="lb1"><i>गहन ज्ञान</i></b></div>
+        <div class="lab" data-card3d="9"><b id="lb2"><i>आध्यात्मिक समझ</i></b></div>
+        <div class="lab" data-card3d="17"><b id="lb3"><i>ब्रह्मांडीय रहस्य</i></b></div>
+      </div>
+
+      <!-- 1. hook: questions -->
+      <div id="s1" class="clip full" data-start="0" data-duration="3.6" data-track-index="4">
+        <div id="h1" class="hl" style="top:250px">
+          <span class="line hh wh" id="h1a" style="font-size:84px">क्या कभी ऐसा हुआ है?</span>
+          <span class="line hh gold" id="h1b" style="font-size:132px; margin-top:6px">हज़ारों सवाल</span>
+        </div>
+        <span class="q" id="q1" style="left:120px; top:640px">?</span>
+        <span class="q" id="q2" style="left:860px; top:560px; font-size:150px">?</span>
+        <span class="q" id="q3" style="left:780px; top:900px; font-size:90px">?</span>
+        <span class="q" id="q4" style="left:170px; top:980px; font-size:100px">?</span>
+      </div>
+      <div id="s2" class="clip full" data-start="3.6" data-duration="3.6" data-track-index="4">
+        <div id="h2" class="hl" style="top:270px">
+          <span class="line hh wh" style="font-size:80px">ज़िंदगी किसी मोड़ पर</span>
+          <span class="line hh gold" id="h2b" style="font-size:130px">उलझ गई?</span>
+        </div>
+      </div>
+      <div id="s3" class="clip full" data-start="7.2" data-duration="5.5" data-track-index="4">
+        <div id="h3" class="hl" style="top:250px">
+          <span class="line hh wh" id="h3a" style="font-size:86px">आगे क्या करें?</span>
+          <span class="line hh gold" id="h3b" style="font-size:96px">किससे पूछें?</span>
+          <span class="line hh wh" id="h3c" style="font-size:78px">किस पर भरोसा करें?</span>
+        </div>
+      </div>
+      <div id="s4" class="clip full" data-start="12.7" data-duration="4.9" data-track-index="4">
+        <div id="h4" class="hl" style="top:260px">
+          <span class="line hh wh" id="h4a" style="font-size:76px">उस शक्ति से जुड़िए</span>
+          <span class="line hh gold" id="h4b" style="font-size:96px">जो हर पल आपके साथ है</span>
+        </div>
+      </div>
+      <!-- 2. signs from above, the 22 cards -->
+      <div id="s5" class="clip full" data-start="17.6" data-duration="6.15" data-track-index="4">
+        <div id="h5" class="hl" style="top:250px">
+          <span class="line hh wh" id="h5a" style="font-size:80px">ऊपरवाला जवाब देता है</span>
+          <span class="line hh gold" id="h5b" style="font-size:116px">संकेतों से</span>
+        </div>
+      </div>
+      <div id="s6" class="clip full" data-start="23.75" data-duration="5.85" data-track-index="4">
+        <div id="h6" class="hl" style="top:250px">
+          <span class="line hh gold" id="h6a" style="font-size:130px">टैरो कार्ड्स</span>
+          <span class="line sub" id="h6b" style="font-size:52px; margin-top:4px">संकेतों और संदेशों का माध्यम</span>
+        </div>
+      </div>
+      <div id="s7" class="clip full" data-start="29.6" data-duration="4.05" data-track-index="4">
+        <div id="elyMini" class="abs"><img src="assets/img/logo.png" alt="Ely Tarot logo" /></div>
+        <div id="h7" class="hl" style="top:370px">
+          <span class="line cz" id="h7a" style="font-size:64px">ELY TAROT</span>
+          <span class="line sub" id="h7b" style="font-size:54px">के साथ जानिए</span>
+          <span class="line hh gold" id="h7c" style="font-size:92px">रहस्यमयी संकेतों का अर्थ</span>
+        </div>
+      </div>
+      <!-- life areas -->
+      <div id="s8" class="clip full" data-start="33.55" data-duration="5.95" data-track-index="4">
+        <div class="hl area" id="a1" style="top:250px"><span class="line hh gold" style="font-size:140px">जीवन</span><span class="line cz" style="font-size:38px">THE SUN</span></div>
+        <div class="hl area" id="a2" style="top:250px"><span class="line hh gold" style="font-size:140px">रिश्ते</span><span class="line cz" style="font-size:38px">THE LOVERS</span></div>
+        <div class="hl area" id="a3" style="top:250px"><span class="line hh gold" style="font-size:140px">करियर</span><span class="line cz" style="font-size:38px">THE CHARIOT</span></div>
+        <div class="hl area" id="a4" style="top:250px"><span class="line hh gold" style="font-size:140px">भविष्य</span><span class="line cz" style="font-size:38px">WHEEL OF FORTUNE</span></div>
+      </div>
+      <div id="s9" class="clip full" data-start="39.7" data-duration="6.0" data-track-index="4">
+        <div id="h9" class="hl" style="top:270px">
+          <span class="line sub" style="font-size:54px">टैरो के आधार पर</span>
+          <span class="line hh gold" style="font-size:104px">गहरी समझ</span>
+        </div>
+      </div>
+      <div id="s10" class="clip full" data-start="45.7" data-duration="3.4" data-track-index="4">
+        <div id="h10" class="hl" style="top:250px">
+          <span class="line sub" style="font-size:58px">पाइए</span>
+          <span class="line hh gold" id="h10b" style="font-size:130px">एक नई दृष्टि</span>
+        </div>
+      </div>
+      <div id="s11" class="clip full" data-start="49.1" data-duration="3.0" data-track-index="4">
+        <div id="h11" class="hl" style="top:300px"><span class="line hh gold" style="font-size:118px">एक अनूठा अनुभव</span></div>
+        <div id="h11b" class="hl" style="top:820px"><span class="line hh wh" style="font-size:96px">याद रखिए...</span></div>
+      </div>
+      <div id="s12" class="clip full" data-start="52.1" data-duration="3.1" data-track-index="4">
+        <div id="h12" class="hl" style="top:260px">
+          <span class="line hh wh" style="font-size:74px">जिस जवाब को आप</span>
+          <span class="line hh gold" style="font-size:96px">पूरी दुनिया में</span>
+          <span class="line hh wh" style="font-size:74px">ढूँढ रहे हैं...</span>
+        </div>
+      </div>
+      <div id="s13" class="clip full" data-start="55.2" data-duration="4.2" data-track-index="4">
+        <div id="h13" class="hl" style="top:240px">
+          <span class="line sub" style="font-size:60px">उसका जवाब</span>
+          <span class="line hh gold" id="h13b" style="font-size:112px">यूनिवर्स के पास है</span>
+        </div>
+        <div id="h13c" class="hl" style="top:260px"><span class="line hh wh" style="font-size:100px">तो देर किस बात की?</span></div>
+      </div>
+      <div id="s14" class="clip full" data-start="59.4" data-duration="3.0" data-track-index="4">
+        <div id="h14" class="hl" style="top:250px"><span class="line hh gold" style="font-size:112px">फोन उठाइए</span></div>
+        <div id="phone" class="abs">
+          <div id="screen"></div><div id="notch"></div>
+          <div id="pLogo"><img src="assets/img/logo.png" alt="" /></div>
+          <div id="pName" class="cz">ELY TAROT</div>
+          <div id="pAsk"><span id="pTyped">अपना सवाल...</span></div>
+          <div id="pBtn">कार्ड चुनिए</div>
+          <div id="pCards"><s></s><s></s><s></s></div>
+          <div id="tap"></div>
+        </div>
+        <div id="h14b" class="hl" style="top:250px"><span class="line cz" style="font-size:52px">ELY TAROT</span><span class="line hh wh" style="font-size:96px">खोलिए</span></div>
+      </div>
+      <div id="s15" class="clip full" data-start="62.4" data-duration="6.95" data-track-index="4">
+        <div id="h15" class="hl" style="top:250px">
+          <span class="line sub" style="font-size:56px">अपने सवाल के साथ</span>
+          <span class="line hh gold" style="font-size:118px">कार्ड चुनिए</span>
+        </div>
+        <div id="h15b" class="hl" style="top:240px">
+          <span class="line sub" style="font-size:56px">यूनिवर्स का संदेश</span>
+          <span class="line hh gold" style="font-size:118px">THE STAR</span>
+          <span class="line"><span class="pill sub" style="font-size:40px">उम्मीद · नई रोशनी</span></span>
+        </div>
+      </div>
+      <div id="s16" class="clip full" data-start="69.3" data-duration="5.8" data-track-index="4">
+        <div id="h16" class="hl" style="top:250px">
+          <span class="line hh wh" style="font-size:80px">जब किस्मत के पन्ने</span>
+          <span class="line hh gold" style="font-size:110px">समझ न आएँ</span>
+        </div>
+        <div id="h16b" class="hl" style="top:250px">
+          <span class="line cz" style="font-size:64px">ELY TAROT</span>
+          <span class="line hh gold" style="font-size:96px">से संकेत समझिए</span>
+        </div>
+      </div>
+      <div id="s17" class="clip full" data-start="75.1" data-duration="6.4" data-track-index="4">
+        <div id="h17" class="hl" style="top:260px"><span class="line hh wh" style="font-size:100px">यह कोई मज़ाक नहीं</span></div>
+        <div id="h17b" class="hl" style="top:250px">
+          <span class="line sub" style="font-size:56px">यूनिवर्स के संकेतों का</span>
+          <span class="line hh gold" style="font-size:110px">रहस्यमयी अनुभव</span>
+        </div>
+      </div>
+      <!-- end card -->
+      <div id="s_end" class="clip full" data-start="81.5" data-duration="5.5" data-track-index="5">
+        <div id="logoWrap" class="abs"><img id="logo" src="assets/img/logo.png" alt="Ely Tarot logo" /></div>
+        <div id="eName" class="hl cz" style="top:380px; font-size:70px">ELY TAROT</div>
+        <div id="eLine" class="hl" style="top:470px">
+          <span class="line hh gold" style="font-size:92px">जब चाहिए</span>
+          <span class="line hh gold" style="font-size:92px">दिव्य मार्गदर्शन</span>
+        </div>
+        <div id="btn" class="abs">elytarot.com</div>
+        <div id="bio" class="abs">Link in bio<svg viewBox="0 0 40 40"><path d="M20 6v26M8 21l12 12 12-12" stroke="#f5c35a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div id="caps" class="clip full" data-start="0" data-duration="87" data-track-index="6">
+        <div class="cap" data-t="0.05,1.31"><span>क्या कभी ऐसा हुआ है...</span></div>
+        <div class="cap" data-t="1.89,3.55"><span>जब मन में <em>हज़ारों सवाल</em> हों,</span></div>
+        <div class="cap" data-t="4.11,6.09"><span>ज़िंदगी किसी मोड़ पर उलझ गई हो...</span></div>
+        <div class="cap" data-t="7.38,9.08"><span>समझ न आए कि आगे क्या करें?</span></div>
+        <div class="cap" data-t="9.73,12.05"><span>किससे पूछें? किस पर भरोसा करें?</span></div>
+        <div class="cap" data-t="12.71,15.08"><span>तब एक बार उस <em>शक्ति</em> से जुड़कर देखिए,</span></div>
+        <div class="cap" data-t="15.49,17.0"><span>जो हर पल आपके साथ है।</span></div>
+        <div class="cap" data-t="17.6,20.53"><span>क्योंकि कहते हैं, ऊपरवाला जब जवाब देता है,</span></div>
+        <div class="cap" data-t="20.94,23.2"><span>तो किसी न किसी <em>संकेत</em> के ज़रिए देता है।</span></div>
+        <div class="cap" data-t="23.82,26.71"><span>और <em>टैरो कार्ड्स</em> उन्हीं संकेतों और संदेशों को</span></div>
+        <div class="cap" data-t="27.07,29.04"><span>आप तक पहुँचाने का एक माध्यम हैं।</span></div>
+        <div class="cap" data-t="29.65,33.32"><span><em>Ely Tarot</em> के साथ जानिए उन रहस्यमयी संकेतों का अर्थ,</span></div>
+        <div class="cap" data-t="33.67,36.97"><span>जो आपके जीवन, आपके रिश्तों, आपके करियर</span></div>
+        <div class="cap" data-t="37.33,39.25"><span>और आपके भविष्य से जुड़े हो सकते हैं।</span></div>
+        <div class="cap" data-t="39.82,42.52"><span>टैरो के गहन ज्ञान, आध्यात्मिक समझ</span></div>
+        <div class="cap" data-t="42.86,45.41"><span>और ब्रह्मांडीय रहस्यों के आधार पर</span></div>
+        <div class="cap" data-t="45.73,48.87"><span>पाइए एक <em>नई दृष्टि</em> और अपने सवालों को समझने का</span></div>
+        <div class="cap" data-t="49.17,50.43"><span>एक अनूठा अनुभव।</span></div>
+        <div class="cap" data-t="50.94,54.7"><span>याद रखिए... जिस जवाब को आप पूरी दुनिया में ढूँढ रहे हैं,</span></div>
+        <div class="cap" data-t="55.19,57.3"><span>उसका जवाब <em>यूनिवर्स</em> के पास है।</span></div>
+        <div class="cap" data-t="57.86,58.88"><span>तो देर किस बात की?</span></div>
+        <div class="cap" data-t="59.44,62.08"><span>अभी अपना फोन उठाइए, <em>Ely Tarot</em> खोलिए</span></div>
+        <div class="cap" data-t="62.42,65.13"><span>और अपने सवाल के साथ अपना टैरो कार्ड चुनिए।</span></div>
+        <div class="cap" data-t="65.64,68.85"><span>देखिए, यूनिवर्स आपके लिए क्या संदेश लेकर आया है!</span></div>
+        <div class="cap" data-t="69.33,71.18"><span>जब किस्मत के पन्ने समझ न आएँ,</span></div>
+        <div class="cap" data-t="71.58,74.58"><span>तो एक बार <em>Ely Tarot</em> से उन संकेतों को समझिए।</span></div>
+        <div class="cap" data-t="75.12,76.13"><span>यह कोई मज़ाक नहीं,</span></div>
+        <div class="cap" data-t="76.62,80.96"><span>यह यूनिवर्स के संकेतों को महसूस करने का एक रहस्यमयी अनुभव है।</span></div>
+      </div>
+
+      <svg id="grain" class="clip full" data-start="0" data-duration="87" data-track-index="7" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="1080" height="1920" filter="url(#nz)"/>
+      </svg>
+      <div id="vignette" class="clip full" data-start="0" data-duration="87" data-track-index="8" data-layout-ignore></div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="87" data-track-index="9" data-volume="1"></audio>
+    </div>
+
+    <script type="module" src="cardscene.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      // captions
+      const capEls = Array.from(document.querySelectorAll(".cap"));
+      capEls.forEach((c, i) => {
+        const [a, b] = c.dataset.t.split(",").map(Number);
+        const next = capEls[i + 1] ? Number(capEls[i + 1].dataset.t.split(",")[0]) : 99;
+        tl.fromTo(c, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: E }, Math.max(0, a - 0.05));
+        tl.to(c, { opacity: 0, duration: 0.12, ease: "power1.in" }, Math.min(b + 0.08, next - 0.2));
+      });
+      // slow push on every shot
+      [["#v1", 0, 3.6], ["#v2", 3.6, 3.6], ["#v3", 7.2, 3.8], ["#v4", 11.0, 1.7], ["#v5", 12.7, 2.85], ["#v6", 15.55, 2.05],
+       ["#v7", 45.7, 3.4], ["#v8", 52.1, 3.1], ["#v9", 59.4, 1.7], ["#v10", 75.1, 3.2], ["#v11", 78.3, 3.2]].forEach(([s, t, d]) => {
+        tl.fromTo(s, { scale: 1.0 }, { scale: 1.09, duration: d, ease: "none" }, t);
+      });
+      tl.to("#v6", { opacity: 0, duration: 0.35, ease: "power1.in" }, 17.25);
+      // flashes on the jumps into the 3D world
+      [17.45, 29.55, 49.05, 55.15, 69.25, 81.45].forEach((t) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.75, duration: 0.1, ease: "power2.out", immediateRender: false }, t);
+        tl.to("#flash", { opacity: 0, duration: 0.45, ease: "power2.in" }, t + 0.1);
+      });
+      tl.to("#tint", { opacity: 0.55, duration: 0.3 }, 17.4);
+      tl.to("#tint", { opacity: 1, duration: 0.01 }, 45.69);
+      tl.to("#tint", { opacity: 0.55, duration: 0.01 }, 49.1);
+      tl.to("#tint", { opacity: 1, duration: 0.01 }, 52.09);
+      tl.to("#tint", { opacity: 0.55, duration: 0.01 }, 55.2);
+      tl.to("#tint", { opacity: 1, duration: 0.01 }, 59.39);
+      tl.to("#tint", { opacity: 0.55, duration: 0.01 }, 61.1);
+      tl.to("#tint", { opacity: 1, duration: 0.01 }, 75.09);
+      tl.to("#tint", { opacity: 0.55, duration: 0.01 }, 81.5);
+
+      const pop = (sel, t, from = { opacity: 0, scale: 0.75, filter: "blur(8px)" }) => {
+        const { filter, ...rest } = from;
+        tl.fromTo(sel, rest, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.6)" }, t);
+        if (filter) tl.fromTo(sel, { filter }, { filter: "blur(0px)", duration: 0.32, ease: "power2.out" }, t);
+      };
+      const rise = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, t);
+
+      // hook (on screen from frame 0)
+      tl.fromTo("#h1a", { scale: 1.08 }, { scale: 1, duration: 1.0, ease: "power2.out" }, 0);
+      pop("#h1b", 1.85);
+      [["#q1", 0.3], ["#q2", 0.7], ["#q3", 2.0], ["#q4", 2.4]].forEach(([s, t], i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0.4, rotation: i % 2 ? 20 : -20 }, { opacity: 0.85, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, t);
+        tl.to(s, { y: -40, duration: 3.0 - t + 0.6, ease: "sine.inOut" }, t);
+      });
+      out("#h1", 3.45);
+      rise("#h2", 3.7); pop("#h2b", 4.9);
+      tl.fromTo("#h2b", { x: 0 }, { x: 8, duration: 0.06, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, 5.4);
+      out("#h2", 7.05);
+      rise("#h3a", 7.4); pop("#h3b", 9.7); pop("#h3c", 11.0); out("#h3", 12.55);
+      rise("#h4a", 12.8); pop("#h4b", 15.45); out("#h4", 17.45);
+      // signs from above
+      rise("#h5a", 18.9); pop("#h5b", 20.95, { opacity: 0, scale: 1.3, filter: "blur(10px)" }); out("#h5", 23.55);
+      pop("#h6a", 23.85, { opacity: 0, scale: 1.3, filter: "blur(10px)" }); rise("#h6b", 27.05); out("#h6", 29.4);
+      pop("#elyMini", 29.7, { opacity: 0, scale: 0.3, rotation: -40 });
+      rise("#h7a", 29.8); rise("#h7b", 30.1); pop("#h7c", 31.4); out(["#h7", "#elyMini"], 33.45);
+      // life areas
+      const AT = [33.67, 34.97, 36.18, 37.33];
+      AT.forEach((t, i) => {
+        pop(`#a${i + 1}`, t - 0.05, { opacity: 0, scale: 1.25, filter: "blur(8px)" });
+        if (i < 3) tl.to(`#a${i + 1}`, { opacity: 0, scale: 0.85, duration: 0.15 }, AT[i + 1] - 0.18);
+      });
+      out("#a4", 39.35);
+      // knowledge
+      rise("#h9", 39.85);
+      [["#lb1", 39.82], ["#lb2", 41.41], ["#lb3", 42.86]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, t + 0.35));
+      out("#h9", 45.5);
+      rise("#h10 .sub", 45.75); pop("#h10b", 46.2); out("#h10", 48.95);
+      pop("#h11", 49.15); out("#h11", 50.75); rise("#h11b", 50.95); out("#h11b", 51.95);
+      rise("#h12", 52.15); out("#h12", 55.05);
+      rise("#h13 .sub", 55.2); pop("#h13b", 56.2, { opacity: 0, scale: 1.3, filter: "blur(10px)" }); out("#h13", 57.7);
+      pop("#h13c", 57.88); out("#h13c", 59.3);
+      // phone
+      pop("#h14", 59.45); out("#h14", 61.0);
+      tl.fromTo("#phone", { opacity: 0, y: 160, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.4)" }, 61.05);
+      rise("#h14b", 61.1);
+      tl.fromTo("#pAsk", { borderColor: "rgba(245,195,90,.45)" }, { borderColor: "rgba(245,195,90,1)", duration: 0.3 }, 61.5);
+      tl.fromTo("#tap", { opacity: 0, scale: 0.5 }, { opacity: 0.9, scale: 3, duration: 0.35, ease: "power2.out" }, 61.95);
+      tl.to("#tap", { opacity: 0, duration: 0.2 }, 62.3);
+      tl.fromTo("#pBtn", { scale: 1 }, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 61.95);
+      tl.to(["#phone", "#h14b"], { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, 62.25);
+      // pick a card, the Star
+      rise("#h15 .sub", 62.45); pop("#h15 .hh", 63.2); out("#h15", 65.5);
+      rise("#h15b .sub", 65.65); pop("#h15b .hh", 66.2, { opacity: 0, scale: 1.4, filter: "blur(10px)" }); rise("#h15b .pill", 66.9); out("#h15b", 69.15);
+      // wheel of fortune
+      rise("#h16", 69.35); out("#h16", 71.4); rise("#h16b .cz", 71.6); pop("#h16b .hh", 72.0); out("#h16b", 74.95);
+      pop("#h17", 75.15); out("#h17", 76.45); rise("#h17b .sub", 76.65); pop("#h17b .hh", 79.5); out("#h17b", 81.35);
+      // end card
+      tl.fromTo("#logoWrap", { opacity: 0, scale: 0.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }, 81.55);
+      tl.fromTo("#logoWrap", { boxShadow: "0 0 0 4px rgba(245,195,90,.7), 0 0 30px rgba(245,195,90,.35)" }, { boxShadow: "0 0 0 4px rgba(245,195,90,.9), 0 0 70px rgba(245,195,90,.8)", duration: 0.9, ease: "sine.inOut", repeat: 4, yoyo: true, immediateRender: false }, 82.2);
+      rise("#eName", 81.7);
+      pop("#eLine", 82.6);
+      tl.fromTo("#btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 83.6);
+      tl.fromTo("#btn", { scale: 1 }, { scale: 1.06, duration: 0.45, ease: "sine.inOut", repeat: 5, yoyo: true, immediateRender: false }, 84.1);
+      tl.fromTo("#bio", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 84.4);
+      tl.fromTo("#bio svg", { y: 0 }, { y: 9, duration: 0.4, ease: "sine.inOut", repeat: 4, yoyo: true }, 84.8);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
