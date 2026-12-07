@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..', 'website'))
 SITE = 'https://nxtlvlsocial.ai'
 EMAIL = 'connect@nxtlvlsocial.ai'
-UPDATED = '2026-12-05'
+UPDATED = '2026-12-07'
 # Legal entity. Nxtlvl Social is the brand; the company is Nxtlvl AI Private Limited (registration applied for, December 2026).
 # Fill in CIN and ADDRESS from the certificate of incorporation: the footer line, legalName and policy wording switch on by themselves.
 COMPANY = {
@@ -100,7 +100,7 @@ def logo_html(uid='lg'):
     return f'<span class="lg-tile">{star_svg(uid)}</span>{wordmark_svg()}'
 
 # ---------------------------------------------------------------- shared blocks
-NAV = [('/ai-marketing', 'Marketing'), ('/ai-automation', 'Automation'), ('/creative-studio', 'Creative'), ('/website-development', 'Websites'), ('/guides', 'Guides'), ('/about', 'About')]
+NAV = [('/ai-marketing', 'Marketing'), ('/ai-automation', 'Automation'), ('/creative-studio', 'Creative'), ('/website-development', 'Websites'), ('/technology', 'Technology'), ('/about', 'About')]
 SERVICES = [  # url, name, short, icon, need
     ('/ai-marketing', 'AI Marketing', 'Social media management, campaigns, ads and SEO, planned with AI and run by strategists.', 'trend', 'marketing'),
     ('/ai-automation', 'AI Automation', 'WhatsApp and Instagram replies, lead capture and follow-ups that work around the clock.', 'flow', 'automation'),
@@ -110,15 +110,14 @@ SERVICES = [  # url, name, short, icon, need
 
 def header(active):
     links = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == active else '') + f'>{t}</a>' for u, t in NAV)
-    mlinks = ''.join(f'<a href="{u}">{t}</a>' for u, t in NAV + [('/contact', 'Contact')])
+    mlinks = ''.join(f'<a href="{u}">{t}</a>' for u, t in NAV + [('/guides', 'Guides'), ('/contact', 'Contact')])
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="bar frame" style="max-width:none">
   <div class="in">
     <a class="logo" href="/" aria-label="Nxtlvl Social home">{logo_html("lg")}</a>
     <nav class="menu" aria-label="Main">{links}</nav>
     <span class="sp"></span>
-    <a class="btn btn-light hide-m" href="/contact">Contact</a>
-    <a class="btn btn-primary hide-m" href="/contact">Book a call</a>
+    <a class="btn btn-primary hide-m" href="/contact">Book a free call</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mob">{icon("menu")}</button>
   </div>
   <div class="mob" id="mob" hidden><nav aria-label="Mobile">{mlinks}<a class="btn btn-primary" href="/contact">Book a free call</a></nav></div>
@@ -129,11 +128,10 @@ def footer():
     social = ''.join(f'<li><a href="{u}" rel="me noopener" target="_blank">{e(t.split(" · ")[1])}</a></li>' for t, u in INSTAGRAM)
     return f'''<footer class="frame">
   <div class="fcols">
-    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social home">{logo_html("fl")}</a><p>An AI marketing and automation agency in India. Marketing, automation, creative production and websites on one monthly subscription, made with AI and finished by people.</p></div>
+    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social home">{logo_html("fl")}</a><p>An AI-native growth company in India. Marketing, automation, creative production, websites and software on one monthly plan, built as software and finished by people.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
-    <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/#faq">Questions</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
-    <div><h2>Follow</h2><ul>{social}</ul></div>
-    <div><h2>Write to us</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="/technology">Technology</a></li><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
+    <div><h2>Reach us</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{social}</ul></div>
   </div>
   <div class="bigmark" aria-hidden="true"><span class="word">{wordmark_svg()}</span></div>
   {legal_line()}
@@ -141,7 +139,7 @@ def footer():
 </footer>'''
 
 def faq_block(items, title='Questions, answered'):
-    bands = ''.join(f'<div class="band" data-rise><h3>{e(q)}</h3><div class="a">{"".join(f"<p>{x}</p>" for x in a)}</div></div>' for q, a in items)
+    bands = ''.join(f'<div class="band"><h3>{e(q)}</h3><div class="a">{"".join(f"<p>{x}</p>" for x in a)}</div></div>' for q, a in items)
     return f'''<section class="faq frame" id="faq" aria-labelledby="faq-h" data-sec><div class="wrapq">
   <div class="h" data-rise><img class="faq-mascot" src="/img/pose-think.webp" width="360" height="549" alt="" loading="lazy" decoding="async"><h2 id="faq-h">{title}</h2><p class="soft">Straight answers about how an AI-driven growth company works. Anything else, just ask.</p><div class="btns"><a class="btn btn-light" href="/contact">Ask us anything</a></div></div>
   <div class="list">{bands}</div></div></section>'''
@@ -205,7 +203,7 @@ def page(path, title, desc, body, active='', crumbs=None, extra_schema=(), noind
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'}
-<meta name="theme-color" content="#0B0618">
+<meta name="theme-color" content="#0B0B0F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nxtlvl Social">
 <meta property="og:locale" content="en_IN">
@@ -220,8 +218,8 @@ def page(path, title, desc, body, active='', crumbs=None, extra_schema=(), noind
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v={UPDATED}">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -265,7 +263,7 @@ FRAG = {
 
 def home():
     a = icon('arrow')
-    INDUSTRIES_HTML = ''.join(f'<a class="tile ind" href="{u}" data-rise><img src="/img/ind-{im}-480.webp" srcset="/img/ind-{im}-480.webp 480w, /img/ind-{im}-800.webp 800w" sizes="(max-width: 700px) 100vw, 33vw" width="480" height="360" loading="lazy" decoding="async" alt="{alt}"><h3>{t}</h3><p>{d}</p><ul>' + ''.join(f'<li>{x}</li>' for x in tags) + '</ul></a>' for (t, d, tags, u), (im, alt) in zip(INDUSTRIES, IND_IMG))
+    INDUSTRIES_HTML = ''.join(f'<a class="tile ind" href="{u}"><img src="/img/ind-{im}-480.webp" srcset="/img/ind-{im}-480.webp 480w, /img/ind-{im}-800.webp 800w" sizes="(max-width: 700px) 100vw, 33vw" width="480" height="360" loading="lazy" decoding="async" alt="{alt}"><h3>{t}</h3><p>{d}</p><ul>' + ''.join(f'<li>{x}</li>' for x in tags) + '</ul></a>' for (t, d, tags, u), (im, alt) in zip(INDUSTRIES, IND_IMG))
     GUIDE_CARDS = guide_cards(['social-media-management-cost-india', 'business-automation-what-to-automate-first', 'get-recommended-by-chatgpt-and-ai-search'])
     feed0 = [('pen', 'Content Agent', 'Drafted 3 hooks for the festive reel', 'now'), ('b:instagram', 'Reply Agent', 'Answered "price?" on Instagram in 4 s', '1m'),
              ('mega', 'Ads Agent', 'Shifted ₹2,000 to the better creative', '3m'), ('film', 'Edit Agent', 'Reel v2 ready: 0:28, captions on', '6m'), ('b:meta', 'Meta lead ad', 'New lead: Rahul, 2 BHK, Baner, call today', '8m'), ('b:whatsapp', 'Automation', 'Hot lead sent to the owner on WhatsApp', '9m')]
@@ -275,8 +273,7 @@ def home():
     tools = [('whatsapp', 'WhatsApp'), ('instagram', 'Instagram'), ('meta', 'Meta Ads'), ('facebook', 'Facebook'), ('googleads', 'Google Ads'), ('youtube', 'YouTube'),
              ('google', 'Google Search'), ('googlemaps', 'Google Business'), ('shopify', 'Shopify'), ('googlesheets', 'Google Sheets'), ('hubspot', 'HubSpot'),
              ('razorpay', 'Razorpay'), ('zapier', 'Zapier'), ('googlegemini', 'Gemini')]
-    mq = ''.join(f'<span>{brand(b, mono=True)}{t}</span>' for b, t in tools)
-    mq_r = ''.join(f'<span>{brand(b, mono=True)}{t}</span>' for b, t in reversed(tools))
+    mq = ''.join(f'<span role="listitem">{brand(b, mono=True)}{t}</span>' for b, t in tools)
     tools_txt = ', '.join(t for _, t in tools)
     biz = [('cafe', 'Café or restaurant'), ('clinic', 'Clinic or wellness'), ('d2c', 'D2C or e-commerce brand'), ('realestate', 'Real estate'), ('education', 'Education'), ('creator', 'Creator or personal brand')]
     goals = [('leads', 'Leads'), ('sales', 'Sales'), ('bookings', 'Bookings'), ('awareness', 'Awareness')]
@@ -297,29 +294,27 @@ def home():
             ['Reels and short video editing', 'Product and brand shoots', 'Graphic design', 'Brand identity']),
            ('/website-development', 'globe', 'Websites', 'Fast sites and landing pages that rank and turn visitors into enquiries.',
             ['Websites and landing pages', 'Mobile-first and fast', 'Built for Google and AI search', 'Enquiry and WhatsApp forms'])]
-    SVC_HTML = ''.join(f'<a class="tile svc-c" href="{u}" data-rise><i>{icon(ic)}</i><h3>{t}</h3><p>{d}</p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + f'</ul><span class="more">Explore {t} {icon("arrow")}</span></a>' for u, ic, t, d, li in SVC)
+    SVC_HTML = ''.join(f'<a class="svc-c" href="{u}"><h3>{t}</h3><p>{d}</p><ul>' + ''.join(f'<li>{x}</li>' for x in li) + f'</ul><span class="more" aria-hidden="true"></span></a>' for u, ic, t, d, li in SVC)
     node = lambda ic, t, s, cls='': f'<div class="node {cls}" data-n><i>{icon(ic)}</i><div><b>{t}</b><small>{s}</small></div></div>'
     body = f'''
 <section class="hero" data-sec aria-labelledby="hero-h">
-  <div class="hero-bg" aria-hidden="true"><canvas class="sky" data-sky></canvas></div>
   <div class="frame hero-in">
    <div class="hero-copy">
-    <span class="kicker" data-rise><i>{icon("spark")}</i>AI agents plus human experts, on one subscription</span>
-    <h1 id="hero-h" data-rise>Your AI growth <span class="g">team</span></h1>
-    <p class="lead" data-rise>Nxtlvl Social is an AI marketing and automation agency in India. Our agents and experts run your marketing, automation and creative production every day, and a person checks every result.</p>
-    <div class="btns" data-rise><a class="btn btn-primary" href="/contact">Book a free strategy call {a}</a><a class="btn btn-light" href="#agents">Meet the agents</a></div>
-    <p class="hero-note" data-rise><span>Monthly plans</span><span>No lock-in</span><span>You own everything</span></p>
+    <h1 id="hero-h" data-rise>Your AI growth team</h1>
+    <p class="lead" data-rise>Nxtlvl Social is an AI-native growth company in India. Six AI agents and a senior team run your marketing, automation, creative and website on one plan from ₹35,000 a month: a full team's output, below what agencies charge for a fraction of it.</p>
+    <div class="btns" data-rise><a class="btn btn-primary" href="/contact">Book a free strategy call {a}</a><a class="btn btn-ghost" href="#agents">See the agents work</a></div>
+    <p class="hero-note" data-rise><span>Monthly plans, no lock-in</span><span>A person checks every result</span><span>You own everything</span></p>
    </div>
-   <div class="hero-art" data-rise>
-    <div class="orb" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"><i></i></div>
-    <img class="mascot" src="/img/mascot.webp" width="480" height="582" alt="Nextyy, the Nxtlvl Social mascot, waving" fetchpriority="high">
-    <div class="chip c1" aria-hidden="true">{brand("whatsapp")}<div><b>New booking</b><small>Table for 4, 8:00 pm</small></div></div>
-    <div class="chip c2" aria-hidden="true">{brand("meta")}<div><b>+12 leads</b><small>Meta lead ads, today</small></div></div>
-    <div class="chip c3" aria-hidden="true">{brand("instagram")}<div><b>Replied in 4 s</b><small>"Price?" answered</small></div></div>
-    <div class="chip c4" aria-hidden="true"><span class="up">{icon("chart")}</span><div><b>Reach up 31%</b><small>This month</small></div></div>
+   <div class="stage" data-stage data-rise aria-hidden="true">
+    <div class="stage-floor"></div>
+    <div class="stage-shadow"></div>
+    <img class="stage-mascot" src="/img/mascot.webp" width="480" height="582" alt="" fetchpriority="high" data-depth="0.5">
+    <div class="card3d k1" data-depth="1.1">{brand("whatsapp")}<div><b>Table for 4 booked</b><small>WhatsApp, 11:43 pm</small></div></div>
+    <div class="card3d k2" data-depth="0.8">{brand("meta")}<div><b>12 new leads</b><small>Meta lead ads, today</small></div></div>
+    <div class="card3d k3" data-depth="1.4">{brand("instagram")}<div><b>"Price?" answered in 4 s</b><small>Reply Agent</small></div></div>
    </div>
     <div class="console" data-ui data-rise role="img" aria-label="Example Nxtlvl workspace: AI agents drafting hooks, replying to messages, optimising ads and editing reels, with live counters and a WhatsApp booking.">
-      <div class="c-top"><span class="dots"><i></i><i></i><i></i></span><b>Example workspace</b><span class="hide-s">· Café Aroma</span><span class="sp"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="live">Agents running</span></div>
+      <div class="c-top"><span class="dots"><i></i><i></i><i></i></span><b>Example workspace</b><span class="hide-s">· Café Aroma</span><span class="sp"></span><span class="live">Agents running</span></div>
       <div class="c-body">
         <div class="c-nav"><span class="on">{icon("chart")} Overview</span><span>{icon("pen")} Content</span><span>{icon("mega")} Campaigns</span><span>{icon("flow")} Automations</span><span>{icon("users")} Leads</span><small>Agents</small>{nav_ag}</div>
         <div class="c-main">
@@ -344,24 +339,38 @@ def home():
       </div>
     </div>
   </div>
-  <div class="frame logos" data-rise><p>Works with the platforms your customers already use</p><div class="mq" role="img" aria-label="Platforms: {tools_txt}"><div class="track" aria-hidden="true">{mq}{mq}</div></div><div class="mq mq-rev" aria-hidden="true"><div class="track">{mq_r}{mq_r}</div></div></div>
+  <div class="frame logos" data-rise><p>Works with the platforms your customers already use</p><div class="plat" role="list" aria-label="Platforms: {tools_txt}">{mq}</div></div>
 </section>
 
 <section class="frame statement" data-sec aria-label="What Nxtlvl Social does">
   {video_block("v-hero", "Watch: Nextyy and our AI agents answer customers in seconds, run ads, capture every lead and grow our own page to 1.0M views in 30 days.")}
-  <p class="words" data-words>Nxtlvl Social is your AI growth team. Six agents and our experts plan your content, reply to your customers, run your ads, edit your reels and report what worked, while you run the business.</p>
+  <p class="words" data-words>Six AI agents and our experts plan your content, reply to your customers, run your ads, edit your reels and report what worked, while you run the business.</p>
+</section>
+
+<section class="sec frame" id="system" data-sec aria-labelledby="sys-h">
+  <div class="sys">
+    <div class="sys-head"><h2 id="sys-h" data-rise>Built as software, run by people</h2>
+      <p class="soft" data-rise>Most agencies scale by hiring. We built a system instead: specialist AI agents do the research, drafting, replies and reporting; a senior team sets strategy and checks every result. That is why one plan costs less than one junior hire and still ships a full team's output.</p></div>
+    <div class="sys-grid">
+      <div class="sys-item" data-rise><b>Six specialist agents</b><p>Content, Reply, Ads, Edit, SEO and Report agents, each tuned to one job, sharing one brief and one brand voice.</p></div>
+      <div class="sys-item" data-rise><b>A person on every output</b><p>Nothing reaches your customers without review. The agents draft; strategists, editors and designers finish and approve.</p></div>
+      <div class="sys-item" data-rise><b>Built for Indian businesses</b><p>Hinglish replies, WhatsApp-first flows, festive calendars, rupee budgets and the platforms your customers already use.</p></div>
+      <div class="sys-item" data-rise><b>One system, many businesses</b><p>The same engine runs a café, a clinic and a D2C brand. Every client makes it better, and the platform version is coming for self-serve use.</p></div>
+    </div>
+    <p class="sys-foot" data-rise>Our own workflow, review and reporting system, running on models from OpenAI, Anthropic and Google. <a href="/technology">How the technology works</a></p>
+  </div>
 </section>
 
 <section class="sec frame" id="agents" data-sec aria-labelledby="ag-h">
-  <div class="sec-head center"><span class="kicker" data-rise><i>{icon("bot")}</i>Your AI team</span><h2 id="ag-h" data-rise>Meet your <span class="g">agents</span></h2>
+  <div class="sec-head center"><h2 id="ag-h" data-rise>Meet your agents</h2>
     <p class="soft" data-rise>Six specialist AI agents work on your brand daily. A strategist directs them, and nothing goes live until you approve it.</p></div>
   {agent_app()}
 </section>
 
 <section class="sec frame ink" id="automation" data-sec aria-labelledby="fl-h">
-  <div class="sec-head has-m"><img class="sec-mascot" src="/img/pose-phone.webp" width="360" height="456" alt="" loading="lazy" decoding="async"><span class="kicker" data-rise><i>{icon("bolt")}</i>Automations</span><h2 id="fl-h" data-rise>Every enquiry, handled in <span class="g">seconds</span></h2>
+  <div class="sec-head"><h2 id="fl-h" data-rise>Every enquiry, handled in seconds</h2>
     <p class="soft" data-rise>Messages from Instagram, WhatsApp, your website and ads flow to one agent. It answers, qualifies and books, logs the lead, and hands the important ones to your team.</p></div>
-  <div class="flowbox" data-flow data-rise>
+  <div class="flowbox" data-ui data-flow data-rise>
     <svg class="wires" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7D18FC"/><stop offset="1" stop-color="#D8BBFF"/></linearGradient></defs></svg>
     <div class="nodes">
       <div class="col c1">{node("b:instagram", "Instagram DM", "Price? Timings?", "br")}{node("b:whatsapp", "WhatsApp", "Booking request", "br")}{node("globe", "Website form", "Quote needed")}{node("b:meta", "Meta lead ad", "New lead", "br")}</div>
@@ -369,20 +378,20 @@ def home():
       <div class="col c3">{node("chat", "Replied in your voice", "In seconds, 24/7")}{node("users", "Lead qualified", "Budget, area, timeline")}{node("calendar", "Booking created", "Reminder scheduled")}</div>
       <div class="col c4">{node("b:googlesheets", "Saved to CRM", "Sheets, HubSpot or Zoho", "done br")}{node("b:whatsapp", "Owner notified", "On WhatsApp", "done br")}{node("refresh", "Follow-up in 24 h", "If no reply", "done")}</div>
     </div>
-    <div class="flow-live" aria-hidden="true"><span class="dotp"></span>Live · handled today <b data-handled>1,284</b></div>
+    <div class="flow-live" aria-hidden="true">Handled today <b data-handled>1,284</b></div>
     <div class="flow-cap"><span><b>24/7</b> replies</span><span><b>100%</b> of leads logged</span><span><b>1 tap</b> human handover</span></div>
   </div>
 </section>
 
 <section class="sec frame" id="industries" data-sec aria-labelledby="ind-h">
-  <div class="sec-head"><span class="kicker" data-rise><i>{icon("users")}</i>Industries</span><h2 id="ind-h" data-rise>AI marketing for <span class="g">every</span> kind of business</h2>
+  <div class="sec-head"><h2 id="ind-h" data-rise>AI marketing for every kind of business</h2>
     <p class="soft" data-rise>The same agents and team, tuned to how your customers buy.</p></div>
   <div class="inds">{INDUSTRIES_HTML}</div>
   <p class="cities" data-rise>We work with brands anywhere in India, including Mumbai, Delhi NCR, Bengaluru, Pune, Hyderabad, Chennai, Kolkata, Ahmedabad, Jaipur, Chandigarh, Lucknow and Indore, and with clients abroad.</p>
 </section>
 
 <section class="sec frame" id="build" data-sec aria-labelledby="plan-h">
-  <div class="sec-head"><span class="kicker" data-rise><i>{icon("calendar")}</i>Try it</span><h2 id="plan-h" data-rise>Build your month</h2>
+  <div class="sec-head"><h2 id="plan-h" data-rise>Build your month</h2>
     <p class="soft" data-rise>Pick your business, goal and channels. This is the plan our agents and team would start you on, and it changes as you do.</p></div>
   <div class="demo" id="planner" data-rise>
     <div class="plan" data-ui data-plan aria-live="polite">
@@ -404,38 +413,38 @@ def home():
 </section>
 
 <section class="sec frame" id="services" data-sec aria-labelledby="eng-h">
-  <div class="sec-head has-m"><img class="sec-mascot" src="/img/pose-point.webp" width="360" height="423" alt="" loading="lazy" decoding="async"><span class="kicker" data-rise><i>{icon("layers")}</i>Services</span><h2 id="eng-h" data-rise>Marketing, automation, creative and websites</h2>
+  <div class="sec-head"><h2 id="eng-h" data-rise>Marketing, automation, creative and websites</h2>
     <p class="soft" data-rise>Pick what your brand needs this quarter. Everything shares one plan, one strategist and one monthly report.</p></div>
   <div class="svc">{SVC_HTML}</div>
 </section>
 
 <section class="sec frame" data-sec aria-labelledby="how-h">
-  <div class="sec-head has-m"><img class="sec-mascot" src="/img/pose-laptop.webp" width="360" height="474" alt="" loading="lazy" decoding="async"><span class="kicker" data-rise><i>{icon("refresh")}</i>How it works</span><h2 id="how-h" data-rise>From the first call to your monthly report</h2></div>
+  <div class="sec-head"><h2 id="how-h" data-rise>From the first call to your monthly report</h2></div>
   <div class="steps2" data-rise>
-    <div class="step2"><span class="dot">{icon("search")}</span><h3>Discover</h3><p>A free strategy call and an audit of your brand, channels, competitors and goals.</p></div>
-    <div class="step2"><span class="dot">{icon("bot")}</span><h3>Agents draft</h3><p>Research, calendars, scripts, creatives and automations, drafted in hours.</p></div>
-    <div class="step2"><span class="dot">{icon("users")}</span><h3>People finish</h3><p>Strategists, editors and designers finish every piece, and nothing goes out until you approve it.</p></div>
-    <div class="step2"><span class="dot">{icon("trend")}</span><h3>It compounds</h3><p>We publish, run the automations and report every month, then adjust the plan from what worked.</p></div>
+    <div class="step2"><span class="dot" aria-hidden="true"></span><h3>Discover</h3><p>A free strategy call and an audit of your brand, channels, competitors and goals.</p></div>
+    <div class="step2"><span class="dot" aria-hidden="true"></span><h3>Agents draft</h3><p>Research, calendars, scripts, creatives and automations, drafted in hours.</p></div>
+    <div class="step2"><span class="dot" aria-hidden="true"></span><h3>People finish</h3><p>Strategists, editors and designers finish every piece, and nothing goes out until you approve it.</p></div>
+    <div class="step2"><span class="dot" aria-hidden="true"></span><h3>Report and improve</h3><p>We publish, run the automations and report every month, then adjust the plan from what worked.</p></div>
   </div>
 </section>
 
 <section class="sec frame" data-sec aria-labelledby="proof-h">
-  <div class="sec-head"><span class="kicker" data-rise><i>{icon("trend")}</i>Proof</span><h2 id="proof-h" data-rise>We grow our own page first</h2>
+  <div class="sec-head"><h2 id="proof-h" data-rise>We grow our own page first</h2>
     <p class="soft" data-rise>We test every format, hook and automation on our own Instagram, @ai.nxtlvl, before we use it for a client.</p></div>
   <div class="proof">
     <div class="tile shot" data-rise><img src="/img/ai-nxtlvl-profile.jpg" width="1320" height="1245" alt="The @ai.nxtlvl Instagram profile by Nxtlvl Social: 31 posts, 9,924 followers and 1.0M views in the last 30 days" loading="lazy">
       <p class="over">Screenshot of @ai.nxtlvl. <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">See the page</a></p></div>
     <div class="facts">
-      <div class="tile bigstat" data-rise><b data-count="9924">9,924</b><span>followers on @ai.nxtlvl</span></div>
-      <div class="tile pale bigstat" data-rise><b data-count="1000000" data-fmt="m">1.0M</b><span>views in the last 30 days</span></div>
-      <div class="tile bigstat" data-rise><b data-count="31">31</b><span>posts to get there</span></div>
+      <div class="tile bigstat"><b data-count="9924">9,924</b><span>followers on @ai.nxtlvl</span></div>
+      <div class="tile bigstat"><b data-count="1000000" data-fmt="m">1.0M</b><span>views in the last 30 days</span></div>
+      <div class="tile bigstat"><b data-count="31">31</b><span>posts to get there</span></div>
     </div>
   </div>
 </section>
 <section class="sec frame" data-sec aria-labelledby="plat-h">
-  <div class="tile night platform glowline" data-rise>
-    <div style="display:grid;gap:18px"><span class="kicker"><i>{icon("bolt")}</i>Coming next</span><h2 id="plat-h">The Nxtlvl growth platform</h2>
-      <p class="soft">An AI workspace that turns one line into ideas, scripts and ready-to-post reels, with our team one message away. Subscribers get early access.</p>
+  <div class="tile platform" data-rise>
+    <div style="display:grid;gap:18px"><h2 id="plat-h">The Nxtlvl growth platform</h2>
+      <p class="soft">Coming next: an AI workspace that turns one line into ideas, scripts and ready-to-post reels, with our team one message away. Subscribers get early access.</p>
       <div class="btns"><a class="btn btn-primary" href="/contact?need=platform">Ask about early access {a}</a></div></div>
     <div class="prompt" data-ui aria-hidden="true"><div class="in-p"><b data-prompt>Make a Diwali offer reel for my café</b><i>{icon("arrow")}</i></div>
       <div class="outs"><div><b>Idea</b>Behind the counter at 6 am, one sweet at a time</div><div><b>Script</b>0:00 hook · 0:04 offer · 0:22 call to action</div><div><b>Reel</b><i></i></div></div></div>
@@ -443,7 +452,7 @@ def home():
 </section>
 
 <section class="sec frame" data-sec aria-labelledby="gd-h">
-  <div class="sec-head"><span class="kicker" data-rise><i>{icon("pen")}</i>Guides</span><h2 id="gd-h" data-rise>Learn how AI-driven growth works</h2>
+  <div class="sec-head"><h2 id="gd-h" data-rise>Learn how AI-driven growth works</h2>
     <p class="soft" data-rise>Practical guides from our team on automation, marketing and AI for Indian businesses.</p></div>
   <div class="guides">{GUIDE_CARDS}</div>
 </section>
@@ -629,7 +638,7 @@ def about():
   <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">Growth, built around AI</h1>
     <p class="lead soft">Nxtlvl Social (Next Level Social) gives businesses the marketing, automation and creative capacity of a full team, on one monthly subscription.</p></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">In short</h2><dl>
-    <div><dt>What we are</dt><dd>An AI-driven growth company in India</dd></div><div><dt>What we do</dt><dd>Marketing, automation, creative production and websites</dd></div>
+    <div><dt>What we are</dt><dd>An AI-native growth company in India</dd></div><div><dt>What we do</dt><dd>Marketing, automation, creative production and websites</dd></div>
     <div><dt>How we work</dt><dd>AI with human review</dd></div><div><dt>How you pay</dt><dd>A monthly subscription, no lock-in</dd></div></dl></aside>
 </div></section>
 <section class="sec frame" data-sec aria-labelledby="ab-h"><div class="about">
@@ -646,8 +655,12 @@ def about():
       <li><strong>Monthly subscriptions.</strong> The same team works on your business every month, so each plan builds on the last.</li>
       <li><strong>Clear numbers.</strong> We agree on the metrics that matter and report on them every month.</li>
       <li><strong>You own everything.</strong> Files, accounts and systems belong to your business.</li></ul>
+    <h2>Why it scales</h2>
+    <p>An agency grows by hiring one person for every few clients, so its costs and its prices rise together. Our system of six specialist AI agents does the research, drafting, replies and reporting, and a senior strategist directs several businesses at once. The same engine serves a café, a clinic and a D2C brand, and every client makes it better. That is how one plan costs less than one junior hire and still delivers a full team's output, and why the next step is a self-serve platform rather than a bigger office. <a href="/technology">How the technology works</a>.</p>
     <h2>What is next</h2>
     <p>We are building the Nxtlvl growth platform: an AI workspace that turns a brief into ideas, scripts and ready-to-post reels, with our team one message away. Today we deliver that work for clients with AI tools and our own hands; subscribers will be first to use the platform.</p>
+    <h2>Who is behind it</h2>
+    <p><strong>Shubhjeet Singh</strong>, founder and CEO, leads strategy, product and client work. <strong>Rishabh Rana</strong>, co-founder and CMO, leads marketing, creative and the @ai.nxtlvl page. Nxtlvl Social is a brand of Nxtlvl AI, an Indian technology company registered in the information technology sector.</p>
   </div>
   <div class="facts">
     <div class="tile shot" style="padding:0;min-height:0" data-rise><img src="/img/ai-nxtlvl-profile.jpg" width="1320" height="1245" alt="The @ai.nxtlvl Instagram profile by Nxtlvl Social" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left"></div>
@@ -736,6 +749,77 @@ def terms():
     return legal_page('/terms', 'Terms of Service | Nxtlvl Social', 'The terms for using the Nxtlvl Social website and services: subscriptions, payment, approvals, ownership, results and liability.',
                       'Terms of service', 'The ground rules for working with us. Your written scope adds the specifics.', TERMS)
 
+TECH_FAQ = [
+    ('What does "AI-native" mean for a marketing company?', ['The work is designed around software from the start, rather than AI bolted onto an agency. Six specialist agents do the repetitive parts of marketing, automation and reporting; people do strategy, taste and the final check. The result is a full team\'s output on a small senior team\'s payroll.']),
+    ('Which AI models do the agents use?', ['The agents run on large language and image models from OpenAI, Anthropic and Google, chosen per task and swapped as better models arrive. What is ours is the workflow around them: the briefs, the brand memory, the review steps, the integrations with WhatsApp, Instagram, Meta and Google, and the reporting.']),
+    ('Is any of this proprietary?', ['The agent workflows, the review and approval system, the brand memory per client and the reporting layer are built and maintained by us. The underlying models are licensed from their providers, as they are for every company in this field.']),
+    ('How do you keep AI from making mistakes with my brand?', ['Three ways: every agent works from a written brand brief and your approved examples; every output is reviewed by a person before it reaches you or your customers; and the Reply Agent hands any conversation it is unsure about, or that involves money or complaints, to a human in one tap.']),
+    ('How is this scalable?', ['Adding a client adds configuration, not headcount: a brand brief, connected accounts and a strategist\'s time each week. The agents do the volume work. That is also why the system becomes a self-serve platform next, so a business can run it with our team one message away.']),
+    ('Is my data safe?', ['Your accounts stay yours and we connect through official platform tools. Customer conversations are processed to answer and log them, stored in your CRM or sheet, and handled under India\'s DPDP Act. We do not sell data or train public models on it. Our <a href="/privacy">privacy policy</a> has the detail.']),
+]
+
+def technology():
+    crumbs = [('/', 'Home'), ('/technology', 'Technology')]
+    agents = [('Content Agent', 'Researches trends and your best posts, then drafts hooks, scripts and captions in your voice.'),
+              ('Reply Agent', 'Answers Instagram, WhatsApp and website enquiries in seconds, in English or Hinglish, qualifies the lead and books.'),
+              ('Ads Agent', 'Builds and tests creatives and audiences on Meta and Google, and moves budget to what converts.'),
+              ('Edit Agent', 'Cuts reels, adds captions and covers, and prepares versions for each platform.'),
+              ('SEO Agent', 'Finds the questions your buyers ask, drafts pages and answers, and checks search and AI visibility.'),
+              ('Report Agent', 'Pulls numbers from every channel into one plain-language monthly report and flags what to change.')]
+    ag_html = ''.join(f'<div data-rise><img src="/img/agent-{n.split()[0].lower()}.webp" width="88" height="88" alt="{n}, one of the Nxtlvl AI agents" loading="lazy" decoding="async"><b>{n}</b><span>{d}</span></div>' for n, d in agents)
+    loop = [('Brief', 'Your brand, voice, customers and goals, written once and kept current. Every agent reads it.'),
+            ('Draft', 'Agents research, write, design, edit and reply. Volume work in minutes, not days.'),
+            ('Review', 'A strategist, editor or designer checks every output for accuracy, voice and quality.'),
+            ('Approve', 'You see what goes out before it goes out. One tap to approve, one message to change.'),
+            ('Learn', 'Results flow back into the brief, so next month starts from what worked.')]
+    loop_html = ''.join(f'<div class="step2"><span class="dot" aria-hidden="true"></span><h3>{t}</h3><p>{d}</p></div>' for t, d in loop)
+    app = {'@type': 'SoftwareApplication', '@id': f'{SITE}/technology#platform', 'name': 'Nxtlvl growth platform', 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web',
+           'description': 'An AI workspace by Nxtlvl Social that turns a brief into content, replies, ads and reports for small businesses, with human review. In development; subscribers get early access.',
+           'creator': {'@id': f'{SITE}/#org'}, 'offers': {'@type': 'Offer', 'availability': 'https://schema.org/PreOrder', 'url': f'{SITE}/contact?need=platform'}}
+    body = f"""
+<section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
+  <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">Marketing, built as software</h1>
+    <p class="lead soft">How six specialist AI agents, a human review loop and one shared brief let a small senior team deliver a full marketing department's output, at a price below the industry's.</p></div>
+  <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">In short</h2><dl>
+    <div><dt>The product</dt><dd>An agent system for marketing, automation and reporting, run for clients today and shipping as a platform next</dd></div>
+    <div><dt>What is ours</dt><dd>The workflows, brand memory, review loop, integrations and reporting</dd></div>
+    <div><dt>Models</dt><dd>OpenAI, Anthropic and Google, chosen per task</dd></div>
+    <div><dt>Built for</dt><dd>Indian businesses: WhatsApp-first, Hinglish, rupee budgets</dd></div></dl></aside>
+</div></section>
+<section class="sec frame" data-sec aria-labelledby="ag-h">
+  <div class="sec-head"><h2 id="ag-h" data-rise>Six agents, one brief</h2><p class="soft" data-rise>Each agent does one job well and reads the same brand brief, so a café's reel, its WhatsApp replies and its ad all sound like the same business.</p></div>
+  <div class="items">{ag_html}</div>
+</section>
+<section class="sec frame" data-sec aria-labelledby="loop-h">
+  <div class="sec-head"><h2 id="loop-h" data-rise>The review loop</h2><p class="soft" data-rise>Speed from software, judgement from people. Nothing reaches a customer without a person seeing it first.</p></div>
+  <div class="steps2 five" data-rise>{loop_html}</div>
+</section>
+<section class="sec frame" data-sec aria-labelledby="scale-h"><div class="who">
+  <div class="tile night" data-rise><h2 id="scale-h">Why it costs less and scales</h2><p class="soft">An agency adds a person for every few clients. We add a brief and a few hours of a strategist's week. The agents carry the volume, and the same system serves every kind of business.</p></div>
+  <div class="list">
+    <div data-rise>A full plan from ₹35,000 a month, below what a boutique agency charges for a fraction of the scope</div>
+    <div data-rise>Replies in seconds around the clock, which no shift of people matches</div>
+    <div data-rise>One engine for a café, a clinic, a D2C brand and a real-estate broker, improving with every client</div>
+    <div data-rise>Our own page, @ai.nxtlvl, as the test bench: 1M views in 30 days from 31 posts</div>
+    <div data-rise>Next: the self-serve platform, so businesses run the system themselves with our team one message away</div>
+  </div>
+</div></section>
+<section class="sec frame" data-sec aria-labelledby="plat-h">
+  <div class="tile platform" data-rise>
+    <div style="display:grid;gap:18px"><h2 id="plat-h">The Nxtlvl growth platform</h2>
+      <p class="soft">In development: an AI workspace that turns one line into ideas, scripts and ready-to-post reels, with our team one message away. A product of Nxtlvl AI. Subscribers get early access.</p>
+      <div class="btns"><a class="btn btn-primary" href="/contact?need=platform">Ask about early access {icon('arrow')}</a></div></div>
+    <div class="prompt" data-ui aria-hidden="true"><div class="in-p"><b>Make a Diwali offer reel for my café</b><i>{icon('arrow')}</i></div>
+      <div class="outs"><div><b>Idea</b>Behind the counter at 6 am, one sweet at a time</div><div><b>Script</b>0:00 hook · 0:04 offer · 0:22 call to action</div><div><b>Reel</b><i></i></div></div></div>
+  </div>
+</section>
+{faq_block(TECH_FAQ, 'Technology, answered')}
+{close_row('See the system run on your business', 'Book a free 20-minute call. We show the agents working on a brand like yours and send a plan you can keep.')}
+"""
+    return page('/technology', 'How Nxtlvl Social Works: AI Agents, Human Review, One Brief | Nxtlvl',
+                'The technology behind Nxtlvl Social: six specialist AI agents, a human review loop and one shared brief, so a small team delivers a full marketing department at a lower cost. Built in India.',
+                body, '/technology', crumbs, [faq_schema(TECH_FAQ), app])
+
 def not_found():
     body = f'''<section class="frame" data-sec aria-labelledby="nf-h"><div class="ph"><div class="tile main" style="grid-column:1/-1"><h1 id="nf-h">This page took a different route</h1>
 <p class="lead soft">The page you are looking for has moved or no longer exists.</p>
@@ -796,11 +880,11 @@ def agent_app():
         chips = ''.join(f'<span class="stp">{SPIN}{x}</span>' for x in steps)
         msgs = (f'<div class="steps" data-m data-steps>{chips}</div>' + ''.join(f'<div class="am" data-m>{m}</div>' for m in first) +
                 f'<div class="um" data-m>{ask}</div><div class="aa-new" data-m><span>New</span></div>' +
-                ''.join(f'<div class="am" data-m>{m}<span class="rcpt"><i aria-hidden="true">✓</i>{receipt}</span></div>' for m in reply))
+                ''.join(f'<div class="am" data-m>{m}<span class="rcpt"><i aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>{receipt}</span></div>' for m in reply))
         panels.append(f'<div class="aa-panel" role="tabpanel" id="aa-p{i}" aria-labelledby="aa-t{i}"{"" if i == 0 else " hidden"}>'
                       f'<div class="aa-head"><img src="/img/agent-{name.split()[0].lower()}.webp" width="44" height="44" alt=""><div><b>{name}</b><small>{role}</small></div><span class="state">{state}</span></div>'
                       f'<div class="aa-msgs">{msgs}<div class="aa-typing" aria-hidden="true"><span class="think">{name.split()[0]} Agent is thinking</span><i></i><i></i><i></i></div></div></div>')
-    return f'''<div class="agentapp" data-agentapp data-rise>
+    return f'''<div class="agentapp" data-ui data-agentapp data-rise>
     <aside class="aa-side"><div class="aa-pins" aria-hidden="true"><span><img src="/img/pin-nextyy.webp" width="56" height="56" alt=""><small>Nextyy</small></span><span><img src="/img/pin-strategist.webp" width="56" height="56" alt=""><small>Strategist</small></span></div>
       <div class="aa-list" role="tablist" aria-label="Your AI agents">{"".join(tabs)}</div>
       <div class="aa-me"><span>CA</span>Café Aroma · example</div></aside>
@@ -836,7 +920,7 @@ from guides import GUIDES
 
 def guide_cards(slugs=None):
     picked = [g for g in GUIDES if g['slug'] in slugs] if slugs else GUIDES
-    return ''.join(f'<a class="tile guide" href="/guides/{g["slug"]}" data-rise><img src="/img/guide-{g["slug"]}-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tag">{g["tag"]} · {g["read"]}</span><h3>{g["h1"]}</h3><p>{g["desc"]}</p><span class="go">Read the guide {icon("arrow")}</span></a>' for g in picked)
+    return ''.join(f'<a class="tile guide" href="/guides/{g["slug"]}"><img src="/img/guide-{g["slug"]}-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tag">{g["tag"]} · {g["read"]}</span><h3>{g["h1"]}</h3><p>{g["desc"]}</p><span class="go">Read the guide {icon("arrow")}</span></a>' for g in picked)
 
 def guide_page(g):
     path = f'/guides/{g["slug"]}'
@@ -883,7 +967,7 @@ def guides_hub():
 
 # ---------------------------------------------------------------- write
 def main():
-    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub(), 'privacy.html': privacy(), 'terms.html': terms()}
+    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub(), 'privacy.html': privacy(), 'terms.html': terms(), 'technology.html': technology()}
     os.makedirs(os.path.join(OUT, 'guides'), exist_ok=True)
     for g in GUIDES:
         pages[f'guides/{g["slug"]}.html'] = guide_page(g)
@@ -894,7 +978,7 @@ def main():
             f.write(content)
     for asset in ('site.css', 'site.js'):
         shutil.copy(os.path.join(HERE, asset), os.path.join(OUT, asset))
-    urls = ['/', '/ai-marketing', '/ai-automation', '/creative-studio', '/website-development', '/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/about', '/contact', '/privacy', '/terms']
+    urls = ['/', '/ai-marketing', '/ai-automation', '/creative-studio', '/website-development', '/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/technology', '/about', '/contact', '/privacy', '/terms']
     with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                 ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -905,7 +989,7 @@ def main():
 GUIDE_LINES = "\n".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}): {g['desc']}" for g in GUIDES)
 LLMS = f"""# Nxtlvl Social
 
-> Nxtlvl Social (Next Level Social) is an AI-driven growth company in India. It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
+> Nxtlvl Social (Next Level Social) is an AI-native growth company in India, a brand of Nxtlvl AI. It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
 
 ## Services
 
@@ -932,6 +1016,7 @@ LLMS = f"""# Nxtlvl Social
 ## Pages
 
 - [Home]({SITE}/)
+- [Technology: how the agent system works]({SITE}/technology)
 - [About]({SITE}/about)
 - [Contact]({SITE}/contact)
 - [Privacy policy]({SITE}/privacy)

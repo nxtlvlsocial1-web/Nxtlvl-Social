@@ -253,60 +253,6 @@
   }
 })();
 
-// hero sky: twinkling stars and shooting stars that rise like the logo's rocket
-(function () {
-  var c = document.querySelector('[data-sky]');
-  if (!c || !c.getContext) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ctx = c.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, stars = [], shots = [], last = 0, nextShot = 1200, running = true;
-  var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  var size = function () {
-    var r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = []; var n = Math.round(W * H / 9000);
-    for (var i = 0; i < n; i++) stars.push({ x: rnd() * W, y: rnd() * H, r: rnd() * 1.2 + 0.2, p: rnd() * Math.PI * 2, s: 0.4 + rnd() * 1.2, v: rnd() < 0.15 });
-  };
-  var shoot = function () {
-    var x = W * (0.05 + Math.random() * 0.6), y = H * (0.45 + Math.random() * 0.5), sp = 0.55 + Math.random() * 0.35, len = 120 + Math.random() * 120;
-    shots.push({ x: x, y: y, dx: sp, dy: -sp * 0.78, len: len, life: 0, max: 1600 + Math.random() * 700 });
-  };
-  var frame = function (t) {
-    if (!running) return;
-    var dt = Math.min(48, t - (last || t)); last = t;
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i], a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t / 1000 * s.s + s.p));
-      ctx.globalAlpha = a; ctx.fillStyle = s.v ? '#D8BBFF' : '#FFFFFF';
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-    }
-    nextShot -= dt; if (nextShot <= 0) { shoot(); nextShot = 3200 + Math.random() * 3200; }
-    for (var j = shots.length - 1; j >= 0; j--) {
-      var h = shots[j]; h.life += dt; h.x += h.dx * dt; h.y += h.dy * dt;
-      var k = h.life / h.max, fade = k < 0.15 ? k / 0.15 : k > 0.75 ? Math.max(0, (1 - k) / 0.25) : 1;
-      var n = Math.hypot(h.dx, h.dy), tx = h.x - h.dx / n * h.len, ty = h.y - h.dy / n * h.len;
-      var g = ctx.createLinearGradient(tx, ty, h.x, h.y); g.addColorStop(0, 'rgba(169,92,255,0)'); g.addColorStop(0.6, 'rgba(216,187,255,' + 0.5 * fade + ')'); g.addColorStop(1, 'rgba(255,255,255,' + fade + ')');
-      ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(h.x, h.y); ctx.stroke();
-      ctx.globalAlpha = fade; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(h.x, h.y, 2.2, 0, Math.PI * 2); ctx.fill();
-      if (h.life >= h.max) shots.splice(j, 1);
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
-  };
-  size();
-  var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(size, 200); });
-  if (reduce) { frame(0); running = false; return; }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var vis = es[0].isIntersecting; if (vis && !running) { running = true; last = 0; requestAnimationFrame(frame); } else if (!vis) running = false; }).observe(c);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) running = false; else if (!running) { running = true; last = 0; requestAnimationFrame(frame); } });
-  requestAnimationFrame(frame);
-})();
-
-// scroll progress bar in the logo gradient
-(function () {
-  var bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
-  var tick = false, set = function () { var d = document.documentElement, max = d.scrollHeight - d.clientHeight; bar.style.setProperty('--p', max > 0 ? (d.scrollTop / max).toFixed(4) : 0); tick = false; };
-  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(set); } }, { passive: true }); set();
-})();
-
 // ---------- agents chat app, scroll reveal, tilt and parallax ----------
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -376,7 +322,7 @@
   }
 
   // the workspace panel tilts flat as it scrolls in; the mascot drifts slower than the page
-  var con = document.querySelector('.hero-in .console'), art = document.querySelector('.hero-art'), orb = art && art.querySelector('.orb'), mas = art && art.querySelector('.mascot');
+  var con = document.querySelector('.hero-in .console'), stage = document.querySelector('[data-stage]');
   var ticking = false;
   var frame = function () {
     ticking = false;
@@ -388,12 +334,9 @@
     }
     if (con && !reduce && window.innerWidth > 700) {
       var rc = con.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh - rc.top) / (vh * 0.75)));
-      con.style.transform = 'perspective(1600px) rotateX(' + ((1 - q) * 14).toFixed(2) + 'deg) scale(' + (0.94 + 0.06 * q).toFixed(3) + ')';
+      con.style.transform = 'perspective(1800px) rotateX(' + ((1 - q) * 8).toFixed(2) + 'deg) scale(' + (0.97 + 0.03 * q).toFixed(3) + ')';
     }
-    if (art && !reduce && y < vh * 1.2) {
-      if (mas) mas.style.translate = '0 ' + (y * -0.12).toFixed(1) + 'px';
-      if (orb) orb.style.translate = '0 ' + (y * 0.08).toFixed(1) + 'px';
-    }
+    if (stage && !reduce && y < vh * 1.2) stage.style.setProperty('--sy', (y * -0.06).toFixed(1) + 'px');
   };
   var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); frame();
@@ -412,17 +355,6 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
-  // spotlight follows the cursor; cards tilt a little
-  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (fine) document.querySelectorAll('.svc-c, .ind, .guide, .band').forEach(function (c) {
-    c.classList.add('tilt');
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      if (!c.classList.contains('band')) { c.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg'); }
-    });
-    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
-  });
   // section headings rise word by word (text stays in the DOM for search)
   var heads = document.querySelectorAll('.sec-head h2, .faq h2, .close h2');
   heads.forEach(function (h) {
@@ -516,4 +448,26 @@
   if (reduce || !('IntersectionObserver' in window)) { beams.forEach(function (b) { b.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -15% 0px' });
   beams.forEach(function (b) { io.observe(b); });
+})();
+
+
+// ---------- 3D stage: the mascot and the product cards lean with the pointer ----------
+(function () {
+  var stage = document.querySelector('[data-stage]');
+  if (!stage) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (reduce || !fine) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+  var step = function () {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    stage.style.setProperty('--ry', cx.toFixed(2) + 'px'); stage.style.setProperty('--rx', cy.toFixed(2) + 'px');
+    if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) raf = requestAnimationFrame(step); else raf = null;
+  };
+  var kick = function () { if (!raf) raf = requestAnimationFrame(step); };
+  window.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    tx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 10; ty = ((e.clientY - (r.top + r.height / 2)) / r.height) * 10; kick();
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
 })();
