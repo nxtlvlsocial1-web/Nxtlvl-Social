@@ -14,7 +14,13 @@ VDUR = T["dur"]
 CH = "highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000"
 def run(*c): subprocess.run(c, check=True)
 run("ffmpeg", "-v", "error", "-y", "-i", A("assets", "video", "tight.mp4"), "-vn", "-af", CH, "-ac", "2", A("cache", "voice_c.wav"))
-run("ffmpeg", "-v", "error", "-y", "-ss", "19.0", "-t", str(FILM), "-i", A("reference", "upload_clip.mp4"), "-vn",
+# owner (2026-12-07): no background music under the film clip. Its dialogue stem (Demucs htdemucs, two stems, run on
+# 18.5-30.1 s of the clip into cache/stems/htdemucs/film_src/vocals.wav) is used when present: the film's music and rain
+# drop from about -36 dB to about -82 dB between the lines, the dialogue is untouched.
+STEM = A("cache", "stems", "htdemucs", "film_src", "vocals.wav")
+FILM_SRC = (["-ss", "0.5", "-t", str(FILM), "-i", STEM] if os.path.exists(STEM)
+            else ["-ss", "19.0", "-t", str(FILM), "-i", A("reference", "upload_clip.mp4")])
+run("ffmpeg", "-v", "error", "-y", *FILM_SRC, "-vn",
     "-af", "loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.15" % (FILM - .15), "-ac", "2", A("cache", "film_a.wav"))
 dur = round(VDUR + FILM + HOLD, 3)
 run("ffmpeg", "-v", "error", "-y", "-i", A("cache", "voice_c.wav"), "-i", A("cache", "film_a.wav"), "-filter_complex",

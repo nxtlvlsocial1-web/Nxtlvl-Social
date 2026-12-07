@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Audio-only remix onto the existing renders/final_master.mp4 (picture unchanged): voice bed, SFX, mux.
+# Dr Kokila "exam pressure" reel, 9:16 final (delivery quality). Picture at 11 Mb/s with --sdr (her last reel's settings: under
+# 100 MB with no second encode), then her cleaned voice, then the sound effects (build/sfx_sheet.py + real-sfx mix.py,
+# voice-safe, -14 LUFS); the video stream is copied, never re-encoded. Stops if the picture render fails.
+# Run detached: setsid nohup bash build/render_final.sh > /dev/null 2>&1 < /dev/null &
+cd "$(dirname "$0")/.." || exit 1
+export HYPERFRAMES_NO_TELEMETRY=1
+mkdir -p renders
+V=${V:-1}
+OUT=renders/nxtlvl_kokila-sunshine_reels_9x16_v$V.mp4
+LOG=renders/final.log
+: > $LOG
+python3 build/generate.py >> $LOG 2>&1 || { echo "GEN FAILED" >> $LOG; exit 1; }
+DUR=$(python3 -c "import re;print(re.search(r'data-duration=\"([0-9.]+)\" data-fps',open('index.html').read()).group(1))")
+rm -f "$OUT"
+RC=0; echo "RENDER skipped (picture reused)" >> $LOG
+if [ $RC -ne 0 ] || [ ! -s renders/final_master.mp4 ]; then echo "MIX skipped (render failed)" >> $LOG; exit 1; fi
+ffmpeg -v error -y -i assets/audio/voice_clean.wav -af "apad=whole_dur=$DUR,atrim=0:$DUR" assets/audio/voice_bed.wav >> $LOG 2>&1
+ffmpeg -v error -y -i renders/final_master.mp4 -i assets/audio/voice_bed.wav -map 0:v -map 1:a -c:v copy -c:a pcm_s16le renders/final_voice.mov >> $LOG 2>&1
+echo "VOICE EXIT $?" >> $LOG
+SFX_SKILL=$(ls -d /root/.claude/skills/synced/*/real-sfx 2>/dev/null | head -1)
+python3 build/sfx_sheet.py "$PWD/renders/final_voice.mov" --out "$PWD/renders/cues_final.json" >> $LOG 2>&1
+(cd "$SFX_SKILL" && python3 scripts/mix.py "$OLDPWD/renders/cues_final.json" --out "$OLDPWD/renders/final_sfx.mp4" --voice-safe --target-lufs -14) >> $LOG 2>&1
+echo "SFX EXIT $?" >> $LOG
+ffmpeg -v error -y -i renders/final_sfx.mp4 -map 0:v -map 0:a -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT" >> $LOG 2>&1
+echo "ENC EXIT $?" >> $LOG
+echo "ALL DONE" >> $LOG
