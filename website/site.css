@@ -110,7 +110,8 @@ p { margin: 0; }
 @media (max-width: 900px) { .hero-in { grid-template-columns: 1fr; } .hero-copy { justify-items: start; } }
 
 /* the 3D stage: a lit floor, a real contact shadow, the mascot and three product cards in depth */
-.stage { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1; justify-self: center; perspective: 1400px; perspective-origin: 50% 40%; --rx: 0px; --ry: 0px; --sy: 0px; translate: 0 var(--sy); }
+.stage { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1; justify-self: center; perspective: 1400px; perspective-origin: 50% 40%; --rx: 0px; --ry: 0px; --sy: 0px; --ax: 0deg; --ay: 0deg; translate: 0 var(--sy); }
+.stage-in { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--ay)) rotateX(var(--ax)); transition: transform .6s var(--ease); }
 .stage-floor { position: absolute; left: 12%; right: 12%; bottom: 7%; height: 18%; border-radius: 50%; background: rgba(255, 255, 255, .045); }
 .stage-shadow { position: absolute; left: 53%; bottom: 13%; width: 36%; height: 5%; border-radius: 50%; background: rgba(0, 0, 0, .55); filter: blur(6px); transform: translateX(-50%); }
 .stage-mascot { position: absolute; left: 53%; bottom: 15%; width: 50%; height: auto; transform-origin: 50% 100%; transform: translate3d(calc(-50% + var(--ry) * 1.2), calc(var(--rx) * -1.2), 0); transition: transform .5s var(--ease); }
@@ -229,6 +230,18 @@ p { margin: 0; }
 .sys-foot { color: var(--text-2); font-size: var(--step-small); max-width: 70ch; }
 @media (max-width: 1000px) { .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .sys-grid { grid-template-columns: 1fr; } .sys-item { min-height: 0; } }
+
+/* the six agents orbit Nextyy in depth */
+.orbit { position: relative; height: 250px; margin: -8px auto clamp(28px, 4vw, 44px); perspective: 1000px; display: grid; place-items: center; }
+.orbit-core { position: relative; z-index: 2; width: 96px; height: 96px; border-radius: 50%; background: var(--panel-2); }
+.orbit-tilt { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-16deg); }
+.orbit-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; animation: orbit 32s linear infinite; }
+.orbit-ring span { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; transform: rotateY(calc(var(--i) * 60deg)) translateZ(200px); transform-style: preserve-3d; }
+.orbit-ring i { display: block; transform: rotateY(calc(var(--i) * -60deg)); transform-style: preserve-3d; }
+.orbit-ring img { width: 60px; height: 60px; border-radius: 18px; background: var(--panel-2); animation: orbit 32s linear infinite reverse; }
+@keyframes orbit { to { transform: rotateY(360deg); } }
+.orbit:hover .orbit-ring, .orbit:hover .orbit-ring img { animation-play-state: paused; }
+@media (max-width: 700px) { .orbit { height: 200px; } .orbit-ring span { transform: rotateY(calc(var(--i) * 60deg)) translateZ(135px); width: 48px; height: 48px; left: -24px; top: -24px; } .orbit-ring img { width: 48px; height: 48px; } .orbit-core { width: 76px; height: 76px; } }
 
 /* agents app */
 .agentapp { display: grid; grid-template-columns: 300px minmax(0, 1fr); border-radius: 20px; border: 1px solid var(--line-2); background: var(--panel); overflow: hidden; height: 560px; position: relative; }
@@ -649,7 +662,8 @@ form.book .btn { width: 100%; }
 .js [data-rise].in { opacity: 1; transform: none; }
 .js-motion .split .w { display: inline-block; opacity: 0; transform: translateY(.3em); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 40ms); }
 .js-motion .split.in .w { opacity: 1; transform: none; }
-.js-motion .hero-in .console { transform-origin: 50% 0; will-change: transform; }
+.js-motion .hero-in .console, .js-motion [data-settle] { transform-origin: 50% 0; will-change: transform; }
+.tilt3d { transition: transform .4s var(--ease), background .3s var(--ease); transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); }
 .beam { position: absolute; left: 50%; top: 0; width: min(var(--wrap), calc(100% - 2 * var(--m))); height: 1px; transform: translateX(-50%) scaleX(0); transform-origin: left;
   background: linear-gradient(90deg, transparent, var(--line-3) 20%, var(--line-3) 80%, transparent); transition: transform 1.6s var(--ease); pointer-events: none; }
 .beam.in { transform: translateX(-50%) scaleX(1); }

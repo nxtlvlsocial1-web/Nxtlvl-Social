@@ -301,18 +301,18 @@ def home():
   <div class="frame hero-in">
    <div class="hero-copy">
     <h1 id="hero-h" data-rise>Your AI growth team</h1>
-    <p class="lead" data-rise>Nxtlvl Social is an AI-native growth company in India. Six AI agents and a senior team run your marketing, automation, creative and website on one plan from ₹35,000 a month: a full team's output, below what agencies charge for a fraction of it.</p>
+    <p class="lead" data-rise>Nxtlvl Social is an AI-native growth company in India. Six AI agents and a senior team run your marketing, automation, creative and website on one affordable monthly plan: a full team's output, priced below what agencies charge for a fraction of it.</p>
     <div class="btns" data-rise><a class="btn btn-primary" href="/contact">Book a free strategy call {a}</a><a class="btn btn-ghost" href="#agents">See the agents work</a></div>
     <p class="hero-note" data-rise><span>Monthly plans, no lock-in</span><span>A person checks every result</span><span>You own everything</span></p>
    </div>
-   <div class="stage" data-stage data-rise aria-hidden="true">
+   <div class="stage" data-stage data-rise aria-hidden="true"><div class="stage-in">
     <div class="stage-floor"></div>
     <div class="stage-shadow"></div>
     <img class="stage-mascot" src="/img/mascot.webp" width="480" height="582" alt="" fetchpriority="high" data-depth="0.5">
     <div class="card3d k1" data-depth="1.1">{brand("whatsapp")}<div><b>Table for 4 booked</b><small>WhatsApp, 11:43 pm</small></div></div>
     <div class="card3d k2" data-depth="0.8">{brand("meta")}<div><b>12 new leads</b><small>Meta lead ads, today</small></div></div>
     <div class="card3d k3" data-depth="1.4">{brand("instagram")}<div><b>"Price?" answered in 4 s</b><small>Reply Agent</small></div></div>
-   </div>
+   </div></div>
     <div class="console" data-ui data-rise role="img" aria-label="Example Nxtlvl workspace: AI agents drafting hooks, replying to messages, optimising ads and editing reels, with live counters and a WhatsApp booking.">
       <div class="c-top"><span class="dots"><i></i><i></i><i></i></span><b>Example workspace</b><span class="hide-s">· Café Aroma</span><span class="sp"></span><span class="live">Agents running</span></div>
       <div class="c-body">
@@ -364,13 +364,14 @@ def home():
 <section class="sec frame" id="agents" data-sec aria-labelledby="ag-h">
   <div class="sec-head center"><h2 id="ag-h" data-rise>Meet your agents</h2>
     <p class="soft" data-rise>Six specialist AI agents work on your brand daily. A strategist directs them, and nothing goes live until you approve it.</p></div>
+  <div class="orbit" aria-hidden="true"><div class="orbit-tilt"><div class="orbit-ring"><span style="--i:0"><i><img src="/img/agent-content.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:1"><i><img src="/img/agent-reply.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:2"><i><img src="/img/agent-ads.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:3"><i><img src="/img/agent-edit.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:4"><i><img src="/img/agent-seo.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:5"><i><img src="/img/agent-report.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span></div></div><img class="orbit-core" src="/img/pin-nextyy.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></div>
   {agent_app()}
 </section>
 
 <section class="sec frame ink" id="automation" data-sec aria-labelledby="fl-h">
   <div class="sec-head with-m"><div><h2 id="fl-h" data-rise>Every enquiry, handled in seconds</h2>
     <p class="soft" data-rise>Messages from Instagram, WhatsApp, your website and ads flow to one agent. It answers, qualifies and books, logs the lead, and hands the important ones to your team.</p></div><img class="side-mascot" src="/img/pose-phone.webp" width="360" height="456" alt="" loading="lazy" decoding="async" data-rise></div>
-  <div class="flowbox" data-ui data-flow data-rise>
+  <div class="flowbox" data-ui data-flow data-settle data-rise>
     <svg class="wires" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7D18FC"/><stop offset="1" stop-color="#D8BBFF"/></linearGradient></defs></svg>
     <div class="nodes">
       <div class="col c1">{node("b:instagram", "Instagram DM", "Price? Timings?", "br")}{node("b:whatsapp", "WhatsApp", "Booking request", "br")}{node("globe", "Website form", "Quote needed")}{node("b:meta", "Meta lead ad", "New lead", "br")}</div>
@@ -797,7 +798,7 @@ def technology():
 <section class="sec frame" data-sec aria-labelledby="scale-h"><div class="who">
   <div class="tile night" data-rise><h2 id="scale-h">Why it costs less and scales</h2><p class="soft">An agency adds a person for every few clients. We add a brief and a few hours of a strategist's week. The agents carry the volume, and the same system serves every kind of business.</p></div>
   <div class="list">
-    <div data-rise>A full plan from ₹35,000 a month, below what a boutique agency charges for a fraction of the scope</div>
+    <div data-rise>Plans priced below what a boutique agency charges for a fraction of the scope, with a written quote before any work starts</div>
     <div data-rise>Replies in seconds around the clock, which no shift of people matches</div>
     <div data-rise>One engine for a café, a clinic, a D2C brand and a real-estate broker, improving with every client</div>
     <div data-rise>Our own page, @ai.nxtlvl, as the test bench: 1M views in 30 days from 31 posts</div>
@@ -884,7 +885,7 @@ def agent_app():
         panels.append(f'<div class="aa-panel" role="tabpanel" id="aa-p{i}" aria-labelledby="aa-t{i}"{"" if i == 0 else " hidden"}>'
                       f'<div class="aa-head"><img src="/img/agent-{name.split()[0].lower()}.webp" width="44" height="44" alt=""><div><b>{name}</b><small>{role}</small></div><span class="state">{state}</span></div>'
                       f'<div class="aa-msgs">{msgs}<div class="aa-typing" aria-hidden="true"><span class="think">{name.split()[0]} Agent is thinking</span><i></i><i></i><i></i></div></div></div>')
-    return f'''<div class="agentapp" data-ui data-agentapp data-rise>
+    return f'''<div class="agentapp" data-ui data-agentapp data-settle data-rise>
     <aside class="aa-side"><div class="aa-pins" aria-hidden="true"><span><img src="/img/pin-nextyy.webp" width="56" height="56" alt=""><small>Nextyy</small></span><span><img src="/img/pin-strategist.webp" width="56" height="56" alt=""><small>Strategist</small></span></div>
       <div class="aa-list" role="tablist" aria-label="Your AI agents">{"".join(tabs)}</div>
       <div class="aa-me"><span>CA</span>Café Aroma · example</div></aside>

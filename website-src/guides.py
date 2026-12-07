@@ -106,7 +106,7 @@ GUIDES = [
                 '<tr><td>Freelancer or basic package</td><td>₹8,000 to ₹25,000</td><td>8 to 12 posts, captions, basic scheduling, little or no video, no strategy</td></tr>'
                 '<tr><td>Boutique agency</td><td>₹30,000 to ₹1,50,000</td><td>Strategy, 12 to 20 posts including reels, a designer and an account manager, monthly report</td></tr>'
                 '<tr><td>Full-service agency</td><td>₹1,00,000 to ₹5,00,000+</td><td>Multiple platforms, shoots, paid media management, influencer work, a team on your account</td></tr>'
-                '<tr><td>AI-driven team (such as Nxtlvl Social)</td><td>₹35,000 upwards</td><td>Research, calendar and drafts by AI, finished by strategists and editors; reels, replies, automation and a report in one plan</td></tr>'
+                '<tr><td>AI-driven team (such as Nxtlvl Social)</td><td>Quoted per scope, below boutique rates</td><td>Research, calendar and drafts by AI, finished by strategists and editors; reels, replies, automation and a report in one plan</td></tr>'
                 '</tbody></table>',
                 'These are ranges we see across quotes in metro cities; smaller cities run 20 to 30 percent lower. Anyone quoting far below ₹8,000 is usually reselling templates. Anyone quoting far above ₹1.5 lakh for one platform should be able to show why.']),
             ('What actually drives the price', [
@@ -115,14 +115,14 @@ GUIDES = [
                 '<li><strong>Paid ads.</strong> Managing Meta or Google campaigns is usually 10 to 20 percent of ad spend or a fixed fee from ₹10,000. The ad spend itself is paid by you to the platform.</li>'
                 '<li><strong>Replies and community.</strong> Answering DMs and comments daily is labour; many cheap packages quietly exclude it. Automation makes this affordable.</li>'
                 '<li><strong>Who does the work.</strong> A junior executive and a senior strategist cost very different amounts. Ask who will touch your account each week.</li></ul>']),
-            ('What a fair ₹35,000 plan should include', [
-                'At this price you should expect, each month: a content calendar built on research, 8 to 10 reels with hooks and captions, 6 to 8 posts or carousels, daily replies on Instagram and WhatsApp, one shoot or edited footage you supply, basic automation for common questions, and a one-page report against a goal you agreed. If a quote at this level offers only posting, keep looking.']),
+            ('What a fair mid-range plan should include', [
+                'At boutique-agency prices you should expect, each month: a content calendar built on research, 8 to 10 reels with hooks and captions, 6 to 8 posts or carousels, daily replies on Instagram and WhatsApp, one shoot or edited footage you supply, basic automation for common questions, and a one-page report against a goal you agreed. If a quote at this level offers only posting, keep looking.']),
             ('How to compare quotes', [
                 '<ol><li>Ask for the deliverables as a list with numbers, not adjectives.</li><li>Ask for the goal they will report on: enquiries, bookings or sales, not followers.</li><li>Ask who replies to customers and how fast.</li><li>Ask what happens to the files and accounts if you leave. You should own everything.</li><li>Check the contract length. Month-to-month or a three-month start is normal; twelve-month lock-ins are a warning sign.</li></ol>']),
             ('When cheap is expensive', [
                 'A ₹10,000 package that posts generic graphics and never replies to a DM costs more than it saves: your page looks inactive, enquiries go unanswered, and you still have no idea whether marketing works. The right question is not "what is the cheapest" but "what is the cheapest plan that will produce enquiries I can count".']),
             ('How Nxtlvl Social prices it', [
-                'We run marketing on monthly plans from ₹35,000, with a written scope, no long contract, and AI doing the research, drafting and repetitive replies so a senior person spends their time on strategy and the final check. Every quote follows a free 20-minute call, so the plan fits the business rather than a template. <a href="/contact?need=marketing">Ask for a quote</a> if you want a real number for your brand.']),
+                'We run marketing on affordable monthly plans priced below boutique agencies for the same scope, with a written quote, no long contract, and AI doing the research, drafting and repetitive replies so a senior person spends their time on strategy and the final check. Every quote follows a free 20-minute call, so the plan fits the business rather than a template. <a href="/contact?need=marketing">Ask for a quote</a> if you want a real number for your brand.']),
         ],
         faqs=[
             ('Is ad spend included in social media management fees?', ['Almost never. Management fees pay for strategy, content and reporting. Ad spend is paid by you directly to Meta or Google, and the agency charges a management fee on top.']),
@@ -275,7 +275,7 @@ GUIDES = [
                 '<li><strong>Original numbers and examples.</strong> Case studies and your own data get quoted; adjectives do not.</li>'
                 '<li><strong>Fast, crawlable pages.</strong> No content hidden behind scripts, no walls, no broken links.</li></ol>']),
             ('India-specific: answer in the terms buyers use', [
-                'Indian buyers ask AI assistants with prices in rupees, cities and neighbourhoods, and platform names such as WhatsApp, JustDial and IndiaMART. Pages that mention "Gurugram", "₹35,000 a month" and "WhatsApp Business API" get matched; pages written for a global audience do not. Write for the specific question an Indian owner would type.']),
+                'Indian buyers ask AI assistants with prices in rupees, cities and neighbourhoods, and platform names such as WhatsApp, JustDial and IndiaMART. Pages that mention "Gurugram", rupee budgets and "WhatsApp Business API" get matched; pages written for a global audience do not. Write for the specific question an Indian owner would type.']),
             ('A 90-day plan', [
                 '<ol><li><strong>Days 1 to 15:</strong> fix the one-sentence description everywhere, complete the Google Business Profile, add FAQ and Organization markup, publish llms.txt.</li><li><strong>Days 16 to 45:</strong> publish four guides that answer the questions your buyers ask, each with a direct answer in the first paragraph. Ask ten clients for Google reviews.</li><li><strong>Days 46 to 75:</strong> get listed in three directories, answer five relevant questions on Reddit or Quora with real help, publish one case study with numbers.</li><li><strong>Days 76 to 90:</strong> ask each assistant your ten buyer questions and record whether you are named and what it says. Fix whatever it gets wrong at the source.</li></ol>']),
             ('How to measure it', [

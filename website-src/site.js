@@ -322,7 +322,7 @@
   }
 
   // the workspace panel tilts flat as it scrolls in; the mascot drifts slower than the page
-  var con = document.querySelector('.hero-in .console'), stage = document.querySelector('[data-stage]');
+  var settle = [].slice.call(document.querySelectorAll('.hero-in .console, [data-settle]')), stage = document.querySelector('[data-stage]');
   var ticking = false;
   var frame = function () {
     ticking = false;
@@ -332,10 +332,10 @@
       var n = Math.round(p * spans.length);
       for (var i = 0; i < spans.length; i++) spans[i].classList.toggle('on', i < n);
     }
-    if (con && !reduce && window.innerWidth > 700) {
-      var rc = con.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh - rc.top) / (vh * 0.75)));
-      con.style.transform = 'perspective(1800px) rotateX(' + ((1 - q) * 8).toFixed(2) + 'deg) scale(' + (0.97 + 0.03 * q).toFixed(3) + ')';
-    }
+    if (!reduce && window.innerWidth > 700) settle.forEach(function (el) {
+      var rc = el.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh - rc.top) / (vh * 0.75)));
+      el.style.transform = 'perspective(1800px) rotateX(' + ((1 - q) * 8).toFixed(2) + 'deg) scale(' + (0.97 + 0.03 * q).toFixed(3) + ')';
+    });
     if (stage && !reduce && y < vh * 1.2) stage.style.setProperty('--sy', (y * -0.06).toFixed(1) + 'px');
   };
   var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
@@ -462,6 +462,7 @@
   var step = function () {
     cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
     stage.style.setProperty('--ry', cx.toFixed(2) + 'px'); stage.style.setProperty('--rx', cy.toFixed(2) + 'px');
+    stage.style.setProperty('--ay', (cx * 0.7).toFixed(2) + 'deg'); stage.style.setProperty('--ax', (-cy * 0.7).toFixed(2) + 'deg');
     if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) raf = requestAnimationFrame(step); else raf = null;
   };
   var kick = function () { if (!raf) raf = requestAnimationFrame(step); };
@@ -470,4 +471,20 @@
     tx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 10; ty = ((e.clientY - (r.top + r.height / 2)) / r.height) * 10; kick();
   }, { passive: true });
   document.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+})();
+
+
+// ---------- photo cards tilt a little toward the pointer ----------
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (reduce || !fine) return;
+  document.querySelectorAll('.ind, .guide, .sys-item').forEach(function (c) {
+    c.classList.add('tilt3d');
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.setProperty('--ty', (x * 6).toFixed(2) + 'deg'); c.style.setProperty('--tx', (-y * 6).toFixed(2) + 'deg');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); });
+  });
 })();
