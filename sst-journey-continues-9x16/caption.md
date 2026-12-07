@@ -92,7 +92,7 @@ The link is a placeholder until SST confirms which page the DM should send; noth
 
 ## Deliverables
 
-- Subtitled master: sst_journey-continues_reels_9x16_v1_final.mp4 (1080x1920, H.264, 30 fps, -14 LUFS), after approval.
+- Subtitled master: sst_journey-continues_reels_9x16_v2_final.mp4 (1080x1920, H.264, 30 fps, -14 LUFS), after approval.
 - Thumbnail: THE JOURNEY IS TESTED.
 
 Notes:

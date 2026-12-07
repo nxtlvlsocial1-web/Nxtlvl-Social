@@ -1,5 +1,5 @@
 {
- "duration": 57.38,
+ "duration": 57.68,
  "takes": [
   {
    "line": "g1",
@@ -128,6 +128,38 @@
    "errors": 0,
    "pitch_spread_hz": 59,
    "dynamics": 0.586
+  },
+  {
+   "line": "g4b",
+   "take": 0,
+   "heard": "It needs to stop for the greater good.",
+   "errors": 0,
+   "pitch_spread_hz": 66,
+   "dynamics": 0.577
+  },
+  {
+   "line": "g4b",
+   "take": 1,
+   "heard": "It needs to stop for the greater good.",
+   "errors": 0,
+   "pitch_spread_hz": 53,
+   "dynamics": 0.553
+  },
+  {
+   "line": "g4b",
+   "take": 2,
+   "heard": "It needs to stop for the greater good.",
+   "errors": 0,
+   "pitch_spread_hz": 62,
+   "dynamics": 0.509
+  },
+  {
+   "line": "g4b",
+   "take": 3,
+   "heard": "It needs to stop for the greater good.",
+   "errors": 0,
+   "pitch_spread_hz": 59,
+   "dynamics": 0.544
   },
   {
    "line": "g5",

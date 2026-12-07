@@ -151,9 +151,9 @@ for lid in sorted(LW):
         split(c[:best[1]]); split(c[best[1]:])
     for c in clauses:
         split(c)
-    k = 0                                              # then a fragment under 16 characters joins its neighbour
+    k = 0                                              # then a fragment under 18 characters joins its neighbour
     while k + 1 < len(cs):
-        if L(cs[k]) < 16 and L(cs[k] + cs[k + 1]) <= 52:
+        if L(cs[k]) < 18 and L(cs[k] + cs[k + 1]) <= 52:
             cs[k:k + 2] = [cs[k] + cs[k + 1]]
         else:
             k += 1
