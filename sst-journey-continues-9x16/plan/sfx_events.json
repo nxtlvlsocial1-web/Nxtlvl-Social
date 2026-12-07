@@ -1,0 +1,54 @@
+[
+{
+"type": "swish",
+"t": 7.35
+},
+{
+"type": "revbass",
+"t": 14.4
+},
+{
+"type": "swish",
+"t": 15.25
+},
+{
+"type": "scan_tick",
+"t": 16.2
+},
+{
+"type": "scan_tick",
+"t": 19.15
+},
+{
+"type": "scan_tick",
+"t": 21.38
+},
+{
+"type": "scan_tick",
+"t": 22.12
+},
+{
+"type": "scan_tick",
+"t": 24.34
+},
+{
+"type": "scan_tick",
+"t": 26.96
+},
+{
+"type": "swish",
+"t": 31.57
+},
+{
+"type": "swish",
+"t": 41.25
+},
+{
+"type": "riser_low",
+"t": 49.2
+},
+{
+"type": "impact_low",
+"t": 51.1
+}
+]

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>SST The Journey Continues 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: Mont; font-weight: 100 900; src: url("assets/fonts/montserrat.ttf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #030407; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #030407; font-family: Mont; color: #ffffff; }
+.shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; transform-origin: 50% 45%; }
+#dark { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(90% 70% at 50% 45%, rgba(4,8,22,.35), rgba(2,4,10,.72)); }
+#dawn { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(80% 55% at 70% 20%, rgba(170,195,255,.20), rgba(90,120,220,.06) 55%, rgba(0,0,0,0) 80%); }
+#net { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; }
+#net .nl { stroke: #3a66ff; stroke-width: 2; opacity: .8; } #net .nn { fill: #8fb0ff; opacity: 0; }
+#scan { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: repeating-linear-gradient(0deg, rgba(120,160,255,.10) 0 2px, rgba(0,0,0,0) 2px 6px), linear-gradient(90deg, rgba(58,102,255,.12), rgba(0,0,0,0) 40%, rgba(58,102,255,.10)); }
+#shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(3,5,12,.80) 0%, rgba(3,5,12,.18) 32%, rgba(3,5,12,0) 50%, rgba(3,5,12,.22) 66%, rgba(3,5,12,.84) 100%); }
+.hd { position: absolute; left: 70px; right: 70px; top: 300px; opacity: 0; }
+.ln { overflow: hidden; padding: 4px 0; } .ln span { display: inline-block; font-weight: 800; letter-spacing: .02em; line-height: 1.08; }
+.ln.a span { font-size: 60px; } .ln.b span { font-size: 60px; color: #dfe6ff; }
+.hd.attr .ln.b span { font-size: 36px; font-weight: 700; letter-spacing: .06em; color: #c9d5ff; margin-top: 10px; }
+.bar { display: block; width: 150px; height: 6px; margin-top: 20px; background: #3a66ff; transform-origin: 0 50%; }
+em { font-style: normal; padding: 0 8px; background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 100%;
+  background-image: linear-gradient(#3a66ff, #3a66ff); color: #ffffff; }
+.sub { position: absolute; z-index: 6; left: 80px; right: 80px; top: 1400px; text-align: center; opacity: 0; }
+.sub span { display: inline-block; font-weight: 700; font-size: 44px; line-height: 1.3; padding: 10px 22px; border-radius: 12px; background: rgba(3,6,16,.62); }
+#card { position: absolute; inset: 0; z-index: 5; background: radial-gradient(70% 45% at 50% 45%, #0d1838, #050a1a 78%); opacity: 0; overflow: hidden; }
+#sweep { position: absolute; top: -200px; left: 0; width: 700px; height: 2400px; transform: rotate(18deg);
+  background: linear-gradient(90deg, rgba(58,102,255,0), rgba(90,130,255,.22) 50%, rgba(58,102,255,0)); }
+#logo { position: absolute; left: 140px; right: 140px; top: 650px; padding: 32px; border-radius: 24px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.5); opacity: 0; }
+#logo img { display: block; width: 100%; }
+#nm, #tag { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 800; letter-spacing: .06em; }
+#nm { top: 1130px; font-size: 46px; } #tag { top: 1205px; font-size: 40px; color: #b9c8ff; letter-spacing: .08em; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.36" data-fps="30" data-width="1080" data-height="1920">
+      <video class="shot" id="s00" src="assets/video/s00.mp4" data-start="0.000" data-duration="3.820" data-media-start="0" data-track-index="1" muted playsinline></video><video class="shot" id="s01" src="assets/video/s01.mp4" data-start="3.320" data-duration="2.400" data-media-start="0" data-track-index="2" muted playsinline></video><video class="shot" id="s02" src="assets/video/s02.mp4" data-start="5.220" data-duration="2.480" data-media-start="0" data-track-index="3" muted playsinline></video><video class="shot" id="s03" src="assets/video/s03.mp4" data-start="7.200" data-duration="1.910" data-media-start="0" data-track-index="4" muted playsinline></video><video class="shot" id="s04" src="assets/video/s04.mp4" data-start="8.610" data-duration="2.040" data-media-start="0" data-track-index="5" muted playsinline></video><video class="shot" id="s05" src="assets/video/s05.mp4" data-start="10.150" data-duration="2.410" data-media-start="0" data-track-index="6" muted playsinline></video><video class="shot" id="s06" src="assets/video/s06.mp4" data-start="12.060" data-duration="3.140" data-media-start="0" data-track-index="7" muted playsinline></video><video class="shot" id="s07" src="assets/video/s07.mp4" data-start="14.700" data-duration="5.000" data-media-start="0" data-track-index="8" muted playsinline></video><video class="shot" id="s08" src="assets/video/s08.mp4" data-start="19.200" data-duration="3.320" data-media-start="0" data-track-index="9" muted playsinline></video><video class="shot" id="s09" src="assets/video/s09.mp4" data-start="22.020" data-duration="1.180" data-media-start="0" data-track-index="10" muted playsinline></video><video class="shot" id="s10" src="assets/video/s10.mp4" data-start="22.700" data-duration="1.500" data-media-start="0" data-track-index="11" muted playsinline></video><video class="shot" id="s11" src="assets/video/s11.mp4" data-start="23.700" data-duration="5.900" data-media-start="0" data-track-index="12" muted playsinline></video><video class="shot" id="s12" src="assets/video/s12.mp4" data-start="29.100" data-duration="2.380" data-media-start="0" data-track-index="13" muted playsinline></video><video class="shot" id="s13" src="assets/video/s13.mp4" data-start="30.980" data-duration="2.150" data-media-start="0" data-track-index="14" muted playsinline></video><video class="shot" id="s14" src="assets/video/s14.mp4" data-start="32.630" data-duration="4.920" data-media-start="0" data-track-index="15" muted playsinline></video><video class="shot" id="s15" src="assets/video/s15.mp4" data-start="37.050" data-duration="4.350" data-media-start="0" data-track-index="16" muted playsinline></video><video class="shot" id="s16" src="assets/video/s16.mp4" data-start="40.900" data-duration="3.100" data-media-start="0" data-track-index="17" muted playsinline></video><video class="shot" id="s17" src="assets/video/s17.mp4" data-start="43.500" data-duration="2.640" data-media-start="0" data-track-index="18" muted playsinline></video><video class="shot" id="s18" src="assets/video/s18.mp4" data-start="45.640" data-duration="2.200" data-media-start="0" data-track-index="19" muted playsinline></video><video class="shot" id="s19" src="assets/video/s19.mp4" data-start="47.340" data-duration="2.200" data-media-start="0" data-track-index="20" muted playsinline></video><video class="shot" id="s20" src="assets/video/s20.mp4" data-start="49.040" data-duration="2.060" data-media-start="0" data-track-index="21" muted playsinline></video>
+      <div id="shade"></div>
+      <div id="dark"></div><div id="dawn"></div>
+<svg id="net" viewBox="0 0 1080 1920"><line class="nl" x1="140" y1="980" x2="420" y2="860"/><line class="nl" x1="420" y1="860" x2="610" y2="1040"/><line class="nl" x1="610" y1="1040" x2="900" y2="930"/><line class="nl" x1="420" y1="860" x2="520" y2="620"/><line class="nl" x1="520" y1="620" x2="830" y2="700"/><line class="nl" x1="830" y1="700" x2="900" y2="930"/><line class="nl" x1="140" y1="980" x2="300" y2="1210"/><line class="nl" x1="300" y1="1210" x2="610" y2="1040"/><line class="nl" x1="610" y1="1040" x2="760" y2="1260"/><line class="nl" x1="520" y1="620" x2="260" y2="560"/><circle class="nn" cx="140" cy="980" r="6"/><circle class="nn" cx="260" cy="560" r="6"/><circle class="nn" cx="300" cy="1210" r="6"/><circle class="nn" cx="420" cy="860" r="6"/><circle class="nn" cx="520" cy="620" r="6"/><circle class="nn" cx="610" cy="1040" r="6"/><circle class="nn" cx="760" cy="1260" r="6"/><circle class="nn" cx="830" cy="700" r="6"/><circle class="nn" cx="900" cy="930" r="6"/></svg>
+<div id="scan"></div>
+<div class="hd" id="hd0"><div class="ln a"><span>EVERY VISION</span></div><div class="ln b"><span>HAS A JOURNEY.</span></div><i class="bar"></i></div>
+<div class="hd" id="hd1"><div class="ln a"><span>YEARS OF WORK.</span></div><div class="ln b"><span>A VISION WITH <em>PURPOSE</em>.</span></div><i class="bar"></i></div>
+<div class="hd attr" id="hd2"><div class="ln a"><span>CHALLENGES BEHIND THE SCENES.</span></div><div class="ln b"><span>ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT</span></div><i class="bar"></i></div>
+<div class="hd" id="hd3"><div class="ln a"><span>THE JOURNEY IS TESTED.</span></div><div class="ln b"><span>THE VISION <em>REMAINS</em>.</span></div><i class="bar"></i></div>
+<div class="hd" id="hd4"><div class="ln a"><span>THE WORK CONTINUES.</span></div><div class="ln b"><span>THE VISION <em>MOVES FORWARD</em>.</span></div><i class="bar"></i></div>
+<div class="sub" id="sb0"><span>Some journeys are about more than progress.</span></div>
+<div class="sub" id="sb1"><span>They are about what happens behind the scenes.</span></div>
+<div class="sub" id="sb2"><span>Years of work.</span></div>
+<div class="sub" id="sb3"><span>Ideas built with purpose.</span></div>
+<div class="sub" id="sb4"><span>A vision that deserves to move forward.</span></div>
+<div class="sub" id="sb5"><span>But sometimes,</span></div>
+<div class="sub" id="sb6"><span>the journey faces challenges no one sees.</span></div>
+<div class="sub" id="sb7"><span>A published account describes alleged hacking,</span></div>
+<div class="sub" id="sb8"><span>tracking, harassment and attempts to disrupt the</span></div>
+<div class="sub" id="sb9"><span>progress of Sports Science Technology.</span></div>
+<div class="sub" id="sb10"><span>When the work is challenged…</span></div>
+<div class="sub" id="sb11"><span>when the journey is tested…</span></div>
+<div class="sub" id="sb12"><span>the question is not just how far you have come.</span></div>
+<div class="sub" id="sb13"><span>It is whether you continue.</span></div>
+<div class="sub" id="sb14"><span>Because progress is not defined by</span></div>
+<div class="sub" id="sb15"><span>the obstacles placed in its path.</span></div>
+<div class="sub" id="sb16"><span>It is defined by the determination to keep moving.</span></div>
+<div class="sub" id="sb17"><span>The work continues.</span></div>
+<div class="sub" id="sb18"><span>The vision moves forward.</span></div>
+<div class="sub" id="sb19"><span>Sports Science Technology.</span></div>
+<div id="card"><i id="sweep"></i><div id="logo"><img src="assets/img/sst_logo.jpg" alt="Sports Science Technology"></div><div id="nm">SPORTS SCIENCE TECHNOLOGY</div><div id="tag">THE JOURNEY CONTINUES.</div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({paused: true});
+      tl.fromTo("#s00", {opacity: .55}, {...{opacity: 1}, duration: 1.2, ease: "power1.inOut", immediateRender: false}, 0.000);
+      tl.fromTo("#s00", {scale: 1.0}, {scale: 1.07, duration: 3.82, ease: "none", immediateRender: false}, 0.000);
+      tl.fromTo("#s01", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 3.320);
+      tl.fromTo("#s01", {scale: 1.0}, {scale: 1.07, duration: 2.40, ease: "none", immediateRender: false}, 3.320);
+      tl.fromTo("#s02", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 5.220);
+      tl.fromTo("#s02", {scale: 1.0}, {scale: 1.07, duration: 2.48, ease: "none", immediateRender: false}, 5.220);
+      tl.fromTo("#s03", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 7.200);
+      tl.fromTo("#s03", {scale: 1.0}, {scale: 1.07, duration: 1.91, ease: "none", immediateRender: false}, 7.200);
+      tl.fromTo("#s04", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 8.610);
+      tl.fromTo("#s04", {scale: 1.0}, {scale: 1.07, duration: 2.04, ease: "none", immediateRender: false}, 8.610);
+      tl.fromTo("#s05", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 10.150);
+      tl.fromTo("#s05", {scale: 1.0}, {scale: 1.07, duration: 2.41, ease: "none", immediateRender: false}, 10.150);
+      tl.fromTo("#s06", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 12.060);
+      tl.fromTo("#s06", {scale: 1.0}, {scale: 1.07, duration: 3.14, ease: "none", immediateRender: false}, 12.060);
+      tl.fromTo("#s07", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 14.700);
+      tl.fromTo("#s07", {scale: 1.0}, {scale: 1.07, duration: 5.00, ease: "none", immediateRender: false}, 14.700);
+      tl.fromTo("#s08", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 19.200);
+      tl.fromTo("#s08", {scale: 1.0}, {scale: 1.07, duration: 3.32, ease: "none", immediateRender: false}, 19.200);
+      tl.fromTo("#s09", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 22.020);
+      tl.fromTo("#s09", {scale: 1.0}, {scale: 1.07, duration: 1.18, ease: "none", immediateRender: false}, 22.020);
+      tl.fromTo("#s10", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 22.700);
+      tl.fromTo("#s10", {scale: 1.0}, {scale: 1.07, duration: 1.50, ease: "none", immediateRender: false}, 22.700);
+      tl.fromTo("#s11", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 23.700);
+      tl.fromTo("#s11", {scale: 1.0}, {scale: 1.07, duration: 5.90, ease: "none", immediateRender: false}, 23.700);
+      tl.fromTo("#s12", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 29.100);
+      tl.fromTo("#s12", {scale: 1.0}, {scale: 1.07, duration: 2.38, ease: "none", immediateRender: false}, 29.100);
+      tl.fromTo("#s13", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 30.980);
+      tl.fromTo("#s13", {scale: 1.0}, {scale: 1.07, duration: 2.15, ease: "none", immediateRender: false}, 30.980);
+      tl.fromTo("#s14", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 32.630);
+      tl.fromTo("#s14", {scale: 1.0}, {scale: 1.07, duration: 4.92, ease: "none", immediateRender: false}, 32.630);
+      tl.fromTo("#s15", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 37.050);
+      tl.fromTo("#s15", {scale: 1.0}, {scale: 1.07, duration: 4.35, ease: "none", immediateRender: false}, 37.050);
+      tl.fromTo("#s16", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 40.900);
+      tl.fromTo("#s16", {scale: 1.0}, {scale: 1.07, duration: 3.10, ease: "none", immediateRender: false}, 40.900);
+      tl.fromTo("#s17", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 43.500);
+      tl.fromTo("#s17", {scale: 1.0}, {scale: 1.07, duration: 2.64, ease: "none", immediateRender: false}, 43.500);
+      tl.fromTo("#s18", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 45.640);
+      tl.fromTo("#s18", {scale: 1.0}, {scale: 1.07, duration: 2.20, ease: "none", immediateRender: false}, 45.640);
+      tl.fromTo("#s19", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 47.340);
+      tl.fromTo("#s19", {scale: 1.0}, {scale: 1.07, duration: 2.20, ease: "none", immediateRender: false}, 47.340);
+      tl.fromTo("#s20", {opacity: 0}, {...{opacity: 1}, duration: 0.45, ease: "power1.inOut", immediateRender: false}, 49.040);
+      tl.fromTo("#s20", {scale: 1.0}, {scale: 1.07, duration: 2.06, ease: "none", immediateRender: false}, 49.040);
+      tl.fromTo("#dark", {opacity: 0}, {...{opacity: 1}, duration: 1.6, ease: "power1.inOut", immediateRender: false}, 14.700);
+      tl.to("#dark", {...{opacity: 0}, duration: 3.2, ease: "power1.inOut"}, 37.600);
+      tl.fromTo("#dawn", {opacity: 0}, {...{opacity: 1}, duration: 6.0, ease: "power1.inOut", immediateRender: false}, 40.900);
+      tl.to("#dawn", {...{opacity: 0}, duration: 0.5, ease: "power1.in"}, 49.800);
+      tl.fromTo("#net .nl", {strokeDasharray: 420, strokeDashoffset: 420}, {strokeDashoffset: 0, duration: 2.4, stagger: .22, ease: "power1.inOut", immediateRender: false}, 15.900);
+      tl.fromTo("#net .nn", {opacity: 0}, {...{opacity: 1}, duration: 0.5, ease: "power1.out", immediateRender: false}, 16.300);
+      tl.fromTo("#net", {opacity: 0}, {...{opacity: .55}, duration: 0.8, ease: "power1.out", immediateRender: false}, 15.800);
+      tl.to("#net", {...{opacity: 0}, duration: 0.8, ease: "power1.in"}, 28.700);
+      tl.fromTo("#scan", {opacity: 0}, {...{opacity: .55}, duration: 0.05, ease: "none", immediateRender: false}, 16.200);
+      tl.to("#scan", {...{opacity: 0}, duration: 0.1, ease: "none"}, 16.320);
+      tl.fromTo("#scan", {opacity: 0}, {...{opacity: .55}, duration: 0.05, ease: "none", immediateRender: false}, 19.150);
+      tl.to("#scan", {...{opacity: 0}, duration: 0.1, ease: "none"}, 19.270);
+      tl.fromTo("#scan", {opacity: 0}, {...{opacity: .55}, duration: 0.05, ease: "none", immediateRender: false}, 21.380);
+      tl.to("#scan", {...{opacity: 0}, duration: 0.1, ease: "none"}, 21.500);
+      tl.fromTo("#scan", {opacity: 0}, {...{opacity: .55}, duration: 0.05, ease: "none", immediateRender: false}, 22.120);
+      tl.to("#scan", {...{opacity: 0}, duration: 0.1, ease: "none"}, 22.240);
+      tl.fromTo("#scan", {opacity: 0}, {...{opacity: .55}, duration: 0.05, ease: "none", immediateRender: false}, 24.340);
+      tl.to("#scan", {...{opacity: 0}, duration: 0.1, ease: "none"}, 24.460);
+      tl.fromTo("#scan", {opacity: 0}, {...{opacity: .55}, duration: 0.05, ease: "none", immediateRender: false}, 26.960);
+      tl.to("#scan", {...{opacity: 0}, duration: 0.1, ease: "none"}, 27.080);
+      tl.to(".shot", {x: 14, duration: .04, ease: "none"}, 19.150); tl.to(".shot", {x: -8, duration: .04, ease: "none"}, 19.190); tl.to(".shot", {x: 0, duration: .05, ease: "none"}, 19.230);
+      tl.to(".shot", {x: 14, duration: .04, ease: "none"}, 21.380); tl.to(".shot", {x: -8, duration: .04, ease: "none"}, 21.420); tl.to(".shot", {x: 0, duration: .05, ease: "none"}, 21.460);
+      tl.to(".shot", {x: 14, duration: .04, ease: "none"}, 22.120); tl.to(".shot", {x: -8, duration: .04, ease: "none"}, 22.160); tl.to(".shot", {x: 0, duration: .05, ease: "none"}, 22.200);
+      tl.to(".shot", {x: 14, duration: .04, ease: "none"}, 24.340); tl.to(".shot", {x: -8, duration: .04, ease: "none"}, 24.380); tl.to(".shot", {x: 0, duration: .05, ease: "none"}, 24.420);
+      tl.set("#hd0 .b span", {yPercent: 110}, 0);
+      tl.set("#hd0", {opacity: 1}, 0.000);
+      tl.set("#hd0 .a span", {yPercent: 0}, 0); tl.set("#hd0 .bar", {scaleX: 1}, 0);
+      tl.fromTo("#hd0 .b span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 1.150);
+      tl.to("#hd0", {...{opacity: 0, y: -10}, duration: 0.4, ease: "power2.in"}, 6.950);
+      tl.set("#hd1 .a span, #hd1 .b span", {yPercent: 110}, 0); tl.set("#hd1 .bar", {scaleX: 0}, 0);
+      tl.set("#hd1", {opacity: 1}, 7.400);
+      tl.fromTo("#hd1 .a span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 7.400);
+      tl.fromTo("#hd1 .b span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 10.350);
+      tl.fromTo("#hd1 .bar", {scaleX: 0}, {...{scaleX: 1}, duration: 0.8, ease: "power3.inOut", immediateRender: false}, 7.550);
+      tl.to("#hd1", {...{opacity: 0, y: -10}, duration: 0.4, ease: "power2.in"}, 14.850);
+      tl.set("#hd2 .a span, #hd2 .b span", {yPercent: 110}, 0); tl.set("#hd2 .bar", {scaleX: 0}, 0);
+      tl.set("#hd2", {opacity: 1}, 15.300);
+      tl.fromTo("#hd2 .a span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 15.300);
+      tl.fromTo("#hd2 .b span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 19.350);
+      tl.fromTo("#hd2 .bar", {scaleX: 0}, {...{scaleX: 1}, duration: 0.8, ease: "power3.inOut", immediateRender: false}, 15.450);
+      tl.to("#hd2", {...{opacity: 0, y: -10}, duration: 0.4, ease: "power2.in"}, 28.850);
+      tl.set("#hd3 .a span, #hd3 .b span", {yPercent: 110}, 0); tl.set("#hd3 .bar", {scaleX: 0}, 0);
+      tl.set("#hd3", {opacity: 1}, 31.620);
+      tl.fromTo("#hd3 .a span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 31.620);
+      tl.fromTo("#hd3 .b span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 37.150);
+      tl.fromTo("#hd3 .bar", {scaleX: 0}, {...{scaleX: 1}, duration: 0.8, ease: "power3.inOut", immediateRender: false}, 31.770);
+      tl.to("#hd3", {...{opacity: 0, y: -10}, duration: 0.4, ease: "power2.in"}, 40.850);
+      tl.set("#hd4 .a span, #hd4 .b span", {yPercent: 110}, 0); tl.set("#hd4 .bar", {scaleX: 0}, 0);
+      tl.set("#hd4", {opacity: 1}, 41.300);
+      tl.fromTo("#hd4 .a span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 41.300);
+      tl.fromTo("#hd4 .b span", {yPercent: 110}, {...{yPercent: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 45.690);
+      tl.fromTo("#hd4 .bar", {scaleX: 0}, {...{scaleX: 1}, duration: 0.8, ease: "power3.inOut", immediateRender: false}, 41.450);
+      tl.to("#hd4", {...{opacity: 0, y: -10}, duration: 0.4, ease: "power2.in"}, 49.750);
+      tl.fromTo("#hd1 em", {backgroundSize: '0% 100%'}, {...{backgroundSize: '100% 100%'}, duration: 0.6, ease: "power2.out", immediateRender: false}, 10.750);
+      tl.fromTo("#hd3 em", {backgroundSize: '0% 100%'}, {...{backgroundSize: '100% 100%'}, duration: 0.6, ease: "power2.out", immediateRender: false}, 37.550);
+      tl.fromTo("#hd4 em", {backgroundSize: '0% 100%'}, {...{backgroundSize: '100% 100%'}, duration: 0.6, ease: "power2.out", immediateRender: false}, 46.090);
+      tl.fromTo("#sb0", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 0.550);
+      tl.to("#sb0", {...{opacity: 0}, duration: 0.12, ease: "none"}, 3.380);
+      tl.fromTo("#sb1", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 3.470);
+      tl.to("#sb1", {...{opacity: 0}, duration: 0.12, ease: "none"}, 6.210);
+      tl.fromTo("#sb2", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 7.350);
+      tl.to("#sb2", {...{opacity: 0}, duration: 0.12, ease: "none"}, 8.620);
+      tl.fromTo("#sb3", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 8.710);
+      tl.to("#sb3", {...{opacity: 0}, duration: 0.12, ease: "none"}, 10.160);
+      tl.fromTo("#sb4", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 10.250);
+      tl.to("#sb4", {...{opacity: 0}, duration: 0.12, ease: "none"}, 12.550);
+      tl.fromTo("#sb5", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 15.250);
+      tl.to("#sb5", {...{opacity: 0}, duration: 0.12, ease: "none"}, 16.340);
+      tl.fromTo("#sb6", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 16.430);
+      tl.to("#sb6", {...{opacity: 0}, duration: 0.12, ease: "none"}, 19.010);
+      tl.fromTo("#sb7", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 19.350);
+      tl.to("#sb7", {...{opacity: 0}, duration: 0.12, ease: "none"}, 21.980);
+      tl.fromTo("#sb8", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 22.070);
+      tl.to("#sb8", {...{opacity: 0}, duration: 0.12, ease: "none"}, 24.760);
+      tl.fromTo("#sb9", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 24.850);
+      tl.to("#sb9", {...{opacity: 0}, duration: 0.12, ease: "none"}, 27.210);
+      tl.fromTo("#sb10", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 29.250);
+      tl.to("#sb10", {...{opacity: 0}, duration: 0.12, ease: "none"}, 30.940);
+      tl.fromTo("#sb11", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 31.030);
+      tl.to("#sb11", {...{opacity: 0}, duration: 0.12, ease: "none"}, 32.500);
+      tl.fromTo("#sb12", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 32.590);
+      tl.to("#sb12", {...{opacity: 0}, duration: 0.12, ease: "none"}, 35.270);
+      tl.fromTo("#sb13", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 37.150);
+      tl.to("#sb13", {...{opacity: 0}, duration: 0.12, ease: "none"}, 39.070);
+      tl.fromTo("#sb14", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 41.250);
+      tl.to("#sb14", {...{opacity: 0}, duration: 0.12, ease: "none"}, 43.620);
+      tl.fromTo("#sb15", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 43.710);
+      tl.to("#sb15", {...{opacity: 0}, duration: 0.12, ease: "none"}, 45.600);
+      tl.fromTo("#sb16", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 45.690);
+      tl.to("#sb16", {...{opacity: 0}, duration: 0.12, ease: "none"}, 49.230);
+      tl.fromTo("#sb17", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 50.550);
+      tl.to("#sb17", {...{opacity: 0}, duration: 0.12, ease: "none"}, 51.940);
+      tl.fromTo("#sb18", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 52.030);
+      tl.to("#sb18", {...{opacity: 0}, duration: 0.12, ease: "none"}, 53.870);
+      tl.fromTo("#sb19", {opacity: 0, y: 8}, {...{opacity: 1, y: 0}, duration: 0.15, ease: "power2.out", immediateRender: false}, 55.150);
+      tl.to("#sb19", {...{opacity: 0}, duration: 0.12, ease: "none"}, 57.410);
+      tl.fromTo("#card", {opacity: 0}, {...{opacity: 1}, duration: 0.9, ease: "power2.inOut", immediateRender: false}, 50.200);
+      tl.fromTo("#sweep", {xPercent: -160}, {...{xPercent: 160}, duration: 2.6, ease: "power2.inOut", immediateRender: false}, 50.400);
+      tl.fromTo("#logo", {opacity: 0, scale: .95}, {...{opacity: 1, scale: 1}, duration: 1.0, ease: "power3.out", immediateRender: false}, 51.100);
+      tl.fromTo("#nm", {opacity: 0, y: 14}, {...{opacity: 1, y: 0}, duration: 0.7, ease: "power3.out", immediateRender: false}, 55.100);
+      tl.fromTo("#tag", {opacity: 0, y: 14}, {...{opacity: 1, y: 0}, duration: 0.8, ease: "power3.out", immediateRender: false}, 57.210);
+      tl.set({}, {}, 59.36);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

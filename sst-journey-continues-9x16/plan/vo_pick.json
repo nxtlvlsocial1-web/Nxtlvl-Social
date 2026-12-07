@@ -1,0 +1,293 @@
+{
+ "duration": 57.38,
+ "takes": [
+  {
+   "line": "g1",
+   "take": 0,
+   "heard": "Some journeys are about more than progress. They are about what happens behind the scenes.",
+   "errors": 0,
+   "pitch_spread_hz": 68,
+   "dynamics": 0.566
+  },
+  {
+   "line": "g1",
+   "take": 1,
+   "heard": "Some journeys are about more than progress. They are about what happens behind the scenes.",
+   "errors": 0,
+   "pitch_spread_hz": 50,
+   "dynamics": 0.576
+  },
+  {
+   "line": "g1",
+   "take": 2,
+   "heard": "Some journeys are about more than progress. They're about what happens behind the scenes.",
+   "errors": 2,
+   "pitch_spread_hz": 53,
+   "dynamics": 0.607
+  },
+  {
+   "line": "g1",
+   "take": 3,
+   "heard": "Some journeys are about more than progress. They are about what happens behind the scenes.",
+   "errors": 0,
+   "pitch_spread_hz": 96,
+   "dynamics": 0.57
+  },
+  {
+   "line": "g2",
+   "take": 0,
+   "heard": "Years of work, ideas built with purpose, a vision that deserves to move forward.",
+   "errors": 0,
+   "pitch_spread_hz": 58,
+   "dynamics": 0.614
+  },
+  {
+   "line": "g2",
+   "take": 1,
+   "heard": "Years of work, ideas built with purpose, a vision that deserves to move forward.",
+   "errors": 0,
+   "pitch_spread_hz": 49,
+   "dynamics": 0.614
+  },
+  {
+   "line": "g2",
+   "take": 2,
+   "heard": "years of work, ideas built with purpose, a vision that deserves to move forward.",
+   "errors": 0,
+   "pitch_spread_hz": 83,
+   "dynamics": 0.572
+  },
+  {
+   "line": "g2",
+   "take": 3,
+   "heard": "Years of work, ideas built with purpose, a vision that deserves to move forward.",
+   "errors": 0,
+   "pitch_spread_hz": 69,
+   "dynamics": 0.575
+  },
+  {
+   "line": "g3",
+   "take": 0,
+   "heard": "But sometimes, the journey faces challenges no one sees.",
+   "errors": 0,
+   "pitch_spread_hz": 88,
+   "dynamics": 0.542
+  },
+  {
+   "line": "g3",
+   "take": 1,
+   "heard": "But sometimes, the journey faces challenges no one sees.",
+   "errors": 0,
+   "pitch_spread_hz": 62,
+   "dynamics": 0.55
+  },
+  {
+   "line": "g3",
+   "take": 2,
+   "heard": "But sometimes, the journey faces challenges no one sees.",
+   "errors": 0,
+   "pitch_spread_hz": 91,
+   "dynamics": 0.562
+  },
+  {
+   "line": "g3",
+   "take": 3,
+   "heard": "But sometimes, the journey faces challenges no one sees.",
+   "errors": 0,
+   "pitch_spread_hz": 82,
+   "dynamics": 0.552
+  },
+  {
+   "line": "g4",
+   "take": 0,
+   "heard": "A published account describes alleged hacking, tracking, harassment, and attempts to disrupt the progress of sports science technology.",
+   "errors": 0,
+   "pitch_spread_hz": 73,
+   "dynamics": 0.585
+  },
+  {
+   "line": "g4",
+   "take": 1,
+   "heard": "A published account describes alleged hacking, tracking, harassment, and attempts to disrupt the progress of sports science technology.",
+   "errors": 0,
+   "pitch_spread_hz": 66,
+   "dynamics": 0.564
+  },
+  {
+   "line": "g4",
+   "take": 2,
+   "heard": "A published account describes alleged hacking, tracking, harassment, and attempts to disrupt the progress of sports science technology.",
+   "errors": 0,
+   "pitch_spread_hz": 85,
+   "dynamics": 0.62
+  },
+  {
+   "line": "g4",
+   "take": 3,
+   "heard": "A published account describes alleged hacking, tracking, harassment, and attempts to disrupt the progress of sports science technology.",
+   "errors": 0,
+   "pitch_spread_hz": 59,
+   "dynamics": 0.586
+  },
+  {
+   "line": "g5",
+   "take": 0,
+   "heard": "When the work is challenged, when the journey is tested, the question is not just how far you have come.",
+   "errors": 0,
+   "pitch_spread_hz": 107,
+   "dynamics": 0.539
+  },
+  {
+   "line": "g5",
+   "take": 1,
+   "heard": "When the work is challenged, when the journey is tested, the question is not just how far you have come.",
+   "errors": 0,
+   "pitch_spread_hz": 118,
+   "dynamics": 0.516
+  },
+  {
+   "line": "g5",
+   "take": 2,
+   "heard": "When the work is challenged, when the journey is tested, the question is not just how far you have come.",
+   "errors": 0,
+   "pitch_spread_hz": 50,
+   "dynamics": 0.511
+  },
+  {
+   "line": "g5",
+   "take": 3,
+   "heard": "When the work is challenged, when the journey is tested, the question is not just how far you have come.",
+   "errors": 0,
+   "pitch_spread_hz": 77,
+   "dynamics": 0.546
+  },
+  {
+   "line": "g6",
+   "take": 0,
+   "heard": "It is whether you continue.",
+   "errors": 0,
+   "pitch_spread_hz": 64,
+   "dynamics": 0.594
+  },
+  {
+   "line": "g6",
+   "take": 1,
+   "heard": "It is whether you continue",
+   "errors": 0,
+   "pitch_spread_hz": 128,
+   "dynamics": 0.588
+  },
+  {
+   "line": "g6",
+   "take": 2,
+   "heard": "It is, whether you continue.",
+   "errors": 0,
+   "pitch_spread_hz": 45,
+   "dynamics": 0.607
+  },
+  {
+   "line": "g6",
+   "take": 3,
+   "heard": "It is whether you continue.",
+   "errors": 0,
+   "pitch_spread_hz": 17,
+   "dynamics": 0.66
+  },
+  {
+   "line": "g7",
+   "take": 0,
+   "heard": "Because progress is not defined by the obstacles placed in its path, it is defined by the determination to keep moving.",
+   "errors": 0,
+   "pitch_spread_hz": 62,
+   "dynamics": 0.562
+  },
+  {
+   "line": "g7",
+   "take": 1,
+   "heard": "Because progress is not defined by the obstacles placed in its path, it is defined by the determination to keep moving.",
+   "errors": 0,
+   "pitch_spread_hz": 66,
+   "dynamics": 0.556
+  },
+  {
+   "line": "g7",
+   "take": 2,
+   "heard": "Because progress is not defined by the obstacles placed in its path, it is defined by the determination to keep moving.",
+   "errors": 0,
+   "pitch_spread_hz": 60,
+   "dynamics": 0.564
+  },
+  {
+   "line": "g7",
+   "take": 3,
+   "heard": "Because progress is not defined by the obstacles placed in its path, it is defined by the determination to keep moving.",
+   "errors": 0,
+   "pitch_spread_hz": 68,
+   "dynamics": 0.607
+  },
+  {
+   "line": "g8",
+   "take": 0,
+   "heard": "The work continues. The vision moves forward.",
+   "errors": 0,
+   "pitch_spread_hz": 58,
+   "dynamics": 0.581
+  },
+  {
+   "line": "g8",
+   "take": 1,
+   "heard": "The work continues. The vision moves forward.",
+   "errors": 0,
+   "pitch_spread_hz": 64,
+   "dynamics": 0.614
+  },
+  {
+   "line": "g8",
+   "take": 2,
+   "heard": "The work continues. The vision moves forward.",
+   "errors": 0,
+   "pitch_spread_hz": 52,
+   "dynamics": 0.528
+  },
+  {
+   "line": "g8",
+   "take": 3,
+   "heard": "The work continues. The vision moves forward.",
+   "errors": 0,
+   "pitch_spread_hz": 87,
+   "dynamics": 0.552
+  },
+  {
+   "line": "g9",
+   "take": 0,
+   "heard": "Sports Science Technology",
+   "errors": 0,
+   "pitch_spread_hz": 72,
+   "dynamics": 0.779
+  },
+  {
+   "line": "g9",
+   "take": 1,
+   "heard": "Sports science technology",
+   "errors": 0,
+   "pitch_spread_hz": 60,
+   "dynamics": 0.734
+  },
+  {
+   "line": "g9",
+   "take": 2,
+   "heard": "Sports science technology",
+   "errors": 0,
+   "pitch_spread_hz": 42,
+   "dynamics": 0.686
+  },
+  {
+   "line": "g9",
+   "take": 3,
+   "heard": "Sports science technology",
+   "errors": 0,
+   "pitch_spread_hz": 64,
+   "dynamics": 0.687
+  }
+ ]
+}

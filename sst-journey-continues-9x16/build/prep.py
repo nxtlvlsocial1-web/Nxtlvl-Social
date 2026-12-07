@@ -39,8 +39,8 @@ PLAN = [("7612013", 1.0, 0.0, "S1 a fountain pen moves over a page in low light"
         ("6734222", 4.0, start["j01"] + 1.7, "S1 a hand and a notebook in cold blue light"),
         ("9617184", 2.0, start["j02"] - .2, "S2 drawing plans at a desk lamp"),
         ("6100411", 3.0, start["j03"] - .15, "S2 pinning notes to a planning board"),
-        ("33222598", 2.0, start["j03"] + 1.3, "S2 sketching an idea beside a laptop"),
-        ("9617513", 3.0, start["j04"] - .15, "S2 studying a large plan, backlit"),
+        ("33222598", 2.0, start["j04"] - .15, "S2 sketching an idea beside a laptop"),
+        ("9617513", 3.0, wt("j04", "forward") + .3, "S2 studying a large plan, backlit"),
         ("10620276", 0.0, S3 - .6, "S3 a face lit blue by a screen, darkness around"),
         ("19532053", 3.0, start["j06"] - .2, "S3 a laptop in a dark room, light through blinds"),
         ("36017452", 0.5, wt("j06", "tracking") - .1, "S3 a phone lights up on a bedside table (screen unreadable)"),
@@ -49,12 +49,12 @@ PLAN = [("7612013", 1.0, 0.0, "S1 a fountain pen moves over a page in low light"
         ("7948198", 4.0, S4 - .2, "S4 a man in profile in the dark, street lights behind"),
         ("32788087", 3.0, wt("j07", "when", 2) - .1, "S4 a silhouette at a desk under a lamp"),
         ("9618046", 0.0, wt("j07", "question") - .15, "S4 head in hand over papers"),
-        ("32156317", 0.0, start["j08"] - .15, "S4 opening a journal: the choice to continue"),
+        ("14470912", 0.0, start["j08"] - .15, "S4 hands open a laptop: the choice to continue"),
         ("6944071", 8.0, S5 - .4, "S5 curtains open, light enters the room"),
         ("35649915", 6.0, S5 + 2.2, "S5 sunrise through a studio window"),
-        ("7236875", 1.0, start["j10"] - .1, "S5 hands open a laptop on a wooden desk"),
-        ("6754817", 1.0, start["j10"] + 2.0, "S5 walking to a lit workstation"),
-        ("10577869", 1.0, start["j10"] + 3.9, "S5 a long corridor toward the light (holds to the end card)")]
+        ("34056836", 0.5, start["j10"] - .1, "S5 morning light across a desk by a window"),
+        ("6754817", 1.0, start["j10"] + 1.6, "S5 walking to a lit workstation"),
+        ("10577869", 1.0, start["j10"] + 3.3, "S5 a long corridor toward the light (holds to the end card)")]
 GRADE = ("eq=contrast=1.08:saturation=.86:gamma=.96,colorbalance=bs=.06:bm=.03:rh=-.02,"
          "curves=master='0/0.03 0.5/0.47 1/0.97',vignette=PI/4.6")
 

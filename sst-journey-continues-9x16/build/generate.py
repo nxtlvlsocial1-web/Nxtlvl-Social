@@ -60,8 +60,8 @@ vids = []
 for k, s in enumerate(E["shots"]):
     vids.append(f'<video class="shot" id="{s["id"]}" src="assets/video/{s["id"]}.mp4" data-start="{s["t"]:.3f}" data-duration="{s["d"]:.3f}" '
                 f'data-media-start="0" data-track-index="{k + 1}" muted playsinline></video>')
-    fade = 1.2 if k == 0 else .45                      # the film fades up from black
-    ft(f"#{s['id']}", s["t"], fade, "{opacity: 0}", "{opacity: 1}", "power1.inOut")
+    # the first shot is already half up on frame 0 (the thumbnail) and lifts out of the dark; the rest dissolve in
+    ft(f"#{s['id']}", s["t"], 1.2 if k == 0 else .45, "{opacity: .55}" if k == 0 else "{opacity: 0}", "{opacity: 1}", "power1.inOut")
     js(f'tl.fromTo("#{s["id"]}", {{scale: 1.0}}, {{scale: 1.07, duration: {s["d"]:.2f}, ease: "none", immediateRender: false}}, {s["t"]:.3f});')
 
 # ------------------------------------------------------------------ light: the grade darkens through the challenge and the test,
@@ -96,7 +96,7 @@ for t in flick[1:5]:                                   # a small jolt on whateve
 sfx("revbass", S3 - .9)
 
 # ------------------------------------------------------------------ headlines: the brief's on-screen text, two beats each
-HEADS = [("EVERY VISION", "HAS A JOURNEY.", 0.5, 1.5, start["j02"]),
+HEADS = [("EVERY VISION", "HAS A JOURNEY.", 0.0, 1.2, start["j02"]),
          ("YEARS OF WORK.", 'A VISION WITH <em>PURPOSE</em>.', start["j02"], wt("j04", "vision"), S3),
          ("CHALLENGES BEHIND THE SCENES.", "ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT", S3, start["j06"], S4),
          ("THE JOURNEY IS TESTED.", 'THE VISION <em>REMAINS</em>.', wt("j07", "tested") - .2, start["j08"], S5),
@@ -104,12 +104,20 @@ HEADS = [("EVERY VISION", "HAS A JOURNEY.", 0.5, 1.5, start["j02"]),
 for k, (a, b, t0, tb, t1) in enumerate(HEADS):
     cls = " attr" if k == 2 else ""
     HTML.append(f'<div class="hd{cls}" id="hd{k}"><div class="ln a"><span>{a}</span></div><div class="ln b"><span>{b}</span></div><i class="bar"></i></div>')
+    if t0:                                             # hidden lines and bar from the start, so nothing shows before its cue
+        js(f'tl.set("#hd{k} .a span, #hd{k} .b span", {{yPercent: 110}}, 0); tl.set("#hd{k} .bar", {{scaleX: 0}}, 0);')
+    else:
+        js(f'tl.set("#hd{k} .b span", {{yPercent: 110}}, 0);')
     js(f'tl.set("#hd{k}", {{opacity: 1}}, {t0:.3f});')
-    ft(f"#hd{k} .a span", t0, .7, "{yPercent: 110}", "{yPercent: 0}", "power3.out")
+    if t0 == 0:                                        # on screen from frame 0 (the thumbnail carries the hook)
+        js(f'tl.set("#hd{k} .a span", {{yPercent: 0}}, 0); tl.set("#hd{k} .bar", {{scaleX: 1}}, 0);')
+    else:
+        ft(f"#hd{k} .a span", t0, .7, "{yPercent: 110}", "{yPercent: 0}", "power3.out")
     ft(f"#hd{k} .b span", tb - .05, .7, "{yPercent: 110}", "{yPercent: 0}", "power3.out")
-    ft(f"#hd{k} .bar", t0 + .15, .8, "{scaleX: 0}", "{scaleX: 1}", "power3.inOut")
+    if t0:
+        ft(f"#hd{k} .bar", t0 + .15, .8, "{scaleX: 0}", "{scaleX: 1}", "power3.inOut")
+        sfx("swish", t0 - .05)
     to(f"#hd{k}", t1 - .45, .4, "{opacity: 0, y: -10}", "power2.in")
-    sfx("swish", t0 - .05)
 for k, t in ((1, wt("j04", "vision") + .35), (3, start["j08"] + .35), (4, start["j10"] + .35)):
     ft(f"#hd{k} em", t, .6, "{backgroundSize: '0% 100%'}", "{backgroundSize: '100% 100%'}", "power2.out")
 
@@ -119,18 +127,38 @@ for lid in sorted(LW):
     ws = LW[lid]
     words = SENT[lid].split()
     words = words if len(words) == len(ws) else [w["w"] for w in ws]
-    chunk, cs = [], []
-    for w, t in zip(words, ws):
-        chunk.append((w, t))
-        if len(" ".join(x for x, _ in chunk)) > 30 or w[-1] in ",?.…":
-            cs.append(chunk); chunk = []
-    if chunk:
-        cs.append(chunk)
+    # clauses at commas and ellipses; short clauses join the next; a clause over 52 characters (more than two lines) splits into balanced halves
+    pairs, clauses, cur = list(zip(words, ws)), [], []
+    for w, t in pairs:
+        cur.append((w, t))
+        if w[-1] in ",?.…":
+            clauses.append(cur); cur = []
+    if cur:
+        clauses.append(cur)
+    L = lambda c: len(" ".join(x for x, _ in c))
+    cs = []
+
+    def split(c):
+        if len(" ".join(x for x, _ in c)) <= 52 or len(c) < 4:
+            cs.append(c); return
+        tot, best = len(" ".join(x for x, _ in c)), None
+        for i in range(2, len(c) - 1):
+            d = abs(len(" ".join(x for x, _ in c[:i])) - tot / 2)
+            best = (d, i) if best is None or d < best[0] else best
+        split(c[:best[1]]); split(c[best[1]:])
+    for c in clauses:
+        split(c)
+    k = 0                                              # then a fragment under 16 characters joins its neighbour
+    while k + 1 < len(cs):
+        if L(cs[k]) < 16 and L(cs[k] + cs[k + 1]) <= 52:
+            cs[k:k + 2] = [cs[k] + cs[k + 1]]
+        else:
+            k += 1
     for c in cs:
         subs.append((" ".join(x for x, _ in c), c[0][1]["t0"], c[-1][1]["t1"]))
 for k, (txt, t0, t1) in enumerate(subs):
     nxt = subs[k + 1][1] if k + 1 < len(subs) else t1 + .6
-    off = min(t1 + .45, nxt - .05)
+    off = min(t1 + .45, nxt - .14)
     HTML.append(f'<div class="sub" id="sb{k}"><span>{txt}</span></div>')
     ft(f"#sb{k}", t0 - .05, .15, "{opacity: 0, y: 8}", "{opacity: 1, y: 0}", "power2.out")
     to(f"#sb{k}", off, .12, "{opacity: 0}", "none")
@@ -169,9 +197,9 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BLAC
 .bar {{ display: block; width: 150px; height: 6px; margin-top: 20px; background: {ROYAL}; transform-origin: 0 50%; }}
 em {{ font-style: normal; padding: 0 8px; background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 100%;
   background-image: linear-gradient({ROYAL}, {ROYAL}); color: {WHITE}; }}
-.sub {{ position: absolute; left: 80px; right: 80px; top: 1400px; text-align: center; opacity: 0; }}
+.sub {{ position: absolute; z-index: 6; left: 80px; right: 80px; top: 1400px; text-align: center; opacity: 0; }}
 .sub span {{ display: inline-block; font-weight: 700; font-size: 44px; line-height: 1.3; padding: 10px 22px; border-radius: 12px; background: rgba(3,6,16,.62); }}
-#card {{ position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 45%, #0d1838, {NAVY} 78%); opacity: 0; overflow: hidden; }}
+#card {{ position: absolute; inset: 0; z-index: 5; background: radial-gradient(70% 45% at 50% 45%, #0d1838, {NAVY} 78%); opacity: 0; overflow: hidden; }}
 #sweep {{ position: absolute; top: -200px; left: 0; width: 700px; height: 2400px; transform: rotate(18deg);
   background: linear-gradient(90deg, rgba(58,102,255,0), rgba(90,130,255,.22) 50%, rgba(58,102,255,0)); }}
 #logo {{ position: absolute; left: 140px; right: 140px; top: 650px; padding: 32px; border-radius: 24px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.5); opacity: 0; }}

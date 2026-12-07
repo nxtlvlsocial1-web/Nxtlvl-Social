@@ -18,7 +18,17 @@ documentary grade), composition build/generate.py (HyperFrames + GSAP), sound bu
 
 ## Script and scenes
 
-TIMINGS_TABLE
+59.4 s. Voice and on-screen text follow the brief; only "far from over" is gone and the closing line is the name.
+
+| Time | Voiceover | On screen / picture |
+|---|---|---|
+| 0.0 | Some journeys are about more than progress. They are about what happens behind the scenes. | EVERY VISION HAS A JOURNEY. (fountain pen in low light, a hand writing a journal, a notebook in blue light) |
+| 7.4 | Years of work. Ideas built with purpose. A vision that deserves to move forward. | YEARS OF WORK. / A VISION WITH PURPOSE. (drawing plans, pinning notes, sketching, studying a plan) |
+| 15.3 | But sometimes, the journey faces challenges no one sees. | CHALLENGES BEHIND THE SCENES. (the grade darkens; a face lit by a screen; faint network lines draw in) |
+| 19.4 | A published account describes alleged hacking, tracking, harassment and attempts to disrupt the progress of Sports Science Technology. | ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT (laptop in the dark, a phone lights up, network of light points, scanline flickers) |
+| 29.3 | When the work is challenged... when the journey is tested... the question is not just how far you have come. It is whether you continue. | THE JOURNEY IS TESTED. / THE VISION REMAINS. (profile in the dark, a silhouette at a desk, head in hand, hands open a laptop) |
+| 41.3 | Because progress is not defined by the obstacles placed in its path. It is defined by the determination to keep moving. | THE WORK CONTINUES. / THE VISION MOVES FORWARD. (curtains open, sunrise, morning light on a desk, walking to a workstation, a corridor toward the light) |
+| 50.2 | The work continues. The vision moves forward. Sports Science Technology. | End card: official logo on white, SPORTS SCIENCE TECHNOLOGY / THE JOURNEY CONTINUES. (held 9 s) |
 
 The allegation is worded exactly as the brief attributes it ("A published account describes alleged ..."), with the
 brief's on-screen attribution ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT, readable. The disruption visuals are
