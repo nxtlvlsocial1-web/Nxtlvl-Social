@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Kokila exam pressure 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Serif"; src: url("assets/fonts/instrument-serif-latin-400-normal.woff2"); }
+@font-face { font-family: "Serif"; font-style: italic; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("assets/fonts/Inter-700.woff2"); }
+@font-face { font-family: "Mono"; font-weight: 500; src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d0c0b; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0d0c0b; }
+.layer { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+#facewrap { position: absolute; inset: 0; transform-origin: 50% 34%; }
+#facewrap video, #hold { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#hold { opacity: 0; }
+#faceL::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,8,6,.78) 0%, rgba(10,8,6,.55) 22%, rgba(10,8,6,0) 40%, rgba(10,8,6,0) 58%, rgba(10,8,6,.5) 100%); }
+#filmL { background: #0d0c0b; }
+#filmbox { position: absolute; left: 0; top: 711px; width: 1080px; height: 498px; overflow: hidden; }
+.filmv { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sub { position: absolute; left: 90px; right: 90px; top: 1253px; text-align: center; opacity: 0; z-index: 9;
+  font: 500 40px/1.3 "Inter"; color: #f4efe8; }
+#credit { position: absolute; left: 0; top: 667px; width: 1080px; text-align: center; opacity: 0; z-index: 9;
+  font: 500 20px/1 "Mono"; letter-spacing: .14em; color: rgba(244,239,232,.6); }
+#hook { position: absolute; left: 70px; right: 70px; top: 300px; z-index: 12; opacity: 0;
+  font: 400 112px/1.0 "Serif"; color: #fff; letter-spacing: -.01em; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 8px 34px rgba(0,0,0,.6); }
+#hook i { color: #ff4d63; }
+.fullv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.paper, #paperbg { position: absolute; inset: 0; background: #f4efe8; opacity: 0; }
+.paper::before, #paperbg::before { content: ""; position: absolute; inset: 0; background: url(assets/img/grain.png); opacity: .22; mix-blend-mode: multiply; }
+.lab { position: absolute; left: 96px; top: 330px; font: 500 22px/1 "Mono"; letter-spacing: .18em; color: #8a8178; }
+.big { position: relative; left: 90px; font: 400 168px/1.02 "Serif"; color: #141414; letter-spacing: -.02em; }
+.rows { position: absolute; left: 0; right: 0; top: 400px; }
+.big i { color: #c8102e; }
+.big.ex { font-size: 150px; width: max-content; }
+.strike { position: absolute; left: -10px; right: -10px; top: 52%; height: 11px; background: #c8102e; transform-origin: 0 50%; border-radius: 6px; }
+#reportL { z-index: 10; }
+#card { position: absolute; left: 110px; top: 470px; width: 860px; padding: 56px 58px 64px; background: #fbf8f2;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45); border-radius: 6px; }
+#card::before { content: ""; position: absolute; inset: 0; background: url(assets/img/grain.png); opacity: .18; mix-blend-mode: multiply; }
+#card .hd { font: 500 24px/1 "Mono"; letter-spacing: .2em; color: #6f675f; border-bottom: 2px solid #141414; padding-bottom: 20px; }
+#card .t { font: 400 76px/1.05 "Serif"; color: #141414; margin: 28px 0 30px; }
+#card .row { display: flex; align-items: center; justify-content: space-between; font: 500 36px/1.3 "Inter"; color: #141414;
+  padding: 22px 0; border-bottom: 1px solid #ded6cc; }
+.tick { width: 50px; height: 50px; border-radius: 50%; background: #141414; color: #fbf8f2; display: grid; place-items: center; font: 700 30px/1 "Inter"; }
+#stamp { position: absolute; right: 50px; bottom: 34px; font: 700 50px/1 "Inter"; letter-spacing: .06em; color: #c8102e;
+  border: 6px solid #c8102e; padding: 12px 22px; border-radius: 10px; opacity: 0; background: rgba(251,248,242,.6); }
+.note { position: absolute; z-index: 9; opacity: 0; font: italic 400 84px/1.05 "Serif"; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+.frm { position: absolute; left: 60px; top: 400px; width: 960px; height: 1040px; overflow: hidden; border-radius: 10px;
+  box-shadow: 0 30px 70px rgba(40,30,20,.35); outline: 14px solid #fff; }
+.frm video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.paper .foot { position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; font: 400 76px/1 "Serif"; color: #141414; opacity: 0; }
+.paper .foot i { color: #c8102e; }
+.dtype { position: absolute; left: 80px; right: 80px; z-index: 9; opacity: 0; font: 400 104px/1.02 "Serif"; color: #f4efe8;
+  text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 8px 34px rgba(0,0,0,.6); }
+.dtype.top { top: 300px; }
+.dtype i { color: #ff4d63; }
+.neq { color: #ff4d63; }
+#kw { position: absolute; left: 190px; width: 700px; top: 300px; text-align: center; z-index: 11; opacity: 0;
+  background: rgba(14,12,10,.72); border-radius: 22px; padding: 30px 30px 34px; backdrop-filter: blur(8px); }
+#kw .kwl { font: 500 26px/1 "Mono"; letter-spacing: .24em; color: #f4efe8; }
+#kw .kww { display: inline-block; margin-top: 18px; font: 400 150px/1 "Serif"; color: #141414; background: #f4efe8; padding: 6px 54px 16px; border-radius: 14px; }
+#kw .kws { margin-top: 20px; font: 500 30px/1.2 "Inter"; color: #f4efe8; text-shadow: 0 3px 16px rgba(0,0,0,.5); }
+.cap { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center; z-index: 9; opacity: 0;
+  font: 700 50px/1.2 "Inter"; color: #fff; letter-spacing: -.01em; text-shadow: 0 3px 18px rgba(0,0,0,.55); }
+.cap.ink { color: #141414; text-shadow: none; top: 1480px; font-size: 42px; }
+.cap .w { border-bottom: 6px solid transparent; padding-bottom: 2px; }
+.cap .w.on { border-bottom-color: #e8344a; }
+#sweep { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; z-index: 20; opacity: 0; mix-blend-mode: screen;
+  background: linear-gradient(100deg, rgba(255,230,200,0) 30%, rgba(255,236,214,.9) 50%, rgba(255,230,200,0) 70%); }
+#warm { position: absolute; inset: 0; z-index: 19; opacity: 0; background: radial-gradient(90% 70% at 50% 30%, rgba(255,190,120,.9), rgba(255,140,60,.2)); mix-blend-mode: soft-light; }
+#grain { position: absolute; inset: 0; z-index: 21; pointer-events: none; opacity: .07; background: url(assets/img/grain.png); mix-blend-mode: overlay; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="78.273" data-fps="30" data-width="1080" data-height="1920">
+      <div class="layer" id="faceL" style="opacity:1"><div id="facewrap"><video id="faceA" src="assets/video/face_full.mp4" data-start="0" data-duration="3.641" data-media-start="0" data-track-index="1" muted playsinline></video><video id="faceB" src="assets/video/face_full.mp4" data-start="14.241" data-duration="62.032" data-media-start="3.641" data-track-index="2" muted playsinline></video><img id="hold" src="assets/img/last_full.png" alt=""></div></div>
+      <div class="layer" id="filmL"><div id="filmbox"><video id="v1" class="filmv" src="assets/video/film.mp4" data-start="3.641" data-duration="10.600" data-media-start="0.000" data-track-index="3" muted playsinline></video></div><div id="credit">SCENE: 3 IDIOTS (2009)</div></div>
+      <video id="v5" class="fullv" src="assets/video/f_exam.mp4" data-start="18.860" data-duration="3.728" data-media-start="1.000" data-track-index="5" muted playsinline></video><video id="v7" class="fullv" src="assets/video/f_stress.mp4" data-start="26.840" data-duration="2.865" data-media-start="2.000" data-track-index="4" muted playsinline></video><div class="paper" id="fr11"><div class="lab">TALK. REACH OUT. ASK FOR HELP.</div><div class="frm"><video id="fr11v" src="assets/video/f_mom.mp4" data-start="57.958" data-duration="5.636" data-media-start="14.000" data-track-index="6" muted playsinline></video></div><div class="foot">Pressure grows in <i>silence.</i></div></div>
+      <div class="layer" id="reportL"><div id="paperbg"></div><div id="card"><div class="hd">POST-MORTEM REPORT</div><div class="t">Cause of death</div><div class="row" id="r1"><span>Pressure on windpipe</span><span class="tick">&#10003;</span></div><div class="row" id="r2"><span>Mental pressure</span><span></span></div><div id="stamp">NOT MENTIONED</div></div></div>
+      <div id="hook">Should an <i>exam</i><br>decide your <i>life</i>?</div>
+      <div class="sub" id="sb2">Those fools think he died because of the pressure here.</div><div class="sub" id="sb3">And the pressure here, for the last four years... what about that?</div><div class="sub" id="sb4">That's not in the report, sir.</div><div class="paper" id="pp6"><div class="lab">THE PRESSURE</div><div class="rows"><div class="big" id="pp6r0">One exam.</div><div class="big" id="pp6r1">One result.</div><div class="big" id="pp6r2">One <i>rank.</i></div></div></div><div class="note" id="nt8" style="left:120px;top:380px;transform:rotate(-4deg)">What if I fail?</div><div class="note" id="nt9" style="left:150px;top:560px;transform:rotate(3deg)">What will people say?</div><div id="marks" class="dtype top">Marks <span class="neq">&ne;</span> <i>worth</i></div><div class="paper" id="pp10"><div class="lab">DOES NOT DECIDE YOUR WORTH</div><div class="rows"><div class="big ex" id="pp10r0">10th Boards<i class="strike"></i></div><div class="big ex" id="pp10r1">12th Boards<i class="strike"></i></div><div class="big ex" id="pp10r2">NEET<i class="strike"></i></div><div class="big ex" id="pp10r3">JEE<i class="strike"></i></div></div></div><div id="close1" class="dtype top">A rank can decide<br>your college.</div><div id="close2" class="dtype top">It should never<br>decide your <i>worth.</i></div><div id="kw"><div class="kwl">COMMENT</div><div class="kww">ME</div><div class="kws">for a practical guide to exam stress</div></div><div class="cap" id="cp12"><span class="w" id="cp12w0">Students</span> <span class="w" id="cp12w1">are</span> <span class="w" id="cp12w2">sold</span> <span class="w" id="cp12w3">the</span> <span class="w" id="cp12w4">most</span> </div><div class="cap" id="cp13"><span class="w" id="cp13w5">dangerous</span> <span class="w" id="cp13w6">lie.</span> </div><div class="cap" id="cp14"><span class="w" id="cp14w7">Watch</span> <span class="w" id="cp14w8">this.</span> </div><div class="cap ink" id="cp15"><span class="w" id="cp15w9">You've</span> <span class="w" id="cp15w10">seen</span> <span class="w" id="cp15w11">this</span> <span class="w" id="cp15w12">scene</span> </div><div class="cap ink" id="cp16"><span class="w" id="cp16w13">in</span> <span class="w" id="cp16w14">Three</span> <span class="w" id="cp16w15">Idiots.</span> </div><div class="cap" id="cp17"><span class="w" id="cp17w16">It's</span> <span class="w" id="cp17w17">what</span> <span class="w" id="cp17w18">happens</span> <span class="w" id="cp17w19">when</span> <span class="w" id="cp17w20">a</span> </div><div class="cap" id="cp18"><span class="w" id="cp18w21">child</span> <span class="w" id="cp18w22">starts</span> <span class="w" id="cp18w23">believing</span> </div><div class="cap" id="cp19"><span class="w" id="cp19w24">one</span> <span class="w" id="cp19w25">exam</span> <span class="w" id="cp19w26">is</span> <span class="w" id="cp19w27">more</span> </div><div class="cap" id="cp20"><span class="w" id="cp20w28">important</span> <span class="w" id="cp20w29">than</span> <span class="w" id="cp20w30">their</span> <span class="w" id="cp20w31">entire</span> </div><div class="cap" id="cp21"><span class="w" id="cp21w32">life.</span> </div><div class="cap ink" id="cp22"><span class="w" id="cp22w33">One</span> <span class="w" id="cp22w34">exam</span> </div><div class="cap ink" id="cp23"><span class="w" id="cp23w35">one</span> <span class="w" id="cp23w36">result</span> </div><div class="cap ink" id="cp24"><span class="w" id="cp24w37">one</span> <span class="w" id="cp24w38">rank.</span> </div><div class="cap" id="cp25"><span class="w" id="cp25w39">And</span> <span class="w" id="cp25w40">suddenly</span> <span class="w" id="cp25w41">it</span> <span class="w" id="cp25w42">is</span> </div><div class="cap" id="cp26"><span class="w" id="cp26w43">what</span> <span class="w" id="cp26w44">if</span> <span class="w" id="cp26w45">I</span> <span class="w" id="cp26w46">fail?</span> </div><div class="cap" id="cp27"><span class="w" id="cp27w47">What</span> <span class="w" id="cp27w48">will</span> <span class="w" id="cp27w49">people</span> <span class="w" id="cp27w50">say?</span> </div><div class="cap" id="cp28"><span class="w" id="cp28w51">What</span> <span class="w" id="cp28w52">if</span> <span class="w" id="cp28w53">everyone</span> <span class="w" id="cp28w54">moves</span> </div><div class="cap" id="cp29"><span class="w" id="cp29w55">ahead</span> <span class="w" id="cp29w56">and</span> <span class="w" id="cp29w57">I'm</span> <span class="w" id="cp29w58">left</span> </div><div class="cap" id="cp30"><span class="w" id="cp30w59">behind?</span> </div><div class="cap" id="cp31"><span class="w" id="cp31w60">And</span> <span class="w" id="cp31w61">that's</span> <span class="w" id="cp31w62">when</span> <span class="w" id="cp31w63">the</span> <span class="w" id="cp31w64">real</span> </div><div class="cap" id="cp32"><span class="w" id="cp32w65">damage</span> <span class="w" id="cp32w66">begins.</span> </div><div class="cap" id="cp33"><span class="w" id="cp33w67">Because</span> <span class="w" id="cp33w68">somewhere</span> <span class="w" id="cp33w69">along</span> </div><div class="cap" id="cp34"><span class="w" id="cp34w70">the</span> <span class="w" id="cp34w71">way</span> </div><div class="cap" id="cp35"><span class="w" id="cp35w72">students</span> <span class="w" id="cp35w73">were</span> <span class="w" id="cp35w74">sold</span> <span class="w" id="cp35w75">the</span> <span class="w" id="cp35w76">most</span> </div><div class="cap" id="cp36"><span class="w" id="cp36w77">dangerous</span> <span class="w" id="cp36w78">lie</span> <span class="w" id="cp36w79">that</span> <span class="w" id="cp36w80">your</span> <span class="w" id="cp36w81">marks</span> </div><div class="cap" id="cp37"><span class="w" id="cp37w82">decide</span> <span class="w" id="cp37w83">your</span> <span class="w" id="cp37w84">worth.</span> </div><div class="cap" id="cp38"><span class="w" id="cp38w85">They</span> <span class="w" id="cp38w86">don't.</span> </div><div class="cap ink" id="cp39"><span class="w" id="cp39w87">Not</span> <span class="w" id="cp39w88">your</span> <span class="w" id="cp39w89">10th</span> <span class="w" id="cp39w90">boards</span> </div><div class="cap ink" id="cp40"><span class="w" id="cp40w91">not</span> <span class="w" id="cp40w92">your</span> <span class="w" id="cp40w93">12th</span> <span class="w" id="cp40w94">boards</span> </div><div class="cap ink" id="cp41"><span class="w" id="cp41w95">not</span> <span class="w" id="cp41w96">your</span> <span class="w" id="cp41w97">NEET</span> </div><div class="cap ink" id="cp42"><span class="w" id="cp42w98">not</span> <span class="w" id="cp42w99">your</span> <span class="w" id="cp42w100">JEE</span> </div><div class="cap ink" id="cp43"><span class="w" id="cp43w101">not</span> <span class="w" id="cp43w102">any</span> <span class="w" id="cp43w103">exam.</span> </div><div class="cap" id="cp44"><span class="w" id="cp44w104">A</span> <span class="w" id="cp44w105">bad</span> <span class="w" id="cp44w106">result</span> <span class="w" id="cp44w107">can</span> <span class="w" id="cp44w108">delay</span> </div><div class="cap" id="cp45"><span class="w" id="cp45w109">your</span> <span class="w" id="cp45w110">plans</span> </div><div class="cap" id="cp46"><span class="w" id="cp46w111">but</span> <span class="w" id="cp46w112">it</span> <span class="w" id="cp46w113">cannot</span> <span class="w" id="cp46w114">define</span> </div><div class="cap" id="cp47"><span class="w" id="cp47w115">your</span> <span class="w" id="cp47w116">future.</span> </div><div class="cap" id="cp48"><span class="w" id="cp48w117">So</span> <span class="w" id="cp48w118">if</span> <span class="w" id="cp48w119">you're</span> <span class="w" id="cp48w120">struggling</span> </div><div class="cap" id="cp49"><span class="w" id="cp49w121">right</span> <span class="w" id="cp49w122">now</span> </div><div class="cap" id="cp50"><span class="w" id="cp50w123">don't</span> <span class="w" id="cp50w124">carry</span> <span class="w" id="cp50w125">it</span> <span class="w" id="cp50w126">alone.</span> </div><div class="cap ink" id="cp51"><span class="w" id="cp51w127">Talk</span> <span class="w" id="cp51w128">to</span> <span class="w" id="cp51w129">someone.</span> </div><div class="cap ink" id="cp52"><span class="w" id="cp52w130">Reach</span> <span class="w" id="cp52w131">out</span> </div><div class="cap ink" id="cp53"><span class="w" id="cp53w132">ask</span> <span class="w" id="cp53w133">for</span> <span class="w" id="cp53w134">help</span> </div><div class="cap ink" id="cp54"><span class="w" id="cp54w135">because</span> <span class="w" id="cp54w136">pressure</span> <span class="w" id="cp54w137">grows</span> </div><div class="cap ink" id="cp55"><span class="w" id="cp55w138">in</span> <span class="w" id="cp55w139">silence.</span> </div><div class="cap ink" id="cp56"><span class="w" id="cp56w140">And</span> <span class="w" id="cp56w141">remember</span> <span class="w" id="cp56w142">this</span> </div><div class="cap" id="cp57"><span class="w" id="cp57w143">a</span> <span class="w" id="cp57w144">rank</span> <span class="w" id="cp57w145">can</span> <span class="w" id="cp57w146">decide</span> </div><div class="cap" id="cp58"><span class="w" id="cp58w147">your</span> <span class="w" id="cp58w148">college.</span> </div><div class="cap" id="cp59"><span class="w" id="cp59w149">It</span> <span class="w" id="cp59w150">should</span> <span class="w" id="cp59w151">never</span> <span class="w" id="cp59w152">decide</span> </div><div class="cap" id="cp60"><span class="w" id="cp60w153">your</span> <span class="w" id="cp60w154">self</span> <span class="w" id="cp60w155">-worth.</span> </div><div class="cap" id="cp61"><span class="w" id="cp61w156">Comment</span> <span class="w" id="cp61w157">ME</span> <span class="w" id="cp61w158">and</span> <span class="w" id="cp61w159">I'll</span> </div><div class="cap" id="cp62"><span class="w" id="cp62w160">send</span> <span class="w" id="cp62w161">you</span> <span class="w" id="cp62w162">a</span> <span class="w" id="cp62w163">practical</span> </div><div class="cap" id="cp63"><span class="w" id="cp63w164">guide</span> <span class="w" id="cp63w165">to</span> <span class="w" id="cp63w166">dealing</span> <span class="w" id="cp63w167">with</span> <span class="w" id="cp63w168">exam</span> </div><div class="cap" id="cp64"><span class="w" id="cp64w169">stress</span> </div><div class="cap" id="cp65"><span class="w" id="cp65w170">pressure</span> <span class="w" id="cp65w171">and</span> <span class="w" id="cp65w172">self</span> <span class="w" id="cp65w173">-doubt.</span> </div>
+      <div id="sweep"></div><div id="warm"></div><div id="grain"></div>
+      <audio id="voice" src="assets/audio/voice_clean.wav" data-start="0" data-duration="78.273" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#filmL", "#sb2", "#sb3", "#sb4", "#credit", "#reportL", "#v5", "#pp6", "#v7", "#nt8", "#nt9", "#marks", "#pp10", "#fr11", "#close1", "#close2", "#kw", "#sweep", "#warm", "#hold", "#cp12", "#cp13", "#cp14", "#cp15", "#cp16", "#cp17", "#cp18", "#cp19", "#cp20", "#cp21", "#cp22", "#cp23", "#cp24", "#cp25", "#cp26", "#cp27", "#cp28", "#cp29", "#cp30", "#cp31", "#cp32", "#cp33", "#cp34", "#cp35", "#cp36", "#cp37", "#cp38", "#cp39", "#cp40", "#cp41", "#cp42", "#cp43", "#cp44", "#cp45", "#cp46", "#cp47", "#cp48", "#cp49", "#cp50", "#cp51", "#cp52", "#cp53", "#cp54", "#cp55", "#cp56", "#cp57", "#cp58", "#cp59", "#cp60", "#cp61", "#cp62", "#cp63", "#cp64", "#cp65"], {opacity: 0});
+      tl.set("#facewrap", {scale: 1.0}, 0.000);
+      tl.set("#faceL", {opacity: 1}, 0.000);
+      tl.set("#faceL", {opacity: 0}, 3.641);
+      tl.set("#filmL", {opacity: 1}, 3.641);
+      tl.set("#filmL", {opacity: 0}, 14.241);
+      tl.fromTo("#filmbox", {clipPath: "inset(30% 22% 30% 22% round 26px)", scale: 1.06}, {clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, duration: .55, ease: "expo.out", immediateRender: false}, 3.641);
+      tl.to("#facewrap", {scale: .5, opacity: 0, filter: "blur(8px)", duration: .4, ease: "power2.in"}, 3.341);
+      tl.set("#facewrap", {opacity: 1, filter: "blur(0px)"}, 14.241);
+      tl.set("#sb2", {opacity: 1}, 3.741);
+      tl.set("#sb2", {opacity: 0}, 7.391);
+      tl.set("#sb3", {opacity: 1}, 9.091);
+      tl.set("#sb3", {opacity: 0}, 12.141);
+      tl.set("#sb4", {opacity: 1}, 12.991);
+      tl.set("#sb4", {opacity: 0}, 14.141);
+      tl.set("#credit", {opacity: 1}, 4.041);
+      tl.set("#credit", {opacity: 0}, 14.241);
+      tl.set("#reportL", {opacity: 1}, 13.341);
+      tl.set("#reportL", {opacity: 0}, 16.267);
+      tl.fromTo("#card", {y: 520, rotation: 4, opacity: 0}, {y: 0, rotation: -2, opacity: 1, duration: .6, ease: "expo.out", immediateRender: false}, 13.341);
+      tl.fromTo("#r1 .tick", {scale: 0}, {scale: 1, duration: .3, ease: "back.out(3)", immediateRender: false}, 13.941);
+      tl.fromTo("#stamp", {scale: 2.2, opacity: 0, rotation: -14}, {scale: 1, opacity: 1, rotation: -8, duration: .3, ease: "back.out(2)", immediateRender: false}, 14.591);
+      tl.to("#card", {scale: 3.2, opacity: 0, filter: "blur(10px)", duration: .42, ease: "power3.in"}, 15.847);
+      tl.fromTo("#paperbg", {opacity: 0}, {opacity: 1, duration: .35, immediateRender: false}, 14.191);
+      tl.to("#paperbg", {opacity: 0, duration: .3}, 16.017);
+      tl.set("#facewrap", {scale: 1.0}, 16.267);
+      tl.set("#faceL", {opacity: 1}, 16.267);
+      tl.set("#faceL", {opacity: 0}, 18.860);
+      tl.fromTo("#faceL", {x: 180, filter: "blur(22px)"}, {x: 0, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false}, 16.267);
+      tl.fromTo("#sweep", {opacity: .0, x: -900}, {opacity: .55, x: 0, duration: .16, ease: "power2.in", immediateRender: false}, 16.187);
+      tl.to("#sweep", {opacity: 0, x: 900, duration: .24, ease: "power2.out"}, 16.347);
+      tl.set("#v5", {opacity: 1}, 18.860);
+      tl.set("#v5", {opacity: 0}, 22.588);
+      tl.fromTo("#v5", {x: 180, filter: "blur(22px)"}, {x: 0, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false}, 18.860);
+      tl.fromTo("#sweep", {opacity: .0, x: -900}, {opacity: .55, x: 0, duration: .16, ease: "power2.in", immediateRender: false}, 18.780);
+      tl.to("#sweep", {opacity: 0, x: 900, duration: .24, ease: "power2.out"}, 18.940);
+      tl.fromTo("#v5", {scale: 1.0}, {scale: 1.07, duration: 3.73, ease: "none", immediateRender: false}, 18.860);
+      tl.fromTo("#pp6r0", {yPercent: 60, opacity: 0, clipPath: "inset(0 0 100% 0)"}, {yPercent: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: .4, ease: "expo.out", immediateRender: false}, 22.660);
+      tl.fromTo("#pp6r1", {yPercent: 60, opacity: 0, clipPath: "inset(0 0 100% 0)"}, {yPercent: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: .4, ease: "expo.out", immediateRender: false}, 23.640);
+      tl.fromTo("#pp6r2", {yPercent: 60, opacity: 0, clipPath: "inset(0 0 100% 0)"}, {yPercent: 0, opacity: 1, clipPath: "inset(0 0 0% 0)", duration: .4, ease: "expo.out", immediateRender: false}, 24.520);
+      tl.set("#pp6", {opacity: 1}, 22.588);
+      tl.set("#pp6", {opacity: 0}, 25.390);
+      tl.fromTo("#pp6", {clipPath: "inset(100% 0 0 0)"}, {clipPath: "inset(0% 0 0 0)", duration: .42, ease: "expo.out", immediateRender: false}, 22.588);
+      tl.set("#facewrap", {scale: 1.0}, 25.390);
+      tl.set("#faceL", {opacity: 1}, 25.390);
+      tl.set("#faceL", {opacity: 0}, 26.840);
+      tl.fromTo("#faceL", {x: 180, filter: "blur(22px)"}, {x: 0, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false}, 25.390);
+      tl.fromTo("#sweep", {opacity: .0, x: -900}, {opacity: .55, x: 0, duration: .16, ease: "power2.in", immediateRender: false}, 25.310);
+      tl.to("#sweep", {opacity: 0, x: 900, duration: .24, ease: "power2.out"}, 25.470);
+      tl.set("#v7", {opacity: 1}, 26.840);
+      tl.set("#v7", {opacity: 0}, 29.705);
+      tl.fromTo("#v7", {x: 180, filter: "blur(22px)"}, {x: 0, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false}, 26.840);
+      tl.fromTo("#sweep", {opacity: .0, x: -900}, {opacity: .55, x: 0, duration: .16, ease: "power2.in", immediateRender: false}, 26.760);
+      tl.to("#sweep", {opacity: 0, x: 900, duration: .24, ease: "power2.out"}, 26.920);
+      tl.fromTo("#v7", {scale: 1.0}, {scale: 1.07, duration: 2.86, ease: "none", immediateRender: false}, 26.840);
+      tl.set("#nt8", {opacity: 1}, 26.830);
+      tl.set("#nt8", {opacity: 0}, 29.705);
+      tl.fromTo("#nt8", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: .45, ease: "power2.out", immediateRender: false}, 26.830);
+      tl.set("#nt9", {opacity: 1}, 27.990);
+      tl.set("#nt9", {opacity: 0}, 29.705);
+      tl.fromTo("#nt9", {clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0 0% 0 0)", duration: .45, ease: "power2.out", immediateRender: false}, 27.990);
+      tl.set("#facewrap", {scale: 1.0}, 29.705);
+      tl.set("#facewrap", {scale: 1.1}, 33.125);
+      tl.set("#facewrap", {scale: 1.0}, 35.526);
+      tl.set("#facewrap", {scale: 1.1}, 42.495);
+      tl.set("#faceL", {opacity: 1}, 29.705);
+      tl.set("#faceL", {opacity: 0}, 43.106);
+      tl.fromTo("#faceL", {x: 180, filter: "blur(22px)"}, {x: 0, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false}, 29.705);
+      tl.fromTo("#sweep", {opacity: .0, x: -900}, {opacity: .55, x: 0, duration: .16, ease: "power2.in", immediateRender: false}, 29.625);
+      tl.to("#sweep", {opacity: 0, x: 900, duration: .24, ease: "power2.out"}, 29.785);
+      tl.set("#marks", {opacity: 1}, 40.490);
+      tl.set("#marks", {opacity: 0}, 43.106);
+      tl.fromTo("#marks", {y: 30, opacity: 0, filter: "blur(10px)"}, {y: 0, opacity: 1, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}, 40.490);
+      tl.fromTo("#pp10r0", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .3, ease: "expo.out", immediateRender: false}, 43.480);
+      tl.fromTo("#pp10r0 .strike", {scaleX: 0}, {scaleX: 1, duration: .28, ease: "power3.out", immediateRender: false}, 43.860);
+      tl.fromTo("#pp10r1", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .3, ease: "expo.out", immediateRender: false}, 44.640);
+      tl.fromTo("#pp10r1 .strike", {scaleX: 0}, {scaleX: 1, duration: .28, ease: "power3.out", immediateRender: false}, 45.020);
+      tl.fromTo("#pp10r2", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .3, ease: "expo.out", immediateRender: false}, 45.880);
+      tl.fromTo("#pp10r2 .strike", {scaleX: 0}, {scaleX: 1, duration: .28, ease: "power3.out", immediateRender: false}, 46.260);
+      tl.fromTo("#pp10r3", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .3, ease: "expo.out", immediateRender: false}, 46.660);
+      tl.fromTo("#pp10r3 .strike", {scaleX: 0}, {scaleX: 1, duration: .28, ease: "power3.out", immediateRender: false}, 47.040);
+      tl.set("#pp10", {opacity: 1}, 43.106);
+      tl.set("#pp10", {opacity: 0}, 47.421);
+      tl.fromTo("#pp10", {clipPath: "inset(100% 0 0 0)"}, {clipPath: "inset(0% 0 0 0)", duration: .42, ease: "expo.out", immediateRender: false}, 43.106);
+      tl.set("#facewrap", {scale: 1.0}, 47.421);
+      tl.set("#facewrap", {scale: 1.1}, 48.958);
+      tl.set("#facewrap", {scale: 1.0}, 54.137);
+      tl.set("#faceL", {opacity: 1}, 47.421);
+      tl.set("#faceL", {opacity: 0}, 57.958);
+      tl.fromTo("#faceL", {x: 180, filter: "blur(22px)"}, {x: 0, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false}, 47.421);
+      tl.fromTo("#sweep", {opacity: .0, x: -900}, {opacity: .55, x: 0, duration: .16, ease: "power2.in", immediateRender: false}, 47.341);
+      tl.to("#sweep", {opacity: 0, x: 900, duration: .24, ease: "power2.out"}, 47.501);
+      tl.set("#fr11", {opacity: 1}, 57.958);
+      tl.set("#fr11", {opacity: 0}, 63.594);
+      tl.fromTo("#fr11", {clipPath: "inset(100% 0 0 0)"}, {clipPath: "inset(0% 0 0 0)", duration: .42, ease: "expo.out", immediateRender: false}, 57.958);
+      tl.fromTo("#fr11 .frm", {y: 40, rotation: 2.5}, {y: 0, rotation: -1.5, duration: .6, ease: "expo.out", immediateRender: false}, 57.958);
+      tl.fromTo("#fr11 .foot", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: .45, ease: "expo.out", immediateRender: false}, 60.927);
+      tl.set("#facewrap", {scale: 1.0}, 63.594);
+      tl.set("#facewrap", {scale: 1.1}, 69.544);
+      tl.set("#faceL", {opacity: 1}, 63.594);
+      tl.fromTo("#faceL", {x: 180, filter: "blur(22px)"}, {x: 0, filter: "blur(0px)", duration: .3, ease: "expo.out", immediateRender: false}, 63.594);
+      tl.fromTo("#sweep", {opacity: .0, x: -900}, {opacity: .55, x: 0, duration: .16, ease: "power2.in", immediateRender: false}, 63.514);
+      tl.to("#sweep", {opacity: 0, x: 900, duration: .24, ease: "power2.out"}, 63.674);
+      tl.set("#close1", {opacity: 1}, 64.990);
+      tl.set("#close1", {opacity: 0}, 67.110);
+      tl.set("#close2", {opacity: 1}, 67.110);
+      tl.set("#close2", {opacity: 0}, 69.544);
+      tl.fromTo("#close1", {y: 30, opacity: 0, filter: "blur(10px)"}, {y: 0, opacity: 1, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}, 64.990);
+      tl.fromTo("#close2", {y: 30, opacity: 0, filter: "blur(10px)"}, {y: 0, opacity: 1, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}, 67.110);
+      tl.set("#kw", {opacity: 1}, 69.590);
+      tl.fromTo("#kw", {y: 40, opacity: 0, scale: .94}, {y: 0, opacity: 1, scale: 1, duration: .5, ease: "back.out(1.6)", immediateRender: false}, 69.590);
+      tl.set("#hold", {opacity: 1}, 76.233);
+      tl.fromTo("#warm", {opacity: 0}, {opacity: .32, duration: 1.2, ease: "sine.inOut", immediateRender: false}, 75.673);
+      tl.fromTo("#hook", {opacity: 0, y: 26, filter: "blur(12px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: .6, ease: "expo.out", immediateRender: false}, 0.05);
+      tl.to("#hook", {opacity: 0, y: -30, filter: "blur(8px)", duration: .3, ease: "power2.in"}, 13.241);
+      tl.set("#cp12", {opacity: 1}, 0.000);
+      tl.set("#cp12", {opacity: 0}, 1.730);
+      tl.fromTo("#cp12", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, -0.030);
+      tl.set("#cp12w0", {className: "w on"}, -0.020);
+      tl.set("#cp12w0", {className: "w"}, 0.630);
+      tl.set("#cp12w1", {className: "w on"}, 0.560);
+      tl.set("#cp12w1", {className: "w"}, 0.970);
+      tl.set("#cp12w2", {className: "w on"}, 0.900);
+      tl.set("#cp12w2", {className: "w"}, 1.210);
+      tl.set("#cp12w3", {className: "w on"}, 1.140);
+      tl.set("#cp12w3", {className: "w"}, 1.490);
+      tl.set("#cp12w4", {className: "w on"}, 1.420);
+      tl.set("#cp12w4", {className: "w"}, 1.730);
+      tl.set("#cp13", {opacity: 1}, 1.730);
+      tl.set("#cp13", {opacity: 0}, 3.070);
+      tl.fromTo("#cp13", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 1.730);
+      tl.set("#cp13w5", {className: "w on"}, 1.740);
+      tl.set("#cp13w5", {className: "w"}, 2.530);
+      tl.set("#cp13w6", {className: "w on"}, 2.460);
+      tl.set("#cp13w6", {className: "w"}, 2.930);
+      tl.set("#cp14", {opacity: 1}, 3.070);
+      tl.set("#cp14", {opacity: 0}, 3.641);
+      tl.fromTo("#cp14", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 3.070);
+      tl.set("#cp14w7", {className: "w on"}, 3.080);
+      tl.set("#cp14w7", {className: "w"}, 3.330);
+      tl.set("#cp14w8", {className: "w on"}, 3.260);
+      tl.set("#cp14w8", {className: "w"}, 3.641);
+      tl.set("#cp15", {opacity: 1}, 14.290);
+      tl.set("#cp15", {opacity: 0}, 15.310);
+      tl.fromTo("#cp15", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 14.290);
+      tl.set("#cp15w9", {className: "w on"}, 14.300);
+      tl.set("#cp15w9", {className: "w"}, 14.670);
+      tl.set("#cp15w10", {className: "w on"}, 14.600);
+      tl.set("#cp15w10", {className: "w"}, 14.870);
+      tl.set("#cp15w11", {className: "w on"}, 14.800);
+      tl.set("#cp15w11", {className: "w"}, 15.110);
+      tl.set("#cp15w12", {className: "w on"}, 15.040);
+      tl.set("#cp15w12", {className: "w"}, 15.310);
+      tl.set("#cp16", {opacity: 1}, 15.310);
+      tl.set("#cp16", {opacity: 0}, 16.310);
+      tl.fromTo("#cp16", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 15.310);
+      tl.set("#cp16w13", {className: "w on"}, 15.320);
+      tl.set("#cp16w13", {className: "w"}, 15.610);
+      tl.set("#cp16w14", {className: "w on"}, 15.540);
+      tl.set("#cp16w14", {className: "w"}, 15.850);
+      tl.set("#cp16w15", {className: "w on"}, 15.780);
+      tl.set("#cp16w15", {className: "w"}, 16.210);
+      tl.set("#cp17", {opacity: 1}, 16.310);
+      tl.set("#cp17", {opacity: 0}, 17.550);
+      tl.fromTo("#cp17", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 16.310);
+      tl.set("#cp17w16", {className: "w on"}, 16.320);
+      tl.set("#cp17w16", {className: "w"}, 16.630);
+      tl.set("#cp17w17", {className: "w on"}, 16.560);
+      tl.set("#cp17w17", {className: "w"}, 16.730);
+      tl.set("#cp17w18", {className: "w on"}, 16.660);
+      tl.set("#cp17w18", {className: "w"}, 17.130);
+      tl.set("#cp17w19", {className: "w on"}, 17.060);
+      tl.set("#cp17w19", {className: "w"}, 17.410);
+      tl.set("#cp17w20", {className: "w on"}, 17.340);
+      tl.set("#cp17w20", {className: "w"}, 17.550);
+      tl.set("#cp18", {opacity: 1}, 17.550);
+      tl.set("#cp18", {opacity: 0}, 18.870);
+      tl.fromTo("#cp18", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 17.550);
+      tl.set("#cp18w21", {className: "w on"}, 17.560);
+      tl.set("#cp18w21", {className: "w"}, 17.890);
+      tl.set("#cp18w22", {className: "w on"}, 17.820);
+      tl.set("#cp18w22", {className: "w"}, 18.370);
+      tl.set("#cp18w23", {className: "w on"}, 18.300);
+      tl.set("#cp18w23", {className: "w"}, 18.870);
+      tl.set("#cp19", {opacity: 1}, 18.870);
+      tl.set("#cp19", {opacity: 0}, 20.450);
+      tl.fromTo("#cp19", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 18.870);
+      tl.set("#cp19w24", {className: "w on"}, 18.880);
+      tl.set("#cp19w24", {className: "w"}, 19.570);
+      tl.set("#cp19w25", {className: "w on"}, 19.500);
+      tl.set("#cp19w25", {className: "w"}, 19.970);
+      tl.set("#cp19w26", {className: "w on"}, 19.900);
+      tl.set("#cp19w26", {className: "w"}, 20.230);
+      tl.set("#cp19w27", {className: "w on"}, 20.160);
+      tl.set("#cp19w27", {className: "w"}, 20.450);
+      tl.set("#cp20", {opacity: 1}, 20.450);
+      tl.set("#cp20", {opacity: 0}, 22.030);
+      tl.fromTo("#cp20", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 20.450);
+      tl.set("#cp20w28", {className: "w on"}, 20.460);
+      tl.set("#cp20w28", {className: "w"}, 21.090);
+      tl.set("#cp20w29", {className: "w on"}, 21.020);
+      tl.set("#cp20w29", {className: "w"}, 21.370);
+      tl.set("#cp20w30", {className: "w on"}, 21.300);
+      tl.set("#cp20w30", {className: "w"}, 21.590);
+      tl.set("#cp20w31", {className: "w on"}, 21.520);
+      tl.set("#cp20w31", {className: "w"}, 22.030);
+      tl.set("#cp21", {opacity: 1}, 22.030);
+      tl.set("#cp21", {opacity: 0}, 22.670);
+      tl.fromTo("#cp21", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 22.030);
+      tl.set("#cp21w32", {className: "w on"}, 22.040);
+      tl.set("#cp21w32", {className: "w"}, 22.550);
+      tl.set("#cp22", {opacity: 1}, 22.670);
+      tl.set("#cp22", {opacity: 0}, 23.650);
+      tl.fromTo("#cp22", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 22.670);
+      tl.set("#cp22w33", {className: "w on"}, 22.680);
+      tl.set("#cp22w33", {className: "w"}, 22.970);
+      tl.set("#cp22w34", {className: "w on"}, 22.900);
+      tl.set("#cp22w34", {className: "w"}, 23.450);
+      tl.set("#cp23", {opacity: 1}, 23.650);
+      tl.set("#cp23", {opacity: 0}, 24.530);
+      tl.fromTo("#cp23", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 23.650);
+      tl.set("#cp23w35", {className: "w on"}, 23.660);
+      tl.set("#cp23w35", {className: "w"}, 23.950);
+      tl.set("#cp23w36", {className: "w on"}, 23.880);
+      tl.set("#cp23w36", {className: "w"}, 24.390);
+      tl.set("#cp24", {opacity: 1}, 24.530);
+      tl.set("#cp24", {opacity: 0}, 25.430);
+      tl.fromTo("#cp24", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 24.530);
+      tl.set("#cp24w37", {className: "w on"}, 24.540);
+      tl.set("#cp24w37", {className: "w"}, 24.790);
+      tl.set("#cp24w38", {className: "w on"}, 24.720);
+      tl.set("#cp24w38", {className: "w"}, 25.150);
+      tl.set("#cp25", {opacity: 1}, 25.430);
+      tl.set("#cp25", {opacity: 0}, 26.850);
+      tl.fromTo("#cp25", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 25.430);
+      tl.set("#cp25w39", {className: "w on"}, 25.440);
+      tl.set("#cp25w39", {className: "w"}, 25.630);
+      tl.set("#cp25w40", {className: "w on"}, 25.560);
+      tl.set("#cp25w40", {className: "w"}, 26.150);
+      tl.set("#cp25w41", {className: "w on"}, 26.080);
+      tl.set("#cp25w41", {className: "w"}, 26.510);
+      tl.set("#cp25w42", {className: "w on"}, 26.440);
+      tl.set("#cp25w42", {className: "w"}, 26.790);
+      tl.set("#cp26", {opacity: 1}, 26.850);
+      tl.set("#cp26", {opacity: 0}, 28.010);
+      tl.fromTo("#cp26", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 26.850);
+      tl.set("#cp26w43", {className: "w on"}, 26.860);
+      tl.set("#cp26w43", {className: "w"}, 27.030);
+      tl.set("#cp26w44", {className: "w on"}, 26.960);
+      tl.set("#cp26w44", {className: "w"}, 27.230);
+      tl.set("#cp26w45", {className: "w on"}, 27.160);
+      tl.set("#cp26w45", {className: "w"}, 27.390);
+      tl.set("#cp26w46", {className: "w on"}, 27.320);
+      tl.set("#cp26w46", {className: "w"}, 27.710);
+      tl.set("#cp27", {opacity: 1}, 28.010);
+      tl.set("#cp27", {opacity: 0}, 29.810);
+      tl.fromTo("#cp27", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 28.010);
+      tl.set("#cp27w47", {className: "w on"}, 28.020);
+      tl.set("#cp27w47", {className: "w"}, 28.650);
+      tl.set("#cp27w48", {className: "w on"}, 28.580);
+      tl.set("#cp27w48", {className: "w"}, 28.830);
+      tl.set("#cp27w49", {className: "w on"}, 28.760);
+      tl.set("#cp27w49", {className: "w"}, 29.150);
+      tl.set("#cp27w50", {className: "w on"}, 29.080);
+      tl.set("#cp27w50", {className: "w"}, 29.630);
+      tl.set("#cp28", {opacity: 1}, 29.810);
+      tl.set("#cp28", {opacity: 0}, 31.110);
+      tl.fromTo("#cp28", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 29.810);
+      tl.set("#cp28w51", {className: "w on"}, 29.820);
+      tl.set("#cp28w51", {className: "w"}, 30.110);
+      tl.set("#cp28w52", {className: "w on"}, 30.040);
+      tl.set("#cp28w52", {className: "w"}, 30.270);
+      tl.set("#cp28w53", {className: "w on"}, 30.200);
+      tl.set("#cp28w53", {className: "w"}, 30.810);
+      tl.set("#cp28w54", {className: "w on"}, 30.740);
+      tl.set("#cp28w54", {className: "w"}, 31.110);
+      tl.set("#cp29", {opacity: 1}, 31.110);
+      tl.set("#cp29", {opacity: 0}, 32.430);
+      tl.fromTo("#cp29", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 31.110);
+      tl.set("#cp29w55", {className: "w on"}, 31.120);
+      tl.set("#cp29w55", {className: "w"}, 31.630);
+      tl.set("#cp29w56", {className: "w on"}, 31.560);
+      tl.set("#cp29w56", {className: "w"}, 31.890);
+      tl.set("#cp29w57", {className: "w on"}, 31.820);
+      tl.set("#cp29w57", {className: "w"}, 32.290);
+      tl.set("#cp29w58", {className: "w on"}, 32.220);
+      tl.set("#cp29w58", {className: "w"}, 32.430);
+      tl.set("#cp30", {opacity: 1}, 32.430);
+      tl.set("#cp30", {opacity: 0}, 33.095);
+      tl.fromTo("#cp30", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 32.430);
+      tl.set("#cp30w59", {className: "w on"}, 32.440);
+      tl.set("#cp30w59", {className: "w"}, 33.050);
+      tl.set("#cp31", {opacity: 1}, 33.095);
+      tl.set("#cp31", {opacity: 0}, 34.470);
+      tl.fromTo("#cp31", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 33.095);
+      tl.set("#cp31w60", {className: "w on"}, 33.105);
+      tl.set("#cp31w60", {className: "w"}, 33.390);
+      tl.set("#cp31w61", {className: "w on"}, 33.320);
+      tl.set("#cp31w61", {className: "w"}, 33.850);
+      tl.set("#cp31w62", {className: "w on"}, 33.780);
+      tl.set("#cp31w62", {className: "w"}, 34.030);
+      tl.set("#cp31w63", {className: "w on"}, 33.960);
+      tl.set("#cp31w63", {className: "w"}, 34.270);
+      tl.set("#cp31w64", {className: "w on"}, 34.200);
+      tl.set("#cp31w64", {className: "w"}, 34.470);
+      tl.set("#cp32", {opacity: 1}, 34.470);
+      tl.set("#cp32", {opacity: 0}, 35.510);
+      tl.fromTo("#cp32", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 34.470);
+      tl.set("#cp32w65", {className: "w on"}, 34.480);
+      tl.set("#cp32w65", {className: "w"}, 34.990);
+      tl.set("#cp32w66", {className: "w on"}, 34.920);
+      tl.set("#cp32w66", {className: "w"}, 35.510);
+      tl.set("#cp33", {opacity: 1}, 35.510);
+      tl.set("#cp33", {opacity: 0}, 36.630);
+      tl.fromTo("#cp33", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 35.510);
+      tl.set("#cp33w67", {className: "w on"}, 35.520);
+      tl.set("#cp33w67", {className: "w"}, 35.910);
+      tl.set("#cp33w68", {className: "w on"}, 35.840);
+      tl.set("#cp33w68", {className: "w"}, 36.330);
+      tl.set("#cp33w69", {className: "w on"}, 36.260);
+      tl.set("#cp33w69", {className: "w"}, 36.630);
+      tl.set("#cp34", {opacity: 1}, 36.630);
+      tl.set("#cp34", {opacity: 0}, 37.490);
+      tl.fromTo("#cp34", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 36.630);
+      tl.set("#cp34w70", {className: "w on"}, 36.640);
+      tl.set("#cp34w70", {className: "w"}, 36.930);
+      tl.set("#cp34w71", {className: "w on"}, 36.860);
+      tl.set("#cp34w71", {className: "w"}, 37.190);
+      tl.set("#cp35", {opacity: 1}, 37.490);
+      tl.set("#cp35", {opacity: 0}, 38.910);
+      tl.fromTo("#cp35", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 37.490);
+      tl.set("#cp35w72", {className: "w on"}, 37.500);
+      tl.set("#cp35w72", {className: "w"}, 37.970);
+      tl.set("#cp35w73", {className: "w on"}, 37.900);
+      tl.set("#cp35w73", {className: "w"}, 38.250);
+      tl.set("#cp35w74", {className: "w on"}, 38.180);
+      tl.set("#cp35w74", {className: "w"}, 38.510);
+      tl.set("#cp35w75", {className: "w on"}, 38.440);
+      tl.set("#cp35w75", {className: "w"}, 38.710);
+      tl.set("#cp35w76", {className: "w on"}, 38.640);
+      tl.set("#cp35w76", {className: "w"}, 38.910);
+      tl.set("#cp36", {opacity: 1}, 38.910);
+      tl.set("#cp36", {opacity: 0}, 40.990);
+      tl.fromTo("#cp36", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 38.910);
+      tl.set("#cp36w77", {className: "w on"}, 38.920);
+      tl.set("#cp36w77", {className: "w"}, 39.530);
+      tl.set("#cp36w78", {className: "w on"}, 39.460);
+      tl.set("#cp36w78", {className: "w"}, 40.030);
+      tl.set("#cp36w79", {className: "w on"}, 39.960);
+      tl.set("#cp36w79", {className: "w"}, 40.370);
+      tl.set("#cp36w80", {className: "w on"}, 40.300);
+      tl.set("#cp36w80", {className: "w"}, 40.590);
+      tl.set("#cp36w81", {className: "w on"}, 40.520);
+      tl.set("#cp36w81", {className: "w"}, 40.990);
+      tl.set("#cp37", {opacity: 1}, 40.990);
+      tl.set("#cp37", {opacity: 0}, 42.670);
+      tl.fromTo("#cp37", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 40.990);
+      tl.set("#cp37w82", {className: "w on"}, 41.000);
+      tl.set("#cp37w82", {className: "w"}, 41.750);
+      tl.set("#cp37w83", {className: "w on"}, 41.680);
+      tl.set("#cp37w83", {className: "w"}, 42.070);
+      tl.set("#cp37w84", {className: "w on"}, 42.000);
+      tl.set("#cp37w84", {className: "w"}, 42.450);
+      tl.set("#cp38", {opacity: 1}, 42.670);
+      tl.set("#cp38", {opacity: 0}, 43.170);
+      tl.fromTo("#cp38", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 42.670);
+      tl.set("#cp38w85", {className: "w on"}, 42.680);
+      tl.set("#cp38w85", {className: "w"}, 42.830);
+      tl.set("#cp38w86", {className: "w on"}, 42.720);
+      tl.set("#cp38w86", {className: "w"}, 43.090);
+      tl.set("#cp39", {opacity: 1}, 43.170);
+      tl.set("#cp39", {opacity: 0}, 44.350);
+      tl.fromTo("#cp39", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 43.170);
+      tl.set("#cp39w87", {className: "w on"}, 43.180);
+      tl.set("#cp39w87", {className: "w"}, 43.390);
+      tl.set("#cp39w88", {className: "w on"}, 43.320);
+      tl.set("#cp39w88", {className: "w"}, 43.590);
+      tl.set("#cp39w89", {className: "w on"}, 43.520);
+      tl.set("#cp39w89", {className: "w"}, 44.150);
+      tl.set("#cp39w90", {className: "w on"}, 44.080);
+      tl.set("#cp39w90", {className: "w"}, 44.230);
+      tl.set("#cp40", {opacity: 1}, 44.350);
+      tl.set("#cp40", {opacity: 0}, 45.530);
+      tl.fromTo("#cp40", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 44.350);
+      tl.set("#cp40w91", {className: "w on"}, 44.360);
+      tl.set("#cp40w91", {className: "w"}, 44.550);
+      tl.set("#cp40w92", {className: "w on"}, 44.480);
+      tl.set("#cp40w92", {className: "w"}, 44.750);
+      tl.set("#cp40w93", {className: "w on"}, 44.680);
+      tl.set("#cp40w93", {className: "w"}, 45.150);
+      tl.set("#cp40w94", {className: "w on"}, 45.080);
+      tl.set("#cp40w94", {className: "w"}, 45.370);
+      tl.set("#cp41", {opacity: 1}, 45.530);
+      tl.set("#cp41", {opacity: 0}, 46.290);
+      tl.fromTo("#cp41", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 45.530);
+      tl.set("#cp41w95", {className: "w on"}, 45.540);
+      tl.set("#cp41w95", {className: "w"}, 45.770);
+      tl.set("#cp41w96", {className: "w on"}, 45.700);
+      tl.set("#cp41w96", {className: "w"}, 45.990);
+      tl.set("#cp41w97", {className: "w on"}, 45.920);
+      tl.set("#cp41w97", {className: "w"}, 46.270);
+      tl.set("#cp42", {opacity: 1}, 46.290);
+      tl.set("#cp42", {opacity: 0}, 47.410);
+      tl.fromTo("#cp42", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 46.290);
+      tl.set("#cp42w98", {className: "w on"}, 46.300);
+      tl.set("#cp42w98", {className: "w"}, 46.550);
+      tl.set("#cp42w99", {className: "w on"}, 46.480);
+      tl.set("#cp42w99", {className: "w"}, 46.770);
+      tl.set("#cp42w100", {className: "w on"}, 46.700);
+      tl.set("#cp42w100", {className: "w"}, 47.250);
+      tl.set("#cp43", {opacity: 1}, 47.410);
+      tl.set("#cp43", {opacity: 0}, 48.930);
+      tl.fromTo("#cp43", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 47.410);
+      tl.set("#cp43w101", {className: "w on"}, 47.420);
+      tl.set("#cp43w101", {className: "w"}, 47.830);
+      tl.set("#cp43w102", {className: "w on"}, 47.760);
+      tl.set("#cp43w102", {className: "w"}, 48.250);
+      tl.set("#cp43w103", {className: "w on"}, 48.180);
+      tl.set("#cp43w103", {className: "w"}, 48.790);
+      tl.set("#cp44", {opacity: 1}, 48.930);
+      tl.set("#cp44", {opacity: 0}, 50.590);
+      tl.fromTo("#cp44", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 48.930);
+      tl.set("#cp44w104", {className: "w on"}, 48.940);
+      tl.set("#cp44w104", {className: "w"}, 49.250);
+      tl.set("#cp44w105", {className: "w on"}, 49.180);
+      tl.set("#cp44w105", {className: "w"}, 49.450);
+      tl.set("#cp44w106", {className: "w on"}, 49.380);
+      tl.set("#cp44w106", {className: "w"}, 49.930);
+      tl.set("#cp44w107", {className: "w on"}, 49.860);
+      tl.set("#cp44w107", {className: "w"}, 50.290);
+      tl.set("#cp44w108", {className: "w on"}, 50.220);
+      tl.set("#cp44w108", {className: "w"}, 50.590);
+      tl.set("#cp45", {opacity: 1}, 50.590);
+      tl.set("#cp45", {opacity: 0}, 51.290);
+      tl.fromTo("#cp45", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 50.590);
+      tl.set("#cp45w109", {className: "w on"}, 50.600);
+      tl.set("#cp45w109", {className: "w"}, 50.950);
+      tl.set("#cp45w110", {className: "w on"}, 50.880);
+      tl.set("#cp45w110", {className: "w"}, 51.290);
+      tl.set("#cp46", {opacity: 1}, 51.290);
+      tl.set("#cp46", {opacity: 0}, 52.990);
+      tl.fromTo("#cp46", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 51.290);
+      tl.set("#cp46w111", {className: "w on"}, 51.300);
+      tl.set("#cp46w111", {className: "w"}, 51.690);
+      tl.set("#cp46w112", {className: "w on"}, 51.620);
+      tl.set("#cp46w112", {className: "w"}, 51.830);
+      tl.set("#cp46w113", {className: "w on"}, 51.760);
+      tl.set("#cp46w113", {className: "w"}, 52.390);
+      tl.set("#cp46w114", {className: "w on"}, 52.320);
+      tl.set("#cp46w114", {className: "w"}, 52.990);
+      tl.set("#cp47", {opacity: 1}, 52.990);
+      tl.set("#cp47", {opacity: 0}, 54.250);
+      tl.fromTo("#cp47", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 52.990);
+      tl.set("#cp47w115", {className: "w on"}, 53.000);
+      tl.set("#cp47w115", {className: "w"}, 53.490);
+      tl.set("#cp47w116", {className: "w on"}, 53.420);
+      tl.set("#cp47w116", {className: "w"}, 53.950);
+      tl.set("#cp48", {opacity: 1}, 54.250);
+      tl.set("#cp48", {opacity: 0}, 55.410);
+      tl.fromTo("#cp48", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 54.250);
+      tl.set("#cp48w117", {className: "w on"}, 54.260);
+      tl.set("#cp48w117", {className: "w"}, 54.430);
+      tl.set("#cp48w118", {className: "w on"}, 54.360);
+      tl.set("#cp48w118", {className: "w"}, 54.710);
+      tl.set("#cp48w119", {className: "w on"}, 54.640);
+      tl.set("#cp48w119", {className: "w"}, 55.010);
+      tl.set("#cp48w120", {className: "w on"}, 54.940);
+      tl.set("#cp48w120", {className: "w"}, 55.410);
+      tl.set("#cp49", {opacity: 1}, 55.410);
+      tl.set("#cp49", {opacity: 0}, 56.570);
+      tl.fromTo("#cp49", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 55.410);
+      tl.set("#cp49w121", {className: "w on"}, 55.420);
+      tl.set("#cp49w121", {className: "w"}, 55.870);
+      tl.set("#cp49w122", {className: "w on"}, 55.800);
+      tl.set("#cp49w122", {className: "w"}, 56.290);
+      tl.set("#cp50", {opacity: 1}, 56.570);
+      tl.set("#cp50", {opacity: 0}, 58.130);
+      tl.fromTo("#cp50", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 56.570);
+      tl.set("#cp50w123", {className: "w on"}, 56.580);
+      tl.set("#cp50w123", {className: "w"}, 57.070);
+      tl.set("#cp50w124", {className: "w on"}, 57.000);
+      tl.set("#cp50w124", {className: "w"}, 57.390);
+      tl.set("#cp50w125", {className: "w on"}, 57.320);
+      tl.set("#cp50w125", {className: "w"}, 57.590);
+      tl.set("#cp50w126", {className: "w on"}, 57.520);
+      tl.set("#cp50w126", {className: "w"}, 57.930);
+      tl.set("#cp51", {opacity: 1}, 58.130);
+      tl.set("#cp51", {opacity: 0}, 59.410);
+      tl.fromTo("#cp51", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 58.130);
+      tl.set("#cp51w127", {className: "w on"}, 58.140);
+      tl.set("#cp51w127", {className: "w"}, 58.390);
+      tl.set("#cp51w128", {className: "w on"}, 58.320);
+      tl.set("#cp51w128", {className: "w"}, 58.670);
+      tl.set("#cp51w129", {className: "w on"}, 58.600);
+      tl.set("#cp51w129", {className: "w"}, 59.130);
+      tl.set("#cp52", {opacity: 1}, 59.410);
+      tl.set("#cp52", {opacity: 0}, 60.110);
+      tl.fromTo("#cp52", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 59.410);
+      tl.set("#cp52w130", {className: "w on"}, 59.420);
+      tl.set("#cp52w130", {className: "w"}, 59.730);
+      tl.set("#cp52w131", {className: "w on"}, 59.660);
+      tl.set("#cp52w131", {className: "w"}, 60.030);
+      tl.set("#cp53", {opacity: 1}, 60.110);
+      tl.set("#cp53", {opacity: 0}, 60.947);
+      tl.fromTo("#cp53", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 60.110);
+      tl.set("#cp53w132", {className: "w on"}, 60.120);
+      tl.set("#cp53w132", {className: "w"}, 60.410);
+      tl.set("#cp53w133", {className: "w on"}, 60.340);
+      tl.set("#cp53w133", {className: "w"}, 60.710);
+      tl.set("#cp53w134", {className: "w on"}, 60.640);
+      tl.set("#cp53w134", {className: "w"}, 60.947);
+      tl.set("#cp54", {opacity: 1}, 60.947);
+      tl.set("#cp54", {opacity: 0}, 62.650);
+      tl.fromTo("#cp54", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 60.947);
+      tl.set("#cp54w135", {className: "w on"}, 60.957);
+      tl.set("#cp54w135", {className: "w"}, 61.350);
+      tl.set("#cp54w136", {className: "w on"}, 61.280);
+      tl.set("#cp54w136", {className: "w"}, 61.970);
+      tl.set("#cp54w137", {className: "w on"}, 61.900);
+      tl.set("#cp54w137", {className: "w"}, 62.650);
+      tl.set("#cp55", {opacity: 1}, 62.650);
+      tl.set("#cp55", {opacity: 0}, 63.564);
+      tl.fromTo("#cp55", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 62.650);
+      tl.set("#cp55w138", {className: "w on"}, 62.660);
+      tl.set("#cp55w138", {className: "w"}, 63.010);
+      tl.set("#cp55w139", {className: "w on"}, 62.940);
+      tl.set("#cp55w139", {className: "w"}, 63.510);
+      tl.set("#cp56", {opacity: 1}, 63.564);
+      tl.set("#cp56", {opacity: 0}, 65.010);
+      tl.fromTo("#cp56", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 63.564);
+      tl.set("#cp56w140", {className: "w on"}, 63.574);
+      tl.set("#cp56w140", {className: "w"}, 63.890);
+      tl.set("#cp56w141", {className: "w on"}, 63.820);
+      tl.set("#cp56w141", {className: "w"}, 64.410);
+      tl.set("#cp56w142", {className: "w on"}, 64.340);
+      tl.set("#cp56w142", {className: "w"}, 64.810);
+      tl.set("#cp57", {opacity: 1}, 65.010);
+      tl.set("#cp57", {opacity: 0}, 66.110);
+      tl.fromTo("#cp57", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 65.010);
+      tl.set("#cp57w143", {className: "w on"}, 65.020);
+      tl.set("#cp57w143", {className: "w"}, 65.210);
+      tl.set("#cp57w144", {className: "w on"}, 65.140);
+      tl.set("#cp57w144", {className: "w"}, 65.550);
+      tl.set("#cp57w145", {className: "w on"}, 65.480);
+      tl.set("#cp57w145", {className: "w"}, 65.870);
+      tl.set("#cp57w146", {className: "w on"}, 65.800);
+      tl.set("#cp57w146", {className: "w"}, 66.110);
+      tl.set("#cp58", {opacity: 1}, 66.110);
+      tl.set("#cp58", {opacity: 0}, 67.130);
+      tl.fromTo("#cp58", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 66.110);
+      tl.set("#cp58w147", {className: "w on"}, 66.120);
+      tl.set("#cp58w147", {className: "w"}, 66.530);
+      tl.set("#cp58w148", {className: "w on"}, 66.460);
+      tl.set("#cp58w148", {className: "w"}, 66.950);
+      tl.set("#cp59", {opacity: 1}, 67.130);
+      tl.set("#cp59", {opacity: 0}, 68.570);
+      tl.fromTo("#cp59", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 67.130);
+      tl.set("#cp59w149", {className: "w on"}, 67.140);
+      tl.set("#cp59w149", {className: "w"}, 67.290);
+      tl.set("#cp59w150", {className: "w on"}, 67.140);
+      tl.set("#cp59w150", {className: "w"}, 67.570);
+      tl.set("#cp59w151", {className: "w on"}, 67.500);
+      tl.set("#cp59w151", {className: "w"}, 68.070);
+      tl.set("#cp59w152", {className: "w on"}, 68.000);
+      tl.set("#cp59w152", {className: "w"}, 68.570);
+      tl.set("#cp60", {opacity: 1}, 68.570);
+      tl.set("#cp60", {opacity: 0}, 69.610);
+      tl.fromTo("#cp60", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 68.570);
+      tl.set("#cp60w153", {className: "w on"}, 68.580);
+      tl.set("#cp60w153", {className: "w"}, 69.010);
+      tl.set("#cp60w154", {className: "w on"}, 68.940);
+      tl.set("#cp60w154", {className: "w"}, 69.290);
+      tl.set("#cp60w155", {className: "w on"}, 69.220);
+      tl.set("#cp60w155", {className: "w"}, 69.510);
+      tl.set("#cp61", {opacity: 1}, 69.610);
+      tl.set("#cp61", {opacity: 0}, 71.130);
+      tl.fromTo("#cp61", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 69.610);
+      tl.set("#cp61w156", {className: "w on"}, 69.620);
+      tl.set("#cp61w156", {className: "w"}, 69.990);
+      tl.set("#cp61w157", {className: "w on"}, 69.920);
+      tl.set("#cp61w157", {className: "w"}, 70.470);
+      tl.set("#cp61w158", {className: "w on"}, 70.400);
+      tl.set("#cp61w158", {className: "w"}, 70.770);
+      tl.set("#cp61w159", {className: "w on"}, 70.700);
+      tl.set("#cp61w159", {className: "w"}, 71.130);
+      tl.set("#cp62", {opacity: 1}, 71.130);
+      tl.set("#cp62", {opacity: 0}, 72.030);
+      tl.fromTo("#cp62", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 71.130);
+      tl.set("#cp62w160", {className: "w on"}, 71.140);
+      tl.set("#cp62w160", {className: "w"}, 71.350);
+      tl.set("#cp62w161", {className: "w on"}, 71.280);
+      tl.set("#cp62w161", {className: "w"}, 71.490);
+      tl.set("#cp62w162", {className: "w on"}, 71.420);
+      tl.set("#cp62w162", {className: "w"}, 71.690);
+      tl.set("#cp62w163", {className: "w on"}, 71.620);
+      tl.set("#cp62w163", {className: "w"}, 72.030);
+      tl.set("#cp63", {opacity: 1}, 72.030);
+      tl.set("#cp63", {opacity: 0}, 74.010);
+      tl.fromTo("#cp63", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 72.030);
+      tl.set("#cp63w164", {className: "w on"}, 72.040);
+      tl.set("#cp63w164", {className: "w"}, 72.550);
+      tl.set("#cp63w165", {className: "w on"}, 72.480);
+      tl.set("#cp63w165", {className: "w"}, 73.150);
+      tl.set("#cp63w166", {className: "w on"}, 73.080);
+      tl.set("#cp63w166", {className: "w"}, 73.470);
+      tl.set("#cp63w167", {className: "w on"}, 73.400);
+      tl.set("#cp63w167", {className: "w"}, 73.730);
+      tl.set("#cp63w168", {className: "w on"}, 73.660);
+      tl.set("#cp63w168", {className: "w"}, 74.010);
+      tl.set("#cp64", {opacity: 1}, 74.010);
+      tl.set("#cp64", {opacity: 0}, 74.730);
+      tl.fromTo("#cp64", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 74.010);
+      tl.set("#cp64w169", {className: "w on"}, 74.020);
+      tl.set("#cp64w169", {className: "w"}, 74.570);
+      tl.set("#cp65", {opacity: 1}, 74.730);
+      tl.fromTo("#cp65", {y: 14, filter: "blur(6px)"}, {y: 0, filter: "blur(0px)", duration: .22, ease: "power3.out", immediateRender: false}, 74.730);
+      tl.set("#cp65w170", {className: "w on"}, 74.740);
+      tl.set("#cp65w170", {className: "w"}, 75.070);
+      tl.set("#cp65w171", {className: "w on"}, 75.000);
+      tl.set("#cp65w171", {className: "w"}, 75.550);
+      tl.set("#cp65w172", {className: "w on"}, 75.480);
+      tl.set("#cp65w172", {className: "w"}, 75.930);
+      tl.set("#cp65w173", {className: "w on"}, 75.860);
+      tl.set("#cp65w173", {className: "w"}, 76.170);
+      tl.set({}, {}, 78.273);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
