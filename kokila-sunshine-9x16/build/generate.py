@@ -143,6 +143,9 @@ def wtype(lines):
     for ln in lines:
         parts = []
         for txt, kind in ln:
+            if kind == "neq":                      # drawn, not typed: the web font has no "≠" glyph
+                txt = ('<svg class="neqsvg" viewBox="0 0 100 100"><path d="M18 38 H82 M18 62 H82 M66 14 L34 86" fill="none" '
+                       'stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>')
             inner = f'<span class="wi{" red" if kind == "red" else ""}{" neq" if kind == "neq" else ""}">{txt}'
             inner += '<span class="sw"></span></span>' if kind == "red" else '</span>'
             parts.append(("" if kind == "att" or not parts else " ") + f'<span class="m">{inner}</span>')
@@ -308,6 +311,7 @@ def foot(a, b, x):
         show(f"#{n}", T(wi) - .05, b)
         js(f'tl.fromTo("#{n}", {{clipPath: "inset(-20% 100% -20% 0)", scale: 1.15}}, {{clipPath: "inset(-20% 0% -20% 0)", scale: 1, duration: .55, ease: "power3.out", immediateRender: false}}, {T(wi) - .05:.3f});')
         js(f'tl.fromTo("#{n} .nu", {{scaleX: 0}}, {{scaleX: 1, duration: .4, ease: "power3.inOut", immediateRender: false}}, {T(wi) + .35:.3f});')
+        js(f'tl.set("#{n}", {{clipPath: "none"}}, {T(wi) + .55:.3f});')
         CUES.append((T(wi) - .05, "pop"))
 
 
@@ -400,7 +404,7 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #0d0c
 #credit {{ position: absolute; left: 0; top: {(FH - 498) // 2 - 44}px; width: {FW}px; text-align: center; opacity: 0; z-index: 9;
   font: 500 20px/1 "Mono"; letter-spacing: .14em; color: rgba(244,239,232,.6); }}
 #hook {{ position: absolute; left: 70px; right: 70px; top: 300px; z-index: 12; opacity: 0;
-  font: 800 98px/1.0 "Display"; color: #fff; letter-spacing: -.025em; text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 8px 34px rgba(0,0,0,.6); }}
+  font: 800 98px/1.0 "Display"; color: #fff; letter-spacing: -.025em; filter: drop-shadow(0 3px 10px rgba(0,0,0,.35)); }}
 #hook i {{ color: #ff4d63; }}
 .fullv {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }}
 .paper, #paperbg {{ position: absolute; inset: 0; background: #f4efe8; opacity: 0; }}
@@ -422,14 +426,14 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #0d0c
 .tick {{ width: 50px; height: 50px; border-radius: 50%; background: #141414; color: #fbf8f2; display: grid; place-items: center; font: 700 30px/1 "Inter"; }}
 #stamp {{ position: absolute; right: 50px; bottom: 34px; font: 700 50px/1 "Inter"; letter-spacing: .06em; color: #c8102e;
   border: 6px solid #c8102e; padding: 12px 22px; border-radius: 10px; opacity: 0; background: rgba(251,248,242,.6); }}
-.note {{ position: absolute; z-index: 9; opacity: 0; font: italic 800 70px/1.05 "Display"; color: #fff; letter-spacing: -.02em; text-shadow: 0 4px 24px rgba(0,0,0,.6); }}
+.note {{ position: absolute; z-index: 9; opacity: 0; font: italic 800 70px/1.05 "Display"; color: #fff; letter-spacing: -.02em; filter: drop-shadow(0 3px 10px rgba(0,0,0,.4)); }}
 .frm {{ position: absolute; left: 60px; top: 400px; width: 960px; height: 1040px; overflow: hidden; border-radius: 10px;
   box-shadow: 0 30px 70px rgba(40,30,20,.35); outline: 14px solid #fff; }}
 .frm video {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 .paper .foot {{ position: absolute; left: 0; width: {FW}px; top: 1640px; text-align: center; font: 800 62px/1 "Display"; color: #141414; opacity: 0; letter-spacing: -.02em; }}
 .paper .foot i {{ color: #c8102e; }}
 .dtype {{ position: absolute; left: 80px; right: 80px; z-index: 9; opacity: 0; font: 800 90px/1.02 "Display"; color: #fff; letter-spacing: -.025em;
-  text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 8px 34px rgba(0,0,0,.6); }}
+  filter: drop-shadow(0 3px 10px rgba(0,0,0,.35)); }}
 .dtype.top {{ top: 300px; }}
 .dtype i {{ color: #ff4d63; }}
 .neq {{ color: #ff4d63; }}
@@ -453,6 +457,7 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #0d0c
 .wi.red {{ color: #ff4d63; font-style: italic; }}
 .paper .wi.red, .big .wi.red {{ color: #c8102e; }}
 .wi.neq {{ color: #ff4d63; }}
+.neqsvg {{ width: .62em; height: .62em; vertical-align: -.02em; }}
 .sw {{ position: absolute; left: 2%; right: 2%; bottom: .04em; height: .07em; background: currentColor; border-radius: 99px; transform-origin: 0% 50%; transform: scaleX(0); }}
 .ch {{ display: inline-block; }}
 .wi, .lab .ch, .ex .ch, #kw .ch, #card .hd .ch {{ opacity: 0; }}   /* revealed by the timeline at their moment */
