@@ -1,0 +1,67 @@
+[
+{
+"t": 7.35,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 14.4,
+"kind": "revbass",
+"file": "revbass_revbass.wav"
+},
+{
+"t": 15.25,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 16.2,
+"kind": "scan_tick",
+"file": "scan_tick_scan.wav"
+},
+{
+"t": 19.15,
+"kind": "scan_tick",
+"file": "scan_tick_scan.wav"
+},
+{
+"t": 21.38,
+"kind": "scan_tick",
+"file": "scan_tick_scan.wav"
+},
+{
+"t": 22.12,
+"kind": "scan_tick",
+"file": "scan_tick_scan.wav"
+},
+{
+"t": 24.34,
+"kind": "scan_tick",
+"file": "scan_tick_scan.wav"
+},
+{
+"t": 26.96,
+"kind": "scan_tick",
+"file": "scan_tick_scan.wav"
+},
+{
+"t": 31.57,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 41.25,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 49.2,
+"kind": "riser_low",
+"file": "riser_low_riser.wav"
+},
+{
+"t": 51.1,
+"kind": "impact_low",
+"file": "impact_low_impact.wav"
+}
+]
