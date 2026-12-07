@@ -14,7 +14,7 @@ start, LW = {}, {}
 for w in W:
     start.setdefault(w["line"], w["t0"])
     LW.setdefault(w["line"], []).append(w)
-S3, S4, S5 = start["j05"], start["j07"], start["j09"]
+S3, S4, S5 = start["j05"], start["j08"], start["j10"]
 
 
 def wt(line, word, nth=1):
@@ -25,7 +25,7 @@ def wt(line, word, nth=1):
     return hits[nth - 1]
 END = max(w["t1"] for w in W)
 DUR = round(END + 2.4, 2)          # the name lands, the title line follows, a short hold: about 58-59.5 s (brief 55-60)
-CARD = round(start["j11"] - .4, 2)  # brief S6: the end card carries "The work continues. The vision moves forward." and the name
+CARD = round(start["j12"] - .4, 2)  # brief S6: the end card carries "The work continues. The vision moves forward." and the name
 # owner: "different new footage": 21 Pexels clips, none used on an SST reel before (plan/footage.json); the subject's x
 # position in each landscape frame
 FOOT = os.path.join(ROOT, "footage", "pexels")
@@ -46,15 +46,16 @@ PLAN = [("7612013", 1.0, 0.0, "S1 a fountain pen moves over a page in low light"
         ("36017452", 0.5, wt("j06", "tracking") - .1, "S3 a phone lights up on a bedside table (screen unreadable)"),
         ("32336493", 0.0, wt("j06", "harassment") - .1, "S3 a network of light points (symbolic)"),
         ("6346221", 1.5, wt("j06", "attempts") - .1, "S3 a woman's face in blue screen light, concerned"),
+        ("9618040", 2.0, start["j07"] - .15, "S3 end: a figure sits facing the window light (it needs to stop)"),
         ("7948198", 4.0, S4 - .2, "S4 a man in profile in the dark, street lights behind"),
-        ("32788087", 3.0, wt("j07", "when", 2) - .1, "S4 a silhouette at a desk under a lamp"),
-        ("9618046", 0.0, wt("j07", "question") - .15, "S4 head in hand over papers"),
-        ("14470912", 0.0, start["j08"] - .15, "S4 hands open a laptop: the choice to continue"),
+        ("32788087", 3.0, wt("j08", "when", 2) - .1, "S4 a silhouette at a desk under a lamp"),
+        ("9618046", 0.0, wt("j08", "question") - .15, "S4 head in hand over papers"),
+        ("14470912", 0.0, start["j09"] - .15, "S4 hands open a laptop: the choice to continue"),
         ("6944071", 8.0, S5 - .4, "S5 curtains open, light enters the room"),
         ("35649915", 6.0, S5 + 2.2, "S5 sunrise through a studio window"),
-        ("34056836", 0.5, start["j10"] - .1, "S5 morning light across a desk by a window"),
-        ("6754817", 1.0, start["j10"] + 1.6, "S5 walking to a lit workstation"),
-        ("10577869", 1.0, start["j10"] + 3.3, "S5 a long corridor toward the light (holds to the end card)")]
+        ("34056836", 0.5, start["j11"] - .1, "S5 morning light across a desk by a window"),
+        ("6754817", 1.0, start["j11"] + 1.6, "S5 walking to a lit workstation"),
+        ("10577869", 1.0, start["j11"] + 3.3, "S5 a long corridor toward the light (holds to the end card)")]
 GRADE = ("eq=contrast=1.08:saturation=.86:gamma=.96,colorbalance=bs=.06:bm=.03:rh=-.02,"
          "curves=master='0/0.03 0.5/0.47 1/0.97',vignette=PI/4.6")
 

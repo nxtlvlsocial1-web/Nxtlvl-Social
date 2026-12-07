@@ -36,12 +36,21 @@
   "say": "A published account describes alleged hacking, tracking, harassment, and attempts to disrupt the progress of Sports Science Technology."
  },
  {
+  "id": "g4b",
+  "beat": "S3 the owner's line (firm, calm, not angry)",
+  "text": "It needs to stop, for the greater good.",
+  "ex": 0.55,
+  "cfg": 0.4,
+  "at": 27.5,
+  "say": "It needs to stop... for the greater good."
+ },
+ {
   "id": "g5",
   "beat": "S4 the test (tension, no anger)",
   "text": "When the work is challenged… when the journey is tested… the question is not just how far you have come.",
   "ex": 0.55,
   "cfg": 0.35,
-  "at": 29.3,
+  "at": 30.6,
   "say": "When the work is challenged... when the journey is tested... the question is not just how far you have come."
  },
  {
@@ -50,7 +59,7 @@
   "text": "It is whether you continue.",
   "ex": 0.6,
   "cfg": 0.35,
-  "at": 37.2,
+  "at": 38.2,
   "say": "It is... whether you continue."
  },
  {
@@ -59,7 +68,7 @@
   "text": "Because progress is not defined by the obstacles placed in its path. It is defined by the determination to keep moving.",
   "ex": 0.55,
   "cfg": 0.4,
-  "at": 41.3,
+  "at": 41.9,
   "say": "Because progress is not defined by the obstacles placed in its path. It is defined... by the determination to keep moving."
  },
  {
@@ -68,7 +77,7 @@
   "text": "The work continues. The vision moves forward.",
   "ex": 0.55,
   "cfg": 0.4,
-  "at": 50.6,
+  "at": 51.0,
   "say": "The work continues. The vision... moves forward."
  },
  {
@@ -77,7 +86,7 @@
   "text": "Sports Science Technology.",
   "ex": 0.5,
   "cfg": 0.4,
-  "at": 55.2,
+  "at": 55.5,
   "say": "Sports Science Technology."
  }
 ]

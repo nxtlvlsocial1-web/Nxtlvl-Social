@@ -1,4 +1,4 @@
-# Sports Science Technology: The Journey Continues (Instagram / Facebook Reels, 9:16), v1 draft
+# Sports Science Technology: The Journey Continues (Instagram / Facebook Reels, 9:16), v2 draft
 
 Brief: brief/brief.pdf ("SST_The_Journey_Continues_Editor_Production_Brief"). Restrained, resilience-led documentary
 brand film, 55-60 s, English voiceover plus subtitles, deep navy / matte black / white with royal-blue accents, the
@@ -9,16 +9,19 @@ Owner's changes to the brief:
    CONTINUES. (the brief's own title) and the last spoken line is the name.
 2. The brand is said and shown in full as "Sports Science Technology" (no "SST" in the voice, the end card or the
    hashtags).
-3. All footage is new: 21 Pexels clips, none used on an earlier SST reel (plan/footage.json).
+3. All footage is new: 22 Pexels clips, none used on an earlier SST reel (plan/footage.json).
 4. New music: "Echoes" by zero-project (CC BY 3.0), a slow, hopeful piano-and-strings build that sits under the voice
    and lifts with the turn to "moving forward". Never used on any of our reels before.
+5. v2 (owner): the reel says these problems need to stop for the greater good. Right after the attributed
+   allegation the voice says "It needs to stop, for the greater good." with the headline IT NEEDS TO STOP. / FOR THE
+   GREATER GOOD.; on "stop" the disruption visuals cut out and the picture goes still. The same line is in the post.
 
 Build: voice build/vo_cb.py + build/vo_pick.py (the voice of SST's earlier reels), footage build/prep.py (one navy
 documentary grade), composition build/generate.py (HyperFrames + GSAP), sound build/sfx_mix.py.
 
 ## Script and scenes
 
-59.4 s. Voice and on-screen text follow the brief; only "far from over" is gone and the closing line is the name.
+59.7 s. Voice and on-screen text follow the brief; only "far from over" is gone and the closing line is the name.
 
 | Time | Voiceover | On screen / picture |
 |---|---|---|
@@ -26,9 +29,10 @@ documentary grade), composition build/generate.py (HyperFrames + GSAP), sound bu
 | 7.4 | Years of work. Ideas built with purpose. A vision that deserves to move forward. | YEARS OF WORK. / A VISION WITH PURPOSE. (drawing plans, pinning notes, sketching, studying a plan) |
 | 15.3 | But sometimes, the journey faces challenges no one sees. | CHALLENGES BEHIND THE SCENES. (the grade darkens; a face lit by a screen; faint network lines draw in) |
 | 19.4 | A published account describes alleged hacking, tracking, harassment and attempts to disrupt the progress of Sports Science Technology. | ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT (laptop in the dark, a phone lights up, network of light points, scanline flickers) |
-| 29.3 | When the work is challenged... when the journey is tested... the question is not just how far you have come. It is whether you continue. | THE JOURNEY IS TESTED. / THE VISION REMAINS. (profile in the dark, a silhouette at a desk, head in hand, hands open a laptop) |
-| 41.3 | Because progress is not defined by the obstacles placed in its path. It is defined by the determination to keep moving. | THE WORK CONTINUES. / THE VISION MOVES FORWARD. (curtains open, sunrise, morning light on a desk, walking to a workstation, a corridor toward the light) |
-| 50.2 | The work continues. The vision moves forward. Sports Science Technology. | End card: official logo on white, SPORTS SCIENCE TECHNOLOGY / THE JOURNEY CONTINUES. (held 9 s) |
+| 27.5 | It needs to stop, for the greater good. | IT NEEDS TO STOP. / FOR THE GREATER GOOD. (the network lines and flickers cut out on "stop"; a figure sits facing the window light) |
+| 30.6 | When the work is challenged... when the journey is tested... the question is not just how far you have come. It is whether you continue. | THE JOURNEY IS TESTED. / THE VISION REMAINS. (profile in the dark, a silhouette at a desk, head in hand, hands open a laptop) |
+| 41.9 | Because progress is not defined by the obstacles placed in its path. It is defined by the determination to keep moving. | THE WORK CONTINUES. / THE VISION MOVES FORWARD. (curtains open, sunrise, morning light on a desk, walking to a workstation, a corridor toward the light) |
+| 50.6 | The work continues. The vision moves forward. Sports Science Technology. | End card: official logo on white, SPORTS SCIENCE TECHNOLOGY / THE JOURNEY CONTINUES. (held 9 s) |
 
 The allegation is worded exactly as the brief attributes it ("A published account describes alleged ..."), with the
 brief's on-screen attribution ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT, readable. The disruption visuals are
@@ -50,6 +54,8 @@ Behind every vision, there is a journey the world may never see.
 Years of work. A purpose-driven initiative. And challenges that test the determination to keep moving forward.
 
 A published account describes alleged digital interference, tracking and harassment connected to the journey of Sports Science Technology.
+
+It needs to stop, for the greater good.
 
 This is not just a story about obstacles. It is a reminder that meaningful progress demands resilience, patience and the courage to continue.
 

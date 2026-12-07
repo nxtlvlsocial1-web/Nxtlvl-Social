@@ -51,8 +51,8 @@ def wt(line, word):
     raise SystemExit(f"{word} not in {line}")
 
 
-# sentence ids (build/relabel.py): j00-j01 S1, j02-j04 S2, j05-j06 S3, j07-j08 S4, j09-j10 S5, j11-j13 S6
-S3, S4, S5 = start["j05"], start["j07"], start["j09"]
+# sentence ids (build/relabel.py): j00-j01 S1, j02-j04 S2, j05-j06 S3, j07 the owner's line (S3 end), j08-j09 S4, j10-j11 S5, j12-j14 S6
+S3, S4, S5 = start["j05"], start["j08"], start["j10"]
 
 # ------------------------------------------------------------------ footage: each shot on its own track, a slow dissolve in,
 # a slow push (scale 1.0 -> 1.07): documentary pace, every shot keeps moving
@@ -68,7 +68,7 @@ for k, s in enumerate(E["shots"]):
 # then the workspace gains light as the work resumes (the brief's "gradual shift toward balanced tones")
 HTML.append('<div id="dark"></div><div id="dawn"></div>')
 ft("#dark", S3 - .6, 1.6, "{opacity: 0}", "{opacity: 1}", "power1.inOut")
-to("#dark", start["j08"] + .4, 3.2, "{opacity: 0}", "power1.inOut")
+to("#dark", start["j09"] + .4, 3.2, "{opacity: 0}", "power1.inOut")
 ft("#dawn", S5 - .4, 6.0, "{opacity: 0}", "{opacity: 1}", "power1.inOut")
 to("#dawn", CARD - .4, .5, "{opacity: 0}", "power1.in")
 
@@ -83,7 +83,9 @@ HTML.append('<svg id="net" viewBox="0 0 1080 1920">'
 js(f'tl.fromTo("#net .nl", {{strokeDasharray: 420, strokeDashoffset: 420}}, {{strokeDashoffset: 0, duration: 2.4, stagger: .22, ease: "power1.inOut", immediateRender: false}}, {S3 + .6:.3f});')
 ft("#net .nn", S3 + 1.0, .5, "{opacity: 0}", "{opacity: 1}", "power1.out")
 ft("#net", S3 + .5, .8, "{opacity: 0}", "{opacity: .55}", "power1.out")
-to("#net", S4 - .6, .8, "{opacity: 0}", "power1.in")
+# owner: "it needs to stop, for the greater good": on "stop" the disruption visuals cut out, one low hit, and the frame holds still
+to("#net", wt("j07", "stop"), .25, "{opacity: 0}", "power2.in")
+sfx("thump", wt("j07", "stop"))
 HTML.append('<div id="scan"></div>')
 flick = [S3 + .9, start["j06"] - .25, wt("j06", "hacking"), wt("j06", "tracking"), wt("j06", "disrupt"), endl["j06"] + .2]
 for t in flick:
@@ -98,9 +100,10 @@ sfx("revbass", S3 - .9)
 # ------------------------------------------------------------------ headlines: the brief's on-screen text, two beats each
 HEADS = [("EVERY VISION", "HAS A JOURNEY.", 0.0, 1.2, start["j02"]),
          ("YEARS OF WORK.", 'A VISION WITH <em>PURPOSE</em>.', start["j02"], wt("j04", "vision"), S3),
-         ("CHALLENGES BEHIND THE SCENES.", "ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT", S3, start["j06"], S4),
-         ("THE JOURNEY IS TESTED.", 'THE VISION <em>REMAINS</em>.', wt("j07", "tested") - .2, start["j08"], S5),
-         ("THE WORK CONTINUES.", 'THE VISION <em>MOVES FORWARD</em>.', S5, start["j10"], CARD)]
+         ("CHALLENGES BEHIND THE SCENES.", "ALLEGATIONS DESCRIBED IN A PUBLISHED ACCOUNT", S3, start["j06"], start["j07"] - .1),
+         ("IT NEEDS TO STOP.", 'FOR THE <em>GREATER GOOD</em>.', start["j07"] - .15, wt("j07", "for"), S4),
+         ("THE JOURNEY IS TESTED.", 'THE VISION <em>REMAINS</em>.', wt("j08", "tested") - .2, start["j09"], S5),
+         ("THE WORK CONTINUES.", 'THE VISION <em>MOVES FORWARD</em>.', S5, start["j11"], CARD)]
 for k, (a, b, t0, tb, t1) in enumerate(HEADS):
     cls = " attr" if k == 2 else ""
     HTML.append(f'<div class="hd{cls}" id="hd{k}"><div class="ln a"><span>{a}</span></div><div class="ln b"><span>{b}</span></div><i class="bar"></i></div>')
@@ -118,7 +121,7 @@ for k, (a, b, t0, tb, t1) in enumerate(HEADS):
         ft(f"#hd{k} .bar", t0 + .15, .8, "{scaleX: 0}", "{scaleX: 1}", "power3.inOut")
         sfx("swish", t0 - .05)
     to(f"#hd{k}", t1 - .45, .4, "{opacity: 0, y: -10}", "power2.in")
-for k, t in ((1, wt("j04", "vision") + .35), (3, start["j08"] + .35), (4, start["j10"] + .35)):
+for k, t in ((1, wt("j04", "vision") + .35), (3, wt("j07", "greater") + .2), (4, start["j09"] + .35), (5, start["j11"] + .35)):
     ft(f"#hd{k} em", t, .6, "{backgroundSize: '0% 100%'}", "{backgroundSize: '100% 100%'}", "power2.out")
 
 # ------------------------------------------------------------------ subtitles: the exact script, 1-2 lines, on a subtle backing
@@ -171,8 +174,8 @@ ft("#card", CARD, .9, "{opacity: 0}", "{opacity: 1}", "power2.inOut")
 ft("#sweep", CARD + .2, 2.6, "{xPercent: -160}", "{xPercent: 160}", "power2.inOut")
 ft("#logo", CARD + .9, 1.0, "{opacity: 0, scale: .95}", "{opacity: 1, scale: 1}", "power3.out")
 sfx("impact_low", CARD + .9)
-ft("#nm", start["j13"] - .1, .7, "{opacity: 0, y: 14}", "{opacity: 1, y: 0}", "power3.out")
-ft("#tag", endl["j13"] + .25, .8, "{opacity: 0, y: 14}", "{opacity: 1, y: 0}", "power3.out")
+ft("#nm", start["j14"] - .1, .7, "{opacity: 0, y: 14}", "{opacity: 1, y: 0}", "power3.out")
+ft("#tag", endl["j14"] + .25, .8, "{opacity: 0, y: 14}", "{opacity: 1, y: 0}", "power3.out")
 sfx("riser_low", CARD - 1.0)
 
 CSS = f"""

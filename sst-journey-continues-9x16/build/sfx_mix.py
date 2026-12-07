@@ -25,7 +25,7 @@ _end = {w["line"]: w["t1"] for w in _W}
 _start = {}
 for _w in _W:
     _start.setdefault(_w["line"], _w["t0"])
-DIPS = [(_end["j08"] - .2, _start["j09"] + .3)]
+DIPS = [(_end["j09"] - .2, _start["j10"] + .3)]
 DIP_EXPR = "1" + "".join(f"-0.75*clip((t-{a:.2f})/0.6,0,1)*clip(({b:.2f}-t)/0.9,0,1)" for a, b in DIPS)
 # kind -> (files, peak dBFS, max length s)
 KINDS = {
