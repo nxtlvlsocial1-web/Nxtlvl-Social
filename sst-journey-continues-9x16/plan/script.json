@@ -1,0 +1,83 @@
+[
+ {
+  "id": "g1",
+  "beat": "S1 the unseen journey (quiet, reflective)",
+  "text": "Some journeys are about more than progress. They are about what happens behind the scenes.",
+  "ex": 0.5,
+  "cfg": 0.4,
+  "at": null,
+  "say": "Some journeys... are about more than progress. They are about what happens... behind the scenes."
+ },
+ {
+  "id": "g2",
+  "beat": "S2 years of work (measured)",
+  "text": "Years of work. Ideas built with purpose. A vision that deserves to move forward.",
+  "ex": 0.5,
+  "cfg": 0.4,
+  "at": 7.4,
+  "say": "Years of work. Ideas, built with purpose. A vision... that deserves to move forward."
+ },
+ {
+  "id": "g3",
+  "beat": "S3 challenges (darker, restrained)",
+  "text": "But sometimes, the journey faces challenges no one sees.",
+  "ex": 0.55,
+  "cfg": 0.4,
+  "at": 15.3,
+  "say": "But sometimes... the journey faces challenges no one sees."
+ },
+ {
+  "id": "g4",
+  "beat": "S3 the attributed account (careful, even)",
+  "text": "A published account describes alleged hacking, tracking, harassment and attempts to disrupt the progress of Sports Science Technology.",
+  "ex": 0.45,
+  "cfg": 0.45,
+  "at": 19.4,
+  "say": "A published account describes alleged hacking, tracking, harassment, and attempts to disrupt the progress of Sports Science Technology."
+ },
+ {
+  "id": "g5",
+  "beat": "S4 the test (tension, no anger)",
+  "text": "When the work is challenged… when the journey is tested… the question is not just how far you have come.",
+  "ex": 0.55,
+  "cfg": 0.35,
+  "at": 29.3,
+  "say": "When the work is challenged... when the journey is tested... the question is not just how far you have come."
+ },
+ {
+  "id": "g6",
+  "beat": "S4 the turn (quiet conviction)",
+  "text": "It is whether you continue.",
+  "ex": 0.6,
+  "cfg": 0.35,
+  "at": 37.2,
+  "say": "It is... whether you continue."
+ },
+ {
+  "id": "g7",
+  "beat": "S5 moving forward (warmer, assured)",
+  "text": "Because progress is not defined by the obstacles placed in its path. It is defined by the determination to keep moving.",
+  "ex": 0.55,
+  "cfg": 0.4,
+  "at": 41.3,
+  "say": "Because progress is not defined by the obstacles placed in its path. It is defined... by the determination to keep moving."
+ },
+ {
+  "id": "g8",
+  "beat": "S6 the line (confident, calm)",
+  "text": "The work continues. The vision moves forward.",
+  "ex": 0.55,
+  "cfg": 0.4,
+  "at": 50.6,
+  "say": "The work continues. The vision... moves forward."
+ },
+ {
+  "id": "g9",
+  "beat": "S6 brand (owner: say the name in full; no 'far from over')",
+  "text": "Sports Science Technology.",
+  "ex": 0.5,
+  "cfg": 0.4,
+  "at": 55.2,
+  "say": "Sports Science Technology."
+ }
+]
