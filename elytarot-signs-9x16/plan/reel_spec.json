@@ -1,0 +1,26 @@
+{
+ "title": "Ely Tarot 3 signs 9x16",
+ "total": 27.0, "end": 19.95, "btn": 23.1,
+ "fx": {"snow": false, "ask": 19.95, "reveal": null, "gift": null, "end": 20.6, "total": 27.0},
+ "videos": [
+  {"id": "v1", "f": "4071182", "s": 0.0, "d": 3.0, "m": 2.0, "pos": "74% 50%"},
+  {"id": "v2", "f": "7413263", "s": 2.95, "d": 3.85, "m": 2.0, "pos": "45% 50%"},
+  {"id": "v3", "f": "6688138", "s": 6.75, "d": 2.85, "m": 0.5},
+  {"id": "v4", "f": "10121926", "s": 9.55, "d": 0.55, "m": 10.0},
+  {"id": "v5", "f": "7976325", "s": 10.05, "d": 1.4, "m": 2.0},
+  {"id": "v6", "f": "5838469", "s": 11.4, "d": 4.6, "m": 2.0},
+  {"id": "v7", "f": "16998437", "s": 15.95, "d": 4.05, "m": 0.5},
+  {"id": "v8", "f": "4071182", "s": 19.95, "d": 7.05, "m": 6.0, "pos": "60% 50%", "blur": true, "z1": 1.04}
+ ],
+ "scenes": "      <div id=\"s1\" class=\"clip full\" data-start=\"0\" data-duration=\"3.0\" data-track-index=\"3\">\n        <div id=\"h1\" class=\"hl\" style=\"top:290px\"><span class=\"line cz goldtx\" style=\"font-size:170px; line-height:1.0\">3 SIGNS</span><span class=\"line it\" style=\"font-size:64px\">the Universe is</span><span class=\"line cz goldtx\" style=\"font-size:100px; line-height:1.05\">GUIDING YOU</span></div>\n      </div>\n      <div id=\"s2\" class=\"clip full\" data-start=\"2.95\" data-duration=\"3.85\" data-track-index=\"3\">\n        <div id=\"g1\" class=\"hl\" style=\"top:280px\"><span class=\"line\"><span class=\"tag\">SIGN 1</span></span><span class=\"line it\" style=\"font-size:60px\">You keep seeing</span><span class=\"line cz goldtx\" style=\"font-size:88px; line-height:1.06\">REPEATING</span><span class=\"line cz goldtx\" style=\"font-size:88px; line-height:1.06\">NUMBERS</span></div>\n        <div id=\"n1111\" class=\"big\" style=\"top:760px\">11:11</div>\n      </div>\n      <div id=\"s3\" class=\"clip full\" data-start=\"6.75\" data-duration=\"4.65\" data-track-index=\"3\">\n        <div id=\"g2\" class=\"hl\" style=\"top:280px\"><span class=\"line\"><span class=\"tag\">SIGN 2</span></span><span class=\"line it\" style=\"font-size:60px\">The same message</span><span class=\"line cz goldtx\" style=\"font-size:84px; line-height:1.06\">KEEPS FINDING</span><span class=\"line cz goldtx\" style=\"font-size:84px; line-height:1.06\">YOU</span>\n          <div class=\"chips\"><span class=\"chip\" id=\"k1\">a song</span><span class=\"chip\" id=\"k2\">a book</span><span class=\"chip\" id=\"k3\">a stranger's words</span></div></div>\n      </div>\n      <div id=\"s4\" class=\"clip full\" data-start=\"11.4\" data-duration=\"4.6\" data-track-index=\"3\">\n        <div id=\"g3\" class=\"hl\" style=\"top:280px\"><span class=\"line\"><span class=\"tag\">SIGN 3</span></span><span class=\"line it\" style=\"font-size:60px\">A quiet pull towards</span><span class=\"line cz goldtx\" style=\"font-size:104px; line-height:1.06\">A NEW PATH</span></div>\n      </div>\n      <div id=\"s5\" class=\"clip full\" data-start=\"15.95\" data-duration=\"4.0\" data-track-index=\"3\">\n        <div id=\"fam\" class=\"hl\" style=\"top:290px\"><span class=\"line cz goldtx\" style=\"font-size:96px\">SOUND FAMILIAR?</span><span class=\"line it\" style=\"font-size:58px; margin-top:12px\">The Universe may be</span><span class=\"line it\" style=\"font-size:58px\">trying to tell you something</span></div>\n      </div>",
+ "endText": "        <div id=\"ctA\" class=\"hl\" style=\"top:450px\"><span class=\"line it\" style=\"font-size:62px\">Ask</span><span class=\"line cz goldtx\" style=\"font-size:118px; line-height:1.0\">ELY TAROT</span><span class=\"line it\" style=\"font-size:56px\">what it means</span></div>",
+ "caps": [
+  [0.2, 2.48, "Three signs the Universe is guiding you."],
+  [2.98, 6.31, "One. You keep seeing repeating numbers, like <em>11:11</em>."],
+  [6.76, 10.96, "Two. The same message keeps finding you, in a song, a book, a stranger's words."],
+  [11.41, 15.38, "Three. You feel a quiet pull towards a new path, and you just can't ignore it."],
+  [15.98, 19.44, "Sound familiar? The Universe may be trying to tell you something."],
+  [19.94, 23.56, "Ask <em>Ely Tarot</em> what it means. Visit <em>elytarot.com</em>"]
+ ],
+ "js": "      tl.fromTo(\"#h1 .cz\", { scale: 1.1, filter: \"blur(4px)\" }, { scale: 1, filter: \"blur(0px)\", duration: 0.8, ease: \"power2.out\", stagger: 0.2 }, 0);\n      tl.to(\"#h1\", { opacity: 0, y: -20, duration: 0.2 }, 2.75);\n      head(\"#g1\", 3.0, 6.55, 1.0);\n      tl.fromTo(\"#n1111\", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: \"back.out(1.8)\" }, 5.15);\n      tl.fromTo(\"#n1111\", { scale: 1 }, { scale: 1.06, duration: 0.35, ease: \"sine.inOut\", repeat: 2, yoyo: true, immediateRender: false }, 5.6);\n      head(\"#g2\", 6.8, 11.2, 0.7);\n      [[\"#k1\", 9.15], [\"#k2\", 9.65], [\"#k3\", 10.05]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, scale: 0.5, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: \"back.out(2.2)\" }, t));\n      head(\"#g3\", 11.45, 15.75, 0.9);\n      head(\"#fam\", 16.0, 19.75, 0.0);\n      tl.fromTo(\"#ctA\", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 20.25);"
+}

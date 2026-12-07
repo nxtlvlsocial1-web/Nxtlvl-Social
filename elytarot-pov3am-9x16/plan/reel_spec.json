@@ -1,0 +1,26 @@
+{
+ "title": "Ely Tarot POV 3am 9x16",
+ "total": 22.0, "end": 16.2, "btn": 18.3,
+ "fx": {"snow": false, "ask": 6.6, "reveal": 9.35, "gift": null, "end": 16.8, "total": 22.0},
+ "videos": [
+  {"id": "v1", "f": "6753822", "s": 0.0, "d": 3.0, "m": 8.0},
+  {"id": "v2", "f": "7413263", "s": 2.95, "d": 3.2, "m": 6.0, "pos": "45% 50%"},
+  {"id": "v3", "f": "4057256", "s": 6.1, "d": 2.45, "m": 3.0},
+  {"id": "v4", "f": "4057256", "s": 8.5, "d": 1.9, "m": 5.45, "blur": true, "z1": 1.04},
+  {"id": "v5", "f": "6782213", "s": 10.35, "d": 2.85, "m": 1.0},
+  {"id": "v6", "f": "9780882", "s": 13.15, "d": 3.1, "m": 3.0},
+  {"id": "v7", "f": "6782213", "s": 16.2, "d": 5.8, "m": 5.0, "blur": true, "z1": 1.04}
+ ],
+ "scenes": "      <div id=\"s1\" class=\"clip full\" data-start=\"0\" data-duration=\"2.95\" data-track-index=\"3\">\n        <div id=\"clock\" class=\"big\" style=\"top:290px; opacity:1; font-size:210px\">3:00 AM</div>\n        <div id=\"h1\" class=\"hl\" style=\"top:540px\"><span class=\"line it coldtx\" style=\"font-size:70px\">Overthinking.</span><span class=\"line cz coldtx\" style=\"font-size:96px\">AGAIN.</span></div>\n      </div>\n      <div id=\"s2\" class=\"clip full\" data-start=\"2.95\" data-duration=\"3.15\" data-track-index=\"3\">\n        <div id=\"q\" class=\"hl\" style=\"top:300px\"><span class=\"line it coldtx\" id=\"q1\" style=\"font-size:76px\">Will it work out?</span><span class=\"line it coldtx\" id=\"q2\" style=\"font-size:76px; margin-top:10px\">Should I stay,</span><span class=\"line it coldtx\" id=\"q3\" style=\"font-size:76px\">or should I go?</span></div>\n      </div>\n      <div id=\"s3\" class=\"clip full\" data-start=\"6.1\" data-duration=\"2.4\" data-track-index=\"3\">\n        <div id=\"ask\" class=\"hl\" style=\"top:290px\"><span class=\"line it\" style=\"font-size:72px\">So she asked</span><span class=\"line cz goldtx\" style=\"font-size:140px; line-height:1.05\">ELY TAROT</span></div>\n      </div>\n      <div id=\"s4\" class=\"clip full\" data-start=\"8.5\" data-duration=\"1.85\" data-track-index=\"3\">\n        <div id=\"card\" class=\"hl\" style=\"top:270px\"><span class=\"line it\" style=\"font-size:66px\">The card?</span><span class=\"line cz goldtx\" style=\"font-size:120px; line-height:1.05\">THE STAR</span></div>\n      </div>\n      <div id=\"s5\" class=\"clip full\" data-start=\"10.35\" data-duration=\"2.85\" data-track-index=\"3\">\n        <div id=\"hope\" class=\"hl\" style=\"top:290px\"><span class=\"line cz goldtx\" id=\"w1\" style=\"font-size:120px; line-height:1.05\">HOPE.</span><span class=\"line cz goldtx\" id=\"w2\" style=\"font-size:120px; line-height:1.05\">HEALING.</span><span class=\"line it\" id=\"w3\" style=\"font-size:62px; margin-top:8px\">A brighter path ahead.</span></div>\n      </div>\n      <div id=\"s6\" class=\"clip full\" data-start=\"13.15\" data-duration=\"3.05\" data-track-index=\"3\">\n        <div id=\"lit\" class=\"hl\" style=\"top:290px\"><span class=\"line it\" style=\"font-size:60px\">Sometimes, all you need is</span><span class=\"line cz goldtx\" style=\"font-size:100px; line-height:1.06\">A LITTLE</span><span class=\"line cz goldtx\" style=\"font-size:100px; line-height:1.06\">GUIDANCE</span></div>\n      </div>",
+ "endText": "        <div id=\"ctA\" class=\"hl\" style=\"top:450px\"><span class=\"line it\" style=\"font-size:58px\">Ask your question</span><span class=\"line cz goldtx\" style=\"font-size:118px; line-height:1.0\">ELY TAROT</span></div>",
+ "caps": [
+  [0.2, 2.46, "3 a.m. Overthinking. Again."],
+  [2.96, 5.42, "Will it work out? Should I stay, or should I go?"],
+  [6.12, 7.8, "So she asked <em>Ely Tarot</em>."],
+  [8.6, 9.99, "The card? <em>The Star.</em>"],
+  [10.39, 12.58, "Hope. Healing. A brighter path ahead."],
+  [13.18, 15.77, "Sometimes, all you need is a little guidance."],
+  [16.27, 18.61, "Ask your question at <em>elytarot.com</em>"]
+ ],
+ "js": "      tl.fromTo(\"#clock\", { scale: 1.06 }, { scale: 1, duration: 1.2, ease: \"power2.out\" }, 0);\n      tl.fromTo(\"#clock\", { opacity: 1 }, { opacity: 0.55, duration: 0.25, ease: \"none\", repeat: 3, yoyo: true, immediateRender: false }, 0.9);\n      tl.fromTo(\"#h1 .it\", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 0.9);\n      tl.fromTo(\"#h1 .cz\", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: \"power4.out\" }, 1.75);\n      tl.to([\"#clock\", \"#h1\"], { opacity: 0, duration: 0.2 }, 2.75);\n      [[\"#q1\", 3.0], [\"#q2\", 4.15], [\"#q3\", 4.75]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, y: 18, filter: \"blur(6px)\" }, { opacity: 1, y: 0, filter: \"blur(0px)\", duration: 0.35, ease: E }, t));\n      tl.to(\"#q\", { opacity: 0, y: -20, duration: 0.22 }, 5.9);\n      head(\"#ask\", 6.12, 8.3, 0.45);\n      head(\"#card\", 8.6, 10.2, 0.75);\n      [[\"#w1\", 10.4], [\"#w2\", 11.0], [\"#w3\", 11.65]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, scale: 0.75, filter: \"blur(8px)\" }, { opacity: 1, scale: 1, filter: \"blur(0px)\", duration: 0.45, ease: \"back.out(1.6)\" }, t));\n      tl.to(\"#hope\", { opacity: 0, y: -20, duration: 0.22 }, 12.95);\n      head(\"#lit\", 13.2, 16.0, 0.9);\n      tl.fromTo(\"#ctA\", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 16.5);"
+}
