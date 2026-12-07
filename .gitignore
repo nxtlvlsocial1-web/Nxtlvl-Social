@@ -32,3 +32,6 @@ surrender-ad-9x16/cache/
 surrender-ad-9x16/.hyperframes/
 surrender-ad-9x16/assets/img/last_full.png
 spin-bout-u-drake/assets/sfx/
+
+# ui-taste reference screens (460 MB of product screenshots): fetched per machine with `npx skills add rob1-alt/ui-taste`
+.claude/skills/ui-taste/library/

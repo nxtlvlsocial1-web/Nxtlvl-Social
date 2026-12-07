@@ -1,0 +1,6 @@
+interface:
+  display_name: "Truth Serum"
+  short_description: "Brutal honesty and evidence discipline"
+  default_prompt: "Use $truth-serum to audit this idea brutally, state uncertainty, and tell me what is actually weak."
+policy:
+  allow_implicit_invocation: true

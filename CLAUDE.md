@@ -48,6 +48,38 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Frame-sequence video (HyperFrames / Remotion style)     | `video-hyperframes`                           |
 | Old opening-hook diagnosis, only when asked by name (Chinese) | `dbs-hook` (deprecated)                 |
 
+**Marketing, SEO and AI search (added December 2026):**
+
+| Need                                                    | Skill                                         |
+| ------------------------------------------------------- | --------------------------------------------- |
+| Marketing judgement calls: ads, pricing, offers, launch, CRO, emails, cold email, PR, referrals (52 skills) | `ads`, `pricing`, `offers`, `launch`, `cro`, `emails`, `cold-email`, `public-relations`, `marketing-plan`, `marketing-ideas`, … (`coreyhaines31/marketingskills`) |
+| Paid-media analysis from exports: CPA diagnostics, fatigue, budget split, pacing, audits, client reports (45) | `cpa-diagnostics`, `creative-fatigue-detection`, `ad-spend-allocator`, `meta-ads-audit`, `client-report-narratives`, … (`Ryze-AI-Adgent/marketing-engineering-skills`) |
+| Search Console and GA4 based SEO: audit, keyword research, rank tracking, content briefs, backlinks | `seo-audit-gsc`, `keyword-research`, `rank-tracking`, `content-brief`, `competitor-gap`, `backlink-check`, `seo-vs-ads`, `ai-visibility` |
+| GEO / AEO audits and reports (AI search visibility)     | `geo`, `geo-audit`, `geo-citability`, `geo-llmstxt`, `geo-report`, `geo-schema`, … (`zubair-trabzada/geo-seo-claude`); `geo-optimizer` (needs `pip install geo-optimizer-skill`) |
+| GTM content pipeline: brand research, keywords, prompts people ask AI, content plan, SEO/GEO pages, backlinks | `research-brand`, `research-keywords`, `geo-content-research`, `geo-content-planning`, `write-seo-geo-content`, `audit-website-aeo`, `improve-aeo-geo`, `build-backlinks` |
+
+**3D and motion websites:**
+
+| Need                                                    | Skill                                         |
+| ------------------------------------------------------- | --------------------------------------------- |
+| Any Three.js job: scene, materials, lighting, shaders, R3F, performance, debugging (24) | `threejs-web` (router), `threejs-scene`, `threejs-materials`, `threejs-r3f`, `threejs-performance`, … |
+| Awwwards-style scroll-driven 3D site (Three.js + GSAP + Lenis) | `awwwards-3d`                              |
+| Brief to animated website, measured in a real browser   | `brief2motion`                                |
+| R3F scaffold, scroll-linked 3D, post-processing, asset compression | `scaffold-3d-site`, `scroll-3d-scene`, `add-postprocessing`, `optimize-3d-assets` |
+| Procedural 3D scenes, product reels, scroll films, cursor-following mascot, transparent video, frame-exact capture | `threejs-scene`, `render-reel`, `scroll-film`, `cursor-rig`, `alpha-cutout`, `frame-capture`, `motion-assets`, `site-check` |
+
+**Anti-slop design and UI taste:**
+
+| Need                                                    | Skill                                         |
+| ------------------------------------------------------- | --------------------------------------------- |
+| Catalogue of AI-design tells and fixes; anti-slop writing | `deslop-ui`, `deslop-writing`              |
+| Strict anti-slop UI gate, premium design and UX judging  | `no-slop`, `perfect-design`, `perfect-ux`, `reality-skill`, `truth-serum`, `anti-slop-design` |
+| UI taste from real product screens (Linear, Stripe, Vercel style) | `ui-taste` (its 460 MB screen library is gitignored; fetch with `npx skills add rob1-alt/ui-taste`) |
+| Design on the Superdesign canvas; Figma variables from tokens | `superdesign`, `ux-skill-foundations`     |
+| Branded diagrams and charts as HTML/SVG/PNG             | `diagram-design`                              |
+| Colour palettes with WCAG checks; brand identity sets   | `color-palette-designer`, `brand-identity`    |
+| Design skills and accessibility (small)                 | `design-skill-os`                             |
+
 **Carousels and static graphics:**
 
 | Need                                                    | Skill                                         |
@@ -81,6 +113,16 @@ All skills except our own are third-party, and their versions are pinned in `ski
   the author's development files (including their own CLAUDE.md). Its scripts are local; never run its remote `deslop` service unasked.
 - fal skills (`commercial`, `ugc`, `marketing`, `storytelling`, `cinematography`, `fal-prompting`,
   `model-routing`): `fal-ai-community/skills`
+- December 2026 additions, all pinned in `skills-lock.json`: `coreyhaines31/marketingskills` (full set), `Ryze-AI-Adgent/marketing-engineering-skills`,
+  `Ryze-AI-Adgent/open-seo-mcp-claude-skills` (its `seo-audit` is installed as `seo-audit-gsc` so it does not replace claude-seo's),
+  `zubair-trabzada/geo-seo-claude`, `Auriti-Labs/geo-optimizer-skill` (skill files only; the Python package is installed with pip),
+  `onvoyage-ai/gtm-engineer-skills`, `Moh4696/open-3d-skills`, `cesartevisual/threejs-skills`, `skinnye/3d-web-pack`,
+  `tsogjavklann/awwwards-3d` and `qualixar/brief2motion` (copied in by hand because their SKILL.md front matter does not parse;
+  only the description line is quoted), `superdesigndev/superdesign-skill`, `Laith0003/ux-skill`, `rob1-alt/ui-taste`,
+  `Ferousco-dev/anti-slop-design`, `kmaida/deslop-skills`, `lcsxu/zero-slop`, `cathrynlavery/diagram-design`,
+  `frhscopex/design-skill-os`, `visualife/color-palette-designer-skill`, `darbycommunal344/brand-identity-skill`.
+  `nicohodt/claude-code-ui-ux-skill` was tried and dropped: it is a copy of `ui-ux-pro-max` that overwrites the original with
+  a smaller database.
 
 Don't edit them by hand. Update one with:
 
@@ -88,8 +130,8 @@ Don't edit them by hand. Update one with:
 npx skills add <source-repo> --skill <name> --agent claude-code -y
 ```
 
-The `seo*` skills and `.claude/agents/seo-*.md` are third-party too ([claude-seo](https://github.com/AgriciDaniel/claude-seo)
-v2.5.0, copied in with `${CLAUDE_PLUGIN_ROOT}` paths rewritten to `.claude/skills/...`). Build its Python runtime once per
+The `seo*` skills and `.claude/agents/seo-*.md` (except `seo-audit-gsc`, `seo-bing`, `seo-posthog`, `seo-shopify` and `seo-vs-ads`, which come from the Ryze pack) are third-party too ([claude-seo](https://github.com/AgriciDaniel/claude-seo)
+v2.5.0, copied in with `${CLAUDE_PLUGIN_ROOT}` paths rewritten to `.claude/skills/...`). Do not reinstall it with `npx skills add`: that replaces the rewritten paths and deletes the runtime files. Build its Python runtime once per
 machine with `.claude/skills/seo/scripts/claude-seo setup`; run its scripts with `.claude/skills/seo/scripts/claude-seo run <script>.py`.
 
 The design and UI skills (`ui-ux-pro-max`, `frontend-design`, `design-taste-frontend`, `web-design-guidelines`, `impeccable`,
