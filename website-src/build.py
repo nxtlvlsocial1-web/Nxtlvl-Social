@@ -347,6 +347,37 @@ def home():
   <p class="words" data-words>Six AI agents and our experts plan your content, reply to your customers, run your ads, edit your reels and report what worked, while you run the business.</p>
 </section>
 
+<section class="sec frame" id="try" data-sec aria-labelledby="try-h">
+  <div class="try">
+    <div class="try-copy">
+      <h2 id="try-h" data-rise>Send it a message</h2>
+      <p class="soft" data-rise>Tap something a customer might send at midnight. The Reply Agent answers the way it would on your WhatsApp: in seconds, in your voice, in English or Hinglish, and it hands the conversation to a person when it should.</p>
+      <div class="try-qs" role="group" aria-label="Customer messages to try" data-rise>
+        <button type="button" class="try-q" data-q="0" aria-pressed="true">Are you open tonight? Table for 4 at 9?</button>
+        <button type="button" class="try-q" data-q="1" aria-pressed="false">Do you have vegan options?</button>
+        <button type="button" class="try-q" data-q="2" aria-pressed="false">Birthday party for 20, any discount?</button>
+        <button type="button" class="try-q" data-q="3" aria-pressed="false">Kya aaj live music hai?</button>
+      </div>
+      <p class="try-note" data-rise>An example for a café. Your agent learns your own menu, prices, timings and tone before it goes live.</p>
+    </div>
+    <div class="phone-wrap" data-rise>
+      <div class="phone" data-ui data-phone>
+        <div class="ph-notch" aria-hidden="true"></div>
+        <div class="ph-status" aria-hidden="true"><span data-ph-clock>11:42</span><span class="ph-sig"><i></i><i></i><i></i><i></i></span></div>
+        <div class="ph-head"><span class="ph-back" aria-hidden="true">‹</span><span class="ph-av">CA</span><div><b>Café Aroma</b><small>Business account</small></div>{brand("whatsapp", cls="ph-wa")}</div>
+        <div class="ph-body" data-ph-body aria-live="polite">
+          <div class="ph-day">Today</div>
+          <div class="ph-msg in">Are you open tonight? Table for 4 at 9?<small>11:42 pm</small></div>
+          <div class="ph-msg out">Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?<small>11:42 pm</small></div>
+          <div class="ph-chip">Booking offered · lead saved</div>
+        </div>
+        <div class="ph-input" aria-hidden="true"><span>Message</span><i></i></div>
+      </div>
+      <p class="ph-timer" data-ph-timer>Replied in 1.2 s</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec frame" id="system" data-sec aria-labelledby="sys-h">
   <div class="sys">
     <div class="sys-head"><h2 id="sys-h" data-rise>Built as software, run by people</h2>

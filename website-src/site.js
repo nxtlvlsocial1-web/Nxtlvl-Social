@@ -488,3 +488,51 @@
     c.addEventListener('pointerleave', function () { c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); });
   });
 })();
+
+
+// ---------- try it: the visitor sends a message, the Reply Agent types and answers ----------
+(function () {
+  var body = document.querySelector('[data-ph-body]'), qs = [].slice.call(document.querySelectorAll('.try-q'));
+  if (!body || !qs.length) return;
+  var timer = document.querySelector('[data-ph-timer]'), clock = document.querySelector('[data-ph-clock]'), phone = document.querySelector('[data-phone]');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CHATS = [
+    { q: 'Are you open tonight? Table for 4 at 9?', a: ["Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?"], chip: 'Booking offered · lead saved', ms: 1200 },
+    { q: 'Do you have vegan options?', a: ['Yes! There are 8 vegan dishes on the menu, including the jackfruit tacos and oat-milk lattes.', 'Want me to send the full menu here?'], chip: 'Menu sent as PDF', ms: 900 },
+    { q: 'Birthday party for 20, any discount?', a: ['Happy early birthday! Groups of 15 or more get our party set menus.', "I've passed this to Rohan, our manager. He'll message you in a few minutes with options."], chip: 'Handed to a person · high-value lead', ms: 1400 },
+    { q: 'Kya aaj live music hai?', a: ['Haan! Aaj raat 8 baje se acoustic set hai.', 'Aapke liye table book kar doon?'], chip: 'Replied in Hinglish', ms: 1100 }
+  ];
+  var timers = [], t0 = 42;
+  var stamp = function () { t0 += 1; var m = t0 % 60, h = 11 + Math.floor(t0 / 60); return (h > 12 ? h - 12 : h) + ':' + (m < 10 ? '0' : '') + m + ' pm'; };
+  var el = function (cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; };
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+  var trim = function () { while (body.children.length > 9) body.removeChild(body.children[1]); };
+  var run = function (i) {
+    timers.forEach(clearTimeout); timers = [];
+    qs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var c = CHATS[i], t = stamp();
+    if (clock) clock.textContent = t.replace(' pm', '');
+    body.appendChild(el('ph-msg in ph-new', esc(c.q) + '<small>' + t + '</small>')); trim();
+    if (timer) timer.textContent = 'Typing…';
+    if (reduce) {
+      c.a.forEach(function (line) { body.appendChild(el('ph-msg out', esc(line) + '<small>' + t + '</small>')); });
+      body.appendChild(el('ph-chip', esc(c.chip))); trim();
+      if (timer) timer.innerHTML = 'Replied in <b>' + (c.ms / 1000).toFixed(1) + ' s</b>'; return;
+    }
+    var typing = el('ph-typing', '<i></i><i></i><i></i>');
+    later(function () { body.appendChild(typing); trim(); }, 350);
+    var at = 350 + c.ms;
+    c.a.forEach(function (line, k) {
+      later(function () {
+        if (typing.parentNode) typing.parentNode.removeChild(typing);
+        body.appendChild(el('ph-msg out ph-new', esc(line) + '<small>' + t + '</small>'));
+        if (k < c.a.length - 1) body.appendChild(typing);
+        trim();
+        if (k === 0 && timer) timer.innerHTML = 'Replied in <b>' + (c.ms / 1000).toFixed(1) + ' s</b>';
+      }, at); at += 900;
+    });
+    later(function () { body.appendChild(el('ph-chip ph-new', esc(c.chip))); trim(); }, at - 500);
+  };
+  qs.forEach(function (b, k) { b.addEventListener('click', function () { if (phone) phone.classList.add('flat'); run(k); }); });
+})();
