@@ -26,6 +26,9 @@ A, HIDE, POST, CUES, VIDS = [], [], [], [], []
 NID = [0]
 FACE_N = [0]
 HOOK_LINES = [[("Should", ""), ("an", ""), ("exam", "red")], [("decide", ""), ("your", ""), ("life", "red"), ("?", "att")]]
+# v3 (owner, 2026-12-07): the hook in her template box (white rounded box, Montserrat Black Italic, red key words),
+# as in her earlier reels; HOOK_STYLE=editorial gives the v1/v2 serif-then-Archivo hook
+HOOK_STYLE = os.environ.get("HOOK_STYLE", "box")
 KEYWORD = "ME"                      # her spoken CTA keyword, as transcribed (to confirm with the owner)
 SUBS = [(0.1, 3.75, "Those fools think he died because of the pressure here."),
         (5.45, 8.5, "And the pressure here, for the last four years... what about that?"),
@@ -370,8 +373,13 @@ def layout():
          "foot": lambda: foot(a, b, x), "paper": lambda: paper(a, b, x), "frame": lambda: frame(a, b, x)}[k]()
     # the hook: on her frame, then held in the film's top bar, gone with the film
     js('tl.set("#hook", {opacity: 1}, 0);')
-    reveal("#hook", .05, .08, drift=FILM_B - .05)
-    exit_words("#hook", FILM_B - .7)
+    if HOOK_STYLE == "box":
+        js('tl.fromTo("#hook .hb", {scale: 1.25, opacity: 0, rotation: -2}, {scale: 1, opacity: 1, rotation: 0, duration: .5, ease: "back.out(2)", immediateRender: false}, 0.02);')
+    reveal("#hook", .1 if HOOK_STYLE == "box" else .05, .07, drift=FILM_B - .05)
+    if HOOK_STYLE == "box":
+        js(f'tl.to("#hook .hb", {{scale: .9, opacity: 0, y: -30, duration: .3, ease: "power2.in"}}, {FILM_B - 1.0:.3f});')
+    else:
+        exit_words("#hook", FILM_B - .7)
     CUES.append((0.05, "boom"))
     HIDE.extend(["#sweep", "#warm", "#hold", "#flash", "#redflash"])
 
@@ -386,6 +394,7 @@ CSS = f"""
 @font-face {{ font-family: "Display"; font-weight: 800; font-style: italic; src: url("assets/fonts/archivo-latin-800-italic.woff2"); }}
 @font-face {{ font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2"); }}
 @font-face {{ font-family: "Inter"; font-weight: 700; src: url("assets/fonts/Inter-700.woff2"); }}
+@font-face {{ font-family: "Mont"; font-weight: 900; font-style: italic; src: url("assets/fonts/montserrat-latin-900-italic.woff2"); }}
 @font-face {{ font-family: "Mono"; font-weight: 500; src: url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2"); }}
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #0d0c0b; }}
@@ -450,6 +459,12 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #0d0c
 #sweep {{ position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; z-index: 20; opacity: 0; mix-blend-mode: screen;
   background: linear-gradient(100deg, rgba(255,230,200,0) 30%, rgba(255,236,214,.9) 50%, rgba(255,230,200,0) 70%); }}
 #warm {{ position: absolute; inset: 0; z-index: 19; opacity: 0; background: radial-gradient(90% 70% at 50% 30%, rgba(255,190,120,.9), rgba(255,140,60,.2)); mix-blend-mode: soft-light; }}
+#hook.box {{ left: 0; right: 0; top: 290px; text-align: center; filter: none; }}
+#hook.box .hb {{ display: inline-block; background: #fff; border-radius: 22px; padding: 18px 44px 24px; text-align: left;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22); }}
+#hook.box .ln {{ font: italic 900 76px/1.12 "Mont"; color: #111; letter-spacing: -.01em; white-space: nowrap; }}
+#hook.box .wi.red {{ color: #e3202b; }}
+#hook.box .sw {{ display: none; }}
 #facedrift {{ position: absolute; inset: 0; transform-origin: 50% 40%; }}
 .ln {{ display: block; }}
 .m {{ display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .04em .12em; margin-bottom: -.12em; }}
@@ -496,7 +511,7 @@ def main():
       <div class="layer" id="filmL"><div id="filmbox">{"".join(v for v in VIDS if 'class="filmv"' in v)}</div><div id="credit">SCENE: 3 IDIOTS (2009)</div></div>
       {"".join(v for v in VIDS if 'class="filmv"' not in v)}
       {report_html}
-      <div id="hook">{wtype(HOOK_LINES)}</div>
+      <div id="hook" class="{HOOK_STYLE}">{'<div class="hb">' + wtype(HOOK_LINES) + '</div>' if HOOK_STYLE == "box" else wtype(HOOK_LINES)}</div>
       {"".join(POST)}
       <div id="sweep"></div><div id="warm"></div><div id="flash"></div><div id="redflash"></div><div id="grain"></div>
       <audio id="voice" src="assets/audio/voice_clean.wav" data-start="0" data-duration="{DUR}" data-track-index="10" data-volume="1"></audio>

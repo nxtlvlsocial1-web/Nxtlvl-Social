@@ -24,7 +24,7 @@ LINES = [("L1", "t", 50.9, 55.3),      # Students are sold the most dangerous li
          ("L3", "t", 81.9, 89.6),      # It's what happens when a child starts believing one exam is more important than their entire life. (take 2)
          ("L4", "t", 91.95, 95.3),     # One exam, one result, one rank.
          ("L5", "t", 96.9, 104.7),     # And suddenly it is: what if I fail? What will people say?
-         ("L6", "t", 109.3, 113.6),    # What if everyone moves ahead and I am left behind? (take 2)
+         ("L6", "t", 109.88, 113.6),   # What if everyone moves ahead and I am left behind? (take 2, from "What": 109.3-109.5 is the tail of take 1)
          ("L7", "t", 116.3, 119.1),    # And that's when the real damage begins.
          ("L8", "t", 119.3, 132.8),    # Because somewhere along the way, students were sold the most dangerous lie: that your marks decide your worth.
          ("L9", "t", 134.4, 135.5),    # They don't.
