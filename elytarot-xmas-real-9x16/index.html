@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Ask Ely Tarot Christmas real 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js",
+          "three/addons/": "./assets/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+@font-face { font-family: "Cinzel"; font-weight: 400 900; src: url("assets/fonts/Cinzel.ttf"); }
+@font-face { font-family: "Playfair"; font-style: italic; font-weight: 400 900; src: url("assets/fonts/PlayfairItalic.ttf"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url("assets/fonts/Inter.ttf"); }
+/* Ely Tarot: site theme #13072E, logo gold -> rose -> violet (brands/elytarot/brand.md) */
+:root { --night: #13072e; --gold: #f5c35a; --rose: #f06bb4; --violet: #a678f0; --cream: #fff4e6; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05030c; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Inter"; color: var(--cream); background: #05030c; }
+.full { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; filter: saturate(1.08) contrast(1.06) brightness(.9); transform-origin: 50% 45%; }
+#fx { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; mix-blend-mode: screen; }
+#tint { background: linear-gradient(180deg, rgba(19,7,46,.72) 0%, rgba(19,7,46,.25) 30%, rgba(40,10,60,.08) 55%, rgba(19,7,46,.55) 78%, rgba(10,3,26,.82) 100%); }
+#mood { background: radial-gradient(90% 60% at 50% 40%, rgba(240,107,180,.10), rgba(90,40,160,.18) 70%); mix-blend-mode: soft-light; }
+#endDim { background: radial-gradient(90% 60% at 50% 42%, rgba(42,12,72,.38) 0%, rgba(19,7,46,.66) 60%, rgba(8,3,20,.88) 100%); opacity: 0; }
+.endBlurCls { filter: blur(14px) saturate(1.2) brightness(.8); }
+#vignette { background: radial-gradient(115% 75% at 50% 46%, rgba(0,0,0,0) 55%, rgba(4,1,12,.65) 100%); }
+#grain { opacity: .05; mix-blend-mode: overlay; }
+#flash { background: radial-gradient(circle at 50% 50%, #fffaf0 0%, #ffe6b0 45%, #f5c35a 100%); opacity: 0; }
+
+.hl { position: absolute; left: 60px; width: 960px; text-align: center; white-space: nowrap; }
+.line { display: block; }
+.cz { font-family: "Cinzel"; font-weight: 700; }
+.it { font-family: "Playfair"; font-style: italic; font-weight: 700; text-shadow: 0 4px 24px rgba(6,2,20,.8); }
+.goldtx { background: linear-gradient(180deg, #fff6d6 0%, #ffd77a 45%, #f0a83a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 2px rgba(10,3,30,.9)) drop-shadow(0 0 24px rgba(245,170,60,.55)); }
+.coldtx { color: #d9d4ff; text-shadow: 0 0 28px rgba(140,120,255,.55), 0 4px 18px rgba(4,1,12,.9); }
+
+.cap { position: absolute; left: 70px; width: 940px; top: 1340px; text-align: center; opacity: 0; }
+.cap span { display: inline-block; padding: 14px 30px 12px; border-radius: 22px; background: rgba(12,4,30,.74); border: 1px solid rgba(245,195,90,.22);
+  font: 700 44px/1.3 "Inter"; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.cap em { font-style: normal; color: var(--gold); }
+
+.lab { position: absolute; left: -999px; top: -999px; width: 0; height: 0; visibility: hidden; }
+.lab b { position: absolute; left: -200px; width: 400px; top: 0; text-align: center; opacity: 0; }
+.lab i { display: inline-block; font-style: normal; padding: 10px 22px 9px; border-radius: 999px; background: rgba(12,4,30,.72); border: 1px solid rgba(245,195,90,.6);
+  font: 700 30px/1 "Cinzel"; letter-spacing: .08em; color: var(--gold); white-space: nowrap; }
+
+#logoWrap { left: 455px; top: 252px; width: 170px; height: 170px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0;
+  background: radial-gradient(circle, #fffaf0 0%, #fff1dc 62%, #f6dcae 100%); box-shadow: 0 0 0 4px rgba(245,195,90,.75), 0 0 60px rgba(245,195,90,.6); }
+#logo { width: 146px; height: 146px; }
+#btn { left: 170px; top: 1160px; width: 740px; height: 128px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #ffe39a 0%, #f5c35a 40%, #e08a2a 100%); color: var(--night); font: 800 64px/1 "Inter";
+  box-shadow: 0 0 0 4px rgba(255,240,200,.25), 0 24px 60px rgba(245,170,60,.45), inset 0 3px 0 rgba(255,255,255,.6); opacity: 0; }
+#bio { left: 60px; width: 960px; top: 1330px; text-align: center; font: 700 42px/1.2 "Inter"; color: #fff; opacity: 0; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 26px; white-space: normal; }
+.chip { padding: 12px 28px 10px; border-radius: 999px; background: rgba(12,4,30,.7); border: 1.5px solid rgba(185,168,255,.7); font: 700 40px/1.1 "Cinzel"; color: #e6e0ff; letter-spacing: .04em; opacity: 0; box-shadow: 0 0 24px rgba(140,120,255,.35); }
+#bio svg { width: 34px; height: 34px; vertical-align: -5px; margin-left: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.5" data-width="1080" data-height="1920">
+
+      <video id="v1" class="clip shot " src="assets/video/pexels/6518109.mp4" muted playsinline data-start="0.0" data-duration="2.75" data-media-start="1.0" data-track-index="0" style="object-position:50% 40%;"></video>
+      <video id="v2" class="clip shot " src="assets/video/pexels/8136509.mp4" muted playsinline data-start="2.7" data-duration="1.85" data-media-start="5.0" data-track-index="0" style="object-position:38% 50%;"></video>
+      <video id="v3" class="clip shot " src="assets/video/pexels/8555700.mp4" muted playsinline data-start="4.5" data-duration="1.05" data-media-start="0.6" data-track-index="0" style="object-position:50% 60%;"></video>
+      <video id="v4" class="clip shot " src="assets/video/pexels/8836042.mp4" muted playsinline data-start="5.5" data-duration="1.3" data-media-start="3.0" data-track-index="0" style="object-position:28% 50%;"></video>
+      <video id="v5" class="clip shot " src="assets/video/pexels/6689311.mp4" muted playsinline data-start="6.75" data-duration="3.55" data-media-start="2.0" data-track-index="0" style="object-position:55% 55%;"></video>
+      <video id="v6" class="clip shot " src="assets/video/pexels/9780882.mp4" muted playsinline data-start="10.25" data-duration="1.95" data-media-start="3.0" data-track-index="0" style="object-position:50% 45%;"></video>
+      <video id="v7" class="clip shot " src="assets/video/pexels/7689253.mp4" muted playsinline data-start="12.15" data-duration="2.0" data-media-start="4.0" data-track-index="0" style="object-position:45% 50%;"></video>
+      <video id="v8" class="clip shot " src="assets/video/pexels/16998437.mp4" muted playsinline data-start="14.1" data-duration="1.25" data-media-start="1.0" data-track-index="0" style="object-position:50% 50%;"></video>
+      <video id="v9" class="clip shot " src="assets/video/pexels/7179779.mp4" muted playsinline data-start="15.3" data-duration="2.1" data-media-start="10.0" data-track-index="0" style="object-position:40% 50%;"></video>
+      <video id="v10" class="clip shot " src="assets/video/pexels/7049146.mp4" muted playsinline data-start="17.35" data-duration="3.25" data-media-start="1.0" data-track-index="0" style="object-position:50% 40%;"></video>
+      <video id="v11" class="clip shot " src="assets/video/pexels/6650776.mp4" muted playsinline data-start="20.55" data-duration="2.85" data-media-start="0.5" data-track-index="0" style="object-position:50% 50%;"></video>
+      <video id="v12" class="clip shot endBlurCls"  src="assets/video/pexels/5745610.mp4" muted playsinline data-start="23.35" data-duration="6.15" data-media-start="5.0" data-track-index="0" style="object-position:50% 50%"></video>
+      <div id="endDim" class="clip full" data-start="23.35" data-duration="6.15" data-track-index="1"></div>
+      <div id="mood" class="clip full" data-start="0" data-duration="29.5" data-track-index="2" data-layout-ignore></div>
+      <div id="tint" class="clip full" data-start="0" data-duration="29.5" data-track-index="2" data-layout-ignore></div>
+      <canvas id="fx" class="clip" width="1080" height="1920" data-start="0" data-duration="29.5" data-track-index="2" data-layout-ignore></canvas>
+      <!-- hook 0 - 2.6 (on screen at frame 0) -->
+      <div id="s1" class="clip full" data-start="0" data-duration="2.65" data-track-index="3">
+        <div id="q1" class="hl" style="top:290px"><span class="line it" style="font-size:66px">This Christmas, are you</span><span class="line cz coldtx" style="font-size:112px; line-height:1.05">SEARCHING</span><span class="line cz coldtx" style="font-size:90px; line-height:1.1">FOR ANSWERS?</span></div>
+      </div>
+      <!-- confused + topics 2.65 - 6.7 -->
+      <div id="s2" class="clip full" data-start="2.65" data-duration="4.05" data-track-index="3">
+        <div id="q2" class="hl" style="top:290px">
+          <span class="line it coldtx" style="font-size:70px">Feeling</span><span class="line cz coldtx" style="font-size:112px">CONFUSED?</span>
+          <div class="chips"><span class="chip" id="c1">Love</span><span class="chip" id="c2">Relationships</span><span class="chip" id="c3">Career</span><span class="chip" id="c4">Life</span></div>
+        </div>
+      </div>
+      <!-- whom to turn to 6.7 - 10.2 -->
+      <div id="s3" class="clip full" data-start="6.7" data-duration="3.5" data-track-index="3">
+        <div id="q3" class="hl" style="top:300px"><span class="line it coldtx" style="font-size:64px">Questions, but no one</span><span class="line cz coldtx" style="font-size:100px">TO TURN TO?</span></div>
+      </div>
+      <!-- Ask Ely Tarot 10.2 - 12.1 -->
+      <div id="s4" class="clip full" data-start="10.2" data-duration="1.9" data-track-index="3">
+        <div id="ask" class="hl" style="top:290px"><span class="line it" style="font-size:80px">Ask</span><span class="line cz goldtx" style="font-size:150px; line-height:1.05">ELY TAROT</span></div>
+      </div>
+      <!-- inspired by 12.1 - 15.3 -->
+      <div id="s5" class="clip full" data-start="12.1" data-duration="3.2" data-track-index="3">
+        <div id="insp" class="hl" style="top:290px"><span class="line it" style="font-size:58px">Inspired by the wisdom of</span><span class="line cz goldtx" style="font-size:96px; line-height:1.08">TAROT &amp;</span><span class="line cz goldtx" style="font-size:96px; line-height:1.08">THE UNIVERSE</span></div>
+      </div>
+      <!-- insights / guidance 15.3 - 19 -->
+      <div id="s6" class="clip full" data-start="15.3" data-duration="3.7" data-track-index="3">
+        <div id="ins" class="hl" style="top:985px">
+          <span class="line it" id="ins1" style="font-size:56px">Meaningful insights</span>
+          <span class="line it" id="ins2" style="font-size:36px; margin:4px 0 2px">&amp;</span>
+          <span class="line cz goldtx" id="ins3" style="font-size:84px">SPIRITUAL</span>
+          <span class="line cz goldtx" id="ins4" style="font-size:84px">GUIDANCE</span>
+        </div>
+      </div>
+      <!-- clarity 19 - 20.5 -->
+      <div id="s7" class="clip full" data-start="18.95" data-duration="1.6" data-track-index="3">
+        <div id="cla" class="hl" style="top:1060px"><span class="line it" style="font-size:62px">to help you find</span><span class="line cz goldtx" style="font-size:130px">CLARITY</span></div>
+      </div>
+      <!-- gift 20.5 - 23.3 -->
+      <div id="s8" class="clip full" data-start="20.5" data-duration="2.85" data-track-index="3">
+        <div id="gf" class="hl" style="top:270px"><span class="line it" style="font-size:50px">This Christmas, give yourself</span><span class="line cz goldtx" style="font-size:78px; line-height:1.06">THE GIFT OF</span><span class="line cz goldtx" style="font-size:96px; line-height:1.06">GUIDANCE</span></div>
+      </div>
+      <!-- end card 23.35 - 29.5 -->
+      <div id="s9" class="clip full" data-start="23.35" data-duration="6.15" data-track-index="4">
+        <div id="logoWrap" class="abs"><img id="logo" src="assets/img/logo.png" alt="Ely Tarot logo" /></div>
+        <div id="tag" class="hl" style="top:440px">
+          <span class="line it" style="font-size:58px">When you need</span>
+          <span class="line cz goldtx" style="font-size:92px; line-height:1.08">DIVINE GUIDANCE,</span>
+          <span class="line cz goldtx" style="font-size:132px; line-height:1.08">ASK ELY.</span>
+        </div>
+        <div id="btn" class="abs">elytarot.com</div>
+        <div id="bio" class="abs">Link in bio<svg viewBox="0 0 40 40"><path d="M20 6v26M8 21l12 12 12-12" stroke="#f5c35a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+
+      <div id="caps" class="clip full" data-start="0" data-duration="29.5" data-track-index="6">
+        <div class="cap" data-t="0.15,2.45"><span>This Christmas, are you searching for answers?</span></div>
+        <div class="cap" data-t="2.78,6.46"><span>Feeling confused about love, relationships, career or life?</span></div>
+        <div class="cap" data-t="6.80,9.58"><span>When you have questions and don't know whom to turn to...</span></div>
+        <div class="cap" data-t="10.27,11.67"><span>Ask <em>Ely Tarot</em>.</span></div>
+        <div class="cap" data-t="12.16,14.75"><span>Inspired by the wisdom of Tarot and the Universe,</span></div>
+        <div class="cap" data-t="15.19,18.25"><span><em>Ely</em> brings you meaningful insights and spiritual guidance,</span></div>
+        <div class="cap" data-t="18.62,20.08"><span>to help you find clarity.</span></div>
+        <div class="cap" data-t="20.58,23.19"><span>This Christmas, give yourself the gift of guidance.</span></div>
+        <div class="cap" data-t="23.68,26.20"><span>When you need divine guidance, <em>ask Ely.</em></span></div>
+      </div>
+
+      <svg id="grain" class="clip full" data-start="0" data-duration="29.5" data-track-index="7" viewBox="0 0 1080 1920" data-layout-ignore>
+        <filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="13" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+        <rect width="1080" height="1920" filter="url(#nz)"/>
+      </svg>
+      <div id="vignette" class="clip full" data-start="0" data-duration="29.5" data-track-index="8" data-layout-ignore></div>
+
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="29.5" data-track-index="9" data-volume="1"></audio>
+    </div>
+
+    <script type="module" src="realfx.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      const capEls = Array.from(document.querySelectorAll(".cap"));
+      capEls.forEach((c, i) => {
+        const [a, b] = c.dataset.t.split(",").map(Number);
+        const next = capEls[i + 1] ? Number(capEls[i + 1].dataset.t.split(",")[0]) : 99;
+        tl.fromTo(c, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.2, ease: E }, Math.max(0, a - 0.05));
+        tl.to(c, { opacity: 0, duration: 0.12, ease: "power1.in" }, Math.min(b + 0.05, next - 0.2));
+      });
+      const head = (root, t0, out) => {
+        tl.fromTo(root + " .it", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, t0);
+        tl.fromTo(root + " .cz", { opacity: 0, scale: 0.75, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.6)", stagger: 0.15 }, t0 + 0.35);
+        tl.to(root, { opacity: 0, y: -20, duration: 0.22 }, out);
+      };
+
+      tl.fromTo("#v1", { scale: 1.0 }, { scale: 1.09, duration: 2.75, ease: "none" }, 0.0);
+      tl.fromTo("#v2", { scale: 1.0 }, { scale: 1.09, duration: 1.85, ease: "none" }, 2.7);
+      tl.fromTo("#v3", { scale: 1.0 }, { scale: 1.09, duration: 1.05, ease: "none" }, 4.5);
+      tl.fromTo("#v4", { scale: 1.0 }, { scale: 1.09, duration: 1.3, ease: "none" }, 5.5);
+      tl.fromTo("#v5", { scale: 1.0 }, { scale: 1.09, duration: 3.55, ease: "none" }, 6.75);
+      tl.fromTo("#v6", { scale: 1.0 }, { scale: 1.09, duration: 1.95, ease: "none" }, 10.25);
+      tl.fromTo("#v7", { scale: 1.0 }, { scale: 1.09, duration: 2.0, ease: "none" }, 12.15);
+      tl.fromTo("#v8", { scale: 1.0 }, { scale: 1.09, duration: 1.25, ease: "none" }, 14.1);
+      tl.fromTo("#v9", { scale: 1.0 }, { scale: 1.09, duration: 2.1, ease: "none" }, 15.3);
+      tl.fromTo("#v10", { scale: 1.22, y: -300 }, { scale: 1.3, y: -300, duration: 3.25, ease: "none" }, 17.35);
+      tl.fromTo("#v11", { scale: 1.0 }, { scale: 1.09, duration: 2.85, ease: "none" }, 20.55);
+      tl.fromTo("#v12", { scale: 1.0 }, { scale: 1.05, duration: 6.15, ease: "none" }, 23.35);
+      tl.to("#endDim", { opacity: 1, duration: 0.6, ease: "power2.out" }, 23.35);
+
+      // hook (on screen at frame 0)
+      tl.fromTo("#q1 .cz", { scale: 1.08, filter: "blur(4px)" }, { scale: 1, filter: "blur(0px)", duration: 0.8, ease: "power2.out" }, 0);
+      tl.to("#q1", { opacity: 0, y: -20, duration: 0.2 }, 2.45);
+      // confused + topics on the spoken words
+      tl.fromTo("#q2 .it", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.25, ease: E }, 2.75);
+      tl.fromTo("#q2 .cz", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 3.1);
+      tl.fromTo("#q2 .cz", { x: 0 }, { x: 5, duration: 0.07, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, 3.5);
+      [["#c1", 4.5], ["#c2", 4.92], ["#c3", 5.6], ["#c4", 6.05]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, scale: 0.5, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.2)" }, t));
+      tl.to("#q2", { opacity: 0, y: -20, duration: 0.2 }, 6.5);
+      // whom to turn to
+      tl.fromTo("#q3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 6.8);
+      tl.to("#q3", { opacity: 0.35, scale: 0.94, duration: 1.0, ease: "power2.in" }, 8.7);
+      tl.to("#q3", { opacity: 0, duration: 0.2 }, 9.95);
+      // Ask Ely Tarot
+      tl.fromTo("#ask .it", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: E }, 10.25);
+      tl.fromTo("#ask .cz", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 10.45);
+      tl.to("#ask", { opacity: 0, y: -20, duration: 0.25 }, 11.85);
+      head("#insp", 12.15, 15.05);
+      tl.fromTo("#ins1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 15.9);
+      tl.fromTo("#ins2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 16.9);
+      tl.fromTo(["#ins3", "#ins4"], { opacity: 0, scale: 0.7, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)", stagger: 0.12 }, 17.3);
+      tl.to("#ins", { opacity: 0, y: -20, duration: 0.22 }, 18.75);
+      head("#cla", 18.95, 20.3);
+      head("#gf", 20.6, 23.1);
+      // end card
+      tl.fromTo("#logoWrap", { opacity: 0, scale: 0.5, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }, 23.4);
+      tl.fromTo("#logoWrap", { boxShadow: "0 0 0 4px rgba(245,195,90,.75), 0 0 40px rgba(245,195,90,.4)" }, { boxShadow: "0 0 0 4px rgba(245,195,90,.95), 0 0 80px rgba(245,195,90,.85)", duration: 0.9, ease: "sine.inOut", repeat: 5, yoyo: true, immediateRender: false }, 24.0);
+      tl.fromTo("#tag .it", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 23.7);
+      tl.fromTo("#tag .cz", { opacity: 0, scale: 0.75, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)", stagger: 0.55 }, 24.3);
+      tl.fromTo("#btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 25.9);
+      tl.fromTo("#btn", { scale: 1 }, { scale: 1.05, duration: 0.5, ease: "sine.inOut", repeat: 5, yoyo: true, immediateRender: false }, 26.4);
+      tl.fromTo("#bio", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 26.4);
+      tl.fromTo("#bio svg", { y: 0 }, { y: 9, duration: 0.4, ease: "sine.inOut", repeat: 5, yoyo: true }, 26.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
