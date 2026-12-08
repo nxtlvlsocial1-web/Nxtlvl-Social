@@ -1,6 +1,6 @@
 # Nxtlvl Social
 
-> Nxtlvl Social (Next Level Social) is an AI-native growth company in India, a brand of Nxtlvl AI. It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
+> Nxtlvl Social (Next Level Social) is an AI-native growth company in India, a brand of Nxtlvl AI Private Limited (New Delhi). It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
 
 ## Services
 
@@ -18,6 +18,10 @@
 - Who it serves: D2C and e-commerce, restaurants and cafés, clinics and wellness, real estate, education, startups, creators and personal brands.
 - Where: remote-first across India and internationally; shoots on location.
 - In development: the Nxtlvl growth platform, an AI workspace that turns a brief into ideas, scripts and reels; subscribers get early access.
+- Company: Nxtlvl Social and nxtlvl.ai are brands of Nxtlvl AI Private Limited, incorporated in India on 8 December 2026, CIN U62011DL2026PTC473248.
+- Registered office: DPT 808B, 8th Floor, DLF Prime Tower, F-79 & 80, Okhla Industrial Area Phase I, New Delhi, Delhi 110020.
+- Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers) and Rishabh Rana (Co-founder & CMO).
+- Recent work: iamlemon website launch reel (talking-head edit, captions, motion graphics). Brand collaborations on @ai.nxtlvl: Klap, Creedom AI, YepAPI, FavStash.
 - Contact: connect@nxtlvlsocial.ai. Instagram: @ai.nxtlvl (AI and growth), @nxtlvlledits (editing work).
 
 ## Guides
@@ -31,6 +35,9 @@
 - [Personal branding for founders in India](https://nxtlvlsocial.ai/guides/personal-branding-for-founders-india): How founders in India build a personal brand that brings customers, hires and partners: choosing the platform, three content pillars, a two-hour weekly routine, what to outsource, and the numbers that matter.
 - [How to get recommended by ChatGPT and AI search](https://nxtlvlsocial.ai/guides/get-recommended-by-chatgpt-and-ai-search): Answer engine optimisation (AEO) for Indian businesses: how AI assistants choose who to recommend, the eight things that make your business citable, a 90-day plan and how to measure whether it is working.
 - [Custom software development cost in India](https://nxtlvlsocial.ai/guides/custom-software-development-cost-india): What custom software really costs in India in 2026: price ranges for websites, web apps, CRMs, WhatsApp bots and AI tools, the hourly rates behind them, what drives the number up and how to scope a project you can afford.
+- [How much to spend on Meta ads in India](https://nxtlvlsocial.ai/guides/meta-ads-budget-india): Work out a Meta ads budget for Instagram and Facebook in India from your cost per lead: the learning-phase rule, worked examples, GST, and when to scale.
+- [How to choose a digital marketing agency in Delhi](https://nxtlvlsocial.ai/guides/digital-marketing-agency-delhi): A practical checklist for hiring a digital marketing agency in Delhi NCR: what to check, questions for the first call, red flags, and agency vs freelancer vs in-house.
+- [Meet the founders of Nxtlvl Social](https://nxtlvlsocial.ai/guides/meet-the-founders-of-nxtlvl-social): Shubhjeet Singh, founder and CEO, and Rishabh Rana, co-founder and CMO, run Nxtlvl Social and nxtlvl.ai under Nxtlvl AI Private Limited in New Delhi.
 
 ## Pages
 
@@ -40,3 +47,4 @@
 - [Contact](https://nxtlvlsocial.ai/contact)
 - [Privacy policy](https://nxtlvlsocial.ai/privacy)
 - [Terms of service](https://nxtlvlsocial.ai/terms)
+- [Refund and cancellation policy](https://nxtlvlsocial.ai/refund-policy)

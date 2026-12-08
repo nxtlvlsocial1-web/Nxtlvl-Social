@@ -36,3 +36,6 @@ spin-bout-u-drake/assets/sfx/
 # ui-taste reference screens (460 MB of product screenshots): fetched per machine with `npx skills add rob1-alt/ui-taste`
 .claude/skills/ui-taste/library/
 website-src/preview-v1/
+
+# Web-compressed clips the site serves (deployed from git, so they must be committed; keep each under ~8 MB)
+!website/video/*.mp4

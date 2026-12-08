@@ -157,7 +157,7 @@
   document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
 
   // count up numbers when they come into view
-  var fmt = function (n, kind) { return kind === 'm' ? (n / 1e6).toFixed(1) + 'M' : Math.round(n).toLocaleString('en-IN'); };
+  var fmt = function (n, kind) { return kind === 'm' ? (n / 1e6).toFixed(1) + 'M' : kind === 'k' ? (n / 1e3).toFixed(1) + 'K' : Math.round(n).toLocaleString('en-IN'); };
   $$('[data-count]').forEach(function (el) {
     var target = +el.dataset.count, kind = el.dataset.fmt, final = el.textContent;
     if (reduce || !target) return;
@@ -535,4 +535,35 @@
     later(function () { body.appendChild(el('ph-chip ph-new', esc(c.chip))); trim(); }, at - 500);
   };
   qs.forEach(function (b, k) { b.addEventListener('click', function () { if (phone) phone.classList.add('flat'); run(k); }); });
+})();
+
+// ---------- December 2026: reel sound, guide progress and contents, guide filter ----------
+(function () {
+  document.querySelectorAll('.snd').forEach(function (b) {
+    var v = b.parentNode.querySelector('video'); if (!v) return;
+    b.setAttribute('aria-label', 'Turn sound on');
+    b.addEventListener('click', function () {
+      var on = v.muted; v.muted = !on;
+      if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    });
+  });
+  var bar = document.querySelector('.progress i'), body = document.querySelector('.article .body');
+  if (bar && body) {
+    var tick = function () { var r = body.getBoundingClientRect(), h = r.height - innerHeight * 0.6; bar.style.setProperty('--p', Math.max(0, Math.min(1, -r.top / (h > 0 ? h : 1)))); };
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+  }
+  var links = document.querySelectorAll('.toc ol a');
+  if (links.length && 'IntersectionObserver' in window) {
+    var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); var a = map[e.target.id]; if (a) a.classList.add('on'); } }); }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
+  }
+  var btns = document.querySelectorAll('.chips-f button'), grid = document.querySelector('[data-filter]');
+  if (btns.length && grid) btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.f; btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      grid.querySelectorAll('.guide').forEach(function (g) { g.hidden = !!f && g.dataset.tag !== f; });
+    });
+  });
 })();

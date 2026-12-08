@@ -331,4 +331,117 @@ GUIDES = [
             ('Can I start small and grow the software?', ['Yes, and you should. A well-built phase one with clean data is far cheaper to extend than a large system built on guesses.']),
         ],
         service='/website-development', need='website'),
+    dict(
+        slug='meta-ads-budget-india',
+        cover_alt='Glass bar chart rising beside a rupee coin, showing a Meta ads budget growing',
+        tag='AI Marketing',
+        title='How Much Should You Spend on Meta Ads in India? A Budget Guide',
+        h1='How much to spend on Meta ads in India',
+        desc='Work out a Meta ads budget for Instagram and Facebook in India from your cost per lead: the learning-phase rule, worked examples, GST, and when to scale.',
+        read='8 min read',
+        updated='8 December 2026',
+        answer='Set your Meta ads budget from the cost of the result you want, not from a round number. Meta\'s system learns best when an ad set gets about 50 results in a week, so a useful starting daily budget is your target cost per result × 50 ÷ 7. If that is more than you can spend, optimise for a cheaper result, run fewer ad sets, or accept slower learning. Add 18% GST on top of the spend.',
+        sections=[
+            ('Start with the number that matters', [
+                'Before choosing a budget, write down two numbers: what a customer is worth to you, and what you can afford to pay for a lead or a sale. A café that earns ₹400 profit on a first visit and sees half of its leads walk in can pay up to about ₹200 a lead and break even on day one. A real-estate developer earning lakhs per booking can pay far more.',
+                'That affordable cost per result is the anchor for everything else. It tells you whether Meta ads can work for you at all, and how much you need to spend for the system to learn.']),
+            ('The learning-phase rule', [
+                'Every new ad set starts in a learning phase while Meta works out who responds. Meta\'s guidance is that an ad set exits learning after about 50 optimisation events in seven days. Until then, results swing and cost more.',
+                '<p class="formula"><b>Starting daily budget per ad set ≈ target cost per result × 50 ÷ 7</b></p>',
+                'This is a starting point, not a law. Ad sets below it still deliver; they just learn more slowly and cost more per result while they do.']),
+            ('Worked examples', [
+                '<table><thead><tr><th>Goal</th><th>Target cost per result</th><th>Daily budget to learn</th><th>Monthly (30 days)</th></tr></thead><tbody>'
+                '<tr><td>WhatsApp chats for a café</td><td>₹60</td><td>about ₹430</td><td>about ₹13,000</td></tr>'
+                '<tr><td>Leads for a clinic</td><td>₹250</td><td>about ₹1,800</td><td>about ₹54,000</td></tr>'
+                '<tr><td>Site-visit leads for real estate</td><td>₹600</td><td>about ₹4,300</td><td>about ₹1,29,000</td></tr>'
+                '</tbody></table>',
+                'Figures are illustrations of the formula, before GST. Your real cost per result depends on your offer, creative, city and season.']),
+            ('If your budget is smaller than the formula', [
+                '<ul><li><strong>Optimise for a cheaper result.</strong> Leads cost less than purchases, and WhatsApp conversations often cost less than form leads. Learn on the cheaper event, then move down the funnel.</li><li><strong>Run one ad set, not five.</strong> Splitting ₹1,000 a day across five audiences gives Meta five weak signals instead of one strong one.</li><li><strong>Go broad.</strong> Use a wide audience in your city and let the creative do the targeting. Narrow interest stacks usually cost more.</li><li><strong>Give it time.</strong> Judge an ad set on a full week, not a single day.</li></ul>']),
+            ('Creative matters more than budget', [
+                'Two ad sets with the same budget can differ several times over in cost per result because of the creative. Put three to five different ads in each ad set: a short vertical video with a clear hook in the first two seconds, an offer image, and a customer or founder speaking to camera. Replace the weakest every couple of weeks, and refresh all of them when results fade.']),
+            ('What changes costs in India', [
+                '<ul><li><strong>Season.</strong> Ad prices rise in the festive season, around Diwali and during big online sales, when every brand is bidding. Plan more budget or lower expectations for those weeks.</li><li><strong>City and audience.</strong> Metro audiences such as Delhi NCR, Mumbai and Bengaluru usually cost more per impression than smaller cities, but often convert better for premium offers.</li><li><strong>GST.</strong> Meta charges 18% GST on ad spend for Indian advertisers. A ₹30,000 plan costs ₹35,400 in total. Registered businesses can usually claim it back as input tax credit.</li></ul>']),
+            ('When and how to scale', [
+                'Scale an ad set once it has left learning and its cost per result has held steady for a week. Raise the budget in small steps, many advertisers use about 20% every few days, because large jumps can push an ad set back into learning. To grow faster, duplicate a winning ad set into a new campaign instead of doubling the original.']),
+            ('Mistakes that waste budget', [
+                '<ul><li>Boosting posts from the app instead of running campaigns in Ads Manager.</li><li>Changing budget, audience or ads every day, which keeps the ad set learning.</li><li>Sending ad clicks to a slow website or a form nobody answers. Reply to leads within minutes; <a href="/guides/whatsapp-automation-for-business">WhatsApp automation</a> helps.</li><li>Judging on clicks and likes instead of leads, sales and cost per result.</li></ul>']),
+        ],
+        faqs=[
+            ('What is a good minimum budget for Meta ads in India?', ['There is no single minimum. Use target cost per result × 50 ÷ 7 per day as the budget that lets an ad set learn. Many small businesses start lower, with one ad set, and accept slower learning.']),
+            ('Is GST charged on Meta ads in India?', ['Yes. Meta charges 18% GST on ad spend for advertisers in India. Registered businesses can usually claim it as input tax credit.']),
+            ('How long before Meta ads show results?', ['Give a new ad set at least seven days before judging it. Most accounts need two to four weeks of testing creatives to settle on a stable cost per result.']),
+            ('Should I pay my ads budget to the agency?', ['Ideally not. Keep the ad account in your business name and pay Meta directly, so you own the data and the history. Pay the agency only its management fee.']),
+        ],
+        service='/ai-marketing', need='marketing'),
+    dict(
+        slug='digital-marketing-agency-delhi',
+        cover_alt='A glass checklist card beside a map pin, showing how to choose a marketing agency in Delhi',
+        tag='AI Marketing',
+        title='How to Choose a Digital Marketing Agency in Delhi: A Checklist',
+        h1='How to choose a digital marketing agency in Delhi',
+        desc='A practical checklist for hiring a digital marketing agency in Delhi NCR: what to check, questions for the first call, red flags, and agency vs freelancer vs in-house.',
+        read='7 min read',
+        updated='8 December 2026',
+        answer='Choose a digital marketing agency in Delhi by checking proof before promises: results they can show on their own pages and for clients, who will actually do your work, a monthly contract without lock-in, accounts and ad spend that stay in your name, and a clear monthly report. Avoid anyone who guarantees followers or rankings, or wants to own your ad account.',
+        sections=[
+            ('Decide what you need first', [
+                'Delhi NCR has thousands of agencies, freelancers and studios, so the right choice starts with your goal. Write down the one result you want in the next three months: more enquiries on WhatsApp, more footfall, online sales, a new website, or a stronger founder brand. Then list the channels that matter for your customers. An agency that is excellent at Google Ads may be the wrong partner for Instagram reels.']),
+            ('The checklist', [
+                '<ol><li><strong>Proof of their own growth.</strong> Look at the agency\'s own Instagram, website and search presence. An agency that cannot grow itself will struggle to grow you.</li><li><strong>Client work you can verify.</strong> Ask for live examples, accounts or posts you can open, not only a slide of logos.</li><li><strong>Who does the work.</strong> Ask who will plan, write, shoot, edit and report on your account, and how many other clients they handle.</li><li><strong>Contract terms.</strong> Prefer monthly plans with a written scope and a notice period of a month or less.</li><li><strong>Ownership.</strong> Your Instagram, Meta Business account, ad account, Google accounts, domain and files should stay in your name.</li><li><strong>Ad spend paid directly.</strong> You pay Meta and Google directly; the agency charges a management fee.</li><li><strong>Reporting.</strong> A monthly report on leads, sales and cost per result, with what will change next month.</li><li><strong>How they use AI.</strong> AI should speed up research and drafts, and a person should check everything before it goes out.</li></ol>']),
+            ('Questions to ask on the first call', [
+                '<ul><li>What would you do in the first 30 days for a business like mine?</li><li>Which metric will you report every month, and what do you expect it to look like after three months?</li><li>Can I see two clients in my industry, and speak to one?</li><li>What happens to my accounts and files if we stop working together?</li><li>What is not included in the fee?</li></ul>',
+                'A good agency answers with specifics and is comfortable saying what it will not do.']),
+            ('Red flags', [
+                '<ul><li>Guaranteed followers, viral reels or first-page rankings.</li><li>Fake or bought followers on the agency\'s own page.</li><li>Ad accounts or pages created in the agency\'s name.</li><li>Six- or twelve-month lock-ins with large cancellation fees.</li><li>Reports full of reach and likes but no leads or sales.</li><li>No written scope before you pay.</li></ul>']),
+            ('Agency, freelancer or in-house?', [
+                '<table><thead><tr><th>Option</th><th>Good for</th><th>Watch out for</th></tr></thead><tbody>'
+                '<tr><td>Freelancer</td><td>One skill, such as editing or ads, on a small budget</td><td>Gaps when they are busy or unavailable</td></tr>'
+                '<tr><td>Agency</td><td>Several channels run together, with strategy and reporting</td><td>Junior staff on your account; lock-in contracts</td></tr>'
+                '<tr><td>In-house team</td><td>Large, steady volume and daily coordination</td><td>Salaries, tools and management before results</td></tr>'
+                '</tbody></table>',
+                'Many growing businesses start with an agency or freelancer and hire in-house once the channels and processes are proven.']),
+            ('Does the agency need to be in Delhi?', [
+                'For strategy, ads, SEO and editing, location matters little; most work and reporting happens online. Being local helps for product and brand shoots, events, and when you want to meet the team in person. If shoots are a big part of your plan, choose a team that can reach your location in Delhi NCR without travel charges eating the budget.']),
+            ('Where we fit', [
+                'Nxtlvl Social is an AI-native growth company with its registered office in Okhla, New Delhi. We run marketing, automation, creative production and websites on monthly plans, with AI doing the volume work and people checking every result. If you want a second opinion on an agency proposal you already have, <a href="/contact">book a free call</a> and we will review it honestly.']),
+        ],
+        faqs=[
+            ('How much does a digital marketing agency in Delhi cost?', ['It depends on scope, channels and volume. Our guide to <a href="/guides/social-media-management-cost-india">what social media management costs in India</a> breaks down typical price ranges and what each includes.']),
+            ('How long before I see results from an agency?', ['Paid ads can show leads within the first few weeks. Organic social media and SEO usually take three to six months to build steady results.']),
+            ('Should I sign a long contract with an agency?', ['Avoid long lock-ins at the start. A monthly plan with a clear scope lets you judge results and leave if they do not arrive.']),
+        ],
+        service='/ai-marketing', need='marketing'),
+    dict(
+        slug='meet-the-founders-of-nxtlvl-social',
+        cover_alt='Two glass cards with the initials SS and RR beside the Nxtlvl shooting star',
+        tag='Company',
+        title='Meet the Founders of Nxtlvl Social: Shubhjeet Singh and Rishabh Rana',
+        h1='Meet the founders of Nxtlvl Social',
+        desc='Shubhjeet Singh, founder and CEO, and Rishabh Rana, co-founder and CMO, run Nxtlvl Social and nxtlvl.ai under Nxtlvl AI Private Limited in New Delhi.',
+        read='4 min read',
+        updated='8 December 2026',
+        answer='Nxtlvl Social was founded by Shubhjeet Singh, its founder and CEO, with Rishabh Rana as co-founder and CMO. Both are directors of Nxtlvl AI Private Limited, the company behind the Nxtlvl Social and nxtlvl.ai brands, incorporated in New Delhi on 8 December 2026.',
+        sections=[
+            ('The company', [
+                f'Nxtlvl AI Private Limited is an Indian technology company in the information technology sector, incorporated under the Companies Act, 2013 on 8 December 2026 (CIN U62011DL2026PTC473248). Its registered office is in DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi.',
+                'It runs two brands: <strong>Nxtlvl Social</strong>, an AI-native growth company for businesses, and <strong>nxtlvl.ai</strong>, home of the @ai.nxtlvl page about AI tools and of the growth platform in development.']),
+            ('Shubhjeet Singh, founder and CEO', [
+                'Shubhjeet leads strategy, product and client work. He also runs <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">@ai.nxtlvl</a>, a verified Instagram page about AI tools, automation and innovation, which reached 13.7K followers in 42 posts and has collaborated with AI brands including Klap, Creedom AI, YepAPI and FavStash.',
+                'The page is the company\'s test bench: every hook, format and automation is tried there before it is used for a client.']),
+            ('Rishabh Rana, co-founder and CMO', [
+                'Rishabh is co-founder, Chief Marketing Officer and a director of the company. He leads marketing, brand and creative work: campaigns, content plans and the edits the studio produces for clients.']),
+            ('What they are building', [
+                'Nxtlvl Social gives businesses the output of a full marketing team on one monthly plan. Six specialist AI agents handle research, drafts, replies and reporting; people set the strategy, direct the creative and check every result. <a href="/technology">How the system works</a>.',
+                'Next is the Nxtlvl growth platform, an AI workspace that turns a brief into ideas, scripts and ready-to-post reels, with the team one message away.']),
+            ('How to reach them', [
+                'Email <a href="mailto:connect@nxtlvlsocial.ai">connect@nxtlvlsocial.ai</a>, message <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">@ai.nxtlvl</a> on Instagram, or <a href="/contact">book a free call</a>.']),
+        ],
+        faqs=[
+            ('Who is the founder of Nxtlvl Social?', ['Shubhjeet Singh is the founder and CEO of Nxtlvl Social and nxtlvl.ai.']),
+            ('Who is the CMO of Nxtlvl Social?', ['Rishabh Rana is co-founder and Chief Marketing Officer, and a director of Nxtlvl AI Private Limited.']),
+            ('Is Nxtlvl Social a registered company?', ['Nxtlvl Social is a brand of Nxtlvl AI Private Limited, incorporated in India on 8 December 2026, CIN U62011DL2026PTC473248.']),
+            ('Where is Nxtlvl Social based?', ['The registered office is at DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020. The team works remote-first across India.']),
+        ],
+        service='/ai-marketing', need='unsure'),
 ]

@@ -14,15 +14,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..', 'website'))
 SITE = 'https://nxtlvlsocial.ai'
 EMAIL = 'connect@nxtlvlsocial.ai'
-UPDATED = '2026-12-07'
-# Legal entity. Nxtlvl Social is the brand; the company is Nxtlvl AI Private Limited (registration applied for, December 2026).
-# Fill in CIN and ADDRESS from the certificate of incorporation: the footer line, legalName and policy wording switch on by themselves.
+UPDATED = '2026-12-08'
+# Legal entity. Nxtlvl Social is the brand; the company is Nxtlvl AI Private Limited, incorporated 8 December 2026 (CIN below).
 COMPANY = {
     'name': 'Nxtlvl AI Private Limited',
-    'cin': '',          # e.g. U62099XX2026PTC123456, from the certificate of incorporation
-    'address': '',      # registered office, one line
-    'phone': '',        # e.g. +91 95608 12726
+    'short': 'Nxtlvl AI',
+    'cin': 'U62011DL2026PTC473248',
+    'incorporated': '2026-12-08',
+    'street': 'DPT 808B, 8th Floor, DLF Prime Tower, F-79 & 80, Okhla Industrial Area Phase I',
+    'locality': 'New Delhi', 'region': 'Delhi', 'postcode': '110020',
+    'phone': '',
 }
+COMPANY['address'] = f"{COMPANY['street']}, {COMPANY['locality']}, {COMPANY['region']} {COMPANY['postcode']}"
+MAPS = 'https://www.google.com/maps/search/?api=1&query=' + __import__('urllib.parse').parse.quote('DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020')
+FOUNDERS = [('Shubhjeet Singh', 'Founder & CEO', 'Founder and Chief Executive Officer'), ('Rishabh Rana', 'Co-founder & CMO', 'Co-founder and Chief Marketing Officer')]
 INCORPORATED = bool(COMPANY['cin'])
 LEGAL_NAME = COMPANY['name'] if INCORPORATED else 'Nxtlvl Social'
 WE = f"{COMPANY['name']}, trading as Nxtlvl Social" if INCORPORATED else 'Nxtlvl Social'
@@ -31,7 +36,7 @@ def legal_line():
     """The company details Indian company law asks a website to show, once the company exists."""
     if not INCORPORATED:
         return ''
-    bits = [f"Nxtlvl Social is a brand of {COMPANY['name']}", f"CIN {COMPANY['cin']}", f"Registered office: {COMPANY['address']}", EMAIL]
+    bits = [f"Nxtlvl Social and nxtlvl.ai are brands of {COMPANY['name']}", f"CIN {COMPANY['cin']}", f"Registered office: {COMPANY['address']}", EMAIL]
     if COMPANY['phone']:
         bits.append(COMPANY['phone'])
     return '<p class="company">' + ' · '.join(e(b) for b in bits) + '</p>'
@@ -95,9 +100,9 @@ def wordmark_svg(label=False):
     lab = ' role="img" aria-label="Nxtlvl Social"' if label else ' aria-hidden="true"'
     return f'<svg class="lg-word" viewBox="118 24 296 54"{lab}><path d="{WORD[0][0]}" fill="#FFFFFF"/><path d="{WORD[1][0]}" fill="#D8BBFF"/></svg>'
 
-def logo_html(uid='lg'):
-    """Nxtlvl Social logo: the shooting star on its violet gradient tile, then the wordmark."""
-    return f'<span class="lg-tile">{star_svg(uid)}</span>{wordmark_svg()}'
+def logo_html(uid='lg', by='by Nxtlvl AI'):
+    """Nxtlvl Social logo: the shooting star on its violet gradient tile, the wordmark, and the company it belongs to."""
+    return f'<span class="lg-tile">{star_svg(uid)}</span><span class="lg-stack">{wordmark_svg()}<span class="lg-by">{by}</span></span>'
 
 # ---------------------------------------------------------------- shared blocks
 NAV = [('/ai-marketing', 'Marketing'), ('/ai-automation', 'Automation'), ('/creative-studio', 'Creative'), ('/website-development', 'Websites'), ('/technology', 'Technology'), ('/about', 'About')]
@@ -114,7 +119,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="bar frame" style="max-width:none">
   <div class="in">
-    <a class="logo" href="/" aria-label="Nxtlvl Social home">{logo_html("lg")}</a>
+    <a class="logo" href="/" aria-label="Nxtlvl Social by Nxtlvl AI, home">{logo_html("lg")}</a>
     <nav class="menu" aria-label="Main">{links}</nav>
     <span class="sp"></span>
     <a class="btn btn-primary hide-m" href="/contact">Book a free call</a>
@@ -128,10 +133,10 @@ def footer():
     social = ''.join(f'<li><a href="{u}" rel="me noopener" target="_blank">{e(t.split(" · ")[1])}</a></li>' for t, u in INSTAGRAM)
     return f'''<footer class="frame">
   <div class="fcols">
-    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social home">{logo_html("fl")}</a><p>An AI-native growth company in India. Marketing, automation, creative production, websites and software on one monthly plan, built as software and finished by people.</p></div>
+    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social by Nxtlvl AI Private Limited, home">{logo_html("fl", "by Nxtlvl AI Private Limited")}</a><p>An AI-native growth company in India. Marketing, automation, creative production, websites and software on one monthly plan, built as software and finished by people.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
-    <div><h2>Company</h2><ul><li><a href="/technology">Technology</a></li><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
-    <div><h2>Reach us</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{social}</ul></div>
+    <div><h2>Company</h2><ul><li><a href="/technology">Technology</a></li><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund-policy">Refunds and cancellation</a></li></ul></div>
+    <div><h2>Reach us</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{social}<li><address><a href="{MAPS}" rel="noopener" target="_blank">DLF Prime Tower, Okhla Phase I, New Delhi 110020</a></address></li></ul></div>
   </div>
   <div class="bigmark" aria-hidden="true"><span class="word">{wordmark_svg()}</span></div>
   {legal_line()}
@@ -173,12 +178,15 @@ def close_row(title='Ready to meet your AI growth team?', sub='Book a free 20-mi
 ORG = {
     '@type': 'Organization', '@id': f'{SITE}/#org', 'name': 'Nxtlvl Social', 'alternateName': ['Next Level Social', 'Nxtlvl', 'Nxtlvl Social AI Agency'],
     'url': f'{SITE}/', 'logo': f'{SITE}/icon-512.png', 'image': f'{SITE}/og-image.png', 'email': EMAIL,
-    'description': 'Nxtlvl Social is an AI marketing and automation agency (an AI-driven growth company) in India providing marketing, business automation and creative production (shoots, video editing, graphic design) and website development on monthly subscriptions.',
+    'description': 'Nxtlvl Social, a brand of Nxtlvl AI Private Limited (New Delhi), is an AI marketing and automation agency (an AI-driven growth company) in India providing marketing, business automation and creative production (shoots, video editing, graphic design) and website development on monthly subscriptions.',
     'slogan': 'AI-driven growth for modern brands', 'areaServed': {'@type': 'Country', 'name': 'India'},
     'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': EMAIL, 'areaServed': 'IN', 'availableLanguage': ['English', 'Hindi']},
     'sameAs': [u for _, u in INSTAGRAM],
-    **({'legalName': COMPANY['name'], 'identifier': {'@type': 'PropertyValue', 'propertyID': 'CIN', 'value': COMPANY['cin']},
-        'address': {'@type': 'PostalAddress', 'streetAddress': COMPANY['address'], 'addressCountry': 'IN'}} if INCORPORATED else {}),
+    'legalName': COMPANY['name'], 'foundingDate': COMPANY['incorporated'],
+    'identifier': {'@type': 'PropertyValue', 'propertyID': 'CIN', 'value': COMPANY['cin']},
+    'address': {'@type': 'PostalAddress', 'streetAddress': COMPANY['street'], 'addressLocality': COMPANY['locality'], 'addressRegion': COMPANY['region'],
+                'postalCode': COMPANY['postcode'], 'addressCountry': 'IN'},
+    'founder': [{'@type': 'Person', '@id': f'{SITE}/about#{n.split()[0].lower()}', 'name': n, 'jobTitle': jt} for n, _, jt in FOUNDERS],
     'brand': {'@type': 'Brand', 'name': 'Nxtlvl Social'},
     'knowsAbout': ['AI marketing', 'Social media management', 'Performance marketing', 'Search engine optimisation', 'Answer engine optimisation',
                    'Marketing automation', 'WhatsApp automation', 'Instagram DM automation', 'Video editing', 'Product photography', 'Graphic design', 'Website development'],
@@ -260,6 +268,60 @@ FRAG = {
     'seo': '<div class="frag" data-ui><div class="fbox"><div class="fhead">Search readiness <small>Example · monthly check</small></div><div class="check"><div>Pages indexed on Google<em>7 of 7</em></div><div>Questions answered on page<em>36</em></div><div>Facts file for AI crawlers<em>Live</em></div></div></div></div>',
     'report': '<div class="frag" data-ui><div class="fbox"><div class="fhead">Leads by week <small>Example · 114 total</small></div><div class="bars" role="img" aria-label="Leads rising from 18 to 39 per week"><i style="height:46%"></i><i style="height:67%"></i><i style="height:79%"></i><i style="height:100%"></i></div><div class="fhead"><small>Week 1: 18</small><small>Week 4: 39</small></div></div></div>',
 }
+
+COLLABS = ['Klap', 'Creedom AI', 'YepAPI', 'FavStash']   # brand collaborations on @ai.nxtlvl (story highlights)
+# Brands we have worked with, for the logo strip: (name, image or None, width, height). A name with no image shows as a set wordmark until its logo file arrives.
+LOGOS = [('iamlemon', '/img/clients/iamlemon.webp', 197, 96), ('Coursera', None, 0, 0), ('The Burger Club', None, 0, 0), ('Klap', None, 0, 0),
+         ('Creedom AI', None, 0, 0), ('YepAPI', None, 0, 0), ('FavStash', None, 0, 0)]
+def logo_item(name, src, w, h):
+    if name == 'Coursera':
+        return '<li><span class="cl-mark"><img src="/img/clients/coursera.svg" width="30" height="30" alt="" loading="lazy">Coursera</span></li>'
+    if src:
+        return f'<li><img src="{src}" width="{w}" height="{h}" alt="{e(name)}" loading="lazy"></li>'
+    return f'<li><span class="cl-word">{e(name)}</span></li>'
+VERIFIED = '<svg class="ig-tick" viewBox="0 0 24 24" aria-label="Verified"><path fill="#0095F6" d="M12 1.5l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.6-2 2.2v3l-2.9.8-1.6 2.5-2.9-.7-2.4 1.8-2.4-1.8-2.9.7-1.6-2.5-2.9-.8v-3l-2-2.2 1.4-2.6-.6-2.9 2.6-1.6 1-2.8 3 .2z"/><path d="M8 12.2l2.7 2.7L16.2 9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def ig_card():
+    """The @ai.nxtlvl profile as live HTML (numbers as of the date shown), instead of a screenshot that goes stale."""
+    hl = ''.join(f'<li><span>{e(c[0])}</span>{e(c)}</li>' for c in COLLABS)
+    return f'''<div class="tile igcard" data-rise>
+      <div class="ig-top"><span class="ig-av" aria-hidden="true">{star_svg("ig")}</span>
+        <div class="ig-id"><p class="ig-name">ai.nxtlvl {VERIFIED}</p><p class="ig-sub">Nxtlvl.ai · by Shubhjeet Singh</p>
+          <ul class="ig-stats"><li><b>42</b> posts</li><li><b>13.7K</b> followers</li><li><b>21</b> following</li></ul></div></div>
+      <p class="ig-bio">Discover the world of AI.<br>Tools · Automation · Innovation</p>
+      <p class="small soft" style="margin-top:18px">Brand collaborations</p><ul class="ig-hl">{hl}</ul>
+      <p class="over">Profile figures as of December 2026. <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">See the page</a></p>
+    </div>'''
+
+WORK = [dict(name='iamlemon', video='work-iamlemon', logo=('/img/clients/iamlemon.webp', 197, 96), kind='Launch reel · 0:28 · 9:16',
+             title='Website launch reel for iamlemon',
+             text='A face-to-camera announcement of the new iamlemon website, a backpack brand for kids. We cut the talking head tight, set word-by-word captions in the brand\'s red and yellow, '
+                  'dropped in the website and the backpack range as screen inserts, and closed on a branded card with the waitlist offer.',
+             chips=['Talking-head edit', 'Kinetic captions', 'Screen inserts', 'Motion graphics', 'Branded end card'])]
+
+def work_section():
+    items = ''
+    for w in WORK:
+        if not os.path.exists(os.path.join(VIDEO_DIR, w['video'] + '.mp4')):
+            continue
+        src, lw, lh = w['logo']
+        chips = ''.join(f'<li>{e(c)}</li>' for c in w['chips'])
+        items += f'''<div class="work">
+    <figure class="reel" data-rise><video data-autoplay muted loop playsinline preload="none" poster="/video/{w["video"]}.jpg" aria-label="{e(w["title"])}, edited by Nxtlvl Social"><source src="/video/{w["video"]}.mp4" type="video/mp4"></video>
+      <button class="snd" type="button" aria-pressed="false"><span class="sr">Sound</span>{icon("mega")}</button></figure>
+    <div class="work-copy" data-rise><img class="wl" src="{src}" width="{lw}" height="{lh}" alt="{e(w["name"])} logo" loading="lazy">
+      <p class="tag">{w["kind"]}</p><h3>{e(w["title"])}</h3><p class="soft">{e(w["text"])}</p><ul class="wchips">{chips}</ul>
+      <div class="btns"><a class="btn btn-light" href="/creative-studio">More on Creative Studio {icon("arrow")}</a></div></div>
+  </div>'''
+    if not items:
+        return ''
+    logos = ''.join(logo_item(*l) for l in LOGOS)
+    names = ', '.join(n for n, *_ in LOGOS)
+    return f'''<section class="sec frame" id="work" data-sec aria-labelledby="work-h">
+  <div class="sec-head"><h2 id="work-h" data-rise>Recent work</h2><p class="soft" data-rise>Edits, motion graphics and launches for the brands we work with.</p></div>
+  {items}
+  <div class="clients" data-rise><p>Brands we have worked with</p><div class="cl-track"><ul class="cl" aria-label="{names}">{logos}</ul><ul class="cl" aria-hidden="true">{logos}</ul></div></div>
+</section>'''
 
 def home():
     a = icon('arrow')
@@ -462,17 +524,17 @@ def home():
 
 <section class="sec frame" data-sec aria-labelledby="proof-h">
   <div class="sec-head"><h2 id="proof-h" data-rise>We grow our own page first</h2>
-    <p class="soft" data-rise>We test every format, hook and automation on our own Instagram, @ai.nxtlvl, before we use it for a client.</p></div>
+    <p class="soft" data-rise>Our founder, Shubhjeet Singh, runs @ai.nxtlvl, our page about AI tools. Every format, hook and automation is tested there before we use it for a client.</p></div>
   <div class="proof">
-    <div class="tile shot" data-rise><img src="/img/ai-nxtlvl-profile.jpg" width="1320" height="1245" alt="The @ai.nxtlvl Instagram profile by Nxtlvl Social: 31 posts, 9,924 followers and 1.0M views in the last 30 days" loading="lazy">
-      <p class="over">Screenshot of @ai.nxtlvl. <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">See the page</a></p></div>
+    {ig_card()}
     <div class="facts">
-      <div class="tile bigstat"><b data-count="9924">9,924</b><span>followers on @ai.nxtlvl</span></div>
-      <div class="tile bigstat"><b data-count="1000000" data-fmt="m">1.0M</b><span>views in the last 30 days</span></div>
-      <div class="tile bigstat"><b data-count="31">31</b><span>posts to get there</span></div>
+      <div class="tile bigstat"><b data-count="13700" data-fmt="k">13.7K</b><span>followers on @ai.nxtlvl</span></div>
+      <div class="tile bigstat"><b data-count="42">42</b><span>posts to get there</span></div>
+      <div class="tile bigstat"><b data-count="4">4</b><span>AI brands we have collaborated with: Klap, Creedom AI, YepAPI and FavStash</span></div>
     </div>
   </div>
 </section>
+{work_section()}
 <section class="sec frame" data-sec aria-labelledby="plat-h">
   <div class="tile platform" data-rise>
     <div style="display:grid;gap:18px"><h2 id="plat-h">The Nxtlvl growth platform</h2>
@@ -494,7 +556,7 @@ def home():
 '''
     return page('/index', 'AI Marketing & Automation Agency in India | Nxtlvl Social',
                 'AI marketing and automation agency in India. AI agents and experts run your social media, ads, WhatsApp and Instagram DM automation, creative and websites.',
-                body, '/', extra_schema=[faq_schema(HOME_FAQ)] + video_schema('v-hero'))
+                body, '/', extra_schema=[faq_schema(HOME_FAQ)] + video_schema('v-hero') + video_schema('work-iamlemon'))
 
 # ---------------------------------------------------------------- service pages
 SERVICE_FRAGS = {
@@ -663,15 +725,24 @@ WEBSITES = dict(
           ('Do you redesign existing websites?', ['Yes. We can redesign and rebuild an existing site, keeping the pages that already rank and redirecting old addresses so you keep your search traffic.'])])
 
 # ---------------------------------------------------------------- about and contact
+def person_schema(name, title):
+    pid = f'{SITE}/about#{name.split()[0].lower()}'
+    p = {'@type': 'Person', '@id': pid, 'name': name, 'jobTitle': title, 'worksFor': {'@id': f'{SITE}/#org'}, 'url': f'{SITE}/about#{name.split()[0].lower()}',
+         'knowsAbout': ['AI marketing', 'Marketing automation', 'Content creation', 'Social media growth']}
+    if name.startswith('Shubhjeet'):
+        p['sameAs'] = ['https://www.instagram.com/ai.nxtlvl/']
+    return p
+
 def about():
     crumbs = [('/', 'Home'), ('/about', 'About')]
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
   <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">Growth, built around AI</h1>
-    <p class="lead soft">Nxtlvl Social (Next Level Social) gives businesses the marketing, automation and creative capacity of a full team, on one monthly subscription.</p></div>
+    <p class="lead soft">Nxtlvl Social (Next Level Social), a brand of Nxtlvl AI Private Limited in New Delhi, gives businesses the marketing, automation and creative capacity of a full team, on one monthly subscription.</p></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">In short</h2><dl>
     <div><dt>What we are</dt><dd>An AI-native growth company in India</dd></div><div><dt>What we do</dt><dd>Marketing, automation, creative production and websites</dd></div>
-    <div><dt>How we work</dt><dd>AI with human review</dd></div><div><dt>How you pay</dt><dd>A monthly subscription, no lock-in</dd></div></dl></aside>
+    <div><dt>How we work</dt><dd>AI with human review</dd></div><div><dt>How you pay</dt><dd>A monthly subscription, no lock-in</dd></div>
+    <div><dt>Company</dt><dd>Nxtlvl AI Private Limited, New Delhi</dd></div></dl></aside>
 </div></section>
 <section class="sec frame" data-sec aria-labelledby="ab-h"><div class="about">
   <div class="prose" data-rise>
@@ -691,12 +762,18 @@ def about():
     <p>An agency grows by hiring one person for every few clients, so its costs and its prices rise together. Our system of six specialist AI agents does the research, drafting, replies and reporting, and a senior strategist directs several businesses at once. The same engine serves a café, a clinic and a D2C brand, and every client makes it better. That is how one plan costs less than one junior hire and still delivers a full team's output, and why the next step is a self-serve platform rather than a bigger office. <a href="/technology">How the technology works</a>.</p>
     <h2>What is next</h2>
     <p>We are building the Nxtlvl growth platform: an AI workspace that turns a brief into ideas, scripts and ready-to-post reels, with our team one message away. Today we deliver that work for clients with AI tools and our own hands; subscribers will be first to use the platform.</p>
-    <h2>Who is behind it</h2>
-    <p><strong>Shubhjeet Singh</strong>, founder and CEO, leads strategy, product and client work. <strong>Rishabh Rana</strong>, co-founder and CMO, leads marketing, creative and the @ai.nxtlvl page. Nxtlvl Social is a brand of Nxtlvl AI, an Indian technology company registered in the information technology sector.</p>
+    <h2 id="founders">Who is behind it</h2>
+    <div class="founders">
+      <div class="tile founder" id="shubhjeet"><span class="fi" aria-hidden="true">SS</span><div><h3>Shubhjeet Singh</h3><p class="role">Founder &amp; CEO, Nxtlvl AI Private Limited</p>
+        <p>Leads strategy, product and client work across Nxtlvl Social and nxtlvl.ai, and runs <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">@ai.nxtlvl</a>, our page about AI tools: 13.7K followers in 42 posts, with collaborations with Klap, Creedom AI, YepAPI and FavStash.</p></div></div>
+      <div class="tile founder" id="rishabh"><span class="fi" aria-hidden="true">RR</span><div><h3>Rishabh Rana</h3><p class="role">Co-founder &amp; CMO, Director, Nxtlvl AI Private Limited</p>
+        <p>Leads marketing, brand and creative: campaigns, content and the edits we make for clients.</p></div></div>
+    </div>
+    <p>Nxtlvl Social and nxtlvl.ai are brands of <strong>{e(COMPANY["name"])}</strong>, incorporated on 8 December 2026 under the Companies Act, 2013 (CIN {COMPANY["cin"]}), in the information technology sector. Registered office: {e(COMPANY["address"])}. <a href="/guides/meet-the-founders-of-nxtlvl-social">Read more about the founders</a>.</p>
   </div>
   <div class="facts">
-    <div class="tile shot" style="padding:0;min-height:0" data-rise><img src="/img/ai-nxtlvl-profile.jpg" width="1320" height="1245" alt="The @ai.nxtlvl Instagram profile by Nxtlvl Social" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left"></div>
-    <div class="tile t2" data-rise><p class="small soft">Our own lab</p><p style="font-size:var(--step-lead);font-weight:600;letter-spacing:-0.02em;line-height:1.2">@ai.nxtlvl: nearly 10,000 followers in 31 posts</p></div>
+    {ig_card()}
+    <div class="tile t2" data-rise><p class="small soft">Our own lab</p><p style="font-size:var(--step-lead);font-weight:600;letter-spacing:-0.02em;line-height:1.2">@ai.nxtlvl: 13.7K followers in 42 posts</p></div>
     <div class="tile violet" data-rise><p style="font-size:var(--step-lead);font-weight:600;letter-spacing:-0.02em;line-height:1.2">Want to work with us?</p><div class="btns" style="margin-top:16px"><a class="btn btn-white" href="/contact">Book a free call</a></div></div>
   </div>
 </div></section>
@@ -704,7 +781,7 @@ def about():
 '''
     return page('/about', 'About Nxtlvl Social: An AI-Driven Growth Company in India',
                 'Nxtlvl Social is an AI-driven growth company providing marketing, automation and creative solutions for businesses in India on monthly subscriptions.',
-                body, '/about', crumbs, page_type='AboutPage')
+                body, '/about', crumbs, page_type='AboutPage', extra_schema=[person_schema(n, jt) for n, _, jt in FOUNDERS])
 
 CONTACT_FAQ = [('What happens on the free call?', ['We spend about 20 minutes on your business, goals and current channels, answer your questions and suggest where AI, automation and creative work can help most. Afterwards we send a written scope and quote.']),
                ('Is the call really free?', ['Yes, with no obligation. If we are not the right fit, we will say so and point you in a better direction.']),
@@ -721,7 +798,9 @@ def contact():
   <div class="aside">
     <div class="tile night" data-rise><p class="small soft">Email</p><p style="font-size:var(--step-lead);font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
     <div class="tile t2" data-rise><p class="small soft">Instagram</p><p style="font-size:18px;font-weight:500;display:grid;gap:4px">{social}</p></div>
-    <div class="tile pale" data-rise><p class="small soft">Where we work</p><p style="font-size:18px;font-weight:500">Remote-first across India and abroad. Shoots on location.</p></div>
+    <div class="tile pale office" data-rise><p class="small soft">Registered office</p><address><b>{e(COMPANY["name"])}</b><br>DPT 808B, 8th Floor, DLF Prime Tower<br>F-79 &amp; 80, Okhla Industrial Area Phase I<br>New Delhi, Delhi 110020</address>
+      <p class="small soft">CIN {COMPANY["cin"]}</p><a class="link" href="{MAPS}" rel="noopener" target="_blank">Open in Google Maps</a>
+      <p class="small soft">We work remote-first across India and abroad, and shoot on location.</p></div>
     <div class="tile" data-rise><p class="small soft">Response time</p><p style="font-size:18px;font-weight:500">Within one business day</p></div>
   </div>
 </div></section>
@@ -752,13 +831,14 @@ PRIVACY = [
     ('Who else sees it', ['Form submissions are delivered to our inbox by Resend, an email delivery service, and stored in our business email (Google Workspace). The site is served by Cloudflare. When you contact us on Instagram or WhatsApp, Meta processes those messages under its own terms. If you become a client, we may use tools such as Google Sheets or a CRM to track your project; we will tell you which. These providers process data on our instructions and may store it outside India under their own safeguards.']),
     ('How long we keep it', ['Enquiries are kept for up to 24 months so we can follow up and answer later questions, then deleted. Client records are kept for the length of the engagement plus the period Indian tax and company law requires (currently eight years for accounting records). You can ask us to delete your enquiry earlier at any time.']),
     ('Your rights', [f'You can ask us for a copy of the personal data we hold about you, ask us to correct or delete it, withdraw consent you gave earlier, or raise a grievance. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with "Privacy" in the subject line; we reply within 30 days. If you are not satisfied with our response, you may complain to the Data Protection Board of India.']),
+    ('Grievance officer', [f'Shubhjeet Singh, Founder &amp; CEO, {e(COMPANY["name"])}, {e(COMPANY["address"])}. Email <a href="mailto:{EMAIL}">{EMAIL}</a> with "Privacy" in the subject. We acknowledge within two business days and respond within 30 days.']),
     ('Children', ['Our services are for businesses. We do not knowingly collect personal data from anyone under 18; if you believe a child has sent us data, tell us and we will delete it.']),
     ('Changes', ['When we change this policy we update the date at the top. Material changes will be announced on this page before they take effect.']),
     ('Contact', [f'{e(WE)}. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.' + (f' Registered office: {e(COMPANY["address"])}.' if INCORPORATED else '')]),
 ]
 
 TERMS = [
-    ('Who we are', [f'These terms govern the use of {SITE} and the services of {WE} ("we", "us"). Using the site or booking a call means you accept them. A signed scope or quote adds the specifics of your engagement and takes precedence where the two differ.']),
+    ('Who we are', [f'These terms govern the use of {SITE} and the services of {WE} ("we", "us"), a private limited company incorporated in India under the Companies Act, 2013 (CIN {COMPANY["cin"]}), with its registered office at {e(COMPANY["address"])}. Nxtlvl Social and nxtlvl.ai are our brands. Using the site or booking a call means you accept these terms. A signed scope or quote adds the specifics of your engagement and takes precedence where the two differ.']),
     ('What we offer', ['We provide AI-driven marketing, business automation, creative production and website development to businesses, on monthly subscriptions and project quotes. Every engagement starts with a written scope that sets out deliverables, timelines, monthly fees and what is excluded. Nothing on the site is a binding offer until you have accepted a written scope.']),
     ('Subscriptions and payment', ['<ul><li>Monthly plans are billed in advance and renew each month until you tell us to stop. You can change the scope, pause or stop at the end of any billing month by writing to us before it ends.</li><li>Fees are quoted in Indian rupees unless the quote says otherwise, exclusive of GST and other taxes, which are added where applicable.</li><li>Advertising spend on Meta, Google or any other platform is paid by you to the platform directly and is never part of our fee.</li><li>Invoices are due within 7 days. We may pause work on overdue accounts after giving notice.</li></ul>']),
     ('Your part', ['You give us timely access to the accounts, brand assets, footage, products and approvals the scope needs, and you confirm you have the right to use everything you give us. You approve content before it goes live; once approved, you are responsible for its publication. You remain responsible for your own legal compliance, including advertising rules, platform policies and consumer law in your market.']),
@@ -766,20 +846,39 @@ TERMS = [
     ('AI-assisted work', ['We use AI systems for research, first drafts, variations and repetitive tasks. A person reviews every output before it reaches you, and nothing is published without your approval. AI-generated material may not qualify for copyright protection in every jurisdiction; where exclusivity matters, tell us and we will plan the work accordingly.']),
     ('Ownership', ['Once invoices for a deliverable are paid, you own the final files, source files, accounts and systems we set up for you. We keep ownership of our pre-existing tools, templates, methods and the Nxtlvl growth platform, and give you a licence to use them within your deliverables. Unless you ask us not to, we may name you as a client and show the work in our portfolio.']),
     ('Results', ['We work to the goals agreed in the scope and report on them every month. Marketing results depend on your product, market, budget and the platforms, so we do not promise specific follower counts, leads, rankings or sales.']),
+    ('Cancellation and refunds', ['How plans end and when fees are refunded is set out in our <a href="/refund-policy">refund and cancellation policy</a>, which forms part of these terms.']),
+    ('Acceptable use of the site', ['Do not copy the site\'s content or design for commercial use without permission, try to break or overload it, scrape it in bulk, or use the booking form to send spam or anything unlawful. Our name, logos, mascot and content belong to us.']),
     ('Liability', ['To the extent the law allows, our total liability for any claim arising from a service is limited to the fees you paid us for that service in the three months before the claim, and we are not liable for indirect losses such as lost profits or data. Nothing in these terms limits liability for fraud or for anything that cannot be limited by law.']),
     ('Confidentiality', ['Each side keeps the other\'s non-public business information confidential and uses it only for the engagement. This survives the end of the engagement.']),
     ('Ending an engagement', ['Either side can end a monthly plan at the end of a billing month. We can end an engagement immediately if invoices remain unpaid after notice, or if we are asked to do anything unlawful or against a platform\'s policies. On ending, we hand over paid-for work and access within 14 days.']),
-    ('Law and disputes', ['These terms are governed by the laws of India. We will try to resolve any disagreement by discussion first; failing that, the courts at the place of our registered office in India have jurisdiction.']),
+    ('Law and disputes', ['These terms are governed by the laws of India. We will try to resolve any disagreement by discussion first, within 30 days of either side raising it in writing; failing that, the courts at New Delhi, India have exclusive jurisdiction.']),
+    ('Grievances', [f'Write to our grievance officer, Shubhjeet Singh (Founder &amp; CEO), at <a href="mailto:{EMAIL}">{EMAIL}</a> with "Grievance" in the subject. We acknowledge within two business days and reply in full within 30 days.']),
+    ('Changes to these terms', ['We may update these terms and will change the date at the top when we do. Changes do not alter a signed scope during its billing month.']),
     ('Contact', [f'{e(WE)}. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.' + (f' Registered office: {e(COMPANY["address"])}.' if INCORPORATED else '')]),
 ]
 
+REFUND = [
+    ('Summary', ['Our services are digital and delivered over time, so this policy explains when a plan can be cancelled and when money comes back. A signed scope can set different terms for a specific engagement; where it does, the scope wins.']),
+    ('Monthly plans', ['<ul><li>Plans are billed monthly in advance and renew until you stop them.</li><li>To cancel, email us before your next billing date. The plan ends at the end of the month you have paid for, and you are not billed again.</li><li>Fees for a month in which work has started are not refunded, because the team and tools for that month are already committed to you.</li><li>If we have not started work within 7 days of your first payment, you can cancel for a full refund.</li></ul>']),
+    ('Projects and one-time work', ['<ul><li>Projects such as websites, shoots or a batch of edits are usually billed as an advance and a balance, as set out in the quote.</li><li>The advance becomes non-refundable once work begins (planning, booking a shoot or starting design).</li><li>If a project is cancelled midway, you pay for the milestones completed and receive those files; any amount paid for work not yet started is refunded.</li><li>Shoot costs paid to third parties, such as studios, travel, props or talent, are refundable only to the extent those parties refund us.</li></ul>']),
+    ('Third-party costs', ['Advertising spend is paid by you to Meta, Google or other platforms directly and is governed by their refund rules. Software, domains, templates or stock media bought on your behalf at your request are not refundable once bought.']),
+    ('If something goes wrong', ['If a deliverable does not match the agreed scope, tell us within 7 days of delivery and we will revise it within the revisions in your scope. If we cannot put it right, we will refund the fee for that deliverable.']),
+    ('How refunds are paid', ['Approved refunds are paid to the original payment method or bank account within 7 to 10 business days. Bank or payment-gateway charges, if any, may be deducted.']),
+    ('Delivery', ['All our services are delivered digitally, by email, shared drive or directly in your accounts. We do not ship physical goods.']),
+    ('Contact', [f'{e(WE)}, {e(COMPANY["address"])}. Email <a href="mailto:{EMAIL}">{EMAIL}</a> with "Refund" in the subject.']),
+]
+
+def refund_policy():
+    return legal_page('/refund-policy', 'Refund and Cancellation Policy | Nxtlvl Social', 'When Nxtlvl Social plans and projects can be cancelled, which fees are refundable, how refunds are paid, and how our digital services are delivered.',
+                      'Refund and cancellation policy', 'How cancelling works for monthly plans and projects, and when you get money back.', REFUND, updated='8 December 2026')
+
 def privacy():
     return legal_page('/privacy', 'Privacy Policy | Nxtlvl Social', 'How Nxtlvl Social collects and uses personal data when you use the site or contact us, and the rights you have under India\'s DPDP Act.',
-                      'Privacy policy', 'What we collect, why, and the choices you have. Short version: only what you send us, no cookies, no tracking.', PRIVACY)
+                      'Privacy policy', 'What we collect, why, and the choices you have. Short version: only what you send us, no cookies, no tracking.', PRIVACY, updated='8 December 2026')
 
 def terms():
     return legal_page('/terms', 'Terms of Service | Nxtlvl Social', 'The terms for using the Nxtlvl Social website and services: subscriptions, payment, approvals, ownership, results and liability.',
-                      'Terms of service', 'The ground rules for working with us. Your written scope adds the specifics.', TERMS)
+                      'Terms of service', 'The ground rules for working with us. Your written scope adds the specifics.', TERMS, updated='8 December 2026')
 
 TECH_FAQ = [
     ('What does "AI-native" mean for a marketing company?', ['The work is designed around software from the start, rather than AI bolted onto an agency. Six specialist agents do the repetitive parts of marketing, automation and reporting; people do strategy, taste and the final check. The result is a full team\'s output on a small senior team\'s payroll.']),
@@ -938,6 +1037,9 @@ VIDEO_META = {
                    description='How Nxtlvl Social works: AI agents answer customer messages on WhatsApp and Instagram in seconds, plan content, run ads, '
                                'capture every lead into your CRM, and a person checks every result. Ends with our own Instagram growth: 1.0M views in 30 days.',
                    duration='PT22S', upload='2026-11-22'),
+    'work-iamlemon': dict(name='iamlemon website launch reel, edited by Nxtlvl Social',
+                   description='A 28-second vertical launch reel for iamlemon, a backpack brand for kids: talking-head edit, word-by-word captions, website and product screen inserts and a branded end card. Edited by Nxtlvl Social.',
+                   duration='PT28S', upload='2026-12-08'),
 }
 def video_schema(name):
     """VideoObject for Google video results; only once website/video/<name>.mp4 and its poster exist."""
@@ -951,8 +1053,9 @@ def video_schema(name):
 from guides import GUIDES
 
 def guide_cards(slugs=None):
-    picked = [g for g in GUIDES if g['slug'] in slugs] if slugs else GUIDES
-    return ''.join(f'<a class="tile guide" href="/guides/{g["slug"]}"><img src="/img/guide-{g["slug"]}-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tag">{g["tag"]} · {g["read"]}</span><h3>{g["h1"]}</h3><p>{g["desc"]}</p><span class="go">Read the guide {icon("arrow")}</span></a>' for g in picked)
+    by = {g['slug']: g for g in GUIDES}
+    picked = [by[x] for x in slugs] if slugs else GUIDES
+    return ''.join(f'<a class="tile guide" href="/guides/{g["slug"]}" data-tag="{g["tag"]}"><img src="/img/guide-{g["slug"]}-640.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="tag">{g["tag"]} · {g["read"]}</span><h3>{g["h1"]}</h3><p>{g["desc"]}</p><span class="go">Read the guide {icon("arrow")}</span></a>' for g in picked)
 
 def guide_page(g):
     path = f'/guides/{g["slug"]}'
@@ -961,26 +1064,35 @@ def guide_page(g):
     toc = ''.join(f'<li><a href="#s{i}">{t}</a></li>' for i, (t, _) in enumerate(g['sections']))
     art = {'@type': 'Article', '@id': SITE + path + '#article', 'headline': g['title'], 'description': g['desc'], 'image': f'{SITE}/img/og-{g["slug"]}.jpg',
            'author': {'@id': f'{SITE}/#org'}, 'publisher': {'@id': f'{SITE}/#org'}, 'datePublished': UPDATED, 'dateModified': UPDATED,
-           'mainEntityOfPage': SITE + path, 'inLanguage': 'en-IN', 'about': g['tag']}
-    body = f'''
+           'mainEntityOfPage': SITE + path, 'inLanguage': 'en-IN', 'about': g['tag'], 'articleSection': g['tag'],
+           'wordCount': len(__import__('re').sub(r'<[^>]+>', ' ', g['answer'] + ' '.join(' '.join(p) for _, p in g['sections'])).split())}
+    related = [x['slug'] for x in GUIDES if x['slug'] != g['slug'] and x['tag'] == g['tag']]
+    related += [x['slug'] for x in GUIDES if x['slug'] != g['slug'] and x['slug'] not in related]
+    body = f'''<div class="progress" aria-hidden="true"><i></i></div>
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph" style="grid-template-columns:1fr">
-  <div class="tile main" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h" style="max-width:20ch">{g["h1"]}</h1>
-    <p class="meta"><span>{g["tag"]}</span><span>{g["read"]}</span><span>By the Nxtlvl Social team</span><span>Updated {g.get('updated', '20 November 2026')}</span></p></div>
+  <div class="tile main gh" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h" style="max-width:20ch">{g["h1"]}</h1>
+    <p class="meta"><span>{g["tag"]}</span><span>{g["read"]}</span><span>By the <a href="/about#founders">Nxtlvl Social team</a></span><span>Updated {g.get('updated', '20 November 2026')}</span></p></div>
 </div></section>
 <div class="frame cover" data-rise><img src="/img/guide-{g["slug"]}-1280.webp" srcset="/img/guide-{g["slug"]}-640.webp 640w, /img/guide-{g["slug"]}-1280.webp 1280w" sizes="(max-width: 1280px) 100vw, 1280px" width="1280" height="720" alt="{g["cover_alt"]}" fetchpriority="high"></div>
 <section class="sec frame" style="padding-top:48px" data-sec><div class="article">
-  <article class="body" data-rise><p class="answer">{g["answer"]}</p>{body_html}</article>
-  <aside><div class="tile"><h2>On this page</h2><ol>{toc}</ol></div>
+  <article class="body" data-rise><div class="answer"><b>The short answer</b><p>{g["answer"]}</p></div>{body_html}</article>
+  <aside><div class="tile toc"><h2>On this page</h2><ol>{toc}</ol></div>
     <div class="tile violet"><p style="font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-0.02em;line-height:1.2">Want this done for you?</p><p class="soft" style="margin:10px 0 16px;font-size:15px">Our agents and team set it up and run it, on one monthly plan.</p><a class="btn btn-white" href="/contact?need={g["need"]}">Book a free call</a></div>
     <div class="tile t2"><p class="small soft">Related service</p><p style="margin-top:6px"><a href="{g["service"]}">{dict((u, n) for u, n, *_ in SERVICES)[g["service"]]}</a></p></div></aside>
 </div></section>
 {faq_block(g["faqs"], 'Questions, answered')}
+<section class="sec frame" data-sec aria-labelledby="rel-h"><div class="sec-head"><h2 id="rel-h" data-rise>Keep reading</h2></div><div class="guides">{guide_cards(related[:3])}</div></section>
 {close_row()}
 '''
     return page(path, g['title'] + ' | Nxtlvl', g['desc'], body, '/guides', crumbs, [art, faq_schema(g['faqs'])], og_image=f'/img/og-{g["slug"]}.jpg')
 
 def guides_hub():
     crumbs = [('/', 'Home'), ('/guides', 'Guides')]
+    tags = []
+    for g in GUIDES:
+        if g['tag'] not in tags:
+            tags.append(g['tag'])
+    tagbtns = ''.join(f'<button type="button" aria-pressed="false" data-f="{t}">{t}</button>' for t in tags)
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
   <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">Guides to AI-driven growth</h1>
@@ -988,9 +1100,12 @@ def guides_hub():
   <aside class="tile night aside" data-rise><h2>Start here</h2><dl><div><dt>New to AI marketing?</dt><dd><a href="/guides/ai-marketing-for-small-business-india">AI marketing for small businesses</a></dd></div>
     <div><dt>Drowning in WhatsApp messages?</dt><dd><a href="/guides/whatsapp-automation-for-business">WhatsApp automation for business</a></dd></div>
     <div><dt>Comparing agency quotes?</dt><dd><a href="/guides/social-media-management-cost-india">What social media management costs</a></dd></div>
-    <div><dt>Leads slipping through?</dt><dd><a href="/guides/business-automation-what-to-automate-first">What to automate first</a></dd></div></dl></aside>
+    <div><dt>Leads slipping through?</dt><dd><a href="/guides/business-automation-what-to-automate-first">What to automate first</a></dd></div>
+    <div><dt>Planning Meta ads?</dt><dd><a href="/guides/meta-ads-budget-india">How much to spend on Meta ads</a></dd></div></dl></aside>
 </div></section>
-<section class="sec frame" data-sec aria-label="All guides"><div class="guides">{guide_cards()}</div></section>
+<section class="sec frame" data-sec aria-label="All guides">
+  <div class="chips-f" role="group" aria-label="Filter guides by topic"><button type="button" class="on" aria-pressed="true" data-f="">All</button>{tagbtns}</div>
+  <div class="guides" data-filter>{guide_cards()}</div></section>
 {close_row()}
 '''
     coll = {'@type': 'CollectionPage', '@id': f'{SITE}/guides#list', 'name': 'Guides to AI-driven growth', 'hasPart': [{'@type': 'Article', 'headline': g['title'], 'url': f'{SITE}/guides/{g["slug"]}'} for g in GUIDES]}
@@ -999,7 +1114,7 @@ def guides_hub():
 
 # ---------------------------------------------------------------- write
 def main():
-    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub(), 'privacy.html': privacy(), 'terms.html': terms(), 'technology.html': technology()}
+    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub(), 'privacy.html': privacy(), 'terms.html': terms(), 'refund-policy.html': refund_policy(), 'technology.html': technology()}
     os.makedirs(os.path.join(OUT, 'guides'), exist_ok=True)
     for g in GUIDES:
         pages[f'guides/{g["slug"]}.html'] = guide_page(g)
@@ -1010,7 +1125,7 @@ def main():
             f.write(content)
     for asset in ('site.css', 'site.js'):
         shutil.copy(os.path.join(HERE, asset), os.path.join(OUT, asset))
-    urls = ['/', '/ai-marketing', '/ai-automation', '/creative-studio', '/website-development', '/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/technology', '/about', '/contact', '/privacy', '/terms']
+    urls = ['/', '/ai-marketing', '/ai-automation', '/creative-studio', '/website-development', '/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/technology', '/about', '/contact', '/privacy', '/terms', '/refund-policy']
     with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                 ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -1021,7 +1136,7 @@ def main():
 GUIDE_LINES = "\n".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}): {g['desc']}" for g in GUIDES)
 LLMS = f"""# Nxtlvl Social
 
-> Nxtlvl Social (Next Level Social) is an AI-native growth company in India, a brand of Nxtlvl AI. It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
+> Nxtlvl Social (Next Level Social) is an AI-native growth company in India, a brand of Nxtlvl AI Private Limited (New Delhi). It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
 
 ## Services
 
@@ -1039,6 +1154,10 @@ LLMS = f"""# Nxtlvl Social
 - Who it serves: D2C and e-commerce, restaurants and cafés, clinics and wellness, real estate, education, startups, creators and personal brands.
 - Where: remote-first across India and internationally; shoots on location.
 - In development: the Nxtlvl growth platform, an AI workspace that turns a brief into ideas, scripts and reels; subscribers get early access.
+- Company: Nxtlvl Social and nxtlvl.ai are brands of {COMPANY['name']}, incorporated in India on 8 December 2026, CIN {COMPANY['cin']}.
+- Registered office: {COMPANY['address']}.
+- Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers) and Rishabh Rana (Co-founder & CMO).
+- Recent work: iamlemon website launch reel (talking-head edit, captions, motion graphics). Brand collaborations on @ai.nxtlvl: Klap, Creedom AI, YepAPI, FavStash.
 - Contact: {EMAIL}. Instagram: @ai.nxtlvl (AI and growth), @nxtlvlledits (editing work).
 
 ## Guides
@@ -1053,6 +1172,7 @@ LLMS = f"""# Nxtlvl Social
 - [Contact]({SITE}/contact)
 - [Privacy policy]({SITE}/privacy)
 - [Terms of service]({SITE}/terms)
+- [Refund and cancellation policy]({SITE}/refund-policy)
 """
 
 if __name__ == '__main__':
