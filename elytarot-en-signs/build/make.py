@@ -83,7 +83,7 @@ FULL = dict(
           (51.87, 53.0, "open <em>Ely Tarot</em>,"), (53.1, 56.0, "and choose your card with your question in mind."),
           (56.18, 59.0, "Then see what message the universe has for you."), (59.24, 61.6, "When the pages of fate don't make sense,"),
           (61.71, 64.2, "let <em>Ely Tarot</em> help you read the signs."), (64.41, 66.0, "It's more than a game."),
-          (66.08, 69.5, "It's a mystical way to feel the signs of the universe."), (69.75, 73.0, "<em>Ely Tarot</em>. When you need divine guidance.")],
+          (66.08, 69.5, "It's a mystical way to feel the signs of the universe."), (69.75, 71.85, "<em>Ely Tarot</em>. When you need divine guidance.")],
     anims="""
       tl.fromTo("#h1a", { scale: 1.08 }, { scale: 1, duration: 1.0, ease: "power2.out" }, 0);
       pop("#h1b", 1.9);
@@ -151,7 +151,7 @@ CUT = dict(
           (4.6, 6.9, "They say the universe answers through <em>signs</em>."), (7.66, 9.2, "<em>Tarot</em> helps you read them."),
           (9.61, 11.95, "Love. Career. Your future."), (13.2, 14.6, "Open <em>Ely Tarot</em>."),
           (15.1, 17.4, "Ask your question and pick a card."), (17.9, 20.2, "See what the universe has for you."),
-          (20.9, 24.4, "<em>Ely Tarot</em>. When you need divine guidance.")],
+          (20.9, 22.35, "<em>Ely Tarot</em>. When you need divine guidance.")],
     anims="""
       tl.fromTo("#h1b", { scale: 1.14 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0);
       QS.forEach(([s, t], i) => {
