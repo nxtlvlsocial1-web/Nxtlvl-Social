@@ -1,0 +1,112 @@
+{
+ "fool": {
+  "file": "00-fool.png",
+  "w": 420,
+  "h": 705
+ },
+ "magician": {
+  "file": "01-magician.png",
+  "w": 417,
+  "h": 705
+ },
+ "high-priestess": {
+  "file": "02-high-priestess.png",
+  "w": 417,
+  "h": 705
+ },
+ "empress": {
+  "file": "03-empress.png",
+  "w": 417,
+  "h": 705
+ },
+ "emperor": {
+  "file": "04-emperor.png",
+  "w": 420,
+  "h": 705
+ },
+ "hierophant": {
+  "file": "05-hierophant.png",
+  "w": 420,
+  "h": 705
+ },
+ "lovers": {
+  "file": "06-lovers.png",
+  "w": 417,
+  "h": 705
+ },
+ "chariot": {
+  "file": "07-chariot.png",
+  "w": 417,
+  "h": 705
+ },
+ "strength": {
+  "file": "08-strength.png",
+  "w": 417,
+  "h": 705
+ },
+ "hermit": {
+  "file": "09-hermit.png",
+  "w": 420,
+  "h": 705
+ },
+ "wheel-of-fortune": {
+  "file": "10-wheel-of-fortune.png",
+  "w": 417,
+  "h": 702
+ },
+ "justice": {
+  "file": "11-justice.png",
+  "w": 417,
+  "h": 702
+ },
+ "hanged-man": {
+  "file": "12-hanged-man.png",
+  "w": 414,
+  "h": 702
+ },
+ "death": {
+  "file": "13-death.png",
+  "w": 417,
+  "h": 702
+ },
+ "temperance": {
+  "file": "14-temperance.png",
+  "w": 414,
+  "h": 702
+ },
+ "devil": {
+  "file": "15-devil.png",
+  "w": 417,
+  "h": 702
+ },
+ "tower": {
+  "file": "16-tower.png",
+  "w": 417,
+  "h": 702
+ },
+ "star": {
+  "file": "17-star.png",
+  "w": 414,
+  "h": 702
+ },
+ "moon": {
+  "file": "18-moon.png",
+  "w": 417,
+  "h": 702
+ },
+ "sun": {
+  "file": "19-sun.png",
+  "w": 414,
+  "h": 702
+ },
+ "judgement": {
+  "file": "20-judgement.png",
+  "w": 417,
+  "h": 678
+ },
+ "world": {
+  "file": "21-world.png",
+  "w": 417,
+  "h": 675
+ }
+}
