@@ -213,35 +213,6 @@
     }, 2500);
   });
 
-  // automation wires with travelling pulses
-  var box = $('[data-flow]');
-  if (box) {
-    var svg = $('svg.wires', box), NS = 'http://www.w3.org/2000/svg';
-    var clear = function () { $$('path, circle', svg).forEach(function (n) { n.parentNode.removeChild(n); }); };
-    var draw = function () {
-      clear();
-      if (window.innerWidth <= 860) return;
-      var b = box.getBoundingClientRect(), brain = $('[data-brain]', box);
-      var pt = function (el, side) { var r = el.getBoundingClientRect(); return { x: (side === 'r' ? r.right : r.left) - b.left, y: r.top + r.height / 2 - b.top }; };
-      var paths = [];
-      $$('.c1 [data-n]', box).forEach(function (n) { paths.push([pt(n, 'r'), pt(brain, 'l')]); });
-      $$('.c3 [data-n]', box).forEach(function (n) { paths.push([pt(brain, 'r'), pt(n, 'l')]); });
-      var c3 = $$('.c3 [data-n]', box), c4 = $$('.c4 [data-n]', box);
-      c3.forEach(function (n, i) { if (c4[i]) paths.push([pt(n, 'r'), pt(c4[i], 'l')]); });
-      paths.forEach(function (p, i) {
-        var a = p[0], z = p[1], mx = (a.x + z.x) / 2, d = 'M' + a.x + ' ' + a.y + ' C' + mx + ' ' + a.y + ' ' + mx + ' ' + z.y + ' ' + z.x + ' ' + z.y;
-        var base = document.createElementNS(NS, 'path'); base.setAttribute('d', d); base.setAttribute('id', 'w' + i); svg.appendChild(base);
-        var run = document.createElementNS(NS, 'path'); run.setAttribute('d', d); run.setAttribute('class', 'run'); svg.appendChild(run);
-        var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '3.5');
-        var m = document.createElementNS(NS, 'animateMotion'); m.setAttribute('dur', (2.2 + (i % 3) * 0.4) + 's'); m.setAttribute('repeatCount', 'indefinite'); m.setAttribute('begin', (i * 0.35) + 's');
-        var mp = document.createElementNS(NS, 'mpath'); mp.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#w' + i); mp.setAttribute('href', '#w' + i);
-        m.appendChild(mp); c.appendChild(m); svg.appendChild(c);
-      });
-    };
-    var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(draw, 150); });
-    whenSeen(box, function () { setTimeout(draw, 900); });
-  }
-
   // the platform prompt types itself, then the outputs appear
   var plat = $('.platform'), prompt = $('[data-prompt]');
   if (plat && prompt) {
@@ -322,7 +293,7 @@
   }
 
   // the workspace panel tilts flat as it scrolls in; the mascot drifts slower than the page
-  var settle = [].slice.call(document.querySelectorAll('.hero-in .console, [data-settle]')), stage = document.querySelector('[data-stage]');
+  var settle = [].slice.call(document.querySelectorAll('#workspace .console, [data-settle]')), stage = document.querySelector('[data-stage]');
   var ticking = false;
   var frame = function () {
     ticking = false;
@@ -408,33 +379,6 @@
       }, 45);
     };
     setTimeout(typeTip, 1200);
-  }
-  // automation flow: a message comes in, the agent thinks, the outputs light up in order
-  var box = document.querySelector('[data-flow]');
-  if (box) {
-    var ins = $$('.c1 [data-n]', box), outs = $$('.c3 [data-n]', box), ends = $$('.c4 [data-n]', box), brain = box.querySelector('[data-brain]'), say = box.querySelector('[data-brain-say]');
-    var lines = ['Reading the message', 'Answering in your voice', 'Qualifying the lead', 'Booking and saving'], step = 0, timers = [];
-    var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
-    var off = function () { $$('.live', box).forEach(function (n) { n.classList.remove('live'); }); };
-    var cycle = function () {
-      timers.forEach(clearTimeout); timers = [];
-      var src = ins[step++ % ins.length]; off();
-      src.classList.add('live');
-      later(function () { brain.classList.add('think'); if (say) say.textContent = lines[0]; }, 700);
-      later(function () { if (say) say.textContent = lines[1]; if (outs[0]) outs[0].classList.add('live'); }, 1500);
-      later(function () { if (say) say.textContent = lines[2]; if (outs[1]) outs[1].classList.add('live'); }, 2200);
-      later(function () { if (say) say.textContent = lines[3]; if (outs[2]) outs[2].classList.add('live'); src.classList.remove('live'); }, 2900);
-      ends.forEach(function (n, i) { later(function () { n.classList.add('live'); }, 3500 + i * 450); });
-      later(function () { brain.classList.remove('think'); if (say) say.textContent = 'Understands, answers, qualifies'; }, 5000);
-      later(off, 5900);
-    };
-    var handled = box.querySelector('[data-handled]'), hn = 1284, running = false, loop;
-    var start = function () {
-      if (running) return; running = true; cycle();
-      loop = setInterval(function () { if (!document.hidden) { cycle(); if (handled) { hn += 1 + Math.floor(Math.random() * 3); handled.textContent = hn.toLocaleString('en-IN'); } } }, 6400);
-    };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) start(); else { running = false; clearInterval(loop); } }, { threshold: 0.3 }).observe(box);
-    else start();
   }
 })();
 
@@ -566,4 +510,85 @@
       grid.querySelectorAll('.guide').forEach(function (g) { g.hidden = !!f && g.dataset.tag !== f; });
     });
   });
+})();
+
+// ---------- v3: service cards stack, the equation adds up, the relay answers ----------
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var seen = function (el, fn, th) {
+    if (!('IntersectionObserver' in window)) return fn();
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: th || 0.25 }); io.observe(el);
+  };
+
+  // services: each card dims and shrinks a little as the next one slides over it
+  var cards = $$('[data-sc]');
+  if (cards.length && !reduce) {
+    var tick = false;
+    var frame = function () {
+      tick = false;
+      if (window.innerWidth <= 820) { cards.forEach(function (c) { c.style.removeProperty('--p'); }); return; }
+      for (var i = 0; i < cards.length - 1; i++) {
+        var r = cards[i].getBoundingClientRect(), n = cards[i + 1].getBoundingClientRect();
+        var p = Math.min(1, Math.max(0, 1 - (n.top - r.top) / r.height));
+        cards[i].style.setProperty('--p', p.toFixed(3));
+      }
+    };
+    var go = function () { if (!tick) { tick = true; requestAnimationFrame(frame); } };
+    window.addEventListener('scroll', go, { passive: true }); window.addEventListener('resize', go); frame();
+  }
+
+  // the equation: terms arrive one by one, then the Nxtlvl line lands
+  var eq = document.querySelector('[data-eq]');
+  if (eq) {
+    $$('.term, .op', eq).forEach(function (el, i) { el.style.setProperty('--k', i); });
+    seen(eq, function () { eq.classList.add('go'); }, 0.3);
+  }
+
+  // the relay: pick a channel (or let it cycle); the message travels to the agent, then the results tick in
+  var box = document.querySelector('[data-relay]');
+  if (!box) return;
+  var NS = 'http://www.w3.org/2000/svg', svg = box.querySelector('.rl-wires'), srcs = $$('.rl-s', box), core = box.querySelector('[data-rl-core]'),
+      out = box.querySelector('[data-rl-out]'), say = box.querySelector('[data-rl-say]'), scen = JSON.parse(box.getAttribute('data-scen') || '[]'),
+      handled = box.querySelector('[data-handled]'), hn = 1284, cur = 0, timers = [], loop = null, wires = [], outWire = null, user = false;
+  var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+  var path = function (d, cls) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); if (cls) p.setAttribute('class', cls); svg.appendChild(p); return p; };
+  var curve = function (a, z) { var mx = (a.x + z.x) / 2; return 'M' + a.x + ' ' + a.y + ' C' + mx + ' ' + a.y + ' ' + mx + ' ' + z.y + ' ' + z.x + ' ' + z.y; };
+  var draw = function () {
+    $$('path', svg).forEach(function (p) { p.remove(); }); wires = []; outWire = null;
+    if (window.innerWidth <= 900) return;
+    var b = box.getBoundingClientRect(), c = core.getBoundingClientRect(), o = out.getBoundingClientRect();
+    srcs.forEach(function (s) { var r = s.getBoundingClientRect(); wires.push(path(curve({ x: r.right - b.left, y: r.top + r.height / 2 - b.top }, { x: c.left - b.left, y: c.top + c.height / 2 - b.top }))); });
+    outWire = path(curve({ x: c.right - b.left, y: c.top + c.height / 2 - b.top }, { x: o.left - b.left - 2, y: o.top + o.height / 2 - b.top }));
+    wires.forEach(function (w, i) { w.classList.toggle('on', i === cur); }); if (outWire) outWire.classList.add('on');
+  };
+  var pulse = function (w, delay) {
+    if (!w || reduce || !w.animate) return;
+    var len = w.getTotalLength(), d = path(w.getAttribute('d'), 'dot');
+    d.style.strokeDasharray = '14 ' + (len + 20); d.style.strokeDashoffset = 14;
+    var an = d.animate([{ strokeDashoffset: 14 }, { strokeDashoffset: -len }], { duration: 850, delay: delay || 0, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' });
+    an.onfinish = function () { d.remove(); };
+  };
+  var lines = ['Reading the message', 'Answering in your voice', 'Qualifying and booking', 'Done, logged for your team'];
+  var play = function (i) {
+    timers.forEach(clearTimeout); timers = []; cur = i;
+    srcs.forEach(function (s, k) { s.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    wires.forEach(function (w, k) { w.classList.toggle('on', k === i); });
+    out.innerHTML = scen[i] || out.innerHTML;
+    var items = $$('li', out);
+    if (reduce) { items.forEach(function (li) { li.classList.add('on'); }); return; }
+    pulse(wires[i], 0);
+    later(function () { core.classList.add('rl-busy'); if (say) say.textContent = lines[0]; }, 700);
+    later(function () { if (say) say.textContent = lines[1]; pulse(outWire, 0); }, 1300);
+    items.forEach(function (li, k) { later(function () { li.classList.add('on'); if (say && k === 2) say.textContent = lines[2]; }, 1900 + k * 420); });
+    later(function () { core.classList.remove('rl-busy'); if (say) say.textContent = lines[3]; if (handled) { hn += 1 + Math.floor(Math.random() * 3); handled.textContent = hn.toLocaleString('en-IN'); } }, 1900 + items.length * 420 + 200);
+  };
+  srcs.forEach(function (s, k) { s.addEventListener('click', function () { user = true; clearInterval(loop); play(k); }); });
+  var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(draw, 150); });
+  if (reduce) { draw(); play(0); return; }
+  var running = false;
+  var start = function () { if (running || user) return; running = true; play(cur); loop = setInterval(function () { if (!document.hidden) play((cur + 1) % srcs.length); }, 5200); };
+  var stop = function () { running = false; clearInterval(loop); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { draw(); start(); } else stop(); }, { threshold: 0.35 }).observe(box);
+  else { draw(); start(); }
 })();

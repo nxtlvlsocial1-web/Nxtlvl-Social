@@ -3,7 +3,7 @@
 GUIDES = [
     dict(
         slug='whatsapp-automation-for-business',
-        cover_alt='Chat bubbles linked to a gear, showing WhatsApp messages handled by an automation',
+        cover_alt='Guide cover reading “Replies in seconds, 24/7”, WhatsApp automation for business',
         tag='AI Automation',
         title='WhatsApp Automation for Business in India: A Practical Guide',
         h1='WhatsApp automation for business',
@@ -36,7 +36,7 @@ GUIDES = [
         service='/ai-automation', need='automation'),
     dict(
         slug='instagram-dm-automation',
-        cover_alt='A paper plane flying to a chat bubble with a heart, showing Instagram DM replies',
+        cover_alt='Guide cover reading “Every DM answered”, Instagram DM automation',
         tag='AI Automation',
         title='Instagram DM Automation: What Is Allowed and How to Set It Up',
         h1='Instagram DM automation',
@@ -63,7 +63,7 @@ GUIDES = [
         service='/ai-automation', need='automation'),
     dict(
         slug='ai-marketing-for-small-business-india',
-        cover_alt='A bar chart, calendar and video tile on a glass platform, showing AI-planned marketing',
+        cover_alt='Guide cover reading “AI marketing, made practical”, for small businesses in India',
         tag='AI Marketing',
         title='AI Marketing for Small Businesses in India: Where to Start',
         h1='AI marketing for small businesses in India',
@@ -92,7 +92,7 @@ GUIDES = [
         service='/ai-marketing', need='marketing'),
     dict(
         slug='social-media-management-cost-india',
-        cover_alt='Three stacked price tiers as glass blocks beside a phone showing a reel, representing social media management plans',
+        cover_alt='Guide cover reading “₹8K to ₹5L a month”, what social media management costs in India',
         tag='AI Marketing',
         title='Social Media Management Cost in India (2026 Prices)',
         h1='How much does social media management cost in India?',
@@ -133,7 +133,7 @@ GUIDES = [
         service='/ai-marketing', need='marketing'),
     dict(
         slug='crm-for-small-business-india',
-        cover_alt='A glass pipeline board with lead cards moving from new to won, connected to a WhatsApp bubble',
+        cover_alt='Guide cover reading “Never lose a lead again”, CRM for small business in India',
         tag='AI Automation',
         title='CRM for Small Business in India: How to Choose (2026)',
         h1='CRM for small business in India',
@@ -171,7 +171,7 @@ GUIDES = [
         service='/ai-automation', need='automation'),
     dict(
         slug='business-automation-what-to-automate-first',
-        cover_alt='Glass gears and arrows linking a form, a chat bubble, a calendar and a spreadsheet, showing an automated business flow',
+        cover_alt='Guide cover reading “Automate these 5 first”, business automation for small teams',
         tag='AI Automation',
         title='Business Automation: What to Automate First (2026)',
         h1='Business automation: what to automate first',
@@ -217,7 +217,7 @@ GUIDES = [
         service='/ai-automation', need='automation'),
     dict(
         slug='personal-branding-for-founders-india',
-        cover_alt='A glowing profile card with a rising line chart and a microphone, representing a founder building a personal brand',
+        cover_alt='Guide cover reading “Build a founder brand”, personal branding for founders in India',
         tag='AI Marketing',
         title='Personal Branding for Founders in India: A Working System',
         h1='Personal branding for founders in India',
@@ -254,7 +254,7 @@ GUIDES = [
         service='/ai-marketing', need='marketing'),
     dict(
         slug='get-recommended-by-chatgpt-and-ai-search',
-        cover_alt='A search bar turning into a chat answer that names a business, with a small checkmark badge, representing AI search recommendations',
+        cover_alt='Guide cover reading “Get named by AI search”, ChatGPT, Gemini and AI Overviews',
         tag='AI Marketing',
         title='How to Get Recommended by ChatGPT and Google AI Overviews',
         h1='How to get recommended by ChatGPT and AI search',
@@ -294,8 +294,8 @@ GUIDES = [
         service='/ai-marketing', need='marketing'),
     dict(
         slug='custom-software-development-cost-india',
-        cover_alt='Glass building blocks assembling into an app screen with a price tag, representing custom software cost',
-        tag='Websites',
+        cover_alt='Guide cover reading “₹4L to ₹12L for a small app”, custom software development cost in India',
+        tag='Software',
         title='Custom Software Development Cost in India (2026 Ranges)',
         h1='Custom software development cost in India',
         desc='What custom software really costs in India in 2026: price ranges for websites, web apps, CRMs, WhatsApp bots and AI tools, the hourly rates behind them, what drives the number up and how to scope a project you can afford.',
@@ -333,7 +333,7 @@ GUIDES = [
         service='/website-development', need='website'),
     dict(
         slug='meta-ads-budget-india',
-        cover_alt='Glass bar chart rising beside a rupee coin, showing a Meta ads budget growing',
+        cover_alt='Guide cover reading “Target CPA × 50 ÷ 7”, how much to spend on Meta ads in India',
         tag='AI Marketing',
         title='How Much Should You Spend on Meta Ads in India? A Budget Guide',
         h1='How much to spend on Meta ads in India',
@@ -376,7 +376,7 @@ GUIDES = [
         service='/ai-marketing', need='marketing'),
     dict(
         slug='digital-marketing-agency-delhi',
-        cover_alt='A glass checklist card beside a map pin, showing how to choose a marketing agency in Delhi',
+        cover_alt='Guide cover reading “Pick the right agency”, digital marketing agencies in Delhi',
         tag='AI Marketing',
         title='How to Choose a Digital Marketing Agency in Delhi: A Checklist',
         h1='How to choose a digital marketing agency in Delhi',
@@ -414,7 +414,7 @@ GUIDES = [
         service='/ai-marketing', need='marketing'),
     dict(
         slug='meet-the-founders-of-nxtlvl-social',
-        cover_alt='Two glass cards with the initials SS and RR beside the Nxtlvl shooting star',
+        cover_alt='Guide cover reading “Shubhjeet and Rishabh”, meet the founders of Nxtlvl Social',
         tag='Company',
         title='Meet the Founders of Nxtlvl Social: Shubhjeet Singh and Rishabh Rana',
         h1='Meet the founders of Nxtlvl Social',

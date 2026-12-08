@@ -24,3 +24,5 @@ Keep clear space around the logo of at least half the tile's width; never stretc
 | `nxtlvl-social-by-nxtlvl-ai-for-light-bg.svg / .png` | The same for light backgrounds |
 
 The company line is set in Satoshi Bold and outlined, so the files need no fonts.
+
+Since December 2026 both words of the wordmark are bold: "nxtlvl" and "social" are Archivo Bold (width 108, tracking −3%), outlined. `nxtlvl-social-logo-overview.png` still shows the earlier light "social".

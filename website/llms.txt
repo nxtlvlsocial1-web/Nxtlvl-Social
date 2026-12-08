@@ -1,6 +1,6 @@
 # Nxtlvl Social
 
-> Nxtlvl Social (Next Level Social) is an AI-native growth company in India, a brand of Nxtlvl AI Private Limited (New Delhi). It provides marketing, business automation, creative production (shoots, video editing, graphic design) and website development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
+> Nxtlvl Social (Next Level Social) is an AI-native growth company in India, a brand of Nxtlvl AI Private Limited (New Delhi). It provides marketing, business automation, creative production (shoots, video editing, graphic design), website development and custom software development to businesses on monthly subscriptions. AI systems handle research, drafts and repetitive work; a human team handles strategy, creative direction and quality, and reviews everything before it goes live.
 
 ## Services
 
@@ -8,6 +8,7 @@
 - [AI Automation](https://nxtlvlsocial.ai/ai-automation): Instagram and Facebook DM and comment automation, WhatsApp Business automation, lead capture and qualification, CRM and lead tracking, follow-up sequences, booking and reminder flows, with human handover. Built on official Meta and WhatsApp tools.
 - [Creative Studio](https://nxtlvlsocial.ai/creative-studio): product and brand photo and video shoots on location, reels and short-form video, video editing, graphic design, brand identity, AI-assisted visuals finished by designers.
 - [Website Development](https://nxtlvlsocial.ai/website-development): business websites and landing pages, SEO and AEO setup with schema markup, forms and integrations, analytics, hosting and updates.
+- [Software Development](https://nxtlvlsocial.ai/software-development): custom web apps, dashboards, CRMs, booking and operations systems, AI tools and assistants on your data, integrations with WhatsApp, payments and existing tools.
 
 ## Key facts
 

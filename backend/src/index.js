@@ -12,6 +12,7 @@ const NEEDS = {
   automation: 'AI Automation',
   creative: 'Creative Studio',
   website: 'Website Development',
+  software: 'Software Development',
   platform: 'Early access: growth platform',
   unsure: 'Not sure yet',
   // older form values, still accepted
