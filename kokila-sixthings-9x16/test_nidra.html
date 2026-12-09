@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Kokila six enemies - Nidra 3D test</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Mont"; font-weight: 900; font-style: italic; src: url("assets/fonts/montserrat-latin-900-italic.woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url("assets/fonts/fredoka-latin-600-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+/* ---------- top 55%: 3D scene ---------- */
+#top { position: absolute; left: 0; top: 0; width: 1080px; height: 1056px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 38%, #5a3a63 0%, #3a2444 38%, #1d1424 78%, #120d17 100%); }
+#scene3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1056px; display: block; }
+#vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(95% 85% at 50% 50%, rgba(0,0,0,0) 55%, rgba(8,4,12,.55) 100%); }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.zz { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; opacity: 0;
+  font: italic 900 64px/80px "Mont"; text-align: center; color: #fff; text-shadow: 0 4px 0 rgba(40,20,50,.55), 0 8px 22px rgba(0,0,0,.45); }
+.olab { position: absolute; left: 0; top: 0; width: 520px; height: 80px; margin: -40px 0 0 -260px; opacity: 0; text-align: center; }
+.olab span { display: inline-block; font: italic 900 50px/1 "Mont"; color: #fff; letter-spacing: .01em; padding-bottom: 12px;
+  border-bottom: 9px solid #e3202b; text-shadow: 0 3px 0 rgba(30,12,36,.7), 0 8px 24px rgba(0,0,0,.6); }
+/* ---------- enemy card (same as the main edit) ---------- */
+.ecard { position: absolute; left: 0; right: 0; top: 120px; text-align: center; z-index: 9; opacity: 0; perspective: 1400px; }
+.card3d { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; padding: 26px 46px 26px 30px;
+  box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 0 6px rgba(255,255,255,.25); transform-style: preserve-3d; text-align: left; }
+.cnum { width: 150px; height: 150px; border-radius: 26px; background: #e3202b; color: #fff; display: grid; place-items: center;
+  font: italic 900 88px/1 "Mont"; box-shadow: inset 0 -10px 0 rgba(0,0,0,.18); }
+.csk { font: italic 900 74px/1 "Mont"; color: #111; letter-spacing: -.01em; }
+.cen { font: 800 40px/1.2 "Inter"; color: #e3202b; margin-top: 10px; }
+.dots { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
+.dots i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+/* ---------- bottom 45%: her face ---------- */
+#bot { position: absolute; left: 0; top: 1056px; width: 1080px; height: 864px; overflow: hidden; background: #111; }
+#botin { position: absolute; inset: 0; transform-origin: 50% 38%; }
+#bot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#seamline { position: absolute; left: 0; top: 1054px; width: 1080px; height: 4px; background: #fff; z-index: 6; }
+.cap { position: absolute; left: 0; top: 1590px; width: 1080px; text-align: center; opacity: 0; z-index: 10; }
+.cap span { display: inline-block; background: #fff; color: #000; font: 600 46px/1 "Fredoka"; padding: 10px 20px 12px; border-radius: 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="nidra-test" data-start="0" data-duration="8" data-fps="30" data-width="1080" data-height="1920">
+      <div id="top">
+        <canvas id="scene3d" width="1080" height="1056"></canvas>
+        <div id="vig"></div>
+        <div id="labels" data-layout-allow-overlap data-layout-allow-overflow>
+          <div class="zz" id="z0">Z</div><div class="zz" id="z1">z</div><div class="zz" id="z2">z</div>
+          <div class="olab" id="ol0"><span>TIME</span></div>
+          <div class="olab" id="ol1"><span>DISCIPLINE</span></div>
+          <div class="olab" id="ol2"><span>OPPORTUNITIES</span></div>
+        </div>
+      </div>
+      <div id="bot"><div id="botin"><video id="vface" class="clip" src="assets/video/face_split55.mp4" data-start="0" data-duration="8" data-media-start="11.5" data-track-index="1" muted playsinline></video></div></div>
+      <div id="seamline"></div>
+      <div class="ecard" id="ec1"><div class="card3d"><div class="cnum">01</div><div class="cbody"><div class="csk">Nidra</div><div class="cen">Excessive sleep</div></div></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cap" id="cp1"><span>First, Nidra</span></div>
+      <div class="cap" id="cp2"><span>or excessive sleep.</span></div>
+      <div class="cap" id="cp3"><span>It destroys</span></div>
+      <div class="cap" id="cp4"><span>your life</span></div>
+      <div class="cap" id="cp5"><span>by stealing</span></div>
+      <div class="cap" id="cp6"><span>your time,</span></div>
+      <div class="cap" id="cp7"><span>discipline</span></div>
+      <div class="cap" id="cp8"><span>and opportunities.</span></div>
+      <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-duration="8" data-media-start="11.5" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <!-- 1. The one registered HyperFrames timeline: DOM layers (card, captions, face push). Local time = tight clock - 11.5 -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#ec1", ".cap"], { opacity: 0 });
+      // her face: slow push-in
+      tl.fromTo("#botin", { scale: 1.0 }, { scale: 1.06, duration: 8, ease: "none" }, 0);
+      // enemy card 01 (flip in on "First", out before "It destroys")
+      tl.set("#ec1", { opacity: 1 }, 0.44);
+      tl.set("#ec1", { opacity: 0 }, 2.84);
+      tl.fromTo("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false }, 0.44);
+      tl.fromTo("#ec1 .cnum", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false }, 0.69);
+      tl.fromTo("#ec1 .csk", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false }, 1.09);
+      tl.fromTo("#ec1 .cen", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false }, 1.69);
+      tl.fromTo("#ec1 .dots i", { scale: 0 }, { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false }, 0.74);
+      tl.fromTo("#ec1 .dots i.on", { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#e3202b", scale: 1.25, duration: .2, immediateRender: false }, 1.06);
+      tl.to("#ec1 .card3d", { rotationY: 6, rotationX: -3, duration: 1.2, ease: "sine.inOut" }, 1.24);
+      tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, 2.5);
+      tl.to("#ec1 .card3d", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, 2.5);
+      // captions: hard cuts on the word
+      const caps = [["#cp1", 0.52, 1.52], ["#cp2", 1.52, 2.90], ["#cp3", 2.96, 3.50], ["#cp4", 3.50, 4.06],
+                    ["#cp5", 4.06, 4.70], ["#cp6", 4.70, 5.46], ["#cp7", 5.46, 5.98], ["#cp8", 5.98, 7.05]];
+      caps.forEach(([id, a, b]) => { tl.set(id, { opacity: 1 }, a); tl.set(id, { opacity: 0 }, b); });
+      /* ---------- 3D scene state (camera + props), tweened as a plain object on the same timeline ---------- */
+      const D = Math.PI / 180;
+      const S = { az: 34 * D, el: 27 * D, dist: 12.2, tx: 0, ty: 1.55, tz: -0.5, ring: 0, arm: 0, slam: 0, squash: 1, tilt: 0, hand: 0, day: 0, zz: 0 };
+      // beat 1: push in on the bedroom (scene sits low so the card has the top)
+      tl.to(S, { dist: 9.0, az: 28 * D, duration: 1.5, ease: "power2.out" }, 0);
+      // beat 3: move in on the head + clock for the ring and the snooze slam
+      tl.to(S, { dist: 5.7, az: 20 * D, el: 20 * D, tx: 0.5, ty: 1.55, tz: -1.1, duration: 0.55, ease: "power3.inOut" }, 1.5);
+      tl.to(S, { ring: 1, duration: 0.06, ease: "none" }, 1.74);
+      tl.to(S, { arm: 1, duration: 0.24, ease: "back.out(2.2)" }, 2.0);
+      tl.to(S, { slam: 1, duration: 0.13, ease: "power3.in" }, 2.29);
+      tl.set(S, { ring: 0 }, 2.42);
+      tl.to(S, { squash: 0.68, tilt: 0.12, duration: 0.05, ease: "power1.out" }, 2.42);
+      tl.to(S, { squash: 1, tilt: 0, duration: 0.55, ease: "elastic.out(1.1, 0.35)" }, 2.47);
+      tl.to(S, { dist: 5.45, duration: 0.42, ease: "power1.out" }, 2.42);
+      tl.to(S, { arm: 0, duration: 0.24, ease: "power2.in" }, 2.74);
+      tl.to(S, { zz: 1, duration: 0.2 }, 1.2);
+      // beat 4: orbit, clock hands race, night -> day -> night
+      tl.to(S, { dist: 8.3, el: 25 * D, tx: 0.05, ty: 1.0, tz: -0.65, duration: 0.5, ease: "power2.inOut" }, 2.86);
+      tl.to(S, { az: -16 * D, duration: 1.3, ease: "power2.inOut" }, 2.9);
+      tl.to(S, { hand: 16, duration: 1.3, ease: "power2.inOut" }, 2.94);
+      tl.to(S, { day: 1, duration: 0.5, ease: "sine.inOut" }, 3.02);
+      tl.to(S, { day: 0, duration: 0.55, ease: "sine.inOut" }, 3.56);
+      // beat 5: frame the sleeper with head-room for the orbs
+      tl.to(S, { dist: 8.1, el: 21 * D, tx: 0.0, ty: 1.55, tz: -0.6, duration: 0.7, ease: "power2.inOut" }, 4.2);
+      tl.to(S, { az: 6 * D, duration: 2.8, ease: "sine.inOut" }, 4.2);
+      tl.to(S, { zz: 0, duration: 0.3 }, 4.75);
+      // beat 6: settle / pull back
+      tl.to(S, { dist: 9.2, ty: 1.4, duration: 0.9, ease: "power2.inOut" }, 6.95);
+      tl.to(S, { zz: 1, duration: 0.3 }, 7.55);
+      tl.set({}, {}, 8.0);
+      tl.time(8, true); tl.time(0, true); // initialise every tween in order once, so any seek order gives the same frame
+      window.__nidra = { tl, S };
+      window.__timelines["nidra-test"] = tl;
+    </script>
+
+    <!-- 2. The 3D scene. Its state object S is tweened on the registered timeline above; every frame is drawn by
+            renderAt(t), which reads S (plus pure functions of t) and is called from the HyperFrames `hf-seek` event. -->
+    <script type="module">
+      import * as THREE from "./assets/vendor/three/three.module.min.js";
+
+      const W = 1080, H = 1056, RED = 0xe3202b;
+      const canvas = document.getElementById("scene3d");
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
+
+      /* ---------- reusable clay kit (same world for all six scenes) ---------- */
+      const clay = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.62, metalness: 0, ...o });
+      function rbox(w, h, d, r = 0.06) {
+        r = Math.min(r, w / 2 - 0.002, h / 2 - 0.002, d / 2 - 0.002);
+        const b = r * 0.6, sw = w - 2 * b, sh = h - 2 * b, c = Math.min(r, sw / 2 - 0.001, sh / 2 - 0.001);
+        const s = new THREE.Shape(), x = -sw / 2, y = -sh / 2;
+        s.moveTo(x + c, y); s.lineTo(x + sw - c, y); s.quadraticCurveTo(x + sw, y, x + sw, y + c);
+        s.lineTo(x + sw, y + sh - c); s.quadraticCurveTo(x + sw, y + sh, x + sw - c, y + sh);
+        s.lineTo(x + c, y + sh); s.quadraticCurveTo(x, y + sh, x, y + sh - c);
+        s.lineTo(x, y + c); s.quadraticCurveTo(x, y, x + c, y);
+        const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 5, curveSegments: 8 });
+        g.center();
+        return g;
+      }
+      function add(parent, geo, mat, x = 0, y = 0, z = 0, shadow = true) {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; parent.add(m);
+        return m;
+      }
+      function mulberry32(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      // Faceless clay character: capsule body + sphere head, two arm pivots. Stands along +Y, faces +Z.
+      const SKIN = 0xf6c9a0;
+      function makeArm(mat) {
+        const pivot = new THREE.Group();
+        const arm = add(pivot, new THREE.CapsuleGeometry(0.075, 1, 8, 16), mat, 0, 0.5, 0);
+        const hand = add(pivot, new THREE.SphereGeometry(0.12, 24, 18), mat, 0, 1.02, 0);
+        return { pivot, arm, hand };
+      }
+      function makeCharacter(skin = SKIN) {
+        const mat = clay(skin);
+        const group = new THREE.Group();
+        const body = add(group, new THREE.CapsuleGeometry(0.24, 0.5, 12, 28), mat, 0, 0, 0);
+        const head = new THREE.Group(); head.position.set(0, 0.64, 0); group.add(head);
+        add(head, new THREE.SphereGeometry(0.23, 36, 28), mat);
+        const armL = makeArm(mat), armR = makeArm(mat);
+        armL.pivot.position.set(-0.25, 0.2, 0); armR.pivot.position.set(0.25, 0.2, 0);
+        armL.pivot.rotation.z = Math.PI - 0.15; armR.pivot.rotation.z = Math.PI + 0.15;
+        armL.pivot.scale.y = armR.pivot.scale.y = 0.42; armL.hand.scale.y = armR.hand.scale.y = 1 / 0.42;
+        group.add(armL.pivot, armR.pivot);
+        return { group, body, head, armL, armR, mat };
+      }
+
+      /* ---------- lights ---------- */
+      const hemi = new THREE.HemisphereLight(0x9d92e0, 0x3a2030, 1.0); scene.add(hemi);
+      const key = new THREE.DirectionalLight(0xffdcb8, 2.3);
+      key.position.set(3.6, 6.0, 4.6); key.target.position.set(0, 0.5, -0.6);
+      key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+      Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 20 });
+      key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 5;
+      scene.add(key, key.target);
+      const rim = new THREE.DirectionalLight(0x8fb4ff, 1.9);
+      rim.position.set(-3.2, 4.2, -3.5); rim.target.position.set(0, 0.8, -0.6); scene.add(rim, rim.target);
+      const moonSpill = new THREE.PointLight(0x9fc0ff, 5, 5, 1.6); moonSpill.position.set(-0.2, 1.9, -1.2); scene.add(moonSpill);
+
+      /* ---------- room diorama ---------- */
+      const room = new THREE.Group(); scene.add(room);
+      const mWall = clay(0x6a4a78), mFloor = clay(0x8a5a62), mWood = clay(0xd29a66), mCream = clay(0xf5ecdc),
+            mRed = clay(RED), mGold = clay(0xf2b53c, { roughness: 0.42, metalness: 0.15 }), mDark = clay(0x2a1c30);
+      add(room, rbox(4.7, 0.34, 4.3, 0.14), mFloor, 0, -0.17, 0.05);
+      add(room, rbox(4.7, 2.9, 0.22, 0.1), mWall, 0, 1.3, -1.92, false);
+      add(room, rbox(0.22, 2.9, 4.3, 0.1), mWall, -2.24, 1.3, 0.05, false);
+      add(room, new THREE.CylinderGeometry(1.25, 1.25, 0.04, 64), clay(0xf0dfd2), 0.35, 0.02, 0.35, false); // rug
+      // soft contact blob under the floating platform
+      { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+        const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, "rgba(0,0,0,.6)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+        m.rotation.x = -Math.PI / 2; m.position.set(0, -0.9, 0); room.add(m); }
+      // window on the back wall (above the headboard)
+      const win = new THREE.Group(); win.position.set(-0.2, 1.98, -1.8); room.add(win);
+      const paneMat = new THREE.MeshBasicMaterial({ color: 0x1c2a66, toneMapped: false });
+      win.add(new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.96), paneMat));
+      const starMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true });
+      [[-0.5, 0.3], [-0.3, -0.1], [-0.05, 0.33], [0.1, -0.28], [-0.52, -0.3], [0.5, -0.12], [0.22, 0.05]].forEach(([x, y], i) => {
+        const s = new THREE.Mesh(new THREE.CircleGeometry(0.014 + (i % 3) * 0.006, 10), starMat); s.position.set(x, y, 0.004); win.add(s); });
+      const moon = new THREE.Mesh(new THREE.CircleGeometry(0.17, 40), new THREE.MeshBasicMaterial({ color: 0xfff3c4, toneMapped: false })); moon.position.set(0.36, 0.2, 0.006); win.add(moon);
+      const moonBite = new THREE.Mesh(new THREE.CircleGeometry(0.14, 40), paneMat); moonBite.position.set(0.09, 0.06, 0.002); moon.add(moonBite);
+      const sun = new THREE.Mesh(new THREE.CircleGeometry(0.2, 40), new THREE.MeshBasicMaterial({ color: 0xffd34d, toneMapped: false })); sun.position.set(-0.3, 0.1, 0.008); win.add(sun);
+      add(win, rbox(1.5, 0.1, 0.12, 0.04), mCream, 0, 0.53, 0.04); add(win, rbox(1.62, 0.12, 0.2, 0.04), mCream, 0, -0.54, 0.07);
+      add(win, rbox(0.1, 1.1, 0.12, 0.04), mCream, -0.7, 0, 0.04); add(win, rbox(0.1, 1.1, 0.12, 0.04), mCream, 0.7, 0, 0.04);
+      add(win, rbox(0.06, 1.0, 0.07, 0.02), mCream, 0, 0, 0.03); add(win, rbox(1.36, 0.06, 0.07, 0.02), mCream, 0, 0, 0.03);
+      // bed (head against the back wall)
+      const bed = new THREE.Group(); bed.position.set(-0.2, 0, -0.62); room.add(bed);
+      add(bed, rbox(1.62, 0.26, 2.26, 0.08), mWood, 0, 0.27, 0);
+      [[-0.7, -1.0], [0.7, -1.0], [-0.7, 1.0], [0.7, 1.0]].forEach(([x, z]) => add(bed, new THREE.CylinderGeometry(0.07, 0.06, 0.16, 16), mWood, x, 0.08, z));
+      add(bed, rbox(1.7, 1.15, 0.16, 0.08), mWood, 0, 0.72, -1.12);
+      add(bed, rbox(1.5, 0.28, 2.1, 0.12), mCream, 0, 0.53, 0.02);
+      add(bed, rbox(1.05, 0.2, 0.52, 0.1), clay(0xdcd2f5), 0.25, 0.74, -0.74); // pillow
+      const mBlanket = clay(0x5f7fd6);
+      add(bed, rbox(1.58, 0.12, 1.22, 0.06), mBlanket, 0, 0.69, 0.48);
+      const bump = add(bed, new THREE.CapsuleGeometry(0.275, 0.8, 14, 32), mBlanket, 0.3, 0.84, 0.46);
+      bump.rotation.x = Math.PI / 2; bump.scale.set(1.55, 1, 1);
+      const hem = add(bed, new THREE.CylinderGeometry(0.285, 0.285, 0.15, 40, 1, false), mCream, 0.3, 0.84, 0.07);
+      hem.rotation.x = Math.PI / 2; hem.scale.set(1.56, 1, 1);
+      add(bed, rbox(1.6, 0.13, 0.17, 0.05), mCream, 0, 0.7, -0.12);
+      add(bed, rbox(1.6, 0.05, 0.1, 0.02), mRed, 0, 0.752, 0.98); // red stripe at the foot
+      // the character, lying on its back, head on the pillow
+      const hero = makeCharacter();
+      hero.group.rotation.x = -Math.PI / 2; hero.group.position.set(0.1, 0.84, -0.7); hero.head.position.z = 0.05; room.add(hero.group);
+      hero.armL.pivot.visible = hero.armR.pivot.visible = false; // under the blanket in this scene
+      const cap = new THREE.Group(); cap.position.set(0, 0.16, 0.04); cap.rotation.x = 1.2; cap.scale.setScalar(0.8); hero.head.add(cap);
+      add(cap, new THREE.ConeGeometry(0.2, 0.36, 32), mRed, 0, 0.17, 0);
+      add(cap, new THREE.TorusGeometry(0.19, 0.045, 12, 32), mCream, 0, 0.0, 0).rotation.x = Math.PI / 2;
+      add(cap, new THREE.SphereGeometry(0.07, 16, 12), mCream, 0, 0.36, 0);
+      // the snooze arm: pivot at the shoulder, pops out of the blanket
+      const SHOULDER = new THREE.Vector3(0.36, 0.96, -0.95);
+      const sn = makeArm(hero.mat); sn.pivot.position.copy(SHOULDER); room.add(sn.pivot);
+      // nightstand + chunky twin-bell alarm clock
+      const stand = new THREE.Group(); stand.position.set(1.02, 0, -1.46); room.add(stand);
+      add(stand, rbox(0.66, 0.56, 0.6, 0.07), mWood, 0, 0.3, 0);
+      add(stand, rbox(0.5, 0.2, 0.04, 0.02), clay(0xbf8752), 0, 0.36, 0.3); add(stand, new THREE.SphereGeometry(0.035, 12, 10), mGold, 0, 0.36, 0.33);
+      const clock = new THREE.Group(); clock.position.set(0, 0.58, 0.02); clock.rotation.y = 0.22; stand.add(clock);
+      const clockB = new THREE.Group(); clock.add(clockB); // shaking / squashing part, pivot at the feet
+      const cz = (g) => { g.rotateX(Math.PI / 2); return g; };
+      add(clockB, cz(new THREE.CylinderGeometry(0.3, 0.3, 0.2, 48)), mRed, 0, 0.35, 0);
+      add(clockB, cz(new THREE.TorusGeometry(0.3, 0.035, 14, 48).rotateX(Math.PI / 2)), mRed, 0, 0.35, 0.1);
+      add(clockB, cz(new THREE.CylinderGeometry(0.265, 0.265, 0.21, 48)), mCream, 0, 0.35, 0.005);
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, big = i % 3 === 0;
+        const mk = add(clockB, new THREE.BoxGeometry(big ? 0.026 : 0.014, big ? 0.06 : 0.035, 0.01), mDark, Math.sin(a) * 0.215, 0.35 + Math.cos(a) * 0.215, 0.112, false); mk.rotation.z = -a; }
+      const handM = new THREE.Group(), handH = new THREE.Group(); handM.position.set(0, 0.35, 0.118); handH.position.set(0, 0.35, 0.116); clockB.add(handM, handH);
+      add(handM, new THREE.BoxGeometry(0.026, 0.2, 0.012), mDark, 0, 0.085, 0, false); add(handH, new THREE.BoxGeometry(0.036, 0.13, 0.012), mDark, 0, 0.05, 0, false);
+      add(clockB, new THREE.SphereGeometry(0.03, 14, 10), mRed, 0, 0.35, 0.122, false);
+      const bells = [-1, 1].map((sgn) => { const p = new THREE.Group(); p.position.set(sgn * 0.2, 0.61, 0); p.rotation.z = -sgn * 0.6; clockB.add(p);
+        add(p, new THREE.SphereGeometry(0.13, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), mGold, 0, 0, 0); add(p, new THREE.CylinderGeometry(0.02, 0.02, 0.06, 10), mDark, 0, -0.02, 0); return p; });
+      const hammer = new THREE.Group(); hammer.position.set(0, 0.63, 0); clockB.add(hammer);
+      add(hammer, new THREE.CylinderGeometry(0.014, 0.014, 0.12, 8), mDark, 0, 0.06, 0); add(hammer, new THREE.SphereGeometry(0.04, 14, 10), mDark, 0, 0.13, 0);
+      [-1, 1].forEach((sgn) => { const l = add(clockB, new THREE.CapsuleGeometry(0.03, 0.1, 6, 10), mDark, sgn * 0.2, 0.05, 0); l.rotation.z = sgn * 0.5; });
+      // ring "motion arcs" beside the bells
+      const arcMat = [0, 1].map(() => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }));
+      [-1, 1].forEach((sgn) => [0, 1].forEach((k) => { const r = 0.46 + k * 0.13;
+        const a = new THREE.Mesh(new THREE.TorusGeometry(r, 0.016, 8, 24, 0.9), arcMat[k]);
+        a.position.set(0, 0.42, 0.06); a.rotation.z = sgn > 0 ? 0.25 : Math.PI - 0.9 - 0.25; clock.add(a); }));
+      // small props: plant + slippers
+      const plant = new THREE.Group(); plant.position.set(-1.62, 0, 0.95); room.add(plant);
+      add(plant, new THREE.CylinderGeometry(0.2, 0.15, 0.3, 24), mCream, 0, 0.15, 0);
+      [[0, 0.62, 0, 0, 0], [-0.16, 0.5, 0.05, 0.6, 0], [0.16, 0.48, -0.04, -0.6, 0.2], [0.02, 0.46, 0.15, 0, 0.7]].forEach(([x, y, z, rz, rx]) => {
+        const l = add(plant, new THREE.SphereGeometry(0.15, 18, 14), clay(0x58b08a), x, y, z); l.scale.set(0.55, 1.25, 0.3); l.rotation.set(rx, 0, rz); });
+      [0.86, 1.1].forEach((x) => add(room, rbox(0.15, 0.08, 0.32, 0.035), mRed, x, 0.06, -0.55).rotation.y = 0.2);
+      // background bokeh for depth (seeded)
+      const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+        const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(255,255,255,.45)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+      const rnd = mulberry32(20261209);
+      const bokeh = Array.from({ length: 16 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: rnd() > 0.5 ? 0xff9fb6 : 0xb9a2ff, transparent: true, opacity: 0.1 + rnd() * 0.14, depthWrite: false, blending: THREE.AdditiveBlending }));
+        const b = { s, x: -5 + rnd() * 10, y: -0.5 + rnd() * 5, z: -4.5 - rnd() * 3, ph: rnd() * 6.28, sp: 0.3 + rnd() * 0.5 }; s.scale.setScalar(0.5 + rnd() * 0.9); scene.add(s); return b; });
+      // the three stolen orbs
+      const ORB_SRC = new THREE.Vector3(0.1, 1.15, -0.55);
+      const ORBS = [
+        { t0: 5.04, out: 6.62, hover: new THREE.Vector3(-1.3, 2.8, -0.5), side: -1, el: document.getElementById("ol0") },
+        { t0: 5.46, out: 6.92, hover: new THREE.Vector3(1.2, 2.62, -0.5), side: 1, el: document.getElementById("ol1") },
+        { t0: 6.14, out: 7.18, hover: new THREE.Vector3(-0.1, 2.2, -0.2), side: 0.2, el: document.getElementById("ol2") },
+      ].map((o) => { o.g = new THREE.Group(); scene.add(o.g);
+        o.core = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffd45e, transparent: true, toneMapped: false })); o.g.add(o.core);
+        o.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffa726, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); o.glow.scale.setScalar(1.3); o.g.add(o.glow);
+        o.light = new THREE.PointLight(0xffc977, 0, 3.2, 1.6); o.g.add(o.light); return o; });
+      const zEls = [0, 1, 2].map((i) => document.getElementById("z" + i));
+
+      /* ---------- state, keyframed on a private paused GSAP timeline (local seconds) ---------- */
+      const { tl, S } = window.__nidra; // one registered timeline owns all scene state
+
+      const eOut = gsap.parseEase("power3.out"), eIn = gsap.parseEase("power2.in"), eBack = gsap.parseEase("back.out(2.5)");
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const cNight = new THREE.Color(0x1c2a66), cDay = new THREE.Color(0x8fd6ff), cRimN = new THREE.Color(0x8fb4ff), cRimD = new THREE.Color(0xfff0c4),
+            cSkyN = new THREE.Color(0x9d92e0), cSkyD = new THREE.Color(0xdff0ff);
+      const UP = new THREE.Vector3(0, 1, 0), dRaise = new THREE.Vector3(0.22, 1, 0.12).normalize(), v = new THREE.Vector3(), q = new THREE.Quaternion();
+      const dSlam = new THREE.Vector3();
+      function place(el, p, dy, opacity, scale) {
+        v.copy(p).project(camera);
+        const x = (v.x * 0.5 + 0.5) * W, y = (1 - (v.y * 0.5 + 0.5)) * H + dy;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.transform = "translate(" + x.toFixed(2) + "px," + y.toFixed(2) + "px) scale(" + scale.toFixed(3) + ")";
+        return x;
+      }
+
+      function renderAt(t) {
+        t = Math.max(0, Math.min(8, t || 0));
+        if (Math.abs(tl.time() - t) > 1e-5) tl.time(t, true); // make sure S holds the state for exactly this frame
+        // camera
+        const ce = Math.cos(S.el);
+        camera.position.set(S.tx + S.dist * Math.sin(S.az) * ce, S.ty + S.dist * Math.sin(S.el), S.tz + S.dist * Math.cos(S.az) * ce);
+        camera.lookAt(S.tx, S.ty, S.tz); camera.updateMatrixWorld();
+        // breathing
+        const br = Math.sin((t * Math.PI * 2) / 2.6);
+        bump.scale.set(1.55, 1, 1 + br * 0.035); hem.scale.set(1.56, 1, 1 + br * 0.035);
+        // alarm clock: ring shake, squash on the slam, racing hands
+        const sh = S.ring * Math.sin(t * Math.PI * 2 * 15);
+        clockB.rotation.z = sh * 0.13 + S.tilt; clockB.position.x = sh * 0.012;
+        clockB.scale.set(1 / Math.sqrt(S.squash), S.squash, 1 / Math.sqrt(S.squash));
+        bells[0].rotation.z = 0.6 + S.ring * Math.sin(t * Math.PI * 2 * 30) * 0.12; bells[1].rotation.z = -0.6 + S.ring * Math.sin(t * Math.PI * 2 * 30 + 1.3) * 0.12;
+        hammer.rotation.z = S.ring * Math.sin(t * Math.PI * 2 * 30) * 0.55;
+        arcMat.forEach((m, k) => { m.opacity = S.ring * (0.55 + 0.45 * Math.sin(t * Math.PI * 2 * 7.5 - k * 1.6)); });
+        handM.rotation.z = -(0.58 + S.hand) * Math.PI * 2; handH.rotation.z = -(2.9 / 12 + S.hand / 12) * Math.PI * 2;
+        // snooze arm
+        sn.pivot.visible = S.arm > 0.02;
+        if (sn.pivot.visible) {
+          dSlam.set(1.0, 0.58 + 0.74 * S.squash + 0.06, -1.42).sub(SHOULDER); const slamLen = dSlam.length() / 1.02; dSlam.normalize();
+          v.copy(dRaise).lerp(dSlam, S.slam).normalize(); q.setFromUnitVectors(UP, v); sn.pivot.quaternion.copy(q);
+          const L = Math.max(0.05, S.arm * (0.78 + (slamLen - 0.78) * S.slam));
+          sn.pivot.scale.set(1, L, 1); sn.hand.scale.set(1.0, 1 / L, 1.0);
+        }
+        // sky cycle
+        paneMat.color.copy(cNight).lerp(cDay, S.day); starMat.opacity = 1 - clamp01(S.day * 2.5);
+        moon.scale.setScalar(Math.max(0.001, 1 - clamp01(S.day * 2))); moon.position.y = 0.2 - S.day * 0.5;
+        sun.scale.setScalar(Math.max(0.001, clamp01(S.day * 1.6 - 0.2))); sun.position.set(-0.3 + S.day * 0.25, -0.35 + S.day * 0.5, 0.008);
+        rim.color.copy(cRimN).lerp(cRimD, S.day); rim.intensity = 1.9 + S.day * 1.6;
+        hemi.color.copy(cSkyN).lerp(cSkyD, S.day); hemi.intensity = 1.0 + S.day * 0.9; key.intensity = 2.3 + S.day * 0.9;
+        moonSpill.intensity = 5 + S.day * 7; moonSpill.color.copy(cRimN).lerp(cRimD, S.day);
+        // bokeh drift
+        bokeh.forEach((b) => b.s.position.set(b.x + Math.sin(t * b.sp + b.ph) * 0.25, b.y + t * 0.06 * b.sp, b.z));
+        // orbs + labels
+        ORBS.forEach((o) => {
+          const u = t - o.t0;
+          if (u < 0) { o.g.visible = false; o.el.style.opacity = "0"; return; }
+          const lift = eOut(clamp01(u / 0.55)), w = clamp01((t - o.out) / 0.8), fly = eIn(w), pop = eBack(clamp01(u / 0.3));
+          o.g.visible = true;
+          o.g.position.lerpVectors(ORB_SRC, o.hover, lift);
+          o.g.position.y += 0.06 * Math.sin(u * 3.2) * lift + u * 0.05 + fly * 2.9; o.g.position.x += o.side * (u * 0.05 + fly * 0.7);
+          const dim = 1 - 0.75 * w, pulse = 1 + 0.06 * Math.sin(u * 9);
+          o.core.scale.setScalar(Math.max(0.001, pop) * (1 - 0.25 * w)); o.core.material.opacity = 0.35 + 0.65 * dim;
+          o.glow.scale.setScalar(1.9 * Math.max(0.001, pop) * pulse * (0.6 + 0.4 * dim)); o.glow.material.opacity = 0.95 * dim;
+          o.light.intensity = 2.2 * dim * pop;
+          place(o.el, o.g.position, 92, clamp01((u - 0.12) / 0.14) * (0.25 + 0.75 * dim) * (1 - clamp01((w - 0.75) / 0.25)), 0.6 + 0.4 * eBack(clamp01((u - 0.1) / 0.3)));
+        });
+        // Zzz rising from the head
+        zEls.forEach((el, i) => {
+          const c = (((t - 1.2 - i * 0.5) / 1.5) % 1 + 1) % 1;
+          v.set(0.28 + c * 0.42 + Math.sin(c * 6.28 + i) * 0.05, 1.25 + c * 0.7, -1.25);
+          const a = S.zz * Math.sin(Math.PI * Math.min(1, c * 1.05)) * (t > 1.2 + i * 0.5 ? 1 : 0);
+          place(el, v, 0, clamp01(a * 1.4), 0.55 + c * 0.75 - i * 0.06);
+        });
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(window.__hfThreeTime || 0);
+    </script>
+  </body>
+</html>
