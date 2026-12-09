@@ -25,7 +25,9 @@ KINDS = {
     "tick": (["tick_a", "tick_b"], -26, .35), "swish": (["swish_a", "swish_b", "swish_c"], -24, .9),
     "swish_soft": (["swish_b", "swish_c"], -29, .8), "line": (["line_a"], -28, 1.0),
     "boom": (["boom"], -19, 2.4), "boom_soft": (["boom"], -24, 2.0),
-    "trans": (["trans_a"], -22, 1.4), "trans_back": (["trans_b"], -25, 1.0), "horn": (["horn"], -27, 4.5),
+    "trans": (["trans_a"], -24, 1.4), "trans_back": (["trans_b"], -25, 1.0),
+    # v2 transitions between the owner and the animation, one sound per move
+    "whip": (["swish_a", "swish_c"], -21, .7), "zoom": (["trans_b"], -22, .9), "slide": (["swish_b"], -22, .8), "horn": (["horn"], -27, 4.5),
     "amb_wind": (["amb_wind"], -38, None), "amb_rain": (["amb_rain"], -39, None), "amb_flood": (["amb_flood"], -40, None),
     "amb_boat": (["amb_boat"], -38, None), "amb_sea": (["amb_sea"], -36, None),
 }
@@ -86,7 +88,19 @@ def main(video, out):
          f"[0:a][1:a]amix=inputs=2:normalize=0:duration=first,atrim=0:{dur:.3f}[m]", "-map", "[m]", "-c:a", "pcm_f32le", mixf])
     r = run(["ffmpeg", "-i", mixf, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"])
     m = json.loads(re.findall(r"\{[^{}]*\}", r.stderr)[-1])
-    run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", mixf, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af",
+    # v2: the animation's own captions laid over the on-camera stretches (build/captions.py)
+    E = json.load(open(os.path.join(ROOT, "plan", "edit.json")))
+    ins, fc, last = ["-i", video, "-i", mixf], [], "0:v"
+    for k, s in enumerate(E["talking_head"]):
+        v0 = 0.0 if s["a"] == 0 else s["a"] + E["td"] / 2
+        bi, mi = 2 + 2 * k, 3 + 2 * k
+        ins += ["-i", os.path.join(ROOT, "cache", "cap", f"band_{k}.mp4"), "-i", os.path.join(ROOT, "cache", "cap", f"mask_{k}.mp4")]
+        fc.append(f"[{mi}:v]format=gray[m{k}];[{bi}:v][m{k}]alphamerge,setpts=PTS-STARTPTS+{v0:.3f}/TB[c{k}];"
+                  f"[{last}][c{k}]overlay=0:{s['band_y']}:eof_action=pass[v{k}]")
+        last = f"v{k}"
+    crf = os.environ.get("CRF", "18")
+    run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "1:a",
+         "-c:v", "libx264", "-crf", crf, "-preset", "medium", "-pix_fmt", "yuv420p", "-af",
          f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
          f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000",
          "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])

@@ -4,6 +4,10 @@
 "t": 0.0
 },
 {
+"kind": "whip",
+"t": 1.725
+},
+{
 "kind": "line",
 "t": 3.733
 },
@@ -52,16 +56,24 @@
 "t": 29.23
 },
 {
-"kind": "tick",
-"t": 33.0
+"kind": "zoom",
+"t": 29.725
+},
+{
+"kind": "slide",
+"t": 32.725
 },
 {
 "kind": "tick",
 "t": 33.467
 },
 {
-"kind": "swish",
-"t": 39.7
+"kind": "whip",
+"t": 39.425
+},
+{
+"kind": "zoom",
+"t": 41.325
 },
 {
 "kind": "swish_soft",
@@ -73,7 +85,7 @@
 },
 {
 "kind": "trans",
-"t": 51.53
+"t": 51.58
 },
 {
 "kind": "amb_wind",
@@ -91,10 +103,6 @@
 "end": 59.27
 },
 {
-"kind": "trans_back",
-"t": 59.12
-},
-{
 "kind": "tick",
 "t": 59.533
 },
@@ -103,16 +111,24 @@
 "t": 61.933
 },
 {
-"kind": "boom_soft",
-"t": 69.07
+"kind": "slide",
+"t": 65.525
+},
+{
+"kind": "whip",
+"t": 68.795
 },
 {
 "kind": "swish",
 "t": 70.93
 },
 {
-"kind": "boom_soft",
-"t": 79.07
+"kind": "zoom",
+"t": 75.725
+},
+{
+"kind": "slide",
+"t": 78.795
 },
 {
 "kind": "swish",
@@ -128,7 +144,7 @@
 },
 {
 "kind": "trans",
-"t": 87.3
+"t": 87.35
 },
 {
 "kind": "amb_rain",
@@ -150,16 +166,12 @@
 "end": 106.13
 },
 {
-"kind": "trans_back",
-"t": 105.98
-},
-{
 "kind": "line",
 "t": 108.133
 },
 {
 "kind": "trans",
-"t": 111.7
+"t": 111.75
 },
 {
 "kind": "amb_sea",
@@ -171,24 +183,24 @@
 "t": 112.4
 },
 {
-"kind": "trans_back",
-"t": 114.38
+"kind": "whip",
+"t": 115.725
 },
 {
-"kind": "tick",
-"t": 114.533
-},
-{
-"kind": "swish_soft",
-"t": 120.333
+"kind": "zoom",
+"t": 120.225
 },
 {
 "kind": "tick",
 "t": 124.6
 },
 {
-"kind": "swish",
-"t": 129.33
+"kind": "slide",
+"t": 125.225
+},
+{
+"kind": "whip",
+"t": 129.055
 },
 {
 "kind": "tick",
@@ -199,8 +211,12 @@
 "t": 134.267
 },
 {
-"kind": "boom",
-"t": 141.6
+"kind": "zoom",
+"t": 136.225
+},
+{
+"kind": "slide",
+"t": 141.325
 },
 {
 "kind": "tick",
@@ -216,7 +232,7 @@
 },
 {
 "kind": "trans",
-"t": 152.07
+"t": 152.12
 },
 {
 "kind": "amb_sea",
@@ -224,16 +240,20 @@
 "end": 156.97
 },
 {
-"kind": "trans_back",
-"t": 156.82
-},
-{
 "kind": "tick",
 "t": 158.333
 },
 {
 "kind": "tick",
 "t": 158.333
+},
+{
+"kind": "whip",
+"t": 161.225
+},
+{
+"kind": "zoom",
+"t": 171.025
 },
 {
 "kind": "boom_soft",

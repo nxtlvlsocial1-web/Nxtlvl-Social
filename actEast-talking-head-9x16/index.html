@@ -7,48 +7,162 @@
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0e1c33; }
-      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0e1c33; }
-      #anim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 0; }
-      #th { position: absolute; left: 0; top: 1240px; width: 1080px; height: 680px; overflow: hidden; }
-      #thv { position: absolute; left: 0; top: 0; width: 1080px; height: 680px; }
-      #rule { position: absolute; left: 0; top: 1237px; width: 1080px; height: 6px; background: #f5c518; transform-origin: 50% 50%; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #anim, #thw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 50%; }
+      #thw { overflow: hidden; }
+      #thv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 22%; }
+      #blur { position: absolute; inset: 0; opacity: 0; pointer-events: none; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+      #flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: #fff; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="174.10" data-fps="30" data-width="1080" data-height="1920">
       <video id="anim" src="assets/video/anim.mp4" data-start="0" data-duration="174.10" data-media-start="0" data-track-index="1" muted playsinline></video>
-      <div id="th"><video id="thv" src="assets/video/th.mp4" data-start="0" data-duration="174.10" data-media-start="0" data-track-index="2" muted playsinline></video></div>
-      <div id="rule"></div>
+      <div id="thw"><video id="thv" src="assets/video/th_full.mp4" data-start="0" data-duration="174.10" data-media-start="0" data-track-index="2" muted playsinline></video></div>
+      <div id="blur"></div>
+      <div id="flash"></div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({paused: true});
-      tl.set("#anim", {scale: 0.64583}, 0);
-      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 51.530);
-      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 51.530);
-      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 51.530);
-      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 59.120);
-      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 59.120);
-      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 59.370);
-      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 87.300);
-      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 87.300);
-      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 87.300);
-      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 105.980);
-      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 105.980);
-      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 106.230);
-      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 111.700);
-      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 111.700);
-      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 111.700);
-      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 114.380);
-      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 114.380);
-      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 114.630);
-      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 152.070);
-      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 152.070);
-      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 152.070);
-      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 156.820);
-      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 156.820);
-      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 157.070);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 1, zIndex: 2}, 0.000);
+      tl.set("#anim", {zIndex: 1}, 0.000);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 2.45, ease: "none", immediateRender: false}, 0.000);
+      tl.set("#anim", {zIndex: 2}, 1.755);
+      tl.set("#thw", {zIndex: 1}, 1.755);
+      tl.fromTo("#anim", {x: 1080}, {...{x: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 1.775);
+      tl.fromTo("#thw", {x: 0}, {...{x: -1080}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 1.775);
+      tl.fromTo("#blur", {opacity: 0}, {...{opacity: 1}, duration: 0.225, ease: "power2.in", immediateRender: false}, 1.775);
+      tl.to("#blur", {opacity: 0, duration: 0.225, ease: "power2.out"}, 2.000);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 2.235);
+      tl.set("#anim", {opacity: 1}, 1.765);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 3.45, ease: "none", immediateRender: false}, 30.000);
+      tl.set("#thw", {zIndex: 2}, 29.755);
+      tl.set("#anim", {zIndex: 1}, 29.755);
+      tl.fromTo("#anim", {scale: 1, opacity: 1}, {...{scale: 1.35, opacity: 0}, duration: 0.45, ease: "power2.in", immediateRender: false}, 29.775);
+      tl.fromTo("#thw", {scale: .88, opacity: 0}, {...{scale: 1, opacity: 1}, duration: 0.45, ease: "power3.out", immediateRender: false}, 29.775);
+      tl.set("#flash", {opacity: .35}, 29.932);
+      tl.to("#flash", {opacity: 0, duration: .25, ease: "power2.out"}, 29.942);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 30.235);
+      tl.set("#thw", {opacity: 1}, 29.765);
+      tl.set("#anim", {zIndex: 2}, 32.755);
+      tl.set("#thw", {zIndex: 1}, 32.755);
+      tl.fromTo("#anim", {y: 1920}, {...{y: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 32.775);
+      tl.fromTo("#thw", {y: 0}, {...{y: -560}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 32.775);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 33.235);
+      tl.set("#anim", {opacity: 1}, 32.765);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 2.35, ease: "none", immediateRender: false}, 39.700);
+      tl.set("#thw", {zIndex: 2}, 39.455);
+      tl.set("#anim", {zIndex: 1}, 39.455);
+      tl.fromTo("#thw", {x: 1080}, {...{x: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 39.475);
+      tl.fromTo("#anim", {x: 0}, {...{x: -1080}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 39.475);
+      tl.fromTo("#blur", {opacity: 0}, {...{opacity: 1}, duration: 0.225, ease: "power2.in", immediateRender: false}, 39.475);
+      tl.to("#blur", {opacity: 0, duration: 0.225, ease: "power2.out"}, 39.700);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 39.935);
+      tl.set("#thw", {opacity: 1}, 39.465);
+      tl.set("#anim", {zIndex: 2}, 41.355);
+      tl.set("#thw", {zIndex: 1}, 41.355);
+      tl.fromTo("#thw", {scale: 1, opacity: 1}, {...{scale: 1.35, opacity: 0}, duration: 0.45, ease: "power2.in", immediateRender: false}, 41.375);
+      tl.fromTo("#anim", {scale: .88, opacity: 0}, {...{scale: 1, opacity: 1}, duration: 0.45, ease: "power3.out", immediateRender: false}, 41.375);
+      tl.set("#flash", {opacity: .35}, 41.532);
+      tl.to("#flash", {opacity: 0, duration: .25, ease: "power2.out"}, 41.542);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 41.835);
+      tl.set("#anim", {opacity: 1}, 41.365);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 3.72, ease: "none", immediateRender: false}, 65.800);
+      tl.set("#thw", {zIndex: 2}, 65.555);
+      tl.set("#anim", {zIndex: 1}, 65.555);
+      tl.fromTo("#thw", {y: 1920}, {...{y: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 65.575);
+      tl.fromTo("#anim", {y: 0}, {...{y: -560}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 65.575);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 66.035);
+      tl.set("#thw", {opacity: 1}, 65.565);
+      tl.set("#anim", {zIndex: 2}, 68.825);
+      tl.set("#thw", {zIndex: 1}, 68.825);
+      tl.fromTo("#anim", {x: 1080}, {...{x: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 68.845);
+      tl.fromTo("#thw", {x: 0}, {...{x: -1080}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 68.845);
+      tl.fromTo("#blur", {opacity: 0}, {...{opacity: 1}, duration: 0.225, ease: "power2.in", immediateRender: false}, 68.845);
+      tl.to("#blur", {opacity: 0, duration: 0.225, ease: "power2.out"}, 69.070);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 69.305);
+      tl.set("#anim", {opacity: 1}, 68.835);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 3.52, ease: "none", immediateRender: false}, 76.000);
+      tl.set("#thw", {zIndex: 2}, 75.755);
+      tl.set("#anim", {zIndex: 1}, 75.755);
+      tl.fromTo("#anim", {scale: 1, opacity: 1}, {...{scale: 1.35, opacity: 0}, duration: 0.45, ease: "power2.in", immediateRender: false}, 75.775);
+      tl.fromTo("#thw", {scale: .88, opacity: 0}, {...{scale: 1, opacity: 1}, duration: 0.45, ease: "power3.out", immediateRender: false}, 75.775);
+      tl.set("#flash", {opacity: .35}, 75.933);
+      tl.to("#flash", {opacity: 0, duration: .25, ease: "power2.out"}, 75.943);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 76.235);
+      tl.set("#thw", {opacity: 1}, 75.765);
+      tl.set("#anim", {zIndex: 2}, 78.825);
+      tl.set("#thw", {zIndex: 1}, 78.825);
+      tl.fromTo("#anim", {y: 1920}, {...{y: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 78.845);
+      tl.fromTo("#thw", {y: 0}, {...{y: -560}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 78.845);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 79.305);
+      tl.set("#anim", {opacity: 1}, 78.835);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 4.95, ease: "none", immediateRender: false}, 116.000);
+      tl.set("#thw", {zIndex: 2}, 115.755);
+      tl.set("#anim", {zIndex: 1}, 115.755);
+      tl.fromTo("#thw", {x: 1080}, {...{x: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 115.775);
+      tl.fromTo("#anim", {x: 0}, {...{x: -1080}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 115.775);
+      tl.fromTo("#blur", {opacity: 0}, {...{opacity: 1}, duration: 0.225, ease: "power2.in", immediateRender: false}, 115.775);
+      tl.to("#blur", {opacity: 0, duration: 0.225, ease: "power2.out"}, 116.000);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 116.235);
+      tl.set("#thw", {opacity: 1}, 115.765);
+      tl.set("#anim", {zIndex: 2}, 120.255);
+      tl.set("#thw", {zIndex: 1}, 120.255);
+      tl.fromTo("#thw", {scale: 1, opacity: 1}, {...{scale: 1.35, opacity: 0}, duration: 0.45, ease: "power2.in", immediateRender: false}, 120.275);
+      tl.fromTo("#anim", {scale: .88, opacity: 0}, {...{scale: 1, opacity: 1}, duration: 0.45, ease: "power3.out", immediateRender: false}, 120.275);
+      tl.set("#flash", {opacity: .35}, 120.433);
+      tl.to("#flash", {opacity: 0, duration: .25, ease: "power2.out"}, 120.443);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 120.735);
+      tl.set("#anim", {opacity: 1}, 120.265);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 4.28, ease: "none", immediateRender: false}, 125.500);
+      tl.set("#thw", {zIndex: 2}, 125.255);
+      tl.set("#anim", {zIndex: 1}, 125.255);
+      tl.fromTo("#thw", {y: 1920}, {...{y: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 125.275);
+      tl.fromTo("#anim", {y: 0}, {...{y: -560}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 125.275);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 125.735);
+      tl.set("#thw", {opacity: 1}, 125.265);
+      tl.set("#anim", {zIndex: 2}, 129.085);
+      tl.set("#thw", {zIndex: 1}, 129.085);
+      tl.fromTo("#anim", {x: 1080}, {...{x: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 129.105);
+      tl.fromTo("#thw", {x: 0}, {...{x: -1080}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 129.105);
+      tl.fromTo("#blur", {opacity: 0}, {...{opacity: 1}, duration: 0.225, ease: "power2.in", immediateRender: false}, 129.105);
+      tl.to("#blur", {opacity: 0, duration: 0.225, ease: "power2.out"}, 129.330);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 129.565);
+      tl.set("#anim", {opacity: 1}, 129.095);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 5.55, ease: "none", immediateRender: false}, 136.500);
+      tl.set("#thw", {zIndex: 2}, 136.255);
+      tl.set("#anim", {zIndex: 1}, 136.255);
+      tl.fromTo("#anim", {scale: 1, opacity: 1}, {...{scale: 1.35, opacity: 0}, duration: 0.45, ease: "power2.in", immediateRender: false}, 136.275);
+      tl.fromTo("#thw", {scale: .88, opacity: 0}, {...{scale: 1, opacity: 1}, duration: 0.45, ease: "power3.out", immediateRender: false}, 136.275);
+      tl.set("#flash", {opacity: .35}, 136.433);
+      tl.to("#flash", {opacity: 0, duration: .25, ease: "power2.out"}, 136.442);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 136.735);
+      tl.set("#thw", {opacity: 1}, 136.265);
+      tl.set("#anim", {zIndex: 2}, 141.355);
+      tl.set("#thw", {zIndex: 1}, 141.355);
+      tl.fromTo("#anim", {y: 1920}, {...{y: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 141.375);
+      tl.fromTo("#thw", {y: 0}, {...{y: -560}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 141.375);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 141.835);
+      tl.set("#anim", {opacity: 1}, 141.365);
+      tl.fromTo("#thv", {scale: 1.10}, {...{scale: 1.16}, duration: 10.25, ease: "none", immediateRender: false}, 161.500);
+      tl.set("#thw", {zIndex: 2}, 161.255);
+      tl.set("#anim", {zIndex: 1}, 161.255);
+      tl.fromTo("#thw", {x: 1080}, {...{x: 0}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 161.275);
+      tl.fromTo("#anim", {x: 0}, {...{x: -1080}, duration: 0.45, ease: "power3.inOut", immediateRender: false}, 161.275);
+      tl.fromTo("#blur", {opacity: 0}, {...{opacity: 1}, duration: 0.225, ease: "power2.in", immediateRender: false}, 161.275);
+      tl.to("#blur", {opacity: 0, duration: 0.225, ease: "power2.out"}, 161.500);
+      tl.set("#anim", {x: 0, y: 0, scale: 1, opacity: 1}, 161.735);
+      tl.set("#thw", {opacity: 1}, 161.265);
+      tl.set("#anim", {zIndex: 2}, 171.055);
+      tl.set("#thw", {zIndex: 1}, 171.055);
+      tl.fromTo("#thw", {scale: 1, opacity: 1}, {...{scale: 1.35, opacity: 0}, duration: 0.45, ease: "power2.in", immediateRender: false}, 171.075);
+      tl.fromTo("#anim", {scale: .88, opacity: 0}, {...{scale: 1, opacity: 1}, duration: 0.45, ease: "power3.out", immediateRender: false}, 171.075);
+      tl.set("#flash", {opacity: .35}, 171.233);
+      tl.to("#flash", {opacity: 0, duration: .25, ease: "power2.out"}, 171.243);
+      tl.set("#thw", {x: 0, y: 0, scale: 1, opacity: 0}, 171.535);
+      tl.set("#anim", {opacity: 1}, 171.065);
       tl.set({}, {}, 174.10);
       window.__timelines["main"] = tl;
     </script>

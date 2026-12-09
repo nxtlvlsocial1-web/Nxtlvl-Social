@@ -8,5 +8,6 @@ npx --yes hyperframes@0.8.203 render -w 3 --quality delivery -o renders/master_f
 RC=$?
 echo "EXIT $RC" >> renders/final.log
 if [ $RC -ne 0 ] || [ ! -s renders/master_final.mp4 ]; then echo "MIX EXIT skipped (render failed)" >> renders/final.log; exit 1; fi
-/root/tts/.venv/bin/python build/mix.py renders/master_final.mp4 renders/acteast_talking-head_reels_9x16_v1_final.mp4 >> renders/final.log 2>&1
+/root/tts/.venv/bin/python build/captions.py >> renders/final.log 2>&1
+CRF=14 /root/tts/.venv/bin/python build/mix.py renders/master_final.mp4 renders/acteast_talking-head_reels_9x16_v2_final.mp4 >> renders/final.log 2>&1
 echo "MIX EXIT $?" >> renders/final.log
