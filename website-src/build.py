@@ -28,6 +28,7 @@ COMPANY = {
 COMPANY['address'] = f"{COMPANY['street']}, {COMPANY['locality']}, {COMPANY['region']} {COMPANY['postcode']}"
 MAPS = 'https://www.google.com/maps/search/?api=1&query=' + __import__('urllib.parse').parse.quote('DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020')
 FOUNDERS = [('Shubhjeet Singh', 'Founder & CEO', 'Founder and Chief Executive Officer'), ('Rishabh Rana', 'Co-founder & CMO', 'Co-founder and Chief Marketing Officer')]
+TEAM = [('Lorenzo Plaza', 'CTO', 'Chief Technology Officer')]  # leadership who are not founders
 INCORPORATED = bool(COMPANY['cin'])
 LEGAL_NAME = COMPANY['name'] if INCORPORATED else 'Nxtlvl Social'
 WE = f"{COMPANY['name']}, trading as Nxtlvl Social" if INCORPORATED else 'Nxtlvl Social'
@@ -188,6 +189,7 @@ ORG = {
     'address': {'@type': 'PostalAddress', 'streetAddress': COMPANY['street'], 'addressLocality': COMPANY['locality'], 'addressRegion': COMPANY['region'],
                 'postalCode': COMPANY['postcode'], 'addressCountry': 'IN'},
     'founder': [{'@type': 'Person', '@id': f'{SITE}/about#{n.split()[0].lower()}', 'name': n, 'jobTitle': jt} for n, _, jt in FOUNDERS],
+    'employee': [{'@type': 'Person', '@id': f'{SITE}/about#{n.split()[0].lower()}', 'name': n, 'jobTitle': jt} for n, _, jt in TEAM],
     'brand': {'@type': 'Brand', 'name': 'Nxtlvl Social'},
     'knowsAbout': ['AI marketing', 'Social media management', 'Performance marketing', 'Search engine optimisation', 'Answer engine optimisation',
                    'Marketing automation', 'WhatsApp automation', 'Instagram DM automation', 'Video editing', 'Product photography', 'Graphic design', 'Website development',
@@ -730,6 +732,8 @@ def person_schema(name, title):
     pid = f'{SITE}/about#{name.split()[0].lower()}'
     p = {'@type': 'Person', '@id': pid, 'name': name, 'jobTitle': title, 'worksFor': {'@id': f'{SITE}/#org'}, 'url': f'{SITE}/about#{name.split()[0].lower()}',
          'knowsAbout': ['AI marketing', 'Marketing automation', 'Content creation', 'Social media growth']}
+    if name.startswith('Lorenzo'):
+        p['knowsAbout'] = ['AI agents', 'Software development', 'Business automation', 'System integration']
     if name.startswith('Shubhjeet'):
         p['sameAs'] = ['https://www.instagram.com/ai.nxtlvl/']
     return p
@@ -769,8 +773,10 @@ def about():
         <p>Leads strategy, product and client work across Nxtlvl Social and nxtlvl.ai, and runs <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">@ai.nxtlvl</a>, our page about AI tools: 13.7K followers in 42 posts, with collaborations with Klap, Creedom AI, YepAPI and FavStash.</p></div></div>
       <div class="tile founder" id="rishabh"><span class="fi" aria-hidden="true">RR</span><div><h3>Rishabh Rana</h3><p class="role">Co-founder &amp; CMO, Director, Nxtlvl AI Private Limited</p>
         <p>Leads marketing, brand and creative: campaigns, content and the edits we make for clients.</p></div></div>
+      <div class="tile founder" id="lorenzo"><span class="fi" aria-hidden="true">LP</span><div><h3>Lorenzo Plaza</h3><p class="role">Chief Technology Officer, Nxtlvl AI Private Limited</p>
+        <p>Leads technology: the AI agent system, automation flows, integrations and the websites and software we build for clients.</p></div></div>
     </div>
-    <p>Nxtlvl Social and nxtlvl.ai are brands of <strong>{e(COMPANY["name"])}</strong>, incorporated on 8 December 2026 under the Companies Act, 2013 (CIN {COMPANY["cin"]}), in the information technology sector. Registered office: {e(COMPANY["address"])}. <a href="/guides/meet-the-founders-of-nxtlvl-social">Read more about the founders</a>.</p>
+    <p>Nxtlvl Social and nxtlvl.ai are brands of <strong>{e(COMPANY["name"])}</strong>, incorporated on 8 December 2026 under the Companies Act, 2013 (CIN {COMPANY["cin"]}), in the information technology sector. Registered office: {e(COMPANY["address"])}. <a href="/guides/meet-the-founders-of-nxtlvl-social">Read more about the team</a>.</p>
   </div>
   <div class="facts">
     {ig_card()}
@@ -782,7 +788,7 @@ def about():
 '''
     return page('/about', 'About Nxtlvl Social: An AI-Driven Growth Company in India',
                 'Nxtlvl Social is an AI-driven growth company providing marketing, automation and creative solutions for businesses in India on monthly subscriptions.',
-                body, '/about', crumbs, page_type='AboutPage', extra_schema=[person_schema(n, jt) for n, _, jt in FOUNDERS])
+                body, '/about', crumbs, page_type='AboutPage', extra_schema=[person_schema(n, jt) for n, _, jt in FOUNDERS + TEAM])
 
 CONTACT_FAQ = [('What happens on the free call?', ['We spend about 20 minutes on your business, goals and current channels, answer your questions and suggest where AI, automation and creative work can help most. Afterwards we send a written scope and quote.']),
                ('Is the call really free?', ['Yes, with no obligation. If we are not the right fit, we will say so and point you in a better direction.']),
@@ -1147,6 +1153,7 @@ LLMS = f"""# Nxtlvl Social
 - Company: Nxtlvl Social and nxtlvl.ai are brands of {COMPANY['name']}, incorporated in India on 8 December 2026, CIN {COMPANY['cin']}.
 - Registered office: {COMPANY['address']}.
 - Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers) and Rishabh Rana (Co-founder & CMO).
+- Technology: Lorenzo Plaza, Chief Technology Officer, leads the AI agent system, automation and software builds.
 - Recent work: iamlemon website launch reel (talking-head edit, captions, motion graphics). Brand collaborations on @ai.nxtlvl: Klap, Creedom AI, YepAPI, FavStash.
 - Contact: {EMAIL}. Instagram: @ai.nxtlvl (AI and growth), @nxtlvlledits (editing work).
 

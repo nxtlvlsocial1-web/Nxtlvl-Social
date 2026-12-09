@@ -420,7 +420,7 @@ GUIDES = [
         h1='Meet the founders of Nxtlvl Social',
         desc='Shubhjeet Singh, founder and CEO, and Rishabh Rana, co-founder and CMO, run Nxtlvl Social and nxtlvl.ai under Nxtlvl AI Private Limited in New Delhi.',
         read='4 min read',
-        updated='8 December 2026',
+        updated='9 December 2026',
         answer='Nxtlvl Social was founded by Shubhjeet Singh, its founder and CEO, with Rishabh Rana as co-founder and CMO. Both are directors of Nxtlvl AI Private Limited, the company behind the Nxtlvl Social and nxtlvl.ai brands, incorporated in New Delhi on 8 December 2026.',
         sections=[
             ('The company', [
@@ -431,6 +431,8 @@ GUIDES = [
                 'The page is the company\'s test bench: every hook, format and automation is tried there before it is used for a client.']),
             ('Rishabh Rana, co-founder and CMO', [
                 'Rishabh is co-founder, Chief Marketing Officer and a director of the company. He leads marketing, brand and creative work: campaigns, content plans and the edits the studio produces for clients.']),
+            ('Lorenzo Plaza, CTO', [
+                'Lorenzo is the company\'s Chief Technology Officer. He leads technology: the AI agent system, the automation flows and integrations with WhatsApp, Instagram, Meta and Google, and the websites and custom software the team builds for clients.']),
             ('What they are building', [
                 'Nxtlvl Social gives businesses the output of a full marketing team on one monthly plan. Six specialist AI agents handle research, drafts, replies and reporting; people set the strategy, direct the creative and check every result. <a href="/technology">How the system works</a>.',
                 'Next is the Nxtlvl growth platform, an AI workspace that turns a brief into ideas, scripts and ready-to-post reels, with the team one message away.']),
@@ -440,6 +442,7 @@ GUIDES = [
         faqs=[
             ('Who is the founder of Nxtlvl Social?', ['Shubhjeet Singh is the founder and CEO of Nxtlvl Social and nxtlvl.ai.']),
             ('Who is the CMO of Nxtlvl Social?', ['Rishabh Rana is co-founder and Chief Marketing Officer, and a director of Nxtlvl AI Private Limited.']),
+            ('Who is the CTO of Nxtlvl Social?', ['Lorenzo Plaza is the Chief Technology Officer of Nxtlvl AI Private Limited, the company behind Nxtlvl Social. He leads the AI agent system, automation and software builds.']),
             ('Is Nxtlvl Social a registered company?', ['Nxtlvl Social is a brand of Nxtlvl AI Private Limited, incorporated in India on 8 December 2026, CIN U62011DL2026PTC473248.']),
             ('Where is Nxtlvl Social based?', ['The registered office is at DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020. The team works remote-first across India.']),
         ],
