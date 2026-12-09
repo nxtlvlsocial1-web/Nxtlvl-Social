@@ -2,8 +2,9 @@
 // Driven by the registered GSAP timeline: window.__nidra = { tl, S }. renderAt(t) is called from `hf-seek`.
 import { THREE, RED, mulberry32, glowTexture, canvasTex, makeKit } from "./scene-kit.js";
 
-export function startNidra(style) {
-  const { tl, S } = window.__nidra;
+export function startNidra(style, opt = {}) {
+  const { tl, S } = window.__scene || window.__nidra;
+  const SHIFT = opt.shift ?? 0, DUR = opt.dur ?? 8; // SHIFT: seconds the composition starts after the 8 s test's time 0
   const K = makeKit(style), { geo, mat, basic, add } = K;
   const W = 1080, H = 1056;
   const canvas = document.getElementById("scene3d");
@@ -11,7 +12,7 @@ export function startNidra(style) {
   renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = K.toon ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = K.low ? 1.25 : 1.15;
+  renderer.toneMappingExposure = K.low && !K.ac ? 1.25 : 1.15;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
@@ -21,6 +22,7 @@ export function startNidra(style) {
     A: { wall: 0x6a4a7c, floor: 0x8a5a62, wood: 0xd9a06a, cream: 0xf7eedf, blanket: 0x4f74d9, pillow: 0xe6defa, rug: 0xf0dfd2, skin: 0xf2b48c, hair: 0x3b2418, pj: 0xfbe3b0, leaf: 0x58b08a, gold: 0xf2b53c, curtain: 0xc9485a },
     B: { wall: 0x7d5ad6, floor: 0xf08a5d, wood: 0xffb347, cream: 0xfff6e0, blanket: 0x2f6bff, pillow: 0xffffff, rug: 0xffe08a, skin: 0xffcfa6, hair: 0x231d4a, pj: 0xfff0a8, leaf: 0x2fc48d, gold: 0xffc928, curtain: 0xff5a6e },
     C: { wall: 0x2c3158, floor: 0x3a3350, wood: 0xb07a52, cream: 0xe9e4f0, blanket: 0x3d5fd0, pillow: 0xcfd6ff, rug: 0x514a78, skin: 0xf0b592, hair: 0x15142a, pj: 0xf0e3c2, leaf: 0x2f9c8a, gold: 0xf5b83d, curtain: 0x8a2a48 },
+    AC: { wall: 0x2c3158, floor: 0x3a3350, wood: 0xb07a52, cream: 0xe9e4f0, blanket: 0x3d5fd0, pillow: 0xcfd6ff, rug: 0x514a78, skin: 0xf2b48c, hair: 0x3b2418, pj: 0xfbe3b0, leaf: 0x2f9c8a, gold: 0xf5b83d, curtain: 0x8a2a48 },
   }[style];
   const tx = K.tex;
   const mWall = mat(P.wall, { rough: 0.85, coat: 0 }), mFloor = mat(P.floor, { rough: 0.6, map: tx.wood }), mWood = mat(P.wood, { rough: 0.45, coat: 0.35, map: tx.wood }),
@@ -33,6 +35,7 @@ export function startNidra(style) {
     A: { hemi: [0x9d92e0, 0x3a2030, 0.85], key: [0xffd2a6, 2.6], rim: [0x7fa8ff, 2.6] },
     B: { hemi: [0xffffff, 0x8a78c8, 1.5], key: [0xffffff, 2.4], rim: [0xbcd0ff, 0.6] },
     C: { hemi: [0x4a5cb0, 0x100a18, 0.9], key: [0xe6ebff, 1.7], rim: [0x3aa0ff, 2.4] },
+    AC: { hemi: [0x5a66c0, 0x140c1c, 0.95], key: [0xffd2a6, 2.3], rim: [0x3aa0ff, 2.4] },
   }[style];
   const hemi = new THREE.HemisphereLight(...L.hemi); scene.add(hemi);
   const key = new THREE.DirectionalLight(...L.key); key.position.set(3.6, 6.0, 4.6); key.target.position.set(0, 0.5, -0.6);
@@ -86,7 +89,7 @@ export function startNidra(style) {
   add(bed, geo.box(1.6, 0.05, 0.1, 0.02), mRed, 0, 0.752, 1.0, { outline: false });
   // the sleeper: lying on the back, head propped on the pillow so the face reads to camera
   const hero = K.makeCharacter({ skin: P.skin, hair: P.hair, pj: P.pj });
-  hero.group.rotation.x = -Math.PI / 2; hero.group.position.set(0.18, 0.84, -0.62); room.add(hero.group);
+  hero.legL.pivot.visible = hero.legR.pivot.visible = false; hero.group.rotation.x = -Math.PI / 2; hero.group.position.set(0.18, 0.84, -0.62); room.add(hero.group);
   const HEAD0 = new THREE.Vector3(0, 0.5 + hero.R * 0.55, 0.2); hero.head.position.copy(HEAD0);
   // arms are posed in world space: detach the pivots from the body group
   const SHOULDER = new THREE.Vector3(0.45, 0.95, -0.94), UP = new THREE.Vector3(0, 1, 0);
@@ -145,8 +148,8 @@ export function startNidra(style) {
   ].map((o) => { o.g = new THREE.Group(); scene.add(o.g);
     o.core = new THREE.Mesh(K.low ? new THREE.IcosahedronGeometry(0.17, 0) : new THREE.SphereGeometry(0.16, 32, 24), basic(0xffd45e, { transparent: true })); o.g.add(o.core);
     if (K.toon) { o.ink = new THREE.Mesh(new THREE.SphereGeometry(0.185, 32, 24), basic(0x150c1a, { side: THREE.BackSide })); o.g.add(o.ink); }
-    o.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffa726, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); o.g.add(o.glow);
-    o.light = new THREE.PointLight(0xffc977, 0, 3.2, 1.6); o.g.add(o.light); return o; });
+    o.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: K.ac ? 0xffe2a0 : 0xffa726, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); o.g.add(o.glow);
+    o.light = new THREE.PointLight(K.ac ? 0xfff0d0 : 0xffc977, 0, K.ac ? 2.2 : 3.2, 1.6); o.g.add(o.light); return o; });
   const zEls = [0, 1, 2].map((i) => document.getElementById("z" + i));
   const fxSpeed = document.getElementById("fxspeed");
   if (K.toon && fxSpeed) { const r2 = mulberry32(42); let a = 0; const stops = [];
@@ -162,8 +165,9 @@ export function startNidra(style) {
     el.style.transform = "translate(" + x.toFixed(2) + "px," + (y + dy).toFixed(2) + "px) scale(" + scale.toFixed(3) + ")"; }
 
   function renderAt(t) {
-    t = Math.max(0, Math.min(8, t || 0));
+    t = Math.max(0, Math.min(DUR, t || 0));
     if (Math.abs(tl.time() - t) > 1e-5) tl.time(t, true); // S holds the state for exactly this frame
+    t += SHIFT; // everything below runs on the original test clock
     const TAU = Math.PI * 2, shake = S.impact * Math.sin(t * 95) * 0.035;
     const ce = Math.cos(S.el);
     camera.position.set(S.tx + S.dist * Math.sin(S.az) * ce, S.ty + shake + S.dist * Math.sin(S.el), S.tz + S.dist * Math.cos(S.az) * ce);
@@ -205,8 +209,8 @@ export function startNidra(style) {
       const dim = 1 - 0.75 * w, pulse = 1 + 0.06 * Math.sin(u * 9);
       o.core.scale.setScalar(pop * (1 - 0.25 * w)); o.core.material.opacity = 0.35 + 0.65 * dim; if (K.low) o.core.rotation.set(u * 1.3, u * 1.7, 0);
       if (o.ink) { o.ink.scale.setScalar(pop * (1 - 0.25 * w)); o.ink.visible = w < 0.5; }
-      o.glow.scale.setScalar((K.toon ? 1.2 : 1.5) * pop * pulse * (0.6 + 0.4 * dim)); o.glow.material.opacity = (K.toon ? 0.7 : 0.95) * dim;
-      o.light.intensity = (K.toon ? 0 : 2.2) * dim * pop;
+      o.glow.scale.setScalar((K.toon ? 1.2 : K.ac ? 1.05 : 1.5) * pop * pulse * (0.6 + 0.4 * dim)); o.glow.material.opacity = (K.toon ? 0.7 : K.ac ? 0.6 : 0.95) * dim;
+      o.light.intensity = (K.toon ? 0 : K.ac ? 0.7 : 2.2) * dim * pop;
       place(o.el, o.g.position, 92, clamp01((u - 0.02) / 0.1) * (0.25 + 0.75 * dim) * (1 - clamp01((w - 0.75) / 0.25)), 0.6 + 0.4 * eBack(clamp01((u - 0.02) / 0.3)));
     });
     // Zzz from the head

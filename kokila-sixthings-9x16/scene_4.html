@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1056" />
+    <title>Kokila six enemies - scene 4 Krodh</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Mont"; font-weight: 900; font-style: italic; src: url("assets/fonts/montserrat-latin-900-italic.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080f; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+#top { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #2a2a5c 0%, #171733 55%, #08080f 100%); }
+#neon { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 40% at 88% 78%, rgba(227,32,43,.2), transparent 70%), radial-gradient(60% 45% at 8% 20%, rgba(58,160,255,.16), transparent 70%); }
+#scene3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1056px; display: block; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(95% 85% at 50% 50%, rgba(0,0,0,0) 55%, rgba(4,3,10,.6) 100%); }
+#grade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(60,90,200,.10), rgba(255,150,80,.10)); mix-blend-mode: soft-light; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.zz { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; opacity: 0;
+  font: italic 900 64px/80px "Mont"; text-align: center; color: #fff; text-shadow: 0 4px 0 rgba(20,14,50,.6), 0 8px 22px rgba(0,0,0,.45); }
+.olab { position: absolute; left: 0; top: 0; width: 560px; height: 80px; margin: -40px 0 0 -280px; opacity: 0; text-align: center; }
+.olab span { display: inline-block; font: italic 900 50px/1 "Mont"; color: #fff; letter-spacing: .01em; padding-bottom: 12px;
+  border-bottom: 9px solid #e3202b; text-shadow: 0 3px 0 rgba(12,10,36,.8), 0 8px 24px rgba(0,0,0,.6); }
+.ecard { position: absolute; left: 0; right: 0; top: 100px; text-align: center; z-index: 9; opacity: 0; perspective: 1400px; }
+.card3d { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; padding: 26px 46px 26px 30px;
+  box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 0 6px rgba(255,255,255,.25); transform-style: preserve-3d; text-align: left; }
+.cnum { width: 150px; height: 150px; border-radius: 26px; background: #e3202b; color: #fff; display: grid; place-items: center;
+  font: italic 900 88px/1 "Mont"; box-shadow: inset 0 -10px 0 rgba(0,0,0,.18); }
+.csk { font: italic 900 74px/1 "Mont"; color: #111; letter-spacing: -.01em; white-space: nowrap; }
+.cen { font: 800 40px/1.2 "Inter"; color: #e3202b; margin-top: 10px; }
+.dots { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
+.dots i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.dots i.done { background: #fff; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="scene-4" data-start="0" data-duration="5.74" data-fps="30" data-width="1080" data-height="1056">
+      <div id="top">
+        <div id="neon"></div>
+        <canvas id="scene3d" width="1080" height="1056"></canvas>
+        <div id="vig"></div><div id="grade"></div>
+        <div id="labels" data-layout-allow-overlap data-layout-allow-overflow></div>
+      </div>
+      <div class="ecard" id="ec1"><div class="card3d"><div class="cnum">04</div><div class="cbody"><div class="csk">Krodh</div><div class="cen">Anger</div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></div></div>
+    </div>
+
+    <!-- The one registered timeline: enemy card + the 3D scene state S. Local 0 = tight clock 34.11 s.
+         No two tweens of the same S property overlap, and the timeline is initialised once, so any seek order gives the same frame. -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 5.74, D = Math.PI / 180;
+      gsap.set("#ec1", { opacity: 0 });
+      { const [cIn, cName, cEn, cEnd] = [0.3, 0.58, 1.26, 1.88], cOut = cEnd - 0.32;
+        tl.set("#ec1", { opacity: 1 }, cIn); tl.set("#ec1", { opacity: 0 }, cEnd);
+        tl.fromTo("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)", immediateRender: false }, cIn);
+        tl.fromTo("#ec1 .cnum", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)", immediateRender: false }, cIn + .15);
+        tl.fromTo("#ec1 .csk", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, Math.max(cName, cIn + .25));
+        tl.fromTo("#ec1 .cen", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, cEn);
+        tl.fromTo("#ec1 .dots i", { scale: 0 }, { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false }, cIn + .2);
+        tl.fromTo("#ec1 .dots i.on", { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#e3202b", scale: 1.25, duration: .2, immediateRender: false }, cIn + .55);
+        tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, cOut);
+        tl.to("#ec1 .card3d", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+
+      /* Scene 4 KRODH (anger): red face + steam + gauge in the red; the bridge to the other person snaps; five stars fall. */
+      const S = { az: 8 * D, el: 5 * D, dist: 5.3, tx: -1.95, ty: 2.2, tz: 0, shake: 0, flush: 0, steam: 0, needle: 0, rage: 0, crack: 0, brk: 0, turn: 0, stars: 0, shock: 0,
+                  eye: 0, wide: 0, pupil: 1, brow: 0, mOpen: 0, mW: 0.6, smile: -0.3, teeth: 0, oSmile: 0.3, oEye: 0 };
+      tl.to(S, { flush: 1, brow: -1, rage: 1, duration: 0.9, ease: "power2.in" }, 0.25);
+      tl.to(S, { mOpen: 0.42, mW: 1.6, duration: 0.2 }, 0.6); tl.set(S, { teeth: 1 }, 0.62);
+      tl.to(S, { needle: 0.55, duration: 0.8, ease: "power1.in" }, 0.3);
+      tl.to(S, { needle: 1, duration: 0.14, ease: "power3.in" }, 1.17);
+      tl.set(S, { shake: 1 }, 1.31); tl.to(S, { shake: 0.25, duration: 0.4 }, 1.32);
+      tl.to(S, { steam: 1, duration: 0.3 }, 0.9);
+      // pull wide: two islands joined by a glowing bridge
+      tl.to(S, { dist: 7.8, az: 0, el: 9 * D, tx: 0.0, ty: 1.45, tz: 0, shake: 0, duration: 0.75, ease: "power3.inOut" }, 2.6);
+      tl.to(S, { crack: 1, duration: 0.3, ease: "power2.in" }, 3.62);
+      tl.set(S, { shake: 1 }, 3.99); tl.to(S, { shake: 0, duration: 0.35, ease: "power2.out" }, 4.0);
+      tl.to(S, { brk: 1, duration: 0.5, ease: "power1.in" }, 3.99);
+      tl.to(S, { turn: 1, oSmile: -1, oEye: 0.45, duration: 0.45, ease: "power2.inOut" }, 4.12);
+      // "reputation": five stars above the hero fall and shatter
+      tl.to(S, { dist: 6.6, tx: -1.2, ty: 1.85, az: 4 * D, duration: 0.5, ease: "power2.inOut" }, 4.6);
+      tl.to(S, { stars: 1, duration: 0.4, ease: "none" }, 4.45);
+      tl.to(S, { steam: 0, flush: 0.35, rage: 0, shock: 1, wide: 1, pupil: 0.6, brow: 1, mOpen: 0.9, mW: 0.8, duration: 0.2, ease: "power2.out" }, 5.1);
+      tl.set(S, { teeth: 0 }, 5.12);
+      tl.set({}, {}, DUR);
+      tl.time(DUR, true); tl.time(0, true);
+      window.__scene = { tl, S, dur: DUR };
+      window.__timelines["scene-4"] = tl;
+    </script>
+    <script type="module">
+      import { start } from "./assets/js/scene_4.js";
+      start();
+    </script>
+  </body>
+</html>

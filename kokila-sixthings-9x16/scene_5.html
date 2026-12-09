@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1056" />
+    <title>Kokila six enemies - scene 5 Alasya</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Mont"; font-weight: 900; font-style: italic; src: url("assets/fonts/montserrat-latin-900-italic.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080f; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+#top { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #2a2a5c 0%, #171733 55%, #08080f 100%); }
+#neon { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 40% at 88% 78%, rgba(227,32,43,.2), transparent 70%), radial-gradient(60% 45% at 8% 20%, rgba(58,160,255,.16), transparent 70%); }
+#scene3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1056px; display: block; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(95% 85% at 50% 50%, rgba(0,0,0,0) 55%, rgba(4,3,10,.6) 100%); }
+#grade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(60,90,200,.10), rgba(255,150,80,.10)); mix-blend-mode: soft-light; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.zz { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; opacity: 0;
+  font: italic 900 64px/80px "Mont"; text-align: center; color: #fff; text-shadow: 0 4px 0 rgba(20,14,50,.6), 0 8px 22px rgba(0,0,0,.45); }
+.olab { position: absolute; left: 0; top: 0; width: 560px; height: 80px; margin: -40px 0 0 -280px; opacity: 0; text-align: center; }
+.olab span { display: inline-block; font: italic 900 50px/1 "Mont"; color: #fff; letter-spacing: .01em; padding-bottom: 12px;
+  border-bottom: 9px solid #e3202b; text-shadow: 0 3px 0 rgba(12,10,36,.8), 0 8px 24px rgba(0,0,0,.6); }
+.ecard { position: absolute; left: 0; right: 0; top: 100px; text-align: center; z-index: 9; opacity: 0; perspective: 1400px; }
+.card3d { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; padding: 26px 46px 26px 30px;
+  box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 0 6px rgba(255,255,255,.25); transform-style: preserve-3d; text-align: left; }
+.cnum { width: 150px; height: 150px; border-radius: 26px; background: #e3202b; color: #fff; display: grid; place-items: center;
+  font: italic 900 88px/1 "Mont"; box-shadow: inset 0 -10px 0 rgba(0,0,0,.18); }
+.csk { font: italic 900 74px/1 "Mont"; color: #111; letter-spacing: -.01em; white-space: nowrap; }
+.cen { font: 800 40px/1.2 "Inter"; color: #e3202b; margin-top: 10px; }
+.dots { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
+.dots i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.dots i.done { background: #fff; }
+.cnt { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; opacity: 0; text-align: center;
+  font: italic 900 150px/200px "Mont"; color: #fff; text-shadow: 0 6px 0 #e3202b, 0 12px 30px rgba(0,0,0,.5); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="scene-5" data-start="0" data-duration="6.32" data-fps="30" data-width="1080" data-height="1056">
+      <div id="top">
+        <div id="neon"></div>
+        <canvas id="scene3d" width="1080" height="1056"></canvas>
+        <div id="vig"></div><div id="grade"></div>
+        <div id="labels" data-layout-allow-overlap data-layout-allow-overflow><div class="cnt" id="c3">3</div><div class="cnt" id="c2">2</div><div class="cnt" id="c1">1</div></div>
+      </div>
+      <div class="ecard" id="ec1"><div class="card3d"><div class="cnum">05</div><div class="cbody"><div class="csk">Alasya</div><div class="cen">Laziness</div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></div></div>
+    </div>
+
+    <!-- The one registered timeline: enemy card + the 3D scene state S. Local 0 = tight clock 39.90 s.
+         No two tweens of the same S property overlap, and the timeline is initialised once, so any seek order gives the same frame. -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 6.32, D = Math.PI / 180;
+      gsap.set("#ec1", { opacity: 0 });
+      { const [cIn, cName, cEn, cEnd] = [0.14, 0.65, 1.43, 2.01], cOut = cEnd - 0.32;
+        tl.set("#ec1", { opacity: 1 }, cIn); tl.set("#ec1", { opacity: 0 }, cEnd);
+        tl.fromTo("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)", immediateRender: false }, cIn);
+        tl.fromTo("#ec1 .cnum", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)", immediateRender: false }, cIn + .15);
+        tl.fromTo("#ec1 .csk", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, Math.max(cName, cIn + .25));
+        tl.fromTo("#ec1 .cen", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, cEn);
+        tl.fromTo("#ec1 .dots i", { scale: 0 }, { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false }, cIn + .2);
+        tl.fromTo("#ec1 .dots i.on", { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#e3202b", scale: 1.25, duration: .2, immediateRender: false }, cIn + .55);
+        tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, cOut);
+        tl.to("#ec1 .card3d", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+
+      /* Scene 5 ALASYA (laziness): slumped on the couch scrolling; the dream rocket counts 3, 2, 1 and fizzles; the dream drifts away. */
+      const S = { az: 10 * D, el: 9 * D, dist: 7.6, tx: 0.1, ty: 1.75, tz: -0.4, shake: 0, yawn: 0, bubIn: 0, bub: 0, fizz: 0, cal: 0, n3: 0, n2: 0, n1: 0,
+                  eye: 0.5, brow: 0, mOpen: 0.18, mW: 0.6, smile: -0.4, squeeze: 0 };
+      tl.to(S, { dist: 7.0, duration: 1.0, ease: "power1.out" }, 0);
+      // yawn (close on the bored face)
+      tl.to(S, { dist: 4.0, az: 6 * D, el: 4 * D, tx: 0.2, ty: 1.72, tz: -0.2, duration: 0.5, ease: "power3.inOut" }, 1.0);
+      tl.to(S, { yawn: 1, eye: 1, squeeze: 0.8, brow: 0.9, mOpen: 1.35, mW: 0.95, duration: 0.3, ease: "power2.inOut" }, 1.15);
+      tl.to(S, { yawn: 0, eye: 0.55, squeeze: 0, brow: 0, mOpen: 0.18, mW: 0.6, duration: 0.3, ease: "power2.inOut" }, 1.8);
+      // "It keeps your dreams in the future": dream bubble with a rocket, countdown 3 2 1 ... fizzle
+      tl.to(S, { dist: 8.3, az: 4 * D, el: 8 * D, tx: -0.1, ty: 2.1, tz: -0.5, duration: 0.5, ease: "power3.inOut" }, 2.05);
+      tl.to(S, { bubIn: 1, duration: 0.4, ease: "back.out(1.8)" }, 2.0);
+      [["n3", 2.24, 2.68], ["n2", 2.70, 3.28], ["n1", 3.30, 3.72]].forEach(([k, a, b]) => { tl.to(S, { [k]: 1, duration: 0.14, ease: "back.out(3)" }, a); tl.to(S, { [k]: 0, duration: 0.08 }, b - 0.08); });
+      tl.to(S, { fizz: 1, duration: 0.9, ease: "none" }, 3.74);
+      // "without action, nothing changes": the dream drifts away and shrinks; the calendar flips empty pages
+      tl.to(S, { bub: 1, duration: 2.2, ease: "power1.inOut" }, 4.06);
+      tl.to(S, { tx: 0.35, dist: 8.6, duration: 0.8, ease: "power2.inOut" }, 4.1);
+      tl.to(S, { cal: 6, duration: 1.95, ease: "none" }, 4.3);
+      tl.to(S, { eye: 0.72, duration: 1.2 }, 4.6);
+      tl.set({}, {}, DUR);
+      tl.time(DUR, true); tl.time(0, true);
+      window.__scene = { tl, S, dur: DUR };
+      window.__timelines["scene-5"] = tl;
+    </script>
+    <script type="module">
+      import { start } from "./assets/js/scene_5.js";
+      start();
+    </script>
+  </body>
+</html>
