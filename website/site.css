@@ -967,3 +967,8 @@ body { background: var(--bg); }
 .js [data-rise].in { transform: none; filter: none; }
 .js-motion #workspace .console { transform-origin: 50% 0; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .js [data-rise] { filter: none; } .js-motion .eq .term, .js-motion .eq .op, .js-motion .rl-out li { opacity: 1; transform: none; } .sc { transform: none; } .sc::after { display: none; } }
+
+/* Real logos: collaboration circles and The Burger Club on white */
+.ig-hl span { background: #fff; overflow: hidden; }
+.ig-hl span img { width: 40px; height: 40px; object-fit: contain; border-radius: 9px; }
+.trust .cl li img[src$="burger-club.webp"] { height: 44px; width: 44px; padding: 3px; border-radius: 50%; background: #fff; object-fit: contain; }

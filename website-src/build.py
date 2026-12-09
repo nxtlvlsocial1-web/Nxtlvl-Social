@@ -273,7 +273,7 @@ FRAG = {
     'report': '<div class="frag" data-ui><div class="fbox"><div class="fhead">Leads by week <small>Example · 114 total</small></div><div class="bars" role="img" aria-label="Leads rising from 18 to 39 per week"><i style="height:46%"></i><i style="height:67%"></i><i style="height:79%"></i><i style="height:100%"></i></div><div class="fhead"><small>Week 1: 18</small><small>Week 4: 39</small></div></div></div>',
 }
 
-COLLABS = ['Klap', 'Creedom AI', 'YepAPI', 'FavStash']   # brand collaborations on @ai.nxtlvl (story highlights)
+COLLABS = [('Klap', 'klap-mark.svg'), ('Creedom AI', 'creedom.webp'), ('YepAPI', 'yepapi-mark.svg'), ('FavStash', 'favstash.webp')]   # brand collaborations on @ai.nxtlvl (story highlights)
 # Brands we have worked with, as an agency (clients) and as creators (collaborations on @ai.nxtlvl).
 # (name, file in /img/clients/, width, height, 'full' for a logo that already carries the name, 'mark' for a symbol shown beside the name)
 LOGOS = [('iamlemon', 'iamlemon.webp', 197, 96, 'full'), ('Coursera', 'coursera.svg', 24, 24, 'mark'), ('The Burger Club', 'burger-club.webp', 112, 102, 'mark'),
@@ -294,7 +294,7 @@ VERIFIED = '<svg class="ig-tick" viewBox="0 0 24 24" aria-label="Verified"><path
 
 def ig_card():
     """The @ai.nxtlvl profile as live HTML (numbers as of the date shown), instead of a screenshot that goes stale."""
-    hl = ''.join(f'<li><span>{e(c[0])}</span>{e(c)}</li>' for c in COLLABS)
+    hl = ''.join(f'<li><span><img src="/img/clients/{f}" width="40" height="40" alt="" loading="lazy" decoding="async"></span>{e(n)}</li>' for n, f in COLLABS)
     return f'''<div class="tile igcard" data-rise>
       <div class="ig-top"><span class="ig-av" aria-hidden="true">{star_svg("ig")}</span>
         <div class="ig-id"><p class="ig-name">ai.nxtlvl {VERIFIED}</p><p class="ig-sub">Nxtlvl.ai · by Shubhjeet Singh</p>
