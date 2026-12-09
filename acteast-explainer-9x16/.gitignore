@@ -1,0 +1,11 @@
+footage/src/
+footage/work/
+renders/
+cache/
+assets/audio/
+assets/video/
+sfx/
+.hyperframes/
+footage/pexels/*.mp4
+assets/img/*.jpg
+assets/img/*.png

@@ -1,0 +1,161 @@
+/* ActEast explainer, option A "Briefing room": Barlow Condensed headings, Inter Tight captions, JetBrains Mono labels */
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url(../fonts/BarlowCondensed-ExtraBold.ttf); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(../fonts/BarlowCondensed-SemiBold.ttf); }
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; src: url(../fonts/InterTight-wght.ttf); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(../fonts/JetBrainsMono-Regular.ttf); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url(../fonts/JetBrainsMono-Bold.ttf); }
+:root { --saffron: #FFA23A; --teal: #39D0C0; --red: #F0484B; --ink: #07101D; --cream: #F1E6D0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #040912; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #040912; color: #fff; font-family: "Inter Tight", sans-serif; }
+.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 50% 46%;
+  --r: 3000; --mx: 540px; --my: 900px; --w: 130; --ang: 110deg;
+  -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), #000 calc(var(--r) * 1px - 220px), transparent calc(var(--r) * 1px)), linear-gradient(var(--ang), #000 calc(var(--w) * 1% - 16%), transparent calc(var(--w) * 1%));
+  mask-image: radial-gradient(circle at var(--mx) var(--my), #000 calc(var(--r) * 1px - 220px), transparent calc(var(--r) * 1px)), linear-gradient(var(--ang), #000 calc(var(--w) * 1% - 16%), transparent calc(var(--w) * 1%));
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.layer video, .layer canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+#sp { opacity: 1; }
+#spv { transform-origin: 50% 30%; filter: contrast(1.07) saturate(1.08) brightness(.98); }
+#spdim { position: absolute; inset: 0; background: #050b16; opacity: 0; }
+#gw, .fw { opacity: 0; }
+.fw video { transform-origin: 50% 50%; }
+#gshade { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 46%, rgba(4,8,16,0) 0, rgba(4,8,16,.5) 100%); }
+#gl-labels { position: absolute; inset: 0; }
+#shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4,8,16,.62) 0, rgba(4,8,16,.30) 14%, rgba(4,8,16,0) 30%, rgba(4,8,16,0) 52%, rgba(4,8,16,.56) 66%, rgba(4,8,16,.74) 100%); }
+#grain { position: absolute; inset: 0; pointer-events: none; background: url(../img/grain.png); opacity: .07; mix-blend-mode: overlay; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(115% 75% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%); }
+
+/* ---- globe labels */
+.gl-l { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; --p: 0; white-space: nowrap; }
+.gl-l .pt { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; background: currentColor; transform: scale(var(--p)); }
+.gl-l .ld { position: absolute; left: 0; top: -1px; height: 2px; background: currentColor; opacity: .75; transform-origin: 0 50%; transform: rotate(var(--a)) scaleX(var(--p)); }
+.gl-l .tx { position: absolute; transform: translate(var(--tx), -50%) translateY(calc((1 - var(--p)) * 12px)); opacity: var(--p); }
+.gl-l .rg { position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border: 3px solid currentColor; border-radius: 50%; }
+.gl-l.lab .tx { font: 700 25px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); padding: 0 8px; }
+.gl-l.lab.big .tx { font-size: 31px; }
+.gl-l.lab .tx img, .gl-l.lab.big .tx img { height: .92em; width: auto; vertical-align: -.1em; margin-right: 10px; outline: 1.5px solid rgba(255,255,255,.8); }
+.gl-l.sea .tx { font: 400 22px/1.3 "JetBrains Mono"; letter-spacing: .26em; text-transform: uppercase; color: #8FB4DA; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+.gl-l.tag .tx { font: 700 21px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; color: #fff; border: 2px solid currentColor; padding: 8px 12px; background: rgba(7,16,29,.78); }
+.gl-l.tag .tx b { color: var(--saffron); font-weight: 700; margin-left: 6px; }
+.gl-l.tag .tx i { font-style: normal; font-weight: 400; opacity: .7; margin-left: 6px; }
+.gl-l.tag.hot .tx b { color: #fff; }
+.gl-l.tag { color: var(--cream); }
+.gl-l.stamp .tx { font: 800 62px/.95 "Barlow Condensed"; text-transform: uppercase; color: var(--red); border: 6px solid var(--red); padding: 10px 22px 12px; background: rgba(7,16,29,.62);
+  transform: translate(-50%, -50%) rotate(-7deg) scale(calc(1.5 - .5 * var(--p))); text-align: center; letter-spacing: .01em; }
+.gl-l.stamp .tx small { display: block; font: 700 22px "JetBrains Mono"; letter-spacing: .2em; color: #fff; margin-bottom: 4px; }
+.gl-l.vil .pt { left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; }
+.gl-l.vil .rg { left: -17px; top: -17px; width: 34px; height: 34px; border-width: 2px; }
+.gl-l.shel .pt { left: -9px; top: -9px; width: 18px; height: 18px; background: var(--ink); border: 3px solid currentColor; transform: scale(var(--p)) rotate(45deg); }
+.gl-plane { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+.gl-plane svg { position: absolute; left: -27px; top: -27px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.7)); }
+
+/* ---- HUD */
+.hud { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; pointer-events: none; }
+.h { opacity: 0; }
+.kick { position: absolute; left: 80px; top: 262px; font: 700 27px "JetBrains Mono"; letter-spacing: .14em; color: var(--saffron); text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.kick i { display: inline-block; width: 46px; height: 4px; background: var(--saffron); vertical-align: middle; margin-right: 18px; transform-origin: 0 50%; }
+.kick span { display: inline-block; }
+.hd { position: absolute; left: 76px; top: 310px; font: 800 150px/.9 "Barlow Condensed"; text-transform: uppercase; letter-spacing: -.005em; color: #fff; text-shadow: 0 6px 34px rgba(0,0,0,.6); white-space: nowrap; }
+.ln { display: block; overflow: hidden; padding: .07em .2em .02em .03em; margin: -.07em 0 0 -.03em; }
+.li { display: inline-block; }
+.hd em, .hd2 em { font-style: normal; color: var(--saffron); }
+.hd .rd { color: var(--red); }
+.hd .tl { color: var(--teal); }
+.sub { position: absolute; left: 80px; font: 700 25px "JetBrains Mono"; letter-spacing: .12em; text-transform: uppercase; color: var(--cream); white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.sub span { display: inline-block; margin-right: .6em; }
+.chip { position: absolute; font: 700 25px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; border: 2px solid rgba(255,255,255,.75); padding: 13px 19px; background: rgba(7,16,29,.62); white-space: nowrap; }
+.chip.sm { font-size: 21px; padding: 11px 15px; }
+.cnt { position: absolute; right: 76px; top: 318px; text-align: right; }
+.cnt b { display: block; font: 800 150px/.84 "Barlow Condensed"; color: var(--teal); text-shadow: 0 6px 34px rgba(0,0,0,.6); }
+.cnt span { font: 700 23px "JetBrains Mono"; letter-spacing: .14em; text-transform: uppercase; color: var(--cream); }
+/* beside the speaker */
+.mc { position: absolute; display: flex; align-items: center; gap: 20px; width: 452px; padding: 16px 22px; border: 2px solid rgba(255,255,255,.78); background: rgba(7,16,29,.66); font: 700 32px "JetBrains Mono"; letter-spacing: .14em; text-transform: uppercase; }
+.clock { position: relative; width: 58px; height: 58px; border: 4px solid #fff; border-radius: 50%; flex: none; }
+.clock i { position: absolute; left: 50%; bottom: 50%; width: 4px; margin-left: -2px; background: #fff; transform-origin: 50% 100%; border-radius: 2px; }
+.clock .hh { height: 14px; } .clock .mh { height: 21px; background: var(--saffron); }
+.coin { width: 58px; height: 58px; border-radius: 50%; background: var(--saffron); color: var(--ink); font: 800 38px/58px "Inter Tight"; text-align: center; flex: none; letter-spacing: 0; }
+/* seal */
+#seal { position: absolute; left: 160px; top: 318px; width: 760px; height: 760px; overflow: visible; }
+#seal circle { fill: none; stroke: #fff; }
+#seal .s1 { stroke-width: 4; } #seal .s2 { stroke-width: 1.5; opacity: .7; } #seal .s3 { stroke-width: 2; stroke: var(--saffron); }
+#seal text { font: 700 24px "JetBrains Mono"; fill: var(--cream); letter-spacing: .2em; }
+#sealbg { position: absolute; left: 200px; top: 358px; width: 680px; height: 680px; border-radius: 50%; background: radial-gradient(circle, rgba(7,16,29,.82) 0, rgba(7,16,29,.66) 70%, rgba(7,16,29,.4) 100%); }
+#sealc { position: absolute; left: 240px; top: 556px; width: 600px; text-align: center; font: 800 108px/.92 "Barlow Condensed"; text-transform: uppercase; }
+#sealc .ln { padding-right: .03em; }
+#sealc .c1 { font-size: 74px; color: var(--cream); } #sealc .c2 { color: var(--saffron); }
+/* two cards */
+.card { position: absolute; left: 80px; width: 920px; height: 204px; display: flex; align-items: center; gap: 36px; padding: 0 40px; border: 2px solid rgba(255,255,255,.78); background: rgba(7,16,29,.68); }
+.card .no { font: 800 150px/1 "Barlow Condensed"; flex: none; }
+.card h3 { font: 800 84px/.95 "Barlow Condensed"; text-transform: uppercase; white-space: nowrap; }
+.card p { font: 700 23px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); margin-top: 10px; white-space: nowrap; }
+/* the joint statement */
+#paper { position: absolute; left: 180px; top: 336px; width: 720px; height: 790px; background: linear-gradient(160deg, #F6EEDC 0, #EADFC6 100%); color: var(--ink); padding: 44px 52px; box-shadow: 0 50px 100px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.2); transform-origin: 50% 60%; }
+#paper .ph { display: flex; justify-content: space-between; font: 700 19px "JetBrains Mono"; letter-spacing: .14em; text-transform: uppercase; border-bottom: 3px solid var(--ink); padding-bottom: 14px; }
+#paper h2 { font: 800 128px/.88 "Barlow Condensed"; text-transform: uppercase; margin-top: 30px; }
+#paper .on { font: 400 21px "JetBrains Mono"; letter-spacing: .3em; text-transform: uppercase; margin: 16px 0 10px 4px; }
+#paper .hl { position: relative; display: inline-block; font: 800 58px/1.12 "Barlow Condensed"; text-transform: uppercase; padding: 0 10px; margin-left: -6px; }
+#paper .hl i { position: absolute; left: 0; right: 0; top: 14%; bottom: 6%; background: var(--saffron); transform-origin: 0 50%; }
+#paper .hl span { position: relative; }
+#paper .bars { margin-top: 26px; }
+#paper .bars i { display: block; height: 9px; background: rgba(7,16,29,.2); margin-bottom: 15px; border-radius: 2px; }
+#paper .sig { position: absolute; left: 52px; right: 52px; bottom: 44px; height: 110px; }
+#paper .sig path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+#paper .sig text { font: 400 16px "JetBrains Mono"; letter-spacing: .2em; fill: rgba(7,16,29,.75); }
+#paper .sig line { stroke: rgba(7,16,29,.5); stroke-width: 2; }
+.stamp { position: absolute; font: 800 76px/1 "Barlow Condensed"; text-transform: uppercase; color: var(--red); border: 7px solid var(--red); padding: 8px 24px 12px; letter-spacing: .02em; }
+/* stat rows */
+.row { position: absolute; left: 80px; width: 920px; height: 54px; display: flex; align-items: center; }
+.row .rl { width: 236px; font: 700 24px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.row .rb { height: 30px; background: var(--red); transform-origin: 0 50%; }
+.row .rn { font: 800 62px/1 "Barlow Condensed"; margin-left: 16px; text-shadow: 0 4px 20px rgba(0,0,0,.6); }
+.src { position: absolute; left: 80px; font: 400 19px "JetBrains Mono"; letter-spacing: .14em; text-transform: uppercase; color: #9FB0C6; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+/* stepper */
+.stp { position: absolute; top: 262px; width: 296px; padding-top: 15px; border-top: 4px solid rgba(255,255,255,.3); font: 700 24px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+.stp b { color: inherit; margin-right: 10px; opacity: .7; }
+.stp i { position: absolute; left: 0; top: -4px; width: 100%; height: 4px; background: var(--saffron); transform-origin: 0 50%; transform: scaleX(0); }
+/* chapter card */
+#g_ch2 .no2 { position: absolute; left: 70px; top: 470px; font: 800 330px/.8 "Barlow Condensed"; color: var(--saffron); }
+/* round table */
+#tb { position: absolute; left: 540px; top: 772px; width: 0; height: 0; }
+#tb .tbl { position: absolute; left: -225px; top: -225px; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, #14263f 0, #0b1626 72%); border: 3px solid rgba(255,255,255,.55); box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 16px rgba(255,255,255,.05); }
+#tb .tbr { position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; border-radius: 50%; border: 2px dashed rgba(255,255,255,.25); }
+.seat { position: absolute; left: -41px; top: -41px; width: 82px; height: 82px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; background: #0b1626; box-shadow: 0 10px 24px rgba(0,0,0,.55); }
+.seat img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#seat_in { left: -52px; top: -52px; width: 104px; height: 104px; border: 5px solid var(--saffron); }
+.tbw { position: absolute; left: -225px; top: -52px; width: 450px; text-align: center; font: 800 96px/1 "Barlow Condensed"; text-transform: uppercase; color: var(--saffron); }
+.tbw.c0 { font: 700 26px/104px "JetBrains Mono"; letter-spacing: .3em; color: var(--cream); }
+.rng { position: absolute; left: -52px; top: -52px; width: 104px; height: 104px; border-radius: 50%; border: 3px solid var(--saffron); }
+/* policy file */
+#dos { position: absolute; left: 100px; top: 344px; width: 880px; height: 760px; background: linear-gradient(170deg, #10203a 0, #0a1424 100%); border: 2px solid rgba(255,255,255,.72); padding: 40px 48px; box-shadow: 0 50px 100px rgba(0,0,0,.6); transform-origin: 50% 60%; }
+#dos .tab { position: absolute; left: -2px; top: -50px; height: 50px; padding: 0 22px; background: #10203a; border: 2px solid rgba(255,255,255,.72); border-bottom: none; font: 700 20px/48px "JetBrains Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); }
+#dos small { font: 700 23px "JetBrains Mono"; letter-spacing: .2em; text-transform: uppercase; color: var(--cream); }
+#dos h2 { font: 800 168px/.88 "Barlow Condensed"; text-transform: uppercase; margin-top: 12px; white-space: nowrap; }
+.dr { position: absolute; left: 48px; right: 48px; height: 132px; border-top: 2px solid rgba(255,255,255,.28); display: flex; align-items: center; gap: 22px; }
+.dr b { font: 700 26px "JetBrains Mono"; color: var(--teal); }
+.dr span { font: 600 62px/1 "Barlow Condensed"; text-transform: uppercase; white-space: nowrap; }
+.dr em { position: absolute; right: 0; top: 34px; font: 700 23px "JetBrains Mono"; font-style: normal; letter-spacing: .12em; text-transform: uppercase; border: 3px solid var(--teal); color: var(--teal); padding: 9px 13px; transform: rotate(-5deg); background: rgba(7,16,29,.7); }
+.dr em.pr { border-color: var(--saffron); color: var(--saffron); }
+/* check rows */
+.ck { position: absolute; left: 66px; padding: 10px 20px 10px 14px; background: rgba(6,12,22,.74); font: 700 29px "JetBrains Mono"; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.ck i { display: inline-block; width: 22px; height: 22px; background: var(--teal); margin-right: 18px; vertical-align: -1px; }
+/* recap rows */
+.rc { position: absolute; left: 80px; width: 920px; height: 100px; display: flex; align-items: center; gap: 26px; padding: 0 28px; border: 2px solid rgba(255,255,255,.78); background: rgba(7,16,29,.72); }
+.rc b { font: 800 76px/1 "Barlow Condensed"; flex: none; }
+.rc span { font: 800 56px/1 "Barlow Condensed"; text-transform: uppercase; white-space: nowrap; }
+.rc em { margin-left: auto; font: 700 20px "JetBrains Mono"; font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); white-space: nowrap; }
+/* closing tricolour */
+#tri { position: absolute; left: 330px; top: 1378px; width: 420px; height: 18px; }
+#tri i { position: absolute; left: 0; width: 100%; height: 6px; transform-origin: 50% 50%; }
+#sweep { position: absolute; left: -900px; top: 0; width: 700px; height: 1920px; background: linear-gradient(100deg, rgba(255,153,51,0) 0, rgba(255,153,51,.34) 30%, rgba(255,255,255,.34) 50%, rgba(19,136,8,.34) 70%, rgba(19,136,8,0) 100%); mix-blend-mode: screen; }
+
+/* ---- captions */
+#caps { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+.cp { position: absolute; left: 60px; right: 60px; top: 1190px; text-align: center; font: 800 64px/1.16 "Inter Tight"; letter-spacing: -.015em; color: rgba(255,255,255,.52); opacity: 0;
+  text-shadow: 0 4px 22px rgba(0,0,0,.8), 0 0 3px rgba(0,0,0,.9); }
+.cp div { white-space: nowrap; }
+
+/* the dusk shoreline clip is graded up: the source is close to black */
+#v_shore { filter: brightness(1.5) saturate(1.1); }
+/* the seal rings stay undrawn until their stroke tween starts */
+#seal .s1, #seal .s2, #seal .s3 { stroke-dasharray: 2300; stroke-dashoffset: 2300; }
