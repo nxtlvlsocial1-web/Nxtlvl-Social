@@ -91,7 +91,7 @@ export function startNidra(style) {
   // arms are posed in world space: detach the pivots from the body group
   const SHOULDER = new THREE.Vector3(0.45, 0.95, -0.94), UP = new THREE.Vector3(0, 1, 0);
   room.add(hero.armR.pivot, hero.armL.pivot); hero.armR.pivot.position.copy(SHOULDER); hero.armR.pivot.rotation.set(0, 0, 0);
-  hero.armL.pivot.position.set(-0.09, 0.95, -0.94); hero.armL.pivot.quaternion.setFromUnitVectors(UP, new THREE.Vector3(0.3, 0.2, 0.93).normalize());
+  hero.armL.pivot.position.set(-0.09, 0.95, -0.94); hero.armL.pivot.quaternion.setFromUnitVectors(UP, new THREE.Vector3(-0.35, 0.12, 0.93).normalize());
   const dRest = new THREE.Vector3(0.2, 0.2, 0.96).normalize(), dRaise = new THREE.Vector3(0.8, 0.75, -0.25).normalize();
   const ARM = hero.armR.len, dSlam0 = new THREE.Vector3(0.5, 0.2, -0.2).normalize(), SLAM = SHOULDER.clone().addScaledVector(dSlam0, ARM);
   // nightstand + alarm clock, placed so the natural-length arm lands on the clock top
@@ -207,7 +207,7 @@ export function startNidra(style) {
       if (o.ink) { o.ink.scale.setScalar(pop * (1 - 0.25 * w)); o.ink.visible = w < 0.5; }
       o.glow.scale.setScalar((K.toon ? 1.2 : 1.5) * pop * pulse * (0.6 + 0.4 * dim)); o.glow.material.opacity = (K.toon ? 0.7 : 0.95) * dim;
       o.light.intensity = (K.toon ? 0 : 2.2) * dim * pop;
-      place(o.el, o.g.position, 92, clamp01((u - 0.12) / 0.14) * (0.25 + 0.75 * dim) * (1 - clamp01((w - 0.75) / 0.25)), 0.6 + 0.4 * eBack(clamp01((u - 0.1) / 0.3)));
+      place(o.el, o.g.position, 92, clamp01((u - 0.02) / 0.1) * (0.25 + 0.75 * dim) * (1 - clamp01((w - 0.75) / 0.25)), 0.6 + 0.4 * eBack(clamp01((u - 0.02) / 0.3)));
     });
     // Zzz from the head
     zEls.forEach((el, i) => { const c = (((t - 1.2 - i * 0.5) / 1.5) % 1 + 1) % 1;
