@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Kokila six enemies 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Mont"; font-weight: 900; font-style: italic; src: url("assets/fonts/montserrat-latin-900-italic.woff2"); }
+@font-face { font-family: "Mont"; font-weight: 800; font-style: italic; src: url("assets/fonts/montserrat-latin-800-italic.woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url("assets/fonts/fredoka-latin-600-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#split, #full { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+#top { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; overflow: hidden; background: #0b0a0e; perspective: 1400px; }
+.topv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+#bot { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px; overflow: hidden; }
+#bot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#seamline { position: absolute; left: 0; top: 858px; width: 1080px; height: 4px; background: #fff; z-index: 6; }
+#hook { position: absolute; left: 0; width: 1080px; top: 860px; transform: translateY(-50%); text-align: center; z-index: 8; }
+#hook .hb { display: inline-block; background: #fff; border-radius: 22px; padding: 14px 36px 18px; text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+#hook .hl { font: italic 900 62px/1.12 "Mont"; color: #111; letter-spacing: -.01em; white-space: nowrap; }
+#hook .hl b { color: #e3202b; font-weight: 900; }
+#fullin { position: absolute; inset: 0; transform-origin: 50% 32%; }
+#fullin video, #hold { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+#hold { opacity: 0; }
+#overs { position: absolute; inset: 0; perspective: 1400px; }
+.fullref { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.ringwrap { position: absolute; left: 0; right: 0; top: 150px; height: 560px; perspective: 1600px; opacity: 0; z-index: 7; }
+#full ~ .ringwrap, .ringwrap.face { top: 200px; }
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.tile { position: absolute; left: -150px; top: -190px; width: 300px; height: 380px; border-radius: 28px; padding: 28px 24px;
+  background: linear-gradient(160deg, #ffffff, #f1ece6); box-shadow: 0 20px 50px rgba(0,0,0,.45); backface-visibility: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; }
+.tn { font: italic 900 92px/1 "Mont"; color: #e3202b; }
+.ts { font: italic 900 46px/1.05 "Mont"; color: #111; }
+.te { font: 500 28px/1.2 "Inter"; color: #555; }
+.ecard { position: absolute; left: 0; right: 0; top: 240px; text-align: center; z-index: 9; opacity: 0; perspective: 1400px; }
+.card3d { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; padding: 26px 46px 26px 30px;
+  box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 0 6px rgba(255,255,255,.25); transform-style: preserve-3d; text-align: left; }
+.cnum { width: 150px; height: 150px; border-radius: 26px; background: #e3202b; color: #fff; display: grid; place-items: center;
+  font: italic 900 88px/1 "Mont"; box-shadow: inset 0 -10px 0 rgba(0,0,0,.18); }
+.csk { font: italic 900 74px/1 "Mont"; color: #111; letter-spacing: -.01em; }
+.cen { font: 800 40px/1.2 "Inter"; color: #e3202b; margin-top: 10px; }
+.dots { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
+.dots i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.dots i.done { background: #fff; }
+.dots i.on { background: #e3202b; transform: scale(1.25); }
+.flipw { position: absolute; left: 0; right: 0; top: 260px; text-align: center; z-index: 9; opacity: 0; perspective: 1200px; }
+.fin { display: inline-block; position: relative; width: 760px; height: 230px; transform-style: preserve-3d; }
+.ff, .fb { position: absolute; inset: 0; border-radius: 30px; display: grid; place-items: center; backface-visibility: hidden;
+  font: italic 900 150px/1 "Mont"; letter-spacing: .02em; box-shadow: 0 26px 60px rgba(0,0,0,.4); }
+.ff { background: #fff; color: #111; }
+.fb { background: #e3202b; color: #fff; transform: rotateX(180deg); }
+.strk { position: absolute; left: 0; right: 0; top: 230px; text-align: center; z-index: 9; opacity: 0; perspective: 1200px; }
+.sa { display: inline-block; position: relative; font: italic 900 120px/1 "Mont"; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.sl { position: absolute; left: -10px; right: -10px; top: 50%; height: 14px; background: #e3202b; border-radius: 8px; transform-origin: 0 50%; }
+.sb { display: block; width: max-content; margin: 18px auto 0; font: italic 900 130px/1 "Mont"; color: #fff; background: #e3202b;
+  padding: 10px 40px 18px; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.t3 { position: absolute; left: 0; right: 0; top: 250px; text-align: center; z-index: 9; opacity: 0; perspective: 1200px; }
+.t3s { display: inline-block; font: 800 30px/1 "Inter"; letter-spacing: .3em; color: #fff; background: #e3202b; padding: 12px 22px; border-radius: 10px; }
+.t3b { margin: 22px auto 0; width: max-content; font: italic 900 92px/1.05 "Mont"; color: #111; background: #fff; padding: 22px 44px 28px;
+  border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.check { position: absolute; left: 90px; right: 90px; top: 150px; z-index: 9; opacity: 0; perspective: 1200px; }
+.chd { display: inline-block; font: 800 26px/1 "Inter"; letter-spacing: .22em; color: #fff; background: #e3202b; padding: 12px 20px; border-radius: 10px; margin-bottom: 18px; }
+.crow { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 20px; padding: 18px 24px; margin-bottom: 14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35); transform-origin: 50% 0%; }
+.ckn { font: italic 900 44px/1 "Mont"; color: #e3202b; }
+.ckt { flex: 1; font: italic 900 46px/1.05 "Mont"; color: #111; }
+.ckb { width: 50px; height: 50px; border-radius: 50%; background: #13a45c; color: #fff; display: grid; place-items: center; font: 800 30px/1 "Inter"; }
+#kw { position: absolute; left: 0; right: 0; top: 260px; text-align: center; z-index: 11; opacity: 0; perspective: 1200px; }
+#kw .kwl { display: inline-block; font: 800 30px/1 "Inter"; letter-spacing: .3em; color: #fff; background: #111; padding: 12px 24px; border-radius: 10px; }
+#kw .kwb { margin: 18px auto 0; width: max-content; font: italic 900 110px/1 "Mont"; color: #e3202b; background: #fff; padding: 20px 46px 26px;
+  border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+#kw .kws { margin-top: 18px; font: 800 34px/1.2 "Inter"; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+.cap { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; z-index: 10; }
+.cap span { display: inline-block; background: #fff; color: #000; font: 600 46px/1 "Fredoka"; padding: 10px 20px 12px; border-radius: 12px; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="78.696" data-fps="30" data-width="1080" data-height="1920">
+      <div id="full"><div id="fullin"><video id="vfull" class="clip" src="assets/video/face_full.mp4" data-start="0" data-duration="77.296" data-track-index="1" muted playsinline></video><img id="hold" src="assets/img/last_full.png" alt=""></div>
+        <div id="overs"><video id="fv2" class="fullref" src="assets/video/f_alarm.mp4" data-start="15.780" data-duration="2.745" data-media-start="3.000" data-track-index="5" muted playsinline></video><video id="fv3" class="fullref" src="assets/video/f_busy.mp4" data-start="20.926" data-duration="3.111" data-media-start="2.000" data-track-index="6" muted playsinline></video><video id="fv4" class="fullref" src="assets/video/f_fear.mp4" data-start="30.260" data-duration="3.851" data-media-start="1.000" data-track-index="5" muted playsinline></video><video id="fv5" class="fullref" src="assets/video/f_anger.mp4" data-start="37.140" data-duration="2.761" data-media-start="3.500" data-track-index="6" muted playsinline></video><video id="fv6" class="fullref" src="assets/video/f_lazy.mp4" data-start="42.100" data-duration="4.178" data-media-start="2.000" data-track-index="5" muted playsinline></video><video id="fv7" class="fullref" src="assets/video/f_crow.mp4" data-start="60.099" data-duration="1.781" data-media-start="1.000" data-track-index="6" muted playsinline></video><video id="fv8" class="fullref" src="assets/video/f_crane.mp4" data-start="61.880" data-duration="1.484" data-media-start="1.000" data-track-index="5" muted playsinline></video></div></div>
+      <div id="split">
+        <div id="top"><video id="tv1" class="topv" src="assets/video/t_book.mp4" data-start="0.000" data-duration="11.932" data-media-start="1.500" data-track-index="3" muted playsinline></video><div class="ringwrap" id="ring1"><div class="ring"><div class="tile" style="transform: rotateY(0deg) translateZ(330px)"><div class="tn">01</div><div class="ts">Nidra</div><div class="te">Excessive sleep</div></div><div class="tile" style="transform: rotateY(60deg) translateZ(330px)"><div class="tn">02</div><div class="ts">Tandra</div><div class="te">Fake busyness</div></div><div class="tile" style="transform: rotateY(120deg) translateZ(330px)"><div class="tn">03</div><div class="ts">Bhay</div><div class="te">Fear</div></div><div class="tile" style="transform: rotateY(180deg) translateZ(330px)"><div class="tn">04</div><div class="ts">Krodh</div><div class="te">Anger</div></div><div class="tile" style="transform: rotateY(240deg) translateZ(330px)"><div class="tn">05</div><div class="ts">Alasya</div><div class="te">Laziness</div></div><div class="tile" style="transform: rotateY(300deg) translateZ(330px)"><div class="tn">06</div><div class="ts">Dirgha Sutrata</div><div class="te">Procrastination</div></div></div></div></div>
+        <div id="bot"><video id="vsplit" class="clip" src="assets/video/face_split.mp4" data-start="0" data-duration="77.296" data-track-index="2" muted playsinline></video></div>
+        <div id="seamline"></div><div id="hook"><div class="hb"><div class="hl">These <b>6</b> things make you</div><div class="hl"><b>unsuccessful</b> despite</div><div class="hl">working hard</div></div></div>
+      </div>
+      <div class="ecard" id="ec9"><div class="card3d"><div class="cnum">01</div><div class="cbody"><div class="csk">Nidra</div><div class="cen">Excessive sleep</div></div></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="ecard" id="ec10"><div class="card3d"><div class="cnum">02</div><div class="cbody"><div class="csk">Tandra</div><div class="cen">Fake busyness</div></div></div><div class="dots"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="ecard" id="ec11"><div class="card3d"><div class="cnum">03</div><div class="cbody"><div class="csk">Bhay</div><div class="cen">Fear</div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div></div><div class="ecard" id="ec12"><div class="card3d"><div class="cnum">04</div><div class="cbody"><div class="csk">Krodh</div><div class="cen">Anger</div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></div></div><div class="ecard" id="ec13"><div class="card3d"><div class="cnum">05</div><div class="cbody"><div class="csk">Alasya</div><div class="cen">Laziness</div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></div></div><div class="ecard" id="ec14"><div class="card3d"><div class="cnum">06</div><div class="cbody"><div class="csk">Dirgha Sutrata</div><div class="cen">Procrastination</div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></div></div><div class="flipw" id="fw15"><div class="fin"><div class="ff">LATER</div><div class="fb">NEVER</div></div></div><div class="strk" id="st16"><div class="sa">Habits<i class="sl"></i></div><div class="sb">Enemies</div></div><div class="t3" id="tt17"><div class="t3s">ANCIENT WISDOM</div><div class="t3b">Vidyarthi<br>Pancha Lakshanam</div></div><div class="check" id="ck18"><div class="chd">VIDYARTHI PANCHA LAKSHANAM</div><div class="crow" id="ck18r0"><span class="ckn">01</span><span class="ckt">Curious like a crow</span><span class="ckb">&#10003;</span></div><div class="crow" id="ck18r1"><span class="ckn">02</span><span class="ckt">Focused like a crane</span><span class="ckb">&#10003;</span></div><div class="crow" id="ck18r2"><span class="ckn">03</span><span class="ckt">Alert, with less sleep</span><span class="ckb">&#10003;</span></div><div class="crow" id="ck18r3"><span class="ckn">04</span><span class="ckt">Eats less</span><span class="ckb">&#10003;</span></div><div class="crow" id="ck18r4"><span class="ckn">05</span><span class="ckt">Detached from comfort</span><span class="ckb">&#10003;</span></div></div><div class="ringwrap" id="ring2"><div class="ring"><div class="tile" style="transform: rotateY(0deg) translateZ(330px)"><div class="tn">01</div><div class="ts">Nidra</div><div class="te">Excessive sleep</div></div><div class="tile" style="transform: rotateY(60deg) translateZ(330px)"><div class="tn">02</div><div class="ts">Tandra</div><div class="te">Fake busyness</div></div><div class="tile" style="transform: rotateY(120deg) translateZ(330px)"><div class="tn">03</div><div class="ts">Bhay</div><div class="te">Fear</div></div><div class="tile" style="transform: rotateY(180deg) translateZ(330px)"><div class="tn">04</div><div class="ts">Krodh</div><div class="te">Anger</div></div><div class="tile" style="transform: rotateY(240deg) translateZ(330px)"><div class="tn">05</div><div class="ts">Alasya</div><div class="te">Laziness</div></div><div class="tile" style="transform: rotateY(300deg) translateZ(330px)"><div class="tn">06</div><div class="ts">Dirgha Sutrata</div><div class="te">Procrastination</div></div></div></div><div id="kw"><div class="kwl">COMMENT</div><div class="kwb">VIDUR NITI</div><div class="kws">for an easy guide you can follow</div></div><div class="cap" id="cp19" style="top:1560px"><span>These six enemies</span></div><div class="cap" id="cp20" style="top:1560px"><span>from the Mahabharata</span></div><div class="cap" id="cp21" style="top:1560px"><span>are destroying people's</span></div><div class="cap" id="cp22" style="top:1560px"><span>life and making</span></div><div class="cap" id="cp23" style="top:1560px"><span>them unsuccessful.</span></div><div class="cap" id="cp24" style="top:1560px"><span>In Vidur Niti</span></div><div class="cap" id="cp25" style="top:1560px"><span>Vidur reveals six</span></div><div class="cap" id="cp26" style="top:1560px"><span>Doshas that destroy</span></div><div class="cap" id="cp27" style="top:1560px"><span>people's life and make</span></div><div class="cap" id="cp28" style="top:1560px"><span>them unsuccessful.</span></div><div class="cap" id="cp29" style="top:1310px"><span>First</span></div><div class="cap" id="cp30" style="top:1310px"><span>Nidra or excessive</span></div><div class="cap" id="cp31" style="top:1310px"><span>sleep.</span></div><div class="cap" id="cp32" style="top:1310px"><span>It destroys your life</span></div><div class="cap" id="cp33" style="top:1310px"><span>by stealing your time</span></div><div class="cap" id="cp34" style="top:1310px"><span>discipline</span></div><div class="cap" id="cp35" style="top:1310px"><span>and opportunities.</span></div><div class="cap" id="cp36" style="top:1310px"><span>Second</span></div><div class="cap" id="cp37" style="top:1310px"><span>Tandra or fake</span></div><div class="cap" id="cp38" style="top:1310px"><span>busyness.</span></div><div class="cap" id="cp39" style="top:1310px"><span>You stay busy</span></div><div class="cap" id="cp40" style="top:1310px"><span>all day</span></div><div class="cap" id="cp41" style="top:1310px"><span>but productivity is zero.</span></div><div class="cap" id="cp42" style="top:1310px"><span>You just waste</span></div><div class="cap" id="cp43" style="top:1310px"><span>years with no</span></div><div class="cap" id="cp44" style="top:1310px"><span>real progress.</span></div><div class="cap" id="cp45" style="top:1310px"><span>Third</span></div><div class="cap" id="cp46" style="top:1310px"><span>Bhay or fear.</span></div><div class="cap" id="cp47" style="top:1310px"><span>It is so destructive</span></div><div class="cap" id="cp48" style="top:1310px"><span>because it prevents</span></div><div class="cap" id="cp49" style="top:1310px"><span>possibilities even</span></div><div class="cap" id="cp50" style="top:1310px"><span>before they begin</span></div><div class="cap" id="cp51" style="top:1310px"><span>and leaves you with</span></div><div class="cap" id="cp52" style="top:1310px"><span>regret.</span></div><div class="cap" id="cp53" style="top:1310px"><span>Fourth</span></div><div class="cap" id="cp54" style="top:1310px"><span>Krodh or anger.</span></div><div class="cap" id="cp55" style="top:1310px"><span>It destroys your life</span></div><div class="cap" id="cp56" style="top:1310px"><span>by damaging relationships</span></div><div class="cap" id="cp57" style="top:1310px"><span>and your reputation.</span></div><div class="cap" id="cp58" style="top:1310px"><span>Fifth</span></div><div class="cap" id="cp59" style="top:1310px"><span>Alasya or laziness.</span></div><div class="cap" id="cp60" style="top:1310px"><span>It keeps your dreams</span></div><div class="cap" id="cp61" style="top:1310px"><span>in the future</span></div><div class="cap" id="cp62" style="top:1310px"><span>because without action</span></div><div class="cap" id="cp63" style="top:1310px"><span>nothing changes.</span></div><div class="cap" id="cp64" style="top:1310px"><span>Sixth</span></div><div class="cap" id="cp65" style="top:1310px"><span>Dirgha Sutrata or procrastination.</span></div><div class="cap" id="cp66" style="top:1310px"><span>You often say</span></div><div class="cap" id="cp67" style="top:1310px"><span>I'll do it later</span></div><div class="cap" id="cp68" style="top:1310px"><span>but</span></div><div class="cap" id="cp69" style="top:1310px"><span>later quietly turns</span></div><div class="cap" id="cp70" style="top:1310px"><span>to never.</span></div><div class="cap" id="cp71" style="top:1310px"><span>These aren't just habits</span></div><div class="cap" id="cp72" style="top:1310px"><span>these are enemies.</span></div><div class="cap" id="cp73" style="top:1310px"><span>That's why ancient</span></div><div class="cap" id="cp74" style="top:1310px"><span>wisdom says</span></div><div class="cap" id="cp75" style="top:1310px"><span>Vidyarthi Pancha lakshanam.</span></div><div class="cap" id="cp76" style="top:1310px"><span>Be curious like a</span></div><div class="cap" id="cp77" style="top:1310px"><span>crow</span></div><div class="cap" id="cp78" style="top:1310px"><span>focused like a crane.</span></div><div class="cap" id="cp79" style="top:1310px"><span>Stay alert with less</span></div><div class="cap" id="cp80" style="top:1310px"><span>sleep.</span></div><div class="cap" id="cp81" style="top:1310px"><span>Eat less and detach</span></div><div class="cap" id="cp82" style="top:1310px"><span>from comfort.</span></div><div class="cap" id="cp83" style="top:1310px"><span>So ask yourself</span></div><div class="cap" id="cp84" style="top:1310px"><span>are you controlling</span></div><div class="cap" id="cp85" style="top:1310px"><span>these enemies or are</span></div><div class="cap" id="cp86" style="top:1310px"><span>these enemies controlling</span></div><div class="cap" id="cp87" style="top:1310px"><span>you?</span></div><div class="cap" id="cp88" style="top:1310px"><span>Now</span></div><div class="cap" id="cp89" style="top:1310px"><span>if you want</span></div><div class="cap" id="cp90" style="top:1310px"><span>to fix this</span></div><div class="cap" id="cp91" style="top:1310px"><span>comment Vidur Niti</span></div><div class="cap" id="cp92" style="top:1310px"><span>and I'll send</span></div><div class="cap" id="cp93" style="top:1310px"><span>you a guide.</span></div>
+      <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-duration="77.296" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#split", "#tv1", "#ring1", "#full", "#fv2", "#fv3", "#fv4", "#fv5", "#fv6", "#fv7", "#fv8", "#ec9", "#ec10", "#ec11", "#ec12", "#ec13", "#ec14", "#fw15", "#st16", "#tt17", "#ck18", "#ring2", "#kw", "#hold", "#cp19", "#cp20", "#cp21", "#cp22", "#cp23", "#cp24", "#cp25", "#cp26", "#cp27", "#cp28", "#cp29", "#cp30", "#cp31", "#cp32", "#cp33", "#cp34", "#cp35", "#cp36", "#cp37", "#cp38", "#cp39", "#cp40", "#cp41", "#cp42", "#cp43", "#cp44", "#cp45", "#cp46", "#cp47", "#cp48", "#cp49", "#cp50", "#cp51", "#cp52", "#cp53", "#cp54", "#cp55", "#cp56", "#cp57", "#cp58", "#cp59", "#cp60", "#cp61", "#cp62", "#cp63", "#cp64", "#cp65", "#cp66", "#cp67", "#cp68", "#cp69", "#cp70", "#cp71", "#cp72", "#cp73", "#cp74", "#cp75", "#cp76", "#cp77", "#cp78", "#cp79", "#cp80", "#cp81", "#cp82", "#cp83", "#cp84", "#cp85", "#cp86", "#cp87", "#cp88", "#cp89", "#cp90", "#cp91", "#cp92", "#cp93"], {opacity: 0});
+      tl.set("#split", {opacity: 1}, 0.000);
+      tl.set("#split", {opacity: 0}, 11.932);
+      tl.set("#tv1", {opacity: 1}, 0.000);
+      tl.set("#tv1", {opacity: 0}, 11.932);
+      tl.fromTo("#tv1", {scale: 1.0}, {scale: 1.12, duration: 11.93, ease: "none", immediateRender: false}, 0.000);
+      tl.to(".topv", {filter: "brightness(.35) blur(4px)", duration: .5}, 7.540);
+      tl.set("#ring1", {opacity: 1}, 7.540);
+      tl.set("#ring1", {opacity: 0}, 11.932);
+      tl.fromTo("#ring1", {y: 120, scale: .6, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: .7, ease: "expo.out", immediateRender: false}, 7.540);
+      tl.fromTo("#ring1 .ring", {rotationY: 40, rotationX: -14}, {rotationY: -320, rotationX: -8, duration: 4.39, ease: "power1.inOut", immediateRender: false}, 7.540);
+      tl.fromTo("#ring1 .tile", {opacity: 0}, {opacity: 1, duration: .25, stagger: .08, immediateRender: false}, 7.640);
+      tl.to("#ring1", {scale: .8, opacity: 0, y: -60, duration: .3, ease: "power2.in"}, 11.632);
+      tl.fromTo("#hook .hb", {scale: 1.2, opacity: 0, rotation: -2}, {scale: 1, opacity: 1, rotation: 0, duration: .5, ease: "back.out(2)", immediateRender: false}, 0.02);
+      tl.fromTo("#hook .hl", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .4, ease: "expo.out", stagger: .08, immediateRender: false}, .1);
+      tl.set("#full", {opacity: 1}, 11.932);
+      tl.fromTo("#fullin", {scale: 1.25, filter: "blur(14px)"}, {scale: 1, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}, 11.932);
+      tl.set("#fullin", {scale: 1.0}, 11.933);
+      tl.set("#fullin", {scale: 1.1}, 14.396);
+      tl.set("#fullin", {scale: 1.0}, 18.526);
+      tl.set("#fullin", {scale: 1.1}, 20.927);
+      tl.set("#fullin", {scale: 1.0}, 24.038);
+      tl.set("#fullin", {scale: 1.1}, 26.532);
+      tl.set("#fullin", {scale: 1.0}, 28.285);
+      tl.set("#fullin", {scale: 1.1}, 34.112);
+      tl.set("#fullin", {scale: 1.0}, 36.050);
+      tl.set("#fullin", {scale: 1.1}, 39.902);
+      tl.set("#fullin", {scale: 1.0}, 41.964);
+      tl.set("#fullin", {scale: 1.1}, 46.279);
+      tl.set("#fullin", {scale: 1.0}, 46.920);
+      tl.set("#fullin", {scale: 1.1}, 49.538);
+      tl.set("#fullin", {scale: 1.0}, 51.476);
+      tl.set("#fullin", {scale: 1.1}, 53.693);
+      tl.set("#fullin", {scale: 1.0}, 56.309);
+      tl.set("#fullin", {scale: 1.1}, 60.100);
+      tl.set("#fullin", {scale: 1.0}, 63.365);
+      tl.set("#fullin", {scale: 1.1}, 65.457);
+      tl.set("#fullin", {scale: 1.0}, 67.797);
+      tl.set("#fullin", {scale: 1.1}, 73.131);
+      tl.set("#fv2", {opacity: 1}, 15.780);
+      tl.set("#fv2", {opacity: 0}, 18.525);
+      tl.fromTo("#fv2", {scale: 1.18, rotationY: 14, filter: "blur(10px)"}, {scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}, 15.780);
+      tl.to("#fv2", {scale: 1.06, duration: 2.24, ease: "none"}, 16.280);
+      tl.set("#fv3", {opacity: 1}, 20.926);
+      tl.set("#fv3", {opacity: 0}, 24.037);
+      tl.fromTo("#fv3", {scale: 1.18, rotationY: 14, filter: "blur(10px)"}, {scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}, 20.926);
+      tl.to("#fv3", {scale: 1.06, duration: 2.61, ease: "none"}, 21.426);
+      tl.set("#fv4", {opacity: 1}, 30.260);
+      tl.set("#fv4", {opacity: 0}, 34.111);
+      tl.fromTo("#fv4", {scale: 1.18, rotationY: 14, filter: "blur(10px)"}, {scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}, 30.260);
+      tl.to("#fv4", {scale: 1.06, duration: 3.35, ease: "none"}, 30.760);
+      tl.set("#fv5", {opacity: 1}, 37.140);
+      tl.set("#fv5", {opacity: 0}, 39.901);
+      tl.fromTo("#fv5", {scale: 1.18, rotationY: 14, filter: "blur(10px)"}, {scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}, 37.140);
+      tl.to("#fv5", {scale: 1.06, duration: 2.26, ease: "none"}, 37.640);
+      tl.set("#fv6", {opacity: 1}, 42.100);
+      tl.set("#fv6", {opacity: 0}, 46.278);
+      tl.fromTo("#fv6", {scale: 1.18, rotationY: 14, filter: "blur(10px)"}, {scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}, 42.100);
+      tl.to("#fv6", {scale: 1.06, duration: 3.68, ease: "none"}, 42.600);
+      tl.set("#fv7", {opacity: 1}, 60.099);
+      tl.set("#fv7", {opacity: 0}, 61.880);
+      tl.fromTo("#fv7", {scale: 1.18, rotationY: 14, filter: "blur(10px)"}, {scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}, 60.099);
+      tl.to("#fv7", {scale: 1.06, duration: 1.28, ease: "none"}, 60.599);
+      tl.set("#fv8", {opacity: 1}, 61.880);
+      tl.set("#fv8", {opacity: 0}, 63.364);
+      tl.fromTo("#fv8", {scale: 1.18, rotationY: 14, filter: "blur(10px)"}, {scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}, 61.880);
+      tl.to("#fv8", {scale: 1.06, duration: 0.98, ease: "none"}, 62.380);
+      tl.set("#ec9", {opacity: 1}, 11.940);
+      tl.set("#ec9", {opacity: 0}, 14.340);
+      tl.fromTo("#ec9 .card3d", {rotationY: -105, rotationX: 12, z: -300, opacity: 0}, {rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false}, 11.940);
+      tl.fromTo("#ec9 .cnum", {scale: 0, rotation: -40}, {scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false}, 12.190);
+      tl.fromTo("#ec9 .csk", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 12.590);
+      tl.fromTo("#ec9 .cen", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 13.190);
+      tl.fromTo("#ec9 .dots i", {scale: 0}, {scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false}, 12.240);
+      tl.fromTo("#ec9 .dots i.on", {backgroundColor: "#ffffff"}, {backgroundColor: "#e3202b", duration: .2, immediateRender: false}, 12.540);
+      tl.to("#ec9 .card3d", {rotationY: 6, rotationX: -3, duration: 1.20, ease: "sine.inOut"}, 12.740);
+      tl.to("#ec9 .card3d", {rotationY: 100, opacity: 0, duration: .32, ease: "power2.in"}, 14.020);
+      tl.set("#ec10", {opacity: 1}, 18.660);
+      tl.set("#ec10", {opacity: 0}, 20.870);
+      tl.fromTo("#ec10 .card3d", {rotationY: -105, rotationX: 12, z: -300, opacity: 0}, {rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false}, 18.660);
+      tl.fromTo("#ec10 .cnum", {scale: 0, rotation: -40}, {scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false}, 18.910);
+      tl.fromTo("#ec10 .csk", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 19.230);
+      tl.fromTo("#ec10 .cen", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 19.830);
+      tl.fromTo("#ec10 .dots i", {scale: 0}, {scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false}, 18.960);
+      tl.fromTo("#ec10 .dots i.on", {backgroundColor: "#ffffff"}, {backgroundColor: "#e3202b", duration: .2, immediateRender: false}, 19.260);
+      tl.to("#ec10 .card3d", {rotationY: 6, rotationX: -3, duration: 1.01, ease: "sine.inOut"}, 19.460);
+      tl.to("#ec10 .card3d", {rotationY: 100, opacity: 0, duration: .32, ease: "power2.in"}, 20.550);
+      tl.set("#ec11", {opacity: 1}, 26.580);
+      tl.set("#ec11", {opacity: 0}, 28.228);
+      tl.fromTo("#ec11 .card3d", {rotationY: -105, rotationX: 12, z: -300, opacity: 0}, {rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false}, 26.580);
+      tl.fromTo("#ec11 .cnum", {scale: 0, rotation: -40}, {scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false}, 26.830);
+      tl.fromTo("#ec11 .csk", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 27.290);
+      tl.fromTo("#ec11 .cen", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 27.730);
+      tl.fromTo("#ec11 .dots i", {scale: 0}, {scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false}, 26.880);
+      tl.fromTo("#ec11 .dots i.on", {backgroundColor: "#ffffff"}, {backgroundColor: "#e3202b", duration: .2, immediateRender: false}, 27.180);
+      tl.to("#ec11 .card3d", {rotationY: 6, rotationX: -3, duration: 0.45, ease: "sine.inOut"}, 27.380);
+      tl.to("#ec11 .card3d", {rotationY: 100, opacity: 0, duration: .32, ease: "power2.in"}, 27.908);
+      tl.set("#ec12", {opacity: 1}, 34.520);
+      tl.set("#ec12", {opacity: 0}, 35.994);
+      tl.fromTo("#ec12 .card3d", {rotationY: -105, rotationX: 12, z: -300, opacity: 0}, {rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false}, 34.520);
+      tl.fromTo("#ec12 .cnum", {scale: 0, rotation: -40}, {scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false}, 34.770);
+      tl.fromTo("#ec12 .csk", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 34.670);
+      tl.fromTo("#ec12 .cen", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 35.370);
+      tl.fromTo("#ec12 .dots i", {scale: 0}, {scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false}, 34.820);
+      tl.fromTo("#ec12 .dots i.on", {backgroundColor: "#ffffff"}, {backgroundColor: "#e3202b", duration: .2, immediateRender: false}, 35.120);
+      tl.to("#ec12 .card3d", {rotationY: 6, rotationX: -3, duration: 0.40, ease: "sine.inOut"}, 35.320);
+      tl.to("#ec12 .card3d", {rotationY: 100, opacity: 0, duration: .32, ease: "power2.in"}, 35.674);
+      tl.set("#ec13", {opacity: 1}, 40.040);
+      tl.set("#ec13", {opacity: 0}, 41.907);
+      tl.fromTo("#ec13 .card3d", {rotationY: -105, rotationX: 12, z: -300, opacity: 0}, {rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false}, 40.040);
+      tl.fromTo("#ec13 .cnum", {scale: 0, rotation: -40}, {scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false}, 40.290);
+      tl.fromTo("#ec13 .csk", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 40.550);
+      tl.fromTo("#ec13 .cen", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 41.330);
+      tl.fromTo("#ec13 .dots i", {scale: 0}, {scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false}, 40.340);
+      tl.fromTo("#ec13 .dots i.on", {backgroundColor: "#ffffff"}, {backgroundColor: "#e3202b", duration: .2, immediateRender: false}, 40.640);
+      tl.to("#ec13 .card3d", {rotationY: 6, rotationX: -3, duration: 0.67, ease: "sine.inOut"}, 40.840);
+      tl.to("#ec13 .card3d", {rotationY: 100, opacity: 0, duration: .32, ease: "power2.in"}, 41.587);
+      tl.set("#ec14", {opacity: 1}, 46.420);
+      tl.set("#ec14", {opacity: 0}, 49.481);
+      tl.fromTo("#ec14 .card3d", {rotationY: -105, rotationX: 12, z: -300, opacity: 0}, {rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false}, 46.420);
+      tl.fromTo("#ec14 .cnum", {scale: 0, rotation: -40}, {scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false}, 46.670);
+      tl.fromTo("#ec14 .csk", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 47.090);
+      tl.fromTo("#ec14 .cen", {x: -40, opacity: 0}, {x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false}, 48.250);
+      tl.fromTo("#ec14 .dots i", {scale: 0}, {scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false}, 46.720);
+      tl.fromTo("#ec14 .dots i.on", {backgroundColor: "#ffffff"}, {backgroundColor: "#e3202b", duration: .2, immediateRender: false}, 47.020);
+      tl.to("#ec14 .card3d", {rotationY: 6, rotationX: -3, duration: 1.86, ease: "sine.inOut"}, 47.220);
+      tl.to("#ec14 .card3d", {rotationY: 100, opacity: 0, duration: .32, ease: "power2.in"}, 49.161);
+      tl.set("#fw15", {opacity: 1}, 50.170);
+      tl.set("#fw15", {opacity: 0}, 53.635);
+      tl.fromTo("#fw15 .fin", {rotationX: -95, opacity: 0, y: 60}, {rotationX: 0, opacity: 1, y: 0, duration: .55, ease: "back.out(1.6)", immediateRender: false}, 50.170);
+      tl.set("#fw15 .fb", {opacity: 0}, 50.170);
+      tl.to("#fw15 .fin", {rotationX: 180, duration: .6, ease: "back.inOut(1.4)"}, 53.030);
+      tl.set("#fw15 .ff", {opacity: 0}, 53.330);
+      tl.set("#fw15 .fb", {opacity: 1}, 53.330);
+      tl.to("#fw15", {opacity: 0, y: -40, duration: .28, ease: "power2.in"}, 53.355);
+      tl.set("#st16", {opacity: 1}, 53.642);
+      tl.set("#st16", {opacity: 0}, 56.253);
+      tl.fromTo("#st16 .sa", {rotationY: -80, opacity: 0}, {rotationY: 0, opacity: 1, duration: .5, ease: "back.out(1.6)", immediateRender: false}, 53.642);
+      tl.fromTo("#st16 .sl", {scaleX: 0}, {scaleX: 1, duration: .25, ease: "power4.out", immediateRender: false}, 55.190);
+      tl.to("#st16 .sa", {opacity: .35, scale: .8, y: -20, duration: .3, ease: "power2.out"}, 55.390);
+      tl.fromTo("#st16 .sb", {scale: 2.2, opacity: 0, rotation: -6}, {scale: 1, opacity: 1, rotation: -3, duration: .35, ease: "back.out(2)", immediateRender: false}, 55.490);
+      tl.to("#st16", {opacity: 0, y: -40, duration: .28, ease: "power2.in"}, 55.973);
+      tl.set("#tt17", {opacity: 1}, 56.510);
+      tl.set("#tt17", {opacity: 0}, 60.099);
+      tl.fromTo("#tt17 .t3s", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: .4, ease: "expo.out", immediateRender: false}, 56.510);
+      tl.fromTo("#tt17 .t3b", {rotationX: -90, opacity: 0}, {rotationX: 0, opacity: 1, duration: .6, ease: "back.out(1.6)", immediateRender: false}, 56.660);
+      tl.to("#tt17", {opacity: 0, y: -40, duration: .28, ease: "power2.in"}, 59.819);
+      tl.set("#ck18", {opacity: 1}, 63.364);
+      tl.set("#ck18", {opacity: 0}, 67.741);
+      tl.fromTo("#ck18 .chd", {opacity: 0, y: -20}, {opacity: 1, y: 0, duration: .4, ease: "expo.out", immediateRender: false}, 63.364);
+      tl.fromTo("#ck18r0", {rotationX: -90, opacity: 0, y: 30}, {rotationX: 0, opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)", immediateRender: false}, 63.464);
+      tl.fromTo("#ck18r0 .ckb", {scale: 0, rotation: -90}, {scale: 1, rotation: 0, duration: .35, ease: "back.out(3)", immediateRender: false}, 63.764);
+      tl.fromTo("#ck18r1", {rotationX: -90, opacity: 0, y: 30}, {rotationX: 0, opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)", immediateRender: false}, 63.524);
+      tl.fromTo("#ck18r1 .ckb", {scale: 0, rotation: -90}, {scale: 1, rotation: 0, duration: .35, ease: "back.out(3)", immediateRender: false}, 63.824);
+      tl.fromTo("#ck18r2", {rotationX: -90, opacity: 0, y: 30}, {rotationX: 0, opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)", immediateRender: false}, 63.584);
+      tl.fromTo("#ck18r2 .ckb", {scale: 0, rotation: -90}, {scale: 1, rotation: 0, duration: .35, ease: "back.out(3)", immediateRender: false}, 63.884);
+      tl.fromTo("#ck18r3", {rotationX: -90, opacity: 0, y: 30}, {rotationX: 0, opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)", immediateRender: false}, 65.470);
+      tl.fromTo("#ck18r3 .ckb", {scale: 0, rotation: -90}, {scale: 1, rotation: 0, duration: .35, ease: "back.out(3)", immediateRender: false}, 65.770);
+      tl.fromTo("#ck18r4", {rotationX: -90, opacity: 0, y: 30}, {rotationX: 0, opacity: 1, y: 0, duration: .5, ease: "back.out(1.6)", immediateRender: false}, 66.330);
+      tl.fromTo("#ck18r4 .ckb", {scale: 0, rotation: -90}, {scale: 1, rotation: 0, duration: .35, ease: "back.out(3)", immediateRender: false}, 66.630);
+      tl.to("#ck18", {opacity: 0, y: -40, duration: .3, ease: "power2.in"}, 67.441);
+      tl.set("#ring2", {opacity: 1}, 69.030);
+      tl.set("#ring2", {opacity: 0}, 73.074);
+      tl.fromTo("#ring2", {y: 120, scale: .6, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: .7, ease: "expo.out", immediateRender: false}, 69.030);
+      tl.fromTo("#ring2 .ring", {rotationY: 40, rotationX: -14}, {rotationY: -320, rotationX: -8, duration: 4.04, ease: "power1.inOut", immediateRender: false}, 69.030);
+      tl.fromTo("#ring2 .tile", {opacity: 0}, {opacity: 1, duration: .25, stagger: .08, immediateRender: false}, 69.130);
+      tl.to("#ring2", {scale: .8, opacity: 0, y: -60, duration: .3, ease: "power2.in"}, 72.774);
+      tl.set("#kw", {opacity: 1}, 74.590);
+      tl.fromTo("#kw", {rotationX: -90, opacity: 0, y: 40}, {rotationX: 0, opacity: 1, y: 0, duration: .6, ease: "back.out(1.6)", immediateRender: false}, 74.590);
+      tl.to("#kw .kwb", {scale: 1.05, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 6}, 75.390);
+      tl.set("#hold", {opacity: 1}, 77.256);
+      tl.set("#cp19", {opacity: 1}, 0.000);
+      tl.set("#cp19", {opacity: 0}, 1.220);
+      tl.fromTo("#cp19 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, -0.020);
+      tl.set("#cp20", {opacity: 1}, 1.220);
+      tl.set("#cp20", {opacity: 0}, 2.280);
+      tl.fromTo("#cp20 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 1.220);
+      tl.set("#cp21", {opacity: 1}, 2.280);
+      tl.set("#cp21", {opacity: 0}, 3.680);
+      tl.fromTo("#cp21 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 2.280);
+      tl.set("#cp22", {opacity: 1}, 3.680);
+      tl.set("#cp22", {opacity: 0}, 4.460);
+      tl.fromTo("#cp22 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 3.680);
+      tl.set("#cp23", {opacity: 1}, 4.460);
+      tl.set("#cp23", {opacity: 0}, 5.800);
+      tl.fromTo("#cp23 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 4.460);
+      tl.set("#cp24", {opacity: 1}, 5.800);
+      tl.set("#cp24", {opacity: 0}, 6.960);
+      tl.fromTo("#cp24 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 5.800);
+      tl.set("#cp25", {opacity: 1}, 6.960);
+      tl.set("#cp25", {opacity: 0}, 8.040);
+      tl.fromTo("#cp25 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 6.960);
+      tl.set("#cp26", {opacity: 1}, 8.040);
+      tl.set("#cp26", {opacity: 0}, 9.520);
+      tl.fromTo("#cp26 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 8.040);
+      tl.set("#cp27", {opacity: 1}, 9.520);
+      tl.set("#cp27", {opacity: 0}, 10.640);
+      tl.fromTo("#cp27 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 9.520);
+      tl.set("#cp28", {opacity: 1}, 10.640);
+      tl.set("#cp28", {opacity: 0}, 12.000);
+      tl.fromTo("#cp28 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 10.640);
+      tl.set("#cp29", {opacity: 1}, 12.000);
+      tl.set("#cp29", {opacity: 0}, 12.620);
+      tl.fromTo("#cp29 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 12.000);
+      tl.set("#cp30", {opacity: 1}, 12.620);
+      tl.set("#cp30", {opacity: 0}, 13.680);
+      tl.fromTo("#cp30 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 12.620);
+      tl.set("#cp31", {opacity: 1}, 13.680);
+      tl.set("#cp31", {opacity: 0}, 14.440);
+      tl.fromTo("#cp31 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 13.680);
+      tl.set("#cp32", {opacity: 1}, 14.440);
+      tl.set("#cp32", {opacity: 0}, 15.540);
+      tl.fromTo("#cp32 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 14.440);
+      tl.set("#cp33", {opacity: 1}, 15.540);
+      tl.set("#cp33", {opacity: 0}, 16.940);
+      tl.fromTo("#cp33 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 15.540);
+      tl.set("#cp34", {opacity: 1}, 16.940);
+      tl.set("#cp34", {opacity: 0}, 17.460);
+      tl.fromTo("#cp34 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 16.940);
+      tl.set("#cp35", {opacity: 1}, 17.460);
+      tl.set("#cp35", {opacity: 0}, 18.720);
+      tl.fromTo("#cp35 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 17.460);
+      tl.set("#cp36", {opacity: 1}, 18.720);
+      tl.set("#cp36", {opacity: 0}, 19.260);
+      tl.fromTo("#cp36 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 18.720);
+      tl.set("#cp37", {opacity: 1}, 19.260);
+      tl.set("#cp37", {opacity: 0}, 20.240);
+      tl.fromTo("#cp37 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 19.260);
+      tl.set("#cp38", {opacity: 1}, 20.240);
+      tl.set("#cp38", {opacity: 0}, 21.020);
+      tl.fromTo("#cp38 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 20.240);
+      tl.set("#cp39", {opacity: 1}, 21.020);
+      tl.set("#cp39", {opacity: 0}, 21.620);
+      tl.fromTo("#cp39 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 21.020);
+      tl.set("#cp40", {opacity: 1}, 21.620);
+      tl.set("#cp40", {opacity: 0}, 22.400);
+      tl.fromTo("#cp40 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 21.620);
+      tl.set("#cp41", {opacity: 1}, 22.400);
+      tl.set("#cp41", {opacity: 0}, 24.060);
+      tl.fromTo("#cp41 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 22.400);
+      tl.set("#cp42", {opacity: 1}, 24.060);
+      tl.set("#cp42", {opacity: 0}, 24.760);
+      tl.fromTo("#cp42 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 24.060);
+      tl.set("#cp43", {opacity: 1}, 24.760);
+      tl.set("#cp43", {opacity: 0}, 25.740);
+      tl.fromTo("#cp43 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 24.760);
+      tl.set("#cp44", {opacity: 1}, 25.740);
+      tl.set("#cp44", {opacity: 0}, 26.640);
+      tl.fromTo("#cp44 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 25.740);
+      tl.set("#cp45", {opacity: 1}, 26.640);
+      tl.set("#cp45", {opacity: 0}, 27.320);
+      tl.fromTo("#cp45 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 26.640);
+      tl.set("#cp46", {opacity: 1}, 27.320);
+      tl.set("#cp46", {opacity: 0}, 28.264);
+      tl.fromTo("#cp46 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 27.320);
+      tl.set("#cp47", {opacity: 1}, 28.264);
+      tl.set("#cp47", {opacity: 0}, 29.340);
+      tl.fromTo("#cp47 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 28.264);
+      tl.set("#cp48", {opacity: 1}, 29.340);
+      tl.set("#cp48", {opacity: 0}, 30.280);
+      tl.fromTo("#cp48 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 29.340);
+      tl.set("#cp49", {opacity: 1}, 30.280);
+      tl.set("#cp49", {opacity: 0}, 31.560);
+      tl.fromTo("#cp49 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 30.280);
+      tl.set("#cp50", {opacity: 1}, 31.560);
+      tl.set("#cp50", {opacity: 0}, 32.420);
+      tl.fromTo("#cp50 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 31.560);
+      tl.set("#cp51", {opacity: 1}, 32.420);
+      tl.set("#cp51", {opacity: 0}, 33.560);
+      tl.fromTo("#cp51 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 32.420);
+      tl.set("#cp52", {opacity: 1}, 33.560);
+      tl.set("#cp52", {opacity: 0}, 34.580);
+      tl.fromTo("#cp52 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 33.560);
+      tl.set("#cp53", {opacity: 1}, 34.580);
+      tl.set("#cp53", {opacity: 0}, 34.700);
+      tl.fromTo("#cp53 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 34.580);
+      tl.set("#cp54", {opacity: 1}, 34.700);
+      tl.set("#cp54", {opacity: 0}, 36.180);
+      tl.fromTo("#cp54 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 34.700);
+      tl.set("#cp55", {opacity: 1}, 36.180);
+      tl.set("#cp55", {opacity: 0}, 37.160);
+      tl.fromTo("#cp55 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 36.180);
+      tl.set("#cp56", {opacity: 1}, 37.160);
+      tl.set("#cp56", {opacity: 0}, 38.560);
+      tl.fromTo("#cp56 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 37.160);
+      tl.set("#cp57", {opacity: 1}, 38.560);
+      tl.set("#cp57", {opacity: 0}, 40.100);
+      tl.fromTo("#cp57 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 38.560);
+      tl.set("#cp58", {opacity: 1}, 40.100);
+      tl.set("#cp58", {opacity: 0}, 40.580);
+      tl.fromTo("#cp58 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 40.100);
+      tl.set("#cp59", {opacity: 1}, 40.580);
+      tl.set("#cp59", {opacity: 0}, 42.040);
+      tl.fromTo("#cp59 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 40.580);
+      tl.set("#cp60", {opacity: 1}, 42.040);
+      tl.set("#cp60", {opacity: 0}, 42.800);
+      tl.fromTo("#cp60 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 42.040);
+      tl.set("#cp61", {opacity: 1}, 42.800);
+      tl.set("#cp61", {opacity: 0}, 43.540);
+      tl.fromTo("#cp61 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 42.800);
+      tl.set("#cp62", {opacity: 1}, 43.540);
+      tl.set("#cp62", {opacity: 0}, 45.160);
+      tl.fromTo("#cp62 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 43.540);
+      tl.set("#cp63", {opacity: 1}, 45.160);
+      tl.set("#cp63", {opacity: 0}, 46.480);
+      tl.fromTo("#cp63 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 45.160);
+      tl.set("#cp64", {opacity: 1}, 46.480);
+      tl.set("#cp64", {opacity: 0}, 47.120);
+      tl.fromTo("#cp64 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 46.480);
+      tl.set("#cp65", {opacity: 1}, 47.120);
+      tl.set("#cp65", {opacity: 0}, 49.540);
+      tl.fromTo("#cp65 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 47.120);
+      tl.set("#cp66", {opacity: 1}, 49.540);
+      tl.set("#cp66", {opacity: 0}, 50.200);
+      tl.fromTo("#cp66 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 49.540);
+      tl.set("#cp67", {opacity: 1}, 50.200);
+      tl.set("#cp67", {opacity: 0}, 51.120);
+      tl.fromTo("#cp67 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 50.200);
+      tl.set("#cp68", {opacity: 1}, 51.120);
+      tl.set("#cp68", {opacity: 0}, 51.455);
+      tl.fromTo("#cp68 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 51.120);
+      tl.set("#cp69", {opacity: 1}, 51.455);
+      tl.set("#cp69", {opacity: 0}, 52.960);
+      tl.fromTo("#cp69 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 51.455);
+      tl.set("#cp70", {opacity: 1}, 52.960);
+      tl.set("#cp70", {opacity: 0}, 53.672);
+      tl.fromTo("#cp70 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 52.960);
+      tl.set("#cp71", {opacity: 1}, 53.672);
+      tl.set("#cp71", {opacity: 0}, 55.220);
+      tl.fromTo("#cp71 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 53.672);
+      tl.set("#cp72", {opacity: 1}, 55.220);
+      tl.set("#cp72", {opacity: 0}, 56.540);
+      tl.fromTo("#cp72 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 55.220);
+      tl.set("#cp73", {opacity: 1}, 56.540);
+      tl.set("#cp73", {opacity: 0}, 57.360);
+      tl.fromTo("#cp73 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 56.540);
+      tl.set("#cp74", {opacity: 1}, 57.360);
+      tl.set("#cp74", {opacity: 0}, 58.380);
+      tl.fromTo("#cp74 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 57.360);
+      tl.set("#cp75", {opacity: 1}, 58.380);
+      tl.set("#cp75", {opacity: 0}, 60.200);
+      tl.fromTo("#cp75 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 58.380);
+      tl.set("#cp76", {opacity: 1}, 60.200);
+      tl.set("#cp76", {opacity: 0}, 61.400);
+      tl.fromTo("#cp76 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 60.200);
+      tl.set("#cp77", {opacity: 1}, 61.400);
+      tl.set("#cp77", {opacity: 0}, 61.900);
+      tl.fromTo("#cp77 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 61.400);
+      tl.set("#cp78", {opacity: 1}, 61.900);
+      tl.set("#cp78", {opacity: 0}, 63.460);
+      tl.fromTo("#cp78 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 61.900);
+      tl.set("#cp79", {opacity: 1}, 63.460);
+      tl.set("#cp79", {opacity: 0}, 64.800);
+      tl.fromTo("#cp79 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 63.460);
+      tl.set("#cp80", {opacity: 1}, 64.800);
+      tl.set("#cp80", {opacity: 0}, 65.500);
+      tl.fromTo("#cp80 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 64.800);
+      tl.set("#cp81", {opacity: 1}, 65.500);
+      tl.set("#cp81", {opacity: 0}, 66.800);
+      tl.fromTo("#cp81 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 65.500);
+      tl.set("#cp82", {opacity: 1}, 66.800);
+      tl.set("#cp82", {opacity: 0}, 68.000);
+      tl.fromTo("#cp82 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 66.800);
+      tl.set("#cp83", {opacity: 1}, 68.000);
+      tl.set("#cp83", {opacity: 0}, 69.060);
+      tl.fromTo("#cp83 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 68.000);
+      tl.set("#cp84", {opacity: 1}, 69.060);
+      tl.set("#cp84", {opacity: 0}, 69.980);
+      tl.fromTo("#cp84 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 69.060);
+      tl.set("#cp85", {opacity: 1}, 69.980);
+      tl.set("#cp85", {opacity: 0}, 71.340);
+      tl.fromTo("#cp85 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 69.980);
+      tl.set("#cp86", {opacity: 1}, 71.340);
+      tl.set("#cp86", {opacity: 0}, 72.620);
+      tl.fromTo("#cp86 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 71.340);
+      tl.set("#cp87", {opacity: 1}, 72.620);
+      tl.set("#cp87", {opacity: 0}, 73.240);
+      tl.fromTo("#cp87 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 72.620);
+      tl.set("#cp88", {opacity: 1}, 73.240);
+      tl.set("#cp88", {opacity: 0}, 73.540);
+      tl.fromTo("#cp88 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 73.240);
+      tl.set("#cp89", {opacity: 1}, 73.540);
+      tl.set("#cp89", {opacity: 0}, 73.840);
+      tl.fromTo("#cp89 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 73.540);
+      tl.set("#cp90", {opacity: 1}, 73.840);
+      tl.set("#cp90", {opacity: 0}, 74.620);
+      tl.fromTo("#cp90 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 73.840);
+      tl.set("#cp91", {opacity: 1}, 74.620);
+      tl.set("#cp91", {opacity: 0}, 75.680);
+      tl.fromTo("#cp91 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 74.620);
+      tl.set("#cp92", {opacity: 1}, 75.680);
+      tl.set("#cp92", {opacity: 0}, 76.500);
+      tl.fromTo("#cp92 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 75.680);
+      tl.set("#cp93", {opacity: 1}, 76.500);
+      tl.fromTo("#cp93 span", {scale: .86, y: 10}, {scale: 1, y: 0, duration: .18, ease: "back.out(2.5)", immediateRender: false}, 76.500);
+      tl.set({}, {}, 78.696);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
