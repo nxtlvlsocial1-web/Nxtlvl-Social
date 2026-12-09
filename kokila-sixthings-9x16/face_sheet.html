@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kokila six enemies - face expression sheet</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Mont"; font-weight: 900; font-style: italic; src: url("assets/fonts/montserrat-latin-900-italic.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1760px; height: 1840px; overflow: hidden; background: #171733; }
+#root { position: relative; width: 100%; height: 100%; background: radial-gradient(120% 90% at 50% 40%, #2a2a5c 0%, #171733 60%, #0b0b18 100%); }
+#scene3d { position: absolute; inset: 0; width: 1760px; height: 1840px; }
+.lab { position: absolute; width: 440px; text-align: center; font: italic 900 34px/1 "Mont"; color: #fff; text-shadow: 0 3px 0 #0c0a24; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="face-sheet" data-start="0" data-duration="1" data-fps="30" data-width="1760" data-height="1840">
+      <canvas id="scene3d" width="1760" height="1840"></canvas>
+      <div id="labs"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true }); tl.set({}, {}, 1);
+      window.__timelines["face-sheet"] = tl;
+    </script>
+    <script type="module">
+      import { THREE, RED, makeKit } from "./assets/js/scene-kit.js";
+      import { FACE, mixFace } from "./assets/js/face2d.js";
+      const names = ["neutral", "sleep", "grimace", "smirk", "content", "frantic", "exhausted", "hopeful", "fear", "sad", "furious", "shout", "shocked", "regret", "hurt", "bored", "yawn", "easy", "blank", "neutral"];
+      const W = 1760, H = 1840, COLS = 4, ROWS = 5, K = makeKit("AC");
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("scene3d"), alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+      const scene = new THREE.Scene(), hw = 4 * 0.55, hh = hw * H / W, camera = new THREE.OrthographicCamera(-hw, hw, hh, -hh, 0.1, 50); camera.position.set(0, 0, 10);
+      scene.add(new THREE.HemisphereLight(0x7a86e0, 0x241a30, 1.35)); const key = new THREE.DirectionalLight(0xffd9b4, 2.9); key.position.set(3.6, 6, 4.6); scene.add(key);
+      const fill = new THREE.DirectionalLight(0xfff0e4, 0.9); fill.position.set(0.5, 2.5, 8); scene.add(fill); const rb = new THREE.DirectionalLight(0x3aa0ff, 2.4); rb.position.set(-3.6, 4.2, -3); scene.add(rb); const rr = new THREE.DirectionalLight(RED, 3); rr.position.set(4.5, 2.5, -3.5); scene.add(rr);
+      const labs = document.getElementById("labs");
+      names.forEach((n, i) => { const c = i % COLS, r = Math.floor(i / COLS), x = (c - 1.5) * 1.1, y = (2 - r) * 0.92 + 0.1;
+        const ch = K.makeCharacter(i === 14 ? { pj: 0x39b8a6, hair: 0x8a4b22, skin: 0xe8a98a, irisPaint: ["#12352c", "#2f8f6f", "#8fe0b0"], browPaint: "#6a3516" } : { pj: 0xfbe3b0 });
+        ch.group.position.set(x, y - 0.8, 0); ch.group.rotation.y = i === 19 ? 0.6 : 0.0; scene.add(ch.group); ch.group.children.forEach((c) => { c.visible = c === ch.head; });
+        if (n === "furious" || n === "shout") ch.setFlush(1);
+        ch.setFace(mixFace(FACE[n], FACE[n], 0));
+        const d = document.createElement("div"); d.className = "lab"; d.textContent = (i === 19 ? "neutral 3/4" : i === 14 ? "hurt (2nd person)" : n); d.style.left = (c * 440) + "px"; d.style.top = (r * 368 + 318) + "px"; labs.appendChild(d); });
+      const render = () => renderer.render(scene, camera);
+      window.addEventListener("hf-seek", render); render();
+    </script>
+  </body>
+</html>

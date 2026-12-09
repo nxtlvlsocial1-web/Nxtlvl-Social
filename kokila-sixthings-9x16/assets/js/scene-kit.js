@@ -5,6 +5,7 @@
 //   AC = the chosen blend: C world (faceted room and props) + A characters (glossy skin, smooth face rig)
 // Everything here is deterministic: no clocks, seeded randomness only.
 import * as THREE from "../vendor/three/three.module.min.js";
+import { makeFace, legacyToV2 } from "./face2d.js";
 export { THREE };
 export const RED = 0xe3202b;
 
@@ -115,39 +116,47 @@ export function makeKit(style) {
     [[-0.5, 0.2], [0, 0.26], [0.5, 0.2], [0.26, 0.3], [-0.26, 0.3]].forEach(([yaw, len], i) => {
       const tuft = toon || LP ? add(head, cg.cone(R * 0.24, R * (0.55 + len)), hairM) : add(head, cg.sphere(R * 0.3), hairM);
       onFace(tuft, R, yaw, 1.02 - (i > 2 ? 0.16 : 0), 0.96); if (toon || LP) tuft.rotation.x += Math.PI * 0.55; else tuft.scale.set(1, 0.55, 0.8); });
-    // face
-    const E = o.eye ?? (toon ? 0.33 : F ? 0.28 : 0.27), irisCol = o.iris ?? (toon ? 0x7a3cff : 0x6b3f22);
-    const eyes = [-1, 1].map((s) => {
-      const g = onFace(new THREE.Group(), R, s * (toon ? 0.43 : 0.4), 0.1, toon ? 0.83 : 0.86); head.add(g);
-      const re = R * E;
-      add(g, cg.sphere(re), white, 0, 0, 0, { outline: false, shadow: false });
-      const iris = add(g, cg.cap(re * 1.015, toon ? 0.8 : 0.68).rotateX(Math.PI / 2), F ? cmat(irisCol, { rough: 0.2, coat: 1 }) : basic(irisCol), 0, 0, 0, { outline: false, shadow: false });
-      const pupil = add(g, cg.cap(re * 1.03, toon ? 0.42 : 0.36).rotateX(Math.PI / 2), dark, 0, 0, 0, { outline: false, shadow: false });
-      add(g, new THREE.SphereGeometry(re * 0.15, 10, 8), basic(0xffffff), re * 0.3, re * 0.34, re * 0.92, { outline: false, shadow: false });
-      if (toon) add(g, new THREE.SphereGeometry(re * 0.08, 10, 8), basic(0xffffff), -re * 0.26, -re * 0.24, re * 0.97, { outline: false, shadow: false });
-      const lid = new THREE.Group(); g.add(lid);
-      add(lid, cg.cap(re * 1.1, Math.PI / 2), skin, 0, 0, 0, { outline: false, shadow: false });
-      add(lid, cg.torus(re * 1.1, re * (toon ? 0.11 : 0.065)).rotateX(Math.PI / 2), dark, 0, 0, 0, { outline: false, shadow: false });
-      return { g, lid, iris, pupil };
-    });
-    const brows = [-1, 1].map((s) => { const p = onFace(new THREE.Group(), R, s * 0.4, 0.6, 1.03); head.add(p);
-      const b = add(p, LP ? new THREE.BoxGeometry(R * 0.4, R * 0.085, R * 0.06) : cg.capsule(R * 0.04, R * 0.32).rotateZ(Math.PI / 2), toon || LP ? dark : hairM, 0, 0, 0, { outline: false, shadow: false }); return { p, b, s }; });
-    add(head, cg.sphere(R * (toon ? 0.055 : 0.1)), F ? skinMat(0xe89e78) : skin, 0, 0, 0, { outline: false }).position.copy(onFace(new THREE.Object3D(), R, 0, -0.14, 1.0).position);
-    if (!LP) [-1, 1].forEach((s) => { const c = add(head, cg.disc(R * 0.14), basic(0xff7a8a, { transparent: true, opacity: toon ? 0.55 : 0.32, depthWrite: false }), 0, 0, 0, { outline: false, shadow: false }); onFace(c, R, s * 0.72, -0.28, 1.012); });
-    const mouth = onFace(new THREE.Group(), R, 0, -0.52, 0.975); head.add(mouth);
-    const mO = add(mouth, new THREE.SphereGeometry(R * 0.14, cseg(24, 8), cseg(16, 5)).scale(1, 1, 0.3), basic(0x4a1220), 0, 0, 0, { outline: false, shadow: false });
-    const teeth = add(mouth, new THREE.BoxGeometry(R * 0.2, R * 0.07, R * 0.03), basic(0xffffff), 0, R * 0.045, R * 0.035, { outline: false, shadow: false });
-    const mLine = add(mouth, cg.torus(R * 0.2, R * 0.04, Math.PI).rotateZ(Math.PI), dark, 0, R * 0.08, 0, { outline: false, shadow: false });
-    const OPEN = -0.72, CLOSED = 1.12;
-    // e: { eyeL, eyeR (0 open .. 1 closed), squeeze, wide, pupil, brow (-1 knit .. +1 raised), open, w, smile (-1..1), smirk, teeth }
-    function setFace(e) {
-      const wide = e.wide ?? 0, pu = e.pupil ?? 1, sq = e.squeeze ?? 0;
-      [e.eyeL, e.eyeR].forEach((c, i) => { eyes[i].lid.rotation.x = OPEN - 0.3 * wide + (CLOSED - OPEN + 0.3 * wide) * c;
-        eyes[i].g.scale.set((1 + 0.08 * sq) * (1 + 0.14 * wide), (1 - 0.32 * sq) * (1 + 0.14 * wide), 1); eyes[i].iris.scale.set(pu, pu, 1); eyes[i].pupil.scale.set(pu, pu, 1); });
-      brows.forEach(({ p, b, s }) => { b.rotation.z = -e.brow * s * (e.brow < 0 ? 0.5 : 0.18); b.position.y = R * (e.brow < 0 ? 0.09 * e.brow : 0.07 * e.brow); b.position.x = e.brow < 0 ? s * R * 0.05 * e.brow : 0; });
-      mO.visible = e.open > 0.06; mO.scale.set(e.w, Math.max(0.05, e.open), 1);
-      teeth.visible = mO.visible && (e.teeth ?? 0) > 0.5; teeth.scale.set(e.w, 1, 1); teeth.position.y = R * 0.14 * e.open - R * 0.035;
-      mLine.visible = e.open < 0.2; const sm = Math.abs(e.smile) < 0.1 ? 0.1 : e.smile; mLine.scale.set(1, sm, 1); mLine.position.y = R * 0.08 * sm; mLine.rotation.z = (e.smirk ?? 0) * 0.28; mLine.position.x = (e.smirk ?? 0) * R * 0.05;
+    // face: AC/A characters use the hand-drawn canvas face (face2d.js); pass { face3d: true } for the old 3D rig
+    let setFace, face2d = null;
+    if (F && !o.face3d) {
+      face2d = makeFace(R, { iris: o.irisPaint, brow: o.browPaint }); head.add(face2d.mesh);
+      add(head, cg.sphere(R * 0.075), skin, 0, -R * 0.17, R * 0.975, { outline: false, shadow: false });
+      setFace = (e) => face2d.draw(e.v2 ? e : legacyToV2(e)); // { v2: true, ...face2d params } or the old 3D-rig params
+    } else {
+      // face
+      const E = o.eye ?? (toon ? 0.33 : F ? 0.28 : 0.27), irisCol = o.iris ?? (toon ? 0x7a3cff : 0x6b3f22);
+      const eyes = [-1, 1].map((s) => {
+        const g = onFace(new THREE.Group(), R, s * (toon ? 0.43 : 0.4), 0.1, toon ? 0.83 : 0.86); head.add(g);
+        const re = R * E;
+        add(g, cg.sphere(re), white, 0, 0, 0, { outline: false, shadow: false });
+        const iris = add(g, cg.cap(re * 1.015, toon ? 0.8 : 0.68).rotateX(Math.PI / 2), F ? cmat(irisCol, { rough: 0.2, coat: 1 }) : basic(irisCol), 0, 0, 0, { outline: false, shadow: false });
+        const pupil = add(g, cg.cap(re * 1.03, toon ? 0.42 : 0.36).rotateX(Math.PI / 2), dark, 0, 0, 0, { outline: false, shadow: false });
+        add(g, new THREE.SphereGeometry(re * 0.15, 10, 8), basic(0xffffff), re * 0.3, re * 0.34, re * 0.92, { outline: false, shadow: false });
+        if (toon) add(g, new THREE.SphereGeometry(re * 0.08, 10, 8), basic(0xffffff), -re * 0.26, -re * 0.24, re * 0.97, { outline: false, shadow: false });
+        const lid = new THREE.Group(); g.add(lid);
+        add(lid, cg.cap(re * 1.1, Math.PI / 2), skin, 0, 0, 0, { outline: false, shadow: false });
+        add(lid, cg.torus(re * 1.1, re * (toon ? 0.11 : 0.065)).rotateX(Math.PI / 2), dark, 0, 0, 0, { outline: false, shadow: false });
+        return { g, lid, iris, pupil };
+      });
+      const brows = [-1, 1].map((s) => { const p = onFace(new THREE.Group(), R, s * 0.4, 0.6, 1.03); head.add(p);
+        const b = add(p, LP ? new THREE.BoxGeometry(R * 0.4, R * 0.085, R * 0.06) : cg.capsule(R * 0.04, R * 0.32).rotateZ(Math.PI / 2), toon || LP ? dark : hairM, 0, 0, 0, { outline: false, shadow: false }); return { p, b, s }; });
+      add(head, cg.sphere(R * (toon ? 0.055 : 0.1)), F ? skinMat(0xe89e78) : skin, 0, 0, 0, { outline: false }).position.copy(onFace(new THREE.Object3D(), R, 0, -0.14, 1.0).position);
+      if (!LP) [-1, 1].forEach((s) => { const c = add(head, cg.disc(R * 0.14), basic(0xff7a8a, { transparent: true, opacity: toon ? 0.55 : 0.32, depthWrite: false }), 0, 0, 0, { outline: false, shadow: false }); onFace(c, R, s * 0.72, -0.28, 1.012); });
+      const mouth = onFace(new THREE.Group(), R, 0, -0.52, 0.975); head.add(mouth);
+      const mO = add(mouth, new THREE.SphereGeometry(R * 0.14, cseg(24, 8), cseg(16, 5)).scale(1, 1, 0.3), basic(0x4a1220), 0, 0, 0, { outline: false, shadow: false });
+      const teeth = add(mouth, new THREE.BoxGeometry(R * 0.2, R * 0.07, R * 0.03), basic(0xffffff), 0, R * 0.045, R * 0.035, { outline: false, shadow: false });
+      const mLine = add(mouth, cg.torus(R * 0.2, R * 0.04, Math.PI).rotateZ(Math.PI), dark, 0, R * 0.08, 0, { outline: false, shadow: false });
+      const OPEN = -0.72, CLOSED = 1.12;
+      // e: { eyeL, eyeR (0 open .. 1 closed), squeeze, wide, pupil, brow (-1 knit .. +1 raised), open, w, smile (-1..1), smirk, teeth }
+      setFace = function (e) {
+        const wide = e.wide ?? 0, pu = e.pupil ?? 1, sq = e.squeeze ?? 0;
+        [e.eyeL, e.eyeR].forEach((c, i) => { eyes[i].lid.rotation.x = OPEN - 0.3 * wide + (CLOSED - OPEN + 0.3 * wide) * c;
+          eyes[i].g.scale.set((1 + 0.08 * sq) * (1 + 0.14 * wide), (1 - 0.32 * sq) * (1 + 0.14 * wide), 1); eyes[i].iris.scale.set(pu, pu, 1); eyes[i].pupil.scale.set(pu, pu, 1); });
+        brows.forEach(({ p, b, s }) => { b.rotation.z = -e.brow * s * (e.brow < 0 ? 0.5 : 0.18); b.position.y = R * (e.brow < 0 ? 0.09 * e.brow : 0.07 * e.brow); b.position.x = e.brow < 0 ? s * R * 0.05 * e.brow : 0; });
+        mO.visible = e.open > 0.06; mO.scale.set(e.w, Math.max(0.05, e.open), 1);
+        teeth.visible = mO.visible && (e.teeth ?? 0) > 0.5; teeth.scale.set(e.w, 1, 1); teeth.position.y = R * 0.14 * e.open - R * 0.035;
+        mLine.visible = e.open < 0.2; const sm = Math.abs(e.smile) < 0.1 ? 0.1 : e.smile; mLine.scale.set(1, sm, 1); mLine.position.y = R * 0.08 * sm; mLine.rotation.z = (e.smirk ?? 0) * 0.28; mLine.position.x = (e.smirk ?? 0) * R * 0.05;
+      };
     }
     const armL = makeArm(pj, skin), armR = makeArm(pj, skin);
     armL.pivot.position.set(-0.27, 0.3, 0); armR.pivot.position.set(0.27, 0.3, 0);
@@ -161,7 +170,7 @@ export function makeKit(style) {
     const UPV = new THREE.Vector3(0, 1, 0), tmp = new THREE.Vector3();
     const aim = (limb, x, y, z) => limb.pivot.quaternion.setFromUnitVectors(UPV, tmp.set(x, y, z).normalize()); // point an arm along a direction (parent space)
     setFace({ eyeL: 0, eyeR: 0, squeeze: 0, brow: 0, open: 0, w: 1, smile: 0.6, smirk: 0, teeth: 0 });
-    return { group, head, armL, armR, legL: legs[0], legR: legs[1], setFace, setFlush, aim, R, skin };
+    return { group, head, armL, armR, legL: legs[0], legR: legs[1], setFace, setFlush, aim, R, skin, face2d };
   }
   return { style, film, toon, low, ac, seg, mat, cmat, basic, skinMat, tex, geo, cg, add, onFace, makeArm, makeCharacter };
 }
