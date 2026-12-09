@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Kokila six enemies - Nidra 3D test A (film)</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Mont"; font-weight: 900; font-style: italic; src: url("assets/fonts/montserrat-latin-900-italic.woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url("assets/fonts/fredoka-latin-600-normal.woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/inter-latin-800-normal.woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+/* ---------- top 55%: 3D scene ---------- */
+#top { position: absolute; left: 0; top: 0; width: 1080px; height: 1056px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 38%, #5a3a63 0%, #3a2444 38%, #1d1424 78%, #120d17 100%); }
+#scene3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1056px; display: block; }
+#vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(95% 85% at 50% 50%, rgba(0,0,0,0) 55%, rgba(8,4,12,.55) 100%); }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.zz { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; opacity: 0;
+  font: italic 900 64px/80px "Mont"; text-align: center; color: #fff; text-shadow: 0 4px 0 rgba(40,20,50,.55), 0 8px 22px rgba(0,0,0,.45); }
+.olab { position: absolute; left: 0; top: 0; width: 520px; height: 80px; margin: -40px 0 0 -260px; opacity: 0; text-align: center; }
+.olab span { display: inline-block; font: italic 900 50px/1 "Mont"; color: #fff; letter-spacing: .01em; padding-bottom: 12px;
+  border-bottom: 9px solid #e3202b; text-shadow: 0 3px 0 rgba(30,12,36,.7), 0 8px 24px rgba(0,0,0,.6); }
+/* ---------- enemy card (same as the main edit) ---------- */
+.ecard { position: absolute; left: 0; right: 0; top: 120px; text-align: center; z-index: 9; opacity: 0; perspective: 1400px; }
+.card3d { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; padding: 26px 46px 26px 30px;
+  box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 0 6px rgba(255,255,255,.25); transform-style: preserve-3d; text-align: left; }
+.cnum { width: 150px; height: 150px; border-radius: 26px; background: #e3202b; color: #fff; display: grid; place-items: center;
+  font: italic 900 88px/1 "Mont"; box-shadow: inset 0 -10px 0 rgba(0,0,0,.18); }
+.csk { font: italic 900 74px/1 "Mont"; color: #111; letter-spacing: -.01em; }
+.cen { font: 800 40px/1.2 "Inter"; color: #e3202b; margin-top: 10px; }
+.dots { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
+.dots i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+/* ---------- bottom 45%: her face ---------- */
+#bot { position: absolute; left: 0; top: 1056px; width: 1080px; height: 864px; overflow: hidden; background: #111; }
+#botin { position: absolute; inset: 0; transform-origin: 50% 38%; }
+#bot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#seamline { position: absolute; left: 0; top: 1054px; width: 1080px; height: 4px; background: #fff; z-index: 6; }
+.cap { position: absolute; left: 0; top: 1590px; width: 1080px; text-align: center; opacity: 0; z-index: 10; }
+.cap span { display: inline-block; background: #fff; color: #000; font: 600 46px/1 "Fredoka"; padding: 10px 20px 12px; border-radius: 12px; }
+.dof { position: absolute; left: 0; width: 1080px; pointer-events: none; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+#dofT { top: 0; height: 190px; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+#dofB { bottom: 0; height: 150px; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+#grade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(60,90,200,.10), rgba(255,150,80,.10)); mix-blend-mode: soft-light; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="nidra-test-a" data-start="0" data-duration="8" data-fps="30" data-width="1080" data-height="1920">
+      <div id="top">
+        <canvas id="scene3d" width="1080" height="1056"></canvas>
+        <div id="vig"></div><div class="dof" id="dofT"></div><div class="dof" id="dofB"></div><div id="grade"></div>
+        <div id="labels" data-layout-allow-overlap data-layout-allow-overflow>
+          <div class="zz" id="z0">Z</div><div class="zz" id="z1">z</div><div class="zz" id="z2">z</div>
+          <div class="olab" id="ol0"><span>TIME</span></div>
+          <div class="olab" id="ol1"><span>DISCIPLINE</span></div>
+          <div class="olab" id="ol2"><span>OPPORTUNITIES</span></div>
+        </div>
+      </div>
+      <div id="bot"><div id="botin"><video id="vface" class="clip" src="assets/video/face_split55.mp4" data-start="0" data-duration="8" data-media-start="11.5" data-track-index="1" muted playsinline></video></div></div>
+      <div id="seamline"></div>
+      <div class="ecard" id="ec1"><div class="card3d"><div class="cnum">01</div><div class="cbody"><div class="csk">Nidra</div><div class="cen">Excessive sleep</div></div></div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cap" id="cp1"><span>First, Nidra</span></div>
+      <div class="cap" id="cp2"><span>or excessive sleep.</span></div>
+      <div class="cap" id="cp3"><span>It destroys</span></div>
+      <div class="cap" id="cp4"><span>your life</span></div>
+      <div class="cap" id="cp5"><span>by stealing</span></div>
+      <div class="cap" id="cp6"><span>your time,</span></div>
+      <div class="cap" id="cp7"><span>discipline</span></div>
+      <div class="cap" id="cp8"><span>and opportunities.</span></div>
+      <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-duration="8" data-media-start="11.5" data-track-index="10" data-volume="1"></audio>
+    </div>
+
+    <!-- 1. The one registered HyperFrames timeline: DOM layers (card, captions, face push) AND the 3D scene state S.
+            Local time = tight clock - 11.5. No two tweens of the same S property overlap (any seek order gives the same frame). -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#ec1", ".cap"], { opacity: 0 });
+      tl.fromTo("#botin", { scale: 1.0 }, { scale: 1.06, duration: 8, ease: "none" }, 0);
+      tl.set("#ec1", { opacity: 1 }, 0.44);
+      tl.set("#ec1", { opacity: 0 }, 2.84);
+      tl.fromTo("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .75, ease: "back.out(1.4)", immediateRender: false }, 0.44);
+      tl.fromTo("#ec1 .cnum", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: .45, ease: "back.out(3)", immediateRender: false }, 0.69);
+      tl.fromTo("#ec1 .csk", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false }, 1.09);
+      tl.fromTo("#ec1 .cen", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: "expo.out", immediateRender: false }, 1.69);
+      tl.fromTo("#ec1 .dots i", { scale: 0 }, { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false }, 0.74);
+      tl.fromTo("#ec1 .dots i.on", { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#e3202b", scale: 1.25, duration: .2, immediateRender: false }, 1.06);
+      tl.to("#ec1 .card3d", { rotationY: 6, rotationX: -3, duration: 1.2, ease: "sine.inOut" }, 1.24);
+      tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, 2.5);
+      tl.to("#ec1 .card3d", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, 2.5);
+      const caps = [["#cp1", 0.52, 1.52], ["#cp2", 1.52, 2.90], ["#cp3", 2.96, 3.50], ["#cp4", 3.50, 4.06],
+                    ["#cp5", 4.06, 4.70], ["#cp6", 4.70, 5.46], ["#cp7", 5.46, 5.98], ["#cp8", 5.98, 7.05]];
+      caps.forEach(([id, a, b]) => { tl.set(id, { opacity: 1 }, a); tl.set(id, { opacity: 0 }, b); });
+
+      /* ---------- 3D scene state: camera, props, and the character's face ---------- */
+      const D = Math.PI / 180;
+      const S = { az: 34 * D, el: 27 * D, dist: 12.2, tx: 0, ty: 1.55, tz: -0.5, ring: 0, arm: 0, slam: 0, squash: 1, tilt: 0, hand: 0, day: 0, zz: 0, impact: 0, inv: 0,
+                  eyeL: 1, eyeR: 1, squeeze: 0, brow: 0, mOpen: 0.5, mW: 0.6, smile: 0, smirk: 0, teeth: 0, snore: 1, sink: 0 };
+      // beat 1: push in on the bedroom
+      tl.to(S, { dist: 8.6, az: 28 * D, duration: 1.5, ease: "power2.out" }, 0);
+      tl.to(S, { zz: 1, duration: 0.2 }, 1.2);
+      // beat 3: close on the face + clock. Alarm rings: squeeze, knit brows, grimace; one eye peeks
+      tl.to(S, { dist: 4.7, az: 22 * D, el: 17 * D, tx: 0.6, ty: 1.42, tz: -1.15, duration: 0.55, ease: "power3.inOut" }, 1.5);
+      tl.to(S, { ring: 1, duration: 0.06, ease: "none" }, 1.74);
+      tl.to(S, { squeeze: 1, brow: -1, mOpen: 0.55, mW: 1.55, snore: 0, duration: 0.12, ease: "power2.out" }, 1.74);
+      tl.set(S, { teeth: 1 }, 1.76);
+      tl.to(S, { eyeR: 0.42, squeeze: 0.35, duration: 0.14, ease: "power2.out" }, 1.96);
+      tl.to(S, { arm: 1, duration: 0.26, ease: "back.out(1.6)" }, 2.0);
+      tl.to(S, { slam: 1, duration: 0.13, ease: "power3.in" }, 2.29);
+      // slam: clock squashes, ringing stops, satisfied smirk, eyes shut, head sinks back into the pillow
+      tl.set(S, { ring: 0, impact: 1, inv: 1, teeth: 0 }, 2.42);
+      tl.set(S, { inv: 0 }, 2.49);
+      tl.to(S, { impact: 0, duration: 0.4, ease: "power2.out" }, 2.43);
+      tl.to(S, { squash: 0.68, tilt: 0.12, duration: 0.05, ease: "power1.out" }, 2.42);
+      tl.to(S, { squash: 1, tilt: 0, duration: 0.55, ease: "elastic.out(1.1, 0.35)" }, 2.47);
+      tl.to(S, { dist: 4.45, duration: 0.42, ease: "power1.out" }, 2.42);
+      tl.to(S, { eyeR: 1, squeeze: 0, brow: 0.6, mOpen: 0, mW: 0.6, smile: 1, smirk: 1, duration: 0.16, ease: "power2.out" }, 2.44);
+      tl.to(S, { sink: 1, duration: 0.4, ease: "power2.out" }, 2.5);
+      tl.to(S, { arm: 0, duration: 0.3, ease: "power2.inOut" }, 2.78);
+      // beat 4: orbit, clock hands race, night -> day -> night; back to soft snoring
+      tl.to(S, { dist: 8.0, el: 25 * D, tx: 0.2, ty: 1.0, tz: -0.65, duration: 0.5, ease: "power2.inOut" }, 2.86);
+      tl.to(S, { az: -16 * D, duration: 1.3, ease: "power2.inOut" }, 2.9);
+      tl.to(S, { hand: 16, duration: 1.3, ease: "power2.inOut" }, 2.94);
+      tl.to(S, { day: 1, duration: 0.5, ease: "sine.inOut" }, 3.02);
+      tl.to(S, { day: 0, duration: 0.55, ease: "sine.inOut" }, 3.56);
+      tl.to(S, { smirk: 0, smile: 0.15, mOpen: 0.5, brow: 0, snore: 1, duration: 0.4, ease: "sine.inOut" }, 3.2);
+      // beat 5: orbs leave; the sleeper wears a faint content smile
+      tl.to(S, { dist: 5.9, el: 19 * D, tx: 0.42, ty: 1.76, tz: -0.6, duration: 0.7, ease: "power2.inOut" }, 4.2);
+      tl.to(S, { az: 9 * D, duration: 2.75, ease: "sine.inOut" }, 4.2);
+      tl.to(S, { mOpen: 0, smile: 0.8, brow: 0.3, snore: 0, duration: 0.4, ease: "sine.inOut" }, 4.55);
+      tl.to(S, { zz: 0, duration: 0.3 }, 4.75);
+      // beat 6: settle / pull back
+      tl.to(S, { dist: 7.0, ty: 1.62, duration: 0.9, ease: "power2.inOut" }, 6.95);
+      tl.to(S, { zz: 1, duration: 0.3 }, 7.55);
+      tl.set({}, {}, 8.0);
+      tl.time(8, true); tl.time(0, true); // initialise every tween in order once
+      window.__nidra = { tl, S };
+      window.__timelines["nidra-test-a"] = tl;
+    </script>
+
+    <!-- 2. The 3D scene (shared code): assets/js/nidra-scene.js + assets/js/scene-kit.js. Look "A": A film / B toon / C low-poly. -->
+    <script type="module">
+      import { startNidra } from "./assets/js/nidra-scene.js";
+      startNidra("A");
+    </script>
+  </body>
+</html>
