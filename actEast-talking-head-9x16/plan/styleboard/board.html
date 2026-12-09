@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ActEast style board</title>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(fonts/BarlowCondensed-ExtraBold.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/BarlowCondensed-SemiBold.ttf)}
+@font-face{font-family:"Inter Tight";font-weight:100 900;src:url(fonts/InterTight-wght.ttf)}
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;src:url(fonts/HankenGrotesk-wght.ttf)}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(fonts/JetBrainsMono-Regular.ttf)}
+@font-face{font-family:"JetBrains Mono";font-weight:700;src:url(fonts/JetBrainsMono-Bold.ttf)}
+@font-face{font-family:"Instrument Serif";font-style:normal;src:url(fonts/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/InstrumentSerif-Italic.ttf)}
+@font-face{font-family:"Clash Display";font-weight:700;src:url(fonts/ClashDisplay-700.woff2)}
+@font-face{font-family:"Outfit";font-weight:900;src:url(fonts/Outfit-900.woff2)}
+@font-face{font-family:"Outfit";font-weight:600;src:url(fonts/Outfit-600.woff2)}
+:root{--saffron:#FFA23A;--teal:#39D0C0;--red:#F0484B;--ink:#07101D;--cream:#F1E6D0;--yellow:#FFD60A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0B0F16;width:1160px;font-family:"Inter Tight",sans-serif;color:#fff}
+.head{height:120px;padding:26px 40px 0}
+.head b{font:800 40px "Inter Tight";letter-spacing:-.01em}
+.head span{display:block;margin-top:8px;font:500 21px "Inter Tight";color:#9FB0C6}
+.row{display:flex;gap:40px;padding:0 20px 30px}
+.ph{width:540px;height:960px;position:relative;overflow:hidden;border-radius:26px;background:#000}
+.f{width:1080px;height:1920px;position:absolute;left:0;top:0;transform:scale(.5);transform-origin:0 0;overflow:hidden}
+.sp{position:absolute;inset:0;background:url(speaker.jpg) center/cover;transform:scale(1.12);transform-origin:50% 22%;filter:contrast(1.07) saturate(1.08) brightness(.98)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,16,.38) 0,rgba(4,8,16,0) 16%,rgba(4,8,16,0) 48%,rgba(4,8,16,.62) 72%,rgba(4,8,16,.80) 100%)}
+.gl{position:absolute;inset:0;background:url(globe.jpg) center/cover}
+.gshade{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 46%,rgba(4,8,16,.10) 0,rgba(4,8,16,.62) 100%),linear-gradient(180deg,rgba(4,8,16,.70) 0,rgba(4,8,16,.12) 24%,rgba(4,8,16,.12) 56%,rgba(4,8,16,.72) 100%)}
+svg{position:absolute;inset:0}
+.cap{position:absolute;left:90px;right:90px;top:1190px;text-align:center}
+.kick,.hd,.lab,.sea,.chip{position:absolute}
+.lab i,.sea i{font-style:normal}
+
+/* A: briefing room */
+.A .cap{left:60px;right:60px;font:800 64px/1.16 "Inter Tight";letter-spacing:-.015em;text-shadow:0 4px 22px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.9)}
+.A .cap em{font-style:normal;color:var(--saffron)}
+.A .kick{left:80px;top:236px;font:700 27px "JetBrains Mono";letter-spacing:.14em;color:var(--saffron)}
+.A .kick:before{content:"";display:inline-block;width:46px;height:4px;background:var(--saffron);vertical-align:middle;margin-right:18px}
+.A .hd{left:76px;top:278px;font:800 164px/.9 "Barlow Condensed";letter-spacing:-.005em;text-transform:uppercase}
+.A .lab{font:700 25px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;padding-left:22px}
+.A .lab:before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;background:currentColor}
+.A .sea{font:400 22px "JetBrains Mono";letter-spacing:.26em;text-transform:uppercase;color:#8FB4DA}
+.A .chip{left:80px;top:1500px;font:700 25px "JetBrains Mono";letter-spacing:.1em;border:2px solid rgba(255,255,255,.75);padding:14px 20px;background:rgba(7,16,29,.55)}
+.A .chip b{color:var(--teal)}
+
+/* B: documentary */
+.B .cap{font:700 58px/1.34 "Hanken Grotesk";letter-spacing:-.01em}
+.B .cap span{background:rgba(6,10,18,.74);padding:6px 20px 10px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.B .cap em{font-style:normal;box-shadow:inset 0 -14px 0 rgba(255,162,58,.85)}
+.B .kick{left:84px;top:240px;font:600 25px "Hanken Grotesk";letter-spacing:.24em;text-transform:uppercase;color:var(--cream)}
+.B .hd{left:80px;top:282px;font:400 150px/.94 "Instrument Serif";letter-spacing:-.02em;color:#FBF7EE}
+.B .hd i{color:var(--saffron)}
+.B .lab{font:600 24px "Hanken Grotesk";letter-spacing:.2em;text-transform:uppercase}
+.B .sea{font:italic 400 40px "Instrument Serif";color:#A9C6E6;letter-spacing:.02em}
+.B .chip{left:84px;top:1492px;font:700 27px "Hanken Grotesk";letter-spacing:.04em;background:var(--cream);color:#1B1A17;padding:14px 22px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+/* C: loud creator */
+.C .cap{font:900 104px/1.02 "Outfit";text-transform:uppercase;letter-spacing:-.01em;transform:rotate(-2deg);-webkit-text-stroke:10px #0A0A0A;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.55)}
+.C .cap em{font-style:normal;color:var(--yellow)}
+.C .kick{left:80px;top:232px;font:600 27px "Outfit";letter-spacing:.06em;background:var(--red);padding:8px 18px;border-radius:999px}
+.C .hd{left:76px;top:300px;font:700 128px/.94 "Clash Display";text-transform:uppercase;letter-spacing:-.01em}
+.C .hd i{font-style:normal;color:var(--yellow)}
+.C .lab{font:600 25px "Outfit";background:#fff;color:#0B1220;padding:6px 16px;border-radius:999px}
+.C .sea{font:600 24px "Outfit";color:#BFD8F5;letter-spacing:.12em;text-transform:uppercase}
+.C .chip{left:80px;top:1492px;font:900 30px "Outfit";text-transform:uppercase;background:var(--yellow);color:#0A0A0A;padding:12px 22px;border-radius:14px;transform:rotate(-2deg)}
+</style>
+</head>
+<body>
+<div class="head"><b id="t"></b><span id="s"></span></div>
+<div class="row" id="row">
+  <div class="ph"><div class="f">
+    <div class="sp"></div><div class="shade"></div>
+    <div class="kick" id="k1"></div>
+    <div class="cap" id="c1"></div>
+  </div></div>
+  <div class="ph"><div class="f">
+    <div class="gl"></div><div class="gshade"></div>
+    <svg viewBox="0 0 1080 1920" id="svg"></svg>
+    <div class="kick" id="k2"></div>
+    <div class="hd" id="h2"></div>
+    <div id="labs"></div>
+    <div class="chip" id="chip"></div>
+    <div class="cap" id="c2"></div>
+  </div></div>
+</div>
+<script src="globe.js"></script>
+<script>
+const O = new URLSearchParams(location.search).get("o") || "A";
+const D = {
+  A: {t: "A · Briefing room", s: "Headings: Barlow Condensed ExtraBold  ·  Captions: Inter Tight ExtraBold  ·  Labels: JetBrains Mono",
+      k1: "02 / KYUN?", c1: "Ab aisa <em>kyun</em> hai,<br>yeh samajhna zaroori hai.",
+      k2: "01 / ASEAN SUMMIT", h2: "India →<br>Philippines", chip: "JOINT STATEMENT · <b>DISASTER MANAGEMENT</b>",
+      c2: "ASEAN Summit ke liye PM Modi<br><em>Philippines</em> gaye hue the."},
+  B: {t: "B · Documentary", s: "Headings: Instrument Serif  ·  Captions: Hanken Grotesk Bold  ·  Labels: Hanken Grotesk, seas in serif italic",
+      k1: "Part two", c1: "<span>Ab aisa <em>kyun</em> hai,</span><br><span>yeh samajhna zaroori hai.</span>",
+      k2: "ASEAN Summit", h2: "India se<br><i>Philippines</i>", chip: "Joint statement: disaster management",
+      c2: "<span>PM Modi ASEAN Summit ke liye</span><br><span><em>Philippines</em> gaye hue the.</span>"},
+  C: {t: "C · Loud creator", s: "Headings: Clash Display Bold  ·  Captions: Outfit Black, 2 to 3 words at a time  ·  Labels: Outfit SemiBold",
+      k1: "Kyun?", c1: "Aisa <em>kyun</em><br>hai?",
+      k2: "ASEAN Summit", h2: "India →<br><i>Philippines</i>", chip: "Disaster management",
+      c2: "<em>Philippines</em><br>gaye the"},
+}[O];
+document.getElementById("row").className = "row " + O;
+for (const k of ["t", "s", "k1", "c1", "k2", "h2", "chip", "c2"]) document.getElementById(k).innerHTML = D[k];
+const G = window.GLOBE, P = G.pos, svg = document.getElementById("svg");
+const arc = G.arc.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
+const col = O === "C" ? "#FFD60A" : "#FFA23A";
+svg.innerHTML = `
+  <defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <path d="${arc}" fill="none" stroke="${col}" stroke-width="12" opacity=".55" filter="url(#g)"/>
+  <path d="${arc}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="${P.delhi[0]}" cy="${P.delhi[1]}" r="11" fill="${col}"/><circle cx="${P.delhi[0]}" cy="${P.delhi[1]}" r="24" fill="none" stroke="${col}" stroke-width="3" opacity=".6"/>
+  <circle cx="${P.manila[0]}" cy="${P.manila[1]}" r="11" fill="#fff"/><circle cx="${P.manila[0]}" cy="${P.manila[1]}" r="26" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+  <circle cx="${P.manila[0]}" cy="${P.manila[1]}" r="44" fill="none" stroke="#fff" stroke-width="2" opacity=".3"/>`;
+const L = [["lab", "India", P.india[0] - 70, P.india[1] - 10, "#FFA23A"], ["lab", "Philippines", P.manila[0] - 118, P.manila[1] - 128, "#fff"],
+           ["sea", "Bay of<br>Bengal", P.bob[0] - 70, P.bob[1] + 20, ""],
+           ["sea", "South<br>China Sea", P.scs[0] - 70, P.scs[1] + 40, ""]];
+document.getElementById("labs").innerHTML = L.map(([c, t, x, y, k]) =>
+  `<div class="${c}" style="left:${x}px;top:${y}px;${k && O !== "C" ? "color:" + k : ""}">${t}</div>`).join("");
+</script>
+</body>
+</html>
