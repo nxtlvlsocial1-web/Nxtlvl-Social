@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>ActEast talking head 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0e1c33; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0e1c33; }
+      #anim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 0; }
+      #th { position: absolute; left: 0; top: 1240px; width: 1080px; height: 680px; overflow: hidden; }
+      #thv { position: absolute; left: 0; top: 0; width: 1080px; height: 680px; }
+      #rule { position: absolute; left: 0; top: 1237px; width: 1080px; height: 6px; background: #f5c518; transform-origin: 50% 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="174.10" data-fps="30" data-width="1080" data-height="1920">
+      <video id="anim" src="assets/video/anim.mp4" data-start="0" data-duration="174.10" data-media-start="0" data-track-index="1" muted playsinline></video>
+      <div id="th"><video id="thv" src="assets/video/th.mp4" data-start="0" data-duration="174.10" data-media-start="0" data-track-index="2" muted playsinline></video></div>
+      <div id="rule"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({paused: true});
+      tl.set("#anim", {scale: 0.64583}, 0);
+      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 51.530);
+      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 51.530);
+      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 51.530);
+      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 59.120);
+      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 59.120);
+      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 59.370);
+      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 87.300);
+      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 87.300);
+      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 87.300);
+      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 105.980);
+      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 105.980);
+      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 106.230);
+      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 111.700);
+      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 111.700);
+      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 111.700);
+      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 114.380);
+      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 114.380);
+      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 114.630);
+      tl.to("#anim", {scale: 1, duration: .5, ease: "power3.inOut"}, 152.070);
+      tl.to("#th", {y: 680, duration: .5, ease: "power3.inOut"}, 152.070);
+      tl.to("#rule", {scaleX: 0, duration: .3, ease: "power2.in"}, 152.070);
+      tl.to("#anim", {scale: 0.64583, duration: .5, ease: "power3.inOut"}, 156.820);
+      tl.to("#th", {y: 0, duration: .5, ease: "power3.inOut"}, 156.820);
+      tl.to("#rule", {scaleX: 1, duration: .4, ease: "power2.out"}, 157.070);
+      tl.set({}, {}, 174.10);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

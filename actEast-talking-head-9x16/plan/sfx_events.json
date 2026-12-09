@@ -1,0 +1,242 @@
+[
+{
+"kind": "boom",
+"t": 0.0
+},
+{
+"kind": "line",
+"t": 3.733
+},
+{
+"kind": "swish",
+"t": 4.97
+},
+{
+"kind": "tick",
+"t": 7.333
+},
+{
+"kind": "swish",
+"t": 13.4
+},
+{
+"kind": "tick",
+"t": 15.2
+},
+{
+"kind": "swish",
+"t": 16.13
+},
+{
+"kind": "line",
+"t": 16.4
+},
+{
+"kind": "tick",
+"t": 19.133
+},
+{
+"kind": "tick",
+"t": 19.6
+},
+{
+"kind": "swish",
+"t": 24.67
+},
+{
+"kind": "tick",
+"t": 25.4
+},
+{
+"kind": "boom",
+"t": 29.23
+},
+{
+"kind": "tick",
+"t": 33.0
+},
+{
+"kind": "tick",
+"t": 33.467
+},
+{
+"kind": "swish",
+"t": 39.7
+},
+{
+"kind": "swish_soft",
+"t": 43.2
+},
+{
+"kind": "tick",
+"t": 45.333
+},
+{
+"kind": "trans",
+"t": 51.53
+},
+{
+"kind": "amb_wind",
+"t": 51.83,
+"end": 59.27
+},
+{
+"kind": "amb_rain",
+"t": 51.83,
+"end": 59.27
+},
+{
+"kind": "amb_flood",
+"t": 52.3,
+"end": 59.27
+},
+{
+"kind": "trans_back",
+"t": 59.12
+},
+{
+"kind": "tick",
+"t": 59.533
+},
+{
+"kind": "swish_soft",
+"t": 61.933
+},
+{
+"kind": "boom_soft",
+"t": 69.07
+},
+{
+"kind": "swish",
+"t": 70.93
+},
+{
+"kind": "boom_soft",
+"t": 79.07
+},
+{
+"kind": "swish",
+"t": 80.93
+},
+{
+"kind": "tick",
+"t": 82.733
+},
+{
+"kind": "tick",
+"t": 83.867
+},
+{
+"kind": "trans",
+"t": 87.3
+},
+{
+"kind": "amb_rain",
+"t": 87.6,
+"end": 106.13
+},
+{
+"kind": "amb_boat",
+"t": 88.0,
+"end": 93.17
+},
+{
+"kind": "boom_soft",
+"t": 93.17
+},
+{
+"kind": "amb_boat",
+"t": 95.03,
+"end": 106.13
+},
+{
+"kind": "trans_back",
+"t": 105.98
+},
+{
+"kind": "line",
+"t": 108.133
+},
+{
+"kind": "trans",
+"t": 111.7
+},
+{
+"kind": "amb_sea",
+"t": 112.0,
+"end": 114.53
+},
+{
+"kind": "horn",
+"t": 112.4
+},
+{
+"kind": "trans_back",
+"t": 114.38
+},
+{
+"kind": "tick",
+"t": 114.533
+},
+{
+"kind": "swish_soft",
+"t": 120.333
+},
+{
+"kind": "tick",
+"t": 124.6
+},
+{
+"kind": "swish",
+"t": 129.33
+},
+{
+"kind": "tick",
+"t": 132.6
+},
+{
+"kind": "tick",
+"t": 134.267
+},
+{
+"kind": "boom",
+"t": 141.6
+},
+{
+"kind": "tick",
+"t": 144.4
+},
+{
+"kind": "tick",
+"t": 145.067
+},
+{
+"kind": "tick",
+"t": 148.6
+},
+{
+"kind": "trans",
+"t": 152.07
+},
+{
+"kind": "amb_sea",
+"t": 152.37,
+"end": 156.97
+},
+{
+"kind": "trans_back",
+"t": 156.82
+},
+{
+"kind": "tick",
+"t": 158.333
+},
+{
+"kind": "tick",
+"t": 158.333
+},
+{
+"kind": "boom_soft",
+"t": 171.6
+}
+]
