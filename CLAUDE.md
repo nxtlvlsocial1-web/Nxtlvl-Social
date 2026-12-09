@@ -71,6 +71,7 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Turn screenshots, URLs or "make it feel like this" into a DESIGN.md visual direction | `reference-design-contract` |
 | Research and profile competitors from their URLs (messaging, positioning, look) | `competitor-profiling`   |
 | Drive a browser: open pages, take screenshots, pull page content for references | `agent-browser`          |
+| Your YouMind workspace: boards, saved files, picks, search, YouMind skills | `youmind`                |
 | Old opening-hook diagnosis, only when asked by name (Chinese) | `dbs-hook` (deprecated)                 |
 
 **3D, animation code and web design:**
@@ -125,6 +126,7 @@ All skills except our own are third-party, and their versions are pinned in `ski
 - `brand-intake`, `motion-brief-writer`, `reference-to-motion`, `motion-prompt-writer`, `launch-video`, `apple-launch-film`, `vox-explainer`, `animated-chart`, `milestone-reveal`, `motion-effects`, `title-sequence-3d`, `model-showdown`, `newsletter-promo`, `loop-cover`, `reel-export`: `charlie947/motion-graphics-skills`
 - `product-film`: `Rieranthony/product-film-skill`
 - `reference-design-contract`, `agent-browser`: `nexu-io/open-design`; `competitor-profiling`: `coreyhaines31/marketingskills`
+- `youmind`: `YouMind-OpenLab/skills`
 - `threejs-*`: `CloudAI-X/threejs-skills`; `gsap-*`: `greensock/gsap-skills`; `design-dna`: `zanwei/design-dna`;
   `motion-design`: `LottieFiles/motion-design-skill`; `cast`, `paint`, `bunshin`: `AThevon/genjutsu`
 - `animate`, `review-animations` and the other Emil Kowalski skills: `emilkowalski/skills`
@@ -155,6 +157,11 @@ Our own skills (currently `nxtlvl-social-video`) are ours to edit.
   spawns subagents and spends a lot of tokens; it states the cost and asks before starting.
 - `media-use` can now search Openverse for sound effects. Openverse items carry Creative Commons licences;
   check each one allows commercial use (and credit it if required) before it goes in a client video.
+- `youmind` needs the YouMind CLI (`npm install -g @youmind-ai/cli`, not preinstalled in cloud sessions) and a
+  YouMind API key (`sk-ym-...`, from youmind.com/settings/api-keys) in `YOUMIND_API_KEY`. youmind.com is on the
+  Nxtlvl-Social environment's allowed hosts. The key is not stored anywhere: pass it per command, or save it as a
+  network secret for youmind.com (header `x-api-key`) in the environment's settings and run the CLI with a
+  placeholder key. Never commit it; local keys go in `.env`, which is gitignored.
 - Telemetry: set `HYPERFRAMES_NO_TELEMETRY=1` to turn it off.
 
 ## Repo layout

@@ -672,6 +672,12 @@
       "sourceType": "github",
       "skillPath": "skills/write-swift/SKILL.md",
       "computedHash": "f20bb9cf51dbee1900b264820a12f1d3d378dc4d23ac758e7ba9e644c49a2459"
+    },
+    "youmind": {
+      "source": "YouMind-OpenLab/skills",
+      "sourceType": "github",
+      "skillPath": "skills/youmind/SKILL.md",
+      "computedHash": "b17009918151e3ca18978f0e636d51067e452a861bb70f6b75fe8dc71eef3485"
     }
   }
 }

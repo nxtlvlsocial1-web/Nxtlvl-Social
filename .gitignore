@@ -177,3 +177,7 @@ lemon-waitlist-9x16/build/asr/hi.wav
 lemon-waitlist-9x16/renders/
 lemon-waitlist-9x16/.hyperframes/
 lemon-waitlist-9x16/.transcode-cache/
+
+# Local secrets (API keys)
+.env
+.env.*
