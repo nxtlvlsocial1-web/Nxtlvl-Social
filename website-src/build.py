@@ -286,7 +286,7 @@ def trust_strip():
     names = ', '.join(n for n, *_ in LOGOS)
     a = ''.join(logo_item(*l) for l in LOGOS); b = ''.join(logo_item(*l, hidden=True) for l in LOGOS)
     return f'''<section class="frame trust" data-sec aria-labelledby="trust-h">
-  <h2 id="trust-h" data-rise>Brands we have worked with, as an agency and as creators</h2>
+  <h2 id="trust-h" data-rise>Brands we have worked with</h2>
   <div class="cl-track" data-rise><ul class="cl" aria-label="{names}">{a}</ul><ul class="cl" aria-hidden="true">{b}</ul></div>
 </section>'''
 VERIFIED = '<svg class="ig-tick" viewBox="0 0 24 24" aria-label="Verified"><path fill="#0095F6" d="M12 1.5l2.4 1.8 3-.2 1 2.8 2.6 1.6-.6 2.9 1.4 2.6-2 2.2v3l-2.9.8-1.6 2.5-2.9-.7-2.4 1.8-2.4-1.8-2.9.7-1.6-2.5-2.9-.8v-3l-2-2.2 1.4-2.6-.6-2.9 2.6-1.6 1-2.8 3 .2z"/><path d="M8 12.2l2.7 2.7L16.2 9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -357,7 +357,7 @@ def relay_html():
     <div class="rl-src" role="group" aria-label="Channels: pick one to see what happens">{srcs}</div>
     <div class="rl-core" data-rl-core><span class="rl-halo" aria-hidden="true"></span><img src="/img/pin-nextyy.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><b>Nxtlvl Agent</b><small data-rl-say>Reads, replies, qualifies</small><span class="rl-lat">avg reply <b>0.8 s</b></span></div>
     <div class="rl-out-w"><p class="rl-h">What happens next</p><ol class="rl-out" data-rl-out aria-live="polite">{outs(RELAY[0][3])}</ol></div>
-    <div class="rl-foot"><span><b>24/7</b> replies</span><span><b>Every</b> lead logged</span><span><b>1 tap</b> human handover</span><span class="rl-count">Handled today <b data-handled>1,284</b></span></div>
+    <div class="rl-foot"><span><b>24/7</b> replies</span><span><b>Every</b> lead logged</span><span><b>1 tap</b> human handover</span><span class="rl-count">Example: handled today <b data-handled>1,284</b></span></div>
   </div>'''
 
 def home():
@@ -757,7 +757,8 @@ def about():
     <h2>What we do</h2>
     <ul><li><strong>Marketing:</strong> <a href="/ai-marketing">social media management, campaigns, paid ads, SEO and AEO</a>.</li>
       <li><strong>Automation:</strong> <a href="/ai-automation">WhatsApp and Instagram automation, lead capture, CRM and follow-ups</a>.</li>
-      <li><strong>Creativity:</strong> <a href="/creative-studio">shoots, reel and video editing, graphic design and brand identity</a>, plus <a href="/website-development">websites and landing pages</a>.</li></ul>
+      <li><strong>Creativity:</strong> <a href="/creative-studio">shoots, reel and video editing, graphic design and brand identity</a>.</li>
+      <li><strong>Technology:</strong> <a href="/website-development">websites and landing pages</a> and <a href="/software-development">custom software, dashboards and AI tools</a>, built by our own team.</li></ul>
     <h2>How we work</h2>
     <ul><li><strong>A person checks every output.</strong> AI writes the first draft, and nothing goes live without your approval.</li>
       <li><strong>Monthly subscriptions.</strong> The same team works on your business every month, so each plan builds on the last.</li>
