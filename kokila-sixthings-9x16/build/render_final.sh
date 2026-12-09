@@ -13,7 +13,7 @@ LOG=renders/final.log
 python3 build/generate.py >> $LOG 2>&1 || { echo "GEN FAILED" >> $LOG; exit 1; }
 DUR=$(python3 -c "import re;print(re.search(r'data-duration=\"([0-9.]+)\" data-fps',open('index.html').read()).group(1))")
 rm -f renders/final_master.mp4 "$OUT"
-npx --yes hyperframes@0.8.203 render --quality high --video-bitrate 9M --sdr -w 3 -o renders/final_master.mp4 >> $LOG 2>&1
+npx --yes hyperframes@0.8.203 render -c index.html --quality high --video-bitrate 9M --sdr -w 3 -o renders/final_master.mp4 >> $LOG 2>&1
 RC=$?; echo "RENDER EXIT $RC" >> $LOG
 if [ $RC -ne 0 ] || [ ! -s renders/final_master.mp4 ]; then echo "MIX skipped (render failed)" >> $LOG; exit 1; fi
 ffmpeg -v error -y -i assets/audio/voice.wav -af "highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-2:LRA=9,aresample=48000,apad=whole_dur=$DUR,atrim=0:$DUR" assets/audio/voice_clean.wav >> $LOG 2>&1
