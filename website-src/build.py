@@ -933,6 +933,15 @@ def technology():
   <div class="sec-head"><h2 id="loop-h" data-rise>The review loop</h2><p class="soft" data-rise>Speed from software, judgement from people. Nothing reaches a customer without a person seeing it first.</p></div>
   <div class="steps2 five" data-rise>{loop_html}</div>
 </section>
+<section class="sec frame" data-sec aria-labelledby="built-h"><div class="who">
+  <div class="tile" data-rise><h2 id="built-h">What we have built so far</h2><p class="soft">The platform is next, but the system behind it already runs our work every day. These are built and maintained by our own team.</p></div>
+  <div class="list">
+    <div data-rise><span><b>Agent workflow library.</b> Content, video, captions, SEO and ads run on agent workflows we keep in version control, with a brand kit, settings and a checklist for every client.</span></div>
+    <div data-rise><span><b>Video as code.</b> Reels and motion graphics are built from code templates, so each client's captions, colours and end cards are reused and render the same every time.</span></div>
+    <div data-rise><span><b>Nxtlvl Ledger.</b> Our finance system for Indian rules: GST invoices numbered by financial year, a UPI QR code on every invoice, and bank statements from any Indian bank imported and matched to invoices.</span></div>
+    <div data-rise><span><b>This website and its lead API.</b> Our own code, served at the edge: pages built for Google and AI search, and a booking form that sends every enquiry straight to the team.</span></div>
+  </div>
+</div></section>
 <section class="sec frame" data-sec aria-labelledby="scale-h"><div class="who">
   <div class="tile night" data-rise><h2 id="scale-h">Why it costs less and scales</h2><p class="soft">An agency adds a person for every few clients. We add a brief and a few hours of a strategist's week. The agents carry the volume, and the same system serves every kind of business.</p></div>
   <div class="list">
