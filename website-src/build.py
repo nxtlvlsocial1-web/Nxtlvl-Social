@@ -42,7 +42,8 @@ def legal_line():
         bits.append(COMPANY['phone'])
     return '<p class="company">' + ' · '.join(e(b) for b in bits) + '</p>'
 
-INSTAGRAM = [('Instagram · @ai.nxtlvl', 'https://www.instagram.com/ai.nxtlvl/'), ('Instagram · @nxtlvlledits', 'https://www.instagram.com/nxtlvlledits/')]
+LINKEDIN = ''  # company LinkedIn page URL; the link appears on the site once this is set
+INSTAGRAM = [('Instagram · @ai.nxtlvl', 'https://www.instagram.com/ai.nxtlvl/')] + ([('LinkedIn · LinkedIn', LINKEDIN)] if LINKEDIN else [])
 STAR = json.load(open(os.path.join(HERE, 'star.json')))
 e = html.escape
 
@@ -321,7 +322,7 @@ def work_section():
       <button class="snd" type="button" aria-pressed="false"><span class="sr">Sound</span>{icon("mega")}</button></figure>
     <div class="work-copy" data-rise><img class="wl" src="{src}" width="{lw}" height="{lh}" alt="{e(w["name"])} logo" loading="lazy">
       <p class="tag">{w["kind"]}</p><h3>{e(w["title"])}</h3><p class="soft">{e(w["text"])}</p><ul class="wchips">{chips}</ul>
-      <div class="btns"><a class="btn btn-primary" href="/creative-studio">Creative Studio {icon("arrow")}</a><a class="btn btn-light" href="https://www.instagram.com/nxtlvlledits/" rel="noopener" target="_blank">More edits on @nxtlvlledits</a></div></div>
+      <div class="btns"><a class="btn btn-primary" href="/creative-studio">Creative Studio {icon("arrow")}</a></div></div>
   </div>'''
     if not items:
         return ''
@@ -675,7 +676,7 @@ CREATIVE = dict(
           ('How fast is the turnaround?', ['It depends on the format and the monthly plan. Turnaround times are agreed in your scope, and AI-assisted drafting means first versions arrive quickly so there is time for revisions.']),
           ('Do you use AI-generated images and video?', ['We use AI for concepts, rough cuts, clean-up and variations. Designers and editors finish every piece, and we never post raw AI output or use AI to misrepresent real products.']),
           ('Can you follow our existing brand guidelines?', ['Yes. We work inside your brand guidelines, or create a brand kit if you do not have one yet.']),
-          ('Where can I see your editing work?', ['Our editing account on Instagram, <a href="https://www.instagram.com/nxtlvlledits/" rel="noopener" target="_blank">@nxtlvlledits</a>, shows recent edits. We also share relevant samples on the free call.'])])
+          ('Where can I see your editing work?', ['Recent edits are on our <a href="/#work">home page</a>, and we share samples for your industry on the free call.'])])
 
 WEBSITES = dict(
     path='/website-development', name='Website Development', need='website',
@@ -1165,7 +1166,7 @@ LLMS = f"""# Nxtlvl Social
 - Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers) and Rishabh Rana (Co-founder & CMO).
 - Technology: Lorenzo Plaza, Chief Technology Officer, leads the AI agent system, automation and software builds.
 - Recent work: iamlemon website launch reel (talking-head edit, captions, motion graphics). Brand collaborations on @ai.nxtlvl: Klap, Creedom AI, YepAPI, FavStash.
-- Contact: {EMAIL}. Instagram: @ai.nxtlvl (AI and growth), @nxtlvlledits (editing work).
+- Contact: {EMAIL}. Instagram: @ai.nxtlvl (AI and growth).{(' LinkedIn: ' + LINKEDIN + '.') if LINKEDIN else ''}
 
 ## Guides
 
