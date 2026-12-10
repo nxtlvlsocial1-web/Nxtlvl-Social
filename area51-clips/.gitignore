@@ -1,0 +1,9 @@
+# media stays out of git: source clips, renders, the cut clips, sounds (re-fetch from plan/sfx_credits.txt)
+src/
+renders/
+cache/
+assets/video/
+sfx/
+.hyperframes/
+# scratch copy used for snapshots
+/index.html

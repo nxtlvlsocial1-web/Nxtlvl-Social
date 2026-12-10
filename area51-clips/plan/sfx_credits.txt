@@ -1,0 +1,19 @@
+ufo_hum.mp3: "UFO Turbine.wav" by brunodumbra87 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/brunodumbra87/sounds/78954
+ufo_warble.mp3: "Sci-fi alien UFO warble" by AlaskaRobotics is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/AlaskaRobotics/sounds/221517
+static.mp3: "FM Radio Static" by caculo is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/caculo/sounds/347039
+radio.mp3: "Radio Static" by stondi is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/stondi/sounds/235431
+alarm.mp3: "Alarm 0" by SieuAmThanh is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/SieuAmThanh/sounds/397787
+boom.mp3: "low mid afar explosion 1.wav" by Logicogonist is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/Logicogonist/sounds/264031
+gate.mp3: "Metal gate opening.WAV" by thomasanthony321 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/thomasanthony321/sounds/682776
+shutter.mp3: "Camera Shutter Click" by Kodack is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/Kodack/sounds/271010
+gravel.mp3: "Car Gravel Pass By Slow L-R" by KikeVilaplana is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/KikeVilaplana/sounds/510827
+ping.mp3: "Radar, Sonar, Scan" by wubitog is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/wubitog/sounds/188386
+beep.mp3: "Sonar sweep beep" by SamsterBirdies is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/SamsterBirdies/sounds/371178
+glitch.mp3: "Digital Glitch 2" by Diicorp95 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. Source: https://freesound.org/people/Diicorp95/sounds/534734
+tick_a.mp3: "Click Tick.wav" by malle99 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+tick_b.mp3: "Soft UI Button Click" by Jummit is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+thud_a.mp3: "Light Thud 1" by sgrowe is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+thud_b.mp3: "Medium Thud 1" by sgrowe is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+trans_a.mp3: "Deep Whoosh #3" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+trans_b.mp3: "Woosh_Low_02.wav" by moogy73 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+wind_b.mp3: "Wind blowing" by ihitokage is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
