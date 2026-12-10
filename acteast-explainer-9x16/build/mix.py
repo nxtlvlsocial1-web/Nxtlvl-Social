@@ -82,7 +82,7 @@ def load(name):
     else:
         x = trim_silence(decode(os.path.join(LIB, name + ".mp3")))
         if name.startswith(("thunder", "thud")):
-            x = onset(x)
+            x = onset(x, 14 if name.startswith("thunder") else 24)   # the crack right on the flash, not a slow swell
     CACHE[name] = x
     return x
 
