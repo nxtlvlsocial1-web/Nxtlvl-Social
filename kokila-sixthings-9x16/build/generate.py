@@ -37,6 +37,21 @@ def js(s):
     A.append("      " + s)
 
 
+FROMTO = re.compile(r'tl\.fromTo\("([^"]+)", (\{[^{}]*\}), \{.*\}, ([0-9.]+)\);$')
+
+
+def start_states():
+    """gsap.set each target to the from-state of its first fromTo. With immediateRender: false, GSAP sends a target
+    back to its pre-tween state whenever the playhead is before the tween; without this, that state was the plain CSS
+    (fully visible), so entrances showed for a frame, popped to invisible and faded in."""
+    first = {}
+    for line in A:
+        m = FROMTO.search(line.strip())
+        if m and (m.group(1) not in first or float(m.group(3)) < first[m.group(1)][1]):
+            first[m.group(1)] = (m.group(2), float(m.group(3)))
+    return "\n".join(f'      gsap.set("{sel}", {frm});' for sel, (frm, _) in first.items())
+
+
 def nid(p):
     NID[0] += 1
     return f"{p}{NID[0]}"
@@ -99,6 +114,12 @@ def chunks(a, b, maxw=3, maxc=18):
 
 def captions():
     ch = chunks(0, len(W))
+    k = 0                                     # a chunk on screen under .35 s flashes: join it to the next one
+    while k + 1 < len(ch):
+        if T(ch[k + 1][0]) - T(ch[k][0]) < .35:
+            ch[k:k + 2] = [ch[k] + ch[k + 1]]
+        else:
+            k += 1
     for k, c in enumerate(ch):
         t0 = T(c[0]) - .02
         t1 = T(ch[k + 1][0]) - .02 if k + 1 < len(ch) else DUR
@@ -226,7 +247,7 @@ def layout():
     CUES.append((ts - .05, "whoosh_big"))
     starts = sorted({LINES[W[i]["line"]][0] for i in range(SPLIT_END, len(W))})
     for k, t0 in enumerate(starts):
-        js(f'tl.set("#fullin", {{scale: {1.0 if k % 2 == 0 else 1.1}}}, {t0 + .001:.3f});')
+        js(f'tl.set("#punch", {{scale: {1.0 if k % 2 == 0 else 1.1}}}, {t0 + .001:.3f});')
     for k, (a, b, clip, at) in enumerate(FULL_REFS):
         t0, t1 = CUT(a), CUT(b)
         vid = nid("fv")
@@ -299,7 +320,7 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 #bot2 {{ position: absolute; left: 0; top: {SEAM2}px; width: {FW}px; height: {FH - SEAM2}px; overflow: hidden; }}
 #bot2 video {{ width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 30%; }}
 #seamline2 {{ position: absolute; left: 0; top: {SEAM2 - 2}px; width: {FW}px; height: 4px; background: #fff; z-index: 6; }}
-#fullin {{ position: absolute; inset: 0; transform-origin: 50% 32%; }}
+#fullin, #punch {{ position: absolute; inset: 0; transform-origin: 50% 32%; }}
 #fullin video, #hold {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }}
 #hold {{ opacity: 0; }}
 #overs {{ position: absolute; inset: 0; perspective: 1400px; }}
@@ -371,7 +392,7 @@ def main():
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-fps="{FPS}" data-width="{FW}" data-height="{FH}">
-      <div id="full"><div id="fullin"><video id="vfull" class="clip" src="assets/video/face_full.mp4" data-start="0" data-duration="{VDUR}" data-track-index="1" muted playsinline></video><img id="hold" src="assets/img/last_full.png" alt=""></div>
+      <div id="full"><div id="fullin"><div id="punch"><video id="vfull" class="clip" src="assets/video/face_full.mp4" data-start="0" data-duration="{VDUR}" data-track-index="1" muted playsinline></video><img id="hold" src="assets/img/last_full.png" alt=""></div></div>
         <div id="overs">{"".join(OVER)}</div></div>
       <div id="split">
         <div id="top">{"".join(TOPV)}</div>
@@ -390,8 +411,10 @@ def main():
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
       gsap.set({json.dumps(list(dict.fromkeys(HIDE)))}, {{opacity: 0}});
+{start_states()}
 {chr(10).join(A)}
       tl.set({{}}, {{}}, {DUR});
+      tl.time({DUR}, true); tl.time(0, true);
       window.__timelines["main"] = tl;
     </script>
   </body>
