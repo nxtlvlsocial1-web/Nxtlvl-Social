@@ -452,7 +452,7 @@ def compose(c, p, m, caps):
     <script src="assets/vendor/gsap.min.js"></script>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{D:.4f}" data-fps="30" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{int(D * 1e4 + 1e-6) / 1e4:.4f}" data-fps="30" data-width="1080" data-height="1920">
 {chr(10).join(L)}
     </div>
     <script>
