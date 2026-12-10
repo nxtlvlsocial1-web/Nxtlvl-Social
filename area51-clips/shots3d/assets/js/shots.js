@@ -85,24 +85,24 @@ const ph = phone((c, w, h, mode, s) => {
       c.textAlign = "left"; c.fillStyle = "#e8edf5"; font(c, 60); c.fillText(n, 80, y - 40);
       for (let b = 0; b < 5; b++) { c.fillStyle = "#39414f"; c.fillRect(w - 250 + b * 34, y - 6 - b * 16, 24, 26 + b * 16); }
       c.fillStyle = `rgba(255,77,61,${k})`; font(c, 76); c.fillText("NO SERVICE", 80, y + 70); });
-    c.textAlign = "center"; c.fillStyle = "#8a93a3"; font(c, 40); c.fillText("Emergency calls only", w / 2, 900);
-    const b = .5 + .5 * Math.sin(s * 7); c.fillStyle = `rgba(255,77,61,${.35 + .65 * b})`; c.beginPath(); c.arc(w / 2, 1010, 26, 0, 6.3); c.fill();
+    c.textAlign = "center"; c.fillStyle = "#8a93a3"; font(c, 40); c.fillText("Emergency calls only", w / 2, 872);
+    const b = .5 + .5 * Math.sin(s * 7); c.fillStyle = `rgba(255,77,61,${.35 + .65 * b})`; c.beginPath(); c.arc(w / 2, 934, 19, 0, 6.3); c.fill();
   } else if (mode === "noroute") {
     c.fillStyle = "#18222c"; c.fillRect(0, 90, w, h - 90);                                  // a map with nothing on it
     c.strokeStyle = "#22303d"; c.lineWidth = 3; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(0, 150 + i * 130 + (i % 2) * 30); c.lineTo(w, 110 + i * 130); c.stroke(); }
-    c.strokeStyle = "#e9c65a"; c.lineWidth = 22; c.beginPath(); c.moveTo(-10, 1010); c.lineTo(w + 10, 930); c.stroke();          // the highway, far below
+    c.strokeStyle = "#e9c65a"; c.lineWidth = 22; c.beginPath(); c.moveTo(-10, 950); c.lineTo(w + 10, 870); c.stroke();           // the highway, far below
     c.fillStyle = "#101720"; c.beginPath(); c.roundRect(34, 112, w - 68, 96, 48); c.fill(); c.strokeStyle = "#3a4657"; c.lineWidth = 3; c.stroke();
     c.textAlign = "left"; c.fillStyle = "#e8edf5"; font(c, 54); c.fillText("AREA 51", 120, 164); c.strokeStyle = "#8a93a3"; c.lineWidth = 6; c.beginPath(); c.arc(78, 158, 17, 0, 6.3); c.stroke(); c.beginPath(); c.moveTo(90, 171); c.lineTo(102, 184); c.stroke();
-    const k1 = ease(win(s, .2, .9)), px = 250, py = 960, dx = 420, dy = 420;
-    c.strokeStyle = "#5fb0ff"; c.lineWidth = 12; c.setLineDash([24, 18]); c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + 20, py - 260 * k1, lerp(px, 330, k1), lerp(py, 690, k1)); c.stroke(); c.setLineDash([]);
+    const k1 = ease(win(s, .2, .9)), px = 250, py = 900, dx = 420, dy = 380;
+    c.strokeStyle = "#5fb0ff"; c.lineWidth = 12; c.setLineDash([24, 18]); c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + 20, py - 260 * k1, lerp(px, 330, k1), lerp(py, 610, k1)); c.stroke(); c.setLineDash([]);
     c.fillStyle = "#fff"; c.beginPath(); c.arc(px, py, 26, 0, 6.3); c.fill(); c.fillStyle = "#3b8cff"; c.beginPath(); c.arc(px, py, 19, 0, 6.3); c.fill();
-    const k2 = ease(win(s, .9, 1.3)); c.fillStyle = `rgba(255,77,61,${k2})`; font(c, 110); c.textAlign = "center"; c.fillText("?", 340, 640);
+    const k2 = ease(win(s, .9, 1.3)); c.fillStyle = `rgba(255,77,61,${k2})`; font(c, 110); c.textAlign = "center"; c.fillText("?", 340, 556);
     const pb = .5 + .5 * Math.sin(s * 5); c.fillStyle = `rgba(255,77,61,${.25 + .2 * pb})`; c.beginPath(); c.arc(dx, dy, 46 + pb * 14, 0, 6.3); c.fill();
     c.fillStyle = "#ff4d3d"; c.beginPath(); c.arc(dx, dy - 34, 34, 0, 6.3); c.fill(); c.beginPath(); c.moveTo(dx - 26, dy - 14); c.lineTo(dx, dy + 30); c.lineTo(dx + 26, dy - 14); c.fill(); c.fillStyle = "#18222c"; c.beginPath(); c.arc(dx, dy - 36, 13, 0, 6.3); c.fill();
     const k = ease(win(s, 1.1, 1.6));
     c.fillStyle = `rgba(16,23,32,${.96 * k})`; c.beginPath(); c.roundRect(34, 1040 + (1 - k) * 60, w - 68, 0, 28); c.fill();
-    c.fillStyle = `rgba(190,40,30,${.94 * k})`; c.beginPath(); c.roundRect(34, 720 + (1 - k) * 60, w - 68, 180, 28); c.fill();
-    c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${k})`; font(c, 80); c.fillText("NO ROUTE FOUND", w / 2, 786 + (1 - k) * 60); font(c, 40); c.fillText("This road is not on the map", w / 2, 860 + (1 - k) * 60);
+    c.fillStyle = `rgba(190,40,30,${.94 * k})`; c.beginPath(); c.roundRect(34, 640 + (1 - k) * 60, w - 68, 180, 28); c.fill();
+    c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${k})`; font(c, 80); c.fillText("NO ROUTE FOUND", w / 2, 706 + (1 - k) * 60); font(c, 40); c.fillText("This road is not on the map", w / 2, 780 + (1 - k) * 60);
   } else {
     c.fillStyle = "#18222c"; c.fillRect(0, 90, w, h - 90);                                  // the map
     c.strokeStyle = "#243240"; c.lineWidth = 3; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(0, 150 + i * 130 + (i % 2) * 30); c.lineTo(w, 110 + i * 130); c.stroke(); }
@@ -112,8 +112,8 @@ const ph = phone((c, w, h, mode, s) => {
     c.strokeStyle = `rgba(80,160,255,${1 - pu})`; c.lineWidth = 6; c.beginPath(); c.arc(px, py, 30 + pu * 90, 0, 6.3); c.stroke();
     c.fillStyle = "rgba(80,160,255,.25)"; c.beginPath(); c.arc(px, py, 62, 0, 6.3); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(px, py, 27, 0, 6.3); c.fill(); c.fillStyle = "#3b8cff"; c.beginPath(); c.arc(px, py, 20, 0, 6.3); c.fill();
     const k = ease(win(s, .7, 1.2));
-    c.fillStyle = `rgba(190,40,30,${.94 * k})`; c.beginPath(); c.roundRect(34, 800 + (1 - k) * 60, w - 68, 210, 28); c.fill();
-    c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${k})`; font(c, 78); c.fillText("GPS SIGNAL LOST", w / 2, 870 + (1 - k) * 60); font(c, 40); c.fillText("Location not updating", w / 2, 955 + (1 - k) * 60);
+    c.fillStyle = `rgba(190,40,30,${.94 * k})`; c.beginPath(); c.roundRect(34, 720 + (1 - k) * 60, w - 68, 210, 28); c.fill();
+    c.textAlign = "center"; c.fillStyle = `rgba(255,255,255,${k})`; font(c, 78); c.fillText("GPS SIGNAL LOST", w / 2, 790 + (1 - k) * 60); font(c, 40); c.fillText("Location not updating", w / 2, 875 + (1 - k) * 60);
   }
 });
 ph.visible = false; scene.add(ph);
@@ -125,11 +125,11 @@ const room = listenRoom((c, w, h, s, T) => {
   c.textBaseline = "middle"; c.textAlign = "center"; c.fillStyle = "#58ff9c"; font(c, 84); c.fillText("AUDIO INTERCEPT", w / 2, 86);
   const bl = Math.sin(T * 6) > 0; c.fillStyle = bl ? "#ff4a3a" : "#5a1d18"; c.beginPath(); c.arc(w / 2 - 74, 176, 17, 0, 6.3); c.fill(); c.fillStyle = "#ff6a5a"; font(c, 56); c.fillText("LIVE", w / 2 + 16, 180);
   c.strokeStyle = "#58ff9c"; c.lineWidth = 6; c.beginPath();
-  for (let x = 30; x < w - 30; x += 11) { const u = x * .03 + T * 5, a = (Math.sin(u) * .5 + Math.sin(u * 2.7 + 1) * .3 + Math.sin(u * 5.3 + 2) * .2) * (.35 + .65 * Math.pow(.5 + .5 * Math.sin(x * .009 - T * 2.2), 2)); c.moveTo(x, 400 - a * 150); c.lineTo(x, 400 + a * 150); }
+  for (let x = 30; x < w - 30; x += 11) { const u = x * .03 + T * 5, a = (Math.sin(u) * .5 + Math.sin(u * 2.7 + 1) * .3 + Math.sin(u * 5.3 + 2) * .2) * (.35 + .65 * Math.pow(.5 + .5 * Math.sin(x * .009 - T * 2.2), 2)); c.moveTo(x, 385 - a * 130); c.lineTo(x, 385 + a * 130); }
   c.stroke();
-  c.fillStyle = "#9fb4c4"; font(c, 54); c.fillText("LANGUAGE DETECTED", w / 2, 620); c.fillStyle = "#a8f0c0"; font(c, 120); c.fillText("HINDI", w / 2, 716);
-  const k = clamp((s - .7) / 1.6); c.fillStyle = "#12202a"; c.fillRect(60, 820, w - 120, 86); c.fillStyle = k >= 1 ? "#2fbf6c" : "#c9a52e"; c.fillRect(60, 820, (w - 120) * k, 86);
-  c.fillStyle = k >= 1 ? "#58ff9c" : "#ffd23a"; font(c, 74); c.fillText(k >= 1 ? "DECODED" : "DECODING " + Math.round(k * 100) + "%", w / 2, 960);
+  c.fillStyle = "#9fb4c4"; font(c, 54); c.fillText("LANGUAGE DETECTED", w / 2, 585); c.fillStyle = "#a8f0c0"; font(c, 112); c.fillText("HINDI", w / 2, 674);
+  const k = clamp((s - .7) / 1.6); c.fillStyle = "#12202a"; c.fillRect(60, 750, w - 120, 68); c.fillStyle = k >= 1 ? "#2fbf6c" : "#c9a52e"; c.fillRect(60, 750, (w - 120) * k, 68);
+  c.fillStyle = k >= 1 ? "#58ff9c" : "#ffd23a"; font(c, 66); c.fillText(k >= 1 ? "DECODED" : "DECODING " + Math.round(k * 100) + "%", w / 2, 866);
 });
 room.position.set(0, -200, 0); room.visible = false; scene.add(room);
 
@@ -206,17 +206,17 @@ const SHOT = {
   },
   gpslost(s, T, D) {                                                      // the map dot is still on the highway; the car is far down the dirt road
     setEnv(ENV.day, { fogD: .0005 });
-    const v = 15, pos = (t) => { const z = 395 - v * t; return [0, gy(0, z), z]; }, p = pos(s);
+    const v = 6, pos = (t) => { const z = 566 - v * t; return [0, gy(0, z), z]; }, p = pos(s);
     place(suv, p[0], p[2], Math.PI / 2, v * s); trail(pos, s, { n: 80, step: .11, size: 1.5, alpha: .55, wx: 1.4 });
     const k = easeIO(win(s, -.3, D + .3));
-    cam([lerp(-46, -34, k), lerp(150, 132, k), lerp(205, 222, k)], [0, 0, lerp(470, 462, k)], 40, 0, 2);
+    cam([lerp(-40, -30, k), lerp(128, 116, k), lerp(372, 384, k)], [0, 0, lerp(593, 588, k)], 40, 0, 2);
     const gx = -6, gz = HW, pu = (s * .8) % 1, on = ease(win(s, .15, .55));
     discs[0].visible = true; discs[0].position.set(gx, .5, gz); discs[0].scale.setScalar(9 * on); discs[0].material.uniforms.uC.value.set(.25, .55, 1); discs[0].material.uniforms.uO.value = 1.2;
-    for (let i = 0; i < 2; i++) { const u = (pu + i * .5) % 1, m = rings[i]; m.visible = true; m.position.set(gx, .5, gz); m.scale.setScalar(lerp(11, 46, u) * on); m.material.uniforms.uO.value = (1 - u) * .9; m.material.uniforms.uC.value.set(.3, .6, 1); }
-    showLabel(LAB.gps, [gx, 34, gz], 15, win(s, .25, .7));
-    const on2 = win(s, .9, 1.35); rings[3].visible = on2 > 0; rings[3].position.set(p[0], .5, p[2]); rings[3].scale.setScalar(13 * ease(on2)); rings[3].material.uniforms.uC.value.set(1, .8, .2); rings[3].material.uniforms.uO.value = 1.3;
-    showLabel(LAB.real, [p[0] - 2 - 7 * k, 20, p[2]], 6.9, on2);
-    SH = { c: [0, 0, 480], r: 190, k: .6 };
+    for (let i = 0; i < 2; i++) { const u = (pu + i * .5) % 1, m = rings[i]; m.visible = true; m.position.set(gx, .5, gz); m.scale.setScalar(lerp(11, 30, u) * on); m.material.uniforms.uO.value = (1 - u) * .9; m.material.uniforms.uC.value.set(.3, .6, 1); }
+    showLabel(LAB.gps, [gx + 6, 14, gz], 9.5, win(s, .25, .7));
+    const on2 = win(s, .9, 1.35); rings[3].visible = on2 > 0; rings[3].position.set(p[0], .5, p[2]); rings[3].scale.setScalar(8 * ease(on2)); rings[3].material.uniforms.uC.value.set(1, .8, .2); rings[3].material.uniforms.uO.value = 1.3;
+    showLabel(LAB.real, [p[0], 13, p[2]], 5.6, on2);
+    SH = { c: [0, 0, 570], r: 190, k: .6 };
   },
   gateclose(s, T, D) {                                                    // the gate slides shut and the red, yellow and green lamps come on
     setEnv(ENV.dusk, { bloom: 1.05 });
@@ -266,7 +266,7 @@ const SHOT = {
     a.userData.head.rotation.set(0, Math.sin(T * .9) * .12 + ease(win(s, D - 1.3, D - .7)) * 1.9, ease(win(s, .9, 1.4)) * .2 - ease(win(s, D - 1.3, D - .7)) * .2);
     a.userData.arms[0].rotation.set(-.9, 0, .1); a.userData.arms[1].rotation.set(-.9, 0, -.1);
     a.position.set(.5, 0, 1.7);
-    cam([lerp(-.5, -.15, k), y0 + lerp(2.1, 2.0, k), lerp(5.2, 4.3, k)], [lerp(.1, .15, k), y0 + lerp(2.85, 2.75, k), -2.5], 46);
+    cam([lerp(-.5, -.15, k), y0 + lerp(2.1, 2.0, k), lerp(5.3, 4.6, k)], [lerp(.1, .15, k), y0 + lerp(2.44, 2.36, k), -2.5], 46);
     glow(0, y0 + 3, -2.7, 7, [.3, 1, .6], .12);
   },
   phonegps(s, T, D) { phoneShot(s, T, D, "gps"); },
@@ -416,7 +416,7 @@ function phoneShot(s, T, D, mode) {
   cam(cp, [cp[0] + dir.x * 10, cp[1] + dir.y * 10, cp[2] + dir.z * 10], 50);
   ph.visible = true; ph.userData.redraw(mode, s);
   const d = lerp(3.45, 3.1, k), rise = ease(win(s, 0, .5));
-  ph.scale.setScalar(.23); ph.position.set(cp[0] + dir.x * d, cp[1] + dir.y * d - .06 - (1 - rise) * 2.4, cp[2] + dir.z * d);
+  ph.scale.setScalar(.23); ph.position.set(cp[0] + dir.x * d, cp[1] + dir.y * d + .15 - (1 - rise) * 2.4, cp[2] + dir.z * d);
   ph.lookAt(cp[0], cp[1], cp[2]); ph.rotateY(lerp(.42, .14, k)); ph.rotateX(-.06); ph.rotateZ(lerp(-.07, -.03, k));
   SH = { c: [0, 0, z0 - 10], r: 60, k: .6 };
   U.uEmis.value = 1.25;
