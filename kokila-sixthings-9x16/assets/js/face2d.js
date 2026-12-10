@@ -27,33 +27,41 @@ export function makeFace(R, o = {}) {
   const CX = N / 2, EY = 224, EXO = 106, RX = 67, RY = 78, MY = 368;
   const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
+  // One eye = ONE closed shape. The white is the path between the upper and the lower lid; iris, pupil and highlights are clipped to it;
+  // the lash line is stroked exactly along the upper edge of that same path (outer corner -> inner corner, thinning towards the nose).
+  // Closing the eye (half-lidded looks, blinks) lowers the upper edge itself until it lies on the lower lid, so the lid covers the iris
+  // and the line never crosses it. Happy-shut eyes raise the lower lid instead (the line arcs up). No other strokes in or between the eyes.
   function eye(side, open, e) {
     const ex = CX + side * EXO, xi = ex - side * RX, xo = ex + side * RX, yi = EY + 8, yo = EY + 2;
-    const la = e.lidAng ?? (e.browAng < 0 ? e.browAng * 0.75 : e.browAng * 0.45), sq = e.squint;
-    if (open < 0.1) { // shut: one curved lash line
-      const sag = (e.happy > 0.5 ? -1 : 1) * (15 + 6 * sq);
-      g.strokeStyle = INK; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(xi, yi - 2); g.quadraticCurveTo(ex, EY + 4 + sag * 2, xo, yo - 2); g.stroke();
-      g.lineWidth = 5; for (let k = 0; k < 3; k++) { const u = 0.62 + k * 0.16, px = xi + (xo - xi) * u, py = EY + 2 + sag * 2 * 2 * u * (1 - u) + (sag > 0 ? 2 : -2);
-        g.beginPath(); g.moveTo(px, py); g.lineTo(px + side * (5 + k * 3), py + (sag > 0 ? 11 : -11)); g.stroke(); }
-      if (sq > 0.3) { g.lineWidth = 4; g.strokeStyle = lineCol; [-1, 1].forEach((d) => { g.beginPath(); g.moveTo(xo + side * 4, yo + d * 8); g.lineTo(xo + side * 18, yo + d * 16); g.stroke(); }); }
-      return; }
-    const hU = RY * Math.min(open, 1.35) * (1 - 0.3 * sq), hL = RY * 0.82 * Math.min(open, 1.2) * (1 - 0.72 * sq);
-    const yT = EY - hU * 1.3, yB = EY + 6 + hL * 1.3, tI = -la * hU * 0.75, tO = la * hU * 0.45; // la<0 (angry): inner side of the lid drops
-    const path = () => { g.beginPath(); g.moveTo(xi, yi); g.bezierCurveTo(xi + side * RX * 0.25, yT + tI, xo - side * RX * 0.35, yT + tO, xo, yo); g.bezierCurveTo(xo - side * RX * 0.3, yB, xi + side * RX * 0.3, yB, xi, yi); g.closePath(); };
-    g.save(); path(); g.clip();
-    const sg = g.createRadialGradient(ex, EY + 6, 8, ex, EY, RX * 1.25); sg.addColorStop(0, "#ffffff"); sg.addColorStop(0.7, "#fbf9fa"); sg.addColorStop(1, "#f1ebec"); g.fillStyle = sg; g.fillRect(ex - RX - 6, EY - RY * 1.5, RX * 2 + 12, RY * 3);
-    const ix = ex + cl(e.gazeX, -1, 1) * 19, iy = EY + 5 - cl(e.gazeY, -1, 1) * 17, ir = 42, pr = 20 * e.pupil;
-    const ig = g.createRadialGradient(ix, iy + ir * 0.45, 2, ix, iy, ir); ig.addColorStop(0, iris[2]); ig.addColorStop(0.62, iris[1]); ig.addColorStop(1, iris[0]);
-    g.fillStyle = ig; g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 3.5; g.stroke();
-    g.fillStyle = "#0d070a"; g.beginPath(); g.arc(ix, iy, pr, 0, 7); g.fill();
-    g.fillStyle = "#fff"; g.beginPath(); g.arc(ix - 14, iy - 15, 11.5 + 3 * e.sparkle, 0, 7); g.fill(); g.beginPath(); g.arc(ix + 14, iy + 14, 5.5 + 3 * e.sparkle, 0, 7); g.fill();
-    if (e.sparkle > 0.05) { g.globalAlpha = e.sparkle; g.beginPath(); g.arc(ix + 15, iy - 6, 3.5, 0, 7); g.fill(); g.globalAlpha = Math.max(0, e.sparkle - 0.5) * 2; g.fillStyle = "rgba(150,200,255,.55)"; g.fillRect(ex - RX, EY + hL * 0.45, RX * 2, RY); g.globalAlpha = 1; } // above 0.5 the eyes go watery
-    const sh = g.createLinearGradient(0, EY - hU, 0, EY - hU + 30); sh.addColorStop(0, "rgba(40,20,60,.42)"); sh.addColorStop(1, "rgba(40,20,60,0)"); g.fillStyle = sh; g.fillRect(ex - RX - 6, EY - RY * 1.5, RX * 2 + 12, RY * 3);
-    g.restore();
-    g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.moveTo(xi, yi); g.bezierCurveTo(xi + side * RX * 0.25, yT + tI, xo - side * RX * 0.35, yT + tO, xo, yo); g.stroke();
-    g.lineWidth = 6; g.beginPath(); g.moveTo(xo, yo); g.lineTo(xo + side * 15, yo - 11 - tO * 0.3); g.stroke(); g.beginPath(); g.moveTo(xo - side * 10, yo - hU * 0.42 + tO * 0.5); g.lineTo(xo + side * 8, yo - hU * 0.42 - 12 + tO * 0.5); g.stroke();
-    g.strokeStyle = "rgba(150,72,46,.38)"; g.lineWidth = 2; g.beginPath(); g.moveTo(xo, yo); g.bezierCurveTo(xo - side * RX * 0.3, yB, xi + side * RX * 0.3, yB, xi, yi); g.stroke();
-    if (sq > 0.25) { g.lineWidth = 4; g.beginPath(); g.moveTo(xi + side * 12, EY + 8 + hL + 12); g.quadraticCurveTo(ex, EY + hL + 26, xo - side * 10, EY + 6 + hL + 10); g.stroke(); }
+    const la = e.lidAng ?? (e.browAng < 0 ? e.browAng * 0.75 : e.browAng * 0.45), sq = e.squint, o = cl(open, 0, 1.35);
+    const f = cl(Math.min(o, 1) * (1 - (e.blink ?? 0))), happy = e.happy > 0.5;
+    const hU = RY * Math.max(1, o) * (1 - 0.3 * sq), hL = RY * 0.82 * (0.3 + 0.7 * f) * (1 - 0.72 * sq);
+    const tI = -la * hU * 0.75, tO = la * hU * 0.45; // la<0 (angry): inner side of the lid drops
+    let aI = EY - hU * 1.3 + tI, aO = EY - hU * 1.3 + tO, yB = EY + 6 + hL * 1.3; // control heights: upper inner, upper outer, lower
+    if (happy) { const top = EY - RY * 0.5; aI = Math.min(top, top + (aI - top) * f); aO = Math.min(top, top + (aO - top) * f); yB = aI + (yB - aI) * f; if (f < 1) aO = aI + (aO - aI) * f; }
+    else { aI = yB + (aI - yB) * f; aO = yB + (aO - yB) * f; }
+    const c1x = xi + side * RX * 0.4, c2x = xo - side * RX * 0.35, b1x = xo - side * RX * 0.3, b2x = xi + side * RX * 0.3, yBi = happy ? aI + (yB - aI) * 1 : yB, yBo = happy && f < 1 ? aO + (yB - aO) * 1 : yB;
+    const top = (u) => { const v = 1 - u, x = v * v * v * xi + 3 * v * v * u * c1x + 3 * v * u * u * c2x + u * u * u * xo, y = v * v * v * yi + 3 * v * v * u * aI + 3 * v * u * u * aO + u * u * u * yo; return [x, y]; };
+    if (f > 0.03) {
+      g.save(); g.beginPath(); g.moveTo(xi, yi); g.bezierCurveTo(c1x, aI, c2x, aO, xo, yo); g.bezierCurveTo(b1x, yBo, b2x, yBi, xi, yi); g.closePath(); g.clip();
+      const sg = g.createRadialGradient(ex, EY + 6, 8, ex, EY, RX * 1.25); sg.addColorStop(0, "#ffffff"); sg.addColorStop(0.7, "#fbf9fa"); sg.addColorStop(1, "#f1ebec"); g.fillStyle = sg; g.fillRect(ex - RX - 6, EY - RY * 2, RX * 2 + 12, RY * 4);
+      const ix = ex + cl(e.gazeX, -1, 1) * 19, iy = EY + 5 - cl(e.gazeY, -1, 1) * 17, ir = 42, pr = 20 * e.pupil;
+      const ig = g.createRadialGradient(ix, iy + ir * 0.45, 2, ix, iy, ir); ig.addColorStop(0, iris[2]); ig.addColorStop(0.62, iris[1]); ig.addColorStop(1, iris[0]);
+      g.fillStyle = ig; g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 3.5; g.stroke();
+      g.fillStyle = "#0d070a"; g.beginPath(); g.arc(ix, iy, pr, 0, 7); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(ix - 14, iy - 15, 11.5 + 3 * e.sparkle, 0, 7); g.fill(); g.beginPath(); g.arc(ix + 14, iy + 14, 5.5 + 3 * e.sparkle, 0, 7); g.fill();
+      if (e.sparkle > 0.05) { g.globalAlpha = e.sparkle; g.beginPath(); g.arc(ix + 15, iy - 6, 3.5, 0, 7); g.fill(); g.globalAlpha = Math.max(0, e.sparkle - 0.5) * 2; g.fillStyle = "rgba(150,200,255,.55)"; g.fillRect(ex - RX, EY + hL * 0.45, RX * 2, RY); g.globalAlpha = 1; } // above 0.5 the eyes go watery
+      const ty = top(0.5)[1], sh = g.createLinearGradient(0, ty, 0, ty + 26); sh.addColorStop(0, "rgba(40,20,60,.26)"); sh.addColorStop(1, "rgba(40,20,60,0)"); g.fillStyle = sh; g.fillRect(ex - RX - 6, EY - RY * 2, RX * 2 + 12, RY * 4); // soft lid shadow, follows the lid
+      g.restore();
+      g.strokeStyle = "rgba(150,72,46," + (0.34 * cl(f * 3)).toFixed(3) + ")"; g.lineWidth = 2; g.lineCap = "round"; g.beginPath(); g.moveTo(xo, yo); g.bezierCurveTo(b1x, yBo, b2x, yBi, xi, yi); g.stroke(); // faint lower edge of the white
+    }
+    // lash line: along the upper edge, 9 px at the outer side thinning to a fine point at the inner corner (a shut eye is one even line)
+    g.strokeStyle = INK; g.lineCap = "round"; g.lineJoin = "round"; const SEG = 28, thin = 1.6 + 6.4 * (1 - f);
+    for (let k = 0; k < SEG; k++) { const u0 = k / SEG, u1 = (k + 1) / SEG, um = cl(((u0 + u1) / 2 - 0.06) / 0.5), w = thin + (9 - thin) * um * um * (3 - 2 * um), p0 = top(u0), p1 = top(u1);
+      g.lineWidth = w; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke(); }
+    // lash flicks at the outer corner
+    const pf = top(0.8), up = happy ? -1 : -1 + 2 * cl(1 - f / 0.3);
+    g.lineWidth = 6; g.beginPath(); g.moveTo(xo, yo); g.lineTo(xo + side * 15, yo + up * 11); g.stroke(); g.beginPath(); g.moveTo(pf[0], pf[1]); g.lineTo(pf[0] + side * 16, pf[1] + up * 11); g.stroke();
   }
   function brow(side, e) {
     const ex = CX + side * EXO, a = e.browAng, lift = e.browH + side * e.browAsym * 0.6;
@@ -88,10 +96,6 @@ export function makeFace(R, o = {}) {
     if (e.blush > 0.01) [-1, 1].forEach((s) => { const x = CX + s * 176, y = 318, bg = g.createRadialGradient(x, y, 2, x, y, 50); bg.addColorStop(0, "rgba(255,92,112," + (0.55 * e.blush).toFixed(3) + ")"); bg.addColorStop(1, "rgba(255,92,112,0)"); g.fillStyle = bg; g.fillRect(x - 52, y - 52, 104, 104); });
     g.strokeStyle = lineCol; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.moveTo(CX - 11, 300); g.quadraticCurveTo(CX + 1, 313, CX + 13, 298); g.stroke();
     eye(-1, e.openL, e); eye(1, e.openR, e);
-    if (e.blink > 0.001) { // dissolve blink: the open eye fades to the shut eye in place, so no lash line sweeps down the eye
-      [[-1, e.openL], [1, e.openR]].forEach(([s, op]) => { if (op < 0.3) return; const ex = CX + s * EXO;
-        g.save(); g.globalCompositeOperation = "destination-out"; g.globalAlpha = e.blink; g.beginPath(); g.ellipse(ex, EY + 2, RX + 30, RY * Math.min(op, 1.35) * 1.3 + 22, 0, 0, 7); g.fill(); g.restore();
-        g.save(); g.globalAlpha = e.blink; eye(s, 0, e); g.restore(); }); }
     brow(-1, e); brow(1, e); mouth(e);
     if (e.sweat > 0.02) drop(CX + 196, 130 + e.sweatY * 150, 1.25 * e.sweat);
     if (e.tear > 0.02) drop(CX - EXO - 26, EY + 62 + e.tearY * 130, 1.05 * e.tear);
