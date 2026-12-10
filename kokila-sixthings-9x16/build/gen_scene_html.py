@@ -38,6 +38,7 @@ html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080
 .olab span { display: inline-block; font: italic 900 50px/1 "Mont"; color: #fff; letter-spacing: .01em; padding-bottom: 12px;
   border-bottom: 9px solid #e3202b; text-shadow: 0 3px 0 rgba(12,10,36,.8), 0 8px 24px rgba(0,0,0,.6); }
 .ecard { position: absolute; left: 0; right: 0; top: 100px; text-align: center; z-index: 9; opacity: 0; perspective: 1400px; }
+.cardout { display: inline-block; transform-style: preserve-3d; }
 .card3d { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; padding: 26px 46px 26px 30px;
   box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 0 6px rgba(255,255,255,.25); transform-style: preserve-3d; text-align: left; }
 .cnum { width: 150px; height: 150px; border-radius: 26px; background: #e3202b; color: #fff; display: grid; place-items: center;
@@ -47,6 +48,7 @@ html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080
 .dots { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
 .dots i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
 .dots i.done { background: #fff; }
+.dots i.on { background: #fff; }
 __CSS__
     </style>
   </head>
@@ -58,7 +60,7 @@ __CSS__
         <div id="vig"></div><div id="grade"></div>
         <div id="labels" data-layout-allow-overlap data-layout-allow-overflow>__DOM__</div>
       </div>
-      <div class="ecard" id="ec1"><div class="card3d"><div class="cnum">__NUM__</div><div class="cbody"><div class="csk">__NAME__</div><div class="cen">__EN__</div></div></div><div class="dots">__DOTS__</div></div>
+      <div class="ecard" id="ec1"><div class="cardout"><div class="card3d"><div class="cnum">__NUM__</div><div class="cbody"><div class="csk">__NAME__</div><div class="cen">__EN__</div></div></div></div><div class="dots">__DOTS__</div></div>
     </div>
 
     <!-- The one registered timeline: enemy card + the 3D scene state S. Local 0 = tight clock __A__ s.
@@ -67,17 +69,22 @@ __CSS__
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       const DUR = __DUR__, D = Math.PI / 180;
-      gsap.set("#ec1", { opacity: 0 });
+      // card: every target is put in its from-state first, and no property of a target is driven by two tweens (the pulse of the current dot is on its own property set)
+      gsap.set("#ec1", { opacity: 0 }); gsap.set("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }); gsap.set("#ec1 .cnum", { scale: 0, rotation: -40 });
+      gsap.set("#ec1 .csk, #ec1 .cen", { x: -40, opacity: 0 }); gsap.set("#ec1 .dots i", { scale: 0 }); gsap.set("#ec1 .dots", { opacity: 1 }); gsap.set("#ec1 .cardout", { rotationY: 0, opacity: 1 });
       { const [cIn, cName, cEn, cEnd] = [__CARD__], cOut = cEnd - 0.32;
         tl.set("#ec1", { opacity: 1 }, cIn); tl.set("#ec1", { opacity: 0 }, cEnd);
-        tl.fromTo("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)", immediateRender: false }, cIn);
-        tl.fromTo("#ec1 .cnum", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)", immediateRender: false }, cIn + .15);
-        tl.fromTo("#ec1 .csk", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, Math.max(cName, cIn + .25));
-        tl.fromTo("#ec1 .cen", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, cEn);
-        tl.fromTo("#ec1 .dots i", { scale: 0 }, { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false }, cIn + .2);
-        tl.fromTo("#ec1 .dots i.on", { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#e3202b", scale: 1.25, duration: .2, immediateRender: false }, cIn + .55);
+        tl.to("#ec1 .card3d", { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)" }, cIn);
+        tl.to("#ec1 .cnum", { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)" }, cIn + .15);
+        tl.to("#ec1 .csk", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, Math.max(cName, cIn + .25));
+        tl.to("#ec1 .cen", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, cEn);
+        tl.to("#ec1 .dots i", { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)" }, cIn + .2);
+        tl.to("#ec1 .dots i.on", { backgroundColor: "#e3202b", boxShadow: "0 0 0 5px rgba(227,32,43,.35)", duration: .2 }, cIn + .75);
         tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, cOut);
-        tl.to("#ec1 .card3d", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+        tl.to("#ec1 .cardout", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+      // helpers for the scene state: a camera bump / head squash that rises and settles smoothly (no vibration)
+      const bump = (t, k = 1, p = "shake") => { tl.to(S, { [p]: k, duration: 0.1, ease: "sine.out" }, t); tl.to(S, { [p]: 0, duration: 0.45, ease: "sine.inOut" }, t + 0.1); };
+      const pop = (t, k = 1) => bump(t, k, "pop");
 
 __TL__
       tl.set({}, {}, DUR);

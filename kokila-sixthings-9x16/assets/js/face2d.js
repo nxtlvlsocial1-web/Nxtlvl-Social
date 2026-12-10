@@ -126,11 +126,15 @@ export function mixFace(a, b, k) { const o = { v2: true }, A = { ...FACE_NEUTRAL
   KEYS.forEach((key) => { o[key] = A[key] + (B[key] - A[key]) * k; });
   o.happy = k < 0.5 ? A.happy : B.happy; o.teeth = Math.abs(A.teeth - B.teeth) < 0.01 ? A.teeth : (k < 0.5 ? A.teeth : B.teeth); return o; }
 
-// Deterministic blinks: a blink every 2.6 to 3.6 s (pattern fixed by `seed`), 0.17 s long. Returns 0 (open) .. 1 (shut).
-export function blinkAmount(t, seed = 0) {
-  const gaps = [2.9, 3.5, 2.6, 3.3]; let tb = 0.75 + ((seed * 0.37) % 1.1);
-  for (let i = 0; i < 40 && tb < t + 0.01; i++) { const k = (t - tb) / 0.17; if (k >= 0 && k <= 1) return Math.pow(Math.sin(Math.PI * k), 0.6); tb += gaps[(i + seed) % 4]; }
+// Deterministic blinks. `when` is a list of blink start times (seconds) chosen per scene so no blink lands on a story beat,
+// or a number that seeds a fixed pattern (one blink every 2.6 to 3.6 s). A blink lasts 0.3 s: the lids close over 3 frames,
+// stay shut for 2 and open over 3, so no frame is a one-frame state. Returns 0 (open) .. 1 (shut): a pure function of t.
+const BLINK = 0.3, sstep = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+export function blinkAmount(t, when = 0) {
+  let times = when;
+  if (!Array.isArray(when)) { const gaps = [2.9, 3.5, 2.6, 3.3]; times = []; let tb = 0.75 + ((when * 0.37) % 1.1); for (let i = 0; i < 12; i++) { times.push(tb); tb += gaps[(i + when) % 4]; } }
+  for (const tb of times) { const k = (t - tb) / BLINK; if (k > 0 && k < 1) return k < 0.36 ? sstep(k / 0.36) : k < 0.62 ? 1 : 1 - sstep((k - 0.62) / 0.38); }
   return 0;
 }
 // Apply a blink to an expression (only when the eyes are open enough to blink).
-export function withBlink(e, t, seed = 0) { const b = blinkAmount(t, seed); if (b > 0) { if (e.openL > 0.3) e.openL *= 1 - b; if (e.openR > 0.3) e.openR *= 1 - b; } return e; }
+export function withBlink(e, t, when = 0) { const b = blinkAmount(t, when); if (b > 0) { if (e.openL > 0.3) e.openL *= 1 - b; if (e.openR > 0.3) e.openR *= 1 - b; } return e; }

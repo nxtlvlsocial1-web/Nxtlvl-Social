@@ -89,7 +89,7 @@ export function startNidra(style, opt = {}) {
   add(bed, geo.box(1.6, 0.13, 0.17, 0.05), mCream, 0, 0.7, 0.2);
   add(bed, geo.box(1.6, 0.05, 0.1, 0.02), mRed, 0, 0.752, 1.0, { outline: false });
   // the sleeper: lying on the back, head propped on the pillow so the face reads to camera
-  const hero = K.makeCharacter({ skin: P.skin, hair: P.hair, pj: P.pj });
+  const hero = K.makeCharacter({ skin: P.skin, hair: P.hair, pj: P.pj, outfit: K.ac ? "pyjama" : undefined });
   hero.legL.pivot.visible = hero.legR.pivot.visible = false; hero.group.rotation.x = -Math.PI / 2; hero.group.position.set(0.18, 0.84, -0.62); room.add(hero.group);
   const HEAD0 = new THREE.Vector3(0, 0.5 + hero.R * 0.55, 0.2); hero.head.position.copy(HEAD0);
   // arms are posed in world space: detach the pivots from the body group
@@ -99,7 +99,7 @@ export function startNidra(style, opt = {}) {
   const dRest = new THREE.Vector3(0.2, 0.2, 0.96).normalize(), dRaise = new THREE.Vector3(0.8, 0.75, -0.25).normalize();
   const ARM = hero.armR.len, dSlam0 = new THREE.Vector3(0.5, 0.2, -0.2).normalize(), SLAM = SHOULDER.clone().addScaledVector(dSlam0, ARM);
   // nightstand + alarm clock, placed so the natural-length arm lands on the clock top
-  const CS = 0.8, standTop = SLAM.y - 0.08 - 0.76 * CS;
+  const CS = 0.8, standTop = SLAM.y - 0.105 - 0.76 * CS; // the palm (hand radius 0.1) lands on the hammer top, not inside it
   const stand = new THREE.Group(); stand.position.set(SLAM.x + 0.12, 0, SLAM.z - 0.12); room.add(stand);
   add(stand, geo.box(0.8, standTop, 0.62, 0.07), mWood, 0, standTop / 2, 0);
   add(stand, geo.box(0.6, standTop * 0.45, 0.04, 0.02), mat(P.wood, { rough: 0.6 }), 0, standTop * 0.55, 0.31, { outline: false }); add(stand, geo.sphere(0.035), mGold, 0, standTop * 0.55, 0.34, { outline: false });
@@ -170,7 +170,8 @@ export function startNidra(style, opt = {}) {
     t = Math.max(0, Math.min(DUR, t || 0)); const tc = t;
     if (Math.abs(tl.time() - t) > 1e-5) tl.time(t, true); // S holds the state for exactly this frame
     t += SHIFT; // everything below runs on the original test clock
-    const TAU = Math.PI * 2, shake = S.impact * Math.sin(t * 95) * 0.035;
+    const TAU = Math.PI * 2, shake = K.ac ? -S.impact * 0.03 : S.impact * Math.sin(t * 95) * 0.035; // AC: one smooth dip (S.impact is a 0 -> 1 -> 0 pulse)
+    const RING = K.ac ? 3.2 : 15; // alarm wobble in Hz; slow enough in the final look to read as a wobble, never a strobe
     const ce = Math.cos(S.el);
     camera.position.set(S.tx + S.dist * Math.sin(S.az) * ce, S.ty + shake + S.dist * Math.sin(S.el), S.tz + S.dist * Math.cos(S.az) * ce);
     camera.lookAt(S.tx, S.ty + shake, S.tz); camera.updateMatrixWorld();
@@ -181,15 +182,15 @@ export function startNidra(style, opt = {}) {
       let e = mixFace(FACE.sleep, GRIM0, S.g1); e = mixFace(e, FACE.grimace, S.pk); e = mixFace(e, FACE.smirk, S.g2); e = mixFace(e, FACE.sleep, S.g3); e = mixFace(e, FACE.content, S.g4);
       e.open *= 1 + 0.35 * br * S.snore; hero.setFace(e); const p = S.pop || 0; hero.head.scale.set(1 + 0.1 * p, 1 - 0.1 * p, 1 + 0.1 * p);
     } else hero.setFace({ eyeL: S.eyeL, eyeR: S.eyeR, squeeze: S.squeeze, brow: S.brow, open: S.mOpen * (1 + 0.3 * br * S.snore), w: S.mW, smile: S.smile, smirk: S.smirk, teeth: S.teeth });
-    const hs = S.ring * Math.sin(t * TAU * 15);
+    const hs = S.ring * Math.sin(t * TAU * RING);
     hero.head.position.set(HEAD0.x + hs * 0.008, HEAD0.y + S.sink * 0.03, HEAD0.z - S.sink * 0.05 + br * 0.006);
     hero.head.rotation.set(0.85 + S.sink * 0.1 - S.ring * 0.08, 0.32 + S.ring * 0.18 - S.sink * 0.1, S.sink * 0.14 + hs * 0.02);
     // alarm clock
     clockB.rotation.z = hs * 0.13 + S.tilt; clockB.position.x = hs * 0.012;
     clockB.scale.set(1 / Math.sqrt(S.squash), S.squash, 1 / Math.sqrt(S.squash));
-    bells[0].rotation.z = 0.6 + S.ring * Math.sin(t * TAU * 30) * 0.12; bells[1].rotation.z = -0.6 + S.ring * Math.sin(t * TAU * 30 + 1.3) * 0.12;
-    hammer.rotation.z = S.ring * Math.sin(t * TAU * 30) * 0.55;
-    arcMat.forEach((m, k) => { m.opacity = S.ring * (0.55 + 0.45 * Math.sin(t * TAU * 7.5 - k * 1.6)); });
+    bells[0].rotation.z = 0.6 + S.ring * Math.sin(t * TAU * RING * (K.ac ? 1 : 2)) * 0.12; bells[1].rotation.z = -0.6 + S.ring * Math.sin(t * TAU * RING * (K.ac ? 1 : 2) + 1.3) * 0.12;
+    hammer.rotation.z = S.ring * Math.sin(t * TAU * RING * (K.ac ? 1 : 2)) * (K.ac ? 0.32 : 0.55);
+    arcMat.forEach((m, k) => { m.opacity = S.ring * (0.55 + 0.45 * Math.sin(t * TAU * (K.ac ? 2.2 : 7.5) - k * 1.6)); });
     handM.rotation.z = -(0.58 + S.hand) * TAU; handH.rotation.z = -(2.9 / 12 + S.hand / 12) * TAU;
     // right arm: rest on the blanket -> raise -> slam (rotation only, natural length)
     dSlam.copy(SLAM); dSlam.y -= (1 - S.squash) * 0.45; dSlam.sub(SHOULDER).normalize();
@@ -203,7 +204,7 @@ export function startNidra(style, opt = {}) {
     hemi.color.copy(cSkyN).lerp(cSkyD, S.day); hemi.intensity = L.hemi[2] * (1 + S.day * 0.9); key.intensity = L.key[1] + S.day * 0.9;
     if (!K.toon) { moonSpill.intensity = 5 + S.day * 7; moonSpill.color.copy(cRimN).lerp(cRimD, S.day); }
     bokeh.forEach((b) => b.s.position.set(b.x + Math.sin(t * b.sp + b.ph) * 0.25, b.y + t * 0.06 * b.sp, b.z));
-    shards.forEach((b) => { b.m.position.set(b.x + Math.sin(t * b.sp + b.ph) * 0.12, ((b.y + t * 0.12 * b.sp) % 4.4), b.z); b.m.rotation.set(t * b.sp + b.ph, t * b.sp * 1.3, 0); });
+    shards.forEach((b) => { b.m.position.set(b.x + Math.sin(t * b.sp + b.ph) * 0.12, b.y + Math.sin(t * b.sp * 0.6 + b.ph * 2) * 0.2, b.z); b.m.rotation.set(t * b.sp + b.ph, t * b.sp * 1.3, 0); });
     // orbs + labels
     ORBS.forEach((o) => {
       const u = t - o.t0;

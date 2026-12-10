@@ -23,6 +23,7 @@ html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080
 .olab span { display: inline-block; font: italic 900 50px/1 "Mont"; color: #fff; letter-spacing: .01em; padding-bottom: 12px;
   border-bottom: 9px solid #e3202b; text-shadow: 0 3px 0 rgba(12,10,36,.8), 0 8px 24px rgba(0,0,0,.6); }
 .ecard { position: absolute; left: 0; right: 0; top: 100px; text-align: center; z-index: 9; opacity: 0; perspective: 1400px; }
+.cardout { display: inline-block; transform-style: preserve-3d; }
 .card3d { display: inline-flex; align-items: center; gap: 30px; background: #fff; border-radius: 30px; padding: 26px 46px 26px 30px;
   box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 0 6px rgba(255,255,255,.25); transform-style: preserve-3d; text-align: left; }
 .cnum { width: 150px; height: 150px; border-radius: 26px; background: #e3202b; color: #fff; display: grid; place-items: center;
@@ -32,6 +33,7 @@ html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080
 .dots { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
 .dots i { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.55); box-shadow: 0 4px 10px rgba(0,0,0,.3); }
 .dots i.done { background: #fff; }
+.dots i.on { background: #fff; }
 .cnt { position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; opacity: 0; text-align: center;
   font: italic 900 150px/200px "Mont"; color: #fff; text-shadow: 0 6px 0 #e3202b, 0 12px 30px rgba(0,0,0,.5); }
     </style>
@@ -44,7 +46,7 @@ html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080
         <div id="vig"></div><div id="grade"></div>
         <div id="labels" data-layout-allow-overlap data-layout-allow-overflow><div class="cnt" id="c3">3</div><div class="cnt" id="c2">2</div><div class="cnt" id="c1">1</div></div>
       </div>
-      <div class="ecard" id="ec1"><div class="card3d"><div class="cnum">05</div><div class="cbody"><div class="csk">Alasya</div><div class="cen">Laziness</div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></div></div>
+      <div class="ecard" id="ec1"><div class="cardout"><div class="card3d"><div class="cnum">05</div><div class="cbody"><div class="csk">Alasya</div><div class="cen">Laziness</div></div></div></div><div class="dots"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></div></div>
     </div>
 
     <!-- The one registered timeline: enemy card + the 3D scene state S. Local 0 = tight clock 39.90 s.
@@ -53,37 +55,42 @@ html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       const DUR = 6.32, D = Math.PI / 180;
-      gsap.set("#ec1", { opacity: 0 });
+      // card: every target is put in its from-state first, and no property of a target is driven by two tweens (the pulse of the current dot is on its own property set)
+      gsap.set("#ec1", { opacity: 0 }); gsap.set("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }); gsap.set("#ec1 .cnum", { scale: 0, rotation: -40 });
+      gsap.set("#ec1 .csk, #ec1 .cen", { x: -40, opacity: 0 }); gsap.set("#ec1 .dots i", { scale: 0 }); gsap.set("#ec1 .dots", { opacity: 1 }); gsap.set("#ec1 .cardout", { rotationY: 0, opacity: 1 });
       { const [cIn, cName, cEn, cEnd] = [0.14, 0.65, 1.43, 2.01], cOut = cEnd - 0.32;
         tl.set("#ec1", { opacity: 1 }, cIn); tl.set("#ec1", { opacity: 0 }, cEnd);
-        tl.fromTo("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }, { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)", immediateRender: false }, cIn);
-        tl.fromTo("#ec1 .cnum", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)", immediateRender: false }, cIn + .15);
-        tl.fromTo("#ec1 .csk", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, Math.max(cName, cIn + .25));
-        tl.fromTo("#ec1 .cen", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "expo.out", immediateRender: false }, cEn);
-        tl.fromTo("#ec1 .dots i", { scale: 0 }, { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)", immediateRender: false }, cIn + .2);
-        tl.fromTo("#ec1 .dots i.on", { backgroundColor: "#ffffff", scale: 1 }, { backgroundColor: "#e3202b", scale: 1.25, duration: .2, immediateRender: false }, cIn + .55);
+        tl.to("#ec1 .card3d", { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)" }, cIn);
+        tl.to("#ec1 .cnum", { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)" }, cIn + .15);
+        tl.to("#ec1 .csk", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, Math.max(cName, cIn + .25));
+        tl.to("#ec1 .cen", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, cEn);
+        tl.to("#ec1 .dots i", { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)" }, cIn + .2);
+        tl.to("#ec1 .dots i.on", { backgroundColor: "#e3202b", boxShadow: "0 0 0 5px rgba(227,32,43,.35)", duration: .2 }, cIn + .75);
         tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, cOut);
-        tl.to("#ec1 .card3d", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+        tl.to("#ec1 .cardout", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+      // helpers for the scene state: a camera bump / head squash that rises and settles smoothly (no vibration)
+      const bump = (t, k = 1, p = "shake") => { tl.to(S, { [p]: k, duration: 0.1, ease: "sine.out" }, t); tl.to(S, { [p]: 0, duration: 0.45, ease: "sine.inOut" }, t + 0.1); };
+      const pop = (t, k = 1) => bump(t, k, "pop");
 
       /* Scene 5 ALASYA (laziness). Face blends: bored -> yawn (yw) -> bored -> blank indifferent (bl). */
       const S = { az: 10 * D, el: 6 * D, dist: 5.0, tx: 0.2, ty: 1.95, tz: -0.4, shake: 0, yawn: 0, bubIn: 0, bub: 0, fizz: 0, cal: 0, n3: 0, n2: 0, n1: 0, bl: 0, gy: -0.6, pop: 0, show: 0 };
-      tl.to(S, { dist: 4.6, duration: 1.0, ease: "power1.out" }, 0);
+      tl.to(S, { dist: 4.6, duration: 0.98, ease: "sine.out" }, 0);
       // big yawn (close on the face); the phone drops to his knee, screen towards us
-      tl.to(S, { dist: 3.6, az: 6 * D, el: 3 * D, tx: 0.22, ty: 1.86, tz: -0.2, duration: 0.45, ease: "power3.inOut" }, 0.95);
-      tl.to(S, { yawn: 1, show: 1, duration: 0.32, ease: "power2.inOut" }, 1.12);
+      tl.to(S, { dist: 3.6, az: 6 * D, el: 3 * D, tx: 0.22, ty: 1.86, tz: -0.2, duration: 0.8, ease: "sine.inOut" }, 1.0);
+      tl.to(S, { yawn: 1, duration: 0.36, ease: "sine.inOut" }, 1.12); tl.to(S, { show: 1, duration: 0.55, ease: "sine.inOut" }, 1.05);
       tl.to(S, { pop: -1, duration: 0.3, ease: "power2.out" }, 1.12); tl.to(S, { pop: 0, duration: 0.3, ease: "power2.inOut" }, 1.75);
       tl.to(S, { yawn: 0, duration: 0.3, ease: "power2.inOut" }, 1.78);
       // "It keeps your dreams in the future" (cut): dream bubble with a rocket, 3 2 1 ... fizzle. He glances up at it, unimpressed
       tl.set(S, { dist: 5.7, az: 4 * D, el: 6 * D, tx: -0.18, ty: 2.2, tz: -0.5 }, 2.1);
-      tl.to(S, { show: 0, duration: 0.3 }, 2.1);
-      tl.to(S, { bubIn: 1, duration: 0.4, ease: "back.out(1.8)" }, 2.0);
+      tl.to(S, { show: 0, duration: 0.5, ease: "sine.inOut" }, 2.1);
+      tl.to(S, { bubIn: 1, duration: 0.4, ease: "power2.out" }, 2.0);
       tl.to(S, { gy: 0.7, duration: 0.25 }, 2.3);
-      [["n3", 2.24, 2.68], ["n2", 2.70, 3.28], ["n1", 3.30, 3.72]].forEach(([k, a, b]) => { tl.to(S, { [k]: 1, duration: 0.14, ease: "back.out(3)" }, a); tl.to(S, { [k]: 0, duration: 0.08 }, b - 0.08); });
+      [["n3", 2.24, 2.68], ["n2", 2.70, 3.28], ["n1", 3.30, 3.72]].forEach(([k, a, b]) => { tl.to(S, { [k]: 1, duration: 0.2, ease: "power2.out" }, a); tl.to(S, { [k]: 0, duration: 0.14, ease: "sine.in" }, b - 0.14); });
       tl.to(S, { fizz: 1, duration: 0.9, ease: "none" }, 3.74);
       // "without action, nothing changes": the dream drifts away; push in on the blank, indifferent face; the calendar flips empty pages behind him
       tl.to(S, { gy: -0.6, bl: 1, duration: 0.4, ease: "sine.inOut" }, 3.95);
       tl.to(S, { bub: 1, duration: 2.2, ease: "power1.inOut" }, 4.06);
-      tl.to(S, { dist: 4.0, tx: 0.55, ty: 1.95, tz: -0.4, az: 0, duration: 1.3, ease: "power2.inOut" }, 4.15);
+      tl.to(S, { dist: 4.0, tx: 0.55, ty: 1.95, tz: -0.4, az: 0, duration: 1.5, ease: "sine.inOut" }, 4.15);
       tl.to(S, { cal: 6, duration: 1.95, ease: "none" }, 4.3);
       tl.set({}, {}, DUR);
       tl.time(DUR, true); tl.time(0, true);
