@@ -155,7 +155,5 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #04091
   text-shadow: 0 4px 22px rgba(0,0,0,.8), 0 0 3px rgba(0,0,0,.9); }
 .cp div { white-space: nowrap; }
 
-/* the dusk shoreline clip is graded up: the source is close to black */
-#v_shore { filter: brightness(1.5) saturate(1.1); }
 /* the seal rings stay undrawn until their stroke tween starts */
 #seal .s1, #seal .s2, #seal .s3 { stroke-dasharray: 2300; stroke-dashoffset: 2300; }

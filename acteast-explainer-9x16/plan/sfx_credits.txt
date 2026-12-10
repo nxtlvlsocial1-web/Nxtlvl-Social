@@ -1,15 +1,21 @@
-amb_flood.mp3: "Flood Water" by EilasSFX is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-boom.mp3: "Booms.wav" by studiomandragore is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-amb_rain.mp3: "Rain Thunder.mp3" by Nimlos is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-amb_sea.mp3: "Sea-waves gargle gully-090714.wav" by ra_gun is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-horn.mp3: "Ship Horn Distant.wav" by oddbro2020 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-tick_b.mp3: "Soft UI Button Click" by Jummit is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-line_a.mp3: "digital_whoosh_soft.wav" by ludvique is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-swish_a.mp3: "Whoosh_Simple_ER_SFX_1.wav" by Alex_hears_things is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-swish_c.mp3: "Whoosh_Simple_ER_SFX_4.wav" by Alex_hears_things is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-swish_b.mp3: "Whoosh_Simple_ER_SFX_3.wav" by Alex_hears_things is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-amb_wind.mp3: "Strong Wind Sound Scape" by rentless is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-trans_b.mp3: "Woosh_Low_02.wav" by moogy73 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-trans_a.mp3: "Deep Whoosh #3" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+Sound effects in the ActEast explainer (v2). All CC0 1.0, found through Openverse (source: Freesound). No music.
+
 tick_a.mp3: "Click Tick.wav" by malle99 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
-amb_boat.mp3: "R23-11-Water Lapping Against Speed Boat.wav" by craigsmith is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+tick_b.mp3: "Soft UI Button Click" by Jummit is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+draw_a.mp3: "Draw.wav" by BitzHawk is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+wind_b.mp3: "Wind blowing" by ihitokage is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+trans_a.mp3: "Deep Whoosh #3" by Kinoton is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+trans_b.mp3: "Woosh_Low_02.wav" by moogy73 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+thud_a.mp3: "Light Thud 1" by sgrowe is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+thud_b.mp3: "Medium Thud 1" by sgrowe is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+thunder_a.mp3: "Thunder Clap" by DaniloSFX is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+thunder_b.mp3: "Thunder Clap" by kangaroovindaloo is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+horn.mp3: "Ship Horn Distant.wav" by oddbro2020 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+wind_a.mp3: "Howling Wind" by Fission9 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+rain_heavy.mp3: "Heavy Rain & Wind.aif" by jackcursham is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+lap_a.mp3: "Water_Lapping_River.wav" by ceich93 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+lap_b.mp3: "Water lapping gurgling under dock 05.mp3" by TRP is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+motor_run.mp3: "speed boat outboard motor medium high gear +waves splash.flac" by kyles is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+motor_idle.mp3: "outboard motor boat idle or slow rattly3 quieter.flac" by kyles is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+amb_sea.mp3: "Sea-waves gargle gully-090714.wav" by ra_gun is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+bow_wash.mp3: "Choppy waves against a ship's bow" by tiennotg is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.

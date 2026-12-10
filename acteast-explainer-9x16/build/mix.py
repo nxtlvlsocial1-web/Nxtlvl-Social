@@ -1,10 +1,14 @@
-"""Sound for the ActEast explainer: the owner's own mic track (from the talking clip) plus sound effects only, no music.
-Every effect is a CC0 file from Openverse (sfx/lib, credits in plan/sfx_credits.txt) placed on a visible event
-(plan/sfx_events.json, written by build/generate.py).
+"""Sound for the ActEast explainer: the owner's own mic track (from the talking clip) plus sound effects only. No music,
+and nothing that sounds like it: no tonal whooshes, no cinematic hits, no drone beds.
+
+Every effect is a CC0 recording from Openverse (sfx/lib, credits in plan/sfx_credits.txt) placed on something visible
+(plan/sfx_events.json, written by build/generate.py): wind, rain and thunder on the storm shots, an outboard motor and
+flood water on the rescue, surf and bow wash on the ships, a pencil stroke where a line draws, a light thud where a
+heading lands, a click on a label, and a short breath of air on a cut (cut from the plain wind recording).
 
 Voice: high-pass, light broadband noise reduction, gentle compression. Effects sit under the voice: short accents are
-levelled by peak, the ambience under the map and footage shots by RMS with slow fades. Master -14 LUFS, -1.5 dBTP
-(two-pass loudnorm). The picture is copied, not re-encoded.
+levelled by peak, the ambience under the 3D shots by RMS (about 12 dB under the voice) with fades and a soft ceiling. Master -14 LUFS, -1.5 dBTP (two-pass loudnorm).
+The picture is copied, not re-encoded.
 /root/tts/.venv/bin/python build/mix.py renders/master_final.mp4 renders/OUT.mp4
 """
 import json
@@ -20,14 +24,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 LIB = os.path.join(ROOT, "sfx", "lib")
 WORK = os.path.join(ROOT, "cache", "mix")
-# kind: (files rotated in turn, peak dBFS for accents / RMS dBFS for ambience, max length s)
-KINDS = {
-    "tick": (["tick_a", "tick_b"], -26, .35), "line": (["line_a"], -26, 1.0),
-    "swish": (["swish_a", "swish_b", "swish_c"], -21, .9), "swish_soft": (["swish_b", "swish_c"], -25, .8),
-    "trans": (["trans_a"], -20, 1.4), "trans_back": (["trans_b"], -21, 1.0),
-    "boom": (["boom"], -17, 2.4), "boom_soft": (["boom"], -22, 2.0), "horn": (["horn"], -25, 4.5),
-    "amb_wind": (["amb_wind"], -36, None), "amb_rain": (["amb_rain"], -37, None), "amb_flood": (["amb_flood"], -38, None),
-    "amb_boat": (["amb_boat"], -36, None), "amb_sea": (["amb_sea"], -34, None),
+CEIL = 10 ** (-17 / 20)                                     # soft ceiling for any one ambience layer
+# accents: kind -> (files rotated in turn, peak dBFS, max length s, tail fade s)
+ACC = {
+    "tick": (["tick_a", "tick_b"], -28, .35, .08), "line": (["draw_a"], -27, .9, .2),
+    "swish": (["air0", "air1", "air2"], -23, .62, .1), "swish_soft": (["air3", "air4"], -27, .5, .1),
+    "trans": (["trans_a"], -22, 1.3, .25), "trans_back": (["trans_b"], -23, 1.0, .2),
+    "boom": (["thud_b"], -19, .9, .2), "boom_soft": (["thud_a"], -24, .8, .2),
+    "thunder": (["thunder_a"], -14, 4.6, 1.6), "thunder_far": (["thunder_b"], -20, 3.2, 1.4), "horn": (["horn"], -26, 4.5, .5),
+}
+# ambience: kind -> (file, RMS dBFS, seconds into the file to start from)
+AMB = {
+    "amb_wind": ("wind_b", -37, 1.0), "amb_howl": ("wind_a", -35, 4.0), "amb_rain": ("rain_heavy", -34, 1.0),
+    "amb_rain_l": ("rain_heavy", -40, 9.0), "amb_flood": ("lap_a", -37, 2.0), "amb_lap": ("lap_b", -36, 11.0),
+    "amb_motor": ("motor_run", -35, .5), "amb_idle": ("motor_idle", -39, 2.0), "amb_sea": ("amb_sea", -35, 0.0),
+    "amb_bow": ("bow_wash", -35, 9.0),
 }
 
 
@@ -48,34 +59,62 @@ def trim_silence(x, thr=10 ** (-50 / 20)):
     return x[idx[0]:] if len(idx) else x
 
 
+def onset(x, drop=24):
+    """Start a one-shot at its attack: the first sample within `drop` dB of the peak, less 30 ms."""
+    env = np.abs(x).max(1)
+    i = int(np.argmax(env > env.max() * 10 ** (-drop / 20)))
+    return x[max(0, i - int(.03 * SR)):]
+
+
+CACHE = {}
+
+
+def load(name):
+    if name in CACHE:
+        return CACHE[name]
+    if name.startswith("air"):                               # a breath of air for a cut, from the plain wind recording
+        w, k = load("wind_b"), int(name[3:])
+        n, a = int(.7 * SR), int((2.2 + 3.9 * k) * SR)
+        x = w[a:a + n].copy()
+        hp = np.vstack([np.zeros((1, 2), np.float32), np.diff(x, axis=0)]) * 5       # lift the top: air, not rumble
+        u = np.linspace(0, 1, n, dtype=np.float32)
+        x = (x * .3 + hp) * (np.clip(np.sin(np.pi * u ** .7), 0, 1) ** 2.4)[:, None]
+    else:
+        x = trim_silence(decode(os.path.join(LIB, name + ".mp3")))
+        if name.startswith(("thunder", "thud")):
+            x = onset(x)
+    CACHE[name] = x
+    return x
+
+
 def main(video, out):
     os.makedirs(WORK, exist_ok=True)
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).stdout)
     n = int(dur * SR) + SR
     fx = np.zeros((n, 2), np.float32)
-    turn, cache = {}, {}
+    turn = {}
     for e in json.load(open(os.path.join(ROOT, "plan", "sfx_events.json"))):
-        files, lvl, md = KINDS[e["kind"]]
-        k = turn.get(e["kind"], 0)
-        turn[e["kind"]] = k + 1
-        name = files[k % len(files)]
-        if name not in cache:
-            cache[name] = trim_silence(decode(os.path.join(LIB, name + ".mp3")))
-        x = cache[name].copy()
-        a = max(0, int(e["t"] * SR))
-        if "end" in e:                                       # ambience: loop to length, level by RMS, slow fades
+        kind, a = e["kind"], max(0, int(e["t"] * SR))
+        k = turn.get(kind, 0)
+        turn[kind] = k + 1
+        g = 10 ** (e.get("g", 0) / 20)
+        if kind in AMB:                                      # ambience: loop to length, level by RMS, fades
+            name, lvl, off = AMB[kind]
+            src = load(name)
             L = int((e["end"] - e["t"]) * SR)
-            x = np.tile(x, (L // len(x) + 1, 1))[:L]
-            x *= 10 ** (lvl / 20) / (np.sqrt((x ** 2).mean()) + 1e-9)
-            f = min(int(.7 * SR), L // 3)
-            ramp = np.linspace(0, 1, f, dtype=np.float32)[:, None]
-            x[:f] *= ramp
-            x[-f:] *= ramp[::-1]
-        else:                                                # accent: cut to length, level by peak, short tail fade
-            x = x[:int(md * SR)]
-            x *= 10 ** (lvl / 20) / (np.abs(x).max() + 1e-9)
-            f = min(int(.08 * SR), len(x) // 3)
-            x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]
+            x = np.roll(src, -int(off * SR) % len(src), axis=0)
+            x = np.tile(x, (L // len(x) + 1, 1))[:L].copy()
+            x *= g * 10 ** (lvl / 20) / (np.sqrt((src ** 2).mean()) + 1e-9)
+            x = np.tanh(x / CEIL) * CEIL                    # a splash or a gust never jumps out over the voice
+            fi, fo = min(int(e.get("fi", .5) * SR), L // 2), min(int(e.get("fo", .6) * SR), L // 2)
+            x[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)[:, None]
+            x[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)[:, None]
+        else:                                                # accent: cut to length, level by peak, tail fade
+            files, lvl, md, tail = ACC[kind]
+            x = load(files[k % len(files)])[:int(md * SR)].copy()
+            x *= g * 10 ** (lvl / 20) / (np.abs(x).max() + 1e-9)
+            f = min(int(tail * SR), len(x) // 2)
+            x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None] ** 2
         b = min(n, a + len(x))
         fx[a:b] += x[:b - a]
     sf.write(os.path.join(WORK, "fx.wav"), fx, SR, subtype="FLOAT")

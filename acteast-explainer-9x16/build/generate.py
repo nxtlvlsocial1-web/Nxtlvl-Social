@@ -1,7 +1,9 @@
-"""ActEast / ASEAN explainer, rebuilt (9:16, 174.1 s): writes index.html and plan/sfx_events.json.
+"""ActEast / ASEAN explainer, rebuilt (9:16, 174.1 s): writes index.html, the seg_*.html re-render pages and
+plan/sfx_events.json.
 
 Option A "Briefing room". Three picture layers, bottom to top: the speaker (talking-head clip, full length), the 3D globe
-(assets/js/scene.js, a pure function of time) and the stock clips (build/footage.py). No split screen: the edit moves
+(assets/js/scene.js, a pure function of time) and the 3D shots of the storm village, the flood rescue and the ships
+(shots3d/, rendered once and cut into assets/video/s3_*.mp4 by build/cut_shots.sh). No split screen: the edit moves
 between them on the script's own words, with soft-edged iris and wipe reveals, zoom-throughs and parallax pushes.
 Headings, cards and captions sit above. Every time below is a word time from plan/words.json (the owner's transcript).
   python3 build/generate.py
@@ -33,10 +35,11 @@ def js(s):
     JS.append(s)
 
 
-def sfx(kind, t, end=None):
+def sfx(kind, t, end=None, **kw):                           # kw: g = gain offset in dB, fi / fo = fade seconds
     e = {"kind": kind, "t": round(max(0, t), 3)}
     if end:
         e["end"] = round(end, 3)
+    e.update(kw)
     SFX.append(e)
 
 
@@ -165,12 +168,11 @@ def cut(U, prev, t):
     hide(prev, t + .04)
 
 
-# ---------------------------------------------------------------- the stock clips: name -> (in, out) on the timeline
+# ---------------------------------------------------------------- the 3D shots: name -> (in, length) on the timeline
 CLIPS = [("storm", 55.95, 2.6), ("street1", 57.85, 2.4), ("village", 82.3, 2.1), ("shore", 83.85, 2.1), ("palms", 86.9, 3.9),
          ("flood", 90.35, 4.2), ("street2", 93.85, 3.4), ("river", 96.45, 3.8), ("cargo", 112.85, 2.8), ("port1", 149.95, 2.9),
          ("port2", 152.5, 2.9), ("cargo2", 154.8, 3.0)]
-for name, a, d in CLIPS:                                    # a slow settle on every clip
-    js(f'tl.fromTo("#v_{name}",{{scale:1.09}},{{scale:1,duration:{d},ease:"power1.out",immediateRender:false}},{a:.3f});')
+SEGS = [("a", 55.6, 60.4), ("b", 82.0, 100.3), ("c", 112.6, 115.8), ("d", 149.7, 158.0)]   # the stretches where they show
 F = lambda n: f"#f_{n}"
 
 # ---------------------------------------------------------------- the edit
@@ -388,9 +390,11 @@ group("g_loss", 56.5, 59.4)
 RISE("#g_loss .ln:nth-child(1) .li", wt("jaan", 56), .4)
 RISE("#g_loss .ln:nth-child(2) .li", wt("property", 57), .4)
 RISE("#g_loss .ln:nth-child(3) .li", wt("loss", 58), .4)
-sfx("amb_rain", 56.1, 59.6)
-sfx("amb_flood", 57.8, 59.6)
-sfx("boom_soft", 58.64)
+sfx("amb_howl", 55.9, 58.3, fi=.45)                         # the landfall: storm wind, heavy rain, thunder on the flash
+sfx("amb_rain", 56.0, 59.75, fi=.4)
+sfx("thunder", 56.72)
+sfx("amb_flood", 57.85, 59.75, fi=.2)                       # the flooded street
+sfx("thunder_far", 59.22)
 # ---------------------------------------------------------------- 10. Philippines + Vietnam, the storm tracks
 HUD.append(f'<div class="hud" id="g_pv">{hd(["Philippines", "+ Vietnam"], "font-size:138px")}</div>')
 group("g_pv", 62.5, 65.45)
@@ -416,7 +420,6 @@ for i, key in enumerate(("philippines", "vietnam", "india")):
     sfx("tick", t)
 IN("#st_s", 66.7, 0, .4)
 sfx("line", 64.1)
-sfx("amb_wind", 64.0, 69.3)
 # ---------------------------------------------------------------- 11. ab hoga kya (speaker)
 HUD.append(f'<div class="hud" id="g_hk">{kk("Is deal ke baad", "top:946px")}{hd(["Ab hoga <em>kya?</em>"], "top:984px;font-size:164px")}</div>')
 group("g_hk", 70.2, 73.3)
@@ -437,7 +440,7 @@ HUD.append(f'<div class="hud" id="g_s1">{hd(["Prediction"], "top:338px;font-size
 group("g_s1", T1 - .05, T2 - .12)
 RISE("#g_s1 .li", T1)
 IN("#g_s1 .sub", wt("cyclone", 75), 14, .35)
-sfx("amb_wind", 73.6, 82.4)
+sfx("amb_wind", 74.0, 82.4, g=-3)
 HUD.append(f'<div class="hud" id="g_s2">{hd(["Preparation"], "top:338px;font-size:150px")}<div class="sub h" id="p_a" style="top:486px">Door ke villages</div>'
            '<div class="sub h" id="p_b" style="top:486px">Ekdum sea ke paas</div><div class="sub h" id="p_c" style="top:486px">Sabko khaali karana</div></div>')
 group("g_s2", T2 - .05, T3 - .2)
@@ -447,8 +450,8 @@ OUT("#p_a", wt("sea", 83) - .3, .2)
 IN("#p_b", wt("sea", 83), 14, .3)
 OUT("#p_b", wt("khaali", 85.5) - .3, .2)
 IN("#p_c", wt("khaali", 85.5), 14, .3)
-sfx("amb_rain", 82.4, 85.2)
-sfx("amb_sea", 83.8, 85.2)
+sfx("amb_sea", 82.3, 85.2, fi=.4)                           # the village on the shore: surf and wind off the sea
+sfx("amb_wind", 82.3, 85.2, g=-1)
 sfx("line", 85.4)
 HUD.append(f'<div class="hud" id="g_s3">{hd(["Rescue"], "top:338px;font-size:150px")}<div class="sub h" id="r_a" style="top:486px">Paani ke beech se</div>'
            '<div class="chip h" id="r_b" style="left:80px;top:476px;border-color:var(--teal);color:var(--teal)">Zinda wapas</div>'
@@ -460,9 +463,16 @@ OUT("#r_a", wt("zinda", 93) - .3, .2)
 POP("#r_b", wt("zinda", 93))
 OUT("#r_b", wt("minimal", 97) - .3, .2)
 POP("#r_c", wt("minimal", 97))
-sfx("amb_wind", 87.0, 90.5)
-sfx("amb_flood", 90.3, 99.6)
-sfx("amb_rain", 93.8, 96.6)
+sfx("amb_howl", 86.95, 90.6, fi=.4)                         # the cyclone arrives
+sfx("amb_rain", 87.0, 90.65, fi=.4)
+sfx("thunder", 87.47)
+sfx("thunder", 89.17)
+sfx("amb_motor", 90.35, 94.1, fi=.25)                       # the rescue boat under way through the flooded village
+sfx("amb_flood", 90.35, 99.7, fi=.3)
+sfx("amb_rain_l", 90.4, 96.7, fi=.3)
+sfx("amb_idle", 93.85, 96.65, fi=.25)                       # alongside the house: the motor idling, water against the hull
+sfx("amb_lap", 93.85, 96.65, fi=.25)
+sfx("amb_motor", 96.45, 99.3, g=-2, fi=.25, fo=1.4)         # and in to the shelter
 sfx("tick", 94.04)
 sfx("tick", 97.58)
 HUD.append(f'<div class="hud" id="g_ex">{kk("Saath mein", "top:946px")}{hd(["Joint <em>exercises</em>"], "top:988px;font-size:140px")}</div>')
@@ -493,7 +503,8 @@ for i in range(3):
     js(f'tl.to("#b{i + 1} i",{{scaleX:1,duration:{B[i + 1] - B[i]:.3f},ease:"none"}},{B[i]:.3f});')
     sfx("tick", B[i])
 sfx("line", 107.9)
-sfx("amb_sea", 107.8, 116.9)
+sfx("amb_sea", 112.8, 115.45, fi=.4)                        # the container ship in the sea lane
+sfx("amb_bow", 112.8, 115.45, fi=.4)
 HUD.append(f'<div class="hud" id="g_tr">{hd(["Trade", "route"], "font-size:176px")}<div class="chip h" id="tr_c" style="left:80px;top:660px;border-color:var(--teal);color:var(--teal)">ASEAN nations ke paas</div></div>')
 group("g_tr", 113.2, 116.9)
 RISE("#g_tr .ln:nth-child(1) .li", wt("trade", 112.5) - .05)
@@ -572,9 +583,11 @@ group("g_mar", 150.6, 157.1)
 for i, (w, a) in enumerate((("coast", 150.5), ("ships", 152), ("coordination", 153), ("seafarers", 154))):
     IN(f"#ck{i}", wt(w, a), 0, .35, -30)
     sfx("tick", wt(w, a))
-sfx("amb_sea", 150.0, 157.5)
-sfx("amb_boat", 150.2, 155.0)
-sfx("horn", 152.6)
+sfx("amb_sea", 149.95, 157.55, g=-2, fi=.4)                 # the cutters at sea
+sfx("amb_bow", 149.95, 157.55, fi=.4)
+for t in (152.67, 153.07, 153.37):                          # the three links between the vessels
+    sfx("tick", t)
+sfx("horn", 155.5)
 # ---------------------------------------------------------------- 19. recap (speaker)
 HUD.append('<div class="hud" id="g_rc"><div class="rc h" id="rc1" style="top:930px"><b style="color:var(--teal)">01</b><span>Desh ke andar</span><em>Cyclone data + taiyari</em></div>'
            '<div class="rc h" id="rc2" style="top:1046px"><b style="color:var(--saffron)">02</b><span>Indo-Pacific</span><em>Strategic partnership</em></div></div>')
@@ -621,9 +634,23 @@ if not os.path.exists(gp):
     rng = np.random.default_rng(7)
     Image.fromarray(np.clip(rng.normal(128, 46, (512, 512)), 0, 255).astype(np.uint8), "L").save(gp)
 
-videos = "".join(f'<div class="layer fw" id="f_{n}"><video id="v_{n}" src="assets/video/{n}.mp4" data-start="{a:.2f}" data-duration="{d:.2f}" data-media-start="0" '
-                 f'data-track-index="{i + 2}" muted playsinline></video></div>\n      ' for i, (n, a, d) in enumerate(CLIPS))
-html = f"""<!doctype html>
+
+
+def page(seg=None):
+    """The whole film, or one stretch of it (t0, t1) as its own page: the same timeline, scrubbed from t0 to t1."""
+    t0, t1 = seg or (0, DUR)
+    vids = []
+    for i, (n, a, d) in enumerate(CLIPS):
+        s0, s1 = max(a, t0), min(a + d, t1)
+        v = "" if s1 <= s0 else (f'<video id="v_{n}" src="assets/video/s3_{n}.mp4" data-start="{s0 - t0:.2f}" data-duration="{s1 - s0:.2f}" data-media-start="{s0 - a:.2f}" '
+                                 f'data-track-index="{i + 2}" muted playsinline></video>')
+        vids.append(f'<div class="layer fw" id="f_{n}">{v}</div>\n      ')
+    videos = "".join(vids)
+    reg = ('window.__timelines["main"] = tl;' if not seg else
+           f'const px = {{ get t() {{ return tl.time(); }}, set t(v) {{ tl.time(v, false); }} }}, seg = gsap.timeline({{paused: true}});\n'
+           f'      seg.fromTo(px, {{t: {t0}}}, {{t: {t1}, duration: {t1 - t0:.3f}, ease: "none", immediateRender: true}}, 0);\n'
+           f'      window.__timelines["main"] = seg;')
+    return f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
@@ -632,12 +659,12 @@ html = f"""<!doctype html>
     <link rel="stylesheet" href="assets/css/style.css" />
     <script src="assets/vendor/gsap.min.js"></script>
     <script src="assets/data/geo.js"></script>
-    <script>window.AE = {json.dumps({"gw": GLOBE_ON, "rise0": RISE0, "riseStep": RSTEP})};</script>
+    <script>window.AE = {json.dumps({"gw": GLOBE_ON, "rise0": RISE0, "riseStep": RSTEP})}; window.__SEG_T0 = {t0};</script>
     <script type="importmap">{{"imports": {{"three": "./assets/vendor/three/three.module.min.js", "three/addons/": "./assets/vendor/three/addons/"}}}}</script>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR:.2f}" data-fps="30" data-width="1080" data-height="1920">
-      <div class="layer" id="sp"><video id="spv" src="assets/video/speaker.mp4" data-start="0" data-duration="{DUR:.2f}" data-media-start="0" data-track-index="1" muted playsinline></video><div id="spdim"></div></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{t1 - t0:.2f}" data-fps="30" data-width="1080" data-height="1920">
+      <div class="layer" id="sp"><video id="spv" src="assets/video/speaker.mp4" data-start="0" data-duration="{t1 - t0:.2f}" data-media-start="{t0:.2f}" data-track-index="1" muted playsinline></video><div id="spdim"></div></div>
       <div class="layer" id="gw"><canvas id="gl" width="1080" height="1920"></canvas><div id="gshade"></div><div id="gl-labels"></div></div>
       {videos}<div id="shade"></div>
       <div id="vig"></div>
@@ -655,13 +682,17 @@ html = f"""<!doctype html>
       const DRAW = (s, t, d = .55) => tl.fromTo(s, {{opacity: 1, scaleX: 0}}, {{opacity: 1, scaleX: 1, duration: d, ease: "power3.inOut", immediateRender: false}}, t);
       {chr(10).join("      " + j for j in JS).strip()}
       tl.set({{}}, {{}}, {DUR:.2f});
-      window.__timelines["main"] = tl;
+      {reg}
     </script>
     <script type="module" src="assets/js/scene.js"></script>
   </body>
 </html>
 """
-open(os.path.join(ROOT, "index.html"), "w").write(html)
+
+
+open(os.path.join(ROOT, "index.html"), "w").write(page())
+for k, a, b in SEGS:
+    open(os.path.join(ROOT, f"seg_{k}.html"), "w").write(page((a, b)))
 SFX.sort(key=lambda e: e["t"])
 json.dump(SFX, open(os.path.join(ROOT, "plan", "sfx_events.json"), "w"), indent=0)
 print(f"wrote index.html ({DUR} s, {len(CAPS)} captions, {len(HUD)} HUD groups, {len(JS)} timeline calls) and {len(SFX)} sound cues")

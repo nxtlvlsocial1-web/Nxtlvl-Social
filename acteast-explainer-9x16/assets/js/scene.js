@@ -504,9 +504,9 @@ const ready = (async () => {
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   await Promise.all([...LB.querySelectorAll("img")].map((im) => im.decode ? im.decode().catch(() => 0) : 0));
   cam(60); renderer.compile(scene, camera);
-  renderAt(window.__hfThreeTime || 0);
+  renderAt(window.__hfThreeTime || window.__SEG_T0 || 0);
 })();
 window.__hf = window.__hf || {};
 window.__hf.buildReady = window.__hf.buildReady || {};
 window.__hf.buildReady["scene"] = ready;
-window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time + (window.__SEG_T0 || 0)));   // seg_*.html pages start at __SEG_T0

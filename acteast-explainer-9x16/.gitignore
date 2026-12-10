@@ -9,3 +9,4 @@ sfx/
 footage/pexels/*.mp4
 assets/img/*.jpg
 assets/img/*.png
+seg_*.html

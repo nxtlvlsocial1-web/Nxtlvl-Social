@@ -181,6 +181,12 @@
 "t": 55.4
 },
 {
+"kind": "amb_howl",
+"t": 55.9,
+"end": 58.3,
+"fi": 0.45
+},
+{
 "kind": "trans",
 "t": 55.91
 },
@@ -190,21 +196,27 @@
 },
 {
 "kind": "amb_rain",
-"t": 56.1,
-"end": 59.6
+"t": 56.0,
+"end": 59.75,
+"fi": 0.4
+},
+{
+"kind": "thunder",
+"t": 56.72
 },
 {
 "kind": "amb_flood",
-"t": 57.8,
-"end": 59.6
-},
-{
-"kind": "boom_soft",
-"t": 58.64
+"t": 57.85,
+"end": 59.75,
+"fi": 0.2
 },
 {
 "kind": "swish_soft",
 "t": 59.09
+},
+{
+"kind": "thunder_far",
+"t": 59.22
 },
 {
 "kind": "tick",
@@ -213,11 +225,6 @@
 {
 "kind": "tick",
 "t": 63.22
-},
-{
-"kind": "amb_wind",
-"t": 64.0,
-"end": 69.3
 },
 {
 "kind": "line",
@@ -249,8 +256,9 @@
 },
 {
 "kind": "amb_wind",
-"t": 73.6,
-"end": 82.4
+"t": 74.0,
+"end": 82.4,
+"g": -3
 },
 {
 "kind": "tick",
@@ -265,14 +273,16 @@
 "t": 82.23
 },
 {
-"kind": "amb_rain",
-"t": 82.4,
-"end": 85.2
+"kind": "amb_sea",
+"t": 82.3,
+"end": 85.2,
+"fi": 0.4
 },
 {
-"kind": "amb_sea",
-"t": 83.8,
-"end": 85.2
+"kind": "amb_wind",
+"t": 82.3,
+"end": 85.2,
+"g": -1
 },
 {
 "kind": "swish_soft",
@@ -287,27 +297,70 @@
 "t": 86.89
 },
 {
-"kind": "amb_wind",
+"kind": "amb_howl",
+"t": 86.95,
+"end": 90.6,
+"fi": 0.4
+},
+{
+"kind": "amb_rain",
 "t": 87.0,
-"end": 90.5
+"end": 90.65,
+"fi": 0.4
+},
+{
+"kind": "thunder",
+"t": 87.47
 },
 {
 "kind": "tick",
 "t": 87.54
 },
 {
-"kind": "amb_flood",
-"t": 90.3,
-"end": 99.6
+"kind": "thunder",
+"t": 89.17
 },
 {
-"kind": "amb_rain",
-"t": 93.8,
-"end": 96.6
+"kind": "amb_motor",
+"t": 90.35,
+"end": 94.1,
+"fi": 0.25
+},
+{
+"kind": "amb_flood",
+"t": 90.35,
+"end": 99.7,
+"fi": 0.3
+},
+{
+"kind": "amb_rain_l",
+"t": 90.4,
+"end": 96.7,
+"fi": 0.3
+},
+{
+"kind": "amb_idle",
+"t": 93.85,
+"end": 96.65,
+"fi": 0.25
+},
+{
+"kind": "amb_lap",
+"t": 93.85,
+"end": 96.65,
+"fi": 0.25
 },
 {
 "kind": "tick",
 "t": 94.04
+},
+{
+"kind": "amb_motor",
+"t": 96.45,
+"end": 99.3,
+"g": -2,
+"fi": 0.25,
+"fo": 1.4
 },
 {
 "kind": "tick",
@@ -330,11 +383,6 @@
 "t": 105.01
 },
 {
-"kind": "amb_sea",
-"t": 107.8,
-"end": 116.9
-},
-{
 "kind": "tick",
 "t": 107.88
 },
@@ -349,6 +397,18 @@
 {
 "kind": "tick",
 "t": 110.4
+},
+{
+"kind": "amb_sea",
+"t": 112.8,
+"end": 115.45,
+"fi": 0.4
+},
+{
+"kind": "amb_bow",
+"t": 112.8,
+"end": 115.45,
+"fi": 0.4
 },
 {
 "kind": "swish",
@@ -436,13 +496,16 @@
 },
 {
 "kind": "amb_sea",
-"t": 150.0,
-"end": 157.5
+"t": 149.95,
+"end": 157.55,
+"g": -2,
+"fi": 0.4
 },
 {
-"kind": "amb_boat",
-"t": 150.2,
-"end": 155.0
+"kind": "amb_bow",
+"t": 149.95,
+"end": 157.55,
+"fi": 0.4
 },
 {
 "kind": "tick",
@@ -453,8 +516,16 @@
 "t": 152.16
 },
 {
-"kind": "horn",
-"t": 152.6
+"kind": "tick",
+"t": 152.67
+},
+{
+"kind": "tick",
+"t": 153.07
+},
+{
+"kind": "tick",
+"t": 153.37
 },
 {
 "kind": "tick",
@@ -463,6 +534,10 @@
 {
 "kind": "tick",
 "t": 154.82
+},
+{
+"kind": "horn",
+"t": 155.5
 },
 {
 "kind": "swish_soft",
