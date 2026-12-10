@@ -1,0 +1,100 @@
+[
+ {
+  "name": "b_nidra_a",
+  "id": "10220590",
+  "t_in": 6.5,
+  "dur": 3.0,
+  "crop_x": 0.72
+ },
+ {
+  "name": "b_nidra_b",
+  "id": "6963828",
+  "t_in": 1.6,
+  "dur": 3.1,
+  "crop_x": 0.45
+ },
+ {
+  "name": "b_tandra_a",
+  "id": "7581279",
+  "t_in": 3.0,
+  "dur": 3.8,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_tandra_b",
+  "id": "6910595",
+  "t_in": 3.0,
+  "dur": 3.2,
+  "crop_x": 0.1
+ },
+ {
+  "name": "b_bhay_a",
+  "id": "8116800",
+  "t_in": 1.0,
+  "dur": 4.3,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_bhay_b",
+  "id": "6269163",
+  "t_in": 4.8,
+  "dur": 2.9,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_krodh_a",
+  "id": "7581268",
+  "t_in": 7.6,
+  "dur": 2.6,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_krodh_b",
+  "id": "7581266",
+  "t_in": 3.4,
+  "dur": 3.0,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_alasya_a",
+  "id": "16072503",
+  "t_in": 1.5,
+  "dur": 2.8,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_alasya_b",
+  "id": "7328516",
+  "t_in": 0.3,
+  "dur": 3.0,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_dirgha_a",
+  "id": "7581337",
+  "t_in": 1.0,
+  "dur": 2.7,
+  "crop_x": 0.35
+ },
+ {
+  "name": "b_dirgha_b",
+  "id": "4832134",
+  "t_in": 0.3,
+  "dur": 3.0,
+  "crop_x": 0.55
+ },
+ {
+  "name": "b_alert",
+  "id": "6808078",
+  "t_in": 3.5,
+  "dur": 2.9,
+  "crop_x": 0.5
+ },
+ {
+  "name": "b_eatless",
+  "id": "6918469",
+  "t_in": 12.0,
+  "dur": 3.0,
+  "crop_x": 0.57
+ }
+]

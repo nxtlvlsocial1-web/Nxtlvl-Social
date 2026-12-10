@@ -104,7 +104,9 @@ FULL_REFS = [(34, 39, "b_nidra_a", 0.0),       # It destroys your life by
              (123, 131, "b_dirgha_a", 0.0),    # You often say I'll do it later, but
              (131, 136, "b_dirgha_b", 0.0),    # later quietly turns to never.
              (151, 156, "f_crow", 1.0),        # Be curious like a crow,
-             (156, 160, "f_crane", 1.0)]       # focused like a crane.
+             (156, 160, "f_crane", 1.0),       # focused like a crane.
+             (160, 165, "b_alert", 0.0),       # Stay alert with less sleep.
+             (168, 171, "b_eatless", 0.0)]     # detach from comfort.
 
 
 # ------------------------------------------------------------------------------------------------ captions
