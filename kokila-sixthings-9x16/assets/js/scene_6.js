@@ -28,7 +28,7 @@ export function start() {
     const shade = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.78), basic(0x1b1f44, { transparent: true, opacity: 0.22, depthWrite: false })); shade.position.z = 0.034; cal.add(shade); // each flip wipes this shade off a fresh TOMORROW page
     // LATER / NEVER block
     const block = new THREE.Group(); scene.add(block);
-    const bm = add(block, geo.box(2.7, 0.95, 0.95), mat(0x23264a), 0, 0, 0);
+    const bm = add(block, geo.box(2.7, 0.95, 0.95), mat(0x23264a), 0, 0, 0, { shadow: false }); // no shadow: its edge cut a hard pink patch across his face
     const fL = st.sign("LATER", 2.5, { cw: 800, ch: 270 }); fL.position.z = 0.48; block.add(fL);
     const fN = st.sign("NEVER", 2.7, { cw: 800, ch: 280, bg: "#e3202b", radius: 0 }); fN.position.z = 0.484; fN.material.depthWrite = false; block.add(fN);
     const bGlow = st.glow(RED, 5, 0); block.add(bGlow);
@@ -37,7 +37,7 @@ export function start() {
       const sh = S.shrug, sk = S.shock, br = Math.sin(t * 2.4);
       hero.group.position.set(0, 1.12 + sh * 0.05 + br * 0.006, -0.42 - sk * 0.08); hero.group.rotation.set(-0.12 * sk, 0, 0); hero.group.scale.set(1, 1 + sh * 0.03, 1);
       hero.aim(hero.armL, -0.25 - 0.75 * sh - 0.5 * sk, -1 + 1.25 * sh + 1.25 * sk, 0.35 * sh + 0.2 * sk); hero.aim(hero.armR, 0.25 + 0.75 * sh + 0.5 * sk, -1 + 1.25 * sh + 1.25 * sk, 0.35 * sh + 0.2 * sk);
-      hero.head.rotation.set(0.22 * S.look - 0.3 * sk - 0.2 * S.up * (1 - sk), -0.45 * S.look, 0.16 * sh);
+      hero.head.rotation.set(0.22 * S.look - 0.3 * sk - 0.2 * S.up * (1 - sk), -0.33 * S.look, 0.16 * sh);
       let e = mixFace({ ...FACE.bored, gazeX: -0.7 * S.look, gazeY: -0.5 * S.look, curve: 0.1 }, FACE.easy, S.ez); e = mixFace(e, { ...FACE.easy, gazeY: 0.8, openL: 0.9, openR: 0.9 }, S.up); e = mixFace(e, { ...FACE.shocked, gazeY: 0.6 }, sk);
       hero.setFace(withBlink(e, t, [0.9, 2.8, 5.75])); hero.head.scale.set(1 - 0.08 * S.pop, 1 + 0.1 * S.pop, 1 - 0.08 * S.pop);
       // a stamped task dissolves off the desk (lifting a little) while it dissolves onto the tomorrow pile: nothing thin flies across the frame

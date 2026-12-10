@@ -19,7 +19,7 @@ export function start() {
       add(hinge, geo.box(0.92, 2.0, 0.07), leafM, 0.46, 1.03, 0); add(hinge, geo.box(0.6, 0.6, 0.03), mat(0x94623f), 0.46, 1.5, 0.04, { shadow: false }); add(hinge, geo.box(0.6, 0.7, 0.03), mat(0x94623f), 0.46, 0.6, 0.04, { shadow: false });
       add(hinge, geo.sphere(0.05), mat(0xf5b83d, { metal: 0.5 }), 0.8, 1.05, 0.07);
       const lock = new THREE.Group(); lock.position.set(0.02, 1.08, 0.2); g.add(lock);
-      add(lock, geo.box(0.3, 0.26, 0.1), mat(0xf5b83d, { metal: 0.5, rough: 0.35 }), 0, 0, 0); add(lock, new THREE.TorusGeometry(0.1, 0.03, 6, 12, Math.PI), mat(0xcfd3e6, { metal: 0.7, rough: 0.3 }), 0, 0.13, 0);
+      add(lock, geo.box(0.3, 0.26, 0.1), mat(0xf5b83d, { metal: 0.5, rough: 0.35 }), 0, 0, 0); add(lock, new THREE.TorusGeometry(0.1, 0.03, 16, 48, Math.PI), mat(0xcfd3e6, { metal: 0.7, rough: 0.3 }), 0, 0.13, 0);
       add(lock, new THREE.BoxGeometry(0.04, 0.09, 0.02), basic(0x1a1420), 0, -0.02, 0.055, { shadow: false });
       return { hinge, lightM, gl, lock }; });
     // the shadow figure on the wall
@@ -44,7 +44,7 @@ export function start() {
       hero.group.rotation.set(-0.16 * f + sad * 0.22, 0.75 * S.step + 0.12, tr * 2);
       hero.legL.pivot.rotation.x = sw * 0.5; hero.legR.pivot.rotation.x = -sw * 0.5;
       hero.aim(hero.armL, -0.25 + 0.2 * f, -1 + 1.15 * f, 0.85 * f - sw * 0.2); hero.aim(hero.armR, 0.25 - 0.2 * f, -1 + 1.15 * f, 0.85 * f + sw * 0.2);
-      hero.head.rotation.set(sad * 0.14 - f * 0.1, -0.35 * S.step + f * 0.15 + 0.2 * S.gx * f, sad * 0.1);
+      hero.head.rotation.set(sad * 0.14 - f * 0.1, -0.55 * S.step + f * 0.05 + 0.2 * S.gx * f, sad * 0.1);
       const c1 = (t * 0.7) % 1;
       let e = mixFace({ ...FACE.hopeful, gazeX: 0.5 * S.step }, { ...FACE.fear, gazeX: S.gx, gazeY: S.gy, sweatY: c1, sweat: 0.8 * Math.min(1, 3 * Math.sin(Math.PI * c1)) }, S.ff); e.open *= 1 + 0.08 * Math.sin(t * 12) * S.ff; e.width *= 1 + 0.03 * Math.sin(t * 10) * S.ff;
       e = mixFace(e, { ...FACE.sad, tearY: S.tearY, tear: Math.min(1, S.tearY * 5 + 0.001) }, sad); hero.setFace(withBlink(e, t, BLINKS));

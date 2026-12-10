@@ -7,7 +7,7 @@
 //   extra: blush 0..1, sweat 0..1 (+ sweatY 0..1), vein 0..1, tear 0..1 (+ tearY 0..1)
 import * as THREE from "../vendor/three/three.module.min.js";
 
-const N = 512, YAW = 1.12, UP = 1.0, DOWN = 1.1; // angular size of the face shell: larger = bigger features on the head
+const N = 512, YAW = 1.0, UP = 0.9, DOWN = 0.99; // angular size of the face shell: larger = bigger features on the head
 const INK = "#1c1016";
 export const FACE_NEUTRAL = { openL: 1, openR: 1, squint: 0, happy: 0, gazeX: 0, gazeY: 0, pupil: 1, sparkle: 0, browAng: 0, browH: 0, browAsym: 0,
   open: 0, width: 1, curve: 0.3, asym: 0, teeth: 0, tongue: 0, blush: 0.5, sweat: 0, sweatY: 0, vein: 0, tear: 0, tearY: 0 };
@@ -41,7 +41,7 @@ export function makeFace(R, o = {}) {
     const yT = EY - hU * 1.3, yB = EY + 6 + hL * 1.3, tI = -la * hU * 0.75, tO = la * hU * 0.45; // la<0 (angry): inner side of the lid drops
     const path = () => { g.beginPath(); g.moveTo(xi, yi); g.bezierCurveTo(xi + side * RX * 0.25, yT + tI, xo - side * RX * 0.35, yT + tO, xo, yo); g.bezierCurveTo(xo - side * RX * 0.3, yB, xi + side * RX * 0.3, yB, xi, yi); g.closePath(); };
     g.save(); path(); g.clip();
-    const sg = g.createRadialGradient(ex, EY + 6, 8, ex, EY, RX * 1.25); sg.addColorStop(0, "#ffffff"); sg.addColorStop(0.7, "#f6f3f7"); sg.addColorStop(1, "#c9c3d6"); g.fillStyle = sg; g.fillRect(ex - RX - 6, EY - RY * 1.5, RX * 2 + 12, RY * 3);
+    const sg = g.createRadialGradient(ex, EY + 6, 8, ex, EY, RX * 1.25); sg.addColorStop(0, "#ffffff"); sg.addColorStop(0.7, "#fbf9fa"); sg.addColorStop(1, "#f1ebec"); g.fillStyle = sg; g.fillRect(ex - RX - 6, EY - RY * 1.5, RX * 2 + 12, RY * 3);
     const ix = ex + cl(e.gazeX, -1, 1) * 19, iy = EY + 5 - cl(e.gazeY, -1, 1) * 17, ir = 42, pr = 20 * e.pupil;
     const ig = g.createRadialGradient(ix, iy + ir * 0.45, 2, ix, iy, ir); ig.addColorStop(0, iris[2]); ig.addColorStop(0.62, iris[1]); ig.addColorStop(1, iris[0]);
     g.fillStyle = ig; g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 3.5; g.stroke();
@@ -52,7 +52,7 @@ export function makeFace(R, o = {}) {
     g.restore();
     g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.moveTo(xi, yi); g.bezierCurveTo(xi + side * RX * 0.25, yT + tI, xo - side * RX * 0.35, yT + tO, xo, yo); g.stroke();
     g.lineWidth = 6; g.beginPath(); g.moveTo(xo, yo); g.lineTo(xo + side * 15, yo - 11 - tO * 0.3); g.stroke(); g.beginPath(); g.moveTo(xo - side * 10, yo - hU * 0.42 + tO * 0.5); g.lineTo(xo + side * 8, yo - hU * 0.42 - 12 + tO * 0.5); g.stroke();
-    g.strokeStyle = lineCol; g.lineWidth = 3.5; g.beginPath(); g.moveTo(xo, yo); g.bezierCurveTo(xo - side * RX * 0.3, yB, xi + side * RX * 0.3, yB, xi, yi); g.stroke();
+    g.strokeStyle = "rgba(150,72,46,.38)"; g.lineWidth = 2; g.beginPath(); g.moveTo(xo, yo); g.bezierCurveTo(xo - side * RX * 0.3, yB, xi + side * RX * 0.3, yB, xi, yi); g.stroke();
     if (sq > 0.25) { g.lineWidth = 4; g.beginPath(); g.moveTo(xi + side * 12, EY + 8 + hL + 12); g.quadraticCurveTo(ex, EY + hL + 26, xo - side * 10, EY + 6 + hL + 10); g.stroke(); }
   }
   function brow(side, e) {

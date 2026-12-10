@@ -14,12 +14,12 @@ export function start() {
     add(gauge, geo.cyl(0.05, 0.07, 1.0), mat(0x8b90b8, { metal: 0.6, rough: 0.35 }), 0, 0.5, 0); add(gauge, geo.cyl(0.25, 0.3, 0.1), mat(0x23264a), 0, 0.05, 0);
     const dial = new THREE.Group(); dial.position.set(0, 1.42, 0); gauge.add(dial);
     add(dial, geo.cyl(0.6, 0.6, 0.16).rotateX(Math.PI / 2), mat(0x23264a), 0, 0, 0);
-    const face = new THREE.Mesh(new THREE.CircleGeometry(0.52, 40), new THREE.MeshBasicMaterial({ toneMapped: false, map: st.textTex("", { cw: 512, ch: 512, draw: (g) => { g.fillStyle = "#f4f1fb"; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill();
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.52, 64), new THREE.MeshBasicMaterial({ toneMapped: false, map: st.textTex("", { cw: 512, ch: 512, draw: (g) => { g.fillStyle = "#f4f1fb"; g.beginPath(); g.arc(256, 256, 256, 0, 7); g.fill();
       [["#35d07f", 0.75, 1.25], ["#f5b83d", 1.25, 1.75], ["#e3202b", 1.75, 2.25]].forEach(([c, a, b]) => { g.strokeStyle = c; g.lineWidth = 70; g.beginPath(); g.arc(256, 256, 190, a * Math.PI, b * Math.PI); g.stroke(); }); } }) }));
     face.position.z = 0.085; dial.add(face);
     // the reading is a wedge that fills up behind the needle: its leading edge sweeps, and what it covers stays covered (a bare thin needle would strobe)
     const wedge = new THREE.Mesh(new THREE.CircleGeometry(0.44, 48, 0, 0.01), basic(0x14151f, { transparent: true, opacity: 0.6 })); wedge.position.z = 0.092; dial.add(wedge);
-    const needle = new THREE.Group(); needle.position.z = 0.1; dial.add(needle); add(needle, new THREE.BoxGeometry(0.06, 0.46, 0.02), basic(0x14151f), 0, 0.19, 0, { shadow: false }); add(dial, new THREE.SphereGeometry(0.06, 12, 8), basic(0x14151f), 0, 0, 0.11, { shadow: false });
+    const needle = new THREE.Group(); needle.position.z = 0.1; dial.add(needle); add(needle, new THREE.BoxGeometry(0.06, 0.46, 0.02), basic(0x14151f), 0, 0.19, 0, { shadow: false }); add(dial, new THREE.SphereGeometry(0.06, 48, 24), basic(0x14151f), 0, 0, 0.11, { shadow: false });
     // glowing bridge
     const planks = Array.from({ length: 5 }, (_, i) => { const x = HX + 1.25 + i * 0.36, m = add(scene, geo.box(0.3, 0.07, 0.8), new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x4fd0ff, emissiveIntensity: 1.2, flatShading: true }), x, 0.014, 0.05, { receive: false }); // 0.014 up: the plank tops are never coplanar with the island tops (z-fighting)
       const gl = st.glow(0x6fdcff, 1.0, 0.35); gl.position.set(x, 0.05, 0.05); scene.add(gl); return { m, gl, x, i, r: st.rnd() - 0.5 }; });
@@ -38,7 +38,7 @@ export function start() {
          f3 = S.f3, f4 = S.f4;
       hero.group.position.set(HX + jit, 0.94, 0.1); hero.group.rotation.set(0.1 * rg - 0.08 * f3, S.hRot, jit);
       hero.aim(hero.armL, -0.3 - 0.25 * f3 + 0.2 * f4, -1 + 0.55 * rg + 0.9 * f3 - 0.7 * f4, 0.35 * rg + 0.3 * S.f2); hero.aim(hero.armR, 0.3 + 0.25 * f3 - 0.2 * f4 + 0.5 * S.f2 * (1 - f3), -1 + 0.55 * rg + 0.9 * f3 - 0.7 * f4 + 0.9 * S.f2 * (1 - f3), 0.35 * rg + 0.6 * S.f2 * (1 - f3));
-      hero.head.rotation.set(0.08 * rg - 0.22 * f3 * (1 - f4) - 0.16 * f4, 0.1 * S.f2 * (1 - f3), jit * 3 + 0.06 * f4);
+      hero.head.rotation.set(0.08 * rg - 0.22 * f3 * (1 - f4) - 0.16 * f4, -0.06 * S.f2 * (1 - f3) - Math.max(0, S.hRot - 0.35) - 0.2 * Math.min(0.35, S.hRot), jit * 3 + 0.06 * f4); // the head stays turned to the camera when the body turns to the friend
       hero.head.scale.set(1 + 0.1 * S.pop, 1 - 0.1 * S.pop + 0.05 * f3 * (1 - f4), 1 + 0.1 * S.pop);
       hero.setFlush(S.flush);
       let e = mixFace(ANNOYED, FACE.furious, S.f1); e.vein = Math.min(1, Math.max(0, (S.f1 - 0.8) * 5)) * (1 + 0.1 * Math.sin(t * 8)); e.gazeX = S.gx;
@@ -46,7 +46,7 @@ export function start() {
       e = mixFace(e, FACE.shocked, f3); e = mixFace(e, FACE.regret, f4);
       hero.setFace(withBlink(e, t, [0.02, 3.05]));
       const o2 = S.o2, tn = S.turn; other.group.rotation.y = -0.85 + tn * 0.2; other.group.position.set(OX + 0.06 * S.o1 * (1 - o2), 0.94 - 0.03 * tn, 0); other.group.rotation.x = -0.06 * S.o1 + 0.1 * tn;
-      other.head.rotation.set(0.28 * o2 + 0.1 * tn, 0.3 - 0.22 * tn, -0.08 * o2); other.head.scale.set(1 - 0.06 * S.oPop, 1 + 0.08 * S.oPop, 1 - 0.06 * S.oPop);
+      other.head.rotation.set(0.28 * o2 + 0.1 * tn, 0.43 - 0.22 * tn, -0.08 * o2); other.head.scale.set(1 - 0.06 * S.oPop, 1 + 0.08 * S.oPop, 1 - 0.06 * S.oPop);
       other.aim(other.armL, -0.2, -1 + 0.6 * S.o1, 0.5 * S.o1); other.aim(other.armR, 0.2, -1 + 0.6 * S.o1, 0.5 * S.o1); // the hands stay up, guarding, while the head turns away
       let oe = mixFace(CALM, WORRIED, S.o1); oe = mixFace(oe, { ...FACE.hurt, tearY: S.tearY, tear: Math.min(1, S.tearY * 4 + 0.001) }, o2); oe.open *= 1 + 0.06 * Math.sin(t * 10) * o2; other.setFace(withBlink(oe, t, [3.2]));
       needle.rotation.z = 2.1 - 4.2 * S.needle;

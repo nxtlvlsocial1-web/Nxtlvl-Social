@@ -74,7 +74,7 @@ export function makeKit(style) {
   }
   // ---- geometry (segment counts follow the look) ----
   const makeGeo = (low, seg) => ({
-    sphere: (r) => (low ? new THREE.IcosahedronGeometry(r, 1) : new THREE.SphereGeometry(r, 40, 28)),
+    sphere: (r) => (low ? new THREE.IcosahedronGeometry(r, 1) : new THREE.SphereGeometry(r, 48, 32)),
     cap: (r, theta) => new THREE.SphereGeometry(r, seg(28, 8), seg(12, 4), 0, Math.PI * 2, 0, theta),
     capsule: (r, len) => new THREE.CapsuleGeometry(r, len, seg(12, 2), seg(28, 7)),
     cyl: (rt, rb, h, open = false) => new THREE.CylinderGeometry(rt, rb, h, seg(44, 8), 1, open),
@@ -83,9 +83,13 @@ export function makeKit(style) {
     box: (w, h, d, r = 0.06) => (low ? new THREE.BoxGeometry(w, h, d) : rboxGeo(w, h, d, r)),
     disc: (r) => new THREE.CircleGeometry(r, seg(36, 8)),
   });
-  const geo = makeGeo(low, seg), cg = ac ? makeGeo(false, (hi) => hi) : geo, cseg = ac ? (hi) => hi : seg;
+  const cg = ac ? makeGeo(false, (hi) => Math.max(hi, 12)) : makeGeo(low, seg), cseg = ac ? (hi) => hi : seg;
+  // AC sets: boxes stay crisp, but every round shape is built with 48+ segments and shaded smooth, so no circle shows a polygon edge
+  const rnd48 = makeGeo(false, (hi) => Math.max(hi, hi <= 12 ? 16 : 48)), smoothOf = new Map();
+  const geo = ac ? Object.fromEntries(Object.keys(rnd48).map((k) => [k, k === "box" ? (w, h, d) => new THREE.BoxGeometry(w, h, d) : (...a) => { const g = rnd48[k](...a); g.userData.round = true; return g; }])) : cg;
   // add(): mesh + shadows + (toon) ink outline child
   function add(parent, g, m, x = 0, y = 0, z = 0, o = {}) {
+    if (g.userData.round && m.flatShading) { let s = smoothOf.get(m); if (!s) { s = m.clone(); s.flatShading = false; smoothOf.set(m, s); } m = s; }
     const mesh = new THREE.Mesh(g, m); mesh.position.set(x, y, z);
     mesh.castShadow = o.shadow ?? true; mesh.receiveShadow = o.receive ?? true; parent.add(mesh);
     if (toon && (o.outline ?? true)) mesh.add(new THREE.Mesh(g, outlineMat(o.ink ?? 0.018)));
@@ -151,6 +155,7 @@ export function makeKit(style) {
   // ---- the recurring character: capsule body, big head with a face rig, two arm pivots. Stands along +Y, faces +Z. ----
   function makeArm(sleeveMat, handMat, len = 0.55, of = null, skin = null) {
     const pivot = new THREE.Group();
+    if (of) add(pivot, cg.sphere(0.112), sleeveMat, 0, 0, 0); // rounded shoulder: the sleeve carries on over it and into the torso
     if (of && of.sleeves === "short") { add(pivot, cg.capsule(0.068, len - 0.16), skin, 0, len / 2 - 0.02, 0); add(pivot, cg.capsule(0.086, 0.1), sleeveMat, 0, 0.07, 0);
       add(pivot, cg.cyl(0.09, 0.09, 0.035), clothMat(of.cuff ?? of.top), 0, 0.185, 0); }
     else if (of && of.sleeves === "rolled") { add(pivot, cg.capsule(0.068, len - 0.16), skin, 0, len / 2 - 0.02, 0); add(pivot, cg.capsule(0.084, 0.2), sleeveMat, 0, 0.12, 0);
@@ -160,7 +165,10 @@ export function makeKit(style) {
     return { pivot, hand, len };
   }
   function makeCharacter(o = {}) {
-    const R = o.R ?? 0.34, skin = skinMat(o.skin ?? 0xf2b48c), hairM = cmat(o.hair ?? 0x3b2418, { rough: 0.35, coat: 0.5 });
+    // hair (film characters) is a matcap: it carries its own soft shading and takes no scene light, so the red rim never stains it
+    const hairCap = (c) => new THREE.MeshMatcapMaterial({ matcap: canvasTex(256, 256, (g) => { g.fillStyle = hexCss(tint(c, -0.55)); g.fillRect(0, 0, 256, 256);
+      const gr = g.createRadialGradient(104, 84, 6, 128, 128, 128); gr.addColorStop(0, hexCss(tint(c, 0.13))); gr.addColorStop(0.35, hexCss(c)); gr.addColorStop(1, hexCss(tint(c, -0.55))); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill(); }) });
+    const R = o.R ?? 0.34, skin = skinMat(o.skin ?? 0xf2b48c), hairM = F ? hairCap(o.hair ?? 0x33201a) : cmat(o.hair ?? 0x3b2418, { rough: 0.35, coat: 0.5 });
     const of = F && o.outfit ? (typeof o.outfit === "string" ? OUTFITS[o.outfit] : o.outfit) : null;
     const pj = of ? clothMat(of.sleeveColor ?? of.top, { map: (() => { if (!of.pattern || of.sleeveColor) return null; const t = new THREE.CanvasTexture(swatch(of.top, of.pattern)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); return t; })(), sheen: of.sleeveColor ?? of.top })
       : cmat(o.pj ?? 0xf6e7c8, { rough: 0.8, sheen: 0.6 });
@@ -174,7 +182,7 @@ export function makeKit(style) {
       if (of.tie) { const tm = clothMat(of.tie, { rough: 0.55 }); add(group, cg.box(0.075, 0.07, 0.04, 0.015), tm, 0, 0.385, 0.225).rotation.x = -0.45;
         const blade = add(group, new THREE.CylinderGeometry(0.03, 0.062, 0.32, 4, 1), tm, 0, 0.2, 0.262); blade.rotation.y = Math.PI / 4; blade.scale.set(1, 1, 0.3); blade.rotation.order = "YXZ";
         const tip = add(group, new THREE.ConeGeometry(0.062, 0.07, 4), tm, 0, 0.005, 0.262); tip.rotation.set(Math.PI, Math.PI / 4, 0); tip.scale.set(1, 1, 0.3); }
-      if (of.hood) { const h = add(group, cg.sphere(0.24), clothMat(of.top), 0, 0.52, -0.2); h.scale.set(1.05, 0.8, 0.7); }
+      if (of.hood) { const h = add(group, cg.sphere(0.2), clothMat(of.collar ?? of.top), 0, 0.455, -0.17); h.scale.set(1.12, 0.5, 0.8); } // the hood lies low behind the neck, narrower than the head
       if (of.strings) [-1, 1].forEach((s) => { add(group, cg.capsule(0.02, 0.12), cmat(of.strings, { rough: 0.6 }), s * 0.075, 0.3, 0.25, { shadow: false }); add(group, cg.sphere(0.028), cmat(of.strings, { rough: 0.6 }), s * 0.075, 0.21, 0.256, { shadow: false }); }); // chunky cords: hairline details strobe when the body moves
       if (of.hemRing) add(group, cg.torus(BR + 0.004, 0.026), clothMat(of.hemRing), 0, (of.hem ?? -0.22) + 0.02, 0).rotation.x = Math.PI / 2;
       if (of.skirt) add(group, new THREE.CylinderGeometry(BR + 0.004, 0.33, 0.44, 40, 1, true), clothMat(of.top, { map: (() => { const t = new THREE.CanvasTexture(swatch(of.top, of.pattern)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 2.4); return t; })(), side: THREE.DoubleSide }), 0, -0.42, 0);
@@ -182,19 +190,32 @@ export function makeKit(style) {
       add(group, cg.capsule(0.25, 0.5), pj, 0, 0, 0);
       add(group, cg.torus(0.2, 0.05), cmat(RED), 0, 0.47, 0).rotation.x = Math.PI / 2; // collar
     }
-    const head = new THREE.Group(); head.position.set(0, 0.5 + R * 0.6, 0); group.add(head);
+    const NECK = of ? 0.15 : 0; // dressed characters get a short neck: the head sits clear of the collar
+    const head = new THREE.Group(); head.position.set(0, 0.5 + R * 0.6 + NECK, 0); group.add(head);
+    if (of) add(group, cg.cyl(0.095, 0.105, 0.26), skin, 0, 0.53, 0);
     add(head, cg.sphere(R), skin, 0, 0, 0, { ink: 0.02 });
     [-1, 1].forEach((s) => add(head, cg.sphere(R * 0.2), skin, s * R * 0.97, -R * 0.02, 0).scale.set(0.5, 1, 0.8));
     // hair: tilted cap + fringe tufts
     const hair = new THREE.Group(); hair.rotation.x = -0.8; head.add(hair);
-    add(hair, cg.cap(R * 1.07, 1.58), hairM, 0, 0, 0, { ink: 0.02 });
-    [[-0.5, 0.2], [0, 0.26], [0.5, 0.2], [0.26, 0.3], [-0.26, 0.3]].forEach(([yaw, len], i) => {
+    // Film hair is ONE mesh: a shell that hugs the skull, with a symmetric hairline drawn as a smooth curve (high over the forehead,
+    // down to the ears, low at the nape) and a soft swept-up quiff built into the same surface. Nothing is stacked on top.
+    const hairGeo = () => { const NA = 96, NP = 28, pos = [], idx = [], qd = new THREE.Vector3(0, Math.cos(0.5), Math.sin(0.5));
+      for (let a = 0; a <= NA; a++) { const phi = Math.PI + (a / NA) * Math.PI * 2, L = 0.8 + 1.2 * Math.pow(0.5 - 0.5 * Math.cos(phi), 1.15); // seam at the back
+        for (let p = 0; p <= NP; p++) { const th = (L * p) / NP, d = new THREE.Vector3(Math.sin(th) * Math.sin(phi), Math.cos(th), Math.sin(th) * Math.cos(phi));
+          const edge = Math.min(1, (L - th) / 0.4), lift = edge * edge * (3 - 2 * edge), q = Math.exp(-Math.pow(d.angleTo(qd), 2) / 0.2);
+          const r = R * (1.018 + 0.07 * lift + 0.085 * q * lift); pos.push(d.x * r, d.y * r, d.z * r); } }
+      for (let a = 0; a < NA; a++) for (let p = 0; p < NP; p++) { const i0 = a * (NP + 1) + p, i1 = i0 + NP + 1; idx.push(i0, i0 + 1, i1 + 1, i0, i1 + 1, i1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+    if (F) { hair.rotation.x = 0; add(hair, hairGeo(), hairM, 0, 0, 0); }
+    else add(hair, cg.cap(R * 1.07, 1.58), hairM, 0, 0, 0, { ink: 0.02 });
+    if (F) { /* no tufts */ }
+    else [[-0.5, 0.2], [0, 0.26], [0.5, 0.2], [0.26, 0.3], [-0.26, 0.3]].forEach(([yaw, len], i) => {
       const tuft = toon || LP ? add(head, cg.cone(R * 0.24, R * (0.55 + len)), hairM) : add(head, cg.sphere(R * 0.3), hairM);
       onFace(tuft, R, yaw, 1.02 - (i > 2 ? 0.16 : 0), 0.96); if (toon || LP) tuft.rotation.x += Math.PI * 0.55; else tuft.scale.set(1, 0.55, 0.8); });
     // face: AC/A characters use the hand-drawn canvas face (face2d.js); pass { face3d: true } for the old 3D rig
     let setFace, face2d = null;
     if (F && !o.face3d) {
-      face2d = makeFace(R, { iris: o.irisPaint, brow: o.browPaint }); head.add(face2d.mesh);
+      face2d = makeFace(R, { iris: o.irisPaint, brow: o.browPaint }); head.add(face2d.mesh); face2d.mesh.name = "face";
       add(head, cg.sphere(R * 0.075), skin, 0, -R * 0.17, R * 0.975, { outline: false, shadow: false });
       setFace = (e) => face2d.draw(e.v2 ? e : legacyToV2(e)); // { v2: true, ...face2d params } or the old 3D-rig params
     } else {
@@ -235,8 +256,9 @@ export function makeKit(style) {
     }
     if (o.hairStyle === "bob") { [-1, 1].forEach((s) => { const l = add(head, cg.sphere(R * 0.36), hairM, s * R * 0.86, -R * 0.2, -R * 0.12); l.scale.set(0.55, 1.5, 0.95); }); add(head, cg.sphere(R * 0.8), hairM, 0, -R * 0.15, -R * 0.42).scale.set(1.1, 1.1, 0.75); add(head, cg.sphere(R * 0.2), cmat(RED), R * 0.62, R * 0.72, R * 0.5).scale.set(1.3, 0.8, 0.6); }
     const armL = makeArm(pj, skin, 0.55, of, skin), armR = makeArm(pj, skin, 0.55, of, skin);
-    armL.pivot.position.set(-0.27, 0.3, 0); armR.pivot.position.set(0.27, 0.3, 0);
-    armL.pivot.rotation.z = Math.PI - 0.12; armR.pivot.rotation.z = Math.PI + 0.12; group.add(armL.pivot, armR.pivot);
+    const SX = of ? 0.305 : 0.27, SA = of ? 0.2 : 0.12; // dressed: the shoulders sit just outside the torso and the arms hang clear of it
+    armL.pivot.position.set(-SX, 0.3, 0); armR.pivot.position.set(SX, 0.3, 0);
+    armL.pivot.rotation.z = Math.PI - SA; armR.pivot.rotation.z = Math.PI + SA; group.add(armL.pivot, armR.pivot);
     // legs: pivot at the hip, leg hangs along -Y; feet reach y = -0.94 (stand the group at y 0.94)
     const legTex = of && of.pantsPattern ? (() => { const t = new THREE.CanvasTexture(swatch(of.pants, of.pantsPattern)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); return t; })() : null;
     const pants = of ? clothMat(of.pants, { map: legTex, sheen: of.pants }) : cmat(o.pants ?? 0x3d4f9c, { rough: 0.8, sheen: 0.5 }), shoeM = cmat((of && of.shoe) ?? o.shoe ?? 0xffffff, { rough: 0.4 });

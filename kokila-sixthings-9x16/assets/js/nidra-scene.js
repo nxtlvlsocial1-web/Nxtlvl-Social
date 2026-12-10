@@ -62,10 +62,10 @@ export function startNidra(style, opt = {}) {
   const win = new THREE.Group(); win.position.set(-1.3, 2.0, -1.8); room.add(win);
   const paneMat = basic(0x1c2a66); win.add(new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.96), paneMat));
   const starMat = basic(0xffffff, { transparent: true });
-  [[-0.38, 0.3], [-0.22, -0.1], [-0.05, 0.33], [0.1, -0.3], [-0.4, -0.3], [0.38, -0.15], [0.2, 0.02]].forEach(([x, y], i) => { const s = new THREE.Mesh(new THREE.CircleGeometry(0.014 + (i % 3) * 0.006, 8), starMat); s.position.set(x, y, 0.004); win.add(s); });
-  const moon = new THREE.Mesh(new THREE.CircleGeometry(0.16, 40), basic(0xfff3c4)); moon.position.set(0.22, 0.2, 0.006); win.add(moon);
-  const moonBite = new THREE.Mesh(new THREE.CircleGeometry(0.135, 40), paneMat); moonBite.position.set(0.085, 0.06, 0.002); moon.add(moonBite);
-  const sun = new THREE.Mesh(new THREE.CircleGeometry(0.19, 40), basic(0xffd34d)); sun.position.set(-0.2, 0.1, 0.008); win.add(sun);
+  [[-0.38, 0.3], [-0.22, -0.1], [-0.05, 0.33], [0.1, -0.3], [-0.4, -0.3], [0.38, -0.15], [0.2, 0.02]].forEach(([x, y], i) => { const s = new THREE.Mesh(new THREE.CircleGeometry(0.014 + (i % 3) * 0.006, 48), starMat); s.position.set(x, y, 0.004); win.add(s); });
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(0.16, 64), basic(0xfff3c4)); moon.position.set(0.22, 0.2, 0.006); win.add(moon);
+  const moonBite = new THREE.Mesh(new THREE.CircleGeometry(0.135, 64), paneMat); moonBite.position.set(0.085, 0.06, 0.002); moon.add(moonBite);
+  const sun = new THREE.Mesh(new THREE.CircleGeometry(0.19, 64), basic(0xffd34d)); sun.position.set(-0.2, 0.1, 0.008); win.add(sun);
   add(win, geo.box(1.2, 0.1, 0.12, 0.04), mCream, 0, 0.53, 0.04); add(win, geo.box(1.32, 0.12, 0.2, 0.04), mCream, 0, -0.54, 0.07);
   add(win, geo.box(0.1, 1.1, 0.12, 0.04), mCream, -0.55, 0, 0.04); add(win, geo.box(0.1, 1.1, 0.12, 0.04), mCream, 0.55, 0, 0.04);
   add(win, geo.box(0.05, 1.0, 0.06, 0.02), mCream, 0, 0, 0.03, { outline: false }); add(win, geo.box(1.06, 0.05, 0.06, 0.02), mCream, 0, 0, 0.03, { outline: false });
@@ -123,7 +123,7 @@ export function startNidra(style, opt = {}) {
   add(hammer, geo.cyl(0.014, 0.014, 0.12), mDark, 0, 0.06, 0, { outline: false }); add(hammer, geo.sphere(0.04), mDark, 0, 0.13, 0, { outline: false });
   [-1, 1].forEach((s) => { add(clockB, geo.capsule(0.03, 0.1), mDark, s * 0.2, 0.05, 0, { outline: false }).rotation.z = s * 0.5; });
   const arcMat = [0, 1].map(() => basic(0xffffff, { transparent: true, opacity: 0 }));
-  [-1, 1].forEach((s) => [0, 1].forEach((k) => { const a = new THREE.Mesh(new THREE.TorusGeometry(0.46 + k * 0.13, 0.018, 8, 24, 0.9), arcMat[k]);
+  [-1, 1].forEach((s) => [0, 1].forEach((k) => { const a = new THREE.Mesh(new THREE.TorusGeometry(0.46 + k * 0.13, 0.018, 12, 48, 0.9), arcMat[k]);
     a.position.set(0, 0.42, 0.06); a.rotation.z = s > 0 ? 0.25 : Math.PI - 0.9 - 0.25; clock.add(a); }));
   // props: plant, slippers, books, floor lamp
   const plant = new THREE.Group(); plant.position.set(-1.62, 0, 0.95); room.add(plant);
@@ -148,8 +148,8 @@ export function startNidra(style, opt = {}) {
     { t0: 5.46, out: 6.92, hover: new THREE.Vector3(1.3, 2.9, -0.6), side: 0.6, el: document.getElementById("ol1") },
     { t0: 6.14, out: 7.18, hover: new THREE.Vector3(0.55, 2.36, -0.3), side: 0.15, el: document.getElementById("ol2") },
   ].map((o) => { o.g = new THREE.Group(); scene.add(o.g);
-    o.core = new THREE.Mesh(K.low ? new THREE.IcosahedronGeometry(0.17, 0) : new THREE.SphereGeometry(0.16, 32, 24), basic(0xffd45e, { transparent: true })); o.g.add(o.core);
-    if (K.toon) { o.ink = new THREE.Mesh(new THREE.SphereGeometry(0.185, 32, 24), basic(0x150c1a, { side: THREE.BackSide })); o.g.add(o.ink); }
+    o.core = new THREE.Mesh(new THREE.SphereGeometry(0.16, 48, 32), basic(0xffd45e, { transparent: true })); o.g.add(o.core);
+    if (K.toon) { o.ink = new THREE.Mesh(new THREE.SphereGeometry(0.185, 48, 32), basic(0x150c1a, { side: THREE.BackSide })); o.g.add(o.ink); }
     o.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: K.ac ? 0xffe2a0 : 0xffa726, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending })); o.g.add(o.glow);
     o.light = new THREE.PointLight(K.ac ? 0xfff0d0 : 0xffc977, 0, K.ac ? 2.2 : 3.2, 1.6); o.g.add(o.light); return o; });
   const zEls = [0, 1, 2].map((i) => document.getElementById("z" + i));

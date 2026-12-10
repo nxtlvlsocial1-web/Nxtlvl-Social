@@ -14,7 +14,7 @@
       tl.to(S, { dist: 4.05, duration: 2.55, ease: "none" }, 0);
       tl.to(S, { f2: 1, gx: 0.8, duration: 0.36, ease: "sine.inOut" }, 2.14);
       // B (cut): two islands and the glowing bridge; the hero shouts, the other person flinches; bridge cracks and breaks on "relationships"
-      tl.set(S, { dist: 8.6, az: 0, el: 8 * D, tx: 0.12, ty: 1.35, tz: 0, hRot: 0.95 }, 2.56);
+      tl.set(S, { dist: 8.6, az: 0, el: 8 * D, tx: 0.12, ty: 1.35, tz: 0, hRot: 0.6 }, 2.56);
       tl.to(S, { dist: 8.0, duration: 1.45, ease: "none" }, 2.57);
       tl.to(S, { o1: 1, duration: 0.4, ease: "sine.inOut" }, 2.72);
       tl.to(S, { crack: 1, duration: 0.3, ease: "power2.in" }, 3.62);

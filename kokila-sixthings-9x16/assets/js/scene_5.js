@@ -26,14 +26,14 @@ export function start() {
     const pl = new THREE.PointLight(0x7fb0ff, 1.6, 2.2, 1.6); pl.position.set(0, 0, -0.3); phone.add(pl);
     // dream bubble with a rocket
     const bub = new THREE.Group(); scene.add(bub);
-    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(0.82, 1), new THREE.MeshStandardMaterial({ color: 0xbcd4ff, transparent: true, opacity: 0.2, flatShading: true, roughness: 0.3, depthWrite: false })); bub.add(shell);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3 })); bub.add(edges);
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(0.82, 64, 40), new THREE.MeshStandardMaterial({ color: 0xbcd4ff, transparent: true, opacity: 0.2, roughness: 0.3, depthWrite: false })); bub.add(shell);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3 })); bub.add(edges); edges.visible = false;
     add(bub, geo.box(0.8, 0.1, 0.6), mat(0x8b90b8), -0.25, -0.55, 0); add(bub, geo.box(0.06, 0.7, 0.06), mat(0xe3202b), -0.6, -0.2, 0);
     const rocket = new THREE.Group(); rocket.position.set(-0.25, -0.5, 0); bub.add(rocket);
     add(rocket, geo.cyl(0.14, 0.14, 0.5), mat(0xf4f1fb), 0, 0.33, 0); add(rocket, geo.cone(0.14, 0.26), mat(RED), 0, 0.71, 0); [0, 1, 2].forEach((i) => { const f = add(rocket, geo.box(0.04, 0.2, 0.16), mat(RED), Math.sin((i * TAU) / 3) * 0.15, 0.16, Math.cos((i * TAU) / 3) * 0.15); f.rotation.y = (i * TAU) / 3; });
-    add(rocket, new THREE.SphereGeometry(0.05, 10, 8), basic(0x3b6cff), 0, 0.42, 0.135, { shadow: false });
-    const fz = Array.from({ length: 6 }, (_, i) => ({ m: add(bub, new THREE.IcosahedronGeometry(0.07, 0), basic(0xb9bdd6, { transparent: true }), 0, 0, 0, { shadow: false }), a: (i / 6) * TAU }));
-    const trail = [0.16, 0.11, 0.07].map((r) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), shell.material); scene.add(m); return m; });
+    add(rocket, new THREE.SphereGeometry(0.05, 48, 24), basic(0x3b6cff), 0, 0.42, 0.135, { shadow: false });
+    const fz = Array.from({ length: 6 }, (_, i) => ({ m: add(bub, new THREE.SphereGeometry(0.07, 48, 24), basic(0xb9bdd6, { transparent: true }), 0, 0, 0, { shadow: false }), a: (i / 6) * TAU }));
+    const trail = [0.16, 0.11, 0.07].map((r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 24), shell.material); scene.add(m); return m; });
     // wall calendar with empty pages
     const cal = new THREE.Group(); cal.position.set(1.42, 2.35, -1.66); scene.add(cal);
     add(cal, geo.box(0.95, 1.1, 0.05), mat(0xf4f1fb), 0, 0, 0); add(cal, geo.box(0.95, 0.24, 0.07), mat(RED), 0, 0.45, 0.01);
