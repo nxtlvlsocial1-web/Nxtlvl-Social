@@ -118,13 +118,20 @@ def pages(c):
             if m:
                 tk, n = m.group(1), int(m.group(2))
             if manual:
-                pg.append([tk.replace("_", " "), None, None])
+                at = re.match(r"(.+)@([0-9.]+)$", tk)      # word@12.34: this word lights up at that source time
+                pg.append([(at.group(1) if at else tk).replace("_", " "), float(at.group(2)) if at else None, None])
                 continue
             ws = W[wi:wi + n]
             wi += n
             if tk != "~":
                 pg.append([tk.replace("_", " "), ws[0]["s"], max(ws[-1]["e"], ws[0]["s"] + .08)])
-        if manual:
+        if manual and pg and any(w[1] is not None for w in pg):
+            assert force and all(w[1] is not None for w in pg), (c, raw)
+            ts = [w[1] for w in pg] + [force[1]]
+            assert force[0] <= ts[0] and all(a < b for a, b in zip(ts, ts[1:])), (c, raw)
+            for w, e in zip(pg, ts[1:]):
+                w[2] = e
+        elif manual:
             assert force, (c, raw)
             wt = [len(w[0]) + 2 for w in pg]
             t, span = force[0], force[1] - force[0]
