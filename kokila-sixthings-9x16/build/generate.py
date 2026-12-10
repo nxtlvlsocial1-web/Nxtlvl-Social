@@ -282,7 +282,7 @@ def layout():
         OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{clip}.mp4" data-start="{t0:.3f}" data-duration="{t1 - t0:.3f}" '
                     f'data-media-start="{at:.3f}" data-track-index="{5 + k % 2}" muted playsinline></video>')
         show(f"#{vid}", t0, t1)
-        js(f'tl.fromTo("#{vid}", {{scale: 1.18, rotationY: 14, filter: "blur(10px)"}}, {{scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}}, {t0:.3f});')
+        js(f'tl.fromTo("#{vid}", {{scale: 1.18, filter: "blur(10px)"}}, {{scale: 1.0, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}}, {t0:.3f});')
         js(f'tl.to("#{vid}", {{scale: 1.06, duration: {max(.3, t1 - t0 - .5):.2f}, ease: "none"}}, {t0 + .5:.3f});')
         CUES.append((t0 - .05, "whoosh"))
     for k, (wi, num, sk, en) in enumerate(ENEMIES):
