@@ -175,7 +175,7 @@ export function makeKit(style) {
         const blade = add(group, new THREE.CylinderGeometry(0.03, 0.062, 0.32, 4, 1), tm, 0, 0.2, 0.262); blade.rotation.y = Math.PI / 4; blade.scale.set(1, 1, 0.3); blade.rotation.order = "YXZ";
         const tip = add(group, new THREE.ConeGeometry(0.062, 0.07, 4), tm, 0, 0.005, 0.262); tip.rotation.set(Math.PI, Math.PI / 4, 0); tip.scale.set(1, 1, 0.3); }
       if (of.hood) { const h = add(group, cg.sphere(0.24), clothMat(of.top), 0, 0.52, -0.2); h.scale.set(1.05, 0.8, 0.7); }
-      if (of.strings) [-1, 1].forEach((s) => { add(group, cg.capsule(0.013, 0.15), cmat(of.strings, { rough: 0.6 }), s * 0.07, 0.3, 0.252, { shadow: false }); add(group, cg.sphere(0.022), cmat(of.strings, { rough: 0.6 }), s * 0.07, 0.2, 0.256, { shadow: false }); });
+      if (of.strings) [-1, 1].forEach((s) => { add(group, cg.capsule(0.02, 0.12), cmat(of.strings, { rough: 0.6 }), s * 0.075, 0.3, 0.25, { shadow: false }); add(group, cg.sphere(0.028), cmat(of.strings, { rough: 0.6 }), s * 0.075, 0.21, 0.256, { shadow: false }); }); // chunky cords: hairline details strobe when the body moves
       if (of.hemRing) add(group, cg.torus(BR + 0.004, 0.026), clothMat(of.hemRing), 0, (of.hem ?? -0.22) + 0.02, 0).rotation.x = Math.PI / 2;
       if (of.skirt) add(group, new THREE.CylinderGeometry(BR + 0.004, 0.33, 0.44, 40, 1, true), clothMat(of.top, { map: (() => { const t = new THREE.CanvasTexture(swatch(of.top, of.pattern)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 2.4); return t; })(), side: THREE.DoubleSide }), 0, -0.42, 0);
     } else {

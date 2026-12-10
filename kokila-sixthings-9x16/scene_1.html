@@ -55,58 +55,58 @@ html, body { width: 1080px; height: 1056px; overflow: hidden; background: #07080
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       const DUR = 6.54, D = Math.PI / 180;
-      // card: every target is put in its from-state first, and no property of a target is driven by two tweens (the pulse of the current dot is on its own property set)
-      gsap.set("#ec1", { opacity: 0 }); gsap.set("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }); gsap.set("#ec1 .cnum", { scale: 0, rotation: -40 });
-      gsap.set("#ec1 .csk, #ec1 .cen", { x: -40, opacity: 0 }); gsap.set("#ec1 .dots i", { scale: 0 }); gsap.set("#ec1 .dots", { opacity: 1 }); gsap.set("#ec1 .cardout", { rotationY: 0, opacity: 1 });
-      { const [cIn, cName, cEn, cEnd] = [0.01, 0.66, 1.26, 2.41], cOut = cEnd - 0.32;
+      // card: fades and settles in (no flip or spin: fine text that moves fast strobes), each property has one tween
+      gsap.set("#ec1", { opacity: 0 }); gsap.set("#ec1 .card3d", { scale: 0.93, y: 14, opacity: 0 }); gsap.set("#ec1 .cnum", { opacity: 0 });
+      gsap.set("#ec1 .csk, #ec1 .cen", { x: -12, opacity: 0 }); gsap.set("#ec1 .dots i", { opacity: 0 }); gsap.set("#ec1 .dots", { opacity: 1 }); gsap.set("#ec1 .cardout", { scale: 1, opacity: 1 });
+      { const [cIn, cName, cEn, cEnd] = [0.01, 0.66, 1.26, 2.41], cOut = cEnd - 0.3;
         tl.set("#ec1", { opacity: 1 }, cIn); tl.set("#ec1", { opacity: 0 }, cEnd);
-        tl.to("#ec1 .card3d", { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)" }, cIn);
-        tl.to("#ec1 .cnum", { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)" }, cIn + .15);
-        tl.to("#ec1 .csk", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, Math.max(cName, cIn + .25));
-        tl.to("#ec1 .cen", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, cEn);
-        tl.to("#ec1 .dots i", { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)" }, cIn + .2);
-        tl.to("#ec1 .dots i.on", { backgroundColor: "#e3202b", boxShadow: "0 0 0 5px rgba(227,32,43,.35)", duration: .2 }, cIn + .75);
-        tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, cOut);
-        tl.to("#ec1 .cardout", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+        tl.to("#ec1 .card3d", { scale: 1, y: 0, opacity: 1, duration: .4, ease: "sine.out" }, cIn);
+        tl.to("#ec1 .cnum", { opacity: 1, duration: .3, ease: "sine.inOut" }, cIn + .15);
+        tl.to("#ec1 .csk", { x: 0, opacity: 1, duration: .4, ease: "sine.out" }, Math.max(cName, cIn + .25));
+        tl.to("#ec1 .cen", { x: 0, opacity: 1, duration: .4, ease: "sine.out" }, cEn);
+        tl.to("#ec1 .dots i", { opacity: 1, duration: .3, stagger: .04, ease: "sine.inOut" }, cIn + .2);
+        tl.to("#ec1 .dots i.on", { backgroundColor: "#e3202b", duration: .25 }, cIn + .75); // colour only: GSAP cannot blend two box-shadow lists, and that tween depended on the seek order
+        tl.to("#ec1 .dots", { opacity: 0, duration: .25 }, cOut);
+        tl.to("#ec1 .cardout", { scale: 0.96, opacity: 0, duration: .28, ease: "sine.in" }, cOut); }
       // helpers for the scene state: a camera bump / head squash that rises and settles smoothly (no vibration)
       const bump = (t, k = 1, p = "shake") => { tl.to(S, { [p]: k, duration: 0.1, ease: "sine.out" }, t); tl.to(S, { [p]: 0, duration: 0.45, ease: "sine.inOut" }, t + 0.1); };
       const pop = (t, k = 1) => bump(t, k, "pop");
 
-      /* Scene 1 NIDRA. Shots: wide (slow settle) | cut close on the face + clock (alarm, slam) | cut wide (the night passes) | slow move to the orbs.
+      /* Scene 1 NIDRA. Four shots joined by cuts, each with only a slow drift: wide | close on the face + clock (alarm, slam) | wide (the night passes) | the orbs.
          Face blends (assets/js/face2d.js FACE): g1 sleep->grimace, pk one eye peeks, g2 ->smirk, g3 ->sleep, g4 ->content.
-         Every move is one smooth tween; the clock wobble is 3.2 Hz; nothing is a one- or two-frame state. */
-      const S = { az: 30 * D, el: 24 * D, dist: 8.2, tx: 0.2, ty: 1.5, tz: -0.7, ring: 0, arm: 0, slam: 0, squash: 1, tilt: 0, hand: 0, day: 0, zz: 0, impact: 0, inv: 0,
+         The clock wobble is 2.2 Hz and small; nothing is a one- or two-frame state. */
+      const S = { az: 28.5 * D, el: 24 * D, dist: 7.6, tx: 0.2, ty: 1.5, tz: -0.7, ring: 0, arm: 0, slam: 0, squash: 1, tilt: 0, hand: 0, day: 0, zz: 0, impact: 0, inv: 0,
                   g1: 0, pk: 0, g2: 0, g3: 0, g4: 0, snore: 1, sink: 0, pop: 0 };
-      tl.to(S, { dist: 7.2, az: 27 * D, duration: 1.15, ease: "sine.out" }, 0);
+      tl.to(S, { dist: 7.25, az: 27 * D, duration: 1.17, ease: "none" }, 0);
       tl.to(S, { zz: 1, duration: 0.2 }, 0.5);
       // (cut) alarm rings ("excessive sleep"): close on the face + clock; grimace, then one eye peeks
       tl.set(S, { dist: 3.9, az: 21 * D, el: 16 * D, tx: 0.58, ty: 1.34, tz: -1.15 }, 1.18);
-      tl.to(S, { dist: 3.6, duration: 1.24, ease: "none" }, 1.19);
-      tl.to(S, { ring: 1, duration: 0.12, ease: "sine.out" }, 1.31);
+      tl.to(S, { dist: 3.65, duration: 1.24, ease: "none" }, 1.19);
+      tl.to(S, { ring: 1, duration: 0.15, ease: "sine.out" }, 1.31);
       tl.to(S, { g1: 1, snore: 0, duration: 0.2, ease: "power2.out" }, 1.31);
       pop(1.31, 1);
       tl.to(S, { pk: 1, duration: 0.2, ease: "power2.out" }, 1.52);
-      tl.to(S, { arm: 1, duration: 0.3, ease: "sine.inOut" }, 1.42);
-      tl.to(S, { slam: 1, duration: 0.27, ease: "sine.in" }, 1.72);
+      tl.to(S, { arm: 1, duration: 0.55, ease: "none" }, 1.2);
+      tl.to(S, { slam: 1, duration: 0.24, ease: "sine.in" }, 1.75);
       // slam at 1.99: clock squashes, ringing stops, smug smirk, head sinks into the pillow
-      tl.to(S, { ring: 0, duration: 0.12, ease: "sine.out" }, 1.99);
+      tl.to(S, { ring: 0, duration: 0.15, ease: "sine.out" }, 1.99);
       bump(1.99, 1, "impact");
-      tl.to(S, { squash: 0.74, tilt: 0.1, duration: 0.1, ease: "sine.out" }, 1.99);
-      tl.to(S, { squash: 1, tilt: 0, duration: 0.5, ease: "sine.inOut" }, 2.09);
+      tl.to(S, { squash: 0.82, tilt: 0.07, duration: 0.12, ease: "sine.out" }, 1.99);
+      tl.to(S, { squash: 1, tilt: 0, duration: 0.34, ease: "sine.inOut" }, 2.11);
       tl.to(S, { g2: 1, duration: 0.22, ease: "power2.out" }, 2.01);
       pop(2.02, -0.5);
       tl.to(S, { sink: 1, duration: 0.4, ease: "power2.out" }, 2.07);
-      tl.to(S, { arm: 0, duration: 0.45, ease: "sine.inOut" }, 2.3);
+      tl.to(S, { arm: 0, duration: 0.7, ease: "sine.inOut" }, 2.3);
       // (cut) "It destroys your life": wide, slow arc; clock hands race, night -> day -> night; back to soft snoring
-      tl.set(S, { dist: 7.2, el: 24 * D, tx: 0.2, ty: 1.0, tz: -0.65, az: 12 * D }, 2.45);
-      tl.to(S, { az: -4 * D, duration: 1.3, ease: "sine.inOut" }, 2.46);
+      tl.set(S, { dist: 7.2, el: 24 * D, tx: 0.2, ty: 1.0, tz: -0.65, az: 8 * D }, 2.45);
+      tl.to(S, { az: 4 * D, duration: 1.3, ease: "none" }, 2.46);
       tl.to(S, { hand: 2, duration: 1.3, ease: "sine.inOut" }, 2.51);
       tl.to(S, { day: 1, duration: 0.5, ease: "sine.inOut" }, 2.59);
       tl.to(S, { day: 0, duration: 0.55, ease: "sine.inOut" }, 3.13);
       tl.to(S, { g3: 1, snore: 1, duration: 0.4, ease: "sine.inOut" }, 2.77);
-      // "stealing your time, discipline and opportunities": orbs leave, content smile
-      tl.to(S, { dist: 5.2, el: 18 * D, tx: 0.42, ty: 1.78, tz: -0.6, duration: 1.0, ease: "sine.inOut" }, 3.77);
-      tl.to(S, { az: 9 * D, duration: 2.75, ease: "sine.inOut" }, 3.78);
+      // (cut) "stealing your time, discipline and opportunities": orbs leave, content smile
+      tl.set(S, { dist: 5.25, el: 18 * D, tx: 0.42, ty: 1.78, tz: -0.6, az: 5 * D }, 3.77);
+      tl.to(S, { az: 9 * D, dist: 5.1, duration: 2.75, ease: "none" }, 3.78);
       tl.to(S, { g4: 1, snore: 0, duration: 0.4, ease: "sine.inOut" }, 4.12);
       tl.to(S, { zz: 0, duration: 0.3 }, 4.32);
       tl.set({}, {}, DUR);

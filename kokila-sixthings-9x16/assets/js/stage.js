@@ -51,7 +51,7 @@ export function makeStage(o = {}) {
     if (t.left) K.add(g, K.geo.box(0.22, t.left, d), K.mat(t.wall ?? 0x2c3158, { rough: 0.85 }), -w / 2 + 0.11, t.left / 2 - 0.15, 0, { shadow: false });
     if (t.blob ?? true) blobShadow(g, Math.max(w, d) * 2); return g; }
   // camera bump: S.shake is a smooth 0 -> 1 -> 0 pulse on the timeline (one dip, no vibration)
-  function setCam() { const ce = Math.cos(S.el), sh = -(S.shake || 0) * 0.03;
+  function setCam() { const ce = Math.cos(S.el), sh = -(S.shake || 0) * 0.014;
     camera.position.set(S.tx + S.dist * Math.sin(S.az) * ce, S.ty + sh + S.dist * Math.sin(S.el), S.tz + S.dist * Math.cos(S.az) * ce);
     camera.lookAt(S.tx, S.ty + sh, S.tz); camera.updateMatrixWorld(); }
   // run(frame): frame(t) poses the scene; called for every seek. Build waits for the fonts used by text textures.
@@ -60,10 +60,15 @@ export function makeStage(o = {}) {
     if (Math.abs(tl.time() - t) > 1e-5) tl.time(t, true); S._t = t;
     shards.forEach((b) => { b.m.position.set(b.x + Math.sin(t * b.sp + b.ph) * 0.12, b.y + Math.sin(t * b.sp * 0.6 + b.ph * 2) * 0.2, b.z); b.m.rotation.set(t * b.sp + b.ph, t * b.sp * 1.3, 0); });
     setCam(); frame(t); renderer.render(scene, camera); }
+  window.__three = { scene, camera }; // for the seek-order check (build/ tools snapshot the whole scene graph per frame)
   window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
   function run(build) { const ready = Promise.all([document.fonts.load('italic 900 64px "Mont"'), document.fonts.load('800 40px "Inter"')]).then(() => { frame = build(); renderAt(last); });
     window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {}; window.__hf.buildReady["scene3d"] = ready; return ready; }
   // a calendar page that drops off: fr 0..1 within one flip. The page falls and fades, so every pixel it crosses changes smoothly.
-  function dropPage(page, mat, fr, y0) { const f = clamp01(fr); page.position.y = y0 - 1.5 * f * f; page.rotation.set(-0.35 * f, 0, 0.3 * f); mat.opacity = 1 - clamp01((f - 0.5) / 0.5); page.visible = f > 0.001 && f < 0.999; }
-  return { dropPage, THREE, K, W, H, tl, S, dur, renderer, scene, camera, canvas, hemi, key, rimB, rimR, glowTex, rnd, clamp01, lerp, TAU, ease, project, place, textTex, sign, glow, blobShadow, island, run };
+  function dropPage(page, mat, fr, y0) { const f = clamp01(fr); page.position.y = y0 - 0.4 * f * f; page.rotation.set(-0.25 * f, 0, 0.12 * f); mat.opacity = clamp01(f / 0.15) * (1 - clamp01((f - 0.3) / 0.6)); page.visible = f > 0.001 && f < 0.999; }
+  // a calendar flip without anything flying: `shade` (a dark see-through plane h tall whose bottom edge is at yb) covers the old page and is wiped away
+  // from the top during the middle half of the flip (fr 0..1): covered for the first quarter, clean for the last quarter, so no part of the page
+  // is ever in a state for a single frame. Only an edge moves.
+  function flipShade(shade, fr, yb, h, on = true) { const k = on ? 1 - clamp01((clamp01(fr) - 0.25) / 0.5) : 0; shade.visible = k > 0.001; shade.scale.y = Math.max(0.001, k); shade.position.y = yb + (h * k) / 2; }
+  return { dropPage, flipShade, THREE, K, W, H, tl, S, dur, renderer, scene, camera, canvas, hemi, key, rimB, rimR, glowTex, rnd, clamp01, lerp, TAU, ease, project, place, textTex, sign, glow, blobShadow, island, run };
 }

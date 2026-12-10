@@ -19,8 +19,8 @@ export function start() {
     const grip = new THREE.Group(); grip.position.set(0, hero.armR.len, 0); hero.armR.pivot.add(grip);
     const phone = new THREE.Group(); phone.position.set(0, 0.13, -0.1225); grip.add(phone);
     add(phone, geo.box(0.22, 0.4, 0.035), mat(0x2f55d4, { rough: 0.4 }), 0, 0, 0); add(phone, geo.box(0.07, 0.07, 0.012), mat(0x9fb4ff, { rough: 0.3 }), -0.055, 0.14, 0.02, { shadow: false }); add(phone, geo.box(0.2, 0.38, 0.004), mat(0x0f1020), 0, 0, -0.0165, { shadow: false });
-    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.35), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex(64, 256, (g) => { ["#3b6cff", "#e3202b", "#35d07f", "#f5b83d", "#b06cff", "#3bd0ff"].forEach((c, i) => { g.fillStyle = "#f4f1fb"; g.fillRect(0, i * 43, 64, 43); g.fillStyle = c; g.fillRect(5, i * 43 + 5, 54, 30); }); }) }));
-    scr.material.map.repeat.set(1, 0.5); scr.position.z = -0.0185; scr.rotation.y = Math.PI; phone.add(scr);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.35), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex(64, 256, (g) => { ["#3b6cff", "#e3202b", "#35d07f", "#f5b83d", "#b06cff", "#3bd0ff"].forEach((c, i) => { g.fillStyle = "#f4f1fb"; g.fillRect(0, i * 43, 64, 43); g.fillStyle = c; g.fillRect(6, i * 43 + 7, 52, 29); }); }) }));
+    scr.material.map.repeat.set(1, 0.5); scr.position.z = -0.0198; scr.rotation.y = Math.PI; phone.add(scr);
     [-0.1, -0.05, 0.0].forEach((y) => { const f = add(phone, K.cg.capsule(0.021, 0.05), hero.skin, -0.092, y, -0.036, { shadow: false }); f.rotation.z = Math.PI / 2; add(phone, K.cg.sphere(0.024), hero.skin, -0.118, y, -0.012, { shadow: false }); });
     { const th = add(phone, K.cg.capsule(0.024, 0.05), hero.skin, 0.088, -0.08, -0.036, { shadow: false }); th.rotation.z = Math.PI / 2 - 0.5; add(phone, K.cg.sphere(0.026), hero.skin, 0.118, -0.1, -0.012, { shadow: false }); }
     const pl = new THREE.PointLight(0x7fb0ff, 1.6, 2.2, 1.6); pl.position.set(0, 0, -0.3); phone.add(pl);
@@ -37,23 +37,26 @@ export function start() {
     // wall calendar with empty pages
     const cal = new THREE.Group(); cal.position.set(1.42, 2.35, -1.66); scene.add(cal);
     add(cal, geo.box(0.95, 1.1, 0.05), mat(0xf4f1fb), 0, 0, 0); add(cal, geo.box(0.95, 0.24, 0.07), mat(RED), 0, 0.45, 0.01);
-    const page = new THREE.Group(); page.position.set(0, 0.32, 0.045); cal.add(page); const pageM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, transparent: true, side: THREE.DoubleSide }); add(page, new THREE.BoxGeometry(0.88, 0.8, 0.01), pageM, 0, -0.4, 0, { shadow: false });
+    // empty pages: the day number in the header counts up (a clean swap that holds) while a soft shade is wiped off each new blank page
+    const dayTex = Array.from({ length: 7 }, (_, i) => st.textTex("DAY " + (i + 1), { cw: 512, ch: 130, font: '800 92px "Inter"' }));
+    const dayM = new THREE.MeshBasicMaterial({ map: dayTex[0], transparent: true, toneMapped: false }); { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.208), dayM); m.position.set(0, 0.45, 0.047); cal.add(m); }
+    const shade = new THREE.Mesh(new THREE.PlaneGeometry(0.89, 0.84), basic(0x1b1f44, { transparent: true, opacity: 0.2, depthWrite: false })); shade.position.z = 0.03; cal.add(shade);
     const cEl = ["c3", "c2", "c1"].map((id) => document.getElementById(id)), bp = new THREE.Vector3(), hp = new THREE.Vector3(), np = new THREE.Vector3();
     return (t) => {
       const y = S.yawn, br = Math.sin(t * 2.2);
-      hero.head.rotation.set(0.3 - y * 0.5 + br * 0.015 - 0.22 * Math.max(0, S.gy), 0.12 - 0.25 * Math.max(0, S.gy), 0.08 + y * 0.05); hero.group.position.y = 1.08 + br * 0.008;
+      hero.head.rotation.set(0.3 - y * 0.36 + br * 0.015 - 0.22 * Math.max(0, S.gy), 0.12 - 0.25 * Math.max(0, S.gy), 0.08 + y * 0.05); hero.group.position.y = 1.08 + br * 0.008;
       const sw = S.show; hero.aim(hero.armR, -0.3 + 0.75 * sw, -0.5 + Math.sin(t * 5.5) * 0.02 * (1 - sw) - 0.15 * sw, 0.8); grip.rotation.order = "ZYX"; grip.rotation.set(-0.9 * (1 - sw), (Math.PI / 2) * sw, (-Math.PI / 4) * sw); // sw: the arm drops and the screen faces camera
-      scr.material.map.offset.y = (t * 0.45) % 1;
+      scr.material.map.offset.y = (t * 0.11) % 1; // a slow feed scroll (about one pixel a frame)
       let e = mixFace({ ...FACE.bored, gazeY: S.gy }, FACE.yawn, y); e = mixFace(e, { ...FACE.blank, gazeY: S.gy }, S.bl * (1 - y)); hero.setFace(withBlink(e, t, [0.5, 3.35, 5.7]));
       hero.head.scale.set(1 + 0.07 * S.pop, 1 - 0.1 * S.pop, 1 + 0.07 * S.pop);
-      const b = S.bub, bi = S.bubIn; bp.set(-0.78 - b * 0.8, 2.78 + b * 0.75 + Math.sin(t * 1.6) * 0.04, -0.6 - b * 0.6);
+      const b = S.bub, bi = S.bubIn; bp.set(-0.78 - b * 0.45, 2.78 + b * 0.4 + Math.sin(t * 1.6) * 0.04, -0.6 - b * 0.4);
       bub.position.copy(bp); bub.scale.setScalar(Math.max(0.001, bi * (1 - 0.52 * b))); bub.rotation.y = 0.25 + Math.sin(t * 0.9) * 0.08; shell.material.opacity = 0.2 * (1 - 0.4 * b); edges.material.opacity = 0.3 * (1 - 0.5 * b);
       hero.head.getWorldPosition(hp); trail.forEach((m, i) => { const k = (i + 1) / 4; m.position.lerpVectors(bp, hp, 0.42 + k * 0.42); m.position.y += 0.25 * (1 - k); m.scale.setScalar(Math.max(0.001, bi * (1 - 0.6 * b))); });
       const f = S.fizz; rocket.rotation.z = -0.16 * clamp01(f * 3); rocket.position.y = -0.5 + Math.sin(clamp01(f * 4) * Math.PI) * 0.06;
       fz.forEach((p) => { p.m.visible = f > 0 && f < 1; p.m.position.set(-0.25 + Math.cos(p.a) * f * 0.35, -0.48 + f * 0.12, Math.sin(p.a) * f * 0.35); p.m.scale.setScalar(0.5 + f * 1.6); p.m.material.opacity = 0.8 * (1 - f); });
       np.copy(bp); np.x += 0.42 * bub.scale.x; np.y += 0.1;
-      [S.n3, S.n2, S.n1].forEach((n, i) => st.place(cEl[i], np, 0, clamp01(n * 1.5), 0.4 + 0.6 * n));
-      st.dropPage(page, pageM, S.cal >= 6 ? 0 : S.cal % 1, 0.32); // empty pages drop off one after another
+      [S.n3, S.n2, S.n1].forEach((n, i) => st.place(cEl[i], np, 0, clamp01(n), 1)); // the countdown numbers fade in and out at full size
+      st.flipShade(shade, S.cal % 1, -0.53, 0.84, S.cal > 0.001 && S.cal < 5.999); dayM.map = dayTex[Math.min(6, Math.floor(S.cal + 1e-6))];
     };
   });
 }

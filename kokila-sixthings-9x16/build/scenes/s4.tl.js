@@ -7,29 +7,28 @@
       tl.to(S, { f1: 1, rage: 1, duration: 0.8, ease: "power2.in" }, 0.25);
       tl.to(S, { flush: 1, duration: 0.95, ease: "power2.in" }, 0.3);
       tl.to(S, { needle: 0.55, duration: 0.8, ease: "power1.in" }, 0.3);
-      tl.to(S, { needle: 1, duration: 0.2, ease: "power2.in" }, 1.11);
+      tl.to(S, { needle: 1, duration: 0.3, ease: "sine.inOut" }, 1.1);
       tl.to(S, { steam: 1, duration: 0.3 }, 0.9);
-      pop(1.24, 1);
+      pop(1.26, 0.6);
       bump(1.3, 1);
-      tl.to(S, { dist: 3.9, ty: 1.7, duration: 0.6, ease: "power1.inOut" }, 1.9);
-      tl.to(S, { f2: 1, gx: 0.8, duration: 0.24, ease: "power2.out" }, 2.2);
+      tl.to(S, { dist: 4.05, duration: 2.55, ease: "none" }, 0);
+      tl.to(S, { f2: 1, gx: 0.8, duration: 0.36, ease: "sine.inOut" }, 2.14);
       // B (cut): two islands and the glowing bridge; the hero shouts, the other person flinches; bridge cracks and breaks on "relationships"
       tl.set(S, { dist: 8.6, az: 0, el: 8 * D, tx: 0.12, ty: 1.35, tz: 0, hRot: 0.95 }, 2.56);
       tl.to(S, { dist: 8.0, duration: 1.45, ease: "none" }, 2.57);
-      tl.to(S, { o1: 1, duration: 0.25, ease: "power2.out" }, 2.75);
+      tl.to(S, { o1: 1, duration: 0.4, ease: "sine.inOut" }, 2.72);
       tl.to(S, { crack: 1, duration: 0.3, ease: "power2.in" }, 3.62);
       bump(3.99, 1);
       tl.to(S, { brk: 1, duration: 0.5, ease: "power1.in" }, 3.99);
-      tl.to(S, { f3: 1, steam: 0, rage: 0, duration: 0.22, ease: "power2.out" }, 3.99);
+      tl.to(S, { f3: 1, steam: 0, rage: 0, duration: 0.4, ease: "sine.inOut" }, 3.99);
       tl.to(S, { flush: 0.25, duration: 0.6 }, 4.0);
       // C (cut): the second person, hurt, a tear, turns away
       tl.set(S, { dist: 4.2, az: -12 * D, el: 3 * D, tx: OX - 0.05, ty: 1.72, tz: 0 }, 4.06);
-      tl.to(S, { o2: 1, duration: 0.25, ease: "power2.out" }, 3.99);
+      tl.to(S, { o2: 1, duration: 0.34, ease: "sine.inOut" }, 3.72);
       bump(4.0, 1, "oPop");
-      tl.to(S, { tearY: 1, duration: 0.6, ease: "power1.in" }, 4.1);
-      tl.to(S, { turn: 1, duration: 0.42, ease: "power2.inOut" }, 4.26);
+      tl.to(S, { tearY: 0.6, duration: 0.56, ease: "none" }, 4.06);
+      tl.to(S, { turn: 1, duration: 0.56, ease: "sine.inOut" }, 4.06);
       // D (cut): the hero, regretful, as the five reputation stars above him shatter one by one
-      tl.set(S, { dist: 4.3, az: 5 * D, el: 2 * D, tx: HX + 0.2, ty: 1.98, tz: 0.1, hRot: 0.12, gx: 0 }, 4.62);
-      tl.to(S, { stars: 1, duration: 0.36, ease: "none" }, 4.56);
-      tl.to(S, { f4: 1, duration: 0.3, ease: "power2.out" }, 4.95);
+      tl.set(S, { dist: 4.3, az: 5 * D, el: 2 * D, tx: HX + 0.2, ty: 1.98, tz: 0.1, hRot: 0.12, gx: 0, stars: 1 }, 4.62);
+      tl.to(S, { f4: 1, duration: 0.5, ease: "sine.inOut" }, 4.9);
       tl.to(S, { dist: 4.1, duration: 1.1, ease: "none" }, 4.63);

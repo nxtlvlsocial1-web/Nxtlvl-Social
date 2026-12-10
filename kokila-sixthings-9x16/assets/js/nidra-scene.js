@@ -95,8 +95,9 @@ export function startNidra(style, opt = {}) {
   // arms are posed in world space: detach the pivots from the body group
   const SHOULDER = new THREE.Vector3(0.45, 0.95, -0.94), UP = new THREE.Vector3(0, 1, 0);
   room.add(hero.armR.pivot, hero.armL.pivot); hero.armR.pivot.position.copy(SHOULDER); hero.armR.pivot.rotation.set(0, 0, 0);
+  if (K.ac) hero.armR.pivot.traverse((m) => { m.castShadow = false; }); // the swinging arm throws no thin shadow across the bedding
   hero.armL.pivot.position.set(-0.09, 0.95, -0.94); hero.armL.pivot.quaternion.setFromUnitVectors(UP, new THREE.Vector3(-0.35, 0.12, 0.93).normalize());
-  const dRest = new THREE.Vector3(0.2, 0.2, 0.96).normalize(), dRaise = new THREE.Vector3(0.8, 0.75, -0.25).normalize();
+  const dRest = new THREE.Vector3(0.2, 0.2, 0.96).normalize(), dRaise = (K.ac ? new THREE.Vector3(0.68, 0.52, -0.22) : new THREE.Vector3(0.8, 0.75, -0.25)).normalize(); // final look: a lower wind-up, so the arm travels less per frame
   const ARM = hero.armR.len, dSlam0 = new THREE.Vector3(0.5, 0.2, -0.2).normalize(), SLAM = SHOULDER.clone().addScaledVector(dSlam0, ARM);
   // nightstand + alarm clock, placed so the natural-length arm lands on the clock top
   const CS = 0.8, standTop = SLAM.y - 0.105 - 0.76 * CS; // the palm (hand radius 0.1) lands on the hammer top, not inside it
@@ -157,7 +158,7 @@ export function startNidra(style, opt = {}) {
     while (a < 360) { const gap = 2 + r2() * 7, w = 0.5 + r2() * 1.6; stops.push("transparent " + a.toFixed(2) + "deg " + (a + gap).toFixed(2) + "deg", "#fff " + (a + gap).toFixed(2) + "deg " + (a + gap + w).toFixed(2) + "deg"); a += gap + w; }
     fxSpeed.style.background = "conic-gradient(" + stops.join(",") + ")"; }
 
-  const eOut = gsap.parseEase("power3.out"), eIn = gsap.parseEase("power2.in"), eBack = gsap.parseEase("back.out(2.5)");
+  const eP2 = gsap.parseEase("power2.out"), eOut = gsap.parseEase("power3.out"), eIn = gsap.parseEase("power2.in"), eBack = gsap.parseEase("back.out(2.5)");
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
   const cNight = new THREE.Color(0x1c2a66), cDay = new THREE.Color(0x8fd6ff), cRimN = new THREE.Color(L.rim[0]), cRimD = new THREE.Color(0xfff0c4), cSkyN = new THREE.Color(L.hemi[0]), cSkyD = new THREE.Color(0xdff0ff);
   const v = new THREE.Vector3(), v2 = new THREE.Vector3(), q = new THREE.Quaternion(), dSlam = new THREE.Vector3();
@@ -170,8 +171,8 @@ export function startNidra(style, opt = {}) {
     t = Math.max(0, Math.min(DUR, t || 0)); const tc = t;
     if (Math.abs(tl.time() - t) > 1e-5) tl.time(t, true); // S holds the state for exactly this frame
     t += SHIFT; // everything below runs on the original test clock
-    const TAU = Math.PI * 2, shake = K.ac ? -S.impact * 0.03 : S.impact * Math.sin(t * 95) * 0.035; // AC: one smooth dip (S.impact is a 0 -> 1 -> 0 pulse)
-    const RING = K.ac ? 3.2 : 15; // alarm wobble in Hz; slow enough in the final look to read as a wobble, never a strobe
+    const TAU = Math.PI * 2, shake = K.ac ? -S.impact * 0.014 : S.impact * Math.sin(t * 95) * 0.035; // AC: one smooth dip (S.impact is a 0 -> 1 -> 0 pulse)
+    const RING = K.ac ? 2.2 : 15, RA = K.ac ? 0.46 : 1; // alarm wobble in Hz; slow enough in the final look to read as a wobble, never a strobe
     const ce = Math.cos(S.el);
     camera.position.set(S.tx + S.dist * Math.sin(S.az) * ce, S.ty + shake + S.dist * Math.sin(S.el), S.tz + S.dist * Math.cos(S.az) * ce);
     camera.lookAt(S.tx, S.ty + shake, S.tz); camera.updateMatrixWorld();
@@ -186,15 +187,15 @@ export function startNidra(style, opt = {}) {
     hero.head.position.set(HEAD0.x + hs * 0.008, HEAD0.y + S.sink * 0.03, HEAD0.z - S.sink * 0.05 + br * 0.006);
     hero.head.rotation.set(0.85 + S.sink * 0.1 - S.ring * 0.08, 0.32 + S.ring * 0.18 - S.sink * 0.1, S.sink * 0.14 + hs * 0.02);
     // alarm clock
-    clockB.rotation.z = hs * 0.13 + S.tilt; clockB.position.x = hs * 0.012;
+    clockB.rotation.z = hs * 0.13 * RA + S.tilt; clockB.position.x = hs * 0.012 * RA;
     clockB.scale.set(1 / Math.sqrt(S.squash), S.squash, 1 / Math.sqrt(S.squash));
     bells[0].rotation.z = 0.6 + S.ring * Math.sin(t * TAU * RING * (K.ac ? 1 : 2)) * 0.12; bells[1].rotation.z = -0.6 + S.ring * Math.sin(t * TAU * RING * (K.ac ? 1 : 2) + 1.3) * 0.12;
-    hammer.rotation.z = S.ring * Math.sin(t * TAU * RING * (K.ac ? 1 : 2)) * (K.ac ? 0.32 : 0.55);
+    hammer.rotation.z = S.ring * Math.sin(t * TAU * RING * (K.ac ? 1 : 2)) * (K.ac ? 0.12 : 0.55);
     arcMat.forEach((m, k) => { m.opacity = S.ring * (0.55 + 0.45 * Math.sin(t * TAU * (K.ac ? 2.2 : 7.5) - k * 1.6)); });
     handM.rotation.z = -(0.58 + S.hand) * TAU; handH.rotation.z = -(2.9 / 12 + S.hand / 12) * TAU;
     // right arm: rest on the blanket -> raise -> slam (rotation only, natural length)
     dSlam.copy(SLAM); dSlam.y -= (1 - S.squash) * 0.45; dSlam.sub(SHOULDER).normalize();
-    v2.copy(dRaise).lerp(dSlam, S.slam).normalize(); v.copy(dRest).lerp(v2, S.arm).normalize();
+    v2.copy(dRaise).lerp(dSlam, S.slam).normalize(); v.copy(dRest).lerp(v2, K.ac ? 0.55 * S.arm + 0.45 * (0.5 - 0.5 * Math.cos(Math.PI * S.arm)) : S.arm).normalize(); // final look: a soft start and stop with a lower top speed
     hero.armR.pivot.quaternion.setFromUnitVectors(UP, v);
     // sky cycle
     paneMat.color.copy(cNight).lerp(cDay, S.day); starMat.opacity = 1 - clamp01(S.day * 2.5);
@@ -209,7 +210,7 @@ export function startNidra(style, opt = {}) {
     ORBS.forEach((o) => {
       const u = t - o.t0;
       if (u < 0) { o.g.visible = false; o.el.style.opacity = "0"; return; }
-      const lift = eOut(clamp01(u / 0.55)), w = clamp01((t - o.out) / 0.8), fly = eIn(w), pop = Math.max(0.001, eBack(clamp01(u / 0.3)));
+      const lift = K.ac ? 0.5 - 0.5 * Math.cos(Math.PI * clamp01(u / 1.1)) : eOut(clamp01(u / 0.55)), w = clamp01((t - o.out) / 0.8), fly = eIn(w), pop = Math.max(0.001, K.ac ? 0.5 - 0.5 * Math.cos(Math.PI * clamp01(u / 0.4)) : eBack(clamp01(u / 0.3))); // final look: the orb grows in without an overshoot
       o.g.visible = true; o.g.position.lerpVectors(ORB_SRC, o.hover, lift);
       o.g.position.y += 0.06 * Math.sin(u * 3.2) * lift + u * 0.04 + fly * 2.9; o.g.position.x += o.side * (u * 0.05 + fly * 0.7);
       const dim = 1 - 0.75 * w, pulse = 1 + 0.06 * Math.sin(u * 9);
@@ -217,19 +218,21 @@ export function startNidra(style, opt = {}) {
       if (o.ink) { o.ink.scale.setScalar(pop * (1 - 0.25 * w)); o.ink.visible = w < 0.5; }
       o.glow.scale.setScalar((K.toon ? 1.2 : K.ac ? 1.05 : 1.5) * pop * pulse * (0.6 + 0.4 * dim)); o.glow.material.opacity = (K.toon ? 0.7 : K.ac ? 0.6 : 0.95) * dim;
       o.light.intensity = (K.toon ? 0 : K.ac ? 0.7 : 2.2) * dim * pop;
-      place(o.el, o.g.position, 92, clamp01((u - 0.02) / 0.1) * (0.25 + 0.75 * dim) * (1 - clamp01((w - 0.75) / 0.25)), 0.6 + 0.4 * eBack(clamp01((u - 0.02) / 0.3)));
+      if (K.ac) { v2.copy(o.hover); v2.y += 0.06 * Math.sin(u * 3.2) + u * 0.04; v2.x += o.side * u * 0.05; // the label fades in where the orb will hover and fades out before the orb leaves: text never travels fast
+        place(o.el, v2, 92, clamp01((u - 0.55) / 0.3) * (1 - clamp01(w / 0.2)), 1); }
+      else place(o.el, o.g.position, 92, clamp01((u - 0.02) / 0.1) * (0.25 + 0.75 * dim) * (1 - clamp01((w - 0.75) / 0.25)), 0.6 + 0.4 * eBack(clamp01((u - 0.02) / 0.3)));
     });
     // Zzz from the head
-    zEls.forEach((el, i) => { const c = (((t - 1.2 - i * 0.5) / 1.5) % 1 + 1) % 1;
+    const ZP = K.ac ? 2.4 : 1.5; zEls.forEach((el, i) => { const c = (((t - 1.2 - i * ZP / 3) / ZP) % 1 + 1) % 1;
       v2.set(0.5 + c * 0.42 + Math.sin(c * 6.28 + i) * 0.05, 1.5 + c * 0.7, -1.3);
-      const a = S.zz * Math.sin(Math.PI * Math.min(1, c * 1.05)) * (t > 1.2 + i * 0.5 ? 1 : 0);
+      const a = S.zz * Math.sin(Math.PI * Math.min(1, c * 1.05)) * (t > 1.2 + i * ZP / 3 ? 1 : 0);
       const zy = project(v2)[1], keep = opt.cardEnd && tc < opt.cardEnd + 0.1 ? clamp01((zy - 440) / 50) : 1; // keep the Zs off the card and its tile row
       place(el, v2, 0, clamp01(a * 1.4) * keep, 0.55 + c * 0.75 - i * 0.06); });
     // toon impact: speed lines from the clock + a two-frame inverted impact frame
     if (K.toon && fxSpeed) { v2.set(SLAM.x, SLAM.y - 0.2, SLAM.z); const [x, y] = project(v2);
       fxSpeed.style.opacity = S.impact.toFixed(3); fxSpeed.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + (1.25 - 0.25 * S.impact).toFixed(3) + ") rotate(" + (Math.floor(t * 15) * 23) + "deg)";
       canvas.style.filter = S.inv > 0.5 ? "invert(1) grayscale(1) contrast(1.8)" : "none"; }
-    renderer.render(scene, camera);
+    renderer.render(scene, camera); window.__three = { scene, camera }; // for the seek-order check
   }
   window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
   renderAt(window.__hfThreeTime || 0);

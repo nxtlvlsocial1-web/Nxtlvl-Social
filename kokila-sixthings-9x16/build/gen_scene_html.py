@@ -69,19 +69,19 @@ __CSS__
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       const DUR = __DUR__, D = Math.PI / 180;
-      // card: every target is put in its from-state first, and no property of a target is driven by two tweens (the pulse of the current dot is on its own property set)
-      gsap.set("#ec1", { opacity: 0 }); gsap.set("#ec1 .card3d", { rotationY: -105, rotationX: 12, z: -300, opacity: 0 }); gsap.set("#ec1 .cnum", { scale: 0, rotation: -40 });
-      gsap.set("#ec1 .csk, #ec1 .cen", { x: -40, opacity: 0 }); gsap.set("#ec1 .dots i", { scale: 0 }); gsap.set("#ec1 .dots", { opacity: 1 }); gsap.set("#ec1 .cardout", { rotationY: 0, opacity: 1 });
-      { const [cIn, cName, cEn, cEnd] = [__CARD__], cOut = cEnd - 0.32;
+      // card: fades and settles in (no flip or spin: fine text that moves fast strobes), each property has one tween
+      gsap.set("#ec1", { opacity: 0 }); gsap.set("#ec1 .card3d", { scale: 0.93, y: 14, opacity: 0 }); gsap.set("#ec1 .cnum", { opacity: 0 });
+      gsap.set("#ec1 .csk, #ec1 .cen", { x: -12, opacity: 0 }); gsap.set("#ec1 .dots i", { opacity: 0 }); gsap.set("#ec1 .dots", { opacity: 1 }); gsap.set("#ec1 .cardout", { scale: 1, opacity: 1 });
+      { const [cIn, cName, cEn, cEnd] = [__CARD__], cOut = cEnd - 0.3;
         tl.set("#ec1", { opacity: 1 }, cIn); tl.set("#ec1", { opacity: 0 }, cEnd);
-        tl.to("#ec1 .card3d", { rotationY: 0, rotationX: 0, z: 0, opacity: 1, duration: .6, ease: "back.out(1.4)" }, cIn);
-        tl.to("#ec1 .cnum", { scale: 1, rotation: 0, duration: .4, ease: "back.out(3)" }, cIn + .15);
-        tl.to("#ec1 .csk", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, Math.max(cName, cIn + .25));
-        tl.to("#ec1 .cen", { x: 0, opacity: 1, duration: .35, ease: "expo.out" }, cEn);
-        tl.to("#ec1 .dots i", { scale: 1, duration: .3, stagger: .04, ease: "back.out(3)" }, cIn + .2);
-        tl.to("#ec1 .dots i.on", { backgroundColor: "#e3202b", boxShadow: "0 0 0 5px rgba(227,32,43,.35)", duration: .2 }, cIn + .75);
-        tl.to("#ec1 .dots", { opacity: 0, duration: .2 }, cOut);
-        tl.to("#ec1 .cardout", { rotationY: 100, opacity: 0, duration: .32, ease: "power2.in" }, cOut); }
+        tl.to("#ec1 .card3d", { scale: 1, y: 0, opacity: 1, duration: .4, ease: "sine.out" }, cIn);
+        tl.to("#ec1 .cnum", { opacity: 1, duration: .3, ease: "sine.inOut" }, cIn + .15);
+        tl.to("#ec1 .csk", { x: 0, opacity: 1, duration: .4, ease: "sine.out" }, Math.max(cName, cIn + .25));
+        tl.to("#ec1 .cen", { x: 0, opacity: 1, duration: .4, ease: "sine.out" }, cEn);
+        tl.to("#ec1 .dots i", { opacity: 1, duration: .3, stagger: .04, ease: "sine.inOut" }, cIn + .2);
+        tl.to("#ec1 .dots i.on", { backgroundColor: "#e3202b", duration: .25 }, cIn + .75); // colour only: GSAP cannot blend two box-shadow lists, and that tween depended on the seek order
+        tl.to("#ec1 .dots", { opacity: 0, duration: .25 }, cOut);
+        tl.to("#ec1 .cardout", { scale: 0.96, opacity: 0, duration: .28, ease: "sine.in" }, cOut); }
       // helpers for the scene state: a camera bump / head squash that rises and settles smoothly (no vibration)
       const bump = (t, k = 1, p = "shake") => { tl.to(S, { [p]: k, duration: 0.1, ease: "sine.out" }, t); tl.to(S, { [p]: 0, duration: 0.45, ease: "sine.inOut" }, t + 0.1); };
       const pop = (t, k = 1) => bump(t, k, "pop");

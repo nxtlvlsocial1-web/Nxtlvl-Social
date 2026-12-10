@@ -87,7 +87,12 @@ export function makeFace(R, o = {}) {
     const e = { ...FACE_NEUTRAL, ...p }; g.clearRect(0, 0, N, N);
     if (e.blush > 0.01) [-1, 1].forEach((s) => { const x = CX + s * 176, y = 318, bg = g.createRadialGradient(x, y, 2, x, y, 50); bg.addColorStop(0, "rgba(255,92,112," + (0.55 * e.blush).toFixed(3) + ")"); bg.addColorStop(1, "rgba(255,92,112,0)"); g.fillStyle = bg; g.fillRect(x - 52, y - 52, 104, 104); });
     g.strokeStyle = lineCol; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.moveTo(CX - 11, 300); g.quadraticCurveTo(CX + 1, 313, CX + 13, 298); g.stroke();
-    eye(-1, e.openL, e); eye(1, e.openR, e); brow(-1, e); brow(1, e); mouth(e);
+    eye(-1, e.openL, e); eye(1, e.openR, e);
+    if (e.blink > 0.001) { // dissolve blink: the open eye fades to the shut eye in place, so no lash line sweeps down the eye
+      [[-1, e.openL], [1, e.openR]].forEach(([s, op]) => { if (op < 0.3) return; const ex = CX + s * EXO;
+        g.save(); g.globalCompositeOperation = "destination-out"; g.globalAlpha = e.blink; g.beginPath(); g.ellipse(ex, EY + 2, RX + 30, RY * Math.min(op, 1.35) * 1.3 + 22, 0, 0, 7); g.fill(); g.restore();
+        g.save(); g.globalAlpha = e.blink; eye(s, 0, e); g.restore(); }); }
+    brow(-1, e); brow(1, e); mouth(e);
     if (e.sweat > 0.02) drop(CX + 196, 130 + e.sweatY * 150, 1.25 * e.sweat);
     if (e.tear > 0.02) drop(CX - EXO - 26, EY + 62 + e.tearY * 130, 1.05 * e.tear);
     if (e.vein > 0.02) { g.save(); g.translate(CX - 172, 128); g.scale(1.25, 1.25); g.scale(e.vein, e.vein); g.strokeStyle = "#e3202b"; g.lineWidth = 9; g.lineCap = "round";
@@ -137,4 +142,4 @@ export function blinkAmount(t, when = 0) {
   return 0;
 }
 // Apply a blink to an expression (only when the eyes are open enough to blink).
-export function withBlink(e, t, when = 0) { const b = blinkAmount(t, when); if (b > 0) { if (e.openL > 0.3) e.openL *= 1 - b; if (e.openR > 0.3) e.openR *= 1 - b; } return e; }
+export function withBlink(e, t, when = 0) { e.blink = blinkAmount(t, when); return e; }
