@@ -24,7 +24,7 @@ FW, FH, FPS = 1080, 1920, 30
 VDUR = round(WF["dur"], 3)
 DUR = round(VDUR + 1.4, 3)
 SEAM = 860
-A, HIDE, POST, CUES, TOPV, OVER, TOP2 = [], [], [], [], [], [], []
+A, HIDE, POST, CUES, TOPV, OVER = [], [], [], [], [], []
 NID = [0]
 HOOK = ['These <b>6</b> things make you', '<b>unsuccessful</b> despite', 'working hard']
 KEYWORD = "VIDUR NITI"
@@ -83,14 +83,28 @@ def show(sel, t0, t1):
 
 
 SPLIT_END = 29                        # the split runs to "First," (the first enemy)
-TOP_CLIPS = [(0, "t_book", 1.5)]      # These six enemies from the Mahabharata ... (the ring takes over at "six doshas")
-# v3 (owner, 2026-12-09): the six enemies are explained by 3D animated scenes (A + C blend: animated-film characters,
-# faceted low-poly world), one per enemy, rendered separately (scene_N.html -> assets/video/scene_N.mp4) and shown in a
-# split: scene in the top 55 %, her face below. The stock clips for the enemies are gone.
-SCENES = [(1, 11.932, 18.469), (2, 18.52, 26.48), (3, 26.53, 34.06), (4, 34.11, 39.85), (5, 39.90, 46.22), (6, 46.28, 53.635)]
-SEAM2 = 1056
-FULL_REFS = [(151, 156, "f_crow", 1.0),   # Be curious like a crow,
-             (156, 160, "f_crane", 1.0)]  # focused like a crane.
+# v4 (owner, 2026-12-10): the hook is bright Mahabharata paintings (public domain, cache/pd/pd.json), and the six
+# enemies are real B-roll again: her face with the name card on the line that names each enemy, full-screen B-roll on
+# the lines that explain it. (The 3D animated scenes of v3 are retired: "the animations are not connecting".)
+# (start word, image in assets/img, width at 1100 px tall, move): Ken Burns on each painting in the top of the split
+TOP_IMGS = [(0, "h_karna", 1454, "push"),      # These six enemies (the Kurukshetra battle, Arjuna and Krishna's chariot)
+            (3, "h_gita", 2200, "pan"),        # from the Mahabharata are destroying people's life ... (Krishna and Arjuna)
+            (14, "h_vidura", 1382, "push"),    # In Vidur Niti, Vidur reveals (Vidura confers with Dhritarashtra)
+            (19, "h_kauravas", 1446, "drift")] # six doshas ... (the ring of six turns over the Kaurava court)
+FULL_REFS = [(34, 39, "b_nidra_a", 0.0),       # It destroys your life by
+             (39, 45, "b_nidra_b", 0.0),       # stealing your time, discipline, and opportunities.
+             (50, 59, "b_tandra_a", 0.0),      # You stay busy all day, but productivity is zero.
+             (59, 67, "b_tandra_b", 0.0),      # You just waste years with no real progress.
+             (71, 83, "b_bhay_a", 0.0),        # It is so destructive because it prevents possibilities even before they begin
+             (83, 88, "b_bhay_b", 0.0),        # and leaves you with regret.
+             (92, 97, "b_krodh_a", 0.0),       # It destroys your life by
+             (97, 102, "b_krodh_b", 0.0),      # damaging relationships and your reputation.
+             (106, 113, "b_alasya_a", 0.0),    # It keeps your dreams in the future
+             (113, 118, "b_alasya_b", 0.0),    # because without action, nothing changes.
+             (123, 131, "b_dirgha_a", 0.0),    # You often say I'll do it later, but
+             (131, 136, "b_dirgha_b", 0.0),    # later quietly turns to never.
+             (151, 156, "f_crow", 1.0),        # Be curious like a crow,
+             (156, 160, "f_crane", 1.0)]       # focused like a crane.
 
 
 # ------------------------------------------------------------------------------------------------ captions
@@ -123,7 +137,7 @@ def captions():
     for k, c in enumerate(ch):
         t0 = T(c[0]) - .02
         t1 = T(ch[k + 1][0]) - .02 if k + 1 < len(ch) else DUR
-        top = 1560 if c[0] < SPLIT_END else (1600 if SCENES[0][1] - .05 <= t0 < SCENES[-1][2] else 1310)
+        top = 1560 if c[0] < SPLIT_END else 1310
         i = nid("cp")
         txt = " ".join(W[j]["text"].rstrip(",") for j in c)
         POST.append(f'<div class="cap" id="{i}" style="top:{top}px"><span>{txt}</span></div>')
@@ -227,16 +241,26 @@ def title3d(t0, t1, small, big):
 def layout():
     ts = CUT(SPLIT_END)
     show("#split", 0, ts)
-    for k, (i, clip, at) in enumerate(TOP_CLIPS):
-        t0 = 0.0 if i == 0 else CUT(i)
-        t1 = ts if k + 1 == len(TOP_CLIPS) else CUT(TOP_CLIPS[k + 1][0])
-        vid = nid("tv")
-        TOPV.append(f'<video id="{vid}" class="topv" src="assets/video/{clip}.mp4" data-start="{t0:.3f}" data-duration="{t1 - t0:.3f}" '
-                    f'data-media-start="{at:.3f}" data-track-index="{3 + k % 2}" muted playsinline></video>')
-        show(f"#{vid}", t0, t1)
-        js(f'tl.fromTo("#{vid}", {{scale: 1.0}}, {{scale: 1.12, duration: {t1 - t0:.2f}, ease: "none", immediateRender: false}}, {t0:.3f});')
-    tr = T(19) - .1                                   # "six doshas": the book darkens, the 3D ring of the six enemies turns
-    js(f'tl.to(".topv", {{filter: "brightness(.35) blur(4px)", duration: .5}}, {tr:.3f});')
+    tr = T(19) - .1                                   # "six doshas": the painting dims a little, the 3D ring of the six turns
+    for k, (i, img, w, move) in enumerate(TOP_IMGS):
+        t0 = 0.0 if i == 0 else (tr if i == 19 else CUT(i))
+        t1 = ts if k + 1 == len(TOP_IMGS) else (tr if TOP_IMGS[k + 1][0] == 19 else CUT(TOP_IMGS[k + 1][0]))
+        h = SEAM + 40                                 # a little taller than the window, so the push never shows an edge
+        wd = round(w * h / 1100)
+        vid = nid("ti")
+        TOPV.append(f'<img id="{vid}" class="topi" src="assets/img/{img}.jpg" alt="" style="width: {wd}px; height: {h}px; left: {round((FW - wd) / 2)}px">')
+        show(f"#{vid}", t0, t1 + (.12 if k + 1 < len(TOP_IMGS) else 0))
+        d = t1 - t0 + .12
+        if move == "pan":                             # from Krishna across to Arjuna
+            js(f'tl.fromTo("#{vid}", {{x: {round((wd - FW) / 2) - 20}, scale: 1.04}}, {{x: {-round((wd - FW) / 2) + 20}, scale: 1.0, duration: {d:.2f}, ease: "sine.inOut", immediateRender: false}}, {t0:.3f});')
+        elif move == "drift":
+            js(f'tl.fromTo("#{vid}", {{scale: 1.0, x: 20}}, {{scale: 1.08, x: -20, duration: {d:.2f}, ease: "none", immediateRender: false}}, {t0:.3f});')
+        else:
+            js(f'tl.fromTo("#{vid}", {{scale: 1.0}}, {{scale: 1.14, duration: {d:.2f}, ease: "none", immediateRender: false}}, {t0:.3f});')
+        if k:                                         # a quick zoom-blur into each new painting
+            js(f'tl.fromTo("#{vid}", {{filter: "blur(10px) brightness(1.25)"}}, {{filter: "blur(0px) brightness(1)", duration: .35, ease: "expo.out", immediateRender: false}}, {t0:.3f});')
+            CUES.append((t0 - .05, "whoosh"))
+    js(f'tl.to(".topi", {{filter: "brightness(.62) blur(3px)", duration: .5}}, {tr + .3:.3f});')
     ring("ring1", tr, ts, "top")
     js('tl.fromTo("#hook .hb", {scale: 1.2, opacity: 0, rotation: -2}, {scale: 1, opacity: 1, rotation: 0, duration: .5, ease: "back.out(2)", immediateRender: false}, 0.02);')
     js('tl.fromTo("#hook .hl", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .4, ease: "expo.out", stagger: .08, immediateRender: false}, .1);')
@@ -250,7 +274,7 @@ def layout():
         js(f'tl.set("#punch", {{scale: {1.0 if k % 2 == 0 else 1.1}}}, {t0 + .001:.3f});')
     for k, (a, b, clip, at) in enumerate(FULL_REFS):
         t0, t1 = CUT(a), CUT(b)
-        if k + 1 < len(FULL_REFS):                     # hold under the next clip so its first frame never shows her through
+        if k + 1 < len(FULL_REFS) and FULL_REFS[k + 1][0] == b:   # hold under the next clip: her frame never flashes between
             t1 += .1
         vid = nid("fv")
         OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{clip}.mp4" data-start="{t0:.3f}" data-duration="{t1 - t0:.3f}" '
@@ -259,23 +283,9 @@ def layout():
         js(f'tl.fromTo("#{vid}", {{scale: 1.18, rotationY: 14, filter: "blur(10px)"}}, {{scale: 1.0, rotationY: 0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false, transformPerspective: 1400}}, {t0:.3f});')
         js(f'tl.to("#{vid}", {{scale: 1.06, duration: {max(.3, t1 - t0 - .5):.2f}, ease: "none"}}, {t0 + .5:.3f});')
         CUES.append((t0 - .05, "whoosh"))
-    s0, s1 = SCENES[0][1], SCENES[-1][2]
-    show("#split2", s0, s1)
-    js(f'tl.fromTo("#split2", {{scale: 1.15, filter: "blur(14px)"}}, {{scale: 1, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}}, {s0:.3f});')
-    js(f'tl.fromTo("#bot2 video", {{scale: 1.0}}, {{scale: 1.06, duration: {s1 - s0:.2f}, ease: "none", immediateRender: false}}, {s0:.3f});')
-    for k, (n, a, b) in enumerate(SCENES):
-        sid = f"sc{n}"
-        e = b if k + 1 == len(SCENES) else SCENES[k + 1][1] + .1   # overlap the next scene: no dark gap between clips
-        TOP2.append(f'<video id="{sid}" class="scv" src="assets/video/scene_{n}.mp4" data-start="{a:.3f}" data-duration="{e - a:.3f}" '
-                    f'data-media-start="0" data-track-index="{5 + k % 2}" muted playsinline></video>')
-        show(f"#{sid}", a, e)
-        if k:                                          # a punch and flash between scenes
-            js(f'tl.fromTo("#{sid}", {{scale: 1.12, filter: "blur(10px)"}}, {{scale: 1, filter: "blur(0px)", duration: .4, ease: "expo.out", immediateRender: false}}, {a:.3f});')
-            js(f'tl.fromTo("#flash2", {{opacity: 0}}, {{opacity: .55, duration: .05, immediateRender: false}}, {a - .04:.3f});')
-            js(f'tl.to("#flash2", {{opacity: 0, duration: .25, ease: "power2.out"}}, {a + .02:.3f});')
-            CUES.append((a - .06, "whoosh_big"))
-    CUES.append((s0 - .05, "whoosh_big"))
-    js(f'tl.fromTo("#fullin", {{scale: 1.2, filter: "blur(12px)"}}, {{scale: 1, filter: "blur(0px)", duration: .4, ease: "expo.out", immediateRender: false}}, {s1:.3f});')
+    for k, (wi, num, sk, en) in enumerate(ENEMIES):
+        enemy_card(k, wi, num, sk, en)
+    flip_word(T(126) - .05, T(135) - .25, line_end(135), "LATER", "NEVER")
     strike_to(T(136) - .05, T(140) - .05, line_end(140), "Habits", "Enemies")
     title3d(T(143) - .05, LINES[W[151]["line"]][0], "ANCIENT WISDOM", "Vidyarthi<br>Pancha Lakshanam")
     checklist(LINES[W[160]["line"]][0], line_end(168),
@@ -288,13 +298,13 @@ def layout():
     js(f'tl.fromTo("#kw", {{rotationX: -90, opacity: 0, y: 40}}, {{rotationX: 0, opacity: 1, y: 0, duration: .6, ease: "back.out(1.6)", immediateRender: false}}, {tk:.3f});')
     js(f'tl.to("#kw .kwb", {{scale: 1.05, duration: .5, ease: "sine.inOut", yoyo: true, repeat: {max(1, int((DUR - tk - 1) / .5))}}}, {tk + .8:.3f});')
     CUES.append((tk, "notify"))
-    HIDE.extend(["#hold", "#flash2"])
+    HIDE.append("#hold")
     js(f'tl.set("#hold", {{opacity: 1}}, {VDUR - .04:.3f});')
 
 
 def share():
     ref = CUT(SPLIT_END) + sum(CUT(b) - CUT(a) for a, b, _, _ in FULL_REFS)
-    return ref, ref / DUR          # the scene split shows her too, so it counts as her screen time
+    return ref, ref / DUR
 
 
 CSS = f"""
@@ -308,7 +318,7 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 #root {{ position: relative; width: {FW}px; height: {FH}px; overflow: hidden; background: #000; }}
 #split, #full {{ position: absolute; inset: 0; opacity: 0; overflow: hidden; }}
 #top {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {SEAM}px; overflow: hidden; background: #0b0a0e; perspective: 1400px; }}
-.topv {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }}
+.topi {{ position: absolute; top: -20px; max-width: none; opacity: 0; transform-origin: 50% 45%; filter: saturate(1.12); }}
 #bot {{ position: absolute; left: 0; top: {SEAM}px; width: {FW}px; height: {FH - SEAM}px; overflow: hidden; }}
 #bot video {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 #seamline {{ position: absolute; left: 0; top: {SEAM - 2}px; width: {FW}px; height: 4px; background: #fff; z-index: 6; }}
@@ -316,13 +326,6 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 #hook .hb {{ display: inline-block; background: #fff; border-radius: 22px; padding: 14px 36px 18px; text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.2); }}
 #hook .hl {{ font: italic 900 62px/1.12 "Mont"; color: #111; letter-spacing: -.01em; white-space: nowrap; }}
 #hook .hl b {{ color: #e3202b; font-weight: 900; }}
-#split2 {{ position: absolute; inset: 0; opacity: 0; overflow: hidden; z-index: 3; background: #000; }}
-#top2 {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {SEAM2}px; overflow: hidden; background: #0d0f1e; }}
-.scv {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }}
-#flash2 {{ position: absolute; inset: 0; background: #fff6ea; opacity: 0; z-index: 2; }}
-#bot2 {{ position: absolute; left: 0; top: {SEAM2}px; width: {FW}px; height: {FH - SEAM2}px; overflow: hidden; }}
-#bot2 video {{ width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 30%; }}
-#seamline2 {{ position: absolute; left: 0; top: {SEAM2 - 2}px; width: {FW}px; height: 4px; background: #fff; z-index: 6; }}
 #fullin, #punch {{ position: absolute; inset: 0; transform-origin: 50% 32%; }}
 #fullin video, #hold {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }}
 #hold {{ opacity: 0; }}
@@ -401,11 +404,6 @@ def main():
         <div id="top">{"".join(TOPV)}</div>
         <div id="bot"><video id="vsplit" class="clip" src="assets/video/face_split.mp4" data-start="0" data-duration="{VDUR}" data-track-index="2" muted playsinline></video></div>
         <div id="seamline"></div>{hook}
-      </div>
-      <div id="split2">
-        <div id="top2">{"".join(TOP2)}<div id="flash2"></div></div>
-        <div id="bot2"><video id="vsplit2" class="clip" src="assets/video/face_split55.mp4" data-start="{SCENES[0][1]:.3f}" data-duration="{SCENES[-1][2] - SCENES[0][1]:.3f}" data-media-start="{SCENES[0][1]:.3f}" data-track-index="4" muted playsinline></video></div>
-        <div id="seamline2"></div>
       </div>
       {"".join(POST)}
       <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-duration="{VDUR}" data-track-index="10" data-volume="1"></audio>
