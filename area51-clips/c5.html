@@ -15,7 +15,7 @@
       .ins { opacity: 0; overflow: hidden; }
       #shade { background: linear-gradient(to top, rgba(0,0,0,.46) 0%, rgba(0,0,0,.2) 22%, rgba(0,0,0,0) 40%), linear-gradient(to bottom, rgba(0,0,0,.26) 0%, rgba(0,0,0,0) 20%); }
       #flash { background: #eaffd6; opacity: 0; }
-      #hook { position: absolute; left: 60px; width: 960px; top: 286px; display: flex; flex-direction: column; align-items: center; gap: 16px; transform: rotate(-2.4deg); }
+      #hook { position: absolute; left: 60px; width: 960px; top: 345px; display: flex; flex-direction: column; align-items: center; gap: 16px; transform: rotate(-2.4deg); }
       #hook div { font-weight: 800; line-height: 1; text-transform: uppercase; white-space: nowrap; border-radius: 12px; letter-spacing: .01em; }
       .h1 { background: #a4ff3d; color: #0a0c10; padding: 12px 34px 18px; box-shadow: 0 12px 0 rgba(0,0,0,.5), 0 22px 44px rgba(0,0,0,.45); }
       .h2 { background: #0a0c10; color: #fff; padding: 12px 30px 18px; box-shadow: 0 10px 0 rgba(0,0,0,.4), 0 20px 40px rgba(0,0,0,.4); }
@@ -24,6 +24,7 @@
              column-gap: .32em; row-gap: 0; font-weight: 800; line-height: 1.03; text-transform: uppercase; color: #fff; opacity: 0; letter-spacing: .008em; }
       .w { position: relative; display: inline-block; isolation: isolate; white-space: nowrap; }
       .w.key { color: #ffd84a; }
+      .br { flex-basis: 100%; height: 0; }
       .w::before { content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1; color: #0a0c10; -webkit-text-stroke: 15px #0a0c10;
                     text-shadow: 0 7px 0 rgba(0,0,0,.85), 0 12px 28px rgba(0,0,0,.6); }
     </style>
@@ -50,7 +51,7 @@
         <div class="pg" id="p0" style="font-size:100px"><span class="w" id="p0w0" data-t="Par">Par</span><span class="w" id="p0w1" data-t="do">do</span><span class="w" id="p0w2" data-t="baatein">baatein</span></div>
         <div class="pg" id="p1" style="font-size:100px"><span class="w" id="p1w0" data-t="mujhe">mujhe</span><span class="w" id="p1w1" data-t="samajh">samajh</span></div>
         <div class="pg" id="p2" style="font-size:100px"><span class="w" id="p2w0" data-t="mein">mein</span><span class="w" id="p2w1" data-t="nahi">nahi</span><span class="w" id="p2w2" data-t="aayi,">aayi,</span></div>
-        <div class="pg" id="p3" style="font-size:92px"><span class="w" id="p3w0" data-t="aur">aur</span><span class="w" id="p3w1" data-t="bahut">bahut</span><span class="w" id="p3w2" data-t="ajeeb">ajeeb</span><span class="w" id="p3w3" data-t="hai">hai</span></div>
+        <div class="pg" id="p3" style="font-size:100px"><span class="w" id="p3w0" data-t="aur">aur</span><span class="w" id="p3w1" data-t="bahut">bahut</span><span class="w" id="p3w2" data-t="ajeeb">ajeeb</span><span class="w" id="p3w3" data-t="hai">hai</span></div>
         <div class="pg" id="p4" style="font-size:92px"><span class="w" id="p4w0" data-t="jo">jo</span><span class="w" id="p4w1" data-t="yahan">yahan</span><span class="w" id="p4w2" data-t="ke">ke</span><span class="w" id="p4w3" data-t="baat">baat</span><span class="w" id="p4w4" data-t="mein,">mein,</span></div>
         <div class="pg" id="p5" style="font-size:100px"><span class="w" id="p5w0" data-t="wo">wo</span><span class="w" id="p5w1" data-t="ye">ye</span><span class="w" id="p5w2" data-t="ki">ki</span></div>
         <div class="pg" id="p6" style="font-size:100px"><span class="w" id="p6w0" data-t="this">this</span><span class="w" id="p6w1" data-t="shop">shop</span><span class="w" id="p6w2" data-t="is">is</span></div>
@@ -60,13 +61,13 @@
         <div class="pg" id="p10" style="font-size:100px"><span class="w" id="p10w0" data-t="jaane">jaane</span><span class="w" id="p10w1" data-t="ka">ka</span></div>
         <div class="pg" id="p11" style="font-size:100px"><span class="w" id="p11w0" data-t="koi">koi</span><span class="w" id="p11w1" data-t="rasta">rasta</span></div>
         <div class="pg" id="p12" style="font-size:100px"><span class="w" id="p12w0" data-t="nahi">nahi</span><span class="w" id="p12w1" data-t="hai.">hai.</span></div>
-        <div class="pg" id="p13" style="font-size:92px"><span class="w" id="p13w0" data-t="Jo">Jo</span><span class="w" id="p13w1" data-t="actual">actual</span><span class="w key" id="p13w2" data-t="Area">Area</span><span class="w key" id="p13w3" data-t="51,">51,</span></div>
+        <div class="pg" id="p13" style="font-size:100px"><span class="w" id="p13w0" data-t="Jo">Jo</span><span class="w" id="p13w1" data-t="actual">actual</span><span class="w key" id="p13w2" data-t="Area">Area</span><span class="w key" id="p13w3" data-t="51,">51,</span></div>
         <div class="pg" id="p14" style="font-size:100px"><span class="w" id="p14w0" data-t="jahan">jahan</span><span class="w" id="p14w1" data-t="main">main</span></div>
         <div class="pg" id="p15" style="font-size:100px"><span class="w" id="p15w0" data-t="ja">ja</span><span class="w" id="p15w1" data-t="raha">raha</span><span class="w" id="p15w2" data-t="hoon,">hoon,</span></div>
         <div class="pg" id="p16" style="font-size:100px"><span class="w" id="p16w0" data-t="ya">ya</span><span class="w" id="p16w1" data-t="jisko">jisko</span><span class="w" id="p16w2" data-t="main">main</span></div>
-        <div class="pg" id="p17" style="font-size:92px"><span class="w" id="p17w0" data-t="dhoondhne">dhoondhne</span><span class="w" id="p17w1" data-t="ki">ki</span><span class="w" id="p17w2" data-t="koshish">koshish</span></div>
+        <div class="pg" id="p17" style="font-size:100px"><span class="w" id="p17w0" data-t="dhoondhne">dhoondhne</span><span class="w" id="p17w1" data-t="ki">ki</span><span class="w" id="p17w2" data-t="koshish">koshish</span></div>
         <div class="pg" id="p18" style="font-size:100px"><span class="w" id="p18w0" data-t="kar">kar</span><span class="w" id="p18w1" data-t="raha">raha</span><span class="w" id="p18w2" data-t="hoon,">hoon,</span></div>
-        <div class="pg" id="p19" style="font-size:92px"><span class="w" id="p19w0" data-t="wahan">wahan</span><span class="w" id="p19w1" data-t="tak">tak</span><span class="w" id="p19w2" data-t="pahunchne">pahunchne</span><span class="w" id="p19w3" data-t="ka">ka</span></div>
+        <div class="pg" id="p19" style="font-size:84px"><span class="w" id="p19w0" data-t="wahan">wahan</span><span class="w" id="p19w1" data-t="tak">tak</span><span class="w" id="p19w2" data-t="pahunchne">pahunchne</span><span class="w" id="p19w3" data-t="ka">ka</span></div>
         <div class="pg" id="p20" style="font-size:100px"><span class="w" id="p20w0" data-t="koi">koi</span><span class="w" id="p20w1" data-t="rasta">rasta</span><span class="w" id="p20w2" data-t="nahi.">nahi.</span></div>
         <div class="pg" id="p21" style="font-size:100px"><span class="w" id="p21w0" data-t="Toh">Toh</span><span class="w" id="p21w1" data-t="ye">ye</span><span class="w" id="p21w2" data-t="jagah">jagah</span><span class="w" id="p21w3" data-t="par">par</span></div>
         <div class="pg" id="p22" style="font-size:100px"><span class="w" id="p22w0" data-t="tourist">tourist</span><span class="w" id="p22w1" data-t="kaise">kaise</span></div>
@@ -76,21 +77,21 @@
         <div class="pg" id="p26" style="font-size:100px"><span class="w" id="p26w0" data-t="revenue">revenue</span><span class="w" id="p26w1" data-t="kaise">kaise</span></div>
         <div class="pg" id="p27" style="font-size:100px"><span class="w" id="p27w0" data-t="kamaate">kamaate</span><span class="w" id="p27w1" data-t="hain?">hain?</span></div>
         <div class="pg" id="p28" style="font-size:100px"><span class="w" id="p28w0" data-t="Ye">Ye</span><span class="w" id="p28w1" data-t="mera">mera</span></div>
-        <div class="pg" id="p29" style="font-size:92px"><span class="w" id="p29w0" data-t="pehla">pehla</span><span class="w" id="p29w1" data-t="question">question</span><span class="w" id="p29w2" data-t="hai.">hai.</span></div>
+        <div class="pg" id="p29" style="font-size:100px"><span class="w" id="p29w0" data-t="pehla">pehla</span><span class="w" id="p29w1" data-t="question">question</span><span class="w" id="p29w2" data-t="hai.">hai.</span></div>
         <div class="pg" id="p30" style="font-size:100px"><span class="w" id="p30w0" data-t="Aur">Aur</span><span class="w" id="p30w1" data-t="doosra...">doosra...</span></div>
         <div class="pg" id="p31" style="font-size:100px"><span class="w key" id="p31w0" data-t="Area">Area</span><span class="w key" id="p31w1" data-t="51,">51,</span></div>
-        <div class="pg" id="p32" style="font-size:92px"><span class="w" id="p32w0" data-t="extraterrestrial,">extraterrestrial,</span></div>
+        <div class="pg" id="p32" style="font-size:100px"><span class="w" id="p32w0" data-t="extraterrestrial,">extraterrestrial,</span></div>
         <div class="pg" id="p33" style="font-size:100px"><span class="w key" id="p33w0" data-t="aliens,">aliens,</span></div>
         <div class="pg" id="p34" style="font-size:100px"><span class="w" id="p34w0" data-t="inke">inke</span><span class="w" id="p34w1" data-t="theme">theme</span><span class="w" id="p34w2" data-t="par">par</span></div>
-        <div class="pg" id="p35" style="font-size:92px"><span class="w" id="p35w0" data-t="based">based</span><span class="w" id="p35w1" data-t="itne">itne</span><span class="w key" id="p35w2" data-t="souvenirs">souvenirs</span></div>
+        <div class="pg" id="p35" style="font-size:100px"><span class="w" id="p35w0" data-t="based">based</span><span class="w" id="p35w1" data-t="itne">itne</span><span class="w key" id="p35w2" data-t="souvenirs">souvenirs</span></div>
         <div class="pg" id="p36" style="font-size:100px"><span class="w" id="p36w0" data-t="yahan">yahan</span><span class="w" id="p36w1" data-t="par">par</span><span class="w" id="p36w2" data-t="ye">ye</span></div>
-        <div class="pg" id="p37" style="font-size:92px"><span class="w" id="p37w0" data-t="agar">agar</span><span class="w" id="p37w1" data-t="bech">bech</span><span class="w" id="p37w2" data-t="rahe">rahe</span><span class="w" id="p37w3" data-t="hain,">hain,</span></div>
+        <div class="pg" id="p37" style="font-size:100px"><span class="w" id="p37w0" data-t="agar">agar</span><span class="w" id="p37w1" data-t="bech">bech</span><span class="w" id="p37w2" data-t="rahe">rahe</span><span class="w" id="p37w3" data-t="hain,">hain,</span></div>
         <div class="pg" id="p38" style="font-size:100px"><span class="w" id="p38w0" data-t="toh">toh</span><span class="w" id="p38w1" data-t="iska">iska</span><span class="w" id="p38w2" data-t="matlab">matlab</span></div>
-        <div class="pg" id="p39" style="font-size:92px"><span class="w" id="p39w0" data-t="kahin">kahin</span><span class="w" id="p39w1" data-t="na">na</span><span class="w" id="p39w2" data-t="kahin">kahin</span><span class="w" id="p39w3" data-t="se">se</span></div>
+        <div class="pg" id="p39" style="font-size:100px"><span class="w" id="p39w0" data-t="kahin">kahin</span><span class="w" id="p39w1" data-t="na">na</span><span class="w" id="p39w2" data-t="kahin">kahin</span><span class="w" id="p39w3" data-t="se">se</span></div>
         <div class="pg" id="p40" style="font-size:100px"><span class="w" id="p40w0" data-t="kuch">kuch</span><span class="w" id="p40w1" data-t="na">na</span><span class="w" id="p40w2" data-t="kuch">kuch</span></div>
-        <div class="pg" id="p41" style="font-size:92px"><span class="w" id="p41w0" data-t="dhuaan">dhuaan</span><span class="w" id="p41w1" data-t="toh">toh</span><span class="w" id="p41w2" data-t="utha">utha</span><span class="w" id="p41w3" data-t="hai!">hai!</span></div>
-        <div class="pg" id="p42" style="font-size:92px"><span class="w" id="p42w0" data-t="Tabhi">Tabhi</span><span class="w key" id="p42w1" data-t="alien">alien</span><span class="w" id="p42w2" data-t="related">related</span></div>
-        <div class="pg" id="p43" style="font-size:92px"><span class="w" id="p43w0" data-t="itni">itni</span><span class="w" id="p43w1" data-t="saari">saari</span><span class="w" id="p43w2" data-t="cheezein">cheezein</span></div>
+        <div class="pg" id="p41" style="font-size:100px"><span class="w" id="p41w0" data-t="dhuaan">dhuaan</span><span class="w" id="p41w1" data-t="toh">toh</span><span class="w" id="p41w2" data-t="utha">utha</span><span class="w" id="p41w3" data-t="hai!">hai!</span></div>
+        <div class="pg" id="p42" style="font-size:100px"><span class="w" id="p42w0" data-t="Tabhi">Tabhi</span><span class="w key" id="p42w1" data-t="alien">alien</span><span class="w" id="p42w2" data-t="related">related</span></div>
+        <div class="pg" id="p43" style="font-size:100px"><span class="w" id="p43w0" data-t="itni">itni</span><span class="w" id="p43w1" data-t="saari">saari</span><span class="w" id="p43w2" data-t="cheezein">cheezein</span></div>
         <div class="pg" id="p44" style="font-size:100px"><span class="w" id="p44w0" data-t="is">is</span><span class="w" id="p44w1" data-t="jagah">jagah</span><span class="w" id="p44w2" data-t="par">par</span></div>
         <div class="pg" id="p45" style="font-size:100px"><span class="w" id="p45w0" data-t="ho">ho</span><span class="w" id="p45w1" data-t="rahi">rahi</span><span class="w" id="p45w2" data-t="hain.">hain.</span></div>
       </div>
@@ -186,10 +187,10 @@
       tl.fromTo("#p3w0", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 1.9400);
       tl.set("#p3w0", {color: "#ffffff", scale: 1}, 2.5400);
       tl.set("#p3w1", {color: "#a4ff3d"}, 2.5400);
-      tl.fromTo("#p3w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 2.5400);
+      tl.fromTo("#p3w1", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 2.5400);
       tl.set("#p3w1", {color: "#ffffff", scale: 1}, 2.7400);
       tl.set("#p3w2", {color: "#a4ff3d"}, 2.7400);
-      tl.fromTo("#p3w2", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 2.7400);
+      tl.fromTo("#p3w2", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 2.7400);
       tl.set("#p3w2", {color: "#ffffff", scale: 1}, 3.1800);
       tl.set("#p3w3", {color: "#a4ff3d"}, 3.1800);
       tl.fromTo("#p3w3", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 3.1800);
@@ -293,7 +294,7 @@
       tl.fromTo("#p13w0", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 11.8533);
       tl.set("#p13w0", {color: "#ffffff", scale: 1}, 12.2533);
       tl.set("#p13w1", {color: "#a4ff3d"}, 12.2533);
-      tl.fromTo("#p13w1", {scale: 1}, {scale: 1.060, duration: .09, ease: "power2.out", immediateRender: false}, 12.2533);
+      tl.fromTo("#p13w1", {scale: 1}, {scale: 1.056, duration: .09, ease: "power2.out", immediateRender: false}, 12.2533);
       tl.set("#p13w1", {color: "#ffffff", scale: 1}, 12.5333);
       tl.set("#p13w2", {color: "#a4ff3d"}, 12.5333);
       tl.fromTo("#p13w2", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 12.5333);
@@ -334,13 +335,13 @@
       tl.fromTo("#p17", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 15.2033);
       tl.set("#p17", {opacity: 0}, 15.9633);
       tl.set("#p17w0", {color: "#a4ff3d"}, 15.2333);
-      tl.fromTo("#p17w0", {scale: 1}, {scale: 1.040, duration: .09, ease: "power2.out", immediateRender: false}, 15.2333);
+      tl.fromTo("#p17w0", {scale: 1}, {scale: 1.037, duration: .09, ease: "power2.out", immediateRender: false}, 15.2333);
       tl.set("#p17w0", {color: "#ffffff", scale: 1}, 15.5733);
       tl.set("#p17w1", {color: "#a4ff3d"}, 15.5733);
       tl.fromTo("#p17w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 15.5733);
       tl.set("#p17w1", {color: "#ffffff", scale: 1}, 15.7333);
       tl.set("#p17w2", {color: "#a4ff3d"}, 15.7333);
-      tl.fromTo("#p17w2", {scale: 1}, {scale: 1.052, duration: .09, ease: "power2.out", immediateRender: false}, 15.7333);
+      tl.fromTo("#p17w2", {scale: 1}, {scale: 1.048, duration: .09, ease: "power2.out", immediateRender: false}, 15.7333);
       tl.set("#p18", {opacity: 1}, 15.9633);
       tl.fromTo("#p18", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 15.9633);
       tl.set("#p18", {opacity: 0}, 16.4833);
@@ -362,7 +363,7 @@
       tl.fromTo("#p19w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 17.0133);
       tl.set("#p19w1", {color: "#ffffff", scale: 1}, 17.1333);
       tl.set("#p19w2", {color: "#a4ff3d"}, 17.1333);
-      tl.fromTo("#p19w2", {scale: 1}, {scale: 1.040, duration: .09, ease: "power2.out", immediateRender: false}, 17.1333);
+      tl.fromTo("#p19w2", {scale: 1}, {scale: 1.044, duration: .09, ease: "power2.out", immediateRender: false}, 17.1333);
       tl.set("#p19w2", {color: "#ffffff", scale: 1}, 17.4933);
       tl.set("#p19w3", {color: "#a4ff3d"}, 17.4933);
       tl.fromTo("#p19w3", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 17.4933);
@@ -457,10 +458,10 @@
       tl.fromTo("#p29", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 27.1033);
       tl.set("#p29", {opacity: 0}, 27.9667);
       tl.set("#p29w0", {color: "#a4ff3d"}, 27.1333);
-      tl.fromTo("#p29w0", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 27.1333);
+      tl.fromTo("#p29w0", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 27.1333);
       tl.set("#p29w0", {color: "#ffffff", scale: 1}, 27.4133);
       tl.set("#p29w1", {color: "#a4ff3d"}, 27.4133);
-      tl.fromTo("#p29w1", {scale: 1}, {scale: 1.045, duration: .09, ease: "power2.out", immediateRender: false}, 27.4133);
+      tl.fromTo("#p29w1", {scale: 1}, {scale: 1.042, duration: .09, ease: "power2.out", immediateRender: false}, 27.4133);
       tl.set("#p29w1", {color: "#ffffff", scale: 1}, 27.7533);
       tl.set("#p29w2", {color: "#a4ff3d"}, 27.7533);
       tl.fromTo("#p29w2", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 27.7533);
@@ -484,7 +485,7 @@
       tl.fromTo("#p32", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 29.4900);
       tl.set("#p32", {opacity: 0}, 31.3100);
       tl.set("#p32w0", {color: "#a4ff3d"}, 29.5200);
-      tl.fromTo("#p32w0", {scale: 1}, {scale: 1.021, duration: .09, ease: "power2.out", immediateRender: false}, 29.5200);
+      tl.fromTo("#p32w0", {scale: 1}, {scale: 1.020, duration: .09, ease: "power2.out", immediateRender: false}, 29.5200);
       tl.set("#p33", {opacity: 1}, 31.3100);
       tl.fromTo("#p33", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 31.3100);
       tl.set("#p33", {opacity: 0}, 32.1300);
@@ -505,13 +506,13 @@
       tl.fromTo("#p35", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 33.1900);
       tl.set("#p35", {opacity: 0}, 34.5100);
       tl.set("#p35w0", {color: "#a4ff3d"}, 33.2200);
-      tl.fromTo("#p35w0", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 33.2200);
+      tl.fromTo("#p35w0", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 33.2200);
       tl.set("#p35w0", {color: "#ffffff", scale: 1}, 33.5600);
       tl.set("#p35w1", {color: "#a4ff3d"}, 33.5600);
       tl.fromTo("#p35w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 33.5600);
       tl.set("#p35w1", {color: "#ffffff", scale: 1}, 33.9000);
       tl.set("#p35w2", {color: "#a4ff3d"}, 33.9000);
-      tl.fromTo("#p35w2", {scale: 1}, {scale: 1.040, duration: .09, ease: "power2.out", immediateRender: false}, 33.9000);
+      tl.fromTo("#p35w2", {scale: 1}, {scale: 1.037, duration: .09, ease: "power2.out", immediateRender: false}, 33.9000);
       tl.set("#p36", {opacity: 1}, 34.5100);
       tl.fromTo("#p36", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 34.5100);
       tl.set("#p36", {opacity: 0}, 35.1100);
@@ -536,7 +537,7 @@
       tl.fromTo("#p37w2", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 35.6200);
       tl.set("#p37w2", {color: "#ffffff", scale: 1}, 35.9000);
       tl.set("#p37w3", {color: "#a4ff3d"}, 35.9000);
-      tl.fromTo("#p37w3", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 35.9000);
+      tl.fromTo("#p37w3", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 35.9000);
       tl.set("#p38", {opacity: 1}, 36.1900);
       tl.fromTo("#p38", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 36.1900);
       tl.set("#p38", {opacity: 0}, 37.4100);
@@ -552,13 +553,13 @@
       tl.fromTo("#p39", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 37.4100);
       tl.set("#p39", {opacity: 0}, 38.5900);
       tl.set("#p39w0", {color: "#a4ff3d"}, 37.4400);
-      tl.fromTo("#p39w0", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 37.4400);
+      tl.fromTo("#p39w0", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 37.4400);
       tl.set("#p39w0", {color: "#ffffff", scale: 1}, 38.1600);
       tl.set("#p39w1", {color: "#a4ff3d"}, 38.1600);
       tl.fromTo("#p39w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 38.1600);
       tl.set("#p39w1", {color: "#ffffff", scale: 1}, 38.2400);
       tl.set("#p39w2", {color: "#a4ff3d"}, 38.2400);
-      tl.fromTo("#p39w2", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 38.2400);
+      tl.fromTo("#p39w2", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 38.2400);
       tl.set("#p39w2", {color: "#ffffff", scale: 1}, 38.4600);
       tl.set("#p39w3", {color: "#a4ff3d"}, 38.4600);
       tl.fromTo("#p39w3", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 38.4600);
@@ -577,7 +578,7 @@
       tl.fromTo("#p41", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 39.1500);
       tl.set("#p41", {opacity: 0}, 39.9700);
       tl.set("#p41w0", {color: "#a4ff3d"}, 39.1800);
-      tl.fromTo("#p41w0", {scale: 1}, {scale: 1.060, duration: .09, ease: "power2.out", immediateRender: false}, 39.1800);
+      tl.fromTo("#p41w0", {scale: 1}, {scale: 1.056, duration: .09, ease: "power2.out", immediateRender: false}, 39.1800);
       tl.set("#p41w0", {color: "#ffffff", scale: 1}, 39.4200);
       tl.set("#p41w1", {color: "#a4ff3d"}, 39.4200);
       tl.fromTo("#p41w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 39.4200);
@@ -591,13 +592,13 @@
       tl.fromTo("#p42", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 39.9700);
       tl.set("#p42", {opacity: 0}, 42.2100);
       tl.set("#p42w0", {color: "#a4ff3d"}, 40.0000);
-      tl.fromTo("#p42w0", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 40.0000);
+      tl.fromTo("#p42w0", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 40.0000);
       tl.set("#p42w0", {color: "#ffffff", scale: 1}, 40.9800);
       tl.set("#p42w1", {color: "#a4ff3d"}, 40.9800);
-      tl.fromTo("#p42w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 40.9800);
+      tl.fromTo("#p42w1", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 40.9800);
       tl.set("#p42w1", {color: "#ffd84a", scale: 1}, 41.8000);
       tl.set("#p42w2", {color: "#a4ff3d"}, 41.8000);
-      tl.fromTo("#p42w2", {scale: 1}, {scale: 1.052, duration: .09, ease: "power2.out", immediateRender: false}, 41.8000);
+      tl.fromTo("#p42w2", {scale: 1}, {scale: 1.048, duration: .09, ease: "power2.out", immediateRender: false}, 41.8000);
       tl.set("#p43", {opacity: 1}, 42.2100);
       tl.fromTo("#p43", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 42.2100);
       tl.set("#p43", {opacity: 0}, 43.1100);
@@ -605,10 +606,10 @@
       tl.fromTo("#p43w0", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 42.2400);
       tl.set("#p43w0", {color: "#ffffff", scale: 1}, 42.5600);
       tl.set("#p43w1", {color: "#a4ff3d"}, 42.5600);
-      tl.fromTo("#p43w1", {scale: 1}, {scale: 1.070, duration: .09, ease: "power2.out", immediateRender: false}, 42.5600);
+      tl.fromTo("#p43w1", {scale: 1}, {scale: 1.067, duration: .09, ease: "power2.out", immediateRender: false}, 42.5600);
       tl.set("#p43w1", {color: "#ffffff", scale: 1}, 42.7600);
       tl.set("#p43w2", {color: "#a4ff3d"}, 42.7600);
-      tl.fromTo("#p43w2", {scale: 1}, {scale: 1.045, duration: .09, ease: "power2.out", immediateRender: false}, 42.7600);
+      tl.fromTo("#p43w2", {scale: 1}, {scale: 1.042, duration: .09, ease: "power2.out", immediateRender: false}, 42.7600);
       tl.set("#p44", {opacity: 1}, 43.1100);
       tl.fromTo("#p44", {scale: .8}, {scale: 1, duration: .17, ease: "back.out(2.6)", immediateRender: false}, 43.1100);
       tl.set("#p44", {opacity: 0}, 43.6100);

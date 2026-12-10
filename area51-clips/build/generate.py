@@ -273,9 +273,37 @@ def crop_plan(p, zp):
     return out
 
 
+_fonts = {}
+
+
+def text_w(ws, size):
+    """Width in px of caption words set on one line (the real font when Pillow is there, an estimate otherwise)."""
+    gap, ls = .32 * size, .008 * size
+    try:
+        from PIL import ImageFont
+        if size not in _fonts:
+            _fonts[size] = ImageFont.truetype(os.path.join(ROOT, "assets", "fonts", "BarlowCondensed-ExtraBold.ttf"), size)
+        return sum(_fonts[size].getlength(w.upper()) + ls * len(w) for w in ws) + gap * (len(ws) - 1)
+    except ImportError:
+        return sum(.5 * size * len(w) for w in ws) + gap * (len(ws) - 1)
+
+
+def layout(pg, room=912):
+    """(font size, index of the word that opens line two or None): one line when it fits, else two even lines."""
+    ws = [w[0] for w in pg["words"]]
+    for size in (100, 92, 84, 78):
+        if text_w(ws, size) <= room:
+            return size, None
+    for size in (92, 84, 78, 70):
+        fits = [(abs(text_w(ws[:k], size) - text_w(ws[k:], size)), k) for k in range(1, len(ws))
+                if max(text_w(ws[:k], size), text_w(ws[k:], size)) <= room]
+        if fits:
+            return size, min(fits)[1]
+    return 70, None
+
+
 def size_of(pg):
-    n = sum(len(w[0]) for w in pg["words"]) + len(pg["words"]) - 1
-    return 100 if n <= 16 else 92 if n <= 24 else 84
+    return layout(pg)[0]
 
 
 def compose(c, p, m, caps):
@@ -308,8 +336,9 @@ def compose(c, p, m, caps):
     # ---------------------------------------------------------------- captions
     add('      <div id="caps">')
     for i, pg in enumerate(caps):
-        size = size_of(pg)
-        sp = "".join(f'<span class="w{" key" if KEY.match(re.sub(r"[^A-Za-z0-9]", "", w[0]).upper()) else ""}" id="p{i}w{k}" '
+        size, brk = layout(pg)
+        sp = "".join(('<span class="br"></span>' if k == brk else "")
+                     + f'<span class="w{" key" if KEY.match(re.sub(r"[^A-Za-z0-9]", "", w[0]).upper()) else ""}" id="p{i}w{k}" '
                      f'data-t="{html.escape(w[0])}">{html.escape(w[0])}</span>' for k, w in enumerate(pg["words"]))
         add(f'        <div class="pg" id="p{i}" style="font-size:{size}px">{sp}</div>')
     add('      </div>')
@@ -407,7 +436,7 @@ def compose(c, p, m, caps):
       .ins {{ opacity: 0; overflow: hidden; }}
       #shade {{ background: linear-gradient(to top, rgba(0,0,0,.46) 0%, rgba(0,0,0,.2) 22%, rgba(0,0,0,0) 40%), linear-gradient(to bottom, rgba(0,0,0,.26) 0%, rgba(0,0,0,0) 20%); }}
       #flash {{ background: #eaffd6; opacity: 0; }}
-      #hook {{ position: absolute; left: 60px; width: 960px; top: 286px; display: flex; flex-direction: column; align-items: center; gap: 16px; transform: rotate(-2.4deg); }}
+      #hook {{ position: absolute; left: 60px; width: 960px; top: {p.get("hook_top", 286)}px; display: flex; flex-direction: column; align-items: center; gap: 16px; transform: rotate(-2.4deg); }}
       #hook div {{ font-weight: 800; line-height: 1; text-transform: uppercase; white-space: nowrap; border-radius: 12px; letter-spacing: .01em; }}
       .h1 {{ background: {GREEN}; color: {INK}; padding: 12px 34px 18px; box-shadow: 0 12px 0 rgba(0,0,0,.5), 0 22px 44px rgba(0,0,0,.45); }}
       .h2 {{ background: {INK}; color: #fff; padding: 12px 30px 18px; box-shadow: 0 10px 0 rgba(0,0,0,.4), 0 20px 40px rgba(0,0,0,.4); }}
@@ -416,6 +445,7 @@ def compose(c, p, m, caps):
              column-gap: .32em; row-gap: 0; font-weight: 800; line-height: 1.03; text-transform: uppercase; color: #fff; opacity: 0; letter-spacing: .008em; }}
       .w {{ position: relative; display: inline-block; isolation: isolate; white-space: nowrap; }}
       .w.key {{ color: {YELLOW}; }}
+      .br {{ flex-basis: 100%; height: 0; }}
       .w::before {{ content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1; color: {INK}; -webkit-text-stroke: 15px {INK};
                     text-shadow: 0 7px 0 rgba(0,0,0,.85), 0 12px 28px rgba(0,0,0,.6); }}
     </style>

@@ -31,13 +31,13 @@ CLIPS = {
     ),
     "c4": dict(
         frames=1296,
-        title=["AREA 51 KA GATE", "ACHANAK BAND HO GAYA"], zoom=1.07, origin="50% 40%",
+        title=["AREA 51 KA GATE", "ACHANAK BAND HO GAYA"], hook_top=800, zoom=1.07, origin="50% 40%",
         keep=[[0, 43.2]], face=[[17, 43.2]], tail=.7,
         inserts=[("gateclose", 17.0, 21.0, "flash"), ("watch", 26.6, 31.35, "zoom"), ("alert", 36.25, 39.0, "whip"), ("leave", 41.2, 43.9, "zoom")],
     ),
     "c5": dict(
         frames=1409,
-        title=["AREA 51 KI ALIEN SHOP", "2 BAATEIN SAMAJH NAHI AAYI"], zoom=1.05, origin="50% 40%",
+        title=["AREA 51 KI ALIEN SHOP", "2 BAATEIN SAMAJH NAHI AAYI"], hook_top=345, zoom=1.05, origin="50% 40%",
         keep=[[0, 5.16], [6.02, 12.9], [13.3, 29.24], [29.7, 30.58], [31.82, 47.04]], face=[[0.73, 47.04]],
         inserts=[("shopair", 6.1, 9.2, "zoom"), ("baseair", 13.4, 17.7, "whip"), ("shop", 19.6, 23.9, "zoom"), ("souvenir", 31.9, 36.5, "whip"),
                  ("crash", 40.4, 43.9, "flash")],
