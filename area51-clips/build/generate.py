@@ -66,6 +66,14 @@ def asr(name):
 def words(c):
     """The spoken words of a clip with their times. Where the first pass skipped speech, the second pass fills in."""
     b = asr(c)
+    if c == "c3":                                           # the opening "Ho ho, Google": heard at 4.78 and 5.86
+        for w in b:
+            if w["w"] == "हो" and 4.5 < w["s"] < 4.7:
+                w["s"], w["e"] = 4.78, 4.98
+            if w["w"] == "हो," and 4.8 < w["s"] < 5.0:
+                w["s"], w["e"] = 4.98, 5.22
+            if w["w"] == "Google" and 5 < w["s"] < 5.3:
+                w["s"] = 5.86
     if c == "c5":
         r = asr("re_c5_18.6")
         b = ([w for w in b if w["s"] < 19.5] + [dict(w="तो", s=19.46, e=19.68)] + [w for w in r if 19.6 <= w["s"] < 29.2]
@@ -147,6 +155,9 @@ def cap_out(c, mp):
         nxt = out[i + 1]["words"][0][1] - .03 if i + 1 < len(out) else mp.total
         end = pg["words"][-1][2] + .32
         pg["e"] = min(nxt, mp.total) if nxt - end < .5 else end
+        cut = [j for j in mp.joins() if j > pg["words"][-1][1] + .05]
+        if cut and cut[0] < pg["e"]:                        # a page never hangs over a jump cut into the next shot
+            pg["e"] = cut[0]
         for k, w in enumerate(pg["words"]):                # a word stays lit until the next one starts
             w[2] = pg["words"][k + 1][1] if k + 1 < len(pg["words"]) else pg["e"]
     return out
@@ -239,6 +250,34 @@ AMB = {  # what is heard under each 3D shot (kind of bed, one-shots at seconds i
 }
 
 
+def crop_plan(p, zp):
+    """The zoom plan with a vertical shift: [(t, scale, face, y)]. Inside a "hide" range (source seconds, plus the y of
+    the top of a strip of burned-in text at the bottom of the source picture) the picture is punched in far enough
+    for that strip to leave the frame."""
+    mp = Map(p["keep"], p.get("tail", 0), p["frames"])
+    oy = float(p.get("origin", "50% 40%").split()[1].rstrip("%")) / 100 * 1920
+    hide = [(fr(mp.o(a)), fr(mp.o(b)), y) for a, b, y in p.get("hide", [])]
+    lvl = lambda t: [s for x, s, _ in zp if x <= t + 1e-6][-1]
+    fc = lambda t: [f for x, _, f in zp if x <= t + 1e-6][-1]
+    pts = sorted({x for x, _, _ in zp} | {x for a, b, _ in hide for x in (a, b)})
+    out = []
+    for t in pts:
+        s, dy = lvl(t), 0.0
+        for a, b, y in hide:
+            if a - 1e-6 <= t < b - 1e-6:
+                s = 1.13 if s <= 1.001 else 1.22
+                need = 1926 - (oy + (y - oy) * s)              # how far the strip still shows
+                dy = min(max(0.0, need), oy * (s - 1))          # shift down, never past the top edge
+                assert oy + (y - oy) * s + dy >= 1920, (t, s, dy)
+        out.append((t, s, fc(t), dy))
+    return out
+
+
+def size_of(pg):
+    n = sum(len(w[0]) for w in pg["words"]) + len(pg["words"]) - 1
+    return 100 if n <= 16 else 92 if n <= 24 else 84
+
+
 def compose(c, p, m, caps):
     D = m["total"]
     L, js, ev = [], [], []
@@ -255,7 +294,7 @@ def compose(c, p, m, caps):
     # ---------------------------------------------------------------- 3D inserts
     for i, s in enumerate(m["inserts"]):
         st = max(0.0, fr(s["a"] - PAD))
-        ms = PAD - (s["a"] - st)
+        ms = abs(round(PAD - (s["a"] - st), 4))
         en = min(D, fr(s["b"] + PAD))
         add(f'      <div class="full ins" id="i{i}"><video class="full" id="iv{i}" src="assets/video/{s["name"]}.mp4" data-start="{st:.4f}" '
             f'data-duration="{en - st:.4f}" data-media-start="{ms:.4f}" data-track-index="{tr}" muted playsinline></video></div>')
@@ -269,8 +308,7 @@ def compose(c, p, m, caps):
     # ---------------------------------------------------------------- captions
     add('      <div id="caps">')
     for i, pg in enumerate(caps):
-        n = sum(len(w[0]) for w in pg["words"]) + len(pg["words"]) - 1
-        size = 100 if n <= 16 else 92 if n <= 24 else 84
+        size = size_of(pg)
         sp = "".join(f'<span class="w{" key" if KEY.match(re.sub(r"[^A-Za-z0-9]", "", w[0]).upper()) else ""}" id="p{i}w{k}" '
                      f'data-t="{html.escape(w[0])}">{html.escape(w[0])}</span>' for k, w in enumerate(pg["words"]))
         add(f'        <div class="pg" id="p{i}" style="font-size:{size}px">{sp}</div>')
@@ -282,10 +320,11 @@ def compose(c, p, m, caps):
     hk = min(3.3, D - .5)
     J(f'tl.to("#hook", {{scale: .86, opacity: 0, y: -40, duration: .22, ease: "power2.in"}}, {hk:.3f});')
     ev += [dict(t=0.0, kind="thud"), dict(t=.14, kind="tick"), dict(t=hk, kind="swish_soft")]
-    for t, s, face in zoom_plan(c, p, m, caps):
-        nxt = min([x[0] for x in zoom_plan(c, p, m, caps) if x[0] > t + 1e-6] + [D])
+    zp = crop_plan(p, zoom_plan(c, p, m, caps))
+    for t, s, face, dy in zp:
+        nxt = min([x[0] for x in zp if x[0] > t + 1e-6] + [D])
         drift = .028 if face else 0
-        J(f'tl.fromTo("#bz", {{scale: {s:.3f}}}, {{scale: {s + drift:.3f}, duration: {max(.04, nxt - t):.3f}, ease: "none", immediateRender: false}}, {t:.4f});')
+        J(f'tl.fromTo("#bz", {{scale: {s:.3f}, y: {dy:.1f}}}, {{scale: {s + drift:.3f}, y: {dy:.1f}, duration: {max(.04, nxt - t):.3f}, ease: "none", immediateRender: false}}, {t:.4f});')
     for i, s in enumerate(m["inserts"]):
         a, b, trn = s["a"], s["b"], s["tr"]
         prev_touch = i > 0 and abs(m["inserts"][i - 1]["b"] - a) < .05
@@ -346,7 +385,8 @@ def compose(c, p, m, caps):
         J(f'tl.set("#p{i}", {{opacity: 0}}, {pg["e"]:.4f});')
         for k, w in enumerate(pg["words"]):
             J(f'tl.set("#p{i}w{k}", {{color: "{GREEN}"}}, {w[1]:.4f});')
-            J(f'tl.fromTo("#p{i}w{k}", {{scale: 1}}, {{scale: 1.13, duration: .09, ease: "power2.out", immediateRender: false}}, {w[1]:.4f});')
+            grow = 1 + min(.07, 14 / max(60, len(w[0]) * .42 * size_of(pg)))      # long words grow less, so neighbours never touch
+            J(f'tl.fromTo("#p{i}w{k}", {{scale: 1}}, {{scale: {grow:.3f}, duration: .09, ease: "power2.out", immediateRender: false}}, {w[1]:.4f});')
             if k + 1 < len(pg["words"]):
                 base = YELLOW if KEY.match(re.sub(r"[^A-Za-z0-9]", "", w[0]).upper()) else "#ffffff"
                 J(f'tl.set("#p{i}w{k}", {{color: "{base}", scale: 1}}, {w[2]:.4f});')
@@ -371,9 +411,9 @@ def compose(c, p, m, caps):
       #hook div {{ font-weight: 800; line-height: 1; text-transform: uppercase; white-space: nowrap; border-radius: 12px; letter-spacing: .01em; }}
       .h1 {{ background: {GREEN}; color: {INK}; padding: 12px 34px 18px; box-shadow: 0 12px 0 rgba(0,0,0,.5), 0 22px 44px rgba(0,0,0,.45); }}
       .h2 {{ background: {INK}; color: #fff; padding: 12px 30px 18px; box-shadow: 0 10px 0 rgba(0,0,0,.4), 0 20px 40px rgba(0,0,0,.4); }}
-      #caps {{ position: absolute; left: 64px; width: 952px; top: 1140px; height: 380px; }}
+      #caps {{ position: absolute; left: 64px; width: 952px; top: 1196px; height: 380px; }}
       .pg {{ position: absolute; left: 0; top: 0; width: 952px; height: 380px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
-             column-gap: .2em; row-gap: 0; font-weight: 800; line-height: 1.03; text-transform: uppercase; color: #fff; opacity: 0; letter-spacing: .008em; }}
+             column-gap: .32em; row-gap: 0; font-weight: 800; line-height: 1.03; text-transform: uppercase; color: #fff; opacity: 0; letter-spacing: .008em; }}
       .w {{ position: relative; display: inline-block; isolation: isolate; white-space: nowrap; }}
       .w.key {{ color: {YELLOW}; }}
       .w::before {{ content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1; color: {INK}; -webkit-text-stroke: 15px {INK};

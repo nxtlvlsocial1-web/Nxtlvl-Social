@@ -18,6 +18,7 @@ CLIPS = {
         frames=1578,
         title=["FINALLY...", "AREA 51 PAHUNCH GAYA?!"], zoom=1.09, origin="50% 38%",
         keep=[[0, 4.83], [7.0, 13.08], [17.54, 18.35], [19.3, 23.56], [28.15, 31.76], [35.8, 38.3], [40.15, 43.75], [44.85, 47.25], [48.2, 52.69]],
+        hide=[[15.4, 25.3, 1712]],                              # the source's own subtitle strip, cut off at both ends
         face=[[0, 35.6]],
         inserts=[("gateday", 2.3, 4.83, "zoom"), ("dirt", 19.5, 22.75, "whip")],
     ),
