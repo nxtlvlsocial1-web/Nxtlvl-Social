@@ -250,6 +250,8 @@ def layout():
         js(f'tl.set("#punch", {{scale: {1.0 if k % 2 == 0 else 1.1}}}, {t0 + .001:.3f});')
     for k, (a, b, clip, at) in enumerate(FULL_REFS):
         t0, t1 = CUT(a), CUT(b)
+        if k + 1 < len(FULL_REFS):                     # hold under the next clip so its first frame never shows her through
+            t1 += .1
         vid = nid("fv")
         OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{clip}.mp4" data-start="{t0:.3f}" data-duration="{t1 - t0:.3f}" '
                     f'data-media-start="{at:.3f}" data-track-index="{5 + k % 2}" muted playsinline></video>')
@@ -263,9 +265,10 @@ def layout():
     js(f'tl.fromTo("#bot2 video", {{scale: 1.0}}, {{scale: 1.06, duration: {s1 - s0:.2f}, ease: "none", immediateRender: false}}, {s0:.3f});')
     for k, (n, a, b) in enumerate(SCENES):
         sid = f"sc{n}"
-        TOP2.append(f'<video id="{sid}" class="scv" src="assets/video/scene_{n}.mp4" data-start="{a:.3f}" data-duration="{b - a:.3f}" '
+        e = b if k + 1 == len(SCENES) else SCENES[k + 1][1] + .1   # overlap the next scene: no dark gap between clips
+        TOP2.append(f'<video id="{sid}" class="scv" src="assets/video/scene_{n}.mp4" data-start="{a:.3f}" data-duration="{e - a:.3f}" '
                     f'data-media-start="0" data-track-index="{5 + k % 2}" muted playsinline></video>')
-        show(f"#{sid}", a, b if k + 1 == len(SCENES) else SCENES[k + 1][1])
+        show(f"#{sid}", a, e)
         if k:                                          # a punch and flash between scenes
             js(f'tl.fromTo("#{sid}", {{scale: 1.12, filter: "blur(10px)"}}, {{scale: 1, filter: "blur(0px)", duration: .4, ease: "expo.out", immediateRender: false}}, {a:.3f});')
             js(f'tl.fromTo("#flash2", {{opacity: 0}}, {{opacity: .55, duration: .05, immediateRender: false}}, {a - .04:.3f});')
