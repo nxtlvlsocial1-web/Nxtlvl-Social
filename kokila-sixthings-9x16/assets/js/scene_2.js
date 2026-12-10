@@ -1,5 +1,6 @@
 // Scene 2 TANDRA: sprinting on a treadmill, going nowhere.
 import { makeStage, THREE, RED } from "./stage.js";
+import { FACE, mixFace, withBlink } from "./face2d.js";
 export function start() {
   const st = makeStage({ seed: 22 }), { K, S, scene, clamp01, TAU } = st, { geo, mat, basic, add } = K;
   st.run(() => {
@@ -20,7 +21,7 @@ export function start() {
     const pct = st.sign("0%", 0.95, { cw: 320, ch: 160 }); pct.position.set(1.08, 0.27, 0.06); board.add(pct);
     const pctGlow = st.glow(RED, 2.2, 0); pctGlow.position.set(1.08, 0.27, 0.1); board.add(pctGlow);
     // year counter
-    const yp = new THREE.Group(); yp.position.set(-1.6, 1.95, -0.3); yp.rotation.y = 0.35; scene.add(yp);
+    const yp = new THREE.Group(); yp.position.set(-1.25, 1.98, -0.25); yp.rotation.y = 0.35; scene.add(yp);
     add(yp, geo.box(1.4, 0.95, 0.1), mat(0xe9e4f0), 0, 0, 0); add(yp, geo.box(1.4, 0.26, 0.11), mat(RED), 0, 0.36, 0);
     const yl = st.sign("YEAR", 0.6, { cw: 320, ch: 110, font: '800 80px "Inter"' }); yl.position.set(0, 0.36, 0.062); yp.add(yl);
     const yTex = Array.from({ length: 12 }, (_, i) => st.textTex(String(2026 + i), { cw: 512, ch: 220, color: "#15172c" }));
@@ -39,15 +40,18 @@ export function start() {
       hero.group.rotation.set(0.2 * r + sl * 0.3, sw * 0.12 * r, 0);
       hero.legL.pivot.rotation.x = sw * 1.15 * r - sl * 0.45; hero.legR.pivot.rotation.x = -sw * 1.15 * r - sl * 0.45;
       hero.armL.pivot.rotation.set(-sw * 1.3 * r - 0.25 * r - sl * 0.4, 0, Math.PI - 0.15); hero.armR.pivot.rotation.set(sw * 1.3 * r - 0.25 * r - sl * 0.4, 0, Math.PI + 0.15);
-      hero.head.rotation.set(-0.1 * r - sl * 0.05 + Math.sin(ph * 2) * 0.04 * r, 0.25 - sl * 0.1, sl * 0.12);
-      hero.setFace({ eyeL: S.eye, eyeR: S.eye, wide: S.wide, squeeze: 0, brow: S.brow, open: S.mOpen * (0.8 + 0.3 * Math.sin(ph * 0.5)), w: S.mW, smile: S.smile - sl * 0.7, teeth: S.teeth });
+      hero.head.rotation.set(-0.1 * r - sl * 0.05 + Math.sin(ph * 2) * 0.04 * r - 0.18 * S.gy + 0.12 * S.sigh, 0.2 - sl * 0.1 + 0.25 * S.gx, sl * 0.12);
+      const e = mixFace({ ...FACE.frantic, gazeY: S.gy, gazeX: S.gx, sweatY: (t * 0.9) % 1 }, { ...FACE.exhausted, sweatY: (t * 0.5) % 1 }, S.ex);
+      e.open *= (0.8 + 0.3 * Math.sin(ph * 0.5) * (1 - S.ex)) * (1 + 0.5 * S.sigh); e.width *= 1 - 0.2 * S.sigh; hero.setFace(withBlink(e, t, 2));
+      hero.head.scale.set(1 + 0.1 * S.pop, 1 - 0.1 * S.pop, 1 + 0.1 * S.pop);
       stripes.forEach((m, i) => { m.position.z = 1.0 - ((((i / 8) * 2.05 + ph * 0.11) % 2.05) + 2.05) % 2.05; });
       fill.scale.x = Math.max(0.001, 2.84 * S.bar); fill.position.x = -1.42 + 1.42 * S.bar;
       pct.material.color.setRGB(1, 1 - 0.85 * S.zero, 1 - 0.85 * S.zero); pct.scale.setScalar(1 + 0.25 * S.zero * (0.7 + 0.3 * Math.sin(t * 22))); pctGlow.material.opacity = 0.55 * S.zero;
       yp.scale.setScalar(Math.max(0.001, S.yearIn)); const yi = Math.min(11, Math.floor(S.year)), fr = S.year - yi;
       yNum.material.map = yTex[yi]; yNum.scale.y = S.year >= 11 ? 1 : 0.25 + 0.75 * Math.abs(Math.cos(fr * Math.PI));
       items.forEach((it, i) => { const a = it.ph + t * it.sp, pop = clamp01(S.items * 1.3 - i * 0.02);
-        it.g.position.set(Math.cos(a) * it.r * 0.95, it.y + Math.sin(t * 2 + it.tw) * 0.18, Math.sin(a) * it.r * 0.75 + 0.1); it.g.rotation.set(Math.sin(t * 1.7 + it.tw) * 0.5, -a + 1.2 + t * 0.6, Math.sin(t * 2.3 + it.tw) * 0.4); it.g.scale.setScalar(Math.max(0.001, pop)); });
+        const fw = clamp01(Math.sin(a) * 3), yy = it.y + (fw * ((it.y < 1.9 ? Math.min(it.y, 1.2) : Math.max(it.y, 2.75)) - it.y)); // items never cross in front of the face
+        it.g.position.set(Math.cos(a) * it.r * 0.95, yy + Math.sin(t * 2 + it.tw) * 0.12, Math.sin(a) * it.r * 0.75 + 0.1); it.g.rotation.set(Math.sin(t * 1.7 + it.tw) * 0.5, -a + 1.2 + t * 0.6, Math.sin(t * 2.3 + it.tw) * 0.4); it.g.scale.setScalar(Math.max(0.001, pop)); });
       hero.head.getWorldPosition(hp);
       drops.forEach((d, i) => { const c = (((t * 1.9 + i / 8) % 1) + 1) % 1, s = S.sweat * Math.sin(Math.PI * c);
         d.m.position.set(hp.x + Math.cos(d.a) * (0.3 + c * 0.45), hp.y + 0.2 + Math.sin(d.a) * 0.15 + c * 0.5 - c * c * 0.9, hp.z + 0.15 + Math.sin(d.a) * 0.2); d.m.scale.set(s, s * 1.5, s); });

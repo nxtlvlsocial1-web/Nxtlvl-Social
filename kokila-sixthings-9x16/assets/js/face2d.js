@@ -47,7 +47,7 @@ export function makeFace(R, o = {}) {
     g.fillStyle = ig; g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = 3.5; g.stroke();
     g.fillStyle = "#0d070a"; g.beginPath(); g.arc(ix, iy, pr, 0, 7); g.fill();
     g.fillStyle = "#fff"; g.beginPath(); g.arc(ix - 14, iy - 15, 11.5 + 3 * e.sparkle, 0, 7); g.fill(); g.beginPath(); g.arc(ix + 14, iy + 14, 5.5 + 3 * e.sparkle, 0, 7); g.fill();
-    if (e.sparkle > 0.05) { g.globalAlpha = e.sparkle; g.beginPath(); g.arc(ix + 15, iy - 6, 3.5, 0, 7); g.fill(); g.fillStyle = "rgba(150,200,255,.55)"; g.fillRect(ex - RX, EY + hL * 0.45, RX * 2, RY); g.globalAlpha = 1; }
+    if (e.sparkle > 0.05) { g.globalAlpha = e.sparkle; g.beginPath(); g.arc(ix + 15, iy - 6, 3.5, 0, 7); g.fill(); g.globalAlpha = Math.max(0, e.sparkle - 0.5) * 2; g.fillStyle = "rgba(150,200,255,.55)"; g.fillRect(ex - RX, EY + hL * 0.45, RX * 2, RY); g.globalAlpha = 1; } // above 0.5 the eyes go watery
     const sh = g.createLinearGradient(0, EY - hU, 0, EY - hU + 30); sh.addColorStop(0, "rgba(40,20,60,.42)"); sh.addColorStop(1, "rgba(40,20,60,0)"); g.fillStyle = sh; g.fillRect(ex - RX - 6, EY - RY * 1.5, RX * 2 + 12, RY * 3);
     g.restore();
     g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.moveTo(xi, yi); g.bezierCurveTo(xi + side * RX * 0.25, yT + tI, xo - side * RX * 0.35, yT + tO, xo, yo); g.stroke();
@@ -107,7 +107,7 @@ export const FACE = {
   content:   { openL: 0, openR: 0, happy: 1, browH: 0.3, curve: 0.85, width: 1.05, blush: 0.9 },
   frantic:   { openL: 1.25, openR: 1.25, pupil: 0.8, browAng: -0.45, browH: 0.5, open: 0.8, width: 1.2, curve: -0.15, teeth: 1, tongue: 0.6, sweat: 1, blush: 0.8 },
   exhausted: { openL: 0.38, openR: 0.38, gazeY: -0.5, browAng: 0.8, browH: -0.1, open: 0.5, width: 0.7, curve: -0.6, tongue: 0.7, sweat: 1, sweatY: 0.5, blush: 0.9 },
-  hopeful:   { openL: 1.15, openR: 1.15, sparkle: 1, gazeY: 0.35, browH: 0.7, open: 0.55, width: 1.15, curve: 1, teeth: 1, tongue: 0.4, blush: 0.8 },
+  hopeful:   { openL: 1.15, openR: 1.15, sparkle: 0.5, gazeY: 0.35, browH: 0.7, open: 0.55, width: 1.15, curve: 1, teeth: 1, tongue: 0.4, blush: 0.8 },
   fear:      { openL: 1.35, openR: 1.35, pupil: 0.5, browAng: 1, browH: 0.9, open: 0.55, width: 0.9, curve: -0.9, teeth: 2, blush: 0, sweat: 0.8 },
   sad:       { openL: 0.62, openR: 0.62, gazeY: -0.7, sparkle: 0.8, browAng: 1, browH: 0.2, curve: -1, width: 0.8, tear: 1, tearY: 0.3, blush: 0.4 },
   furious:   { openL: 0.9, openR: 0.9, squint: 0.35, pupil: 0.75, browAng: -1, browH: -0.4, open: 0.48, width: 1.5, curve: -0.7, teeth: 2, vein: 1, blush: 0 },
@@ -125,3 +125,12 @@ export function mixFace(a, b, k) { const o = { v2: true }, A = { ...FACE_NEUTRAL
   if (A.lidAng === undefined) A.lidAng = A.browAng < 0 ? A.browAng * 0.75 : A.browAng * 0.45; if (B.lidAng === undefined) B.lidAng = B.browAng < 0 ? B.browAng * 0.75 : B.browAng * 0.45;
   KEYS.forEach((key) => { o[key] = A[key] + (B[key] - A[key]) * k; });
   o.happy = k < 0.5 ? A.happy : B.happy; o.teeth = Math.abs(A.teeth - B.teeth) < 0.01 ? A.teeth : (k < 0.5 ? A.teeth : B.teeth); return o; }
+
+// Deterministic blinks: a blink every 2.6 to 3.6 s (pattern fixed by `seed`), 0.17 s long. Returns 0 (open) .. 1 (shut).
+export function blinkAmount(t, seed = 0) {
+  const gaps = [2.9, 3.5, 2.6, 3.3]; let tb = 0.75 + ((seed * 0.37) % 1.1);
+  for (let i = 0; i < 40 && tb < t + 0.01; i++) { const k = (t - tb) / 0.17; if (k >= 0 && k <= 1) return Math.pow(Math.sin(Math.PI * k), 0.6); tb += gaps[(i + seed) % 4]; }
+  return 0;
+}
+// Apply a blink to an expression (only when the eyes are open enough to blink).
+export function withBlink(e, t, seed = 0) { const b = blinkAmount(t, seed); if (b > 0) { if (e.openL > 0.3) e.openL *= 1 - b; if (e.openR > 0.3) e.openR *= 1 - b; } return e; }

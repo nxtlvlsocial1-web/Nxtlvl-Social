@@ -1,6 +1,6 @@
 // Scene 4 KRODH: anger burns the bridge and the reputation.
 import { makeStage, THREE, RED } from "./stage.js";
-import { FACE, mixFace } from "./face2d.js";
+import { FACE, mixFace, withBlink } from "./face2d.js";
 export function start() {
   const st = makeStage({ seed: 44, shadowSize: 6 }), { K, S, scene, clamp01, TAU } = st, { geo, mat, basic, add } = K;
   st.run(() => {
@@ -41,11 +41,11 @@ export function start() {
       let e = mixFace(ANNOYED, FACE.furious, S.f1); e.vein = S.f1 > 0.9 ? 1 + 0.15 * Math.sin(t * 30) : 0; e.gazeX = S.gx;
       e = mixFace(e, { ...FACE.shout, gazeX: S.gx, vein: e.vein }, S.f2); e.open *= 1 + 0.12 * Math.sin(t * 34) * S.f2;
       e = mixFace(e, FACE.shocked, f3); e = mixFace(e, FACE.regret, f4);
-      hero.setFace(e);
+      hero.setFace(withBlink(e, t, 4));
       const o2 = S.o2, tn = S.turn; other.group.rotation.y = -0.85 + tn * 2.5; other.group.position.set(OX + 0.06 * S.o1 * (1 - o2), 0.94 - 0.03 * tn, 0); other.group.rotation.x = -0.06 * S.o1 + 0.1 * tn;
       other.head.rotation.set(0.28 * o2, 0.3 * (1 - tn), -0.08 * o2); other.head.scale.set(1 - 0.06 * S.oPop, 1 + 0.08 * S.oPop, 1 - 0.06 * S.oPop);
       other.aim(other.armL, -0.2, -1 + 0.6 * S.o1 * (1 - tn), 0.5 * S.o1 * (1 - tn)); other.aim(other.armR, 0.2, -1 + 0.6 * S.o1 * (1 - tn), 0.5 * S.o1 * (1 - tn));
-      let oe = mixFace(CALM, WORRIED, S.o1); oe = mixFace(oe, { ...FACE.hurt, tearY: S.tearY, tear: Math.min(1, S.tearY * 4 + 0.001) }, o2); oe.open *= 1 + 0.4 * Math.sin(t * 36) * o2; other.setFace(oe);
+      let oe = mixFace(CALM, WORRIED, S.o1); oe = mixFace(oe, { ...FACE.hurt, tearY: S.tearY, tear: Math.min(1, S.tearY * 4 + 0.001) }, o2); oe.open *= 1 + 0.4 * Math.sin(t * 36) * o2; other.setFace(withBlink(oe, t, 9));
       needle.rotation.z = 2.1 - 4.2 * S.needle + (S.needle > 0.99 ? Math.sin(t * 60) * 0.06 : 0); dial.position.x = S.needle > 0.99 ? Math.sin(t * 70) * 0.012 : 0;
       planks.forEach((p) => { const mid = Math.abs(p.i - 2) / 2, c = S.crack, f = S.brk, side = p.i < 2 ? -1 : p.i > 2 ? 1 : 0;
         p.m.position.set(p.x + side * f * 0.25 * (1 - mid), -c * 0.12 * (1 - mid) + Math.sin(t * 60 + p.i) * 0.02 * c * (1 - f) - f * f * (3.2 + (1 - mid) * 2.5), 0.05);

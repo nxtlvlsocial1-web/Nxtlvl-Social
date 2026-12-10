@@ -1,5 +1,6 @@
 // Scene 6 DIRGHA SUTRATA: later quietly turns to never.
 import { makeStage, THREE, RED } from "./stage.js";
+import { FACE, mixFace, withBlink } from "./face2d.js";
 export function start() {
   const st = makeStage({ seed: 66 }), { K, S, scene, clamp01, TAU } = st, { geo, mat, basic, add } = K;
   st.run(() => {
@@ -35,14 +36,15 @@ export function start() {
       const sh = S.shrug, sk = S.shock, br = Math.sin(t * 2.4);
       hero.group.position.set(0, 1.12 + sh * 0.05 + br * 0.006, -0.42 - sk * 0.08); hero.group.rotation.set(-0.12 * sk, 0, 0); hero.group.scale.set(1, 1 + sh * 0.03, 1);
       hero.aim(hero.armL, -0.25 - 0.75 * sh - 0.5 * sk, -1 + 1.25 * sh + 1.9 * sk, 0.35 * sh + 0.2 * sk); hero.aim(hero.armR, 0.25 + 0.75 * sh + 0.5 * sk, -1 + 1.25 * sh + 1.9 * sk, 0.35 * sh + 0.2 * sk);
-      hero.head.rotation.set(0.22 * S.look - 0.3 * sk, -0.45 * S.look, 0.16 * sh);
-      hero.setFace({ eyeL: S.eye, eyeR: S.eye, wide: S.wide, pupil: S.pupil, brow: S.brow, open: S.mOpen, w: S.mW, smile: S.smile, teeth: 0 });
+      hero.head.rotation.set(0.22 * S.look - 0.3 * sk - 0.2 * S.up * (1 - sk), -0.45 * S.look, 0.16 * sh);
+      let e = mixFace({ ...FACE.bored, gazeX: -0.7 * S.look, gazeY: -0.5 * S.look, curve: 0.1 }, FACE.easy, S.ez); e = mixFace(e, { ...FACE.easy, gazeY: 0.8, openL: 0.9, openR: 0.9 }, S.up); e = mixFace(e, { ...FACE.shocked, gazeY: 0.6 }, sk);
+      hero.setFace(withBlink(e, t, 6)); hero.head.scale.set(1 - 0.08 * S.pop, 1 + 0.1 * S.pop, 1 - 0.08 * S.pop);
       tasks.forEach((k, i) => { const s = S["s" + i], m = S["m" + i], f = S.fall;
         k.stamp.scale.setScalar(Math.max(0.001, s) * (1 + 0.6 * (1 - clamp01(s)))); k.stamp.visible = s > 0.01;
         const px = 1.05 + (i - 1.5) * 0.03, py = 1.11 + i * 0.035, x = k.x0 + (px - k.x0) * m, y = 1.36 + (py - 1.36) * m + Math.sin(m * Math.PI) * 0.55, z = 0.9 + (0.55 - 0.9) * m;
         k.g.position.set(x + f * k.vx * (i % 2 ? 1 : 0.4), y + f * 0.5 - f * f * 2.4 * m, z + f * k.vz); k.g.rotation.set(-0.28 + (-Math.PI / 2 + 0.28) * m + f * 3 * (i % 2 ? 1 : -1), k.rz * m + f * 2, f * 2.5 * k.rz); });
       const fr = S.cal % 1; page.rotation.x = -fr * fr * 2.7;
-      const bi = S.blockIn; block.visible = bi > 0.001; block.position.set(0, 3.55 + Math.sin(t * 1.8) * 0.04 * (1 - sk), 0.1); block.scale.setScalar(Math.max(0.001, bi));
+      const bi = S.blockIn; block.visible = bi > 0.001; block.position.set(0, 3.16 + Math.sin(t * 1.8) * 0.04 * (1 - sk), 0.1); block.scale.setScalar(Math.max(0.001, bi) * 0.8);
       block.rotation.set(S.rot * Math.PI / 2, 0, 0); bGlow.material.opacity = 0.4 * clamp01((S.rot - 0.7) * 3.3); bm.material.color.set(0x23264a).lerp(new THREE.Color(0x7a1220), clamp01((S.rot - 0.5) * 2));
     };
   });

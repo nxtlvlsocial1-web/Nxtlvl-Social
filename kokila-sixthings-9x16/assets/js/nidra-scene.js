@@ -1,6 +1,7 @@
 // Enemy 01 "Nidra": bedroom scene in three looks (A film / B toon / C low-poly).
 // Driven by the registered GSAP timeline: window.__nidra = { tl, S }. renderAt(t) is called from `hf-seek`.
 import { THREE, RED, mulberry32, glowTexture, canvasTex, makeKit } from "./scene-kit.js";
+import { FACE, mixFace } from "./face2d.js";
 
 export function startNidra(style, opt = {}) {
   const { tl, S } = window.__scene || window.__nidra;
@@ -164,8 +165,9 @@ export function startNidra(style, opt = {}) {
   function place(el, p, dy, opacity, scale) { const [x, y] = project(p); el.style.opacity = opacity.toFixed(3);
     el.style.transform = "translate(" + x.toFixed(2) + "px," + (y + dy).toFixed(2) + "px) scale(" + scale.toFixed(3) + ")"; }
 
+  const GRIM0 = { ...FACE.grimace, openR: 0, gazeX: 0 };
   function renderAt(t) {
-    t = Math.max(0, Math.min(DUR, t || 0));
+    t = Math.max(0, Math.min(DUR, t || 0)); const tc = t;
     if (Math.abs(tl.time() - t) > 1e-5) tl.time(t, true); // S holds the state for exactly this frame
     t += SHIFT; // everything below runs on the original test clock
     const TAU = Math.PI * 2, shake = S.impact * Math.sin(t * 95) * 0.035;
@@ -175,7 +177,10 @@ export function startNidra(style, opt = {}) {
     // breathing + face
     const br = Math.sin((t * TAU) / 2.6);
     bump.scale.set(1.35, 1, 1 + br * 0.04); hem.scale.set(1.36, 1, 1 + br * 0.04);
-    hero.setFace({ eyeL: S.eyeL, eyeR: S.eyeR, squeeze: S.squeeze, brow: S.brow, open: S.mOpen * (1 + 0.3 * br * S.snore), w: S.mW, smile: S.smile, smirk: S.smirk, teeth: S.teeth });
+    if (S.g1 !== undefined) { // canvas face: sleep -> grimace -> one eye peeks -> smirk -> sleep -> content (weights tweened on the timeline)
+      let e = mixFace(FACE.sleep, GRIM0, S.g1); e = mixFace(e, FACE.grimace, S.pk); e = mixFace(e, FACE.smirk, S.g2); e = mixFace(e, FACE.sleep, S.g3); e = mixFace(e, FACE.content, S.g4);
+      e.open *= 1 + 0.35 * br * S.snore; hero.setFace(e); const p = S.pop || 0; hero.head.scale.set(1 + 0.1 * p, 1 - 0.1 * p, 1 + 0.1 * p);
+    } else hero.setFace({ eyeL: S.eyeL, eyeR: S.eyeR, squeeze: S.squeeze, brow: S.brow, open: S.mOpen * (1 + 0.3 * br * S.snore), w: S.mW, smile: S.smile, smirk: S.smirk, teeth: S.teeth });
     const hs = S.ring * Math.sin(t * TAU * 15);
     hero.head.position.set(HEAD0.x + hs * 0.008, HEAD0.y + S.sink * 0.03, HEAD0.z - S.sink * 0.05 + br * 0.006);
     hero.head.rotation.set(0.85 + S.sink * 0.1 - S.ring * 0.08, 0.32 + S.ring * 0.18 - S.sink * 0.1, S.sink * 0.14 + hs * 0.02);
@@ -217,7 +222,8 @@ export function startNidra(style, opt = {}) {
     zEls.forEach((el, i) => { const c = (((t - 1.2 - i * 0.5) / 1.5) % 1 + 1) % 1;
       v2.set(0.5 + c * 0.42 + Math.sin(c * 6.28 + i) * 0.05, 1.5 + c * 0.7, -1.3);
       const a = S.zz * Math.sin(Math.PI * Math.min(1, c * 1.05)) * (t > 1.2 + i * 0.5 ? 1 : 0);
-      place(el, v2, 0, clamp01(a * 1.4), 0.55 + c * 0.75 - i * 0.06); });
+      const zy = project(v2)[1], keep = opt.cardEnd && tc < opt.cardEnd + 0.1 ? clamp01((zy - 440) / 50) : 1; // keep the Zs off the card and its tile row
+      place(el, v2, 0, clamp01(a * 1.4) * keep, 0.55 + c * 0.75 - i * 0.06); });
     // toon impact: speed lines from the clock + a two-frame inverted impact frame
     if (K.toon && fxSpeed) { v2.set(SLAM.x, SLAM.y - 0.2, SLAM.z); const [x, y] = project(v2);
       fxSpeed.style.opacity = S.impact.toFixed(3); fxSpeed.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + (1.25 - 0.25 * S.impact).toFixed(3) + ") rotate(" + (Math.floor(t * 15) * 23) + "deg)";

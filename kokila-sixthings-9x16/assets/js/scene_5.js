@@ -1,5 +1,6 @@
 // Scene 5 ALASYA: the dream stays a dream.
 import { makeStage, THREE, RED, canvasTex } from "./stage.js";
+import { FACE, mixFace, withBlink } from "./face2d.js";
 export function start() {
   const st = makeStage({ seed: 55 }), { K, S, scene, clamp01, TAU } = st, { geo, mat, basic, add } = K;
   st.run(() => {
@@ -20,7 +21,7 @@ export function start() {
     const pl = new THREE.PointLight(0x7fb0ff, 1.6, 2.2, 1.6); pl.position.set(0, 0, -0.3); phone.add(pl);
     // dream bubble with a rocket
     const bub = new THREE.Group(); scene.add(bub);
-    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 1), new THREE.MeshStandardMaterial({ color: 0xbcd4ff, transparent: true, opacity: 0.2, flatShading: true, roughness: 0.3, depthWrite: false })); bub.add(shell);
+    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(0.82, 1), new THREE.MeshStandardMaterial({ color: 0xbcd4ff, transparent: true, opacity: 0.2, flatShading: true, roughness: 0.3, depthWrite: false })); bub.add(shell);
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5 })); bub.add(edges);
     add(bub, geo.box(0.8, 0.1, 0.6), mat(0x8b90b8), -0.25, -0.55, 0); add(bub, geo.box(0.06, 0.7, 0.06), mat(0xe3202b), -0.6, -0.2, 0);
     const rocket = new THREE.Group(); rocket.position.set(-0.25, -0.5, 0); bub.add(rocket);
@@ -29,17 +30,18 @@ export function start() {
     const fz = Array.from({ length: 6 }, (_, i) => ({ m: add(bub, new THREE.IcosahedronGeometry(0.07, 0), basic(0xb9bdd6, { transparent: true }), 0, 0, 0, { shadow: false }), a: (i / 6) * TAU }));
     const trail = [0.16, 0.11, 0.07].map((r) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), shell.material); scene.add(m); return m; });
     // wall calendar with empty pages
-    const cal = new THREE.Group(); cal.position.set(1.75, 2.15, -1.66); scene.add(cal);
+    const cal = new THREE.Group(); cal.position.set(1.42, 2.35, -1.66); scene.add(cal);
     add(cal, geo.box(0.95, 1.1, 0.05), mat(0xf4f1fb), 0, 0, 0); add(cal, geo.box(0.95, 0.24, 0.07), mat(RED), 0, 0.45, 0.01);
     const page = new THREE.Group(); page.position.set(0, 0.32, 0.04); cal.add(page); add(page, new THREE.BoxGeometry(0.88, 0.8, 0.01), mat(0xffffff), 0, -0.4, 0, { shadow: false }).material.side = THREE.DoubleSide;
     const cEl = ["c3", "c2", "c1"].map((id) => document.getElementById(id)), bp = new THREE.Vector3(), hp = new THREE.Vector3(), np = new THREE.Vector3();
     return (t) => {
       const y = S.yawn, br = Math.sin(t * 2.2);
-      hero.head.rotation.set(0.3 - y * 0.5 + br * 0.015, 0.12, 0.08 + y * 0.05); hero.group.position.y = 1.08 + br * 0.008;
-      hero.aim(hero.armR, -0.3, -0.5 + Math.sin(t * 5.5) * 0.02, 0.8); phone.rotation.set(-0.9, 0, 0);
+      hero.head.rotation.set(0.3 - y * 0.5 + br * 0.015 - 0.22 * Math.max(0, S.gy), 0.12 - 0.25 * Math.max(0, S.gy), 0.08 + y * 0.05); hero.group.position.y = 1.08 + br * 0.008;
+      const sw = S.show; hero.aim(hero.armR, -0.3 + 0.75 * sw, -0.5 + Math.sin(t * 5.5) * 0.02 * (1 - sw) - 0.15 * sw, 0.8); phone.rotation.order = "ZYX"; phone.rotation.set(-0.9 * (1 - sw), (Math.PI / 2) * sw, (-Math.PI / 4) * sw); // sw: the arm drops and the screen faces camera
       scr.material.map.offset.y = (t * 0.45) % 1;
-      hero.setFace({ eyeL: S.eye, eyeR: S.eye, squeeze: S.squeeze, brow: S.brow, open: S.mOpen, w: S.mW, smile: S.smile, teeth: 0 });
-      const b = S.bub, bi = S.bubIn; bp.set(-0.85 - b * 0.75, 2.85 + b * 0.5 + Math.sin(t * 1.6) * 0.04, -0.7 - b * 0.7);
+      let e = mixFace({ ...FACE.bored, gazeY: S.gy }, FACE.yawn, y); e = mixFace(e, { ...FACE.blank, gazeY: S.gy }, S.bl * (1 - y)); hero.setFace(withBlink(e, t, 5));
+      hero.head.scale.set(1 + 0.07 * S.pop, 1 - 0.1 * S.pop, 1 + 0.07 * S.pop);
+      const b = S.bub, bi = S.bubIn; bp.set(-0.78 - b * 0.9, 2.78 + b * 0.75 + Math.sin(t * 1.6) * 0.04, -0.6 - b * 0.9);
       bub.position.copy(bp); bub.scale.setScalar(Math.max(0.001, bi * (1 - 0.52 * b))); bub.rotation.y = 0.25 + Math.sin(t * 0.9) * 0.08; shell.material.opacity = 0.2 * (1 - 0.4 * b); edges.material.opacity = 0.5 * (1 - 0.5 * b);
       hero.head.getWorldPosition(hp); trail.forEach((m, i) => { const k = (i + 1) / 4; m.position.lerpVectors(bp, hp, 0.42 + k * 0.42); m.position.y += 0.25 * (1 - k); m.scale.setScalar(Math.max(0.001, bi * (1 - 0.6 * b))); });
       const f = S.fizz; rocket.rotation.z = -0.16 * clamp01(f * 3); rocket.position.y = -0.5 + Math.sin(clamp01(f * 4) * Math.PI) * 0.06;

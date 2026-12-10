@@ -1,5 +1,6 @@
 // Scene 3 BHAY: fear shuts every door before it opens.
 import { makeStage, THREE, RED } from "./stage.js";
+import { FACE, mixFace, withBlink } from "./face2d.js";
 export function start() {
   const st = makeStage({ seed: 33, shadowSize: 6 }), { K, S, scene, clamp01, TAU } = st, { geo, mat, basic, add } = K;
   st.run(() => {
@@ -31,7 +32,7 @@ export function start() {
     // REGRET stone
     const stone = new THREE.Group(); scene.add(stone);
     add(stone, new THREE.IcosahedronGeometry(0.78, 0), mat(0x6f7387, { rough: 0.9 }), 0, 0, 0).scale.set(1.2, 0.85, 0.9);
-    const lab = st.sign("REGRET", 1.25, { cw: 640, ch: 170, stroke: "#14151f", strokeW: 16 }); lab.position.set(0, 0.02, 0.76); stone.add(lab);
+    const lab = st.sign("REGRET", 1.25, { cw: 640, ch: 170, stroke: "#14151f", strokeW: 16 }); lab.position.set(-0.05, 0.2, 0.74); stone.add(lab);
     const eBack = st.ease("back.out(2.5)");
     return (t) => {
       const f = S.fear, sad = S.sad, sw = Math.sin(S.walk) * S.step, tr = Math.sin(t * 46) * 0.012 * f;
@@ -40,14 +41,16 @@ export function start() {
       hero.legL.pivot.rotation.x = sw * 0.7; hero.legR.pivot.rotation.x = -sw * 0.7;
       hero.armL.pivot.rotation.set(-sw * 0.6, 0, Math.PI - 0.15); hero.armR.pivot.rotation.set(sw * 0.6, 0, Math.PI + 0.15);
       if (f > 0.01) { hero.aim(hero.armL, -0.25 + 0.2 * f, -1 + 1.15 * f, 0.85 * f); hero.aim(hero.armR, 0.25 - 0.2 * f, -1 + 1.15 * f, 0.85 * f); }
-      hero.head.rotation.set(sad * 0.16 - f * 0.1, -0.35 * S.step + f * 0.15, sad * 0.1);
-      hero.setFace({ eyeL: S.eye, eyeR: S.eye, wide: S.wide, pupil: S.pupil, squeeze: 0, brow: S.brow, open: S.mOpen * (1 + 0.5 * Math.sin(t * 38) * f), w: S.mW, smile: S.smile, teeth: 0 });
+      hero.head.rotation.set(sad * 0.14 - f * 0.1, -0.35 * S.step + f * 0.15 + 0.2 * S.gx * f, sad * 0.1);
+      let e = mixFace({ ...FACE.hopeful, gazeX: 0.5 * S.step }, { ...FACE.fear, gazeX: S.gx, gazeY: S.gy, sweatY: (t * 0.7) % 1 }, S.ff); e.open *= 1 + 0.35 * Math.sin(t * 38) * S.ff; e.width *= 1 + 0.06 * Math.sin(t * 31) * S.ff;
+      e = mixFace(e, { ...FACE.sad, tearY: S.tearY, tear: Math.min(1, S.tearY * 5 + 0.001) }, sad); hero.setFace(withBlink(e, t, 3));
+      hero.head.scale.set(1 - 0.08 * S.pop, 1 + 0.1 * S.pop, 1 - 0.08 * S.pop);
       let closed = 0;
       doors.forEach((d, i) => { const c = S["d" + i], l = S["l" + i]; closed += c / 5; d.hinge.rotation.y = -(1 - c) * 1.25; d.lightM.opacity = 1 - c; d.gl.material.opacity = 0.5 * (1 - c) * (0.9 + 0.1 * Math.sin(t * 3 + i));
         d.lock.scale.setScalar(Math.max(0.001, l)); d.lock.rotation.z = (1 - l) * 0.8; });
       st.hemi.intensity = 1.35 - 0.45 * closed; st.key.intensity = 2.9 - 0.9 * closed;
       const s = S.shadow; sh.position.x = S.hx + 0.55; sh.scale.set((0.5 + 1.15 * s) * (1 + 0.03 * Math.sin(t * 5)), 0.3 + 1.3 * s, 1); shM.opacity = 0.86 * clamp01(s * 3); eyeM.opacity = clamp01(s * 2 - 0.6) * (0.75 + 0.25 * Math.sin(t * 9));
-      stone.visible = S.stone > 0.001; stone.position.set(0.85, 0.62 + (1 - S.stone) * 5.5, 0.45); stone.scale.set(1 + 0.2 * S.land, 1 - 0.25 * S.land, 1 + 0.2 * S.land); stone.rotation.y = -0.15;
+      stone.visible = S.stone > 0.001; stone.position.set(0.62, 0.62 + (1 - S.stone) * 5.5, 0.45); stone.scale.set(1 + 0.2 * S.land, 1 - 0.25 * S.land, 1 + 0.2 * S.land); stone.rotation.y = -0.15;
       st.canvas.style.filter = S.grey > 0.001 ? "grayscale(" + S.grey.toFixed(3) + ") brightness(" + (1 + 0.12 * S.grey).toFixed(3) + ")" : "none";
     };
   });
