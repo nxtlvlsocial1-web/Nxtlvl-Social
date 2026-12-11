@@ -972,3 +972,9 @@ body { background: var(--bg); }
 .ig-hl span { background: #fff; overflow: hidden; }
 .ig-hl span img { width: 40px; height: 40px; object-fit: contain; border-radius: 9px; }
 .trust .cl li img[src$="burger-club.webp"] { height: 44px; width: 44px; padding: 3px; border-radius: 50%; background: #fff; object-fit: contain; }
+
+/* Growth platform modules */
+.platform .mods { list-style: none; counter-reset: m; margin: 0; padding: 0; display: grid; gap: 8px; }
+.platform .mods li { counter-increment: m; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: var(--step-small); color: var(--text-2); line-height: 1.45; }
+.platform .mods li::before { content: counter(m, decimal-leading-zero); grid-row: span 2; font: 700 13px/30px var(--display); text-align: center; border-radius: 9px; color: #fff; background: var(--brand-grad, linear-gradient(135deg, #8B2BFF, #FF5CA8)); }
+.platform .mods li b { display: block; color: var(--text); font-weight: 600; }
