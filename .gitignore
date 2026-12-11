@@ -132,3 +132,8 @@ apoorva-ai-quiz-9x16/cache/
 # frames grabbed from third-party reference reels (reference only, never committed)
 refs/*/frames/
 refs/*/sheet.jpg
+
+# Iran episodes: downloaded footage and working audio/stills stay local
+iran-eps/src/
+iran-eps/work/*.wav
+iran-eps/work/*.jpg
