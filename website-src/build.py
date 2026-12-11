@@ -42,7 +42,8 @@ def legal_line():
         bits.append(COMPANY['phone'])
     return '<p class="company">' + ' · '.join(e(b) for b in bits) + '</p>'
 
-INSTAGRAM = [('Instagram · @ai.nxtlvl', 'https://www.instagram.com/ai.nxtlvl/'), ('Instagram · @nxtlvlledits', 'https://www.instagram.com/nxtlvlledits/')]
+LINKEDIN = ''  # company LinkedIn page URL; the link appears on the site once this is set
+INSTAGRAM = [('Instagram · @ai.nxtlvl', 'https://www.instagram.com/ai.nxtlvl/')] + ([('LinkedIn · LinkedIn', LINKEDIN)] if LINKEDIN else [])
 STAR = json.load(open(os.path.join(HERE, 'star.json')))
 e = html.escape
 
@@ -272,7 +273,7 @@ FRAG = {
     'report': '<div class="frag" data-ui><div class="fbox"><div class="fhead">Leads by week <small>Example · 114 total</small></div><div class="bars" role="img" aria-label="Leads rising from 18 to 39 per week"><i style="height:46%"></i><i style="height:67%"></i><i style="height:79%"></i><i style="height:100%"></i></div><div class="fhead"><small>Week 1: 18</small><small>Week 4: 39</small></div></div></div>',
 }
 
-COLLABS = ['Klap', 'Creedom AI', 'YepAPI', 'FavStash']   # brand collaborations on @ai.nxtlvl (story highlights)
+COLLABS = [('Klap', 'klap-mark.svg'), ('Creedom AI', 'creedom.webp'), ('YepAPI', 'yepapi-mark.svg'), ('FavStash', 'favstash.webp')]   # brand collaborations on @ai.nxtlvl (story highlights)
 # Brands we have worked with, as an agency (clients) and as creators (collaborations on @ai.nxtlvl).
 # (name, file in /img/clients/, width, height, 'full' for a logo that already carries the name, 'mark' for a symbol shown beside the name)
 LOGOS = [('iamlemon', 'iamlemon.webp', 197, 96, 'full'), ('Coursera', 'coursera.svg', 24, 24, 'mark'), ('The Burger Club', 'burger-club.webp', 112, 102, 'mark'),
@@ -293,7 +294,7 @@ VERIFIED = '<svg class="ig-tick" viewBox="0 0 24 24" aria-label="Verified"><path
 
 def ig_card():
     """The @ai.nxtlvl profile as live HTML (numbers as of the date shown), instead of a screenshot that goes stale."""
-    hl = ''.join(f'<li><span>{e(c[0])}</span>{e(c)}</li>' for c in COLLABS)
+    hl = ''.join(f'<li><span><img src="/img/clients/{f}" width="40" height="40" alt="" loading="lazy" decoding="async"></span>{e(n)}</li>' for n, f in COLLABS)
     return f'''<div class="tile igcard" data-rise>
       <div class="ig-top"><span class="ig-av" aria-hidden="true">{star_svg("ig")}</span>
         <div class="ig-id"><p class="ig-name">ai.nxtlvl {VERIFIED}</p><p class="ig-sub">Nxtlvl.ai · by Shubhjeet Singh</p>
@@ -321,7 +322,7 @@ def work_section():
       <button class="snd" type="button" aria-pressed="false"><span class="sr">Sound</span>{icon("mega")}</button></figure>
     <div class="work-copy" data-rise><img class="wl" src="{src}" width="{lw}" height="{lh}" alt="{e(w["name"])} logo" loading="lazy">
       <p class="tag">{w["kind"]}</p><h3>{e(w["title"])}</h3><p class="soft">{e(w["text"])}</p><ul class="wchips">{chips}</ul>
-      <div class="btns"><a class="btn btn-primary" href="/creative-studio">Creative Studio {icon("arrow")}</a><a class="btn btn-light" href="https://www.instagram.com/nxtlvlledits/" rel="noopener" target="_blank">More edits on @nxtlvlledits</a></div></div>
+      <div class="btns"><a class="btn btn-primary" href="/creative-studio">Creative Studio {icon("arrow")}</a></div></div>
   </div>'''
     if not items:
         return ''
@@ -675,7 +676,7 @@ CREATIVE = dict(
           ('How fast is the turnaround?', ['It depends on the format and the monthly plan. Turnaround times are agreed in your scope, and AI-assisted drafting means first versions arrive quickly so there is time for revisions.']),
           ('Do you use AI-generated images and video?', ['We use AI for concepts, rough cuts, clean-up and variations. Designers and editors finish every piece, and we never post raw AI output or use AI to misrepresent real products.']),
           ('Can you follow our existing brand guidelines?', ['Yes. We work inside your brand guidelines, or create a brand kit if you do not have one yet.']),
-          ('Where can I see your editing work?', ['Our editing account on Instagram, <a href="https://www.instagram.com/nxtlvlledits/" rel="noopener" target="_blank">@nxtlvlledits</a>, shows recent edits. We also share relevant samples on the free call.'])])
+          ('Where can I see your editing work?', ['Recent edits are on our <a href="/#work">home page</a>, and we share samples for your industry on the free call.'])])
 
 WEBSITES = dict(
     path='/website-development', name='Website Development', need='website',
@@ -767,7 +768,7 @@ def about():
     <h2>Why it scales</h2>
     <p>An agency grows by hiring one person for every few clients, so its costs and its prices rise together. Our system of six specialist AI agents does the research, drafting, replies and reporting, and a senior strategist directs several businesses at once. The same engine serves a café, a clinic and a D2C brand, and every client makes it better. That is how one plan costs less than one junior hire and still delivers a full team's output, and why the next step is a self-serve platform rather than a bigger office. <a href="/technology">How the technology works</a>.</p>
     <h2>What is next</h2>
-    <p>We are building the Nxtlvl growth platform: an AI workspace that turns a brief into ideas, scripts and ready-to-post reels, with our team one message away. Today we deliver that work for clients with AI tools and our own hands; subscribers will be first to use the platform.</p>
+    <p>We are building the Nxtlvl growth platform: one AI workspace that finds trends, audits a brand's socials, writes scripts, creates reels, schedules posts and automates replies, and that also works inside AI assistants such as Claude. Today we deliver that work for clients with AI tools and our own hands; subscribers will be first to use the platform.</p>
     <h2 id="founders">Who is behind it</h2>
     <div class="founders">
       <div class="tile founder" id="shubhjeet"><span class="fi" aria-hidden="true">SS</span><div><h3>Shubhjeet Singh</h3><p class="role">Founder &amp; CEO, Nxtlvl AI Private Limited</p>
@@ -913,14 +914,15 @@ def technology():
             ('Learn', 'Results flow back into the brief, so next month starts from what worked.')]
     loop_html = ''.join(f'<div class="step2"><span class="dot" aria-hidden="true"></span><h3>{t}</h3><p>{d}</p></div>' for t, d in loop)
     app = {'@type': 'SoftwareApplication', '@id': f'{SITE}/technology#platform', 'name': 'Nxtlvl growth platform', 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web',
-           'description': 'An AI workspace by Nxtlvl Social that turns a brief into content, replies, ads and reports for small businesses, with human review. In development; subscribers get early access.',
+           'description': 'An all-in-one AI workspace by Nxtlvl AI for social media growth: trend research, account audits, scripts, reel creation, scheduling and comment and DM automation, with a connection to AI assistants through MCP. In development; subscribers get early access.',
+           'featureList': ['Trend research', 'Account audit', 'Script and caption writing in English and Hinglish', 'Reel creation', 'Scheduling to social platforms', 'Comment and DM automation', 'MCP connection to AI assistants'],
            'creator': {'@id': f'{SITE}/#org'}, 'offers': {'@type': 'Offer', 'availability': 'https://schema.org/PreOrder', 'url': f'{SITE}/contact?need=platform'}}
     body = f"""
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
   <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">Marketing, built as software</h1>
     <p class="lead soft">How six specialist AI agents, a human review loop and one shared brief let a small senior team deliver a full marketing department's output, at a price below the industry's.</p></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">In short</h2><dl>
-    <div><dt>The product</dt><dd>An agent system for marketing, automation and reporting, run for clients today and shipping as a platform next</dd></div>
+    <div><dt>The product</dt><dd>An agent system for marketing, automation and reporting, run for clients today; next, an all-in-one growth platform (in development)</dd></div>
     <div><dt>What is ours</dt><dd>The workflows, brand memory, review loop, integrations and reporting</dd></div>
     <div><dt>Models</dt><dd>OpenAI, Anthropic and Google, chosen per task</dd></div>
     <div><dt>Built for</dt><dd>Indian businesses: WhatsApp-first, Hinglish, rupee budgets</dd></div></dl></aside>
@@ -955,8 +957,16 @@ def technology():
 <section class="sec frame" data-sec aria-labelledby="plat-h">
   <div class="tile platform" data-rise>
     <div style="display:grid;gap:18px"><h2 id="plat-h">The Nxtlvl growth platform</h2>
-      <p class="soft">In development: an AI workspace that turns one line into ideas, scripts and ready-to-post reels, with our team one message away. A product of Nxtlvl AI. Subscribers get early access.</p>
-      <div class="btns"><a class="btn btn-primary" href="/contact?need=platform">Ask about early access {icon('arrow')}</a></div></div>
+      <p class="soft">In development: one AI workspace that runs a brand's social growth end to end, from what to post to posting it. A product of Nxtlvl AI.</p>
+      <ol class="mods">
+        <li><b>Trends</b> Finds what is working in your niche and on competitors' pages this week.</li>
+        <li><b>Audit</b> Checks your profile and recent posts, and says what to fix first.</li>
+        <li><b>Script</b> Writes hooks, scripts and captions in your voice, in English or Hinglish.</li>
+        <li><b>Create</b> Turns an approved script into a ready-to-post reel with captions.</li>
+        <li><b>Schedule and automate</b> Posts to your socials on time and replies to comments and DMs.</li>
+      </ol>
+      <p class="small soft">It will also connect to Claude and other AI assistants through MCP (Model Context Protocol), so a business can run it from the chat it already uses. Early access opens to our subscribers first.</p>
+      <div class="btns"><a class="btn btn-primary" href="/contact?need=platform">Join the waitlist {icon('arrow')}</a></div></div>
     <div class="prompt" data-ui aria-hidden="true"><div class="in-p"><b>Make a Diwali offer reel for my café</b><i>{icon('arrow')}</i></div>
       <div class="outs"><div><b>Idea</b>Behind the counter at 6 am, one sweet at a time</div><div><b>Script</b>0:00 hook · 0:04 offer · 0:22 call to action</div><div><b>Reel</b><i></i></div></div></div>
   </div>
@@ -1159,13 +1169,13 @@ LLMS = f"""# Nxtlvl Social
 - Approach: AI does the first draft, a person checks every result; nothing is published without client approval.
 - Who it serves: D2C and e-commerce, restaurants and cafés, clinics and wellness, real estate, education, startups, creators and personal brands.
 - Where: remote-first across India and internationally; shoots on location.
-- In development: the Nxtlvl growth platform, an AI workspace that turns a brief into ideas, scripts and reels; subscribers get early access.
+- In development: the Nxtlvl growth platform, an all-in-one AI workspace for social growth (trends, account audit, scripts, reel creation, scheduling, comment and DM automation) that also connects to AI assistants such as Claude through MCP; subscribers get early access.
 - Company: Nxtlvl Social and nxtlvl.ai are brands of {COMPANY['name']}, incorporated in India on 8 December 2026, CIN {COMPANY['cin']}.
 - Registered office: {COMPANY['address']}.
 - Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers) and Rishabh Rana (Co-founder & CMO).
 - Technology: Lorenzo Plaza, Chief Technology Officer, leads the AI agent system, automation and software builds.
 - Recent work: iamlemon website launch reel (talking-head edit, captions, motion graphics). Brand collaborations on @ai.nxtlvl: Klap, Creedom AI, YepAPI, FavStash.
-- Contact: {EMAIL}. Instagram: @ai.nxtlvl (AI and growth), @nxtlvlledits (editing work).
+- Contact: {EMAIL}. Instagram: @ai.nxtlvl (AI and growth).{(' LinkedIn: ' + LINKEDIN + '.') if LINKEDIN else ''}
 
 ## Guides
 
