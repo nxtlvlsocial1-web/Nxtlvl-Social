@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>SST Become a part of SST 9x16</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: Mont; font-weight: 100 900; src: url("assets/fonts/montserrat.ttf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #04070f; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #04070f; font-family: Mont; color: #ffffff; }
+.shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; transform-origin: 50% 45%; }
+#shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(4,7,15,.78) 0%, rgba(4,7,15,.22) 30%, rgba(4,7,15,0) 46%, rgba(4,7,15,.18) 64%, rgba(4,7,15,.80) 100%); }
+.wipe { position: absolute; inset: -200px -400px; z-index: 3; pointer-events: none; }
+.wipe i { position: absolute; top: 0; bottom: 0; width: 260px; transform: skewX(-22deg); }
+.wipe .r { left: 45%; background: #e3141b; } .wipe .b { left: calc(45% + 260px); width: 420px; background: #2b3d9e; }
+.hd { position: absolute; z-index: 4; left: 72px; right: 72px; top: 300px; opacity: 0; }
+.kick { font-weight: 800; font-size: 42px; letter-spacing: .08em; }
+.bar { display: block; width: 160px; height: 8px; margin: 22px 0; transform-origin: 0 50%;
+  background: linear-gradient(90deg, #e3141b 0 50%, #2b3d9e 50% 100%); }
+.big { font-weight: 800; font-size: 84px; line-height: 1.04; letter-spacing: -.01em; }
+.stack .w { display: block; font-weight: 900; font-size: 104px; line-height: 1.02; letter-spacing: .01em; }
+.stack .w:nth-child(2) { color: #c9d3ff; }
+.chip { margin-bottom: 18px; }
+.chip span { display: inline-block; font-weight: 800; font-size: 54px; letter-spacing: .03em; padding: 10px 22px;
+  background: rgba(4,7,15,.55); border-left: 8px solid #e3141b; }
+.big2 span { display: block; font-weight: 900; font-size: 86px; line-height: 1.05; }
+.big2 b { color: #ffffff; background: #e3141b; padding: 0 12px; }
+.sub { position: absolute; z-index: 6; left: 36px; right: 36px; top: 1420px; text-align: center; opacity: 0; }
+.sub span { display: inline-block; font-weight: 700; font-size: 46px; line-height: 1.32; padding: 10px 24px; border-radius: 14px;
+  background: rgba(4,7,15,.70); }
+.sub.long span { font-size: 40px; }
+.sub em { font-style: normal; background: #e3141b; border-radius: 8px; padding: 0 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#card { position: absolute; inset: 0; z-index: 5; opacity: 0; overflow: hidden;
+  background: radial-gradient(75% 45% at 50% 40%, #16245c, #0a1433 70%, #060b1e); }
+.eb { position: absolute; height: 26px; width: 620px; transform: skewX(-22deg); }
+.eb.r { left: -60px; top: 250px; background: #e3141b; } .eb.b { right: -60px; top: 1640px; background: #2b3d9e; }
+#logo { position: absolute; left: 150px; right: 150px; top: 430px; padding: 30px 34px; border-radius: 26px; background: #fff;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45); opacity: 0; }
+#logo img { display: block; width: 100%; }
+#q { position: absolute; left: 60px; right: 60px; top: 930px; text-align: center; font-weight: 900; font-size: 64px; line-height: 1.12; opacity: 0; }
+#q span { background: #e3141b; padding: 0 12px; }
+#sup { position: absolute; left: 0; right: 0; top: 1110px; text-align: center; font-weight: 600; font-size: 40px; color: #d6defc; opacity: 0; }
+#cta { position: absolute; left: 0; right: 0; top: 1220px; text-align: center; opacity: 0; }
+#cta span { display: inline-block; font-weight: 800; font-size: 38px; letter-spacing: .04em; padding: 20px 34px; border-radius: 999px;
+  background: #2b3d9e; border: 3px solid #ffffff; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.1800" data-fps="30" data-width="1080" data-height="1920">
+      <video class="shot" id="s00" src="assets/video/s00.mp4" data-start="0.000" data-duration="1.530" data-media-start="0" data-track-index="1" muted playsinline></video><video class="shot" id="s01" src="assets/video/s01.mp4" data-start="1.130" data-duration="1.900" data-media-start="0" data-track-index="2" muted playsinline></video><video class="shot" id="s02" src="assets/video/s02.mp4" data-start="2.630" data-duration="1.070" data-media-start="0" data-track-index="3" muted playsinline></video><video class="shot" id="s03" src="assets/video/s03.mp4" data-start="3.300" data-duration="2.050" data-media-start="0" data-track-index="4" muted playsinline></video><video class="shot" id="s04" src="assets/video/s04.mp4" data-start="4.950" data-duration="2.160" data-media-start="0" data-track-index="5" muted playsinline></video><video class="shot" id="s05" src="assets/video/s05.mp4" data-start="6.710" data-duration="1.100" data-media-start="0" data-track-index="6" muted playsinline></video><video class="shot" id="s06" src="assets/video/s06.mp4" data-start="7.410" data-duration="1.540" data-media-start="0" data-track-index="7" muted playsinline></video><video class="shot" id="s07" src="assets/video/s07.mp4" data-start="8.550" data-duration="1.760" data-media-start="0" data-track-index="8" muted playsinline></video><video class="shot" id="s08" src="assets/video/s08.mp4" data-start="9.910" data-duration="3.850" data-media-start="0" data-track-index="9" muted playsinline></video><video class="shot" id="s09" src="assets/video/s09.mp4" data-start="13.360" data-duration="1.400" data-media-start="0" data-track-index="10" muted playsinline></video><video class="shot" id="s10" src="assets/video/s10.mp4" data-start="14.360" data-duration="1.290" data-media-start="0" data-track-index="11" muted playsinline></video><video class="shot" id="s11" src="assets/video/s11.mp4" data-start="15.250" data-duration="3.430" data-media-start="0" data-track-index="12" muted playsinline></video><video class="shot" id="s12" src="assets/video/s12.mp4" data-start="18.280" data-duration="4.220" data-media-start="0" data-track-index="13" muted playsinline></video><video class="shot" id="s13" src="assets/video/s13.mp4" data-start="22.100" data-duration="2.970" data-media-start="0" data-track-index="14" muted playsinline></video><video class="shot" id="s14" src="assets/video/s14.mp4" data-start="24.670" data-duration="2.660" data-media-start="0" data-track-index="15" muted playsinline></video><video class="shot" id="s15" src="assets/video/s15.mp4" data-start="26.930" data-duration="1.200" data-media-start="0" data-track-index="16" muted playsinline></video><video class="shot" id="s16" src="assets/video/s16.mp4" data-start="27.730" data-duration="3.320" data-media-start="0" data-track-index="17" muted playsinline></video>
+      <div id="shade"></div>
+      <div class="wipe" id="wp"><i class="r"></i><i class="b"></i></div>
+<div class="hd" id="h0"><div class="kick">SPORTS SCIENCE TECHNOLOGY</div><i class="bar"></i><div class="big">A world of<br>possibilities.</div></div>
+<div class="hd" id="h1"><div class="stack"><span class="w">EXPLORE.</span><span class="w">LEARN.</span><span class="w">CONNECT.</span></div><i class="bar"></i></div>
+<div class="hd" id="h2"><div class="chip" id="c0"><span>ATHLETES</span></div><div class="chip" id="c1"><span>SPORTS ENTHUSIASTS</span></div><div class="chip" id="c2"><span>SPORTS-FOCUSED MINDS</span></div></div>
+<div class="hd" id="h3"><div class="big2"><span class="l1">FIND YOUR WAY</span><span class="l2">TO BE PART OF <b>SST</b></span></div><i class="bar"></i></div>
+<div class="sub" id="sb0"><span>Sports Science Technology</span></div>
+<div class="sub" id="sb1"><span>is <em>more than just a name.</em></span></div>
+<div class="sub long" id="sb2"><span>It brings together a variety of</span></div>
+<div class="sub" id="sb3"><span>initiatives and opportunities</span></div>
+<div class="sub" id="sb4"><span>for people who want to connect</span></div>
+<div class="sub long" id="sb5"><span>with the world of sports science.</span></div>
+<div class="sub" id="sb6"><span>Whether you are an athlete,</span></div>
+<div class="sub" id="sb7"><span>a sports enthusiast,</span></div>
+<div class="sub" id="sb8"><span>or someone interested in</span></div>
+<div class="sub long" id="sb9"><span>understanding sports and performance,</span></div>
+<div class="sub long" id="sb10"><span>there are <em>possibilities to explore.</em></span></div>
+<div class="sub long" id="sb11"><span>Discover what SST has to offer.</span></div>
+<div class="sub long" id="sb12"><span>Find the way that aligns with your</span></div>
+<div class="sub" id="sb13"><span>interest and become</span></div>
+<div class="sub" id="sb14"><span><em>a part of the journey.</em></span></div>
+<div class="sub" id="sb15"><span>Would you like to be</span></div>
+<div class="sub long" id="sb16"><span><em>a part of Sports Science Technology?</em></span></div>
+<div class="sub" id="sb17"><span>Connect with us and</span></div>
+<div class="sub" id="sb18"><span><em>explore the possibilities.</em></span></div>
+<div id="card"><i class="eb r"></i><i class="eb b"></i><div id="logo"><img src="assets/img/sst_logo.jpg" alt="Sports Science Technology"></div><div id="q">WOULD YOU LIKE TO BE<br>A PART OF <span>SST</span>?</div><div id="sup">Connect with Sports Science Technology</div><div id="cta"><span>DM US TO EXPLORE THE POSSIBILITIES</span></div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({paused: true});
+      tl.set("#s00", {opacity: 1}, 0.000);
+      tl.fromTo("#s00", {scale: 1.0}, {scale: 1.08, duration: 1.53, ease: "none", immediateRender: false}, 0.000);
+      tl.set("#s01", {opacity: 1}, 1.130);
+      tl.fromTo("#s01", {scale: 1.0}, {scale: 1.08, duration: 1.90, ease: "none", immediateRender: false}, 1.130);
+      tl.set("#s02", {opacity: 1}, 2.630);
+      tl.fromTo("#s02", {scale: 1.0}, {scale: 1.08, duration: 1.07, ease: "none", immediateRender: false}, 2.630);
+      tl.set("#s03", {opacity: 1}, 3.300);
+      tl.fromTo("#s03", {scale: 1.0}, {scale: 1.08, duration: 2.05, ease: "none", immediateRender: false}, 3.300);
+      tl.set("#s04", {opacity: 1}, 4.950);
+      tl.fromTo("#s04", {scale: 1.0}, {scale: 1.05, duration: 2.16, ease: "none", immediateRender: false}, 4.950);
+      tl.set("#s05", {opacity: 1}, 6.710);
+      tl.fromTo("#s05", {scale: 1.0}, {scale: 1.05, duration: 1.10, ease: "none", immediateRender: false}, 6.710);
+      tl.set("#s06", {opacity: 1}, 7.410);
+      tl.fromTo("#s06", {scale: 1.0}, {scale: 1.05, duration: 1.54, ease: "none", immediateRender: false}, 7.410);
+      tl.set("#s07", {opacity: 1}, 8.550);
+      tl.fromTo("#s07", {scale: 1.0}, {scale: 1.05, duration: 1.76, ease: "none", immediateRender: false}, 8.550);
+      tl.set("#s08", {opacity: 1}, 9.910);
+      tl.fromTo("#s08", {scale: 1.0}, {scale: 1.05, duration: 3.85, ease: "none", immediateRender: false}, 9.910);
+      tl.set("#s09", {opacity: 1}, 13.360);
+      tl.fromTo("#s09", {scale: 1.0}, {scale: 1.05, duration: 1.40, ease: "none", immediateRender: false}, 13.360);
+      tl.set("#s10", {opacity: 1}, 14.360);
+      tl.fromTo("#s10", {scale: 1.0}, {scale: 1.05, duration: 1.29, ease: "none", immediateRender: false}, 14.360);
+      tl.set("#s11", {opacity: 1}, 15.250);
+      tl.fromTo("#s11", {scale: 1.0}, {scale: 1.05, duration: 3.43, ease: "none", immediateRender: false}, 15.250);
+      tl.set("#s12", {opacity: 1}, 18.280);
+      tl.fromTo("#s12", {scale: 1.0}, {scale: 1.05, duration: 4.22, ease: "none", immediateRender: false}, 18.280);
+      tl.set("#s13", {opacity: 1}, 22.100);
+      tl.fromTo("#s13", {scale: 1.0}, {scale: 1.05, duration: 2.97, ease: "none", immediateRender: false}, 22.100);
+      tl.set("#s14", {opacity: 1}, 24.670);
+      tl.fromTo("#s14", {scale: 1.0}, {scale: 1.05, duration: 2.66, ease: "none", immediateRender: false}, 24.670);
+      tl.set("#s15", {opacity: 1}, 26.930);
+      tl.fromTo("#s15", {scale: 1.0}, {scale: 1.05, duration: 1.20, ease: "none", immediateRender: false}, 26.930);
+      tl.set("#s16", {opacity: 1}, 27.730);
+      tl.fromTo("#s16", {scale: 1.0}, {scale: 1.05, duration: 3.32, ease: "none", immediateRender: false}, 27.730);
+      tl.set("#wp", {xPercent: -130}, 0);
+      tl.fromTo("#wp", {xPercent: -130}, {...{xPercent: 130}, duration: 0.42, ease: "power2.inOut", immediateRender: false}, 4.820);
+      tl.fromTo("#wp", {xPercent: -130}, {...{xPercent: 130}, duration: 0.42, ease: "power2.inOut", immediateRender: false}, 12.420);
+      tl.fromTo("#wp", {xPercent: -130}, {...{xPercent: 130}, duration: 0.42, ease: "power2.inOut", immediateRender: false}, 22.020);
+      tl.set("#h0", {opacity: 1}, 0); tl.set("#h0 .big", {opacity: 0, y: 24}, 0);
+      tl.fromTo("#h0 .bar", {scaleX: 0}, {...{scaleX: 1}, duration: 0.9, ease: "power3.inOut", immediateRender: false}, 0.000);
+      tl.fromTo("#h0 .big", {opacity: 0, y: 24}, {...{opacity: 1, y: 0}, duration: 0.6, ease: "power3.out", immediateRender: false}, 2.580);
+      tl.to("#h0", {...{opacity: 0}, duration: 0.25, ease: "power2.in"}, 4.650);
+      tl.set("#h1 .w", {opacity: 0, y: 30}, 0); tl.set("#h1 .bar", {scaleX: 0}, 0);
+      tl.set("#h1", {opacity: 1}, 5.000);
+      tl.fromTo("#h1 .w:nth-child(1)", {opacity: 0, y: 30}, {...{opacity: 1, y: 0}, duration: 0.45, ease: "power3.out", immediateRender: false}, 5.150);
+      tl.fromTo("#h1 .w:nth-child(2)", {opacity: 0, y: 30}, {...{opacity: 1, y: 0}, duration: 0.45, ease: "power3.out", immediateRender: false}, 7.460);
+      tl.fromTo("#h1 .w:nth-child(3)", {opacity: 0, y: 30}, {...{opacity: 1, y: 0}, duration: 0.45, ease: "power3.out", immediateRender: false}, 9.360);
+      tl.fromTo("#h1 .bar", {scaleX: 0}, {...{scaleX: 1}, duration: 0.7, ease: "power3.inOut", immediateRender: false}, 5.300);
+      tl.to("#h1", {...{opacity: 0}, duration: 0.25, ease: "power2.in"}, 12.250);
+      tl.set("#h2 .chip", {opacity: 0, x: -40}, 0);
+      tl.set("#h2", {opacity: 1}, 12.600);
+      tl.fromTo("#c0", {opacity: 0, x: -40}, {...{opacity: 1, x: 0}, duration: 0.4, ease: "power3.out", immediateRender: false}, 13.410);
+      tl.set("#c0 span", {backgroundColor: "#2b3d9e"}, 13.410);
+      tl.fromTo("#c1", {opacity: 0, x: -40}, {...{opacity: 1, x: 0}, duration: 0.4, ease: "power3.out", immediateRender: false}, 14.260);
+      tl.set("#c1 span", {backgroundColor: "#2b3d9e"}, 14.260);
+      tl.set("#c0 span", {backgroundColor: "rgba(4,7,15,.55)"}, 14.260);
+      tl.fromTo("#c2", {opacity: 0, x: -40}, {...{opacity: 1, x: 0}, duration: 0.4, ease: "power3.out", immediateRender: false}, 15.250);
+      tl.set("#c2 span", {backgroundColor: "#2b3d9e"}, 15.250);
+      tl.set("#c1 span", {backgroundColor: "rgba(4,7,15,.55)"}, 15.250);
+      tl.set("#c2 span", {backgroundColor: "rgba(4,7,15,.55)"}, 18.280);
+      tl.to("#h2", {...{opacity: 0}, duration: 0.25, ease: "power2.in"}, 21.850);
+      tl.set("#h3 .l1, #h3 .l2", {opacity: 0, y: 30}, 0); tl.set("#h3 .bar", {scaleX: 0}, 0);
+      tl.set("#h3", {opacity: 1}, 22.200);
+      tl.fromTo("#h3 .l1", {opacity: 0, y: 30}, {...{opacity: 1, y: 0}, duration: 0.5, ease: "power3.out", immediateRender: false}, 24.670);
+      tl.fromTo("#h3 .l2", {opacity: 0, y: 30}, {...{opacity: 1, y: 0}, duration: 0.5, ease: "power3.out", immediateRender: false}, 26.930);
+      tl.fromTo("#h3 .bar", {scaleX: 0}, {...{scaleX: 1}, duration: 0.7, ease: "power3.inOut", immediateRender: false}, 24.820);
+      tl.to("#h3", {...{opacity: 0}, duration: 0.3, ease: "power2.in"}, 30.150);
+      tl.fromTo("#sb0", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 0.550);
+      tl.to("#sb0", {...{opacity: 0}, duration: 0.08, ease: "none"}, 2.000);
+      tl.fromTo("#sb1", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 2.150);
+      tl.to("#sb1", {...{opacity: 0}, duration: 0.08, ease: "none"}, 4.040);
+      tl.fromTo("#sb2", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 4.950);
+      tl.to("#sb2", {...{opacity: 0}, duration: 0.08, ease: "none"}, 6.560);
+      tl.fromTo("#sb3", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 6.710);
+      tl.to("#sb3", {...{opacity: 0}, duration: 0.08, ease: "none"}, 7.840);
+      tl.fromTo("#sb4", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 7.990);
+      tl.to("#sb4", {...{opacity: 0}, duration: 0.08, ease: "none"}, 9.460);
+      tl.fromTo("#sb5", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 9.610);
+      tl.to("#sb5", {...{opacity: 0}, duration: 0.08, ease: "none"}, 11.360);
+      tl.fromTo("#sb6", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 12.550);
+      tl.to("#sb6", {...{opacity: 0}, duration: 0.08, ease: "none"}, 13.920);
+      tl.fromTo("#sb7", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 14.070);
+      tl.to("#sb7", {...{opacity: 0}, duration: 0.08, ease: "none"}, 15.060);
+      tl.fromTo("#sb8", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 15.210);
+      tl.to("#sb8", {...{opacity: 0}, duration: 0.08, ease: "none"}, 16.160);
+      tl.fromTo("#sb9", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 16.310);
+      tl.to("#sb9", {...{opacity: 0}, duration: 0.08, ease: "none"}, 18.180);
+      tl.fromTo("#sb10", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 18.330);
+      tl.to("#sb10", {...{opacity: 0}, duration: 0.08, ease: "none"}, 20.600);
+      tl.fromTo("#sb11", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 22.150);
+      tl.to("#sb11", {...{opacity: 0}, duration: 0.08, ease: "none"}, 24.520);
+      tl.fromTo("#sb12", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 24.670);
+      tl.to("#sb12", {...{opacity: 0}, duration: 0.08, ease: "none"}, 25.900);
+      tl.fromTo("#sb13", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 26.050);
+      tl.to("#sb13", {...{opacity: 0}, duration: 0.08, ease: "none"}, 27.020);
+      tl.fromTo("#sb14", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 27.170);
+      tl.to("#sb14", {...{opacity: 0}, duration: 0.08, ease: "none"}, 28.400);
+      tl.fromTo("#sb15", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 30.550);
+      tl.to("#sb15", {...{opacity: 0}, duration: 0.08, ease: "none"}, 31.240);
+      tl.fromTo("#sb16", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 31.390);
+      tl.to("#sb16", {...{opacity: 0}, duration: 0.08, ease: "none"}, 33.440);
+      tl.fromTo("#sb17", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 33.690);
+      tl.to("#sb17", {...{opacity: 0}, duration: 0.08, ease: "none"}, 34.340);
+      tl.fromTo("#sb18", {opacity: 0, y: 6}, {...{opacity: 1, y: 0}, duration: 0.12, ease: "power2.out", immediateRender: false}, 34.490);
+      tl.to("#sb18", {...{opacity: 0}, duration: 0.08, ease: "none"}, 35.980);
+      tl.fromTo("#card", {opacity: 0}, {...{opacity: 1}, duration: 0.5, ease: "power2.inOut", immediateRender: false}, 30.250);
+      tl.fromTo("#card .eb.r", {xPercent: -110}, {...{xPercent: 0}, duration: 0.6, ease: "power3.out", immediateRender: false}, 30.350);
+      tl.fromTo("#card .eb.b", {xPercent: 110}, {...{xPercent: 0}, duration: 0.6, ease: "power3.out", immediateRender: false}, 30.450);
+      tl.fromTo("#logo", {opacity: 0, scale: .96}, {...{opacity: 1, scale: 1}, duration: 0.8, ease: "power3.out", immediateRender: false}, 30.600);
+      tl.fromTo("#q", {opacity: 0, y: 18}, {...{opacity: 1, y: 0}, duration: 0.6, ease: "power3.out", immediateRender: false}, 30.700);
+      tl.fromTo("#sup", {opacity: 0, y: 14}, {...{opacity: 1, y: 0}, duration: 0.6, ease: "power3.out", immediateRender: false}, 33.690);
+      tl.fromTo("#cta", {opacity: 0, scale: .94}, {...{opacity: 1, scale: 1}, duration: 0.6, ease: "back.out(1.6)", immediateRender: false}, 34.490);
+      tl.set({}, {}, 38.18);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

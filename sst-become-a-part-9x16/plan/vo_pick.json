@@ -1,0 +1,165 @@
+{
+ "duration": 36.0,
+ "takes": [
+  {
+   "line": "b1",
+   "take": 0,
+   "heard": "Sports science technology is more than just a name.",
+   "errors": 0,
+   "pitch_spread_hz": 99,
+   "dynamics": 0.614
+  },
+  {
+   "line": "b1",
+   "take": 1,
+   "heard": "Sports science technology is more than just a name.",
+   "errors": 0,
+   "pitch_spread_hz": 68,
+   "dynamics": 0.606
+  },
+  {
+   "line": "b1",
+   "take": 2,
+   "heard": "Sports science technology is more than just a name.",
+   "errors": 0,
+   "pitch_spread_hz": 78,
+   "dynamics": 0.538
+  },
+  {
+   "line": "b1",
+   "take": 3,
+   "heard": "Sports science technology is more than just a name.",
+   "errors": 0,
+   "pitch_spread_hz": 97,
+   "dynamics": 0.61
+  },
+  {
+   "line": "b2",
+   "take": 0,
+   "heard": "It brings together a variety of initiatives and opportunities for people who want to connect with the world of sports science.",
+   "errors": 0,
+   "pitch_spread_hz": 98,
+   "dynamics": 0.522
+  },
+  {
+   "line": "b2",
+   "take": 1,
+   "heard": "It brings together a variety of initiatives and opportunities for people who want to connect with the world of sports science.",
+   "errors": 0,
+   "pitch_spread_hz": 80,
+   "dynamics": 0.551
+  },
+  {
+   "line": "b2",
+   "take": 2,
+   "heard": "It brings together a variety of initiatives and opportunities for people who want to connect with the world of sports science.",
+   "errors": 0,
+   "pitch_spread_hz": 66,
+   "dynamics": 0.527
+  },
+  {
+   "line": "b2",
+   "take": 3,
+   "heard": "It brings together a variety of initiatives and opportunities for people who want to connect with the world of sports science.",
+   "errors": 0,
+   "pitch_spread_hz": 78,
+   "dynamics": 0.519
+  },
+  {
+   "line": "b3",
+   "take": 0,
+   "heard": "Whether you are an athlete, a sports enthusiast, or someone interested in understanding sports and performance, there are possibilities to explore.",
+   "errors": 0,
+   "pitch_spread_hz": 101,
+   "dynamics": 0.509
+  },
+  {
+   "line": "b3",
+   "take": 1,
+   "heard": "Whether you are an athlete, a sports enthusiast, or someone interested in understanding sports and performance, there are possibilities to explore.",
+   "errors": 0,
+   "pitch_spread_hz": 77,
+   "dynamics": 0.577
+  },
+  {
+   "line": "b3",
+   "take": 2,
+   "heard": "Whether you are an athlete, a sports enthusiast, or someone interested in understanding sports and performance, there are possibilities to explore.",
+   "errors": 0,
+   "pitch_spread_hz": 77,
+   "dynamics": 0.554
+  },
+  {
+   "line": "b3",
+   "take": 3,
+   "heard": "Whether you are an athlete, a sports enthusiast, or someone interested in understanding sports and performance, there are possibilities to explore.",
+   "errors": 0,
+   "pitch_spread_hz": 86,
+   "dynamics": 0.567
+  },
+  {
+   "line": "b4",
+   "take": 0,
+   "heard": "Discover what SST has to offer, find the way that aligns with your interest, and become a part of the journey.",
+   "errors": 0,
+   "pitch_spread_hz": 66,
+   "dynamics": 0.547
+  },
+  {
+   "line": "b4",
+   "take": 1,
+   "heard": "Discover what SST has to offer. Find the way that aligns with your interest and become a part of the journey.",
+   "errors": 0,
+   "pitch_spread_hz": 73,
+   "dynamics": 0.532
+  },
+  {
+   "line": "b4",
+   "take": 2,
+   "heard": "Discover what SST has to offer. Find the way that aligns with your interest and become a part of the journey.",
+   "errors": 0,
+   "pitch_spread_hz": 71,
+   "dynamics": 0.512
+  },
+  {
+   "line": "b4",
+   "take": 3,
+   "heard": "Discover what SST has to offer, find the way that aligns with your interest, and become a part of the journey.",
+   "errors": 0,
+   "pitch_spread_hz": 68,
+   "dynamics": 0.58
+  },
+  {
+   "line": "b5",
+   "take": 0,
+   "heard": "Would you like to be a part of sports science technology? Connect with us and explore the possibilities.",
+   "errors": 0,
+   "pitch_spread_hz": 61,
+   "dynamics": 0.537
+  },
+  {
+   "line": "b5",
+   "take": 1,
+   "heard": "Would you like to be a part of sports science technology? Connect with us and explore the possibilities.",
+   "errors": 0,
+   "pitch_spread_hz": 74,
+   "dynamics": 0.564
+  },
+  {
+   "line": "b5",
+   "take": 2,
+   "heard": "Would you like to be a part of sports science technology? Connect with us and explore the possibilities.",
+   "errors": 0,
+   "pitch_spread_hz": 55,
+   "dynamics": 0.568
+  },
+  {
+   "line": "b5",
+   "take": 3,
+   "heard": "Would you like to be a part of sports science technology? Connect with us and explore the possibilities.",
+   "errors": 0,
+   "pitch_spread_hz": 110,
+   "dynamics": 0.587
+  }
+ ]
+}

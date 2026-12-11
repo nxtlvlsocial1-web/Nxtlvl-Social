@@ -1,0 +1,38 @@
+[
+{
+"type": "swish",
+"t": 1.09
+},
+{
+"type": "swish",
+"t": 2.59
+},
+{
+"type": "swish",
+"t": 3.26
+},
+{
+"type": "whoosh",
+"t": 4.84
+},
+{
+"type": "whoosh",
+"t": 12.44
+},
+{
+"type": "whoosh",
+"t": 22.04
+},
+{
+"type": "riser_low",
+"t": 29.25
+},
+{
+"type": "impact_soft",
+"t": 30.6
+},
+{
+"type": "pop",
+"t": 34.49
+}
+]

@@ -1,0 +1,125 @@
+{
+ "dur": 38.18,
+ "card": 30.25,
+ "shots": [
+  {
+   "id": "s00",
+   "src": "6326807",
+   "t": 0.0,
+   "d": 1.53,
+   "what": "HOOK close-up: an athlete ties his laces"
+  },
+  {
+   "id": "s01",
+   "src": "7671777",
+   "t": 1.13,
+   "d": 1.9,
+   "what": "HOOK close-up: a hand grips the bar"
+  },
+  {
+   "id": "s02",
+   "src": "8533150",
+   "t": 2.63,
+   "d": 1.07,
+   "what": "HOOK close-up: focused eyes before the start"
+  },
+  {
+   "id": "s03",
+   "src": "11755921",
+   "t": 3.3,
+   "d": 2.05,
+   "what": "HOOK wide: a floodlit cricket ground at night"
+  },
+  {
+   "id": "s04",
+   "src": "4446327",
+   "t": 4.95,
+   "d": 2.16,
+   "what": "INTRO cricket practice on an open ground"
+  },
+  {
+   "id": "s05",
+   "src": "8533476",
+   "t": 6.71,
+   "d": 1.1,
+   "what": "INTRO a sprinter drives out of the start"
+  },
+  {
+   "id": "s06",
+   "src": "4761425",
+   "t": 7.41,
+   "d": 1.54,
+   "what": "INTRO strength and movement: a box jump"
+  },
+  {
+   "id": "s07",
+   "src": "9431556",
+   "t": 8.55,
+   "d": 1.76,
+   "what": "INTRO a coach directs players at training"
+  },
+  {
+   "id": "s08",
+   "src": "4745635",
+   "t": 9.91,
+   "d": 3.85,
+   "what": "INTRO an athlete chalks up before a lift"
+  },
+  {
+   "id": "s09",
+   "src": "8533122",
+   "t": 13.36,
+   "d": 1.4,
+   "what": "WHO an athlete in the set position"
+  },
+  {
+   "id": "s10",
+   "src": "3192023",
+   "t": 14.36,
+   "d": 1.29,
+   "what": "WHO a fan cheering in the stands"
+  },
+  {
+   "id": "s11",
+   "src": "6111054",
+   "t": 15.25,
+   "d": 3.43,
+   "what": "WHO a specialist works through a movement with an athlete"
+  },
+  {
+   "id": "s12",
+   "src": "2249402",
+   "t": 18.28,
+   "d": 4.22,
+   "what": "WHO a floodlit stadium from above: possibilities to explore"
+  },
+  {
+   "id": "s13",
+   "src": "9441227",
+   "t": 22.1,
+   "d": 2.97,
+   "what": "INVITE a coach and players at training"
+  },
+  {
+   "id": "s14",
+   "src": "5916533",
+   "t": 24.67,
+   "d": 2.66,
+   "what": "INVITE an athlete chalks his hands, ready"
+  },
+  {
+   "id": "s15",
+   "src": "8533150",
+   "t": 26.93,
+   "d": 1.2,
+   "what": "INVITE the sprinter runs into the frame's depth"
+  },
+  {
+   "id": "s16",
+   "src": "6217384",
+   "t": 27.73,
+   "d": 3.32,
+   "what": "INVITE the team's hands come together"
+  }
+ ]
+}

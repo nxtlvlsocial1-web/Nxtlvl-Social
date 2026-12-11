@@ -1,0 +1,47 @@
+[
+ {
+  "id": "b1",
+  "beat": "HOOK (curious, confident)",
+  "text": "Sports Science Technology is more than just a name.",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "at": null,
+  "say": "Sports Science Technology... is more than just a name."
+ },
+ {
+  "id": "b2",
+  "beat": "INTRODUCTION (building)",
+  "text": "It brings together a variety of initiatives and opportunities for people who want to connect with the world of sports science.",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "at": 5.0,
+  "say": "It brings together a variety of initiatives and opportunities, for people who want to connect with the world of sports science."
+ },
+ {
+  "id": "b3",
+  "beat": "WHO CAN CONNECT (energetic)",
+  "text": "Whether you are an athlete, a sports enthusiast, or someone interested in understanding sports and performance, there are possibilities to explore.",
+  "ex": 0.65,
+  "cfg": 0.45,
+  "at": 12.6,
+  "say": "Whether you are an athlete, a sports enthusiast, or someone interested in understanding sports and performance... there are possibilities to explore."
+ },
+ {
+  "id": "b4",
+  "beat": "INVITATION (warm, assured)",
+  "text": "Discover what SST has to offer. Find the way that aligns with your interest and become a part of the journey.",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "at": 22.2,
+  "say": "Discover what S S T has to offer. Find the way that aligns with your interest, and become a part of the journey."
+ },
+ {
+  "id": "b5",
+  "beat": "CTA (slower, direct invitation)",
+  "text": "Would you like to be a part of Sports Science Technology? Connect with us and explore the possibilities.",
+  "ex": 0.55,
+  "cfg": 0.4,
+  "at": 30.6,
+  "say": "Would you like to be a part of Sports Science Technology? Connect with us... and explore the possibilities."
+ }
+]
