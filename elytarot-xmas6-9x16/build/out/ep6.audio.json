@@ -1,0 +1,41 @@
+{
+ "music": [
+  "music_hope_piano.mp3",
+  0.0,
+  -12
+ ],
+ "sfx": [
+  [
+   "whoosh",
+   5.86,
+   -24
+  ],
+  [
+   "sparkle",
+   5.96,
+   -16
+  ],
+  [
+   "singing_bowl",
+   7.49,
+   -12
+  ],
+  [
+   "glimmer",
+   7.79,
+   -10
+  ],
+  [
+   "sparkle",
+   17.01,
+   -18
+  ],
+  [
+   "bell_long",
+   22.36,
+   -22
+  ]
+ ],
+ "total": 30.0,
+ "vo_off": 0.25
+}
