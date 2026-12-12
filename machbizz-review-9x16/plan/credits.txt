@@ -1,0 +1,15 @@
+MachBizz client review edit: audio credits
+
+Music
+"Be Happy - FREE MUSIC" by ANtarcticbreeze is licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Source: Jamendo track 1210892 via Openverse. Used from 20.22 s.
+
+Sound effects (found through Openverse, source Freesound)
+pop.mp3: "Bubble Pop - High Pitched Short" by elmasmalo1 is licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+whoosh_a.mp3: "Swipe Whoosh" by qubodup is marked with CC0 1.0.
+trans_a.mp3: "Deep Whoosh #3" by Kinoton is marked with CC0 1.0.
+tick_b.mp3: "Soft UI Button Click" by Jummit is marked with CC0 1.0.
+chime.mp3: "Chime Notification" by Jofae is marked with CC0 1.0.
+shimmer.mp3: "Shimmer" by adh.dreaming is marked with CC0 1.0.
+
+Credit line for the post (CC BY items):
+Music: "Be Happy" by ANtarcticbreeze (CC BY 3.0). SFX: "Bubble Pop" by elmasmalo1 (CC BY 3.0).
