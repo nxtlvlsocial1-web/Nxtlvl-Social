@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>ActEast v3: 3D world</title>
+    <style>
+      @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url(assets/fonts/BarlowCondensed-ExtraBold.ttf); }
+      @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(assets/fonts/BarlowCondensed-SemiBold.ttf); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #pre { position: absolute; left: -600px; top: 0; font: 800 20px "Barlow Condensed"; color: #000; }
+      #pre2 { position: absolute; left: -600px; top: 40px; font: 600 20px "Barlow Condensed"; color: #000; }
+    </style>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/data/map3d.js"></script>
+    <script src="assets/data/geo.js"></script>
+    <script type="importmap">{"imports": {"three": "./assets/vendor/three/three.module.min.js", "three/addons/": "./assets/vendor/three/addons/"}}</script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="174.10" data-fps="30" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="pre">ASEAN INDIA 0123456789</div><div id="pre2">ASEAN INDIA</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 174.10);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/js/world.js"></script>
+  </body>
+</html>

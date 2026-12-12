@@ -9,7 +9,7 @@ heading lands, a click on a label, and a short breath of air on a cut (cut from 
 Voice: high-pass, light broadband noise reduction, gentle compression. Effects sit under the voice: short accents are
 levelled by peak, the ambience under the 3D shots by RMS (about 12 dB under the voice) with fades and a soft ceiling. Master -14 LUFS, -1.5 dBTP (two-pass loudnorm).
 The picture is copied, not re-encoded.
-/root/tts/.venv/bin/python build/mix.py renders/master_final.mp4 renders/OUT.mp4
+/root/tts/.venv/bin/python build/mix.py renders/master_final.mp4 renders/OUT.mp4 [plan/sfx_events_v3.json]
 """
 import json
 import os
@@ -39,6 +39,7 @@ AMB = {
     "amb_rain_l": ("rain_heavy", -40, 9.0), "amb_flood": ("lap_a", -37, 2.0), "amb_lap": ("lap_b", -36, 11.0),
     "amb_motor": ("motor_run", -35, .5), "amb_idle": ("motor_idle", -39, 2.0), "amb_sea": ("amb_sea", -35, 0.0),
     "amb_bow": ("bow_wash", -35, 9.0),
+    "amb_jet": ("jet_by", -31, 3.6), "amb_heli": ("heli", -35, 1.0),          # v3: the jet, the drill's helicopter
 }
 
 
@@ -87,14 +88,17 @@ def load(name):
     return x
 
 
-def main(video, out):
+def main(video, out, events=None):
     os.makedirs(WORK, exist_ok=True)
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).stdout)
     n = int(dur * SR) + SR
     fx = np.zeros((n, 2), np.float32)
     turn = {}
-    for e in json.load(open(os.path.join(ROOT, "plan", "sfx_events.json"))):
+    for e in json.load(open(events or os.path.join(ROOT, "plan", "sfx_events.json"))):
         kind, a = e["kind"], max(0, int(e["t"] * SR))
+        if kind in AMB and not os.path.exists(os.path.join(LIB, AMB[kind][0] + ".mp3")):
+            print(f"skipped {kind}: no {AMB[kind][0]}.mp3 in the library")
+            continue
         k = turn.get(kind, 0)
         turn[kind] = k + 1
         g = 10 ** (e.get("g", 0) / 20)
@@ -136,4 +140,4 @@ def main(video, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)

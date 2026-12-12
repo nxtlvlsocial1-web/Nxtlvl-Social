@@ -9,9 +9,10 @@ import * as THREE from "three";
 import { W, H, U, clamp, lerp, win, ease, easeIO, rng, hT, setWaves, waveY, makeSky, makeRain, makeWater, makeDebris, makeMist, Mirror, Shadow, Post, glowMat, Geo, litMat } from "./engine.js";
 import { buildVillage, figure, pose, rescueBoat, floaters } from "./village.js";
 import { cargoShip, cutter, patrolBoat, linkLine, pingRing } from "./ocean.js";
+import { jet, heli } from "./air.js";
 
 const PAD = .2;
-const LIST = [["storm", 2.6], ["street1", 2.4], ["village", 2.1], ["shore", 2.1], ["palms", 3.9], ["flood", 4.2], ["street2", 3.4], ["river", 3.8], ["cargo", 2.8], ["port1", 2.9], ["port2", 2.9], ["cargo2", 3.0]];
+const LIST = window.__SET === "v3" ? [["jet", 2.6], ["drill", 3.15]] : [["storm", 2.6], ["street1", 2.4], ["village", 2.1], ["shore", 2.1], ["palms", 3.9], ["flood", 4.2], ["street2", 3.4], ["river", 3.8], ["cargo", 2.8], ["port1", 2.9], ["port2", 2.9], ["cargo2", 3.0]];
 const SLOTS = []; { let t = 0; for (const [name, d] of LIST) { SLOTS.push({ name, t0: t, dur: d }); t += d + 2 * PAD; } }
 export const TOTAL = SLOTS[SLOTS.length - 1].t0 + SLOTS[SLOTS.length - 1].dur + 2 * PAD;
 
@@ -86,6 +87,9 @@ const cargo = cargoShip(5), cargoB = cargoShip(9, { side: [.3, .1, .09], boot: [
 const cutA = cutter({ a: [1, .55, .12], b: [.08, .2, .45], text: "COAST GUARD", num: "71" }), cutB = cutter({ a: [.8, .13, .13], b: [.08, .16, .34], text: "COAST GUARD", num: "4402" });
 const rhib = patrolBoat();
 OW.add(cargo, cargoB, cutA, cutB, rhib);
+// v3: the jet, a third cutter and a coast guard helicopter for the joint drill
+const jetM = jet(), heliM = heli(), cutC = cutter({ a: [.1, .35, .75], b: [.05, .12, .3], text: "COAST GUARD", num: "9701" });
+OW.add(jetM, heliM, cutC);
 const links = [linkLine(), linkLine(), linkLine()], pings = [pingRing(), pingRing(), pingRing(), pingRing(), pingRing(), pingRing()];
 links.forEach((l) => OW.add(l)); pings.forEach((p) => OW.add(p));
 
@@ -134,7 +138,7 @@ function oceanBase(s, T) {
   U.uLevel.value = 0; U.uWind.value = 0; U.uWaveA.value = 1; U.uCaps.value = .92; U.uRain.value = 0; U.uDeb.value = 0; U.uMirror.value = 0; U.uFlash.value = 0; U.uToon.value = .5;
   rain.visible = false; debris.visible = false; mist.visible = false; bolts.forEach((b) => { b.visible = false; }); U.uStreak.value = 0; U.uMist.value = 0; U.uWet.value = 0; U.uWall.value = 0; SH = null; post.comp.uniforms.bloom.value = .3;
   for (let i = 0; i < 4; i++) WAKE(i, 0, 0, 0, 0, 1, 0);
-  [cargo, cargoB, cutA, cutB, rhib, ...links, ...pings].forEach((o) => { o.visible = false; });
+  [cargo, cargoB, cutA, cutB, rhib, jetM, heliM, cutC, ...links, ...pings].forEach((o) => { o.visible = false; });
 }
 
 // ---------------------------------------------------------------- the shots: s = seconds into the shot, T = master time
@@ -232,6 +236,20 @@ const SHOT = {
     const A = V(pa[0], 15, pa[2] - 6), B = V(pb[0], 15, pb[2] - 6), Rr = V(pr[0], 4, pr[2]);
     [[A, B, .15], [A, Rr, .55], [B, Rr, .85]].forEach(([p, q, t0], i) => { links[i].visible = true; links[i].userData.set(p, q, ease(win(s, t0, t0 + .7)), T, camera, 0, .7); });
     [pa, pb, pr].forEach((p, i) => { for (let j = 0; j < 2; j++) { const m = pings[i * 2 + j], u = ((s * .8 + j * .5 + i * .23) % 1 + 1) % 1, r = lerp(8, i === 2 ? 22 : 40, u); m.visible = s > .1 + i * .35; m.position.set(p[0], 1.6, p[2]); m.scale.set(r, 1, r); m.material.uniforms.uO.value = (1 - u) * .5; } });
+  },
+  jet(s, T) {                                                             // v3 opening: the PM's jet over the sea, on its way to the summit
+    oceanBase(s, T); jetM.visible = true; U.uSun.value.set(.35, .6, .72).normalize();
+    const x = -60 + 40 * s, y = 95 + Math.sin(s * 1.3) * .5, k = easeIO(win(s, -.2, 2.8));
+    jetM.position.set(x, y, 0); jetM.rotation.set(.05 + Math.sin(s * .9) * .015, 0, .01);
+    cam(L3([x - 118, y + 44, 70], [x - 104, y + 36, 46], k), L3([x - 6, y - 8, 6], [x - 2, y - 7, 4], k), 38, .02);
+  },
+  drill(s, T) {                                                           // v3: joint exercise, cutters in formation with a helicopter overhead
+    oceanBase(s, T); cutA.visible = cutC.visible = rhib.visible = heliM.visible = true;
+    const x = 10 * s, k = easeIO(win(s, -.2, 3.3));
+    placeShip(cutA, x, -26, 0, T, 1); placeShip(cutC, x - 62, -78, 0, T, 1); placeShip(rhib, x + 30 + s * 4, 8, 0, T, 1.6);
+    WAKE(0, x, -26, 0, 4.6, 31, 1.1); WAKE(1, x - 62, -78, 0, 4.6, 31, 1.1); WAKE(2, x + 30 + s * 4, 8, 0, 1.5, 4.6, 1.3);
+    heliM.position.set(x + 8 + s * 2, 34 + Math.sin(s * 1.6) * .6, 2); heliM.rotation.set(.04, 0, -.1); heliM.userData.rotor.rotation.y = T * 21; heliM.userData.tail.rotation.z = T * 40;
+    cam(L3([x + 120, 62, 92], [x + 98, 48, 80], k), L3([x + 4, 10, 0], [x + 2, 12, 0], k), 40);
   },
   cargo2(s, T) {                                                          // seafarers' security: escorting a merchant ship
     oceanBase(s, T); cargoB.visible = cutA.visible = rhib.visible = true; U.uSun.value.set(-.5, .55, .66).normalize();
