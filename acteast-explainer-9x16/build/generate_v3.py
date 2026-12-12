@@ -170,7 +170,7 @@ page = f"""<!doctype html>
       #g_title {{ text-align: center; }}
       .tt {{ position: absolute; left: 0; right: 0; font: 800 104px/1 "Barlow Condensed"; letter-spacing: .01em; color: #fff; text-shadow: 0 6px 20px rgba(0,0,0,.55); }}
       #tt1 {{ top: 250px; }}
-      #tt2 {{ top: 372px; left: 50%; right: auto; transform-origin: 50% 50%; margin-left: -330px; width: 660px; padding: 10px 0 14px; background: #FFD23A; color: #111; text-shadow: none; border-radius: 10px; }}
+      #tt2 {{ top: 372px; margin: 0 auto; width: max-content; padding: 10px 34px 14px; white-space: nowrap; transform-origin: 50% 50%; background: #FFD23A; color: #111; text-shadow: none; border-radius: 10px; }}
       .pl {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; white-space: nowrap; opacity: 0; padding: 14px 40px 16px; border-radius: 26px;
              font: 800 80px/1 "Barlow Condensed"; letter-spacing: .02em; color: #fff; border: 6px solid rgba(255,255,255,.92);
              background: linear-gradient(#f2403a, #c81f1b); box-shadow: 0 12px 26px rgba(0,0,0,.45); }}
