@@ -87,12 +87,12 @@ SPLIT_END = 29                        # the split runs to "First," (the first en
 # enemies are real B-roll again: her face with the name card on the line that names each enemy, full-screen B-roll on
 # the lines that explain it. (The 3D animated scenes of v3 are retired: "the animations are not connecting".)
 # (start word, image in assets/img, width at 1100 px tall, move): Ken Burns on each painting in the top of the split
-# v6 (owner, 2026-12-13: "the top popular Mahabharat arts"): the best-known scenes in free-to-use paintings, slow camera
-# moves and cross-dissolves; credits in plan/pd_credits.json. (start word, image, w, h of the file, move, transform origin)
-TOP_IMGS = [(0, "h_bhishma", 1382, 1100, "push", "40% 55%"),     # These six enemies from the Mahabharata (Bhishma on the bed of arrows)
-            (6, "h_vastra", 1382, 1100, "push", "55% 35%"),      # are destroying people's life ... (Draupadi's endless sari)
-            (14, "h_dice", 1452, 1100, "drift", "50% 40%"),      # In Vidur Niti, Vidur reveals (the dice game in the Kuru court)
-            (19, "h_krishna", 1120, 1494, "pan", "50% 50%")]     # six doshas ... (the ring of six turns over Krishna as envoy)
+# v7 (owner, 2026-12-13: "still feel a bit dark use some good positive aesthetic arts"): bright, joyful miniatures and the
+# golden Gita chariot; lighter vignette and dim. Credits in plan/pd_credits.json. (start word, image, w, h, move, origin)
+TOP_IMGS = [(0, "h_gitak", 1404, 1170, "push", "50% 45%"),     # These six enemies from the Mahabharata (Krishna teaching Arjuna, Kashmir school)
+            (6, "h_battle", 1380, 1005, "drift", "50% 50%"),     # are destroying people's life ... (Krishna and Arjuna face Karna, Pahari c.1820)
+            (14, "h_viduraK", 1260, 1049, "push", "50% 28%"),    # In Vidur Niti, Vidur reveals (Vidura confers with Dhritarashtra, Purkhu 1820)
+            (19, "h_chariot", 1920, 2399, "pan", "50% 50%")]     # six doshas ... (the ring of six turns over the golden Gita chariot)
 FULL_REFS = [(34, 39, "b_nidra_a", 0.0),       # It destroys your life by
              (39, 45, "b_nidra_b", 0.0),       # stealing your time, discipline, and opportunities.
              (50, 59, "b_tandra_a", 0.0),      # You stay busy all day, but productivity is zero.
@@ -272,7 +272,7 @@ def layout():
         else:
             js(f'tl.fromTo("#{vid}", {{scale: 1.0}}, {{scale: 1.12, duration: {d:.2f}, ease: "none", immediateRender: false}}, {a0:.3f});')
     TOPV.append('<div id="vig"></div>')
-    js(f'tl.fromTo(".topi", {{filter: "saturate(1.08) brightness(1)"}}, {{filter: "saturate(1.08) brightness(.66) blur(2px)", duration: .5, immediateRender: false}}, {tr + .3:.3f});')
+    js(f'tl.fromTo(".topi", {{filter: "saturate(1.08) brightness(1)"}}, {{filter: "saturate(1.08) brightness(.88) blur(1.5px)", duration: .5, immediateRender: false}}, {tr + .3:.3f});')
     ring("ring1", tr, ts, "top")
     js('tl.fromTo("#hook .hb", {scale: 1.2, opacity: 0, rotation: -2}, {scale: 1, opacity: 1, rotation: 0, duration: .5, ease: "back.out(2)", immediateRender: false}, 0.02);')
     js('tl.fromTo("#hook .hl", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .4, ease: "expo.out", stagger: .08, immediateRender: false}, .1);')
@@ -331,7 +331,7 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 #split, #full {{ position: absolute; inset: 0; opacity: 0; overflow: hidden; }}
 #top {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {SEAM}px; overflow: hidden; background: #0b0a0e; perspective: 1400px; }}
 .topi {{ position: absolute; max-width: none; opacity: 0; filter: saturate(1.08); }}
-#vig {{ position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,8,0,.42) 100%); }}
+#vig {{ position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(0,0,0,0) 62%, rgba(40,20,0,.18) 100%); }}
 #bot {{ position: absolute; left: 0; top: {SEAM}px; width: {FW}px; height: {FH - SEAM}px; overflow: hidden; }}
 #bot video {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 #seamline {{ position: absolute; left: 0; top: {SEAM - 2}px; width: {FW}px; height: 4px; background: #fff; z-index: 6; }}
