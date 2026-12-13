@@ -30,5 +30,37 @@
   "licence": "Public domain",
   "artist": "Unknown authorUnknown author",
   "date": "between 1875 and 1900date"
+ },
+ "draupadi_hall.jpg": {
+  "title": "File:Draupadi humiliated RRV.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Draupadi_humiliated_RRV.jpg",
+  "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Draupadi_humiliated_RRV.jpg/3840px-Draupadi_humiliated_RRV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "artist": "Raja Ravi Varma",
+  "date": "Unknown date"
+ },
+ "krishna_envoy.jpg": {
+  "title": "File:Krishna as Envoy, by Raja Ravi Varma.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Krishna_as_Envoy,_by_Raja_Ravi_Varma.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/9/91/Krishna_as_Envoy%2C_by_Raja_Ravi_Varma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "licence": "Public domain",
+  "artist": "Raja Ravi Varma",
+  "date": "1905"
+ },
+ "keechaka.jpg": {
+  "title": "File:Raja Ravi Varma, Keechaka and Sairandhri, Oleograph.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Keechaka_and_Sairandhri,_Oleograph.jpg",
+  "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Raja_Ravi_Varma%2C_Keechaka_and_Sairandhri%2C_Oleograph.jpg/3840px-Raja_Ravi_Varma%2C_Keechaka_and_Sairandhri%2C_Oleograph.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "artist": "Raja Ravi Varma",
+  "date": "between 1848 and 1906date"
+ },
+ "sairandhri.jpg": {
+  "title": "File:Raja Ravi Varma, Sairandhri (1891).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Sairandhri_(1891).jpg",
+  "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Raja_Ravi_Varma%2C_Sairandhri_%281891%29.jpg/3840px-Raja_Ravi_Varma%2C_Sairandhri_%281891%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "artist": "Raja Ravi Varma",
+  "date": "1891date QS:P571,+1891-00"
  }
 }

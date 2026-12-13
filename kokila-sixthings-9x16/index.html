@@ -16,7 +16,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
 #split, #full { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
 #top { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; overflow: hidden; background: #0b0a0e; perspective: 1400px; }
-.topi { position: absolute; top: -20px; max-width: none; opacity: 0; transform-origin: 50% 45%; filter: saturate(1.12); }
+.topi { position: absolute; max-width: none; opacity: 0; filter: saturate(1.08); }
+#vig { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,8,0,.42) 100%); }
 #bot { position: absolute; left: 0; top: 860px; width: 1080px; height: 1060px; overflow: hidden; }
 #bot video { width: 100%; height: 100%; object-fit: cover; display: block; }
 #seamline { position: absolute; left: 0; top: 858px; width: 1080px; height: 4px; background: #fff; z-index: 6; }
@@ -85,7 +86,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       <div id="full"><div id="fullin"><div id="punch"><video id="vfull" class="clip" src="assets/video/face_full.mp4" data-start="0" data-duration="77.296" data-track-index="1" muted playsinline></video><img id="hold" src="assets/img/last_full.png" alt=""></div></div>
         <div id="overs"><video id="fv5" class="fullref" src="assets/video/b_nidra_a.mp4" data-start="14.395" data-duration="1.485" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv6" class="fullref" src="assets/video/b_nidra_b.mp4" data-start="15.780" data-duration="2.745" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv7" class="fullref" src="assets/video/b_tandra_a.mp4" data-start="20.926" data-duration="3.211" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv8" class="fullref" src="assets/video/b_tandra_b.mp4" data-start="24.037" data-duration="2.494" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv9" class="fullref" src="assets/video/b_bhay_a.mp4" data-start="28.284" data-duration="4.216" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv10" class="fullref" src="assets/video/b_bhay_b.mp4" data-start="32.400" data-duration="1.711" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv11" class="fullref" src="assets/video/b_krodh_a.mp4" data-start="36.049" data-duration="1.451" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv12" class="fullref" src="assets/video/b_krodh_b.mp4" data-start="37.400" data-duration="2.501" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv13" class="fullref" src="assets/video/b_alasya_a.mp4" data-start="41.963" data-duration="1.657" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv14" class="fullref" src="assets/video/b_alasya_b.mp4" data-start="43.520" data-duration="2.758" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv15" class="fullref" src="assets/video/b_dirgha_a.mp4" data-start="49.537" data-duration="2.038" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv16" class="fullref" src="assets/video/b_dirgha_b.mp4" data-start="51.475" data-duration="2.217" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv17" class="fullref" src="assets/video/f_crow.mp4" data-start="60.099" data-duration="1.881" data-media-start="1.000" data-track-index="5" muted playsinline></video><video id="fv18" class="fullref" src="assets/video/f_crane.mp4" data-start="61.880" data-duration="1.584" data-media-start="1.000" data-track-index="6" muted playsinline></video><video id="fv19" class="fullref" src="assets/video/b_alert.mp4" data-start="63.364" data-duration="2.092" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv20" class="fullref" src="assets/video/b_eatless.mp4" data-start="66.340" data-duration="1.456" data-media-start="0.000" data-track-index="6" muted playsinline></video></div></div>
       <div id="split">
-        <div id="top"><img id="ti1" class="topi" src="assets/img/h_karna.jpg" alt="" style="width: 1190px; height: 900px; left: -55px"><img id="ti2" class="topi" src="assets/img/h_gita.jpg" alt="" style="width: 1800px; height: 900px; left: -360px"><img id="ti3" class="topi" src="assets/img/h_vidura.jpg" alt="" style="width: 1131px; height: 900px; left: -26px"><img id="ti4" class="topi" src="assets/img/h_kauravas.jpg" alt="" style="width: 1183px; height: 900px; left: -52px"><div class="ringwrap" id="ring1"><div class="ring"><div class="tile" style="transform: rotateY(0deg) translateZ(330px)"><div class="tn">01</div><div class="ts">Nidra</div><div class="te">Excessive sleep</div></div><div class="tile" style="transform: rotateY(60deg) translateZ(330px)"><div class="tn">02</div><div class="ts">Tandra</div><div class="te">Fake busyness</div></div><div class="tile" style="transform: rotateY(120deg) translateZ(330px)"><div class="tn">03</div><div class="ts">Bhay</div><div class="te">Fear</div></div><div class="tile" style="transform: rotateY(180deg) translateZ(330px)"><div class="tn">04</div><div class="ts">Krodh</div><div class="te">Anger</div></div><div class="tile" style="transform: rotateY(240deg) translateZ(330px)"><div class="tn">05</div><div class="ts">Alasya</div><div class="te">Laziness</div></div><div class="tile" style="transform: rotateY(300deg) translateZ(330px)"><div class="tn">06</div><div class="ts">Dirgha Sutrata</div><div class="te">Procrastination</div></div></div></div></div>
+        <div id="top"><img id="ti1" class="topi" src="assets/img/h_draupadi.jpg" alt="" style="width: 1131px; height: 900px; left: -26px; top: -20px; transform-origin: 28% 62%"><img id="ti2" class="topi" src="assets/img/h_keechaka.jpg" alt="" style="width: 1080px; height: 1094px; left: 0px; top: -117px; transform-origin: 50% 30%"><img id="ti3" class="topi" src="assets/img/h_krishna.jpg" alt="" style="width: 1080px; height: 1441px; left: 0px; top: 0px; transform-origin: 50% 50%"><img id="ti4" class="topi" src="assets/img/h_sairandhri.jpg" alt="" style="width: 1080px; height: 1288px; left: 0px; top: -214px; transform-origin: 50% 25%"><div id="vig"></div><div class="ringwrap" id="ring1"><div class="ring"><div class="tile" style="transform: rotateY(0deg) translateZ(330px)"><div class="tn">01</div><div class="ts">Nidra</div><div class="te">Excessive sleep</div></div><div class="tile" style="transform: rotateY(60deg) translateZ(330px)"><div class="tn">02</div><div class="ts">Tandra</div><div class="te">Fake busyness</div></div><div class="tile" style="transform: rotateY(120deg) translateZ(330px)"><div class="tn">03</div><div class="ts">Bhay</div><div class="te">Fear</div></div><div class="tile" style="transform: rotateY(180deg) translateZ(330px)"><div class="tn">04</div><div class="ts">Krodh</div><div class="te">Anger</div></div><div class="tile" style="transform: rotateY(240deg) translateZ(330px)"><div class="tn">05</div><div class="ts">Alasya</div><div class="te">Laziness</div></div><div class="tile" style="transform: rotateY(300deg) translateZ(330px)"><div class="tn">06</div><div class="ts">Dirgha Sutrata</div><div class="te">Procrastination</div></div></div></div></div>
         <div id="bot"><video id="vsplit" class="clip" src="assets/video/face_split.mp4" data-start="0" data-duration="77.296" data-track-index="2" muted playsinline></video></div>
         <div id="seamline"></div><div id="hook"><div class="hb"><div class="hl">These <b>6</b> things make you</div><div class="hl"><b>unsuccessful</b> despite</div><div class="hl">working hard</div></div></div>
       </div>
@@ -97,9 +98,10 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       const tl = gsap.timeline({ paused: true });
       gsap.set(["#split", "#ti1", "#ti2", "#ti3", "#ti4", "#ring1", "#full", "#fv5", "#fv6", "#fv7", "#fv8", "#fv9", "#fv10", "#fv11", "#fv12", "#fv13", "#fv14", "#fv15", "#fv16", "#fv17", "#fv18", "#fv19", "#fv20", "#ec21", "#ec22", "#ec23", "#ec24", "#ec25", "#ec26", "#fw27", "#st28", "#tt29", "#ck30", "#ring2", "#kw", "#hold", "#cp31", "#cp32", "#cp33", "#cp34", "#cp35", "#cp36", "#cp37", "#cp38", "#cp39", "#cp40", "#cp41", "#cp42", "#cp43", "#cp44", "#cp45", "#cp46", "#cp47", "#cp48", "#cp49", "#cp50", "#cp51", "#cp52", "#cp53", "#cp54", "#cp55", "#cp56", "#cp57", "#cp58", "#cp59", "#cp60", "#cp61", "#cp62", "#cp63", "#cp64", "#cp65", "#cp66", "#cp67", "#cp68", "#cp69", "#cp70", "#cp71", "#cp72", "#cp73", "#cp74", "#cp75", "#cp76", "#cp77", "#cp78", "#cp79", "#cp80", "#cp81", "#cp82", "#cp83", "#cp84", "#cp85", "#cp86", "#cp87", "#cp88", "#cp89", "#cp90", "#cp91", "#cp92", "#cp93", "#cp94", "#cp95", "#cp96", "#cp97", "#cp98", "#cp99", "#cp100", "#cp101", "#cp102"], {opacity: 0});
       gsap.set("#ti1", {scale: 1.0});
-      gsap.set("#ti2", {x: 340, scale: 1.04});
-      gsap.set("#ti3", {scale: 1.0});
-      gsap.set("#ti4", {scale: 1.0, x: 20});
+      gsap.set("#ti2", {opacity: 0});
+      gsap.set("#ti3", {opacity: 0});
+      gsap.set("#ti4", {opacity: 0});
+      gsap.set(".topi", {filter: "saturate(1.08) brightness(1)"});
       gsap.set("#ring1", {y: 120, scale: .6, opacity: 0});
       gsap.set("#ring1 .ring", {rotationY: 40, rotationX: -14});
       gsap.set("#ring1 .tile", {opacity: 0});
@@ -252,22 +254,18 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       gsap.set("#cp102 span", {scale: .86, y: 10});
       tl.set("#split", {opacity: 1}, 0.000);
       tl.set("#split", {opacity: 0}, 11.932);
-      tl.set("#ti1", {opacity: 1}, 0.000);
-      tl.set("#ti1", {opacity: 0}, 1.320);
-      tl.fromTo("#ti1", {scale: 1.0}, {scale: 1.14, duration: 1.32, ease: "none", immediateRender: false}, 0.000);
-      tl.set("#ti2", {opacity: 1}, 1.200);
-      tl.set("#ti2", {opacity: 0}, 5.886);
-      tl.fromTo("#ti2", {x: 340, scale: 1.04}, {x: -340, scale: 1.0, duration: 4.69, ease: "sine.inOut", immediateRender: false}, 1.200);
-      tl.fromTo("#ti2", {filter: "blur(10px) brightness(1.25)"}, {filter: "blur(0px) brightness(1)", duration: .35, ease: "expo.out", immediateRender: false}, 1.200);
-      tl.set("#ti3", {opacity: 1}, 5.766);
-      tl.set("#ti3", {opacity: 0}, 7.660);
-      tl.fromTo("#ti3", {scale: 1.0}, {scale: 1.14, duration: 1.89, ease: "none", immediateRender: false}, 5.766);
-      tl.fromTo("#ti3", {filter: "blur(10px) brightness(1.25)"}, {filter: "blur(0px) brightness(1)", duration: .35, ease: "expo.out", immediateRender: false}, 5.766);
-      tl.set("#ti4", {opacity: 1}, 7.540);
-      tl.set("#ti4", {opacity: 0}, 11.932);
-      tl.fromTo("#ti4", {scale: 1.0, x: 20}, {scale: 1.08, x: -20, duration: 4.51, ease: "none", immediateRender: false}, 7.540);
-      tl.fromTo("#ti4", {filter: "blur(10px) brightness(1.25)"}, {filter: "blur(0px) brightness(1)", duration: .35, ease: "expo.out", immediateRender: false}, 7.540);
-      tl.to(".topi", {filter: "brightness(.62) blur(3px)", duration: .5}, 7.840);
+      tl.set("#ti1", {opacity: 1}, 0);
+      tl.set("#ti1", {opacity: 0}, 2.560);
+      tl.fromTo("#ti1", {scale: 1.0}, {scale: 1.12, duration: 2.56, ease: "none", immediateRender: false}, 0.000);
+      tl.fromTo("#ti2", {opacity: 0}, {opacity: 1, duration: .5, ease: "sine.inOut", immediateRender: false}, 2.010);
+      tl.set("#ti2", {opacity: 0}, 6.066);
+      tl.fromTo("#ti2", {scale: 1.0}, {scale: 1.12, duration: 4.06, ease: "none", immediateRender: false}, 2.010);
+      tl.fromTo("#ti3", {opacity: 0}, {opacity: 1, duration: .5, ease: "sine.inOut", immediateRender: false}, 5.516);
+      tl.set("#ti3", {opacity: 0}, 7.840);
+      tl.fromTo("#ti3", {y: 0, scale: 1.0}, {y: -581, scale: 1.03, duration: 2.32, ease: "sine.inOut", immediateRender: false}, 5.516);
+      tl.fromTo("#ti4", {opacity: 0}, {opacity: 1, duration: .5, ease: "sine.inOut", immediateRender: false}, 7.290);
+      tl.fromTo("#ti4", {scale: 1.02, y: 30}, {scale: 1.1, y: -30, duration: 4.94, ease: "none", immediateRender: false}, 7.290);
+      tl.fromTo(".topi", {filter: "saturate(1.08) brightness(1)"}, {filter: "saturate(1.08) brightness(.66) blur(2px)", duration: .5, immediateRender: false}, 7.840);
       tl.set("#ring1", {opacity: 1}, 7.540);
       tl.set("#ring1", {opacity: 0}, 11.932);
       tl.fromTo("#ring1", {y: 120, scale: .6, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: .7, ease: "expo.out", immediateRender: false}, 7.540);
