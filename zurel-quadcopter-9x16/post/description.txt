@@ -1,0 +1,16 @@
+Follow ZUREL for more flight systems breakdowns.
+
+No wings. No rudder. No flaps. So how does a quadcopter hold perfectly still in the wind?
+
+1. Lift: each propeller pushes air down. Thrust grows with the square of rotor speed, so double the speed and you get about four times the thrust.
+2. Hover: when the four thrusts together match the drone's weight, it hovers.
+3. Balance: every spinning prop twists the body the other way, so two spin clockwise and two counter-clockwise and the twists cancel out.
+4. Move: to fly forward it does not steer, it tilts. The back motors speed up, the nose dips and the thrust pushes it ahead.
+5. Turn: one diagonal pair speeds up, the other slows down, and it rotates in place.
+6. The brain: the flight controller's gyroscope senses every wobble, up to thousands of times a second, and corrects all four motors before you would ever notice.
+
+Four motors. One brain. Engineered for the mission.
+
+#quadcopter #drones #droneengineering #uas #defensetech
+
+how does a quadcopter fly, how drones work, quadcopter physics explained, drone flight controller, drone thrust and lift, yaw pitch roll explained, uas engineering
