@@ -1,25 +1,29 @@
 // ---------------------------------------------------------------- the film: every state is a function of t, timed to the voiceover
 const T = {
+  spec: Ls("spec") - .25,                                                                  // cut: the wide bridge hook -> push-in
   s1: Ls("nowings") - .15, wings: wordAt("nowings", "wings") - .1, rudder: wordAt("nowings", "rudder") - .12, flaps: wordAt("nowings", "flaps") - .12, just: wordAt("nowings", "just"), props: wordAt("nowings", "propellers"),
-  s2: Ls("push") - .25, pushes: wordAt("push", "pushes"), double: wordAt("double", "double"), thrust: wordAt("double", "thrust"),
-  s4: Ls("hover") - .35, weight: wordAt("hover", "weight"), hovers: wordAt("hover", "hovers") - .1,
-  s5: Ls("twist") - .3, twists: wordAt("twist", "twists"),
-  cw: wordAt("cancel", "clockwise"), ccw: wordAt("cancel", "counter"), cancel: wordAt("cancel", "cancel"),
-  s7: Ls("tilt") - .3, tilts: wordAt("tilt", "tilts") - .05,
+  s2: Ls("req1") - .25, pushes: wordAt("push", "push"), double: wordAt("double", "double"), thrust: wordAt("double", "thrust"),
+  s5: Ls("req2") - .3, twists: wordAt("req2", "spin"),
+  cw: wordAt("cancel", "clockwise"), ccw: wordAt("cancel", "counter"), cancel: wordAt("twist", "cancel"),
+  s7: Ls("req3") - .3, tilts: wordAt("tilt", "tilts") - .05,
   s8: Ls("back") - .25, dips: wordAt("back", "dips") - .08, push2: wordAt("back", "pushes"), ahead: wordAt("back", "ahead"),
-  s9: Ls("turn") - .3, speeds: wordAt("turn", "speeds"), slows: wordAt("turn", "slows"), rotates: wordAt("turn", "rotates"),
-  s10: Ls("brain") - .3, ctrl: wordAt("brain", "controller"),
-  s11: Ls("gyro") - .2, gyro: wordAt("gyro", "gyroscope"), wobble: wordAt("gyro", "wobble"), thousands: wordAt("gyro", "thousands"), corrects: wordAt("gyro", "corrects"), motors: wordAt("gyro", "motors"),
-  s12: Ls("four") - .3, one: wordAt("four", "one"),
+  s9: Ls("turn") - .3, speeds: wordAt("turn", "speed"), slows: wordAt("turn", "diagonal"), rotates: wordAt("turn", "turns"),
+  s10: Ls("req4") - .3, gust: wordAt("req4", "gust"),                                       // the gust: wide by the bridge
+  s11: wordAt("gyro", "every") - .15,                                                       // cut into the flight controller
+  gyro: wordAt("gyro", "every") + .15, wobble: wordAt("gyro", "wobble"), corrects: wordAt("gyro", "corrects"), motors: wordAt("gyro", "motors"), thousands: wordAt("gyro", "thousands"),
+  s12: Ls("four") - .3, one: wordAt("four", "one"), every: wordAt("trace", "every"),
   s13: Ls("zurel") - .35,
 };
+T.s4 = T.s5; T.weight = T.s5; T.hovers = T.s5;                                            // v2 has no hover beat
+T.ctrl = T.s11 + .1;
 const HOV = v3(0, 1.45, 0);
 
 // ---- slow motion: windows where the physical world (props, air, dust, micro-motion) runs slower than the voiceover.
 // [start, ramp in, hold until, ramp out, speed]; the story beats stay on the voice, only the physics slows.
 const SLOMO = [
-  [-1, .01, 1.0, .9, .14],                                  // hook: opens in slow motion (blades visible), ramps to real speed
+  [-1, .01, 2.5, 1.0, .14],                                 // hook: opens in slow motion (blades visible), ramps to real speed
   [T.s8 + .85, .35, T.dips + .7, .55, .2],                  // forward flight: the nose dips in slow motion, the push snaps back
+  [T.gust - .4, .3, T.gust + 1.1, .6, .2],                   // the gust hits in slow motion, the recovery runs at real speed
   [T.s12 + .15, .45, T.s13 - .35, .45, .15],                // hero: four motors, one brain
 ];
 function speedAt(t) { let s = 1; for (const [a, ri, b, ro, k] of SLOMO) { const w = ss(t, a, a + ri) * (1 - ss(t, b, b + ro)); s = Math.min(s, lerp(1, k, w)); } return s; }
@@ -77,11 +81,17 @@ function droneAt(t) {
   }
   // turn: yaw 90 degrees in place
   if (t > T.s9 && t < T.s10) p.yaw = Math.PI / 2 * ss(t, T.slows + .15, T.rotates + 1.1);
-  if (t > T.s10) p.yaw = Math.PI / 2 - .35;
-  // gyro: a gust knocks it, the controller damps it back fast
-  if (t > T.s11 && t < T.s12) {
-    const u = t - T.wobble;
-    if (u > 0) { const d = Math.exp(-u * (t > T.corrects - .2 ? 4.5 : 1.1)); p.roll += .16 * Math.sin(u * 9) * d; p.pitch += .08 * Math.sin(u * 7 + 1) * d; }
+  if (t > T.s10 && t < T.s11) p.yaw = -.3;
+  if (t > T.s11) p.yaw = Math.PI / 2 - .35;
+  // the gust (sim time, so the hit plays in slow motion): pushed toward the bridge, rolled, then pulled back onto the hold point
+  if (t > T.s10 && t < T.s12) {
+    const u = simT(t) - simT(T.gust);
+    if (u > 0) {
+      const k = 2.1, push = u * k * Math.exp(1 - u * k);
+      p.x -= .17 * push; p.y -= .025 * push;
+      p.roll += .2 * push + .07 * Math.sin(u * 11) * Math.exp(-u * 1.8);
+      p.pitch += .05 * Math.sin(u * 8 + 1) * Math.exp(-u * 1.6);
+    }
   }
   // end: it climbs away
   if (t > T.s13) { const u = t - T.s13; p.y += .55 * u * u; p.z -= .45 * u; p.pitch += -.05 * ss(t, T.s13, T.s13 + 1); }
@@ -90,9 +100,13 @@ function droneAt(t) {
 
 // ---- cameras: one function per shot -> {p: position, l: look-at, fov, f: focus distance, ap: aperture, sy: frame shift px}
 const SHOTS = [
-  [0, T.s1, (t, u, D) => {               // hook: low 3/4 front orbit, push in
-    const a = lerp(-.85, -.66, u), r = lerp(1.45, 1.2, smr(u));
-    return { p: v3(D.x + Math.sin(a) * r, D.y + lerp(.22, .26, u), D.z - Math.cos(a) * r), l: v3(D.x, D.y - .03, D.z), fov: 36, ap: .008, ty: 930 };
+  [0, T.spec, (t, u, D) => {             // hook, wide: the drone holds beside the truss in the wind, slow dolly in
+    const k = smr(u);
+    return { p: v3(HOV.x + lerp(1.3, 1.1, k), HOV.y + lerp(.36, .28, k), HOV.z - lerp(2.0, 1.75, k)), l: v3(HOV.x - .25, HOV.y + .08, HOV.z + .3), fov: 40, ap: .005, ty: 1010 };
+  }],
+  [T.spec, T.s1, (t, u, D) => {          // hook, close: low 3/4 front orbit from the open side, push in
+    const a = lerp(.85, .66, u), r = lerp(1.45, 1.2, smr(u));
+    return { p: v3(D.x + Math.sin(a) * r, D.y + lerp(.22, .26, u), D.z - Math.cos(a) * r), l: v3(D.x, D.y - .03, D.z), fov: 36, ap: .008, ty: 960 };
   }],
   [T.s1, T.s2, (t, u, D) => {            // macro moves: side along the arm, rear, wing trailing edge, then a rise to top 3/4
     const k = kf(t, [
@@ -131,14 +145,18 @@ const SHOTS = [
     const a = lerp(-.25, .05, u);
     return { p: v3(D.x + Math.sin(a) * 1.3, D.y + 1.85, D.z + Math.cos(a) * 1.3), l: v3(D.x, D.y - .05, D.z), fov: 36, ap: .003, ty: 990 };
   }],
-  [T.s10, T.s12, (t, u, D) => {          // brain: dive onto the flight controller, orbit the IMU, then pull out along a motor wire
+  [T.s10, T.s11, (t, u, D) => {          // the gust: wide from the front, locked on the hold point so the drift reads
+    const k = smr(u);
+    return { p: v3(HOV.x + lerp(.62, .52, k), HOV.y + .2, HOV.z - lerp(1.75, 1.6, k)), l: v3(HOV.x - .2, HOV.y - .02, HOV.z + .2), fov: 38, ap: .005, ty: 980 };
+  }],
+  [T.s11, T.s12, (t, u, D) => {          // brain: dive onto the flight controller, orbit the IMU, then pull out along a motor wire
     const k = kf(t, [
-      [T.s10, { x: .34, y: .3, z: -.5, lx: 0, ly: .04, lz: 0, fov: 36, f: 0 }],
-      [T.ctrl + .2, { x: .07, y: .1, z: -.11, lx: -.002, ly: .043, lz: -.004, fov: 34, f: 0 }],
-      [T.wobble - .1, { x: -.02, y: .085, z: -.1, lx: -.007, ly: .043, lz: -.008, fov: 32, f: 0 }],
-      [T.thousands + .1, { x: -.08, y: .09, z: -.07, lx: -.004, ly: .042, lz: -.004, fov: 34, f: 0 }],
-      [T.corrects + .1, { x: -.32, y: .34, z: -.36, lx: -.06, ly: .02, lz: -.06, fov: 36, f: 0 }],
-      [T.s12, { x: -.62, y: .55, z: -.82, lx: 0, ly: 0, lz: 0, fov: 36, f: 0 }],
+      [T.s11, { x: .3, y: .26, z: -.44, lx: 0, ly: .04, lz: 0, fov: 36 }],
+      [T.s11 + .9, { x: .07, y: .1, z: -.11, lx: -.002, ly: .043, lz: -.004, fov: 34 }],
+      [T.wobble + .3, { x: -.02, y: .085, z: -.1, lx: -.007, ly: .043, lz: -.008, fov: 32 }],
+      [T.corrects + .6, { x: -.08, y: .09, z: -.07, lx: -.004, ly: .042, lz: -.004, fov: 34 }],
+      [T.thousands + .5, { x: -.3, y: .32, z: -.34, lx: -.06, ly: .02, lz: -.06, fov: 36 }],
+      [T.s12, { x: -.62, y: .55, z: -.82, lx: 0, ly: 0, lz: 0, fov: 36 }],
     ]);
     const p = DRONE.localToWorld(v3(k.x, k.y, k.z)), l = DRONE.localToWorld(v3(k.lx, k.ly, k.lz));
     return { p, l, fov: k.fov, ap: .035, ty: 980 };
@@ -152,6 +170,7 @@ const SHOTS = [
     return { p: v3(b.x - .55, b.y - .15, b.z + 2.4), l: v3(b.x, b.y + .35, b.z - 1), fov: 40, ap: .002, ty: 960 };
   }],
 ];
+const SH = { GUST: 9, BRAIN: 10, HERO: 11, END: 12 };
 function shotAt(t) { for (let i = SHOTS.length - 1; i >= 0; i--) if (t >= SHOTS[i][0]) return i; return 0; }
 
 // ---- HTML labels pinned to 3D points (positions written each frame)
@@ -174,9 +193,9 @@ function frame(t) {
   const c = fn(t, clamp((t - s0) / (s1 - s0)), D);
   // polish: a short settle after each cut (the camera eases in), and a soft handheld drift
   const dist = c.p.distanceTo(c.l);
-  if (si > 0 && si < 10) { const k = 1 - ss(t, s0, s0 + .55); c.p.sub(c.l).multiplyScalar(1 + .07 * k).add(c.l); }
+  if (si > 0 && si < SH.END) { const k = 1 - ss(t, s0, s0 + .55); c.p.sub(c.l).multiplyScalar(1 + .07 * k).add(c.l); }
   const hx = .6 * Math.sin(t * .73 + 1.1) + .4 * Math.sin(t * 1.37 + .3), hy = .6 * Math.sin(t * .61 + 2.2) + .4 * Math.sin(t * 1.13), hz = Math.sin(t * .53 + .7);
-  const amp = (si === 8 ? .0012 : .004) * dist;
+  const amp = (si === SH.BRAIN ? .0012 : .004) * dist;
   c.p.x += hx * amp; c.p.y += hy * amp; c.p.z += hz * amp * .6; c.l.x += hx * amp * .3; c.l.y += hy * amp * .3;
   camera.fov = c.fov; camera.position.copy(c.p); camera.up.set(0, 1, 0); camera.lookAt(c.l);
   camera.setViewOffset(W, H, 0, 960 - (c.ty ?? 960), W, H);
@@ -186,9 +205,9 @@ function frame(t) {
   // lights follow the drone
   key.position.copy(D).add(V.set(-1.6, 3.2, 1.2)); key.target.position.copy(D);
   // the hero gets a slow light sweep across the metal
-  const rimA = si === 9 ? lerp(-.55, .75, ss(t, T.s12, T.s13)) : 0;
+  const rimA = si === SH.HERO ? lerp(-.55, .75, ss(t, T.s12, T.s13)) : 0;
   rim.position.copy(D).add(V.set(2.2, 1.0, -2.6).applyAxisAngle(V2.set(0, 1, 0), rimA)); rim.target.position.copy(D);
-  rim.intensity = si === 9 ? 2.3 : 1.6;
+  rim.intensity = si === SH.HERO ? 2.3 : 1.6;
   fill.position.copy(D).add(V.set(2, -.6, 2)); fill.target.position.copy(D);
 
   // props
@@ -206,7 +225,14 @@ function frame(t) {
   }
 
   // wind (hook) and the world
-  placeWind(simT(t), (1 - ss(t, T.s1 - .3, T.s1)) * .9 + (t > T.s8 && t < T.s9 ? .7 * ss(t, T.push2, T.push2 + .6) : 0), D);
+  const gustW = t > T.s10 && t < T.s11 ? ss(t, T.gust - .55, T.gust - .1) * (1 - ss(t, T.gust + 1.4, T.s11)) : 0;
+  placeWind(simT(t), (1 - ss(t, T.s1 - .3, T.s1)) * .9 + (t > T.s8 && t < T.s9 ? .7 * ss(t, T.push2, T.push2 + .6) : 0) + 1.5 * gustW, D);
+
+  // v2 story: the bridge, the hold point and the drift line (hook and gust shots), and the drift readout
+  BRIDGE.visible = si <= 1 || si === SH.GUST;
+  const holdA = si === 0 ? ss(t, .5, 1.2) * .85 : si === 1 ? .55 * (1 - ss(t, T.s1 - .5, T.s1)) : si === SH.GUST ? .9 * ss(t, T.s10, T.s10 + .4) : 0;
+  placeHold(HOV, D, holdA, si === SH.GUST ? .95 : 0);
+  { const de = document.getElementById("v_drift"); if (de) { const v = Math.round(Math.hypot(D.x - HOV.x, D.z - HOV.z) * 100) + " CM"; if (de.textContent !== v) de.textContent = v; de.classList.toggle("on", t > T.gust + .2); } }
 
   // ghosts on "no wings / no rudder / no flaps"
   const flick = (a, b) => { const on = ss(t, a, a + .22) * (1 - ss(t, b - .2, b)); return on * (.75 + .25 * Math.sin(t * 60)); };
@@ -262,17 +288,17 @@ function frame(t) {
   setLines(HEADING, tn * .9);
 
   // brain: chip frames, the gyro gizmo, pulses to the motors
-  const br = t > T.s10 && t < T.s13 + .4;
+  const br = t > T.s11 - .05 && t < T.s13 + .4;
   IMU_FR.userData.m.opacity = br ? ss(t, T.gyro - .3, T.gyro + .2) * (1 - ss(t, T.s13 - .2, T.s13 + .3)) : 0;
   MCU_FR.userData.m.opacity = br ? ss(t, T.ctrl - .2, T.ctrl + .3) * (1 - ss(t, T.gyro, T.gyro + .5)) * .9 : 0;
   setLines(GYRO, br ? ss(t, T.gyro, T.gyro + .4) * (1 - ss(t, T.corrects + .6, T.corrects + 1.2)) : 0);
   GYRO.rotation.set(-P.pitch * 2, 0, -P.roll * 2);
-  placeBeads(t, br ? ss(t, T.thousands - .4, T.thousands + .2) * (1 - ss(t, T.s13, T.s13 + .5)) : 0, lerp(.7, 1.6, ss(t, T.thousands, T.corrects)));
+  placeBeads(t, br ? ss(t, T.corrects - .3, T.corrects + .3) * (1 - ss(t, T.s13, T.s13 + .5)) : 0, lerp(.8, 1.7, ss(t, T.corrects, T.thousands + .4)));
   glowL.position.copy(DRONE.localToWorld(v3(0, FC_Y + .02, 0))); glowL.intensity = br ? .02 * ss(t, T.ctrl - .2, T.ctrl + .3) * (1 - ss(t, T.s12, T.s13)) : 0;
 
   // world fades for the end card
   TERR.children[0].material.opacity = .26 * (t > T.s13 ? 1 + .3 * ss(t, T.s13, T.s13 + 1) : 1);
-  renderer.toneMappingExposure = si === 8 ? .7 : 1;
+  renderer.toneMappingExposure = si === SH.BRAIN ? .7 : 1;
   grade.uniforms.uTime.value = t;
   grade.uniforms.uVig.value = .32 + .14 * slowK(t);                        // slow motion reads tighter
   placeMotes(simT(t), 1 - ss(t, T.s13, T.s13 + 1));

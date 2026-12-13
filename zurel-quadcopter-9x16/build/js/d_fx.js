@@ -191,3 +191,37 @@ function placeMotes(st, amt) {
   }
   MOTES.instanceMatrix.needsUpdate = true;
 }
+
+// ---- the hold point (v2 story): a blue position-hold marker where the spec says the drone must stay, a dashed drop line
+// to a ground cross, and a white drift line from the marker to the drone when a gust pushes it off
+function tubes(segs, r, m) {
+  const gs = segs.map(([a, b]) => {
+    const len = a.distanceTo(b), g = new THREE.CylinderGeometry(r, r, len, 6, 1, true); g.translate(0, len / 2, 0);
+    g.applyMatrix4(new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(v3(0, 1, 0), b.clone().sub(a).normalize()), v3(1, 1, 1)));
+    return g;
+  });
+  return noAO(new THREE.Mesh(mergeGeometries(gs), m));
+}
+const HOLD = new THREE.Group(); scene.add(HOLD);
+const holdM = fxMat(BLUE, 1.05), holdM2 = fxMat(BLUE, .8);
+{
+  const R = .36, segs = [], arc = (a0, a1, n = 10) => { for (let k = 0; k < n; k++) { const u0 = a0 + (a1 - a0) * k / n, u1 = a0 + (a1 - a0) * (k + 1) / n; segs.push([v3(Math.cos(u0) * R, 0, Math.sin(u0) * R), v3(Math.cos(u1) * R, 0, Math.sin(u1) * R)]); } };
+  for (let q = 0; q < 4; q++) { const c = q * Math.PI / 2 + Math.PI / 4; arc(c - .5, c + .5); }          // four corner brackets of a ring
+  for (let q = 0; q < 4; q++) { const a = q * Math.PI / 2; segs.push([v3(Math.cos(a) * (R + .03), 0, Math.sin(a) * (R + .03)), v3(Math.cos(a) * (R - .06), 0, Math.sin(a) * (R - .06))]); }
+  segs.push([v3(-.035, 0, 0), v3(.035, 0, 0)], [v3(0, 0, -.035), v3(0, 0, .035)]);
+  HOLD.add(tubes(segs, .0024, holdM));
+  const drop = []; for (let y = -.06; y > -1.42; y -= .09) drop.push([v3(0, y, 0), v3(0, Math.max(-1.44, y - .045), 0)]);
+  drop.push([v3(-.14, -1.44, 0), v3(.14, -1.44, 0)], [v3(0, -1.44, -.14), v3(0, -1.44, .14)]);
+  HOLD.add(tubes(drop, .0018, holdM2));
+}
+const DRIFT = noAO(new THREE.Mesh(new THREE.CylinderGeometry(.0026, .0026, 1, 6, 1, true).translate(0, .5, 0), fxMat(OFF, .95)));
+scene.add(DRIFT);
+const DRIFT_DOT = noAO(new THREE.Mesh(new THREE.SphereGeometry(.011, 16, 10), DRIFT.material)); scene.add(DRIFT_DOT);
+function placeHold(p, d, a, da) {          // p: hold point, d: drone centre, a: marker alpha, da: drift line alpha
+  HOLD.visible = a > .01; HOLD.position.copy(p); holdM.opacity = a; holdM2.opacity = a * .7;
+  const len = p.distanceTo(d);
+  DRIFT.visible = DRIFT_DOT.visible = da > .01 && len > .01;
+  if (!DRIFT.visible) return;
+  DRIFT.material.opacity = da; DRIFT.position.copy(p); DRIFT.scale.set(1, len, 1);
+  DRIFT.quaternion.setFromUnitVectors(V.set(0, 1, 0), V2.copy(d).sub(p).normalize()); DRIFT_DOT.position.copy(d);
+}

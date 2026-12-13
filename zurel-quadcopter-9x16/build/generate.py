@@ -62,18 +62,29 @@ def katex():
 def chapters(K):
     h = []
     T = {
-        "s2": Ls("push") - .25, "s4": Ls("hover") - .35, "s5": Ls("twist") - .3, "s7": Ls("tilt") - .3,
-        "s9": Ls("turn") - .3, "s10": Ls("brain") - .3, "s12": Ls("four") - .3, "s13": Ls("zurel") - .35,
+        "s2": Ls("req1") - .25, "s5": Ls("req2") - .3, "s7": Ls("req3") - .3, "s10": Ls("req4") - .3,
+        "s11": wd("gyro", "every") - .15, "s12": Ls("four") - .3, "s13": Ls("zurel") - .35,
     }
-    # the hook title, on screen from frame 0
-    h.append('<div class="hookt" id="hookt"><small>ZUREL // FLIGHT SYSTEMS 101</small><b>HOW A QUADCOPTER</b><b><em>ACTUALLY</em> FLIES</b></div>')
-    add(f'tl.to("#hookt",{{opacity:0,y:-24,duration:.35,ease:"power2.in"}},{Ls("nowings") - .45:.3f});')
+    # brand lock (client brief 2026-12-13): small labels top-left and top-right, on from frame 0 until the end card
+    h.append('<div id="brand"><span><em>ZUREL</em> / HOW IT WORKS</span><span>QUADCOPTER</span></div>')
+    add(f'tl.to("#brand",{{opacity:0,duration:.35}},{T["s13"] + .2:.3f});')
+    # the hook is a spec: one requirement, typed in on the voice, then collapsed to the single line it is
+    h.append('<div id="spec"><div class="sh"><span>SPEC // REQ-001</span><span>STATUS: OPEN</span></div>'
+             '<div class="sl" id="sl1">HOLD POSITION</div><div class="sl" id="sl2">NEXT TO A <em>BRIDGE.</em></div>'
+             '<div class="sl" id="sl3">IN A <em>GUST.</em></div><div class="sl" id="sl4">WITH <em>NO PILOT INPUT.</em></div></div>'
+             '<div id="specl"><b>REQ-001</b> HOLD POSITION IN WIND. NO PILOT INPUT.</div>')
+    HIDE.extend(["#sl2", "#sl3", "#sl4", "#specl"])
+    for sid, w in (("sl2", wd("hook", "next")), ("sl3", wd("hook", "in")), ("sl4", wd("hook", "with"))):
+        add(f'tl.fromTo("#{sid}",{{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"}},{{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"}},{w - .06:.3f});')
+        EV.append([round(w - .06, 3), "specline"])
+    add(f'tl.to("#spec",{{opacity:0,y:-20,duration:.35,ease:"power2.in"}},{Ls("spec") - .3:.3f});')
+    add(f'tl.fromTo("#specl",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{wd("spec", "one") - .05:.3f});')
+    add(f'tl.to("#specl",{{opacity:0,duration:.25}},{Ls("nowings") - .45:.3f});')
     chs = [
-        ("c1", "I.", "LIFT", "PUSH AIR <em>DOWN</em>", "", "lift", T["s2"], T["s5"]),
-        ("c2", "II.", "BALANCE", "CANCEL THE <em>TWIST</em>", "", "twist", T["s5"], T["s7"]),
-        ("c3", "III.", "MOVE", "TILT TO <em>MOVE</em>", "", None, T["s7"], T["s9"]),
-        ("c4", "IV.", "TURN", "YAW IN <em>PLACE</em>", "", None, T["s9"], T["s10"]),
-        ("c5", "V.", "THE BRAIN", "FLIGHT <em>CONTROLLER</em>", "", None, T["s10"], T["s12"]),
+        ("c1", "REQ 01", "LIFT", "STAY <em>UP</em>", "", "lift", T["s2"], T["s5"]),
+        ("c2", "REQ 02", "BALANCE", "DON'T <em>SPIN</em>", "", "twist", T["s5"], T["s7"]),
+        ("c3", "REQ 03", "CONTROL", "MOVE ON <em>COMMAND</em>", "", None, T["s7"], T["s10"]),
+        ("c4", "REQ 04", "STABILITY", "REJECT THE <em>GUST</em>", "", None, T["s10"], T["s12"]),
     ]
     for i, (cid, num, name, title, sub, fk, a, z) in enumerate(chs):
         same = i > 0 and chs[i - 1][1] == num
@@ -104,8 +115,9 @@ def panels(T):
     h = []
     th = wd("double", "double")
     P = [
-        ("p1", th - .3, T["s4"], [("THRUST", '<b id="v_thr">x1.0</b>')]),
+        ("p1", th - .3, T["s5"], [("THRUST", '<b id="v_thr">x1.0</b>')]),
         ("p3", wd("cancel", "clockwise") - .2, T["s7"], [("NET TWIST", '<b id="v_net">TWISTING</b>')]),
+        ("p7", T["s10"] + .35, T["s11"], [("HOLD ERROR", '<b id="v_drift">0 CM</b><small class="note">ILLUSTRATIVE</small>')]),
         ("p6", wd("gyro", "thousands") - .5, T["s12"], [("UPDATES / SEC", '<b id="v_ups">0</b>')]),
     ]
     for pid, a, z, rows in P:
@@ -117,16 +129,16 @@ def panels(T):
     return "".join(h)
 
 
-KEY = {"wings", "rudder", "flaps", "four", "propellers", "down", "double", "times", "thrust", "weight", "hovers",
-       "twists", "clockwise", "counter-", "cancel", "tilts", "back", "dips", "ahead", "turn", "pair", "slows", "rotates",
-       "brain", "flight", "controller", "gyroscope", "wobble", "thousands", "corrects", "one", "steer", "speeds"}
-NOT_KEY = {("four", "push"), ("thrust", "back")}
+KEY = {"wings", "rudder", "flaps", "four", "propellers", "down", "double", "times", "thrust", "spec", "requirement",
+       "spin", "clockwise", "counter-", "cancel", "move", "tilts", "dips", "ahead", "diagonal", "turns", "gust",
+       "gyroscope", "wobble", "thousands", "corrects", "one", "brain", "physics", "up", "met"}
+NOT_KEY = {("thrust", "back"), ("one", "turn"), ("up", "back"), ("up", "turn"), ("four", "gyro"), ("one", "spec"), ("up", "req1")}
 
 
 def captions():
     html, allch = [], []
     for k, (a, z) in LN.items():
-        if k == "zurel":
+        if k in ("zurel", "hook"):
             continue
         ws = [w for w in WORDS if w["line"] == k]
         chunks, cur = [], []
@@ -173,7 +185,7 @@ def endcard(T):
     a = T["s13"] + .5
     h = ('<div id="endc"><img class="logo" src="assets/img/zurel-logo.svg" alt="ZUREL"/>'
          '<div class="tag">ENGINEERED FOR THE <em>MISSION.</em></div><div class="rule"></div>'
-         '<div class="url">ZURELCONTRACTING.COM</div><div class="fol">FOLLOW FOR MORE FLIGHT SYSTEMS BREAKDOWNS</div></div>')
+         '<div class="url">ZURELCONTRACTING.COM</div><div class="fol">FOLLOW FOR MORE SYSTEMS BREAKDOWNS</div></div>')
     HIDE.extend(["#endc .logo", "#endc .tag", "#endc .rule", "#endc .url", "#endc .fol"])
     tz = wd("zurel", "zurel")
     add(f'tl.fromTo("#endc .logo",{{opacity:0,scale:.92,filter:"blur(10px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:.6,ease:"power3.out"}},{tz - .1:.3f});')
@@ -182,7 +194,26 @@ def endcard(T):
     add(f'tl.fromTo("#endc .url",{{opacity:0}},{{opacity:1,duration:.4}},{Le("zurel") + .1:.3f});')
     add(f'tl.fromTo("#endc .fol",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.4,ease:"power3.out"}},{Le("zurel") + .3:.3f});')
     EV.extend([[round(tz - .1, 3), "logo"], [round(wd("zurel", "engineered"), 3), "tag"]])
-    # the breadcrumb leaves with the end card
+    return h
+
+
+def checklist(T):
+    """Over the hero: the four requirements tick off as the voice says "every requirement, traced back to physics"."""
+    rows = [("REQ 01", "STAY UP"), ("REQ 02", "DON'T SPIN"), ("REQ 03", "MOVE ON COMMAND"), ("REQ 04", "REJECT THE GUST")]
+    h = '<div id="trace"><div class="th"><span>REQ-001</span><span>TRACEABILITY</span></div>'
+    for i, (n, t) in enumerate(rows):
+        h += f'<div class="tr" id="tr{i}"><i>{n}</i><span>{t}</span><u><s></s></u></div>'
+    h += '<div class="tf" id="tf">TRACED TO <em>PHYSICS</em></div></div>'
+    HIDE.extend(["#trace", "#tf"] + [f"#tr{i}" for i in range(4)] + [f"#tr{i} s" for i in range(4)])
+    a, r = wd("trace", "every") - .12, wd("trace", "requirement")
+    add(f'tl.fromTo("#trace",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{a:.3f});')
+    for i in range(4):
+        add(f'tl.fromTo("#tr{i}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.25,ease:"power3.out"}},{a + .08 + i * .09:.3f});')
+        add(f'tl.fromTo("#tr{i} s",{{opacity:0,scale:1.8}},{{opacity:1,scale:1,duration:.22,ease:"back.out(2)"}},{r + i * .2:.3f});')
+        add(f'tl.set("#tr{i}",{{attr:{{class:"tr on"}}}},{r + i * .2:.3f});')
+        EV.append([round(r + i * .2, 3), "tick"])
+    add(f'tl.fromTo("#tf",{{opacity:0,y:12}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{wd("trace", "physics") - .1:.3f});')
+    add(f'tl.to("#trace",{{opacity:0,y:-16,duration:.3,ease:"power2.in"}},{T["s13"] - .15:.3f});')
     return h
 
 
@@ -203,6 +234,25 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 #gl { width: 1080px; height: 1920px; display: block; }
 #crumb { position: absolute; left: 70px; right: 70px; top: 262px; display: flex; justify-content: space-between; font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #8A9096; }
 #crumb b { color: #F5F7FA; font-weight: 500; } #crumb em { font-style: normal; color: #73B7FF; }
+#brand { position: absolute; left: 70px; right: 70px; top: 258px; display: flex; justify-content: space-between; font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #9AA1A8; }
+#brand em { font-style: normal; color: #73B7FF; }
+#spec { position: absolute; left: 70px; right: 70px; top: 322px; padding: 22px 30px 26px; background: rgba(6,7,8,.6); border-left: 4px solid #73B7FF; }
+#spec .sh { display: flex; justify-content: space-between; font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #73B7FF; margin-bottom: 18px; }
+#spec .sl { font: 700 92px/.98 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; }
+#spec .sl em { font-style: normal; color: #73B7FF; }
+#specl { position: absolute; left: 70px; right: 70px; top: 322px; padding: 18px 24px 19px; background: rgba(115,183,255,.14); border-left: 4px solid #73B7FF; font: 500 27px/1.2 "IBM Plex Mono"; letter-spacing: 1px; color: #F5F7FA; white-space: nowrap; }
+#specl b { font-weight: 500; color: #73B7FF; margin-right: 14px; }
+#trace { position: absolute; left: 70px; right: 70px; top: 322px; padding: 22px 30px 24px; background: rgba(6,7,8,.62); border: 1px solid rgba(245,247,250,.14); border-left: 4px solid #73B7FF; }
+#trace .th { display: flex; justify-content: space-between; font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #73B7FF; margin-bottom: 14px; }
+#trace .tr { display: flex; align-items: center; gap: 26px; padding: 13px 0; border-top: 1px solid rgba(245,247,250,.1); }
+#trace .tr i { font: 500 25px/1 "IBM Plex Mono"; font-style: normal; letter-spacing: 3px; color: #8A9096; width: 130px; }
+#trace .tr span { flex: 1; font: 700 54px/1 "Barlow Condensed"; letter-spacing: 1px; color: #C9CED3; }
+#trace .tr.on span { color: #F5F7FA; } #trace .tr.on i { color: #73B7FF; }
+#trace .tr u { position: relative; width: 46px; height: 46px; border: 2px solid rgba(115,183,255,.55); border-radius: 4px; }
+#trace .tr u s { position: absolute; left: 14px; top: 5px; width: 13px; height: 25px; border: solid #73B7FF; border-width: 0 5px 5px 0; transform: rotate(45deg); }
+#trace .tf { margin-top: 16px; font: 700 40px/1 "Barlow Condensed"; letter-spacing: 3px; color: #F5F7FA; }
+#trace .tf em { font-style: normal; color: #73B7FF; }
+.hud .note { margin: 10px 0 0; font: 500 16px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #6A7076; text-align: center; }
 .hookt { position: absolute; left: 70px; right: 70px; top: 330px; display: flex; flex-direction: column; }
 .hookt small { font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #73B7FF; margin-bottom: 22px; }
 .hookt b { font: 700 128px/.92 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
@@ -277,11 +327,11 @@ def build_js():
 def times():
     g = lambda k, w: wd(k, w)  # noqa: E731
     return {
-        "s5": Ls("twist") - .3, "s8": Ls("back") - .25,
-        "double": g("double", "double"), "thrust": g("double", "thrust"), "hovers": g("hover", "hovers") - .1,
-        "cw": g("cancel", "clockwise"), "ccw": g("cancel", "counter"), "cancel": g("cancel", "cancel"),
+        "s5": Ls("req2") - .3, "s8": Ls("back") - .25,
+        "double": g("double", "double"), "thrust": g("double", "thrust"), "hovers": Ls("req2") - .3,
+        "cw": g("cancel", "clockwise"), "ccw": g("cancel", "counter"), "cancel": g("twist", "cancel"),
         "tilts": g("tilt", "tilts") - .05, "dips": g("back", "dips") - .08, "push2": g("back", "pushes"),
-        "speeds": g("turn", "speeds"), "slows": g("turn", "slows"), "rotates": g("turn", "rotates"),
+        "speeds": g("turn", "speed"), "slows": g("turn", "diagonal"), "rotates": g("turn", "turns"),
         "thousands": g("gyro", "thousands"),
     }
 
@@ -294,6 +344,7 @@ def main():
     caps = captions()
     lab = labels()
     end = endcard(T)
+    trace = checklist(T)
     crumb = ""
     add("gsap.set(" + json.dumps(list(dict.fromkeys(HIDE))) + ",{opacity:0});")
     A.insert(0, A.pop())
@@ -314,7 +365,7 @@ def main():
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-fps="30" data-width="1080" data-height="1920">
       <canvas id="gl" class="clip" data-hold data-start="0" data-duration="{DUR}" data-track-index="0"></canvas>
       <div id="pins" class="clip" data-start="0" data-duration="{DUR}" data-track-index="2" data-layout-allow-overflow>{lab}</div>
-      <div id="ui" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3" data-layout-allow-overflow>{crumb}{chap_html}{hud}{end}</div>
+      <div id="ui" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3" data-layout-allow-overflow>{crumb}{chap_html}{hud}{trace}{end}</div>
       <div id="caps" class="clip" data-start="0" data-duration="{DUR}" data-track-index="4">{caps}</div>
       <audio id="mix" src="assets/audio/{mix}" data-start="0" data-duration="{DUR}" data-track-index="10" data-volume="1"></audio>
     </div>

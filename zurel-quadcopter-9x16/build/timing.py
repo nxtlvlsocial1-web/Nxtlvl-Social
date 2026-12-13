@@ -2,7 +2,7 @@
 
 python3 build/timing.py   (from the project root)
 
-build/whisper_words.json holds faster-whisper word timestamps of voice/vo_elevenlabs.mp3. The approved script words
+build/whisper_words.json holds faster-whisper word timestamps of voice/vo_v2_fit.mp3 (the client's v2 voiceover, 3% faster to fit under 60 s). The approved script words
 (SCRIPT below, the text the client voiced) are matched onto them in order, so captions show the script's exact
 spelling and punctuation at the voice's timing. Writes build/cues.json: words [{w, s, e, line}], lines {id: [s, e]},
 the voiceover duration and the film's end.
@@ -16,26 +16,31 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "build")
 SCRIPT = [
-    ("hook", "This drone is holding perfectly still in the wind."),
+    ("hook", "Hold position next to a bridge. In a gust. With no pilot input."),
+    ("spec", "That's one line in a spec. Here's how it's met."),
     ("nowings", "No wings. No rudder. No flaps. Just four propellers."),
-    ("push", "Each one pushes air down."),
-    ("double", "Double its speed, and you get four times the thrust."),
-    ("hover", "When all four together match the drone's weight... it hovers."),
-    ("twist", "But every spinning prop twists the body the other way."),
-    ("cancel", "So two spin clockwise, two counter-clockwise, and the twists cancel out."),
-    ("tilt", "To fly forward, it doesn't steer. It tilts."),
-    ("back", "The back motors speed up, the nose dips, and the thrust pushes it ahead."),
-    ("turn", "To turn, one pair speeds up, the other slows down, and it rotates in place."),
-    ("brain", "The brain is the flight controller."),
-    ("gyro", "Its gyroscope feels every wobble, up to thousands of times a second, and corrects all four motors before you'd ever notice."),
+    ("req1", "Requirement one: stay up."),
+    ("push", "The props push air down."),
+    ("double", "Double the speed, and you get four times the thrust."),
+    ("req2", "Two: don't spin."),
+    ("cancel", "Two props turn clockwise, two counter-clockwise."),
+    ("twist", "The twists cancel."),
+    ("req3", "Three: move."),
+    ("tilt", "It tilts."),
+    ("back", "The back motors speed up, the nose dips, and thrust pushes it ahead."),
+    ("turn", "Speed up one diagonal pair, and it turns in place."),
+    ("req4", "Four: the gust."),
+    ("gyro", "The gyroscope feels every wobble, and corrects all four motors, thousands of times a second."),
     ("four", "Four motors. One brain."),
+    ("trace", "Every requirement, traced back to physics."),
     ("zurel", "ZUREL. Engineered for the mission."),
 ]
-END_HOLD = 2.2      # the end card holds this long after the last word
+END_HOLD = 1.9      # the end card holds this long after the last word
 
 
 def norm(w):
-    return re.sub(r"[^a-z0-9]", "", w.lower())
+    w = re.sub(r"[^a-z0-9]", "", w.lower())
+    return {"zural": "zurel", "counterclockwise": "counter"}.get(w, w)     # whisper's spellings of the script words
 
 
 def main():
@@ -76,7 +81,7 @@ def main():
         s, e = lines.get(w["line"], [w["s"], w["e"]])
         lines[w["line"]] = [min(s, w["s"]), max(e, w["e"])]
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                os.path.join(ROOT, "voice", "vo_elevenlabs.mp3")], capture_output=True, text=True).stdout)
+                                os.path.join(ROOT, "voice", "vo_v2_fit.mp3")], capture_output=True, text=True).stdout)
     end = round(max(dur, words[-1]["e"]) + END_HOLD, 2)
     json.dump({"words": [{**w, "s": round(w["s"], 3), "e": round(w["e"], 3)} for w in words],
                "lines": {k: [round(v[0], 3), round(v[1], 3)] for k, v in lines.items()}, "vo": round(dur, 3), "end": end},
