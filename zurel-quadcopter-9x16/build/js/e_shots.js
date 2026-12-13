@@ -72,7 +72,7 @@ function droneAt(t) {
     if (u > 0) { const d = Math.exp(-u * (t > T.corrects - .2 ? 4.5 : 1.1)); p.roll += .16 * Math.sin(u * 9) * d; p.pitch += .08 * Math.sin(u * 7 + 1) * d; }
   }
   // end: it climbs away
-  if (t > T.s13) { const u = t - T.s13; p.y += .12 * u * u * .4; p.z -= .25 * u; p.pitch += -.05 * ss(t, T.s13, T.s13 + 1); }
+  if (t > T.s13) { const u = t - T.s13; p.y += .55 * u * u; p.z -= .45 * u; p.pitch += -.05 * ss(t, T.s13, T.s13 + 1); }
   return p;
 }
 

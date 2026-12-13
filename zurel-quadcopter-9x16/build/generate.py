@@ -159,7 +159,7 @@ def captions():
             spans.append(f'<span class="{"k" if key else ""}">{w}</span>{sep}')
         html.append(f'<div class="cap" id="{pid}">{"".join(spans).strip()}</div>')
         HIDE.append(f"#{pid}")
-        add(f'tl.fromTo("#{pid}",{{opacity:0,y:14,scale:.96}},{{opacity:1,y:0,scale:1,duration:.16,ease:"power3.out"}},{t0:.3f});')
+        add(f'tl.fromTo("#{pid}",{{opacity:0,y:14,scale:.96,xPercent:-50,x:0}},{{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"}},{t0:.3f});')
         add(f'tl.to("#{pid}",{{opacity:0,duration:.08}},{t1 - .08:.3f});')
     return "".join(html)
 
@@ -223,7 +223,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 .chap p { margin-top: 18px; font: 500 34px/1.25 "Barlow"; color: #B8B8B8; text-shadow: 0 2px 20px rgba(0,0,0,.8); }
 .chap .fx { margin-top: 20px; display: inline-block; padding: 12px 24px 14px; border: 1px solid rgba(115,183,255,.35); background: rgba(6,7,8,.55); border-radius: 6px; font-size: 44px; color: #DCEBFF; }
 .chap .fx .katex { font-size: 1em; }
-.cap { position: absolute; left: 60px; right: 60px; top: 1170px; text-align: center; font: 700 96px/1 "Barlow Condensed"; letter-spacing: 1.5px; color: #F5F7FA; text-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 40px rgba(0,0,0,.75); }
+.cap { position: absolute; left: 50%; top: 1160px; transform: translateX(-50%); max-width: 960px; white-space: nowrap; text-align: center; font: 700 90px/1 "Barlow Condensed"; letter-spacing: 1.5px; color: #F5F7FA; padding: 8px 24px 12px; background: rgba(6,7,8,.62); border-radius: 6px; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
 .cap .k { color: #73B7FF; }
 .hud { position: absolute; left: 70px; right: 70px; top: 1330px; display: flex; gap: 0; padding: 20px 8px; background: rgba(8,10,12,.62); border: 1px solid rgba(245,247,250,.14); }
 .hud i { position: absolute; width: 14px; height: 14px; border-color: #73B7FF; border-style: solid; border-width: 0; }
@@ -259,7 +259,7 @@ SEEK = r"""
           set("v_cw", String(cw), cw === 2); set("v_ccw", String(ccw), ccw === 2);
           set("v_net", t > T.cancel ? "0" : "TWISTING", t > T.cancel);
           const pitch = t < T.s8 ? 11.5 * sm(T.tilts - .15, T.tilts + .45, t) : 11.5 + 3.4 * sm(T.dips - .2, T.dips + .5, t);
-          set("v_pitch", "-" + pitch.toFixed(1) + "°", pitch > .5);
+          set("v_pitch", (pitch < .05 ? "" : "-") + pitch.toFixed(1) + "°", pitch > .5);
           set("v_rear", t > T.s8 + .2 ? "FASTER" : "HOLD", t > T.s8 + .2);
           set("v_mot", t > T.push2 ? "FORWARD" : t > T.tilts ? "TILT" : "HOVER", t > T.push2);
           const hd = 90 * sm(T.slows + .15, T.rotates + 1.1, t);
