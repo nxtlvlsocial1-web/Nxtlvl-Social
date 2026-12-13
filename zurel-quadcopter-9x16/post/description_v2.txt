@@ -1,0 +1,16 @@
+Follow ZUREL for more systems breakdowns.
+
+Hold position next to a bridge. In a gust. With no pilot input. That is one line in a spec. Here is how a quadcopter meets it, one requirement at a time.
+
+1. REQ 01, stay up: the props push air down. Thrust grows with the square of rotor speed, so double the speed and you get about four times the thrust.
+2. REQ 02, don't spin: every spinning prop twists the body the other way. Two turn clockwise, two counter-clockwise, and the twists cancel.
+3. REQ 03, move on command: it does not steer, it tilts. The back motors speed up, the nose dips and thrust pushes it ahead. Speed up one diagonal pair and it turns in place.
+4. REQ 04, reject the gust: the gyroscope feels every wobble and corrects all four motors, thousands of times a second.
+
+Four motors. One brain. Every requirement traced back to physics.
+
+Educational explainer. Numbers on screen are illustrative.
+
+#quadcopter #systemsengineering #uas #droneengineering #federalcontracting
+
+how does a quadcopter fly, how drones hold position in wind, requirements traceability explained, drone flight controller, quadcopter physics, uas engineering basics
