@@ -62,5 +62,45 @@
   "licence": "Public domain",
   "artist": "Raja Ravi Varma",
   "date": "1891date QS:P571,+1891-00"
+ },
+ "bhishma_mishra.jpg": {
+  "title": "File:Bhisma on arrows bed.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bhisma_on_arrows_bed.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/2/23/Bhisma_on_arrows_bed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "licence": "CC0",
+  "artist": "Mahavir Prasad Mishra",
+  "date": "Unknown date"
+ },
+ "vishvarupa.jpg": {
+  "title": "File:Vishnu Vishvarupa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vishnu_Vishvarupa.jpg",
+  "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Vishnu_Vishvarupa.jpg/3840px-Vishnu_Vishvarupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "artist": "Unknown authorUnknown author",
+  "date": "approx. 1800\u20131820"
+ },
+ "bhishma_print.jpg": {
+  "title": "File:Bhisma is lying on a bed of arrows with Arjuna standing above him with bow drawn and pointed..jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bhisma_is_lying_on_a_bed_of_arrows_with_Arjuna_standing_above_him_with_bow_drawn_and_pointed..jpg",
+  "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Bhisma_is_lying_on_a_bed_of_arrows_with_Arjuna_standing_above_him_with_bow_drawn_and_pointed..jpg/3840px-Bhisma_is_lying_on_a_bed_of_arrows_with_Arjuna_standing_above_him_with_bow_drawn_and_pointed..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "artist": "Unknown artistUnknown artist",
+  "date": "circa 1895date QS:P571,+1"
+ },
+ "dice_game.jpg": {
+  "title": "File:Draupadi s presented to a pachisi game.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Draupadi_s_presented_to_a_pachisi_game.jpg",
+  "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Draupadi_s_presented_to_a_pachisi_game.jpg/3840px-Draupadi_s_presented_to_a_pachisi_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "Public domain",
+  "artist": "Printed by Chore Bagan Art Studio",
+  "date": "circa 1895date QS:P,+1895"
+ },
+ "draupadi_mishra.jpg": {
+  "title": "File:Draupadi & dushashan scene.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Draupadi_%26_dushashan_scene.jpg",
+  "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Draupadi_%26_dushashan_scene.jpg/3840px-Draupadi_%26_dushashan_scene.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "licence": "CC0",
+  "artist": "Mahavir Prasad Mishra",
+  "date": "Unknown date"
  }
 }

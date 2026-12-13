@@ -87,12 +87,12 @@ SPLIT_END = 29                        # the split runs to "First," (the first en
 # enemies are real B-roll again: her face with the name card on the line that names each enemy, full-screen B-roll on
 # the lines that explain it. (The 3D animated scenes of v3 are retired: "the animations are not connecting".)
 # (start word, image in assets/img, width at 1100 px tall, move): Ken Burns on each painting in the top of the split
-# v5 (owner, 2026-12-13: "much more aesthetic"): Raja Ravi Varma's oil paintings of the Mahabharata (public domain),
-# slow camera moves and cross-dissolves. (start word, image, w, h of the file, move, transform origin)
-TOP_IMGS = [(0, "h_draupadi", 1382, 1100, "push", "28% 62%"),     # These six enemies (Kichaka and Draupadi, Virata's court)
-            (6, "h_keechaka", 1120, 1134, "push", "50% 30%"),     # are destroying people's life ... (Keechaka and Sairandhri)
-            (14, "h_krishna", 1120, 1494, "pan", "50% 50%"),      # In Vidur Niti, Vidur reveals (Krishna as envoy, the Kuru court)
-            (19, "h_sairandhri", 1120, 1336, "drift", "50% 25%")] # six doshas ... (the ring of six turns over Sairandhri)
+# v6 (owner, 2026-12-13: "the top popular Mahabharat arts"): the best-known scenes in free-to-use paintings, slow camera
+# moves and cross-dissolves; credits in plan/pd_credits.json. (start word, image, w, h of the file, move, transform origin)
+TOP_IMGS = [(0, "h_bhishma", 1382, 1100, "push", "40% 55%"),     # These six enemies from the Mahabharata (Bhishma on the bed of arrows)
+            (6, "h_vastra", 1382, 1100, "push", "55% 35%"),      # are destroying people's life ... (Draupadi's endless sari)
+            (14, "h_dice", 1452, 1100, "drift", "50% 40%"),      # In Vidur Niti, Vidur reveals (the dice game in the Kuru court)
+            (19, "h_krishna", 1120, 1494, "pan", "50% 50%")]     # six doshas ... (the ring of six turns over Krishna as envoy)
 FULL_REFS = [(34, 39, "b_nidra_a", 0.0),       # It destroys your life by
              (39, 45, "b_nidra_b", 0.0),       # stealing your time, discipline, and opportunities.
              (50, 59, "b_tandra_a", 0.0),      # You stay busy all day, but productivity is zero.
