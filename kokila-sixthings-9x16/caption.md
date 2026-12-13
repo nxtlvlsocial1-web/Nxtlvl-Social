@@ -1,7 +1,7 @@
 # Post description: Dr S Kokila, "These 6 things make you unsuccessful despite working hard" (Reels, 9:16)
 
 Starts with the CTA keyword line (house rule), as she says it: comment "Vidur Niti". No music in the file.
-Sound effects CC0, stock clips Pexels (no credit needed). No emojis.
+Sound effects CC0, stock clips Pexels (no credit needed). Hook art is CC BY 4.0 from Easy-Peasy.AI and must be credited (line below). No emojis.
 
 ```
 Comment "VIDUR NITI" and I'll send you an easy guide you can follow.
@@ -24,6 +24,8 @@ Ancient wisdom gives the cure, Vidyarthi Pancha Lakshanam: be curious like a cro
 So ask yourself: are you controlling these enemies, or are they controlling you?
 
 Dr S Kokila
+
+Art in the opening: Easy-Peasy.AI (easy-peasy.ai), CC BY 4.0
 
 #vidurniti #mahabharata #selfimprovement #discipline #success
 vidur niti, six enemies of success, mahabharata life lessons, how to stop procrastination, laziness and procrastination, why hard work is not enough, vidyarthi pancha lakshanam, ancient indian wisdom, self discipline tips, doctor advice

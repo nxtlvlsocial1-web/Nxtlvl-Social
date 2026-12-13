@@ -87,12 +87,12 @@ SPLIT_END = 29                        # the split runs to "First," (the first en
 # enemies are real B-roll again: her face with the name card on the line that names each enemy, full-screen B-roll on
 # the lines that explain it. (The 3D animated scenes of v3 are retired: "the animations are not connecting".)
 # (start word, image in assets/img, width at 1100 px tall, move): Ken Burns on each painting in the top of the split
-# v7 (owner, 2026-12-13: "still feel a bit dark use some good positive aesthetic arts"): bright, joyful miniatures and the
-# golden Gita chariot; lighter vignette and dim. Credits in plan/pd_credits.json. (start word, image, w, h, move, origin)
-TOP_IMGS = [(0, "h_gitak", 1404, 1170, "push", "50% 45%"),     # These six enemies from the Mahabharata (Krishna teaching Arjuna, Kashmir school)
-            (6, "h_battle", 1380, 1005, "drift", "50% 50%"),     # are destroying people's life ... (Krishna and Arjuna face Karna, Pahari c.1820)
-            (14, "h_viduraK", 1260, 1049, "push", "50% 28%"),    # In Vidur Niti, Vidur reveals (Vidura confers with Dhritarashtra, Purkhu 1820)
-            (19, "h_chariot", 1920, 2399, "pan", "50% 50%")]     # six doshas ... (the ring of six turns over the golden Gita chariot)
+# v8 (owner, 2026-12-13: client wants bright, cinematic digital Mahabharata art like their reference): AI illustrations
+# from the Easy-Peasy.AI public gallery, CC BY 4.0 (credit in the post); sources in plan/hook_credits.json.
+TOP_IMGS = [(0, "h_ep_chariot", 1080, 1080, "push", "45% 35%"),   # These six enemies from the Mahabharata (Krishna drives the golden chariot, sun rays)
+            (6, "h_ep_arjuna", 1080, 1080, "push", "42% 25%"),    # are destroying people's life ... (Arjuna draws the Gandiva, golden halo)
+            (14, "h_ep_counsel", 1080, 1080, "push", "45% 40%"),  # In Vidur Niti, Vidur reveals (wise counsel at golden sunset)
+            (19, "h_ep_sunrise", 1080, 1080, "pan", "50% 50%")]   # six doshas ... (the ring of six turns over the chariot at sunrise)
 FULL_REFS = [(34, 39, "b_nidra_a", 0.0),       # It destroys your life by
              (39, 45, "b_nidra_b", 0.0),       # stealing your time, discipline, and opportunities.
              (50, 59, "b_tandra_a", 0.0),      # You stay busy all day, but productivity is zero.
