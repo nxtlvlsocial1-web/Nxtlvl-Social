@@ -107,7 +107,7 @@ K = [(0, -13, .85), (1.0, -12, .8), (1.9, -6, 0), (T["s1"] - .2, -6, 0), (T["s1"
      (T["s12"] - .2, -18, .85), (T["s12"] + .55, -15, .8), (T["s13"] - .35, -15, .75), (T["s13"], -10, .2), (T["s13"] + 2.5, -30, .9), (DUR, -60, 1)]
 kt = np.array([k[0] for k in K]); lv = np.interp(t, kt, [k[1] for k in K]); lp = np.interp(t, kt, [k[2] for k in K])
 bed = (dry * (1 - lp) + wet * lp) * db(lv)
-bed *= db(18)   # the bed sits under the voice but stays audible in the pauses
+bed *= db(14)   # the bed sits under the voice but stays audible in the pauses
 
 # ---- wind on the hook
 place("gust1", -.55, -2, fade_out=.8)
@@ -124,7 +124,7 @@ for tt in (T["rudder"] - .05, T["flaps"] - .05, T["props"] - .1):
     place("whooshair", tt - .05, -15)
 
 # ---- slow-motion ramps: a spin-up as the hook snaps to real speed, a deep drop into each later slow-motion window
-place("spinup", .75, -12, start=.4, length=1.6, fade_in=.3, fade_out=.5)
+place("spinup", .75, -15, start=.4, length=1.6, fade_in=.3, fade_out=.5)
 place("whooshdeep", T["s8"] + .65, -16, fade_out=.6)
 place("whooshdeep", T["s12"] - .05 + .1, -18, fade_out=.6)
 
@@ -135,10 +135,10 @@ for tt in (T["wings"], T["rudder"], T["flaps"]):
     place("glitchhit", tt, -20, fade_out=.15)
 for i in range(4):
     place("beep2", T["props"] - .5 + i * .14, -22)
-place("spinup", T["double"] - .25, -2, start=.15, length=2.9, fade_out=.8)
+place("spinup", T["double"] - .25, -5, start=.15, length=2.9, fade_out=.8)
 place("beepup", T["thrust"] - .1, -18)
 place("confirm", T["hovers"], -10)
-place("motor", T["s5"] + .1, -20, start=2, length=T["cw"] - T["s5"], fade_in=.6, fade_out=.5)
+place("motor", T["s5"] + .1, -23, start=2, length=T["cw"] - T["s5"], fade_in=.6, fade_out=.5)
 place("beep", T["cw"], -18); place("beep", T["ccw"], -18)
 place("confirm", T["cancel"], -11)
 place("whooshdeep3", T["push2"] - 1.3, -20, fade_out=1)
