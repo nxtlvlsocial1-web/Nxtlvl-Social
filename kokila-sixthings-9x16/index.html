@@ -30,6 +30,26 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 #hold { opacity: 0; }
 #overs { position: absolute; inset: 0; perspective: 1400px; }
 .fullref { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.dkwrap { position: absolute; inset: 0; z-index: 7; opacity: 0; perspective: 1600px; }
+.dkglow { position: absolute; left: 540px; top: 380px; width: 1100px; height: 800px; margin: -400px 0 0 -550px; opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255,206,110,.6), rgba(255,170,60,.18) 45%, rgba(0,0,0,0) 68%); }
+.dkfan { position: absolute; inset: 0; }
+.dkc { position: absolute; width: 272px; height: 312px; perspective: 900px; }
+.dkin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.dkf, .dkb { position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; box-shadow: 0 18px 40px rgba(40,15,0,.5); }
+.dkf { background: linear-gradient(170deg, #fffaf0, #f4e2bd); border: 5px solid #d4a73a; padding: 18px 14px 16px;
+  box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 5px #e7c978, 0 18px 40px rgba(40,15,0,.5);
+  display: flex; flex-direction: column; align-items: center; text-align: center; }
+.dkn { font: italic 900 80px/1 "Mont"; color: #e3202b; }
+.dkd { display: block; width: 64px; height: 4px; margin: 10px 0 14px; border-radius: 2px; background: linear-gradient(90deg, #e7c978, #b8862b, #e7c978); }
+.dks { font: italic 900 44px/1.02 "Mont"; color: #1d1208; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.dke { font: 500 25px/1.15 "Inter"; color: #6b5432; }
+.dkr { position: absolute; inset: -5px; border-radius: 22px; border: 5px solid #e3202b; opacity: 0;
+  box-shadow: 0 0 26px rgba(227,32,43,.85), inset 0 0 18px rgba(227,32,43,.35); }
+.dkb { transform: rotateY(180deg); border: 5px solid #d4a73a;
+  background: radial-gradient(circle at 50% 50%, #f2c94c 0 16px, #8e1424 17px 24px, #f2c94c 25px 27px, rgba(0,0,0,0) 28px),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(242,201,76,.42) 0 7deg, rgba(0,0,0,0) 7deg 20deg),
+    radial-gradient(circle at 50% 50%, #9a1628, #4a0610 75%); }
 .ringwrap { position: absolute; left: 0; right: 0; top: 150px; height: 560px; perspective: 1600px; opacity: 0; z-index: 7; }
 #full ~ .ringwrap, .ringwrap.face { top: 200px; }
 .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
@@ -86,7 +106,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       <div id="full"><div id="fullin"><div id="punch"><video id="vfull" class="clip" src="assets/video/face_full.mp4" data-start="0" data-duration="77.296" data-track-index="1" muted playsinline></video><img id="hold" src="assets/img/last_full.png" alt=""></div></div>
         <div id="overs"><video id="fv5" class="fullref" src="assets/video/b_nidra_a.mp4" data-start="14.395" data-duration="1.485" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv6" class="fullref" src="assets/video/b_nidra_b.mp4" data-start="15.780" data-duration="2.745" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv7" class="fullref" src="assets/video/b_tandra_a.mp4" data-start="20.926" data-duration="3.211" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv8" class="fullref" src="assets/video/b_tandra_b.mp4" data-start="24.037" data-duration="2.494" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv9" class="fullref" src="assets/video/b_bhay_a.mp4" data-start="28.284" data-duration="4.216" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv10" class="fullref" src="assets/video/b_bhay_b.mp4" data-start="32.400" data-duration="1.711" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv11" class="fullref" src="assets/video/b_krodh_a.mp4" data-start="36.049" data-duration="1.451" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv12" class="fullref" src="assets/video/b_krodh_b.mp4" data-start="37.400" data-duration="2.501" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv13" class="fullref" src="assets/video/b_alasya_a.mp4" data-start="41.963" data-duration="1.657" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv14" class="fullref" src="assets/video/b_alasya_b.mp4" data-start="43.520" data-duration="2.758" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv15" class="fullref" src="assets/video/b_dirgha_a.mp4" data-start="49.537" data-duration="2.038" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv16" class="fullref" src="assets/video/b_dirgha_b.mp4" data-start="51.475" data-duration="2.217" data-media-start="0.000" data-track-index="6" muted playsinline></video><video id="fv17" class="fullref" src="assets/video/f_crow.mp4" data-start="60.099" data-duration="1.881" data-media-start="1.000" data-track-index="5" muted playsinline></video><video id="fv18" class="fullref" src="assets/video/f_crane.mp4" data-start="61.880" data-duration="1.584" data-media-start="1.000" data-track-index="6" muted playsinline></video><video id="fv19" class="fullref" src="assets/video/b_alert.mp4" data-start="63.364" data-duration="2.092" data-media-start="0.000" data-track-index="5" muted playsinline></video><video id="fv20" class="fullref" src="assets/video/b_eatless.mp4" data-start="66.340" data-duration="1.456" data-media-start="0.000" data-track-index="6" muted playsinline></video></div></div>
       <div id="split">
-        <div id="top"><img id="ti1" class="topi" src="assets/img/h_ep_chariot.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: -110px; transform-origin: 45% 35%"><img id="ti2" class="topi" src="assets/img/h_ep_arjuna.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: -110px; transform-origin: 42% 25%"><img id="ti3" class="topi" src="assets/img/h_ep_counsel.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: -110px; transform-origin: 45% 40%"><img id="ti4" class="topi" src="assets/img/h_ep_sunrise.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: 0px; transform-origin: 50% 50%"><div id="vig"></div><div class="ringwrap" id="ring1"><div class="ring"><div class="tile" style="transform: rotateY(0deg) translateZ(330px)"><div class="tn">01</div><div class="ts">Nidra</div><div class="te">Excessive sleep</div></div><div class="tile" style="transform: rotateY(60deg) translateZ(330px)"><div class="tn">02</div><div class="ts">Tandra</div><div class="te">Fake busyness</div></div><div class="tile" style="transform: rotateY(120deg) translateZ(330px)"><div class="tn">03</div><div class="ts">Bhay</div><div class="te">Fear</div></div><div class="tile" style="transform: rotateY(180deg) translateZ(330px)"><div class="tn">04</div><div class="ts">Krodh</div><div class="te">Anger</div></div><div class="tile" style="transform: rotateY(240deg) translateZ(330px)"><div class="tn">05</div><div class="ts">Alasya</div><div class="te">Laziness</div></div><div class="tile" style="transform: rotateY(300deg) translateZ(330px)"><div class="tn">06</div><div class="ts">Dirgha Sutrata</div><div class="te">Procrastination</div></div></div></div></div>
+        <div id="top"><img id="ti1" class="topi" src="assets/img/h_ep_chariot.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: -110px; transform-origin: 45% 35%"><img id="ti2" class="topi" src="assets/img/h_ep_arjuna.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: -110px; transform-origin: 42% 25%"><img id="ti3" class="topi" src="assets/img/h_ep_counsel.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: -110px; transform-origin: 45% 40%"><img id="ti4" class="topi" src="assets/img/h_ep_sunrise.jpg" alt="" style="width: 1080px; height: 1080px; left: 0px; top: 0px; transform-origin: 50% 50%"><div id="vig"></div><div class="dkwrap" id="fan1"><div class="dkglow"></div><div class="dkfan"><div class="dkc" id="fan1c0" style="left: 84px; top: 62px"><div class="dkin"><div class="dkf"><div class="dkn">01</div><i class="dkd"></i><div class="dks"><span>Nidra</span></div><div class="dke">Excessive sleep</div><i class="dkr"></i></div><div class="dkb"></div></div></div><div class="dkc" id="fan1c1" style="left: 404px; top: 62px"><div class="dkin"><div class="dkf"><div class="dkn">02</div><i class="dkd"></i><div class="dks"><span>Tandra</span></div><div class="dke">Fake busyness</div><i class="dkr"></i></div><div class="dkb"></div></div></div><div class="dkc" id="fan1c2" style="left: 724px; top: 62px"><div class="dkin"><div class="dkf"><div class="dkn">03</div><i class="dkd"></i><div class="dks"><span>Bhay</span></div><div class="dke">Fear</div><i class="dkr"></i></div><div class="dkb"></div></div></div><div class="dkc" id="fan1c3" style="left: 84px; top: 402px"><div class="dkin"><div class="dkf"><div class="dkn">04</div><i class="dkd"></i><div class="dks"><span>Krodh</span></div><div class="dke">Anger</div><i class="dkr"></i></div><div class="dkb"></div></div></div><div class="dkc" id="fan1c4" style="left: 404px; top: 402px"><div class="dkin"><div class="dkf"><div class="dkn">05</div><i class="dkd"></i><div class="dks"><span>Alasya</span></div><div class="dke">Laziness</div><i class="dkr"></i></div><div class="dkb"></div></div></div><div class="dkc" id="fan1c5" style="left: 724px; top: 402px"><div class="dkin"><div class="dkf"><div class="dkn">06</div><i class="dkd"></i><div class="dks"><span>Dirgha</span><span>Sutrata</span></div><div class="dke">Procrastination</div><i class="dkr"></i></div><div class="dkb"></div></div></div></div></div></div>
         <div id="bot"><video id="vsplit" class="clip" src="assets/video/face_split.mp4" data-start="0" data-duration="77.296" data-track-index="2" muted playsinline></video></div>
         <div id="seamline"></div><div id="hook"><div class="hb"><div class="hl">These <b>6</b> things make you</div><div class="hl"><b>unsuccessful</b> despite</div><div class="hl">working hard</div></div></div>
       </div>
@@ -96,15 +116,28 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      gsap.set(["#split", "#ti1", "#ti2", "#ti3", "#ti4", "#ring1", "#full", "#fv5", "#fv6", "#fv7", "#fv8", "#fv9", "#fv10", "#fv11", "#fv12", "#fv13", "#fv14", "#fv15", "#fv16", "#fv17", "#fv18", "#fv19", "#fv20", "#ec21", "#ec22", "#ec23", "#ec24", "#ec25", "#ec26", "#fw27", "#st28", "#tt29", "#ck30", "#ring2", "#kw", "#hold", "#cp31", "#cp32", "#cp33", "#cp34", "#cp35", "#cp36", "#cp37", "#cp38", "#cp39", "#cp40", "#cp41", "#cp42", "#cp43", "#cp44", "#cp45", "#cp46", "#cp47", "#cp48", "#cp49", "#cp50", "#cp51", "#cp52", "#cp53", "#cp54", "#cp55", "#cp56", "#cp57", "#cp58", "#cp59", "#cp60", "#cp61", "#cp62", "#cp63", "#cp64", "#cp65", "#cp66", "#cp67", "#cp68", "#cp69", "#cp70", "#cp71", "#cp72", "#cp73", "#cp74", "#cp75", "#cp76", "#cp77", "#cp78", "#cp79", "#cp80", "#cp81", "#cp82", "#cp83", "#cp84", "#cp85", "#cp86", "#cp87", "#cp88", "#cp89", "#cp90", "#cp91", "#cp92", "#cp93", "#cp94", "#cp95", "#cp96", "#cp97", "#cp98", "#cp99", "#cp100", "#cp101", "#cp102"], {opacity: 0});
+      gsap.set(["#split", "#ti1", "#ti2", "#ti3", "#ti4", "#fan1", "#full", "#fv5", "#fv6", "#fv7", "#fv8", "#fv9", "#fv10", "#fv11", "#fv12", "#fv13", "#fv14", "#fv15", "#fv16", "#fv17", "#fv18", "#fv19", "#fv20", "#ec21", "#ec22", "#ec23", "#ec24", "#ec25", "#ec26", "#fw27", "#st28", "#tt29", "#ck30", "#ring2", "#kw", "#hold", "#cp31", "#cp32", "#cp33", "#cp34", "#cp35", "#cp36", "#cp37", "#cp38", "#cp39", "#cp40", "#cp41", "#cp42", "#cp43", "#cp44", "#cp45", "#cp46", "#cp47", "#cp48", "#cp49", "#cp50", "#cp51", "#cp52", "#cp53", "#cp54", "#cp55", "#cp56", "#cp57", "#cp58", "#cp59", "#cp60", "#cp61", "#cp62", "#cp63", "#cp64", "#cp65", "#cp66", "#cp67", "#cp68", "#cp69", "#cp70", "#cp71", "#cp72", "#cp73", "#cp74", "#cp75", "#cp76", "#cp77", "#cp78", "#cp79", "#cp80", "#cp81", "#cp82", "#cp83", "#cp84", "#cp85", "#cp86", "#cp87", "#cp88", "#cp89", "#cp90", "#cp91", "#cp92", "#cp93", "#cp94", "#cp95", "#cp96", "#cp97", "#cp98", "#cp99", "#cp100", "#cp101", "#cp102"], {opacity: 0});
       gsap.set("#ti1", {scale: 1.0});
       gsap.set("#ti2", {opacity: 0});
       gsap.set("#ti3", {opacity: 0});
       gsap.set("#ti4", {opacity: 0});
       gsap.set(".topi", {filter: "saturate(1.08) brightness(1)"});
-      gsap.set("#ring1", {y: 120, scale: .6, opacity: 0});
-      gsap.set("#ring1 .ring", {rotationY: 40, rotationX: -14});
-      gsap.set("#ring1 .tile", {opacity: 0});
+      gsap.set("#fan1 .dkglow", {opacity: 0, scale: .6});
+      gsap.set("#fan1c0", {x: 320, y: 820, rotation: -35, scale: .6, opacity: 0});
+      gsap.set("#fan1c0 .dkin", {rotationY: 180});
+      gsap.set("#fan1c1", {x: 0, y: 820, rotation: -27.5, scale: .6, opacity: 0});
+      gsap.set("#fan1c1 .dkin", {rotationY: 180});
+      gsap.set("#fan1c2", {x: -320, y: 820, rotation: -33, scale: .6, opacity: 0});
+      gsap.set("#fan1c2 .dkin", {rotationY: 180});
+      gsap.set("#fan1c3", {x: 320, y: 820, rotation: -26.5, scale: .6, opacity: 0});
+      gsap.set("#fan1c3 .dkin", {rotationY: 180});
+      gsap.set("#fan1c4", {x: 0, y: 820, rotation: -32, scale: .6, opacity: 0});
+      gsap.set("#fan1c4 .dkin", {rotationY: 180});
+      gsap.set("#fan1c5", {x: -320, y: 820, rotation: -25, scale: .6, opacity: 0});
+      gsap.set("#fan1c5 .dkin", {rotationY: 180});
+      gsap.set("#fan1 .dkfan", {x: -12});
+      gsap.set("#fan1 .dkr", {opacity: 0});
+      gsap.set("#fan1", {y: 0, scale: 1});
       gsap.set("#hook .hb", {scale: 1.2, opacity: 0, rotation: -2});
       gsap.set("#hook .hl", {y: 18, opacity: 0});
       gsap.set("#fullin", {scale: 1.25, filter: "blur(14px)"});
@@ -266,12 +299,32 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
       tl.fromTo("#ti4", {opacity: 0}, {opacity: 1, duration: .5, ease: "sine.inOut", immediateRender: false}, 7.290);
       tl.fromTo("#ti4", {y: 0, scale: 1.0}, {y: -220, scale: 1.03, duration: 4.94, ease: "sine.inOut", immediateRender: false}, 7.290);
       tl.fromTo(".topi", {filter: "saturate(1.08) brightness(1)"}, {filter: "saturate(1.08) brightness(.88) blur(1.5px)", duration: .5, immediateRender: false}, 7.840);
-      tl.set("#ring1", {opacity: 1}, 7.540);
-      tl.set("#ring1", {opacity: 0}, 11.932);
-      tl.fromTo("#ring1", {y: 120, scale: .6, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: .7, ease: "expo.out", immediateRender: false}, 7.540);
-      tl.fromTo("#ring1 .ring", {rotationY: 40, rotationX: -14}, {rotationY: -320, rotationX: -8, duration: 4.39, ease: "power1.inOut", immediateRender: false}, 7.540);
-      tl.fromTo("#ring1 .tile", {opacity: 0}, {opacity: 1, duration: .25, stagger: .08, immediateRender: false}, 7.640);
-      tl.to("#ring1", {scale: .8, opacity: 0, y: -60, duration: .3, ease: "power2.in"}, 11.632);
+      tl.set("#fan1", {opacity: 1}, 7.540);
+      tl.set("#fan1", {opacity: 0}, 11.932);
+      tl.fromTo("#fan1 .dkglow", {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .8, ease: "sine.out", immediateRender: false}, 7.540);
+      tl.fromTo("#fan1c0", {x: 320, y: 820, rotation: -35, scale: .6, opacity: 0}, {x: 0, y: 0, rotation: -5, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.3)", immediateRender: false}, 7.590);
+      tl.fromTo("#fan1c0 .dkin", {rotationY: 180}, {rotationY: 0, duration: .45, ease: "power2.inOut", immediateRender: false}, 7.870);
+      tl.to("#fan1c0", {x: 320, y: 162, rotation: -7.5, scale: .9, duration: .4, ease: "power3.inOut"}, 11.000);
+      tl.fromTo("#fan1c1", {x: 0, y: 820, rotation: -27.5, scale: .6, opacity: 0}, {x: 0, y: 0, rotation: 2.5, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.3)", immediateRender: false}, 7.750);
+      tl.fromTo("#fan1c1 .dkin", {rotationY: 180}, {rotationY: 0, duration: .45, ease: "power2.inOut", immediateRender: false}, 8.030);
+      tl.to("#fan1c1", {x: 0, y: 162, rotation: -4.5, scale: .9, duration: .4, ease: "power3.inOut"}, 11.030);
+      tl.fromTo("#fan1c2", {x: -320, y: 820, rotation: -33, scale: .6, opacity: 0}, {x: 0, y: 0, rotation: -3, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.3)", immediateRender: false}, 7.910);
+      tl.fromTo("#fan1c2 .dkin", {rotationY: 180}, {rotationY: 0, duration: .45, ease: "power2.inOut", immediateRender: false}, 8.190);
+      tl.to("#fan1c2", {x: -320, y: 162, rotation: -1.5, scale: .9, duration: .4, ease: "power3.inOut"}, 11.060);
+      tl.fromTo("#fan1c3", {x: 320, y: 820, rotation: -26.5, scale: .6, opacity: 0}, {x: 0, y: 0, rotation: 3.5, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.3)", immediateRender: false}, 8.070);
+      tl.fromTo("#fan1c3 .dkin", {rotationY: 180}, {rotationY: 0, duration: .45, ease: "power2.inOut", immediateRender: false}, 8.350);
+      tl.to("#fan1c3", {x: 320, y: -178, rotation: 1.5, scale: .9, duration: .4, ease: "power3.inOut"}, 11.090);
+      tl.fromTo("#fan1c4", {x: 0, y: 820, rotation: -32, scale: .6, opacity: 0}, {x: 0, y: 0, rotation: -2, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.3)", immediateRender: false}, 8.230);
+      tl.fromTo("#fan1c4 .dkin", {rotationY: 180}, {rotationY: 0, duration: .45, ease: "power2.inOut", immediateRender: false}, 8.510);
+      tl.to("#fan1c4", {x: 0, y: -178, rotation: 4.5, scale: .9, duration: .4, ease: "power3.inOut"}, 11.120);
+      tl.fromTo("#fan1c5", {x: -320, y: 820, rotation: -25, scale: .6, opacity: 0}, {x: 0, y: 0, rotation: 5, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.3)", immediateRender: false}, 8.390);
+      tl.fromTo("#fan1c5 .dkin", {rotationY: 180}, {rotationY: 0, duration: .45, ease: "power2.inOut", immediateRender: false}, 8.670);
+      tl.to("#fan1c5", {x: -320, y: -178, rotation: 7.5, scale: .9, duration: .4, ease: "power3.inOut"}, 11.150);
+      tl.fromTo("#fan1 .dkfan", {scale: 1}, {scale: 1.03, duration: 0.30, ease: "sine.inOut", transformOrigin: "540px 380px", immediateRender: false}, 9.140);
+      tl.fromTo("#fan1 .dkfan", {x: -12}, {x: 12, duration: .05, repeat: 7, yoyo: true, ease: "none", immediateRender: false}, 9.090);
+      tl.set("#fan1 .dkfan", {x: 0}, 9.510);
+      tl.fromTo("#fan1 .dkr", {opacity: 0}, {opacity: 1, duration: .15, immediateRender: false}, 9.090);
+      tl.fromTo("#fan1", {y: 0, scale: 1}, {y: -560, scale: .55, duration: .38, ease: "power2.in", immediateRender: false}, 11.532);
       tl.fromTo("#hook .hb", {scale: 1.2, opacity: 0, rotation: -2}, {scale: 1, opacity: 1, rotation: 0, duration: .5, ease: "back.out(2)", immediateRender: false}, 0.02);
       tl.fromTo("#hook .hl", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .4, ease: "expo.out", stagger: .08, immediateRender: false}, .1);
       tl.set("#full", {opacity: 1}, 11.932);

@@ -168,6 +168,40 @@ def ring(rid, t0, t1, where):
     CUES.extend([(t0, "whoosh_big"), (t0 + .1, "shimmer")])
 
 
+def fan(rid, t0, t1, t_hit, t_close):
+    """v9 (owner, 2026-12-13: "improve the 6 ... hook animations or try a different concept"): the six are dealt like
+    cards (the dice game of the Mahabharata) onto two rows of three, each flying in face-down and flipping so all six
+    names read; they shudder red on "destroy", gather into one stack on "unsuccessful" and fly off"""
+    CW, CH = 272, 312
+    cols, rows = [220, 540, 860], [62, 402]
+    tilts = [-5, 2.5, -3, 3.5, -2, 5]
+    cards = ""
+    for k, (_, num, sk, en) in enumerate(ENEMIES):
+        cx, ty = cols[k % 3], rows[k // 3]
+        cards += (f'<div class="dkc" id="{rid}c{k}" style="left: {cx - CW // 2}px; top: {ty}px"><div class="dkin"><div class="dkf">'
+                  f'<div class="dkn">{num}</div><i class="dkd"></i><div class="dks">{"".join(f"<span>{w}</span>" for w in sk.split())}</div>'
+                  f'<div class="dke">{en}</div><i class="dkr"></i></div><div class="dkb"></div></div></div>')
+    TOPV.append(f'<div class="dkwrap" id="{rid}"><div class="dkglow"></div><div class="dkfan">{cards}</div></div>')
+    show(f"#{rid}", t0, t1)
+    js(f'tl.fromTo("#{rid} .dkglow", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: .8, ease: "sine.out", immediateRender: false}}, {t0:.3f});')
+    for k in range(len(ENEMIES)):
+        cx, ty = cols[k % 3], rows[k // 3]
+        dx, dy = 540 - cx, 380 - (ty + CH // 2)          # offset to the centre of the window
+        td = t0 + .05 + k * .16
+        js(f'tl.fromTo("#{rid}c{k}", {{x: {dx}, y: 820, rotation: {tilts[k] - 30}, scale: .6, opacity: 0}}, {{x: 0, y: 0, rotation: {tilts[k]}, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.3)", immediateRender: false}}, {td:.3f});')
+        js(f'tl.fromTo("#{rid}c{k} .dkin", {{rotationY: 180}}, {{rotationY: 0, duration: .45, ease: "power2.inOut", immediateRender: false}}, {td + .28:.3f});')
+        js(f'tl.to("#{rid}c{k}", {{x: {dx}, y: {dy}, rotation: {(k - 2.5) * 3:.1f}, scale: .9, duration: .4, ease: "power3.inOut"}}, {t_close + k * .03:.3f});')
+        if k % 2 == 0:
+            CUES.append((td + .28, "pop"))
+    td_end = t0 + .05 + 5 * .16 + .75
+    js(f'tl.fromTo("#{rid} .dkfan", {{scale: 1}}, {{scale: 1.03, duration: {max(.3, t_hit - td_end):.2f}, ease: "sine.inOut", transformOrigin: "540px 380px", immediateRender: false}}, {td_end:.3f});')
+    js(f'tl.fromTo("#{rid} .dkfan", {{x: -12}}, {{x: 12, duration: .05, repeat: 7, yoyo: true, ease: "none", immediateRender: false}}, {t_hit:.3f});')
+    js(f'tl.set("#{rid} .dkfan", {{x: 0}}, {t_hit + .42:.3f});')
+    js(f'tl.fromTo("#{rid} .dkr", {{opacity: 0}}, {{opacity: 1, duration: .15, immediateRender: false}}, {t_hit:.3f});')
+    js(f'tl.fromTo("#{rid}", {{y: 0, scale: 1}}, {{y: -560, scale: .55, duration: .38, ease: "power2.in", immediateRender: false}}, {t1 - .4:.3f});')
+    CUES.extend([(t0, "whoosh_big"), (t0 + .1, "shimmer"), (t_hit, "hit"), (t_close, "whoosh")])
+
+
 def enemy_card(k, wi, num, sk, en):
     """a 3D card flips in over her frame on the line that names the enemy; the six tiles under it count along"""
     ten = next((j for j in range(wi + 2, wi + 6) if W[j]["text"].lower().startswith("or")), wi + 2) + 1
@@ -273,7 +307,7 @@ def layout():
             js(f'tl.fromTo("#{vid}", {{scale: 1.0}}, {{scale: 1.12, duration: {d:.2f}, ease: "none", immediateRender: false}}, {a0:.3f});')
     TOPV.append('<div id="vig"></div>')
     js(f'tl.fromTo(".topi", {{filter: "saturate(1.08) brightness(1)"}}, {{filter: "saturate(1.08) brightness(.88) blur(1.5px)", duration: .5, immediateRender: false}}, {tr + .3:.3f});')
-    ring("ring1", tr, ts, "top")
+    fan("fan1", tr, ts, T(22) - .03, T(28) + .1)
     js('tl.fromTo("#hook .hb", {scale: 1.2, opacity: 0, rotation: -2}, {scale: 1, opacity: 1, rotation: 0, duration: .5, ease: "back.out(2)", immediateRender: false}, 0.02);')
     js('tl.fromTo("#hook .hl", {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .4, ease: "expo.out", stagger: .08, immediateRender: false}, .1);')
     CUES.append((0.0, "boom"))
@@ -344,6 +378,26 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 #hold {{ opacity: 0; }}
 #overs {{ position: absolute; inset: 0; perspective: 1400px; }}
 .fullref {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }}
+.dkwrap {{ position: absolute; inset: 0; z-index: 7; opacity: 0; perspective: 1600px; }}
+.dkglow {{ position: absolute; left: 540px; top: 380px; width: 1100px; height: 800px; margin: -400px 0 0 -550px; opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255,206,110,.6), rgba(255,170,60,.18) 45%, rgba(0,0,0,0) 68%); }}
+.dkfan {{ position: absolute; inset: 0; }}
+.dkc {{ position: absolute; width: 272px; height: 312px; perspective: 900px; }}
+.dkin {{ position: absolute; inset: 0; transform-style: preserve-3d; }}
+.dkf, .dkb {{ position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; box-shadow: 0 18px 40px rgba(40,15,0,.5); }}
+.dkf {{ background: linear-gradient(170deg, #fffaf0, #f4e2bd); border: 5px solid #d4a73a; padding: 18px 14px 16px;
+  box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 5px #e7c978, 0 18px 40px rgba(40,15,0,.5);
+  display: flex; flex-direction: column; align-items: center; text-align: center; }}
+.dkn {{ font: italic 900 80px/1 "Mont"; color: #e3202b; }}
+.dkd {{ display: block; width: 64px; height: 4px; margin: 10px 0 14px; border-radius: 2px; background: linear-gradient(90deg, #e7c978, #b8862b, #e7c978); }}
+.dks {{ font: italic 900 44px/1.02 "Mont"; color: #1d1208; flex: 1; display: flex; flex-direction: column; justify-content: center; }}
+.dke {{ font: 500 25px/1.15 "Inter"; color: #6b5432; }}
+.dkr {{ position: absolute; inset: -5px; border-radius: 22px; border: 5px solid #e3202b; opacity: 0;
+  box-shadow: 0 0 26px rgba(227,32,43,.85), inset 0 0 18px rgba(227,32,43,.35); }}
+.dkb {{ transform: rotateY(180deg); border: 5px solid #d4a73a;
+  background: radial-gradient(circle at 50% 50%, #f2c94c 0 16px, #8e1424 17px 24px, #f2c94c 25px 27px, rgba(0,0,0,0) 28px),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(242,201,76,.42) 0 7deg, rgba(0,0,0,0) 7deg 20deg),
+    radial-gradient(circle at 50% 50%, #9a1628, #4a0610 75%); }}
 .ringwrap {{ position: absolute; left: 0; right: 0; top: 150px; height: 560px; perspective: 1600px; opacity: 0; z-index: 7; }}
 #full ~ .ringwrap, .ringwrap.face {{ top: 200px; }}
 .ring {{ position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }}
