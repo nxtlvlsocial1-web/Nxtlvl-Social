@@ -171,3 +171,23 @@ for (const [rx, rz] of [[0, 0], [Math.PI / 2, 0], [0, Math.PI / 2]]) {
   GYRO.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)), lineMat(BLUE, 2.2)));
 }
 const setLines = (o, a) => { o.visible = a > .003; o.traverse((c) => { if (c.material) c.material.opacity = clamp(a) * (c.material.userData.fill ? .14 : 1); }); };
+
+// ---- dust motes: tiny specks hanging in the light around the drone; they drift in sim time (so they hang in slow
+// motion) and read as soft bokeh in the macro shots
+const MOTE_N = 560;
+const moteM = glow(0xC9D6E4, { transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+moteM.color.multiplyScalar(.8);
+const MOTES = noAO(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), moteM, MOTE_N)); MOTES.frustumCulled = false; scene.add(MOTES);
+const MOTE0 = Array.from({ length: MOTE_N }, (_, i) => [(hash(i * 1.31) - .5) * 2.6, .75 + hash(i * 2.17) * 1.5, 1.3 - hash(i * 3.71) * 6, .0007 + hash(i * 4.9) ** 3 * .0024, hash(i * 7.3) * 6.28]);
+function placeMotes(st, amt) {
+  MOTES.visible = amt > .01; if (!MOTES.visible) return;
+  moteM.opacity = .6 * amt;
+  const cp = camera.position;
+  for (let i = 0; i < MOTE_N; i++) {
+    const [x, y, z, s, ph] = MOTE0[i];
+    V.set(x + .05 * Math.sin(st * .23 + ph) + .015 * Math.sin(st * .9 + ph * 3), y + .035 * Math.sin(st * .17 + ph * 1.7) - .003 * st, z + .05 * Math.cos(st * .19 + ph));
+    const d = V.distanceTo(cp), k = s * clamp((d - .05) / .35) * (.75 + .25 * Math.sin(st * 2.1 + ph * 5));
+    M4.compose(V, Q.identity(), V2.set(k, k, k)); MOTES.setMatrixAt(i, M4);
+  }
+  MOTES.instanceMatrix.needsUpdate = true;
+}

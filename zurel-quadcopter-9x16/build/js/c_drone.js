@@ -2,9 +2,25 @@
 // motor order: 0 front-left (CW), 1 front-right (CCW), 2 rear-right (CW), 3 rear-left (CCW); nose is -Z
 const DRONE = new THREE.Group(); DRONE.rotation.order = "YXZ"; scene.add(DRONE);
 PARENT = DRONE;
+// a 2x2 carbon twill: drawn once, used as a faint colour weave and a roughness map on the frame plates and arms
+const CARBON = (() => {
+  const draw = (lo, hi) => (g, w, h) => {
+    const n = 16, c = w / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const horiz = Math.floor((i + j) / 2) % 2 === 0, x = i * c, y = j * c;
+      const gr = horiz ? g.createLinearGradient(x, y, x, y + c) : g.createLinearGradient(x, y, x + c, y);
+      gr.addColorStop(0, `rgb(${lo},${lo},${lo})`); gr.addColorStop(.5, `rgb(${hi},${hi},${hi})`); gr.addColorStop(1, `rgb(${lo},${lo},${lo})`);
+      g.fillStyle = gr; g.fillRect(x, y, c, c);
+      g.strokeStyle = `rgba(0,0,0,.18)`; g.lineWidth = 1;
+      for (let k = 1; k < 4; k++) { g.beginPath(); if (horiz) { g.moveTo(x, y + k * c / 4); g.lineTo(x + c, y + k * c / 4); } else { g.moveTo(x + k * c / 4, y); g.lineTo(x + k * c / 4, y + c); } g.stroke(); }
+    }
+  };
+  const mk = (lo, hi, rep) => { const t = cvs(256, 256, draw(lo, hi)); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); return t; };
+  return { col: mk(196, 255, 42), rough: mk(120, 230, 42) };
+})();
 const MAT = {
-  plate: clay(0x5A6067, { roughness: .46 }),
-  arm: clay(0x4A5057, { roughness: .4 }),
+  plate: clay(0x656B72, { roughness: .62, map: CARBON.col, roughnessMap: CARBON.rough }),
+  arm: clay(0x535960, { roughness: .56, map: CARBON.col, roughnessMap: CARBON.rough }),
   board: clay(0x3A4148, { roughness: .55 }),
   chip: clay(0x1E2226, { roughness: .38 }),
   pin: metal(0xC2C7CC, .3),
@@ -193,7 +209,7 @@ const BATT = new THREE.Group(); DRONE.add(BATT);
 
 // ---- propeller blade: a twisted, cambered airfoil lofted along the span (CCW; mirrored for CW)
 function bladeGeo(mir) {
-  const N = 30, K = 10, r0 = .006, r1 = .121, pos = [], idx = [];
+  const N = 30, K = 10, r0 = .006, r1 = .121, pos = [], idx = [], col = [];
   const prof = [];
   for (let k = 0; k < K; k++) prof.push((1 - Math.cos(Math.PI * k / (K - 1))) / 2);
   for (let i = 0; i < N; i++) {
@@ -212,6 +228,8 @@ function bladeGeo(mir) {
       const a = (.3 - u) * c, b = (yc + sd * yt) * c;
       let z = a * d[2] + b * n[2] + sweep;
       pos.push(r, a * d[1] + b * n[1], mir ? -z : z);
+      const tip = t > .8 && t < .87;                         // a painted tip band (blue), like real props
+      col.push(...(tip ? [.42, .74, 1.2] : [1, 1, 1]));
     }
   }
   const L = 2 * K - 2;
@@ -219,7 +237,7 @@ function bladeGeo(mir) {
     const a = i * L + j, b = i * L + (j + 1) % L, c = (i + 1) * L + j, e = (i + 1) * L + (j + 1) % L;
     if (mir) idx.push(a, b, c, b, e, c); else idx.push(a, c, b, b, c, e);
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
   const g2 = g.clone(); g2.rotateY(Math.PI);
   const m = mergeGeometries([g, g2]); m.computeVertexNormals(); return m;
 }
@@ -258,7 +276,7 @@ for (let i = 0; i < 4; i++) {
   cyl(.0028, .0028, .009, MAT.standoff, 0, .0236, 0, 16);
   const prop = new THREE.Group(); prop.position.y = .0262; G.add(prop); PARENT = prop;
   cyl(.0086, .0086, .0066, MAT.prop, 0, 0, 0, 32);
-  const bm = MAT.prop.clone(); bm.transparent = true;
+  const bm = MAT.prop.clone(); bm.transparent = true; bm.vertexColors = true;
   const blades = mesh(BLADE[DIRS[i] > 0 ? 0 : 1], bm);
   cyl(.0043, .0043, .005, MAT.standoff, 0, .0055, 0, 6);
   mesh(new THREE.SphereGeometry(.003, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), MAT.standoff, 0, .008, 0);

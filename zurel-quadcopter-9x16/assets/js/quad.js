@@ -243,9 +243,25 @@ function placeWind(t, amt, c) {        // amt 0..1; c: the drone centre the stre
 // motor order: 0 front-left (CW), 1 front-right (CCW), 2 rear-right (CW), 3 rear-left (CCW); nose is -Z
 const DRONE = new THREE.Group(); DRONE.rotation.order = "YXZ"; scene.add(DRONE);
 PARENT = DRONE;
+// a 2x2 carbon twill: drawn once, used as a faint colour weave and a roughness map on the frame plates and arms
+const CARBON = (() => {
+  const draw = (lo, hi) => (g, w, h) => {
+    const n = 16, c = w / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const horiz = Math.floor((i + j) / 2) % 2 === 0, x = i * c, y = j * c;
+      const gr = horiz ? g.createLinearGradient(x, y, x, y + c) : g.createLinearGradient(x, y, x + c, y);
+      gr.addColorStop(0, `rgb(${lo},${lo},${lo})`); gr.addColorStop(.5, `rgb(${hi},${hi},${hi})`); gr.addColorStop(1, `rgb(${lo},${lo},${lo})`);
+      g.fillStyle = gr; g.fillRect(x, y, c, c);
+      g.strokeStyle = `rgba(0,0,0,.18)`; g.lineWidth = 1;
+      for (let k = 1; k < 4; k++) { g.beginPath(); if (horiz) { g.moveTo(x, y + k * c / 4); g.lineTo(x + c, y + k * c / 4); } else { g.moveTo(x + k * c / 4, y); g.lineTo(x + k * c / 4, y + c); } g.stroke(); }
+    }
+  };
+  const mk = (lo, hi, rep) => { const t = cvs(256, 256, draw(lo, hi)); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); return t; };
+  return { col: mk(196, 255, 42), rough: mk(120, 230, 42) };
+})();
 const MAT = {
-  plate: clay(0x5A6067, { roughness: .46 }),
-  arm: clay(0x4A5057, { roughness: .4 }),
+  plate: clay(0x656B72, { roughness: .62, map: CARBON.col, roughnessMap: CARBON.rough }),
+  arm: clay(0x535960, { roughness: .56, map: CARBON.col, roughnessMap: CARBON.rough }),
   board: clay(0x3A4148, { roughness: .55 }),
   chip: clay(0x1E2226, { roughness: .38 }),
   pin: metal(0xC2C7CC, .3),
@@ -434,7 +450,7 @@ const BATT = new THREE.Group(); DRONE.add(BATT);
 
 // ---- propeller blade: a twisted, cambered airfoil lofted along the span (CCW; mirrored for CW)
 function bladeGeo(mir) {
-  const N = 30, K = 10, r0 = .006, r1 = .121, pos = [], idx = [];
+  const N = 30, K = 10, r0 = .006, r1 = .121, pos = [], idx = [], col = [];
   const prof = [];
   for (let k = 0; k < K; k++) prof.push((1 - Math.cos(Math.PI * k / (K - 1))) / 2);
   for (let i = 0; i < N; i++) {
@@ -453,6 +469,8 @@ function bladeGeo(mir) {
       const a = (.3 - u) * c, b = (yc + sd * yt) * c;
       let z = a * d[2] + b * n[2] + sweep;
       pos.push(r, a * d[1] + b * n[1], mir ? -z : z);
+      const tip = t > .8 && t < .87;                         // a painted tip band (blue), like real props
+      col.push(...(tip ? [.42, .74, 1.2] : [1, 1, 1]));
     }
   }
   const L = 2 * K - 2;
@@ -460,7 +478,7 @@ function bladeGeo(mir) {
     const a = i * L + j, b = i * L + (j + 1) % L, c = (i + 1) * L + j, e = (i + 1) * L + (j + 1) % L;
     if (mir) idx.push(a, b, c, b, e, c); else idx.push(a, c, b, b, c, e);
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
   const g2 = g.clone(); g2.rotateY(Math.PI);
   const m = mergeGeometries([g, g2]); m.computeVertexNormals(); return m;
 }
@@ -499,7 +517,7 @@ for (let i = 0; i < 4; i++) {
   cyl(.0028, .0028, .009, MAT.standoff, 0, .0236, 0, 16);
   const prop = new THREE.Group(); prop.position.y = .0262; G.add(prop); PARENT = prop;
   cyl(.0086, .0086, .0066, MAT.prop, 0, 0, 0, 32);
-  const bm = MAT.prop.clone(); bm.transparent = true;
+  const bm = MAT.prop.clone(); bm.transparent = true; bm.vertexColors = true;
   const blades = mesh(BLADE[DIRS[i] > 0 ? 0 : 1], bm);
   cyl(.0043, .0043, .005, MAT.standoff, 0, .0055, 0, 6);
   mesh(new THREE.SphereGeometry(.003, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), MAT.standoff, 0, .008, 0);
@@ -711,6 +729,26 @@ for (const [rx, rz] of [[0, 0], [Math.PI / 2, 0], [0, Math.PI / 2]]) {
 }
 const setLines = (o, a) => { o.visible = a > .003; o.traverse((c) => { if (c.material) c.material.opacity = clamp(a) * (c.material.userData.fill ? .14 : 1); }); };
 
+// ---- dust motes: tiny specks hanging in the light around the drone; they drift in sim time (so they hang in slow
+// motion) and read as soft bokeh in the macro shots
+const MOTE_N = 560;
+const moteM = glow(0xC9D6E4, { transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+moteM.color.multiplyScalar(.8);
+const MOTES = noAO(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), moteM, MOTE_N)); MOTES.frustumCulled = false; scene.add(MOTES);
+const MOTE0 = Array.from({ length: MOTE_N }, (_, i) => [(hash(i * 1.31) - .5) * 2.6, .75 + hash(i * 2.17) * 1.5, 1.3 - hash(i * 3.71) * 6, .0007 + hash(i * 4.9) ** 3 * .0024, hash(i * 7.3) * 6.28]);
+function placeMotes(st, amt) {
+  MOTES.visible = amt > .01; if (!MOTES.visible) return;
+  moteM.opacity = .6 * amt;
+  const cp = camera.position;
+  for (let i = 0; i < MOTE_N; i++) {
+    const [x, y, z, s, ph] = MOTE0[i];
+    V.set(x + .05 * Math.sin(st * .23 + ph) + .015 * Math.sin(st * .9 + ph * 3), y + .035 * Math.sin(st * .17 + ph * 1.7) - .003 * st, z + .05 * Math.cos(st * .19 + ph));
+    const d = V.distanceTo(cp), k = s * clamp((d - .05) / .35) * (.75 + .25 * Math.sin(st * 2.1 + ph * 5));
+    M4.compose(V, Q.identity(), V2.set(k, k, k)); MOTES.setMatrixAt(i, M4);
+  }
+  MOTES.instanceMatrix.needsUpdate = true;
+}
+
 // ---------------------------------------------------------------- the film: every state is a function of t, timed to the voiceover
 const T = {
   s1: Ls("nowings") - .15, wings: wordAt("nowings", "wings") - .1, rudder: wordAt("nowings", "rudder") - .12, flaps: wordAt("nowings", "flaps") - .12, just: wordAt("nowings", "just"), props: wordAt("nowings", "propellers"),
@@ -727,6 +765,16 @@ const T = {
   s13: Ls("zurel") - .35,
 };
 const HOV = v3(0, 1.45, 0);
+
+// ---- slow motion: windows where the physical world (props, air, dust, micro-motion) runs slower than the voiceover.
+// [start, ramp in, hold until, ramp out, speed]; the story beats stay on the voice, only the physics slows.
+const SLOMO = [
+  [-1, .01, 1.0, .9, .14],                                  // hook: opens in slow motion (blades visible), ramps to real speed
+  [T.s8 + .85, .35, T.dips + .7, .55, .2],                  // forward flight: the nose dips in slow motion, the push snaps back
+  [T.s12 + .15, .45, T.s13 - .35, .45, .15],                // hero: four motors, one brain
+];
+function speedAt(t) { let s = 1; for (const [a, ri, b, ro, k] of SLOMO) { const w = ss(t, a, a + ri) * (1 - ss(t, b, b + ro)); s = Math.min(s, lerp(1, k, w)); } return s; }
+const slowK = (t) => clamp((1 - speedAt(t)) / .8);
 const HV = 5.6;                                   // hover prop speed on screen (rev/s; a "camera" speed, not the real rpm)
 
 // ---- prop speed per motor (rev/s on screen) and the glows
@@ -749,8 +797,10 @@ function rate(i, t) {
   }
   return HV;
 }
-const ANG_DT = 1 / 240, ANG = [[], [], [], []];
-for (let i = 0; i < 4; i++) { let a = hash(i * 5.7) * 6.28; for (let k = 0; k <= Math.ceil(DUR / ANG_DT) + 2; k++) { ANG[i].push(a); a += rate(i, k * ANG_DT) * Math.PI * 2 * ANG_DT; } }
+const ANG_DT = 1 / 240, ANG = [[], [], [], []], SIM = [];
+for (let i = 0; i < 4; i++) { let a = hash(i * 5.7) * 6.28; for (let k = 0; k <= Math.ceil(DUR / ANG_DT) + 2; k++) { ANG[i].push(a); a += rate(i, k * ANG_DT) * speedAt(k * ANG_DT) * Math.PI * 2 * ANG_DT; } }
+{ let s = 0; for (let k = 0; k <= Math.ceil(DUR / ANG_DT) + 2; k++) { SIM.push(s); s += speedAt(k * ANG_DT) * ANG_DT; } }
+const simT = (t) => { const f = Math.max(0, t) / ANG_DT, k = Math.min(SIM.length - 2, Math.floor(f)); return lerp(SIM[k], SIM[k + 1], f - k); };
 const angleAt = (i, t) => { const f = t / ANG_DT, k = Math.min(ANG[i].length - 2, Math.floor(f)); return lerp(ANG[i][k], ANG[i][k + 1], f - k); };
 const blurOf = (r) => clamp((r - .7) / 3.2);
 
@@ -758,11 +808,11 @@ const blurOf = (r) => clamp((r - .7) / 3.2);
 function droneAt(t) {
   const p = { x: HOV.x, y: HOV.y, z: HOV.z, yaw: 0, pitch: 0, roll: 0 };
   // wind and micro-corrections: tiny, always on (it holds still)
-  const wn = t < T.s1 ? 1 : .45;
-  p.roll += wn * (.012 * Math.sin(t * 2.3) + .006 * Math.sin(t * 5.1 + 1));
-  p.pitch += wn * (.008 * Math.sin(t * 1.7 + 2) + .004 * Math.sin(t * 4.3));
-  p.y += wn * .006 * Math.sin(t * 1.3);
-  p.x += wn * .004 * Math.sin(t * .9);
+  const wn = t < T.s1 ? 1 : .45, st = simT(t);
+  p.roll += wn * (.012 * Math.sin(st * 2.3) + .006 * Math.sin(st * 5.1 + 1));
+  p.pitch += wn * (.008 * Math.sin(st * 1.7 + 2) + .004 * Math.sin(st * 4.3));
+  p.y += wn * .006 * Math.sin(st * 1.3);
+  p.x += wn * .004 * Math.sin(st * .9);
   // hover: a small bob that settles on "it hovers"
   if (t > T.s4 && t < T.s5) p.y += .045 * Math.sin((t - T.s4) * 3.1) * (1 - ss(t, T.s4, T.hovers + .2)) * ss(t, T.s4, T.s4 + .3);
   // twist demo: the body turns against the one spinning prop, then the pairs cancel it
@@ -846,7 +896,7 @@ const SHOTS = [
   }],
   [T.s12, T.s13, (t, u, D) => {          // four motors, one brain: hero, slow orbit
     const a = lerp(-2.45, -2.3, u), r = lerp(1.05, 1.2, u);
-    return { p: v3(D.x + Math.sin(a) * r, D.y + .38, D.z - Math.cos(a) * r), l: v3(D.x, D.y - .02, D.z), fov: 34, ap: .006, ty: 930 };
+    return { p: v3(D.x + Math.sin(a) * r, D.y + .38, D.z - Math.cos(a) * r), l: v3(D.x, D.y - .02, D.z), fov: 34, ap: lerp(.006, .013, slowK(t)), ty: 930 };
   }],
   [T.s13, DUR + 1, (t, u, D) => {        // end: low, wide; it climbs away over the terrain
     const b = v3(0, HOV.y, HOV.z);
@@ -873,6 +923,12 @@ function frame(t) {
   const D = DRONE.position;
   const si = shotAt(t), [s0, s1, fn] = SHOTS[si];
   const c = fn(t, clamp((t - s0) / (s1 - s0)), D);
+  // polish: a short settle after each cut (the camera eases in), and a soft handheld drift
+  const dist = c.p.distanceTo(c.l);
+  if (si > 0 && si < 10) { const k = 1 - ss(t, s0, s0 + .55); c.p.sub(c.l).multiplyScalar(1 + .07 * k).add(c.l); }
+  const hx = .6 * Math.sin(t * .73 + 1.1) + .4 * Math.sin(t * 1.37 + .3), hy = .6 * Math.sin(t * .61 + 2.2) + .4 * Math.sin(t * 1.13), hz = Math.sin(t * .53 + .7);
+  const amp = (si === 8 ? .0012 : .004) * dist;
+  c.p.x += hx * amp; c.p.y += hy * amp; c.p.z += hz * amp * .6; c.l.x += hx * amp * .3; c.l.y += hy * amp * .3;
   camera.fov = c.fov; camera.position.copy(c.p); camera.up.set(0, 1, 0); camera.lookAt(c.l);
   camera.setViewOffset(W, H, 0, 960 - (c.ty ?? 960), W, H);
   camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
@@ -880,7 +936,10 @@ function frame(t) {
   cocPass.uniforms.uF.value = c.p.distanceTo(c.l) * (c.ff || 1); cocPass.uniforms.uAp.value = c.ap;
   // lights follow the drone
   key.position.copy(D).add(V.set(-1.6, 3.2, 1.2)); key.target.position.copy(D);
-  rim.position.copy(D).add(V.set(2.2, 1.0, -2.6)); rim.target.position.copy(D);
+  // the hero gets a slow light sweep across the metal
+  const rimA = si === 9 ? lerp(-.55, .75, ss(t, T.s12, T.s13)) : 0;
+  rim.position.copy(D).add(V.set(2.2, 1.0, -2.6).applyAxisAngle(V2.set(0, 1, 0), rimA)); rim.target.position.copy(D);
+  rim.intensity = si === 9 ? 2.3 : 1.6;
   fill.position.copy(D).add(V.set(2, -.6, 2)); fill.target.position.copy(D);
 
   // props
@@ -894,11 +953,11 @@ function frame(t) {
     if (t > T.s8 && t < T.s9 && i >= 2) { glowK = ss(t, T.s8 + .1, T.s8 + .6); ringK = glowK; ledK = 1; }
     if (t > T.s9 && t < T.s10 && i % 2 === 0) { glowK = ss(t, T.speeds - .1, T.speeds + .4) * (1 - ss(t, T.rotates + 1.2, T.rotates + 1.8)); ringK = glowK; ledK = .25 + glowK; }
     if (t > T.motors - .4 && t < T.s13 + .6) { const g = ss(t, T.motors - .3 + i * .08, T.motors + .1 + i * .08) * (1 - ss(t, T.s13, T.s13 + .6)); ringK = Math.max(ringK, g); ledK = Math.max(ledK, .25 + g); glowK = Math.max(glowK, g * .6); }
-    lookMotor(i, angleAt(i, t), blurOf(r) + blurBoost, glowK, ringK, ledK);
+    lookMotor(i, angleAt(i, t), blurOf(r * speedAt(t)) + blurBoost, glowK, ringK, ledK);
   }
 
   // wind (hook) and the world
-  placeWind(t, (1 - ss(t, T.s1 - .3, T.s1)) * .9 + (t > T.s8 && t < T.s9 ? .7 * ss(t, T.push2, T.push2 + .6) : 0), D);
+  placeWind(simT(t), (1 - ss(t, T.s1 - .3, T.s1)) * .9 + (t > T.s8 && t < T.s9 ? .7 * ss(t, T.push2, T.push2 + .6) : 0), D);
 
   // ghosts on "no wings / no rudder / no flaps"
   const flick = (a, b) => { const on = ss(t, a, a + .22) * (1 - ss(t, b - .2, b)); return on * (.75 + .25 * Math.sin(t * 60)); };
@@ -914,7 +973,7 @@ function frame(t) {
     if (liftOn && i === 1) { amt = ss(t, T.s2 + .1, T.pushes + .2); sp = lerp(.55, 1.15, ss(t, T.double, T.double + .7)); }
     if (t > T.s4 && t < T.s5) { amt = .55 * ss(t, T.s4 + .2, T.s4 + .8); sp = 1; }
     if (t > T.s8 && t < T.s9 && i >= 2) { amt = .5 * ss(t, T.s8 + .2, T.s8 + .8); sp = 1.2; }
-    placeFlow(i, t, amt, sp, i === 1 && liftOn ? .5 : .36);
+    placeFlow(i, simT(t), amt, sp, i === 1 && liftOn ? .5 : .36);
   }
   const big = ss(t, T.pushes - .1, T.pushes + .5), x4 = ss(t, T.thrust - .55, T.thrust + .35);
   setArrow(BIG, lerp(.035, .11, x4) * big, liftOn ? big : 0, lerp(.8, 1.1, x4));
@@ -966,6 +1025,8 @@ function frame(t) {
   TERR.children[0].material.opacity = .26 * (t > T.s13 ? 1 + .3 * ss(t, T.s13, T.s13 + 1) : 1);
   renderer.toneMappingExposure = si === 8 ? .7 : 1;
   grade.uniforms.uTime.value = t;
+  grade.uniforms.uVig.value = .32 + .14 * slowK(t);                        // slow motion reads tighter
+  placeMotes(simT(t), 1 - ss(t, T.s13, T.s13 + 1));
   grade.uniforms.uTop.value = .55;
   grade.uniforms.uDark.value = .35 * ss(t, T.s13 + .4, T.s13 + 1.4);
   grade.uniforms.uFlash.value = 0;
@@ -990,6 +1051,7 @@ async function buildTextures() {
     g.fillStyle = "#596069"; g.fillRect(0, 0, 18, h);
     g.font = "700 96px 'Barlow Condensed'"; g.fillStyle = "#D9DDE1"; g.fillText("LiPo 6S", 52, 118);
     g.font = "500 44px 'IBM Plex Mono'"; g.fillStyle = "#A9B0B7"; g.fillText("22.2V  5000mAh", 56, 192);
+    g.font = "600 30px 'IBM Plex Mono'"; g.fillStyle = "#8FC4FF"; g.fillText("ZUREL // FLT-01", 640, 224);
     g.strokeStyle = "#A9B0B7"; g.lineWidth = 4; for (let k = 0; k < 6; k++) { g.strokeRect(640 + k * 58, 76, 44, 96); g.fillStyle = k < 5 ? "#A9B0B7" : "#3A4047"; g.fillRect(648 + k * 58, 84, 28, 80); }
   });
   for (const [m, k] of LATE) if (TEX[k]) { m.map = TEX[k]; m.needsUpdate = true; }

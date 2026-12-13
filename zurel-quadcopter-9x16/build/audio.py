@@ -75,7 +75,7 @@ T = dict(
     s4=Ls("hover") - .35, hovers=wd("hover", "hovers") - .1,
     s5=Ls("twist") - .3, twists=wd("twist", "twists"), cw=wd("cancel", "clockwise"), ccw=wd("cancel", "counter"),
     cancel=wd("cancel", "cancel"), s7=Ls("tilt") - .3, tilts=wd("tilt", "tilts") - .05,
-    s8=Ls("back") - .25, push2=wd("back", "pushes"),
+    s8=Ls("back") - .25, dips=wd("back", "dips") - .08, push2=wd("back", "pushes"),
     s9=Ls("turn") - .3, speeds=wd("turn", "speeds"), slows=wd("turn", "slows"), rotates=wd("turn", "rotates"),
     s10=Ls("brain") - .3, ctrl=wd("brain", "controller"), s11=Ls("gyro") - .2, gyro=wd("gyro", "gyroscope"),
     wobble=wd("gyro", "wobble"), thousands=wd("gyro", "thousands"), corrects=wd("gyro", "corrects"), motors=wd("gyro", "motors"),
@@ -99,10 +99,12 @@ def loop(x):
 dry, wet = loop(dry), loop(wet)
 t = np.arange(N) / SR
 # keys: (time, level dB, low-pass mix 0..1)
-K = [(0, -6, 0), (T["s1"] - .2, -6, 0), (T["s1"] + .3, -16, .9), (T["s2"] + .3, -14, .8), (T["double"], -14, .8),
+# slow-motion windows (the same as SLOMO in e_shots.js): the bed drops and goes muffled, then opens up as time snaps back
+K = [(0, -13, .85), (1.0, -12, .8), (1.9, -6, 0), (T["s1"] - .2, -6, 0), (T["s1"] + .3, -16, .9), (T["s2"] + .3, -14, .8), (T["double"], -14, .8),
      (T["double"] + .8, -10, .4), (T["s4"] + .2, -9, .1), (T["s5"] - .1, -9, .1), (T["s5"] + .4, -20, .6),
-     (T["cw"], -18, .5), (T["ccw"] + .6, -11, .2), (T["s7"], -10, .1), (T["s9"] + .3, -10, .1), (T["s10"] + .2, -18, .85),
-     (T["s12"] - .2, -18, .85), (T["s12"] + .4, -10, .1), (T["s13"], -10, .2), (T["s13"] + 2.5, -30, .9), (DUR, -60, 1)]
+     (T["cw"], -18, .5), (T["ccw"] + .6, -11, .2), (T["s7"], -10, .1), (T["s8"] + .8, -10, .1), (T["s8"] + 1.25, -16, .8), (T["dips"] + .7, -16, .75), (T["dips"] + 1.25, -9, 0),
+     (T["s9"] + .3, -10, .1), (T["s10"] + .2, -18, .85),
+     (T["s12"] - .2, -18, .85), (T["s12"] + .55, -15, .8), (T["s13"] - .35, -15, .75), (T["s13"], -10, .2), (T["s13"] + 2.5, -30, .9), (DUR, -60, 1)]
 kt = np.array([k[0] for k in K]); lv = np.interp(t, kt, [k[1] for k in K]); lp = np.interp(t, kt, [k[2] for k in K])
 bed = (dry * (1 - lp) + wet * lp) * db(lv)
 bed *= db(18)   # the bed sits under the voice but stays audible in the pauses
@@ -120,6 +122,11 @@ for n, tt, g in cuts:
 # the S1 macro moves between the ghosts
 for tt in (T["rudder"] - .05, T["flaps"] - .05, T["props"] - .1):
     place("whooshair", tt - .05, -15)
+
+# ---- slow-motion ramps: a spin-up as the hook snaps to real speed, a deep drop into each later slow-motion window
+place("spinup", .75, -12, start=.4, length=1.6, fade_in=.3, fade_out=.5)
+place("whooshdeep", T["s8"] + .65, -16, fade_out=.6)
+place("whooshdeep", T["s12"] - .05 + .1, -18, fade_out=.6)
 
 # ---- chapter headers and data beats
 for tt in (T["s2"], T["s5"], T["s7"], T["s9"], T["s10"]):
