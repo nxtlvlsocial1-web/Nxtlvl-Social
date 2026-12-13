@@ -181,3 +181,7 @@ lemon-waitlist-9x16/.transcode-cache/
 # Local secrets (API keys)
 .env
 .env.*
+
+# zurel-quadcopter-9x16: rebuilt by build/audio.py and build/generate.py
+zurel-quadcopter-9x16/assets/audio/*.wav
+zurel-quadcopter-9x16/build/_premix.wav
