@@ -69,17 +69,16 @@ def chapters(K):
     h.append('<div class="hookt" id="hookt"><small>ZUREL // FLIGHT SYSTEMS 101</small><b>HOW A QUADCOPTER</b><b><em>ACTUALLY</em> FLIES</b></div>')
     add(f'tl.to("#hookt",{{opacity:0,y:-24,duration:.35,ease:"power2.in"}},{Ls("nowings") - .45:.3f});')
     chs = [
-        ("c1", "I.", "LIFT", "PUSH AIR <em>DOWN</em>", "Thrust grows with the square of rotor speed", "lift", T["s2"], T["s4"]),
-        ("c1b", "I.", "LIFT", "THRUST <em>=</em> WEIGHT", "Four rotors together carry the drone", "hover", T["s4"], T["s5"]),
-        ("c2", "II.", "BALANCE", "CANCEL THE <em>TWIST</em>", "Two props spin each way, so the body stays put", "twist", T["s5"], T["s7"]),
-        ("c3", "III.", "MOVE", "TILT TO <em>MOVE</em>", "Lean the thrust and the drone follows it", "move", T["s7"], T["s9"]),
-        ("c4", "IV.", "TURN", "YAW IN <em>PLACE</em>", "Speed up one pair, slow the other", "turn", T["s9"], T["s10"]),
-        ("c5", "V.", "THE BRAIN", "FLIGHT <em>CONTROLLER</em>", "Sense, compute, correct. Thousands of times a second", "brain", T["s10"], T["s12"]),
+        ("c1", "I.", "LIFT", "PUSH AIR <em>DOWN</em>", "", "lift", T["s2"], T["s5"]),
+        ("c2", "II.", "BALANCE", "CANCEL THE <em>TWIST</em>", "", "twist", T["s5"], T["s7"]),
+        ("c3", "III.", "MOVE", "TILT TO <em>MOVE</em>", "", None, T["s7"], T["s9"]),
+        ("c4", "IV.", "TURN", "YAW IN <em>PLACE</em>", "", None, T["s9"], T["s10"]),
+        ("c5", "V.", "THE BRAIN", "FLIGHT <em>CONTROLLER</em>", "", None, T["s10"], T["s12"]),
     ]
     for i, (cid, num, name, title, sub, fk, a, z) in enumerate(chs):
         same = i > 0 and chs[i - 1][1] == num
         h.append(f'<div class="chap" id="{cid}"><div class="kick"><i>{num}</i><span>{name}</span><u></u></div>'
-                 f'<h2>{title}</h2><p>{sub}</p><div class="fx">{K[fk]}</div></div>')
+                 f'<h2>{title}</h2>' + (f'<div class="fx">{K[fk]}</div>' if fk else "") + '</div>')
         HIDE.append(f"#{cid}")
         if same:
             add(f'tl.set("#{cid}",{{opacity:1}},{a:.3f}); tl.set("#{chs[i - 1][0]}",{{opacity:0}},{a:.3f});')
@@ -89,8 +88,10 @@ def chapters(K):
             add(f'tl.fromTo("#{cid} .kick",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.35,ease:"power3.out"}},{a:.3f});')
             add(f'tl.fromTo("#{cid} .kick u",{{scaleX:0}},{{scaleX:1,duration:.5,ease:"power2.out"}},{a + .1:.3f});')
             add(f'tl.fromTo("#{cid} h2",{{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"}},{{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"}},{a + .08:.3f});')
-            add(f'tl.fromTo("#{cid} p",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.35,ease:"power2.out"}},{a + .22:.3f});')
-            add(f'tl.fromTo("#{cid} .fx",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.4,ease:"power2.out"}},{a + .34:.3f});')
+            if fk:
+                add(f'tl.fromTo("#{cid} .fx",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.4,ease:"power2.out"}},{a + .3:.3f});')
+            hold = 3.0 if fk else 2.2
+            add(f'tl.to("#{cid} h2' + (f', #{cid} .fx' if fk else '') + f'",{{opacity:0,y:-14,duration:.35,ease:"power2.in"}},{a + hold:.3f});')
             EV.append([round(a, 3), "chapter"])
         nxt = chs[i + 1] if i + 1 < len(chs) else None
         if not (nxt and nxt[1] == num):
@@ -101,21 +102,17 @@ def chapters(K):
 def panels(T):
     """Small mono HUD panels (reference 2). Numbers that move are written by the inline seek script."""
     h = []
+    th = wd("double", "double")
     P = [
-        ("p1", T["s2"] + .4, T["s4"], [("ROTOR SPEED", '<b id="v_rpm">x1.0</b>'), ("THRUST", '<b id="v_thr">x1.0</b>')]),
-        ("p2", T["s4"] + .4, T["s5"], [("THRUST", "<b>T<sub>1</sub>+T<sub>2</sub>+T<sub>3</sub>+T<sub>4</sub></b>"), ("WEIGHT", "<b>mg</b>"), ("STATE", '<b id="v_hov">CLIMB</b>')]),
-        ("p3", T["s5"] + .5, T["s7"], [("CW", '<b id="v_cw">0</b>'), ("CCW", '<b id="v_ccw">0</b>'), ("NET TWIST", '<b id="v_net">LEFT</b>')]),
-        ("p4", T["s7"] + .4, T["s9"], [("PITCH", '<b id="v_pitch">0.0°</b>'), ("REAR PAIR", '<b id="v_rear">HOLD</b>'), ("MOTION", '<b id="v_mot">HOVER</b>')]),
-        ("p5", T["s9"] + .4, T["s10"], [("HEADING", '<b id="v_hdg">000°</b>'), ("PAIR A", '<b id="v_pa">HOLD</b>'), ("PAIR B", '<b id="v_pb">HOLD</b>')]),
-        ("p6", T["s10"] + .5, T["s12"], [("SENSOR", "<b>GYRO + ACCEL</b>"), ("UPDATES / SEC", '<b id="v_ups">0</b>'), ("OUTPUT", "<b>4 MOTORS</b>")]),
-        ("p7", T["s12"] + .2, T["s13"], [("MOTORS", "<b>4</b>"), ("BRAIN", "<b>1</b>")]),
+        ("p1", th - .3, T["s4"], [("THRUST", '<b id="v_thr">x1.0</b>')]),
+        ("p3", wd("cancel", "clockwise") - .2, T["s7"], [("NET TWIST", '<b id="v_net">TWISTING</b>')]),
+        ("p6", wd("gyro", "thousands") - .5, T["s12"], [("UPDATES / SEC", '<b id="v_ups">0</b>')]),
     ]
     for pid, a, z, rows in P:
         cells = "".join(f'<div class="cell"><small>{k}</small>{v}</div>' for k, v in rows)
         h.append(f'<div class="hud" id="{pid}"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>{cells}</div>')
         HIDE.append(f"#{pid}")
-        add(f'tl.fromTo("#{pid}",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{a:.3f});')
-        add(f'tl.fromTo("#{pid} .cell",{{opacity:0}},{{opacity:1,duration:.25,stagger:.08}},{a + .1:.3f});')
+        add(f'tl.fromTo("#{pid}",{{opacity:0,y:24,xPercent:-50,x:0}},{{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"}},{a:.3f});')
         add(f'tl.to("#{pid}",{{opacity:0,duration:.2}},{z - .22:.3f});')
     return "".join(h)
 
@@ -168,10 +165,7 @@ def labels():
     h = []
     for i, (txt, cls) in enumerate([("CW", "b"), ("CCW", "w"), ("CW", "b"), ("CCW", "w")]):
         h.append(f'<div class="pin {cls}" data-anchor="rot{i}">{txt}</div>')
-    h.append('<div class="pin w" data-anchor="mg">WEIGHT &middot; mg</div>')
-    h.append('<div class="pin b" data-anchor="thr">THRUST</div>')
     h.append('<div class="pin b lead" data-anchor="imu">IMU &middot; GYROSCOPE</div>')
-    h.append('<div class="pin w lead" data-anchor="mcu">MCU &middot; PROCESSOR</div>')
     return "".join(h)
 
 
@@ -189,7 +183,6 @@ def endcard(T):
     add(f'tl.fromTo("#endc .fol",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.4,ease:"power3.out"}},{Le("zurel") + .3:.3f});')
     EV.extend([[round(tz - .1, 3), "logo"], [round(wd("zurel", "engineered"), 3), "tag"]])
     # the breadcrumb leaves with the end card
-    add(f'tl.to("#crumb",{{opacity:0,duration:.3}},{a - .6:.3f});')
     return h
 
 
@@ -221,17 +214,17 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 .chap h2 { margin-top: 20px; font: 700 112px/.92 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; text-shadow: 0 6px 40px rgba(0,0,0,.65); }
 .chap h2 em { font-style: normal; color: #73B7FF; }
 .chap p { margin-top: 18px; font: 500 34px/1.25 "Barlow"; color: #B8B8B8; text-shadow: 0 2px 20px rgba(0,0,0,.8); }
-.chap .fx { margin-top: 20px; display: inline-block; padding: 12px 24px 14px; border: 1px solid rgba(115,183,255,.35); background: rgba(6,7,8,.55); border-radius: 6px; font-size: 44px; color: #DCEBFF; }
+.chap .fx { margin-top: 20px; display: inline-block; padding: 12px 24px 14px; border: 1px solid rgba(115,183,255,.35); background: rgba(6,7,8,.55); border-radius: 6px; font-size: 58px; color: #DCEBFF; }
 .chap .fx .katex { font-size: 1em; }
 .cap { position: absolute; left: 50%; top: 1160px; transform: translateX(-50%); max-width: 960px; white-space: nowrap; text-align: center; font: 700 90px/1 "Barlow Condensed"; letter-spacing: 1.5px; color: #F5F7FA; padding: 8px 24px 12px; background: rgba(6,7,8,.62); border-radius: 6px; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
 .cap .k { color: #73B7FF; }
-.hud { position: absolute; left: 70px; right: 70px; top: 1330px; display: flex; gap: 0; padding: 20px 8px; background: rgba(8,10,12,.62); border: 1px solid rgba(245,247,250,.14); }
+.hud { position: absolute; left: 50%; top: 1320px; transform: translateX(-50%); min-width: 360px; display: flex; justify-content: center; padding: 18px 34px 20px; background: rgba(8,10,12,.62); border: 1px solid rgba(245,247,250,.14); }
 .hud i { position: absolute; width: 14px; height: 14px; border-color: #73B7FF; border-style: solid; border-width: 0; }
 .hud .tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; } .hud .tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; }
 .hud .bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; } .hud .br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
 .hud .cell { flex: 1; padding: 0 22px; border-left: 1px solid rgba(245,247,250,.12); } .hud .cell:first-of-type { border-left: 0; }
 .hud small { display: block; font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #757575; margin-bottom: 12px; white-space: nowrap; }
-.hud b { display: block; font: 500 38px/1 "IBM Plex Mono"; color: #F5F7FA; white-space: nowrap; } .hud b.on { color: #73B7FF; }
+.hud b { display: block; font: 700 76px/1 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; white-space: nowrap; text-align: center; } .hud small { text-align: center; } .hud b.on { color: #73B7FF; }
 .hud sub { font-size: .6em; }
 .pin { position: absolute; left: 0; top: 0; padding: 8px 14px 9px; font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 2px; border-radius: 4px; white-space: nowrap; opacity: 0; background: rgba(6,7,8,.7); }
 .pin.b { color: #A4CEFF; border: 1px solid rgba(115,183,255,.7); } .pin.w { color: #F5F7FA; border: 1px solid rgba(245,247,250,.45); }
@@ -301,7 +294,7 @@ def main():
     caps = captions()
     lab = labels()
     end = endcard(T)
-    crumb = '<div id="crumb"><span><b>ZUREL</b> / HOW IT WORKS</span><span><em>QUADCOPTER</em></span></div>'
+    crumb = ""
     add("gsap.set(" + json.dumps(list(dict.fromkeys(HIDE))) + ",{opacity:0});")
     A.insert(0, A.pop())
     mix = "mix.wav" if os.path.exists(os.path.join(ROOT, "assets", "audio", "mix.wav")) else "vo.wav"
