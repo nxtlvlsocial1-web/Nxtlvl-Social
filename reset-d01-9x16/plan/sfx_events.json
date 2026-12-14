@@ -190,6 +190,11 @@
 "gain": -16
 },
 {
+"kind": "es_glasspop",
+"t": 12.84,
+"gain": -16
+},
+{
 "kind": "es_swish",
 "t": 14.37,
 "gain": -8
@@ -208,6 +213,11 @@
 "kind": "es_swish",
 "t": 17.92,
 "gain": -16
+},
+{
+"kind": "click",
+"t": 18.9,
+"gain": 0
 },
 {
 "kind": "es_whoosh_tech",

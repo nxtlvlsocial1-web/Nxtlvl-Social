@@ -61,8 +61,8 @@ def _rec(sel, props, t, kind):
             EARLY[(sel, k)] = (t, kind, v)
 
 
-def to(sel, frm, too, t, d, ease="power3.out", pre=True, rep=0):
-    r = f", repeat: {rep}, yoyo: true" if rep else ""
+def to(sel, frm, too, t, d, ease="power3.out", pre=True, rep=0, yoyo=True):
+    r = f", repeat: {rep}, yoyo: {'true' if yoyo else 'false'}" if rep else ""
     TL.append(f'tl.fromTo("{sel}", {js(frm)}, {{...{js(too)}, duration: {d:.3f}, ease: "{ease}", immediateRender: false{r}}}, {t:.3f});')
     if pre:
         _rec(sel, frm, t, "from")
@@ -140,6 +140,125 @@ def path(id_, d, color=INK, w=6):
             f'pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>')
 
 
+# ================================================================== flat cartoon characters (SVG, animated by part)
+INIT = []      # svgOrigin for each rotating part, set before the timeline is built
+
+
+def char_svg(cid, skin, hair, shirt, style="short", hold=None, shades=False, w=200, x=0, y=0, z=5, css=""):
+    """A flat cartoon person, viewBox 220x330. Animated parts: {cid}_aL / _aR arms (rotate about the shoulder),
+    _hd head (sways about the neck), _ey eyes (blink), _ec happy closed eyes, mouths _ms smile / _mh laugh /
+    _mf frown / _mo shocked, brows _bn neutral / _bw worried, _sw sweat, _fl camera flash.
+    hold: None, "phone", "dumbbells" or "camera"."""
+    h = round(w * 1.5)
+    INIT.extend([(f"#{cid}_aL", "64 240"), (f"#{cid}_aR", "156 240"), (f"#{cid}_hd", "110 200"), (f"#{cid}_ey", "110 130")])
+    stroke = f'stroke="{shirt}" stroke-width="30" stroke-linecap="round" fill="none"'
+    o = ['<ellipse cx="110" cy="324" rx="80" ry="8" fill="rgba(16,17,17,.13)"/>']
+    if style == "long":
+        o.append(f'<path d="M42 128 C40 66 78 46 110 46 C144 46 182 66 178 128 L186 250 C150 262 70 262 34 250 Z" fill="{hair}"/>')
+    if style == "bun":
+        o.append(f'<circle cx="110" cy="50" r="27" fill="{hair}"/>')
+    dumb = lambda cx: (f'<rect x="{cx - 24}" y="311" width="48" height="10" rx="4" fill="#4A4A4F"/>'
+                       f'<rect x="{cx - 32}" y="296" width="14" height="40" rx="4" fill="{INK}"/><rect x="{cx + 18}" y="296" width="14" height="40" rx="4" fill="{INK}"/>')
+    exL = dumb(52) if hold == "dumbbells" else ""
+    exR = dumb(168) if hold == "dumbbells" else ""
+    if hold == "camera":   # drawn upright for when the arm is raised (-165 deg)
+        exR = (f'<g transform="rotate(165 168 316)"><rect x="140" y="292" width="58" height="40" rx="9" fill="{INK}"/>'
+               f'<rect x="146" y="285" width="16" height="9" rx="2" fill="{INK}"/>'
+               f'<circle cx="169" cy="312" r="13" fill="#B9E3FF" stroke="#fff" stroke-width="4"/>'
+               f'<circle id="{cid}_fl" cx="150" cy="290" r="26" fill="#fff" style="opacity:0"/></g>')
+    o.append(f'<g id="{cid}_aL"><path d="M64 240 C52 266 48 292 52 314" {stroke}/><circle cx="52" cy="316" r="14" fill="{skin}"/>{exL}</g>')
+    armR = f'<g id="{cid}_aR"><path d="M156 240 C168 266 172 292 168 314" {stroke}/><circle cx="168" cy="316" r="14" fill="{skin}"/>{exR}</g>'
+    if hold == "phone":
+        armR = (f'<g id="{cid}_aR"><path d="M156 240 C184 262 178 290 146 288" {stroke}/>'
+                f'<rect x="112" y="232" width="42" height="68" rx="9" fill="{INK}"/><rect x="117" y="239" width="32" height="52" rx="5" fill="#FFD24A"/>'
+                f'<circle cx="142" cy="288" r="14" fill="{skin}"/></g>')
+    else:
+        o.append(armR)
+    o.append(f'<rect x="98" y="172" width="24" height="44" rx="10" fill="{skin}"/>')
+    o.append(f'<path d="M42 322 C42 244 72 206 110 206 C148 206 178 244 178 322 Z" fill="{shirt}"/>'
+             '<path d="M94 208 Q110 230 126 208" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="5"/>')
+    if hold == "phone":
+        o.append(armR)
+    hd = [f'<circle cx="48" cy="132" r="13" fill="{skin}"/><circle cx="172" cy="132" r="13" fill="{skin}"/>',
+          f'<circle cx="110" cy="124" r="64" fill="{skin}"/>']
+    if style in ("short", "band"):
+        hd.append(f'<path d="M46 122 C42 70 76 50 112 52 C150 54 180 78 174 124 C166 104 148 92 126 92 C118 102 100 106 84 98 C70 104 56 110 46 122 Z" fill="{hair}"/>')
+    if style == "band":
+        hd.append(f'<rect x="48" y="94" width="124" height="16" rx="8" fill="{PINK}"/>')
+    if style == "long":
+        hd.append(f'<path d="M46 126 C42 68 78 50 110 50 C148 50 180 72 174 126 C160 96 140 84 112 84 C90 92 66 100 46 126 Z" fill="{hair}"/>')
+    if style == "bun":
+        hd.append(f'<path d="M48 118 C48 74 78 58 110 58 C142 58 172 74 172 118 C150 96 70 96 48 118 Z" fill="{hair}"/>')
+    if style == "beanie":
+        hd.append(f'<path d="M42 118 C42 56 78 38 110 38 C142 38 178 56 178 118 Z" fill="{hair}"/>'
+                  '<rect x="38" y="104" width="144" height="24" rx="12" fill="rgba(0,0,0,.22)"/>'
+                  f'<circle cx="110" cy="34" r="15" fill="{hair}"/>')
+    if style == "cap":
+        hd.append(f'<path d="M48 110 C48 62 80 46 110 46 C140 46 172 62 172 110 Z" fill="{hair}"/>'
+                  f'<path d="M150 98 L204 104 C204 116 184 118 164 116 L150 112 Z" fill="{hair}"/>'
+                  '<rect x="46" y="100" width="128" height="12" rx="6" fill="rgba(0,0,0,.18)"/>')
+    br = 'stroke="rgba(16,17,17,.8)" stroke-width="5" stroke-linecap="round" fill="none"'
+    hd.append(f'<g id="{cid}_bn"><path d="M76 106 Q87 99 98 105" {br}/><path d="M122 105 Q133 99 144 106" {br}/></g>'
+              f'<g id="{cid}_bw" style="opacity:0"><path d="M76 108 L98 100" {br}/><path d="M144 108 L122 100" {br}/></g>')
+    hd.append(f'<g id="{cid}_ey"><ellipse cx="88" cy="130" rx="8" ry="11" fill="{INK}"/><ellipse cx="132" cy="130" rx="8" ry="11" fill="{INK}"/>'
+              '<circle cx="91" cy="126" r="3" fill="#fff"/><circle cx="135" cy="126" r="3" fill="#fff"/></g>'
+              f'<g id="{cid}_ec" style="opacity:0"><path d="M79 133 Q88 121 97 133" {br}/><path d="M123 133 Q132 121 141 133" {br}/></g>')
+    hd.append('<ellipse cx="72" cy="153" rx="12" ry="7" fill="#FF8FB8" opacity=".55"/><ellipse cx="148" cy="153" rx="12" ry="7" fill="#FF8FB8" opacity=".55"/>')
+    mo = f'stroke="{INK}" stroke-width="5" stroke-linecap="round" fill="none"'
+    smile = "M96 158 Q114 167 127 152" if shades else "M97 156 Q110 168 123 156"
+    hd.append(f'<path id="{cid}_ms" d="{smile}" {mo}/>'
+              f'<g id="{cid}_mh" style="opacity:0"><path d="M93 151 Q110 182 127 151 Z" fill="{INK}"/><path d="M101 167 Q110 160 119 167 Q110 175 101 167 Z" fill="#FF6B8F"/></g>'
+              f'<path id="{cid}_mf" d="M98 166 Q110 154 122 166" {mo} style="opacity:0"/>'
+              f'<ellipse id="{cid}_mo" cx="110" cy="163" rx="9" ry="12" fill="{INK}" style="opacity:0"/>')
+    if shades:
+        hd.append(f'<g><rect x="68" y="114" width="38" height="28" rx="11" fill="{INK}"/><rect x="114" y="114" width="38" height="28" rx="11" fill="{INK}"/>'
+                  f'<path d="M104 124 L116 124" stroke="{INK}" stroke-width="5"/><path d="M74 121 L90 121" stroke="#fff" stroke-width="4" opacity=".55"/>'
+                  '<path d="M120 121 L136 121" stroke="#fff" stroke-width="4" opacity=".55"/></g>')
+    hd.append(f'<path id="{cid}_sw" d="M166 88 Q176 104 166 112 Q156 104 166 88 Z" fill="#7CC8FF" style="opacity:0"/>')
+    o.append(f'<g id="{cid}_hd">' + "".join(hd) + "</g>")
+    return (f'<div class="chr" id="{cid}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;z-index:{z};{css}">'
+            f'<svg viewBox="0 0 220 330" width="{w}" height="{h}" overflow="visible">' + "".join(o) + "</svg></div>")
+
+
+def face(cid, mood, t):
+    """smile | laugh (closed eyes, open mouth) | sad (frown, worried brows) | shock (O mouth, worried brows)."""
+    m = {"smile": "ms", "laugh": "mh", "sad": "mf", "shock": "mo"}[mood]
+    for k in ("ms", "mh", "mf", "mo"):
+        st(f"#{cid}_{k}", {"opacity": 1 if k == m else 0}, t)
+    worried = mood in ("sad", "shock")
+    st(f"#{cid}_bn", {"opacity": 0 if worried else 1}, t); st(f"#{cid}_bw", {"opacity": 1 if worried else 0}, t)
+    st(f"#{cid}_ey", {"opacity": 0 if mood == "laugh" else 1}, t); st(f"#{cid}_ec", {"opacity": 1 if mood == "laugh" else 0}, t)
+
+
+def life(cid, t0, t1, seed=0, sway=3):
+    """Idle: the head sways, the eyes blink every 1.4-2.4 s."""
+    rd = random.Random(seed)
+    per = rd.uniform(1.1, 1.5)
+    n = int((t1 - t0) / (per / 2))
+    if n >= 2:
+        to(f"#{cid}_hd", {"rotation": -sway}, {"rotation": sway}, t0, per / 2, "sine.inOut", pre=False, rep=n - 1)
+    t = t0 + rd.uniform(0.3, 0.9)
+    while t < t1 - 0.2:
+        to(f"#{cid}_ey", {"scaleY": 1}, {"scaleY": 0.1}, t, 0.07, "power1.in", pre=False, rep=1)
+        t += rd.uniform(1.4, 2.4)
+
+
+def arm(cid, side, a0, a1, t, d=0.25, ease="back.out(1.6)"):
+    to(f"#{cid}_a{side}", {"rotation": a0}, {"rotation": a1}, t, d, ease, pre=False)
+
+
+def wave(cid, side, t, n=2):
+    up = -150 if side == "R" else 150
+    arm(cid, side, 0, up, t, 0.22)
+    to(f"#{cid}_a{side}", {"rotation": up}, {"rotation": up + (28 if side == "R" else -28)}, t + 0.22, 0.15, "sine.inOut", pre=False, rep=2 * n - 1)
+    arm(cid, side, up, 0, t + 0.22 + 0.3 * n, 0.3, "power2.inOut")
+
+
+def jump(sel, t, h=34):
+    to(sel, {"y": 0}, {"y": -h}, t, 0.16, "power2.out", pre=False, rep=1)
+
+
+
 # ================================================================== S1 hook: the 5, then five rule tiles
 tiles = "".join(f'<div class="tile" id="tl{i}"><b>{i + 1}</b></div>' for i in range(5))
 scene("s1", '<div id="rays1"></div><div id="big5"><b>5</b></div>' f'<div id="tiles">{tiles}</div>'
@@ -207,12 +326,19 @@ punch("#cnt2", t_pop1, 1.12)
 # ================================================================== S3 rule 2: viewers choose topics -> one niche
 TOP = [("FITNESS", LIME), ("MEMES", "#FFB3D2"), ("TRAVEL", "#B9E3FF")]
 chips = "".join(f'<b class="chip" id="ch{i}"><i></i>{t}</b>' for i, (t, c) in enumerate(TOP))
-vcs = "".join(f'<div class="rc" id="tc{i}" style="left:{150 + i * 290}px"><u style="background:{c}"></u><em>{t}</em>'
-              f'<i></i><i></i><i></i><span class="play"></span></div>' for i, (t, c) in enumerate(TOP))
+CARD_BG = ("#EFFCDB", "#FFE8F1", "#E6F4FF")
+NICHE = [char_svg("k0", "#C98E68", "#1E1A1A", INK, "band", "dumbbells", w=200, x=15, y=108, z=2),
+         char_svg("k1", "#F5D2B0", "#E2A33B", "#7C6CFF", "long", "phone", w=200, x=15, y=108, z=2, css="transform-origin:50% 100%"),
+         char_svg("k2", "#8D5A3B", "#FFB020", "#2FA36B", "cap", "camera", w=200, x=15, y=108, z=2)]
+PROPS = ["", ''.join(f'<b class="ha" id="ha{j}" style="left:{(24, 150, 30)[j]}px;top:{(92, 112, 170)[j]}px">HA</b>' for j in range(3)),
+         '<i class="sun" id="sun3"></i><i class="cld" style="left:22px;top:104px"></i>'
+         '<svg class="pln" id="pln3" viewBox="0 0 60 40"><path d="M2 22 L58 14 L52 24 L34 24 L22 38 L16 38 L22 24 L8 26 Z" fill="#fff" stroke="#101111" stroke-width="3" stroke-linejoin="round"/></svg>']
+vcs = "".join(f'<div class="rc" id="tc{i}" style="left:{120 + i * 305}px;background:{CARD_BG[i]}"><u style="background:{c}"></u><em>{t}</em>'
+              f'{PROPS[i]}{NICHE[i]}</div>' for i, (t, c) in enumerate(TOP))
 scene("s3", '<div class="card" id="pan3"><div id="who3"><i></i><i></i></div><small>VIEWER\'S TOPICS</small>'
       f'<div id="chips">{chips}</div></div>'
       '<div id="cur3"><i></i></div>' + vcs +
-      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar3", "M240 868 C240 940 470 930 540 960", PINK, 6) + '</svg>'
+      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar3", "M240 868 C250 905 450 880 520 900", PINK, 6) + '</svg>'
       '<div class="pill ink" id="sh3">SHOWN TO FITNESS FANS</div>'
       '<div class="stamp" id="sn3">ONE NICHE</div>', S3, S4)
 to("#pan3", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, S3 + 0.05, 0.32, "power3.out")
@@ -233,18 +359,20 @@ tni = W("stick") - 0.05
 for i in (1, 2):
     to(f"#tc{i}", {"opacity": 1, "y": 0, "rotation": 0}, {"opacity": 0, "y": 220, "rotation": 14 if i == 2 else -10}, tni, 0.42, "power2.in", pre=False)
 sfx("es_whoosh_tech", tni, -12)
-to("#tc0", {"x": 0, "scale": 1, "borderColor": LINE}, {"x": 240, "scale": 1.18, "borderColor": PINK}, tni + 0.1, 0.45, "power3.inOut", pre=False)
+to("#tc0", {"x": 0, "scale": 1, "borderColor": LINE}, {"x": 305, "scale": 1.15, "borderColor": PINK}, tni + 0.1, 0.45, "power3.inOut", pre=False)
 draw("#ar3", tni + 0.45, 0.35)
 pop("#sh3", tni + 0.6, 0.3)
 to("#sn3", {"opacity": 0, "scale": 1.7, "rotation": -14}, {"opacity": 1, "scale": 1, "rotation": -6}, W("niche") - 0.08, 0.2, "power4.in")
-sfx("es_rstamp", W("niche") + 0.1, -4); shake(W("niche") + 0.1, 4); sparkle(W("niche") + 0.1, 760, 1130, n=7, r=170)
+sfx("es_rstamp", W("niche") + 0.1, -4); shake(W("niche") + 0.1, 4); sparkle(W("niche") + 0.1, 800, 1220, n=7, r=170)
 
 # ================================================================== S4 rule 3: re-upload someone's video -> buried
-scene("s4", '<small class="lab" id="sl4" style="left:120px">SOMEONE ELSE</small><small class="lab" id="yp4" style="left:720px"><i class="mini"></i>YOUR PAGE</small>'
+scene("s4", '<small class="lab" id="sl4" style="left:215px">SOMEONE ELSE</small><small class="lab" id="yp4" style="left:660px"><i class="mini"></i>YOUR PAGE</small>'
       '<div class="vc" id="og4"><span class="play"></span><em>@someone_else</em><b class="pill ink" id="orig4">ORIGINAL</b></div>'
-      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar4", "M260 750 C360 640 700 640 800 750", PINK, 7) + '</svg>'
+      + char_svg("c4a", "#C98E68", "#1E1A1A", LIME, "bun", w=170, x=25, y=983, z=5) +
+      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar4", "M330 780 C420 650 680 650 775 780", PINK, 7) + '</svg>'
       '<div class="pill ink" id="cp4l">COPY + PASTE</div>'
-      '<div id="pit4"><div class="vc" id="cpy4"><span class="play"></span><em>@someone_else</em>'
+      '<div id="pit4">' + char_svg("c4b", "#F5D2B0", PINK, "#2B2B2E", "beanie", shades=True, w=170, x=470, y=983, z=5) +
+      '<div class="vc" id="cpy4"><span class="play"></span><em>@someone_else</em>'
       '<div class="stamp" id="ru4">RE-UPLOAD</div></div></div>'
       '<i id="gnd4"></i>'
       '<div id="rch4"><small>YOUR REACH</small><div class="bar"><i id="rb4"></i></div></div>'
@@ -257,7 +385,7 @@ to("#rb4", {"scaleX": 0}, {"scaleX": 1}, S4 + 0.35, 0.5, "power2.out")
 tru = W("re-upload") - 0.08
 draw("#ar4", tru - 0.1, 0.4)
 pop("#cp4l", tru + 0.05, 0.28)
-to("#cpy4", {"opacity": 0, "x": -550, "y": -10, "rotation": -8}, {"opacity": 1, "x": 0, "y": 0, "rotation": 4}, tru, 0.5, "power3.out")
+to("#cpy4", {"opacity": 0, "x": -445, "y": -10, "rotation": -8}, {"opacity": 1, "x": 0, "y": 0, "rotation": 4}, tru, 0.5, "power3.out")
 sfx("es_swish", tru - 0.05, -8)
 enter("#yp4", W("accounts") - 0.05, 16, 0.25)
 to("#ru4", {"opacity": 0, "scale": 1.8, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -9}, W("videos") - 0.05, 0.18, "power4.in")
@@ -276,10 +404,11 @@ for k in range(8):
 # ================================================================== S5 rule 4: the phone app moves onto a desktop
 tracks = "".join(f'<i class="trk" id="tk{i}" style="top:{150 + i * 44}px;left:{40 + i * 30}px;width:{300 - i * 50}px;background:{c}"></i>'
                  for i, c in enumerate((PINK, LIME, "#B9E3FF")))
-scene("s5", '<div id="ph5"><i></i><b>EDITS</b></div>'
+scene("s5", '<div id="ph5"><i></i><img class="elg" id="elg5" src="assets/img/edits_logo.jpg"><b id="eln5">Edits</b></div>'
       '<div id="lap"><div id="lid"><div id="scr5"><div id="pv5"><span class="play"></span></div>' + tracks +
-      '<i id="phd5"></i><i id="cur5"></i><small>EDITS · DESKTOP</small></div></div><i id="base"></i></div>'
-      '<div class="pill pink" id="mac5">MAC ONLY</div>', S5, S6)
+      '<i id="phd5"></i><i id="cur5"></i><img class="elg" id="elg5b" src="assets/img/edits_logo.jpg">'
+      '<small id="els5"><img class="elg" src="assets/img/edits_logo.jpg">EDITS · DESKTOP</small></div></div><i id="base"></i></div>'
+      '<div class="pill pink" id="mac5">MAC ONLY</div>' + char_svg("c5", "#E8B48C", "#5A3A2A", "#B9E3FF", "short", w=180, x=60, y=1150, z=5), S5, S6)
 to("#ph5", {"opacity": 0, "y": 80}, {"opacity": 1, "y": 0}, S5 + 0.02, 0.3, "back.out(1.6)")
 tdk = W("desktop") - 0.15
 to("#lap", {"opacity": 0, "y": 60}, {"opacity": 1, "y": 0}, tdk - 0.25, 0.3, "power3.out")
@@ -458,7 +587,7 @@ for i in range(3):
     bob(f"#tc{i}", W("topics") + 0.3, tni - 0.02, 9, 1.0 + 0.12 * i)
 to("#who3", {"scale": 1}, {"scale": 1.18}, S3 + 0.3, 0.3, "sine.inOut", pre=False, rep=int((tch - S3 - 0.4) / 0.3))
 ring("rg3a", 240, 828, 160, tch)
-hearts(W("niche") + 0.15, 490, 980, n=7, spread=130, end=S4)
+hearts(W("niche") + 0.15, 540, 960, n=7, spread=130, end=S4)
 bob("#sh3", tni + 0.95, S4 - 0.2, 6, 0.7)
 
 # S4 extras: an ORIGINAL badge, a wobbling copy, chevrons pointing down at the reach bar
@@ -479,6 +608,68 @@ ring("rg5a", 540, 870, 760, tdk + 0.3, LIME, 0.8)
 sparkle(tdk + 0.35, 540, 860, n=8, r=380)
 bob("#mac5", W("mac") + 0.4, S6 - 0.2, 7, 0.6)
 bob("#ph5", S5 + 0.35, tdk + 0.05, 10, 0.8)
+
+
+# ================================================================== characters in context + the Edits logo
+# rule 2: three niches, each doing its thing
+ttp = W("topics") - 0.1
+st("#k0_aL", {"rotation": 115}, S3); st("#k0_aR", {"rotation": -115}, S3)
+nrep = int((tni + 0.5 - ttp) / 0.32)
+to("#k0_aL", {"rotation": 115}, {"rotation": 168}, ttp + 0.2, 0.32, "power1.inOut", pre=False, rep=nrep)
+to("#k0_aR", {"rotation": -115}, {"rotation": -168}, ttp + 0.2, 0.32, "power1.inOut", pre=False, rep=nrep)
+face("k0", "laugh", S3)
+to("#k0_sw", {"opacity": 0, "y": 0}, {"opacity": 1, "y": 22}, ttp + 0.5, 0.5, "power1.in", pre=False, rep=6, yoyo=False)
+life("k0", ttp + 0.2, S4, 3, 2)
+face("k1", "laugh", S3)
+to("#k1", {"rotation": -3}, {"rotation": 3}, ttp + 0.25, 0.09, "sine.inOut", pre=False, rep=int((tni + 0.5 - ttp) / 0.09))
+for j in range(3):
+    to(f"#ha{j}", {"opacity": 0, "scale": 0.4, "y": 0}, {"opacity": 1, "scale": 1, "y": -16}, ttp + 0.3 + 0.18 * j, 0.3, "back.out(2)",
+       rep=int((tni - ttp) / 0.3), pre=(j == 0))
+arm("k2", "R", 0, -165, ttp + 0.3, 0.3)
+for k in range(int((tni + 0.4 - ttp - 0.7) / 0.8)):
+    to("#k2_fl", {"opacity": 0.95, "scale": 0.3}, {"opacity": 0, "scale": 1.4}, ttp + 0.7 + 0.8 * k, 0.25, "power2.out", pre=False)
+life("k2", ttp + 0.2, S4, 5)
+to("#pln3", {"x": -80}, {"x": 300}, ttp, 1.4, "none", rep=3, yoyo=False)
+to("#sun3", {"scale": 1}, {"scale": 1.12}, ttp, 0.5, "sine.inOut", pre=False, rep=6)
+jump("#k0", W("niche") + 0.1, 30)
+
+# rule 3: the original creator waves, points at their video, worries at the re-upload, cheers at "buried"
+pop("#c4a", S4 + 0.1, 0.32, 0.6); sfx("es_glasspop", S4 + 0.12, -16)
+life("c4a", S4 + 0.3, S5, 11)
+wave("c4a", "R", S4 + 0.35, 2)
+arm("c4a", "R", 0, -78, W("people's") - 0.1, 0.25)
+arm("c4a", "R", -78, 0, tru + 0.25, 0.3, "power2.inOut")
+face("c4a", "sad", tru + 0.3)
+to("#c4a_sw", {"opacity": 0, "y": -6}, {"opacity": 1, "y": 0}, tru + 0.35, 0.25, "power2.out")
+to("#c4a_hd", {"rotation": -7}, {"rotation": 7}, tru + 0.35, 0.09, "sine.inOut", pre=False, rep=5)
+face("c4a", "laugh", tb + 0.45); st("#c4a_sw", {"opacity": 0}, tb + 0.45)
+arm("c4a", "L", 0, 155, tb + 0.45, 0.25); arm("c4a", "R", 0, -155, tb + 0.45, 0.25)
+jump("#c4a", tb + 0.5, 34); jump("#c4a", tb + 0.85, 24)
+sparkle(tb + 0.55, 110, 1010, n=6, r=110)
+# the copycat sneaks in, shows off the copy, then sinks with it
+to("#c4b", {"opacity": 0, "x": -70}, {"opacity": 1, "x": 0}, W("accounts") - 0.05, 0.35, "power2.out")
+life("c4b", W("accounts") + 0.3, S5, 13)
+to("#c4b", {"rotation": -4}, {"rotation": 4}, W("accounts") + 0.3, 0.2, "sine.inOut", pre=False, rep=int((tru - W("accounts")) / 0.2))
+arm("c4b", "R", 0, -80, tru + 0.4, 0.25)
+arm("c4b", "L", 0, 40, W("videos"), 0.2)
+face("c4b", "shock", tb - 0.05)
+arm("c4b", "L", 40, 160, tb - 0.05, 0.2); arm("c4b", "R", -80, -160, tb - 0.05, 0.2)
+st("#c4b_sw", {"opacity": 1}, tb - 0.05)
+to("#c4b", {"y": 0}, {"y": 600}, tb + 0.02, 0.5, "power3.in", pre=False)
+
+# rule 4: Edits logo on the phone pops on "Edits"; the laptop screen carries it; a creator cheers on "desktop"
+ted = W("edits") - 0.06
+pop("#elg5", ted, 0.32, 0.2); enter("#eln5", ted + 0.1, 14, 0.2)
+ring("rg5b", 540, 840, 300, ted); sfx("click", ted + 0.04, 0); sparkle(ted + 0.05, 540, 840, n=6, r=150)
+to("#elg5", {"rotation": -6}, {"rotation": 6}, ted + 0.35, 0.18, "sine.inOut", pre=False, rep=int((tdk - ted - 0.3) / 0.18))
+pop("#elg5b", tdk + 0.5, 0.3, 0.2); enter("#els5", tdk + 0.6, 10, 0.25)
+pop("#c5", S5 + 0.15, 0.3, 0.6)
+life("c5", S5 + 0.4, S6, 17)
+face("c5", "laugh", tdk + 0.35)
+arm("c5", "L", 0, 155, tdk + 0.35, 0.25); arm("c5", "R", 0, -155, tdk + 0.35, 0.25)
+jump("#c5", tdk + 0.4, 34)
+arm("c5", "L", 155, 0, W("mac") - 0.2, 0.25, "power2.inOut"); arm("c5", "R", -155, -78, W("mac") - 0.2, 0.25)
+face("c5", "smile", W("mac") - 0.2)
 
 # S6 extras: a light shimmer, chevrons down on NOT RECOMMENDED, then up + hearts on the AI label
 to("#shm6", {"x": -700}, {"x": 900}, S6 + 0.6, 0.8, "power2.inOut")
@@ -593,7 +784,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .hl span.num {{ color: {PINK}; }}
 .card {{ position: absolute; background: #fff; border-radius: 34px; box-shadow: 0 24px 60px rgba(120,60,80,.12), 0 2px 0 rgba(16,17,17,.04); border: 2px solid {LINE}; opacity: 0; }}
 .card small, .lab {{ font: 600 24px Poppins; letter-spacing: 5px; color: {GREY}; }}
-.lab {{ position: absolute; top: 700px; opacity: 0; }}
+.lab {{ position: absolute; top: 730px; opacity: 0; }}
 .pill {{ position: absolute; font: 700 36px Poppins; border-radius: 40px; padding: 12px 30px; letter-spacing: 1px; opacity: 0; white-space: nowrap; z-index: 6; }}
 .pill.lime {{ background: {LIME}; color: {INK}; }} .pill.pink {{ background: {PINK}; color: #fff; }} .pill.ink {{ background: {INK}; color: {LIME}; }}
 .stamp {{ position: absolute; font: 84px Bebas; color: {PINK}; border: 8px solid {PINK}; border-radius: 14px; padding: 6px 26px 0; letter-spacing: .04em; opacity: 0; white-space: nowrap; background: rgba(253,244,244,.85); z-index: 6; }}
@@ -627,25 +818,37 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .chip i {{ width: 14px; height: 26px; border: solid #fff; border-width: 0 6px 6px 0; transform: rotate(45deg) translateY(-4px); opacity: 0; margin-right: 4px; }}
 #cur3 {{ position: absolute; left: 196px; top: 790px; width: 64px; height: 64px; border-radius: 50%; background: rgba(16,17,17,.22); border: 4px solid {INK}; z-index: 8; opacity: 0; }}
 #cur3 i {{ position: absolute; inset: -4px; border-radius: 50%; border: 4px solid {PINK}; opacity: 0; }}
-.rc {{ position: absolute; top: 960px; width: 200px; height: 356px; border-radius: 26px; background: #fff; border: 3px solid {LINE}; transform-origin: 50% 50%; overflow: hidden; opacity: 0;
+.rc {{ position: absolute; top: 940px; width: 230px; height: 400px; border-radius: 26px; background: #fff; border: 3px solid {LINE}; transform-origin: 50% 50%; overflow: hidden; opacity: 0;
   box-shadow: 0 16px 36px rgba(120,60,80,.12); }}
-.rc u {{ position: absolute; left: 0; right: 0; top: 0; height: 64px; }}
+.rc u {{ position: absolute; left: 0; right: 0; top: 0; height: 60px; z-index: 3; }}
+.rc em {{ z-index: 4; }}
+.chr {{ position: absolute; display: block; }}
+.chr svg {{ display: block; overflow: visible; }}
+.ha {{ position: absolute; font: 46px Bebas; color: {PINK}; opacity: 0; z-index: 4; }}
+.sun {{ position: absolute; left: 160px; top: 80px; width: 52px; height: 52px; border-radius: 50%; background: #FFD24A; box-shadow: 0 0 0 10px rgba(255,210,74,.3); display: block; }}
+.cld {{ position: absolute; width: 70px; height: 26px; border-radius: 14px; background: #fff; display: block; }}
+.pln {{ position: absolute; left: 0; top: 140px; width: 60px; height: 40px; z-index: 1; }}
+.elg {{ display: block; width: 120px; height: 120px; border-radius: 26%; box-shadow: 0 10px 24px rgba(16,17,17,.2); }}
+#ph5 {{ flex-direction: column; gap: 14px; }}
+#ph5 b {{ font: 600 30px Poppins !important; opacity: 0; }}
+#elg5, #elg5b {{ opacity: 0; }}
+#elg5b {{ position: absolute; left: 18px; top: 18px; width: 72px; height: 72px; }}
+#els5 {{ display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; }}
+#els5 img {{ width: 30px; height: 30px; border-radius: 8px; box-shadow: none; }}
 .rc em {{ position: absolute; left: 18px; top: 18px; font: 700 24px Poppins; font-style: normal; letter-spacing: 3px; color: {INK}; }}
-.rc i {{ position: absolute; left: 20px; height: 12px; border-radius: 6px; background: #EFE6E6; }}
-.rc i:nth-of-type(1) {{ top: 260px; width: 120px; }} .rc i:nth-of-type(2) {{ top: 284px; width: 150px; }} .rc i:nth-of-type(3) {{ top: 308px; width: 90px; }}
-.rc .play {{ left: 76px; top: 130px; }}
-#sh3 {{ left: 330px; top: 1352px; font-size: 26px; padding: 8px 22px; }}
-#sn3 {{ left: 600px; top: 1080px; }}
+#sh3 {{ left: 350px; top: 1392px; font-size: 26px; padding: 8px 22px; }}
+#sn3 {{ left: 610px; top: 1170px; }}
 /* S4 */
-.vc {{ position: absolute; width: 260px; height: 462px; border-radius: 30px; overflow: hidden; opacity: 0;
+.vc {{ position: absolute; width: 230px; height: 410px; border-radius: 30px; overflow: hidden; opacity: 0;
   background: linear-gradient(160deg, #6b74ff 0%, #b95cff 55%, #ff7a9a 100%); border: 3px solid rgba(255,255,255,.6); box-shadow: 0 20px 44px rgba(90,60,160,.25); }}
-.vc .play {{ left: 102px; top: 195px; border-left-color: rgba(255,255,255,.9); }}
-.vc em {{ position: absolute; left: 20px; bottom: 22px; font: 700 24px Poppins; font-style: normal; color: #fff; }}
-#og4 {{ left: 120px; top: 760px; }}
+.vc .play {{ left: 90px; top: 170px; border-left-color: rgba(255,255,255,.9); }}
+.vc em {{ position: absolute; left: 18px; top: 66px; font-size: 21px !important; font: 700 24px Poppins; font-style: normal; color: #fff; }}
+#og4 {{ left: 215px; top: 790px; }}
+#cpy4 em {{ top: 20px; }}
 #pit4 {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1240px; overflow: hidden; }}
-#cpy4 {{ left: 670px; top: 770px; overflow: visible; }}
-#ru4 {{ left: -14px; top: 290px; font-size: 62px; padding: 4px 18px 0; }}
-#cp4l {{ left: 420px; top: 640px; font-size: 24px; padding: 8px 20px; }}
+#cpy4 {{ left: 660px; top: 790px; overflow: visible; }}
+#ru4 {{ left: -16px; top: 250px; font-size: 62px; padding: 4px 18px 0; }}
+#cp4l {{ left: 425px; top: 655px; font-size: 24px; padding: 8px 20px; }}
 #gnd4 {{ position: absolute; left: 90px; top: 1238px; width: 900px; height: 8px; border-radius: 4px; background: {INK}; transform-origin: 0 50%; }}
 .dirt {{ position: absolute; left: 790px; top: 1220px; width: 22px; height: 22px; border-radius: 50%; background: #8a7f7a; opacity: 0; }}
 #rch4 {{ position: absolute; left: 620px; top: 1300px; width: 320px; opacity: 0; }}
@@ -777,6 +980,7 @@ html = f"""<!doctype html>
 </div>
 <script>
 window.__timelines = window.__timelines || {{}};
+{chr(10).join(f'gsap.set("{s_}", {{svgOrigin: "{o_}"}});' for s_, o_ in INIT)}
 const tl = gsap.timeline({{paused: true}});
 {chr(10).join(TL)}
 tl.set({{}}, {{}}, {DUR:.2f});
