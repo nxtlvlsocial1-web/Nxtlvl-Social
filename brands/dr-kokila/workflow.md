@@ -43,6 +43,8 @@ As used for `kokila-peace-9x16`:
 8. **Fetch stock footage** by id with `tools/pexels_fetch.py` (videos.pexels.com, no key); check every clip for the
    client's people rules (Indian people, no religious marks); make vertical full-screen crops from 4K
    (`build/broll_vertical.py`, x264 crf 14).
+   **No clip from an earlier reel** (owner, 2026-12-14): `python3 tools/broll_ledger.py check dr-kokila <project> <ids>`
+   before cutting, `add` once they are in the preview (ledger: `brands/dr-kokila/broll_used.json`).
 9. **Compose** in HyperFrames (`build/generate.py` writes `index.html`; `VARIANT=A|B` for the two trial cuts): modes split /
    ref / full, hook box, captions, minimal graphics, zoom-blur transitions.
 10. **Music** (`build/music.py`): Openverse track, bed at -19 LUFS, sidechain-ducked; check with earshot.
@@ -120,6 +122,7 @@ As used for `kokila-peace-9x16`:
 | 23 | verify_mix "VERDICT: NEEDS FIX" on every render | Its fixed -4 dBTP rule vs our -2 dBTP master | Accepted at the -2 dBTP house ceiling | Known false alarm |
 | 24 | Copyright risk | Reference reel used celebrity photos / TV / film clips | Not copied; podcast clips short and credited | |
 | 25 | Unrecorded script lines | Script and take differ | First as on-screen text, then removed (owner) | Only her spoken lines |
+| 26 | Five clips in the wounds preview had been in earlier reels (head-shaking man from peace; window and woman looking down from sixthings, two more from a sixthings preview) | Sourcing only checked the people rules, not past reels | Swapped all five; ledger `brands/dr-kokila/broll_used.json` + `tools/broll_ledger.py` | Never reuse a B-roll clip across videos; run the ledger check |
 
 ## 5. Delivery rules
 
@@ -147,6 +150,7 @@ As used for `kokila-peace-9x16`:
 2. Text hook held 5-6 s on the split screen, red text on a white box; subtitles royal-blue pill with yellow keywords.
 3. Reference footage full screen most of the time; her full screen / split only now and then.
 4. Stock clips: Indian people only (or no faces), nothing religious (no hijab, bindi, turban, cross); frame-check each.
+   None used in an earlier reel: `tools/broll_ledger.py check` first, `add` after the preview.
 5. Calm music (solo piano worked); Openverse CC0 / CC BY only, credit CC BY; SFX from Openverse first (try Freesound
    previews via `sfx_fetch.py`), OGA CC0 as fallback.
 6. Only her clean spoken lines; no glances, no false starts, no end gap; transcribe each piece separately.

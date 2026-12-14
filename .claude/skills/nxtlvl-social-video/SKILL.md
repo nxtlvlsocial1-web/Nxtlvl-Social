@@ -54,6 +54,10 @@ Build the **master** at the first row the request needs, then make the other for
 - **One message per video.** End on a clear CTA card (follow, link in bio, shop now) held ≥ 1.5 s.
 - **Loopable** when it's a Reel/TikTok under 15 s: the last frame should cut cleanly back to the first.
 - Music: only licensed or generated tracks (`/media-use`). Never pull audio from a random URL.
+- **Never reuse a stock / reference B-roll clip across videos** (owner, 2026-12-14). Each client's used clips are
+  listed in `brands/<client>/broll_used.json`. Before cutting B-roll run
+  `python3 tools/broll_ledger.py check <client> <project> <ids>` and swap anything it flags. Once the clips are in
+  the preview, record them with `add`. Alternates that were never cut in don't count.
 
 ## 4. Brand kits
 

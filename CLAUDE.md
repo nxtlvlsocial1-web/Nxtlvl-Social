@@ -110,6 +110,8 @@ Our own skills (currently `nxtlvl-social-video`) are ours to edit.
   Never use the owner's cookies or pose as a browser; for a refused link, ask for the file and run `--file VIDEO.mp4`.
   Downloaded reels are references only, never reused.
 - Pexels stock clips by id without an API key: `python3 tools/pexels_fetch.py` (prefer UHD sources).
+- Never reuse a stock / reference B-roll clip in a second video (owner, 2026-12-14). Check new clips against the
+  client's `brands/<client>/broll_used.json` with `python3 tools/broll_ledger.py check`, then record them with `add`.
 
 ## Repo layout
 
@@ -125,7 +127,8 @@ backend/              Cloudflare Worker: serves website/ and the Book-a-call API
                       via Resend); npm test runs it locally, npm run deploy ships it. See backend/README.md
 nxtlvl-social-audit/  SEO audit of website/index.html: FULL-AUDIT-REPORT.md, ACTION-PLAN.md, PDF, findings/
 motion-canvas/        Motion Canvas project (code-driven animation in TypeScript): npm install, npm start
-tools/               see_link.py (see a reel from its link), pexels_fetch.py (stock clips by id)
+tools/               see_link.py (see a reel from its link), pexels_fetch.py (stock clips by id),
+                     broll_ledger.py (B-roll already used per client, so no clip repeats)
 <project>/            One HyperFrames project per video and aspect ratio, e.g. spring-drop-9x16/
 ```
 
