@@ -1,0 +1,382 @@
+[
+{
+"kind": "es_boom",
+"t": 0,
+"gain": -4
+},
+{
+"kind": "es_glasspop",
+"t": 0.06,
+"gain": -12
+},
+{
+"kind": "es_glasspop",
+"t": 1.055,
+"gain": -8
+},
+{
+"kind": "es_whoosh_tech",
+"t": 1.705,
+"gain": -10
+},
+{
+"kind": "domino0",
+"t": 2.412,
+"gain": -10
+},
+{
+"kind": "domino1",
+"t": 2.542,
+"gain": -10
+},
+{
+"kind": "domino2",
+"t": 2.672,
+"gain": -10
+},
+{
+"kind": "domino3",
+"t": 2.802,
+"gain": -10
+},
+{
+"kind": "domino0",
+"t": 2.932,
+"gain": -10
+},
+{
+"kind": "es_success",
+"t": 3.095,
+"gain": -10
+},
+{
+"kind": "es_swish",
+"t": 3.31,
+"gain": -16
+},
+{
+"kind": "click",
+"t": 3.852,
+"gain": 2
+},
+{
+"kind": "es_toggle",
+"t": 3.852,
+"gain": -10
+},
+{
+"kind": "es_whoosh_tech",
+"t": 4.565,
+"gain": -10
+},
+{
+"kind": "click",
+"t": 4.855,
+"gain": -12
+},
+{
+"kind": "click",
+"t": 4.996,
+"gain": -12
+},
+{
+"kind": "click",
+"t": 5.123,
+"gain": -12
+},
+{
+"kind": "click",
+"t": 5.241,
+"gain": -12
+},
+{
+"kind": "click",
+"t": 5.353,
+"gain": -12
+},
+{
+"kind": "es_glasspop",
+"t": 5.408,
+"gain": -8
+},
+{
+"kind": "shutter",
+"t": 5.92,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 5.98,
+"gain": -16
+},
+{
+"kind": "shutter",
+"t": 6.388,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 6.447,
+"gain": -16
+},
+{
+"kind": "shutter",
+"t": 6.855,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 6.915,
+"gain": -16
+},
+{
+"kind": "shutter",
+"t": 7.322,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 7.382,
+"gain": -16
+},
+{
+"kind": "shutter",
+"t": 7.79,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 7.85,
+"gain": -16
+},
+{
+"kind": "es_swish",
+"t": 7.91,
+"gain": -16
+},
+{
+"kind": "es_glasspop",
+"t": 7.94,
+"gain": -8
+},
+{
+"kind": "es_swish",
+"t": 8.1,
+"gain": -10
+},
+{
+"kind": "click",
+"t": 8.4,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 8.46,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 8.52,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 8.58,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 8.64,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 8.845,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 9.417,
+"gain": -6
+},
+{
+"kind": "typing",
+"t": 9.709,
+"gain": -12
+},
+{
+"kind": "typing",
+"t": 9.906,
+"gain": -12
+},
+{
+"kind": "typing",
+"t": 10.104,
+"gain": -12
+},
+{
+"kind": "typing",
+"t": 10.301,
+"gain": -12
+},
+{
+"kind": "es_rstamp",
+"t": 10.348,
+"gain": -8
+},
+{
+"kind": "es_swish",
+"t": 10.62,
+"gain": -12
+},
+{
+"kind": "click",
+"t": 10.648,
+"gain": 0
+},
+{
+"kind": "es_whoosh_tech",
+"t": 10.698,
+"gain": -12
+},
+{
+"kind": "es_swish",
+"t": 10.76,
+"gain": -16
+},
+{
+"kind": "es_swish",
+"t": 10.84,
+"gain": -8
+},
+{
+"kind": "click",
+"t": 11.04,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 11.64,
+"gain": -8
+},
+{
+"kind": "click",
+"t": 11.84,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 12.44,
+"gain": -8
+},
+{
+"kind": "click",
+"t": 12.64,
+"gain": -4
+},
+{
+"kind": "es_boom",
+"t": 13.29,
+"gain": -4
+},
+{
+"kind": "es_swish",
+"t": 13.61,
+"gain": -16
+},
+{
+"kind": "es_glasspop",
+"t": 14.007,
+"gain": -14
+},
+{
+"kind": "es_rstamp",
+"t": 15.253,
+"gain": -4
+},
+{
+"kind": "click",
+"t": 15.59,
+"gain": -4
+},
+{
+"kind": "buzz",
+"t": 15.9,
+"gain": -10
+},
+{
+"kind": "es_boom",
+"t": 16.837,
+"gain": -8
+},
+{
+"kind": "es_swish",
+"t": 17.51,
+"gain": -16
+},
+{
+"kind": "click",
+"t": 17.955,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 18.015,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 18.075,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 18.135,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 18.195,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 18.255,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 18.315,
+"gain": -6
+},
+{
+"kind": "es_glasspop",
+"t": 18.405,
+"gain": -4
+},
+{
+"kind": "es_notif",
+"t": 18.868,
+"gain": -8
+},
+{
+"kind": "click",
+"t": 19.973,
+"gain": -8
+},
+{
+"kind": "click",
+"t": 20.153,
+"gain": -8
+},
+{
+"kind": "es_toggle",
+"t": 20.523,
+"gain": -10
+},
+{
+"kind": "es_swish",
+"t": 21.0,
+"gain": -14
+}
+]
