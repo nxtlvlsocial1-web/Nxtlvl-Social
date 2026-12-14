@@ -51,8 +51,8 @@ From now on, every reel's automation PDF ends with a Creedom section, after the 
 1. **The main guide** for the reel (cover, how to use it, the cards). The Creedom part never replaces or shortens it.
 2. **A partner page** (`"type": "partner"`): kicker "Partner pick", a heading that ties Creedom to this reel's topic
    (e.g. RESET: "Know a reel is ready *before* you post"), the Creedom logo (`brands/creedom/logo.png`), one Cree pose,
-   2 to 4 points taken only from the allowed claims in `knowledge/creedom-creators100x/creedom-brief.md`, a CTA button
-   and the note "Partner link. ... No app can promise views, and it doesn't."
+   2 to 4 points taken only from the allowed claims in `knowledge/creedom-creators100x/creedom-brief.md`, and a CTA button.
+   No "Partner link" note or disclaimer line on the page (owner, Dec 14).
 3. **"Use *Creedom* with ..."**: a text page with 3 or 4 steps that put real Creedom features (Audit my Instagram
    profile, Ideas tuned to your account, @write-script, upload or paste a reel to check) onto this guide's advice, a
    second Cree pose and a link button.
@@ -64,6 +64,6 @@ Cree: only the 13 approved poses in `brands/creedom/cree/` (gitignored; copied f
 views, no invented numbers. If the partnership is paid, the reel or DM gets Instagram's paid-partnership label.
 
 Blocks: text blocks take `"pose": "brands/creedom/cree/<pose>.png"` and `"link": {"label": ..., "url": ...}`; the partner
-block takes `kicker, heading, logo, intro, points, pose, cta, url, note`. Example: `pdf/creator-reset-d01.json`.
+block takes `kicker, heading, logo, intro, points, pose, cta, url`. Example: `pdf/creator-reset-d01.json`.
 
 Also made: `pdf/creators100x_creator-reset-d01.pdf` (RESET, Creator Reset Day 1; first PDF with the Creedom pages).

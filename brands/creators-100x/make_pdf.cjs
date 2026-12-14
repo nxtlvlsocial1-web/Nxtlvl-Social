@@ -14,7 +14,7 @@
 //       "items": [{ "tag": "Result first", "line": "I got [result] in [time]...", "example": "...", "why": "..." }] },
 //     { "type": "checklist", "heading": "...", "items": ["...", ...], "closing": "..." },
 //     { "type": "partner", "heading": "...", "intro": "...", "points": ["...", ...], "pose": "brands/creedom/cree/mag.png",
-//       "logo": "brands/creedom/logo.png", "cta": "Get your free account audit", "url": "https://...", "note": "..." } ] }
+//       "logo": "brands/creedom/logo.png", "cta": "Get your free account audit", "url": "https://..." } ] }
 // Text blocks also take "pose" (a Cree image, top right) and "link": { "label": "...", "url": "..." } (a button).
 // Image paths are relative to the repo root. Links are clickable in the PDF.
 // House rule (owner, Dec 14 2026): every Creators 100X automation PDF ends its main guide with a Creedom "partner" page
@@ -78,7 +78,7 @@ for (const b of C.blocks || []) {
       <h2>${pink(b.heading)}</h2>
       <div class="prow"><div class="pcol">${b.logo ? `<img class="plogo" src="${img(b.logo)}">` : ""}<p class="lead">${esc(b.intro || "")}</p><ul class="pts">${pts}</ul></div>
         ${b.pose ? `<img class="ppose" src="${img(b.pose)}">` : ""}</div>
-      ${button({ label: b.cta, url: b.url })}${b.note ? `<p class="pnote">${esc(b.note)}</p>` : ""}</div>${foot()}</section>`);
+      ${button({ label: b.cta, url: b.url })}</div>${foot()}</section>`);
   } else if (b.type === "checklist") {
     const items = b.items.map((t) => `<li><i></i><span>${blanks(t)}</span></li>`).join("");
     pages.push(`<section class="pg last"><div class="body" data-limit="490"><h2>${pink(b.heading)}</h2><ul class="chk">${items}</ul>
@@ -141,20 +141,21 @@ h2.sm { font-size: 54px; }
 .closing { margin-top: 56px; font-size: 46px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
 .elogo { position: absolute; left: 90px; bottom: 150px; width: 300px; }
 /* Creedom partner page and link buttons */
+/* No box-shadow or drop-shadow on buttons and Cree: phone PDF viewers (iOS) can draw the soft glow as a solid pink box. */
 .pk2 { display: inline-block; padding: 10px 24px; border-radius: 999px; background: #101111; color: #ccfb79; font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 26px; }
 .prow { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; }
 .pcol { flex: 1; min-width: 0; }
 .plogo { width: 300px; margin-top: 26px; display: block; }
-.ppose { flex: none; width: 360px; margin: 10px -30px 0 0; filter: drop-shadow(0 26px 34px rgba(160,20,90,.22)); }
+.ppose { flex: none; width: 360px; margin: 10px -30px 0 0; }
 .pts { list-style: none; margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
 .pts li { display: flex; gap: 18px; align-items: flex-start; font-size: 29px; font-weight: 700; line-height: 1.35; }
 .pts li i { flex: none; margin-top: 4px; width: 34px; height: 34px; border-radius: 50%; background: #ccfb79 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23101111' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat; }
 .btn { margin-top: 40px; display: flex; align-items: center; justify-content: center; gap: 18px; height: 112px; border-radius: 999px; text-decoration: none;
-  background: linear-gradient(90deg, #d93be0, #fd0b68 55%, #e58a6a); color: #fff; font-size: 40px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 22px 50px rgba(253,11,104,.28); }
+  background: linear-gradient(90deg, #d93be0, #fd0b68 55%, #e58a6a); color: #fff; font-size: 40px; font-weight: 800; letter-spacing: -.01em; }
 .btn i { font-style: normal; font-size: 44px; }
 .url { margin-top: 16px; text-align: center; font-size: 26px; font-weight: 700; color: #6a6560; }
 .pnote { margin-top: 22px; font-size: 22px; font-weight: 600; line-height: 1.45; color: #8a8580; text-align: center; }
-.tpose { float: right; width: 250px; margin: -30px -30px 0 10px; filter: drop-shadow(0 20px 28px rgba(160,20,90,.2)); }
+.tpose { float: right; width: 250px; margin: -30px -30px 0 10px; }
 .lk .btn { margin-top: 30px; height: 96px; font-size: 34px; }
 .foot { position: absolute; left: 90px; right: 90px; bottom: 56px; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; color: #4a4642; }
 .foot img { width: 44px; }
@@ -175,8 +176,14 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
       const body = pg.querySelector(".body");
       if (!body) return;
       const limit = pg.getBoundingClientRect().top + H - Number(body.dataset.limit || 130);
+      // Scale with a transform, not CSS zoom: Chrome misplaces link areas inside zoomed boxes (the tappable
+      // area drifts off the button and some PDF viewers draw it as a pink box).
+      const w0 = body.offsetWidth;
+      body.style.boxSizing = "border-box"; body.style.transformOrigin = "0 0";
       let z = 1;
-      while (body.getBoundingClientRect().bottom > limit && z > .6) { z -= .02; body.style.zoom = z; }
+      while (body.getBoundingClientRect().bottom > limit && z > .6) {
+        z -= .02; body.style.width = w0 / z + "px"; body.style.transform = `scale(${z})`;
+      }
       if (z < 1) out.push(`page ${i + 1}: ${Math.round(z * 100)}%`);
     });
     return out;
