@@ -81,12 +81,11 @@ def show(sel, t0, t1):
 
 SPLIT_END = 32                        # the split runs to "That's it." (after the parent's sentence)
 # top of the split: (start word, clip in assets/video, media start); cross-dissolves between them
-TOP_VIDS = [(0, "t_parent", 0.0), (12, "t_boy", 0.0)]   # Indian man shakes his head (the parent) -> hurt boy looks down
+TOP_VIDS = [(0, "t_boy", 0.0)]   # hurt boy looks down, the whole split
 QUOTE = (25, 32, "Why can't you be more like <b>him?</b>")
 # full-screen B-roll: (first word, word after the last, clip, media start)
 FULL_REFS = [(36, 43, "f_brain", 0.0),         # Because your brain's threat system, the amygdala,
              (49, 51, "f_tiger", 0.0),         # a tiger
-             (51, 55, "f_disappoint", 0.0),    # and a parent's disappointment.
              (62, 69, "f_cortisol", 0.0),      # So it floods you with cortisol
              (87, 96, "f_cry", 0.0),           # And tells you one thing, you're not good enough.
              (96, 100, "f_years", 0.0),        # On repeat for years.
