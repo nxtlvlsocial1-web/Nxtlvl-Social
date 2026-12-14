@@ -1030,6 +1030,20 @@ GLOWS = ('<div id="glowall">'
          '<i class="glo" id="gw3" style="right:-330px;bottom:-330px;background:radial-gradient(circle,rgba(206,251,143,.7),rgba(206,251,143,0) 68%)"></i>'
          '</div><div id="dots"></div>' + FLOAT)
 
+# ================================================================== the 3D layer (build/three_layer.js) reads these times
+T3 = {"S2": S2, "S3": S3, "S4": S4, "S5": S5, "S6": S6, "S7": S7, "DUR": DUR, "tlp": tlp, "t_rules": t_rules, "t_num": W("number"),
+      "t5": t5, "t_changed": W("changed"), "t_five": W("five"), "t_kill": W("killing"),
+      "pops": [t_pop0 + (t_pop1 - t_pop0) * k / 7 for k in range(8)], "tru": tru, "t_videos": W("videos"), "t_people": W("people's"),
+      "tb": tb, "ted": ted, "tdk": tdk, "t_rs": t_rs, "t_check": W("checklist")}
+T3 = {k: ([round(x, 3) for x in v] if isinstance(v, list) else round(v, 3)) for k, v in T3.items()}
+GLYPHS = (P / "plan/glyphs.json").read_text()
+# the DOM stand-ins the 3D layer replaces stay in the page (their timing hooks) but are not drawn
+CSS += """
+#big5, #loop .b5, #tiles, #rcl, #ph5, #lap, #og4, #cpy4, #box7 b, #crt7, #bub7 { visibility: hidden !important; }
+#gl3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 26; pointer-events: none; transform-origin: 50% 50%; }
+#gl3dfx { position: absolute; left: 220px; top: 600px; width: 640px; height: 640px; z-index: 28; pointer-events: none; }
+"""
+
 html = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
 <head>
@@ -1037,6 +1051,7 @@ html = f"""<!doctype html>
 <meta name="viewport" content="width=1080, height=1920" />
 <title>RESET Day 1: 5 Instagram rules you missed 9x16</title>
 <script src="assets/vendor/gsap.min.js"></script>
+<script type="importmap">{{"imports": {{"three": "./assets/vendor/three/three.module.min.js", "three/addons/": "./assets/vendor/three/"}}}}</script>
 <style>{CSS}</style>
 </head>
 <body>
@@ -1044,7 +1059,9 @@ html = f"""<!doctype html>
   {GLOWS}
   <div id="cam">{"".join(H)}</div>
   {"".join(caps)}
+  <canvas id="gl3d" width="1080" height="1920"></canvas>
   {"".join(OVER)}
+  <canvas id="gl3dfx" width="640" height="640"></canvas>
   <div id="grain"></div>
 </div>
 <script>
@@ -1055,7 +1072,10 @@ const tl = gsap.timeline({{paused: true}});
 tl.set({{}}, {{}}, {DUR:.2f});
 {chr(10).join(f'gsap.set("{s}", {{{k}: {json.dumps(v) if isinstance(v, str) else v}}});' for (s, k), (t, kind, v) in sorted(EARLY.items()) if kind == "from")}
 window.__timelines["main"] = tl;
+window.__T = {json.dumps(T3)};
+window.__G = {GLYPHS};
 </script>
+<script type="module" src="build/three_layer.js"></script>
 </body>
 </html>
 """
