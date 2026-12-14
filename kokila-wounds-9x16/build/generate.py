@@ -260,6 +260,117 @@ def stamp(t0, t1, txt):
     CUES.append((t0 + .3, "stamp"))
 
 
+def brain_tag(t0, t1, x, y, w, h, label, sub, mode="alarm", t_hit=None, side="right", ly=None):
+    """a glowing region on the brain clip (x, y = its centre on the 1080x1920 frame; w x h its size), a leader line and
+    a label. mode "alarm": red glow pulses with ripples; "off": the region glows, then at t_hit flickers and goes dark"""
+    i = nid("bt")
+    col = "227,32,43" if mode == "alarm" else "120,220,255"
+    ly = y - 260 if ly is None else ly
+    lx = 120 if side == "left" else FW - 120
+    POST.append(f'<div class="bt" id="{i}">'
+                f'<div class="btg" style="left:{x - w / 2:.0f}px;top:{y - h / 2:.0f}px;width:{w}px;height:{h}px;'
+                f'background:radial-gradient(ellipse at center, rgba({col},.95) 0%, rgba({col},.55) 38%, rgba({col},0) 70%)"></div>'
+                + "".join(f'<div class="btr" style="left:{x - w / 2:.0f}px;top:{y - h / 2:.0f}px;width:{w}px;height:{h}px;border-color:rgba({col},.9)"></div>' for _ in range(2 if mode == "alarm" else 0))
+                + f'<svg class="btl" viewBox="0 0 {FW} {FH}"><polyline points="{x:.0f},{y:.0f} {x + (lx - x) * .35:.0f},{ly:.0f} {lx:.0f},{ly:.0f}" /></svg>'
+                f'<div class="btlab {side} {mode}" style="top:{ly - 54:.0f}px"><b>{label}</b><span>{sub}</span></div></div>')
+    show(f"#{i}", t0, t1)
+    js(f'tl.fromTo("#{i} .btg", {{scale: .2, opacity: 0}}, {{scale: 1, opacity: 1, duration: .45, ease: "back.out(2)", immediateRender: false}}, {t0:.3f});')
+    js(f'tl.fromTo("#{i} .btl polyline", {{strokeDashoffset: 1400}}, {{strokeDashoffset: 0, duration: .45, ease: "power2.out", immediateRender: false}}, {t0 + .2:.3f});')
+    js(f'tl.fromTo("#{i} .btlab", {{opacity: 0, x: {-40 if side == "left" else 40}}}, {{opacity: 1, x: 0, duration: .4, ease: "back.out(1.8)", immediateRender: false}}, {t0 + .45:.3f});')
+    CUES.append((t0, "pop"))
+    if mode == "alarm":
+        n = max(1, int((t1 - t0 - .8) / .55))
+        js(f'tl.fromTo("#{i} .btg", {{scale: 1}}, {{scale: 1.25, duration: .275, repeat: {2 * n - 1}, yoyo: true, ease: "sine.inOut", immediateRender: false}}, {t0 + .5:.3f});')
+        for k in range(2):
+            js(f'tl.fromTo("#{i} .btr:nth-of-type({k + 2})", {{scale: .6, opacity: .9}}, {{scale: 2.6, opacity: 0, duration: 1.1, repeat: {max(0, int((t1 - t0 - .6) / 1.1) - 1)}, ease: "power1.out", immediateRender: false}}, {t0 + .4 + k * .55:.3f});')
+    else:
+        th = t_hit if t_hit is not None else (t0 + t1) / 2
+        js(f'tl.to("#{i} .btg", {{opacity: .25, duration: .06, repeat: 5, yoyo: true, ease: "none"}}, {th:.3f});')
+        js(f'tl.to("#{i} .btg", {{opacity: 0, scale: .8, duration: .35, ease: "power2.in"}}, {th + .4:.3f});')
+        js(f'tl.to("#{i} .btlab", {{filter: "grayscale(1)", opacity: .75, duration: .3}}, {th + .4:.3f});')
+        js(f'tl.set("#{i} .btlab span", {{textContent: "SHUT DOWN"}}, {th + .4:.3f});')
+        CUES.append((th, "hit"))
+    js(f'tl.to("#{i}", {{opacity: 0, duration: .25, ease: "power2.in"}}, {t1 - .25:.3f});')
+
+
+def alarm_edge(t0, t1):
+    """the frame's edges flash red, like an alarm"""
+    i = nid("al")
+    POST.append(f'<div class="alarm" id="{i}"></div>')
+    show(f"#{i}", t0, t1)
+    n = max(1, int((t1 - t0) / .5))
+    js(f'tl.fromTo("#{i}", {{opacity: 0}}, {{opacity: 1, duration: .25, repeat: {2 * n - 1}, yoyo: true, ease: "sine.inOut", immediateRender: false}}, {t0:.3f});')
+
+
+def meter(t0, t1, label):
+    """a level gauge fills up (cortisol flooding)"""
+    i = nid("mt")
+    ticks = "".join(f'<i style="bottom:{k * 10}%"></i>' for k in range(1, 10))
+    POST.append(f'<div class="meter" id="{i}"><div class="mlab">{label} <em>&#9650;</em></div><div class="mtube">{ticks}<div class="mfill"></div></div></div>')
+    show(f"#{i}", t0, t1)
+    js(f'tl.fromTo("#{i}", {{opacity: 0, x: 80}}, {{opacity: 1, x: 0, duration: .4, ease: "back.out(1.6)", immediateRender: false}}, {t0:.3f});')
+    js(f'tl.fromTo("#{i} .mfill", {{scaleY: .08}}, {{scaleY: .96, duration: {max(.8, t1 - t0 - .7):.2f}, ease: "power2.in", immediateRender: false}}, {t0 + .3:.3f});')
+    js(f'tl.fromTo("#{i} .mlab em", {{y: 8}}, {{y: -8, duration: .2, repeat: {max(1, int((t1 - t0) / .2) - 1)}, yoyo: true, ease: "sine.inOut", immediateRender: false}}, {t0 + .3:.3f});')
+    js(f'tl.to("#{i}", {{opacity: 0, x: 60, duration: .25, ease: "power2.in"}}, {t1 - .25:.3f});')
+    CUES.append((t0, "riser_hit"))
+
+
+def stamp_repeat(t0, t1, txt, tags):
+    """the same stamp slams again and again, year after year (on repeat for years)"""
+    i = nid("sr")
+    spots = [(330, -6), (620, 5), (910, -9), (1200, 4)][:len(tags)]
+    POST.append(f'<div class="srep" id="{i}">' + "".join(
+        f'<div class="srk" style="top:{y}px"><div class="spb" style="transform:rotate({r}deg)">{txt}</div><div class="srt">{tag}</div></div>'
+        for (y, r), tag in zip(spots, tags)) + '</div>')
+    show(f"#{i}", t0, t1)
+    gap = (t1 - t0 - .5) / len(tags)
+    for k in range(len(tags)):
+        tk = t0 + k * gap
+        js(f'tl.fromTo("#{i} .srk:nth-child({k + 1})", {{scale: 2.2, opacity: 0}}, {{scale: 1, opacity: 1, duration: .22, ease: "power4.in", immediateRender: false}}, {tk:.3f});')
+        if k:
+            js(f'tl.to("#{i} .srk:nth-child({k})", {{opacity: .45, duration: .2}}, {tk + .2:.3f});')
+        CUES.append((tk + .2, "stamp"))
+    js(f'tl.to("#{i}", {{opacity: 0, duration: .25, ease: "power2.in"}}, {t1 - .25:.3f});')
+
+
+def _bez_len(p):
+    import math
+    L, prev = 0.0, p[0]
+    for k in range(1, 201):
+        u = k / 200
+        q = [(1 - u) ** 3 * p[0][j] + 3 * (1 - u) ** 2 * u * p[1][j] + 3 * (1 - u) * u * u * p[2][j] + u ** 3 * p[3][j] for j in (0, 1)]
+        L += math.dist(prev, q)
+        prev = q
+    return L
+
+
+def pathway(t0, t1, pts, label, sub, color="227,32,43", t_draw=None, loops=True, ly=1240):
+    """a neural pathway: drawn as a glowing line, then a signal travels along it again and again ("trained")"""
+    i = nid("pw")
+    d, L = f"M{pts[0][0]},{pts[0][1]}", 0.0
+    segs = [pts[k:k + 4] for k in range(0, len(pts) - 1, 3)]
+    for sg in segs:
+        d += f" C{sg[1][0]},{sg[1][1]} {sg[2][0]},{sg[2][1]} {sg[3][0]},{sg[3][1]}"
+        L += _bez_len(sg)
+    L = round(L)
+    POST.append(f'<div class="pw" id="{i}"><svg viewBox="0 0 {FW} {FH}">'
+                f'<path class="pwb" d="{d}" style="stroke:rgba({color},.55);stroke-dasharray:{L};stroke-dashoffset:{L}"/>'
+                f'<path class="pws" d="{d}" style="stroke:rgb(255,255,255);filter:drop-shadow(0 0 14px rgb({color}));stroke-dasharray:90 {L}"/>'
+                + "".join(f'<circle cx="{x}" cy="{y}" r="16" style="fill:rgb({color})"/>' for x, y in (pts[0], pts[-1]))
+                + f'</svg><div class="pwlab" style="top:{ly}px;border-color:rgb({color})"><b>{label}</b><span>{sub}</span></div></div>')
+    show(f"#{i}", t0, t1)
+    td = t0 if t_draw is None else t_draw
+    js(f'tl.fromTo("#{i} .pwb", {{strokeDashoffset: {L}}}, {{strokeDashoffset: 0, duration: .9, ease: "power2.inOut", immediateRender: false}}, {td:.3f});')
+    js(f'tl.fromTo("#{i} .pwlab", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .4, ease: "back.out(1.8)", immediateRender: false}}, {td + .3:.3f});')
+    if loops:
+        n = max(1, int((t1 - td - 1.0) / .8))
+        js(f'tl.fromTo("#{i} .pws", {{strokeDashoffset: 90}}, {{strokeDashoffset: {-L}, duration: .8, repeat: {n - 1}, ease: "power1.in", immediateRender: false}}, {td + .9:.3f});')
+    else:
+        js(f'tl.set("#{i} .pws", {{opacity: 0}}, {t0:.3f});')
+    CUES.append((td, "whoosh"))
+    js(f'tl.to("#{i}", {{opacity: 0, duration: .25, ease: "power2.in"}}, {t1 - .25:.3f});')
+
+
 def share():
     ref = CUT(SPLIT_END) + sum(CUT(b) - CUT(a) for a, b, _, _ in FULL_REFS)
     return ref, ref / DUR
@@ -367,6 +478,36 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 .spb {{ display: inline-block; font: italic 900 84px/1.04 "Mont"; color: #e3202b; text-transform: uppercase; padding: 18px 40px 24px;
   border: 12px solid #e3202b; border-radius: 26px; background: rgba(255,255,255,.88); box-shadow: 0 20px 50px rgba(0,0,0,.4); }}
 .t3b b {{ color: #e3202b; }}
+.bt, .pw, .meter, .srep, .alarm {{ position: absolute; opacity: 0; }}
+.bt, .pw, .srep {{ inset: 0; z-index: 8; }}
+.btg, .btr {{ position: absolute; border-radius: 50%; mix-blend-mode: screen; }}
+.btr {{ border: 6px solid; background: none; }}
+.btl {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
+.btl polyline {{ fill: none; stroke: #fff; stroke-width: 5; stroke-dasharray: 1400; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }}
+.btlab {{ position: absolute; background: #fff; border-radius: 18px; padding: 14px 26px 16px; box-shadow: 0 8px 22px rgba(0,0,0,.35); }}
+.btlab.right {{ right: 60px; text-align: right; }} .btlab.left {{ left: 60px; }}
+.btlab b {{ display: block; font: italic 900 58px/1.02 "Mont"; color: #111; }}
+.btlab.alarm b {{ color: #e3202b; }}
+.btlab span {{ display: block; margin-top: 6px; font: 800 26px/1 "Inter"; letter-spacing: .2em; color: #555; text-transform: uppercase; }}
+.alarm {{ inset: 0; z-index: 7; box-shadow: inset 0 0 160px 40px rgba(227,32,43,.75); }}
+.meter {{ right: 70px; top: 470px; width: 190px; height: 820px; z-index: 9; }}
+.mlab {{ background: #fff; border-radius: 14px; padding: 10px 0 12px; text-align: center; font: italic 900 30px/1 "Mont"; color: #111; }}
+.mlab em {{ display: inline-block; font-style: normal; color: #e3202b; }}
+.mtube {{ position: relative; margin: 18px auto 0; width: 92px; height: 700px; border: 7px solid #fff; border-radius: 46px; overflow: hidden;
+  background: rgba(0,0,0,.35); box-shadow: 0 8px 26px rgba(0,0,0,.45); }}
+.mtube i {{ position: absolute; left: 0; width: 26px; height: 4px; background: rgba(255,255,255,.7); z-index: 2; }}
+.mfill {{ position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transform-origin: 50% 100%;
+  background: linear-gradient(0deg, #8f0d14, #e3202b 60%, #ff6a4d); }}
+.srk {{ position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }}
+.srk .spb {{ display: inline-block; }}
+.srt {{ margin-top: 10px; font: 800 26px/1 "Inter"; letter-spacing: .3em; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.8); }}
+.pw svg {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
+.pw path {{ fill: none; stroke-width: 12; stroke-linecap: round; }}
+.pw .pws {{ stroke-width: 16; }}
+.pwlab {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; background: #fff; border-radius: 18px; border: 0 solid;
+  border-left-width: 12px; padding: 14px 30px 16px; text-align: center; box-shadow: 0 8px 22px rgba(0,0,0,.35); }}
+.pwlab b {{ display: block; font: italic 900 56px/1.02 "Mont"; color: #111; }}
+.pwlab span {{ display: block; margin-top: 6px; font: 800 26px/1 "Inter"; letter-spacing: .2em; color: #555; text-transform: uppercase; }}
 .ckb.x {{ background: #e3202b; }}
 .cap {{ position: absolute; left: 0; width: {FW}px; text-align: center; opacity: 0; z-index: 10; }}
 .cap span {{ display: inline-block; background: #fff; color: #000; font: 600 46px/1 "Fredoka"; padding: 10px 20px 12px; border-radius: 12px; }}
