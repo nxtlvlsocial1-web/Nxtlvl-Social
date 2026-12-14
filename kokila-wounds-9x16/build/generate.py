@@ -81,10 +81,7 @@ def show(sel, t0, t1):
 
 SPLIT_END = 32                        # the split runs to "That's it." (after the parent's sentence)
 # top of the split: (start word, clip in assets/video, media start); cross-dissolves between them
-TOP_VIDS = [(0, "t_scold", 0.0),        # One sentence from a parent can lower a child's IQ by 15%.
-            (12, "t_sad", 0.0),         # One sentence.
-            (14, "t_alone", 0.0),       # Not years of abuse, not a bad childhood, just one sentence.
-            (25, "t_compare", 0.0)]     # Why can't you be more like him?
+TOP_VIDS = [(0, "t_parent", 0.0), (12, "t_boy", 0.0)]   # Indian man shakes his head (the parent) -> hurt boy looks down
 QUOTE = (25, 32, "Why can't you be more like <b>him?</b>")
 # full-screen B-roll: (first word, word after the last, clip, media start)
 FULL_REFS = [(36, 43, "f_brain", 0.0),         # Because your brain's threat system, the amygdala,
