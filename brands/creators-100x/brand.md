@@ -39,7 +39,9 @@ auto-fitted above the footer (logo mark, "Creators 100X", page number).
 node brands/creators-100x/make_pdf.cjs brands/creators-100x/pdf/20-hooks-that-work.json brands/creators-100x/pdf/creators100x_20-hooks-that-work.pdf --png
 ```
 
-`--png` also writes a preview image per page (look at them before delivering; keep them out of git). The content
+The PDF is flat by default: each page is one 2x image with the links laid on top, because phone viewers (iOS) drew the
+vector shadows, translucent cards and gradients as grey bands, pink boxes and white seams. `--vector` gives the old
+selectable-text PDF. `--png` also writes a preview image per page (look at them before delivering; keep them out of git). The content
 schema is at the top of `make_pdf.cjs`. Name outputs `creators100x_<topic>.pdf`. No emojis in the copy.
 
 Made so far: `pdf/creators100x_20-hooks-that-work.pdf` (the "HOOK" keyword resource for the reel-flop reel).

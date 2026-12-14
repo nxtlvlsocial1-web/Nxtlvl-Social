@@ -2,7 +2,8 @@
 // (brand.md): the soft lime / pink corner gradient, black + hot pink + lime, Inter, the logo on the cover and in every
 // footer. Use it for every Creators 100X lead magnet / automation PDF.
 //
-//   node brands/creators-100x/make_pdf.cjs CONTENT.json OUT.pdf
+//   node brands/creators-100x/make_pdf.cjs CONTENT.json OUT.pdf [--png] [--vector]
+//   Default is a flat PDF (each page one 2x image + clickable links) so it looks identical in every viewer.
 //
 // CONTENT.json:
 // { "title": ["20 HOOKS", "THAT WORK"],      cover title lines; wrap a word in *stars* for hot pink
@@ -141,12 +142,12 @@ h2.sm { font-size: 54px; }
 .closing { margin-top: 56px; font-size: 46px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
 .elogo { position: absolute; left: 90px; bottom: 150px; width: 300px; }
 /* Creedom partner page and link buttons */
-/* No box-shadow or drop-shadow on buttons and Cree: phone PDF viewers (iOS) can draw the soft glow as a solid pink box. */
+/* Pages are flattened to images, so shadows render as previewed. The buttons stay flat (owner: blend them in). */
 .pk2 { display: inline-block; padding: 10px 24px; border-radius: 999px; background: #101111; color: #ccfb79; font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 26px; }
 .prow { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; }
 .pcol { flex: 1; min-width: 0; }
 .plogo { width: 300px; margin-top: 26px; display: block; }
-.ppose { flex: none; width: 360px; margin: 10px -30px 0 0; }
+.ppose { flex: none; width: 360px; margin: 10px -30px 0 0; filter: drop-shadow(0 22px 26px rgba(160,20,90,.16)); }
 .pts { list-style: none; margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
 .pts li { display: flex; gap: 18px; align-items: flex-start; font-size: 29px; font-weight: 700; line-height: 1.35; }
 .pts li i { flex: none; margin-top: 4px; width: 34px; height: 34px; border-radius: 50%; background: #ccfb79 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23101111' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat; }
@@ -155,7 +156,7 @@ h2.sm { font-size: 54px; }
 .btn i { font-style: normal; font-size: 44px; }
 .url { margin-top: 16px; text-align: center; font-size: 26px; font-weight: 700; color: #6a6560; }
 .pnote { margin-top: 22px; font-size: 22px; font-weight: 600; line-height: 1.45; color: #8a8580; text-align: center; }
-.tpose { float: right; width: 250px; margin: -30px -30px 0 10px; }
+.tpose { float: right; width: 250px; margin: -30px -30px 0 10px; filter: drop-shadow(0 16px 22px rgba(160,20,90,.15)); }
 .lk .btn { margin-top: 30px; height: 96px; font-size: 34px; }
 .foot { position: absolute; left: 90px; right: 90px; bottom: 56px; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 700; color: #4a4642; }
 .foot img { width: 44px; }
@@ -165,7 +166,7 @@ h2.sm { font-size: 54px; }
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${pages.join("")}</body></html>`;
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: W, height: H } });
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
   const tmp = path.join(path.dirname(path.resolve(outPath)), ".pdf_build.html");
   fs.writeFileSync(tmp, html);
   await page.goto("file://" + tmp);
@@ -189,13 +190,36 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
     return out;
   }, [H]);
   if (fitted.length) console.log("fitted to the page:", fitted.join(", "));
-  await page.pdf({ path: outPath, width: `${W}px`, height: `${H}px`, printBackground: true, preferCSSPageSize: true });
-  if (process.argv.includes("--png")) {      // page previews for checking
-    const n = await page.evaluate(() => document.querySelectorAll(".pg").length);
-    for (let i = 0; i < n; i++) {
-      await page.evaluate((k) => window.scrollTo(0, k * 1350), i);
-      await page.screenshot({ path: outPath.replace(/\.pdf$/, `_p${i + 1}.png`), clip: { x: 0, y: i * H, width: W, height: H }, fullPage: true });
-    }
+  // Flat PDF: every page goes in as one sharp image (2x, 2160 x 2700) with the links laid on top as plain
+  // rectangles. Phone PDF viewers (iOS Files, Books, Instagram's in-app viewer) redraw Chrome's vector shadows,
+  // translucent cards and gradients differently (grey bands, pink boxes, white seams); an image looks the same
+  // everywhere, exactly like the --png previews. --vector keeps the old selectable-text PDF.
+  const n = await page.evaluate(() => document.querySelectorAll(".pg").length);
+  const shots = [], links = [];
+  for (let i = 0; i < n; i++) {
+    const clip = { x: 0, y: i * H, width: W, height: H };
+    shots.push((await page.screenshot({ type: "jpeg", quality: 90, clip, fullPage: true })).toString("base64"));
+    if (process.argv.includes("--png")) await page.screenshot({ path: outPath.replace(/\.pdf$/, `_p${i + 1}.png`), clip, fullPage: true });
+    links.push(await page.evaluate(([i, H]) => {
+      const pg = document.querySelectorAll(".pg")[i], top = pg.getBoundingClientRect().top;
+      return [...pg.querySelectorAll("a[href]")].map((a) => {
+        const r = a.getBoundingClientRect();
+        return { href: a.href, x: r.left, y: r.top - top, w: r.width, h: r.height };
+      });
+    }, [i, H]));
+  }
+  if (process.argv.includes("--vector")) {
+    await page.pdf({ path: outPath, width: `${W}px`, height: `${H}px`, printBackground: true, preferCSSPageSize: true });
+  } else {
+    const flat = `<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: ${W}px ${H}px; margin: 0; } * { margin: 0; padding: 0; } body { width: ${W}px; }
+.fp { position: relative; width: ${W}px; height: ${H}px; overflow: hidden; break-after: page; }
+.fp img { display: block; width: ${W}px; height: ${H}px; } .fp a { position: absolute; display: block; }
+</style></head><body>${shots.map((b64, i) => `<div class="fp"><img src="data:image/jpeg;base64,${b64}">${links[i]
+      .map((l) => `<a href="${esc(l.href)}" style="left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px"></a>`).join("")}</div>`).join("")}</body></html>`;
+    const fpage = await browser.newPage({ viewport: { width: W, height: H } });
+    await fpage.setContent(flat, { waitUntil: "load" });
+    await fpage.pdf({ path: outPath, width: `${W}px`, height: `${H}px`, printBackground: true, preferCSSPageSize: true });
   }
   fs.unlinkSync(tmp);
   await browser.close();
