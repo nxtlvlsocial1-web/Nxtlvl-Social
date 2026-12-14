@@ -25,7 +25,7 @@ LINE = "#E9DEDE"
 SCRIPT_RAW = ("Instagram quietly changed five rules | this year, and number five | is killing your reach. | "
               "One: use three to five hashtags, | not 30. | Two: viewers now | choose their topics, | so stick to one niche. | "
               "Three: pages that mostly | re-upload other people's videos | get buried. | "
-              "Four: Edits now runs on Mac. | And five: realistic AI visuals | with no AI label | stop getting recommended. | "
+              "Four: thirty days | of mostly original posts | gets you recommended again. | And five: realistic AI visuals | with no AI label | stop getting recommended. | "
               "Comment RESET and I'll send you the checklist.").split()
 SCRIPT, BREAK = [], set()
 for tok in SCRIPT_RAW:
@@ -35,7 +35,7 @@ for tok in SCRIPT_RAW:
         SCRIPT.append(tok)
 assert len(SCRIPT) == len(WORDS), (len(SCRIPT), len(WORDS))
 DUR = round(WORDS[-1]["e"] + 1.5, 2)
-KEY = {"killing", "30", "niche", "buried", "mac", "label", "recommended"}   # lime highlighter once spoken
+KEY = {"killing", "30", "thirty", "niche", "buried", "original", "label", "recommended"}   # lime highlighter once spoken
 
 
 def W(word, nth=0):
@@ -404,26 +404,24 @@ for k in range(8):
     to(f"#dt{k}", {"opacity": 0, "x": 0, "y": 0}, {"opacity": 1, "x": dx * 0.6, "y": dy}, tb + 0.45, 0.22, "power2.out")
     to(f"#dt{k}", {"opacity": 1, "x": dx * 0.6, "y": dy}, {"opacity": 0, "x": dx, "y": 10}, tb + 0.67, 0.35, "power2.in", pre=False)
 
-# ================================================================== S5 rule 4: the phone app moves onto a desktop
-tracks = "".join(f'<i class="trk" id="tk{i}" style="top:{150 + i * 44}px;left:{40 + i * 30}px;width:{300 - i * 50}px;background:{c}"></i>'
-                 for i, c in enumerate((PINK, LIME, "#B9E3FF")))
-scene("s5", '<div id="ph5"><i></i><img class="elg" id="elg5" src="assets/img/edits_logo.jpg"><b id="eln5">Edits</b></div>'
-      '<div id="lap"><div id="lid"><div id="scr5"><div id="pv5"><span class="play"></span></div>' + tracks +
-      '<i id="phd5"></i><i id="cur5"></i><img class="elg" id="elg5b" src="assets/img/edits_logo.jpg">'
-      '<small id="els5"><img class="elg" src="assets/img/edits_logo.jpg">EDITS · MAC</small></div></div><i id="base"></i></div>'
-      '<div class="pill pink" id="mac5">MAC ONLY</div>' + char_svg("c5", "#E8B48C", "#5A3A2A", "#B9E3FF", "short", w=180, x=60, y=1150, z=5), S5, S6)
-to("#ph5", {"opacity": 0, "y": 80}, {"opacity": 1, "y": 0}, S5 + 0.02, 0.3, "back.out(1.6)")
-tdk = W("runs") - 0.15
-to("#lap", {"opacity": 0, "y": 60}, {"opacity": 1, "y": 0}, tdk - 0.25, 0.3, "power3.out")
-to("#lid", {"rotationX": -88}, {"rotationX": 0}, tdk - 0.15, 0.55, "power3.out")
-to("#ph5", {"x": 0, "y": 0, "scale": 1, "opacity": 1}, {"x": 0, "y": -10, "scale": 0.35, "opacity": 0}, tdk + 0.1, 0.4, "power3.in", pre=False)
-sfx("es_whoosh_tech", tdk - 0.1, -10)
-to("#scr5", {"opacity": 0}, {"opacity": 1}, tdk + 0.35, 0.25, "power2.out")
-for i in range(3):
-    to(f"#tk{i}", {"scaleX": 0}, {"scaleX": 1}, tdk + 0.45 + 0.08 * i, 0.3, "power3.out")
-to("#phd5", {"x": 0}, {"x": 470}, tdk + 0.5, S6 - tdk - 0.6, "none")
-to("#mac5", {"opacity": 0, "y": -160, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, W("mac") - 0.12, 0.32, "back.out(2.2)")
-sfx("click", W("mac") + 0.12, 0); sparkle(W("mac") + 0.1, 540, 1236, n=6, r=120)
+# ================================================================== S5 rule 4: 30 days of mostly original posts -> recommended again
+# The calendar, the card rising out of the pit and the check badge are 3D (build/three_layer.js, group "cal").
+scene("s5", '<div id="rch5"><small>YOUR REACH</small><div class="bar"><i id="rb5"></i></div></div>'
+      + char_svg("c5", "#E8B48C", "#5A3A2A", "#B9E3FF", "short", w=180, x=60, y=1150, z=5), S5, S6)
+t_thirty, t_posts, t_gets, t_rec, t_again = W("thirty"), W("posts"), W("gets"), W("recommended"), W("again")
+t_flip0, t_flip1 = t_thirty - 0.05, t_posts + 0.3
+sfx("es_whoosh_tech", S5 + 0.12, -14)
+for k in range(6):
+    sfx(f"domino{k % 4}", t_flip0 + (t_flip1 - t_flip0) * k / 5, -12)
+sfx("es_swish", t_gets - 0.08, -12); sfx("es_riser", t_gets, -14)
+sfx("es_success", t_rec + 0.12, -10); sparkle(t_rec + 0.12, 860, 800, n=8, r=150, col=LIME)
+enter("#rch5", t_gets + 0.1, 20, 0.3)
+to("#rb5", {"scaleX": 0.06, "backgroundColor": PINK}, {"scaleX": 1, "backgroundColor": LIME}, t_again - 0.05, 0.6, "power3.out")
+pop("#c5", S5 + 0.15, 0.3, 0.6)
+life("c5", S5 + 0.4, S6, 17)
+face("c5", "laugh", t_rec)
+arm("c5", "L", 0, 155, t_rec, 0.25); arm("c5", "R", 0, -155, t_rec, 0.25)
+jump("#c5", t_again, 34)
 
 # ================================================================== S6 rule 5: AI photo, no label -> no reach; label -> back
 graph = ('<svg id="gr6" viewBox="0 0 760 220"><path d="M10 200 L750 200" stroke="#D9CCCC" stroke-width="4"/>'
@@ -447,7 +445,7 @@ to("#nr6", {"opacity": 0, "scale": 1.6}, {"opacity": 1, "scale": 1}, tnr, 0.2, "
 sfx("es_boom", tnr + 0.12, -8); shake(tnr + 0.12, 3)
 to("#ph6", {"filter": "grayscale(0)"}, {"filter": "grayscale(1)"}, tnr, 0.35, "power2.out")
 draw("#gl6", S6 + 0.25, tnr - S6 - 0.1, "power1.inOut")
-tai = W("recommended") + 0.15
+tai = W("recommended", 1) + 0.15
 hide("#slot6", tai)
 to("#ail6", {"opacity": 0, "scale": 1.8, "rotation": 12}, {"opacity": 1, "scale": 1, "rotation": 5}, tai, 0.2, "power4.in")
 sfx("rev_whoosh", tai - 0.25, -8); sfx("es_success", tai + 0.1, -10)
@@ -595,19 +593,12 @@ pop("#orig4", S4 + 0.45, 0.3)
 to("#cpy4", {"rotation": 4}, {"rotation": -3}, W("videos") + 0.15, 0.12, "sine.inOut", pre=False, rep=3)
 bob("#og4", S4 + 0.4, S5 - 0.2, 8, 1.3)
 chev("cv4a", 880, 1360, 45, tb + 0.5, S5, "y", 14)
+# rule 4 extras (defined after the helpers)
+ring("rg5a", 760, 1000, 520, t_rec + 0.1, LIME, 0.7)
+chev("cv5a", 720, 1330, -135, t_again + 0.2, S6, "y", -14, LIME)
 chev("cv4b", 840, 1360, 45, tb + 0.58, S5, "y", 14)
 ring("rg4a", 800, 1240, 300, tb + 0.45, INK)
 
-# S5 extras: a cursor drags a clip, clips slide, the laptop glows, MAC ONLY floats
-to("#cur5", {"opacity": 0, "x": 120, "y": 120}, {"opacity": 1, "x": 0, "y": 0}, tdk + 0.7, 0.3, "power3.out")
-to("#cur5", {"x": 0}, {"x": 150}, tdk + 1.05, 0.6, "power2.inOut", pre=False)
-to("#tk0", {"x": 0}, {"x": 150}, tdk + 1.05, 0.6, "power2.inOut", pre=False)
-to("#tk1", {"x": 0}, {"x": 60}, tdk + 0.9, 0.5, "sine.inOut", pre=False, rep=3)
-to("#tk2", {"x": 0}, {"x": -40}, tdk + 1.0, 0.45, "sine.inOut", pre=False, rep=3)
-ring("rg5a", 540, 870, 760, tdk + 0.3, LIME, 0.8)
-sparkle(tdk + 0.35, 540, 860, n=8, r=380)
-bob("#mac5", W("mac") + 0.4, S6 - 0.2, 7, 0.6)
-bob("#ph5", S5 + 0.35, tdk + 0.05, 10, 0.8)
 
 
 # ================================================================== characters in context + the Edits logo
@@ -657,17 +648,6 @@ arm("c4b", "L", 40, 160, tb - 0.05, 0.2); arm("c4b", "R", -80, -160, tb - 0.05, 
 st("#c4b_sw", {"opacity": 1}, tb - 0.05)
 to("#c4b", {"y": 0}, {"y": 600}, tb + 0.02, 0.5, "power3.in", pre=False)
 
-# rule 4: Edits logo on the phone pops on "Edits"; the laptop screen carries it; a creator cheers on "desktop"
-ted = W("edits") - 0.06
-pop("#elg5", ted, 0.32, 0.2); enter("#eln5", ted + 0.1, 14, 0.2)
-ring("rg5b", 540, 840, 300, ted); sfx("click", ted + 0.04, 0); sparkle(ted + 0.05, 540, 840, n=6, r=150)
-to("#elg5", {"rotation": -6}, {"rotation": 6}, ted + 0.35, 0.18, "sine.inOut", pre=False, rep=int((tdk - ted - 0.3) / 0.18))
-pop("#elg5b", tdk + 0.5, 0.3, 0.2); enter("#els5", tdk + 0.6, 10, 0.25)
-pop("#c5", S5 + 0.15, 0.3, 0.6)
-life("c5", S5 + 0.4, S6, 17)
-face("c5", "laugh", tdk + 0.35)
-arm("c5", "L", 0, 155, tdk + 0.35, 0.25); arm("c5", "R", 0, -155, tdk + 0.35, 0.25)
-jump("#c5", tdk + 0.4, 34)
 
 
 # ================================================================== v8 retention pass
@@ -756,7 +736,7 @@ def disp(tok):
     w = tok.strip(",.!?:")
     if tok.endswith(":") and w.lower() in NUM:
         return NUM[w.lower()], "num"
-    return {"five": "5", "three": "3"}.get(w.lower(), w).upper(), ("key" if w.lower() in KEY else "")
+    return {"five": "5", "three": "3", "thirty": "30"}.get(w.lower(), w).upper(), ("key" if w.lower() in KEY else "")
 
 
 caps, CAPT = [], []
@@ -920,7 +900,10 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #rch1 {{ position: absolute; left: 380px; top: 1430px; width: 320px; opacity: 0; }}
 #rch4 small, #rch1 small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
 #rch4 .bar, #rch1 .bar {{ margin-top: 10px; height: 26px; border-radius: 13px; background: rgba(16,17,17,.08); overflow: hidden; }}
-#rb1, #rb4 {{ display: block; height: 100%; background: {LIME}; transform-origin: 0 50%; }}
+#rch5 {{ position: absolute; left: 380px; top: 1360px; width: 320px; opacity: 0; }}
+#rch5 small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
+#rch5 .bar {{ margin-top: 10px; height: 26px; border-radius: 13px; background: rgba(16,17,17,.08); overflow: hidden; }}
+#rb1, #rb4, #rb5 {{ display: block; height: 100%; background: {LIME}; transform-origin: 0 50%; }}
 /* S5 */
 #ph5 {{ position: absolute; left: 450px; top: 700px; width: 180px; height: 340px; border: 8px solid {INK}; border-radius: 34px; background: #fff; opacity: 0; z-index: 3;
   display: flex; align-items: center; justify-content: center; }}
@@ -1032,7 +1015,7 @@ GLOWS = ('<div id="glowall">'
 T3 = {"S2": S2, "S3": S3, "S4": S4, "S5": S5, "S6": S6, "S7": S7, "DUR": DUR, "tlp": tlp, "t_rules": t_rules, "t_num": W("number"),
       "t5": t5, "t_changed": W("changed"), "t_five": W("five"), "t_kill": W("killing"),
       "pops": [t_pop0 + (t_pop1 - t_pop0) * k / 7 for k in range(8)], "tru": tru, "t_videos": W("videos"), "t_people": W("people's"),
-      "tb": tb, "ted": ted, "tdk": tdk, "t_rs": t_rs, "t_check": W("checklist")}
+      "tb": tb, "t_flip0": t_flip0, "t_flip1": t_flip1, "t_gets": t_gets, "t_rec": t_rec, "t_again": t_again, "t_rs": t_rs, "t_check": W("checklist")}
 T3 = {k: ([round(x, 3) for x in v] if isinstance(v, list) else round(v, 3)) for k, v in T3.items()}
 GLYPHS = (P / "plan/glyphs.json").read_text()
 # the DOM stand-ins the 3D layer replaces stay in the page (their timing hooks) but are not drawn

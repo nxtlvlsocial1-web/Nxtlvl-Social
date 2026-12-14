@@ -168,7 +168,7 @@ function drawCard(c, opts) {
   gr.addColorStop(0, "#6b74ff"); gr.addColorStop(0.55, "#b95cff"); gr.addColorStop(1, "#ff7a9a");
   ctx.fillStyle = gr; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.stroke();
   ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.beginPath(); ctx.moveTo(196, 350); ctx.lineTo(300, 410); ctx.lineTo(196, 470); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#fff"; ctx.font = "700 40px Poppins"; ctx.textBaseline = "top"; ctx.fillText("@someone_else", 34, opts.handleY);
+  ctx.fillStyle = "#fff"; ctx.font = "700 40px Poppins"; ctx.textBaseline = "top"; ctx.fillText(opts.handle || "@someone_else", 34, opts.handleY);
   if (opts.badge > 0) {
     ctx.save(); ctx.translate(34 + 100, 34 + 28); ctx.scale(opts.badge, opts.badge); ctx.translate(-100, -28);
     rr(ctx, 0, 0, 200, 56, 28); ctx.fillStyle = "#101111"; ctx.fill();
@@ -192,72 +192,52 @@ cp.g.add(stamp);
 const pit = new THREE.Mesh(new THREE.CircleGeometry(150, 64), M.hole); pit.renderOrder = -1;
 grp("cards", 775, 1240).add(pit);
 
-// rule 4: phone -> laptop running Edits
-const logo = new Image(); logo.src = "assets/img/edits_logo.jpg";
-function drawLogo(ctx, x, y, s) {
-  ctx.save(); rr(ctx, x - s / 2, y - s / 2, s, s, s * 0.24); ctx.clip();
-  ctx.drawImage(logo, 8, 8, logo.naturalWidth - 16, logo.naturalHeight - 16, x - s / 2, y - s / 2, s, s); ctx.restore();
+// rule 4: a 30-day calendar fills with original posts (a few pink re-uploads: "mostly"), then the buried card
+// rises back out of the pit and a lime check badge lands on it: recommended again
+function check(mat, s = 1) {
+  const g = new THREE.Group();
+  const a = new THREE.Mesh(rbox(10 * s, 28 * s, 7 * s, 2.5 * s), mat); a.position.set(-12 * s, -4 * s, 0); a.rotation.z = Math.PI / 4; g.add(a);
+  const b = new THREE.Mesh(rbox(10 * s, 48 * s, 7 * s, 2.5 * s), mat); b.position.set(9 * s, 5 * s, 0); b.rotation.z = -0.68; g.add(b);
+  return g;
 }
-const phone = (() => {
-  const root = grp("lap", 540, 870), g = new THREE.Group(); root.add(g);
-  g.add(new THREE.Mesh(rbox(176, 336, 26, 32), M.ink));
-  const scr = canvasTex(300, 600);
-  const s = new THREE.Mesh(new THREE.PlaneGeometry(150, 300), new THREE.MeshBasicMaterial({ map: scr.tex, toneMapped: false })); s.position.z = 13.2; g.add(s);
-  return { root, g, scr };
-})();
-function drawPhone(t) {
-  const { ctx, tex } = phone.scr; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 300, 600);
-  rr(ctx, 110, 18, 80, 18, 9); ctx.fillStyle = "#101111"; ctx.fill();
-  const k = oBack(pr(t, T.ted, 0.32), 2.2);
-  if (k > 0.01) drawLogo(ctx, 150, 270, 170 * k);
-  const a = pr(t, T.ted + 0.1, 0.2);
-  if (a > 0) { ctx.globalAlpha = a; ctx.fillStyle = "#101111"; ctx.font = "600 38px Poppins"; ctx.textAlign = "center"; ctx.fillText("Edits", 150, 420); ctx.globalAlpha = 1; ctx.textAlign = "left"; }
-  tex.needsUpdate = true;
+function cross(mat, s = 1) {
+  const g = new THREE.Group();
+  for (const r of [Math.PI / 4, -Math.PI / 4]) { const m = new THREE.Mesh(rbox(9 * s, 40 * s, 7 * s, 2.5 * s), mat); m.rotation.z = r; g.add(m); }
+  return g;
 }
-const lap = (() => {
-  const root = grp("lap", 540, 1075), g = new THREE.Group(); root.add(g);
-  g.rotation.x = 0.34;
-  g.add(new THREE.Mesh(rbox(640, 22, 420, 10), M.graphite));
-  const kb = canvasTex(1200, 760);
-  { const c = kb.ctx; c.fillStyle = "#1f2024"; c.fillRect(0, 0, 1200, 760);
-    for (let r = 0; r < 5; r++) for (let k = 0; k < 13; k++) { rr(c, 60 + k * 84, 50 + r * 76, 70, 62, 10); c.fillStyle = "#34363c"; c.fill(); }
-    rr(c, 240, 50 + 5 * 76, 720, 52, 10); c.fillStyle = "#34363c"; c.fill();
-    rr(c, 420, 500, 360, 220, 20); c.fillStyle = "#2a2c31"; c.fill(); kb.tex.needsUpdate = true; }
-  const deck = new THREE.Mesh(new THREE.PlaneGeometry(600, 380), new THREE.MeshStandardMaterial({ map: kb.tex, roughness: 0.6 }));
-  deck.rotation.x = -Math.PI / 2; deck.position.y = 11.2; g.add(deck);
-  const hinge = new THREE.Group(); hinge.position.set(0, 11, -210); g.add(hinge);
-  const lid = new THREE.Mesh(rbox(640, 400, 14, 12), M.graphite); lid.position.set(0, 200, 7); hinge.add(lid);
-  const scr = canvasTex(1160, 700);
-  const sm = new THREE.Mesh(new THREE.PlaneGeometry(596, 360), new THREE.MeshBasicMaterial({ map: scr.tex, toneMapped: false }));
-  sm.position.set(0, 204, 14.3); hinge.add(sm);
-  const sh = shadow(820, 140); sh.position.set(0, -60, -120); root.add(sh);
-  return { root, g, hinge, scr };
-})();
-function drawScreen(t) {
-  const { ctx, tex } = lap.scr; const on = pr(t, T.tdk + 0.3, 0.25);
-  ctx.fillStyle = "#08080a"; ctx.fillRect(0, 0, 1160, 700);
-  if (on > 0) {
-    ctx.globalAlpha = on; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 1160, 700);
-    ctx.fillStyle = "#F4EFF0"; ctx.fillRect(0, 0, 1160, 86);
-    drawLogo(ctx, 56, 43, 56); ctx.fillStyle = "#101111"; ctx.font = "600 32px Poppins"; ctx.textBaseline = "middle"; ctx.fillText("Edits", 96, 45);
-    rr(ctx, 400, 110, 360, 220, 18); const gr = ctx.createLinearGradient(400, 110, 760, 330);
-    gr.addColorStop(0, "#6b74ff"); gr.addColorStop(1, "#ff7a9a"); ctx.fillStyle = gr; ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.beginPath(); ctx.moveTo(556, 186); ctx.lineTo(616, 220); ctx.lineTo(556, 254); ctx.closePath(); ctx.fill();
-    const cols = [PINK, LIME, "#B9E3FF"], drag = 150 * ioCub(pr(t, T.tdk + 0.6, 0.45));
-    for (let i = 0; i < 3; i++) {
-      const k = oCub(pr(t, T.tdk + 0.45 + 0.08 * i, 0.3)), x = 80 + i * 60 + (i === 0 ? drag : 0), w = (620 - i * 100) * k;
-      if (w > 4) { rr(ctx, x, 380 + i * 70, w, 50, 12); ctx.fillStyle = cols[i]; ctx.fill(); }
-    }
-    const ph = 70 + 900 * clamp((t - T.tdk - 0.5) / 1.6); ctx.fillStyle = "#101111"; ctx.fillRect(ph, 360, 5, 230);
-    const ca = pr(t, T.tdk + 0.5, 0.15);
-    if (ca > 0) { ctx.globalAlpha = on * ca; const cx = 330 + drag, cy = 410; ctx.fillStyle = "#101111";
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 50); ctx.lineTo(cx + 13, cy + 38); ctx.lineTo(cx + 24, cy + 60); ctx.lineTo(cx + 33, cy + 56); ctx.lineTo(cx + 22, cy + 34); ctx.lineTo(cx + 38, cy + 34); ctx.closePath(); ctx.fill();
-      ctx.globalAlpha = on; }
-    drawLogo(ctx, 448, 650, 34); ctx.fillStyle = "#6A6560"; ctx.font = "600 26px Poppins"; ctx.fillText("EDITS  ·  MAC", 478, 652);
-    ctx.globalAlpha = 1;
+const calTile = gloss("#f7f1f1", { roughness: 0.4, clearcoat: 0.6 });
+const cal = (() => {
+  const root = grp("cal", 540, 1010), g = new THREE.Group(); root.add(g);
+  const sh = shadow(660, 130); sh.position.set(0, -300, -70); root.add(sh);
+  g.add(new THREE.Mesh(rbox(600, 540, 36, 34), M.white));
+  const head = new THREE.Mesh(rbox(600, 124, 50, 34), M.pink); head.position.set(0, 214, 6); g.add(head);
+  for (const x of [-180, 180]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(28, 9, 18, 48), M.chrome); ring.position.set(x, 276, 4); ring.rotation.y = 1.15; g.add(ring);
   }
-  tex.needsUpdate = true;
-}
+  const tl = [], BAD = new Set([8, 17, 25]);
+  for (let n = 0; n < 30; n++) {
+    const r = Math.floor(n / 6), c = n % 6, bad = BAD.has(n);
+    const t = new THREE.Group(); t.position.set((c - 2.5) * 92, -57 + (2 - r) * 80, 20); g.add(t);
+    const flip = new THREE.Group(); t.add(flip);
+    const front = new THREE.Mesh(rbox(76, 66, 12, 5), calTile); front.position.z = 6; flip.add(front);
+    const num = String(n + 1), dg = new THREE.Group();
+    [...num].forEach((ch, i) => { const m = new THREE.Mesh(glyphGeo("bebas", ch, 30, 4, 1), M.ink); m.position.x = (i - (num.length - 1) / 2) * 16; dg.add(m); });
+    dg.position.z = 14; flip.add(dg);
+    const back = new THREE.Mesh(rbox(76, 66, 12, 5), bad ? M.pink : M.lime); back.position.z = -6; flip.add(back);
+    const mark = bad ? cross(M.white, 0.8) : check(M.ink, 0.8); mark.position.z = -13; mark.rotation.x = Math.PI; flip.add(mark);
+    tl.push({ t, flip });
+  }
+  return { root, g, sh, tl };
+})();
+const up = videoCard(true); const upRoot = grp("cal", 790, 1000); upRoot.add(up.g);
+const upPit = new THREE.Mesh(new THREE.CircleGeometry(150, 64), M.hole); upPit.renderOrder = -1; grp("cal", 790, 1240).add(upPit);
+const recBadge = (() => {
+  const root = grp("cal", 905, 800), g = new THREE.Group(); root.add(g);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(84, 84, 34, 64), M.lime); disc.rotation.x = Math.PI / 2; g.add(disc);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(84, 7, 16, 64), M.white); g.add(rim);
+  const ck = check(M.ink, 2.3); ck.position.set(-4, -2, 22); g.add(ck);
+  return { root, g };
+})();
 
 // end card: RESET as glossy keycaps, a 3D comment bubble
 const keys = [..."RESET"].map((ch, i) => {
@@ -301,8 +281,8 @@ function render(t) {
     canvas.style.transform = `translate(${gx}px, ${gy}px) scale(${gs})`;
   }
   const vFive = t < T.S2 || t >= T.tlp - 0.01, vTiles = t < T.S2, vHash = t >= T.S2 && t < T.S3, vCards = t >= T.S4 && t < T.S5;
-  const vLap = t >= T.S5 && t < T.S6, vKeys = t >= T.S7 && t < T.tlp;
-  show("five", vFive); show("tiles", vTiles); show("hash", vHash); show("cards", vCards); show("lap", vLap); show("keys", vKeys);
+  const vCal = t >= T.S5 && t < T.S6, vKeys = t >= T.S7 && t < T.tlp;
+  show("five", vFive); show("tiles", vTiles); show("hash", vHash); show("cards", vCards); show("cal", vCal); show("keys", vKeys);
 
   const out = (t1) => 1 - oCub(pr(t, t1 - 0.16, 0.16));            // scene exit
   if (vFive) {
@@ -375,21 +355,29 @@ function render(t) {
     const kp = oBack(pr(t, T.tb - 0.1, 0.22), 1.6) * (1 - ioCub(pr(t, T.tb + 0.62, 0.2)));
     pit.visible = kp > 0.001; pit.scale.set(kp, 0.2 * kp, 1);
   }
-  if (vLap) {
+  if (vCal) {
     const o = out(T.S6);
-    const kin = oBack(pr(t, T.S5 + 0.24, 0.36), 1.6), kfly = ioCub(pr(t, T.tdk + 0.1, 0.45));
-    phone.root.visible = kfly < 1;
-    phone.root.position.set(wx(540), wy(lerp(880 + 160 * (1 - kin), 880, kfly)), lerp(0, -40, kfly));
-    phone.g.rotation.set(0.08 * Math.sin(t * 1.5), lerp(-0.9, 0, kin) + 0.22 * Math.sin(t * 1.6) + 2 * Math.PI * kfly, 0);
-    phone.g.scale.setScalar(Math.max(0.001, (kin > 0 ? 1 : 0) * lerp(1, 0.22, kfly) * (1 + bump(t, T.ted, 0.1))));
-    drawPhone(t);
-    const kl = oBack(pr(t, T.tdk - 0.25, 0.35), 1.4);
-    lap.root.visible = t >= T.tdk - 0.25;
-    lap.root.position.y = wy(1075) - 90 * (1 - kl);
-    lap.root.scale.setScalar(lerp(0.8, 0.9, kl) * o);
-    lap.g.rotation.y = 0.1 * Math.sin(t * 0.9);
-    lap.hinge.rotation.x = lerp(Math.PI / 2, -0.12, oBack(pr(t, T.tdk - 0.15, 0.55), 1.3));
-    drawScreen(t);
+    const kin = oBack(pr(t, T.S5 + 0.15, 0.42), 1.5), km = ioCub(pr(t, T.t_gets - 0.05, 0.42));
+    cal.root.position.set(wx(lerp(540, 290, km)), wy(lerp(1010, 930, km)) - 160 * (1 - kin), 0);
+    cal.root.scale.setScalar(Math.max(0.001, lerp(0.6, 1, kin) * lerp(1, 0.6, km) * o * (1 + bump(t, T.t_rec + 0.1, 0.05))));
+    cal.g.rotation.set(lerp(-0.9, 0.1, kin) + 0.03 * Math.sin(t * 1.3), lerp(0.5, 0, kin) + 0.12 * Math.sin(t * 0.9) + lerp(0, 0.28, km), 0);
+    cal.sh.material.opacity = kin * o;
+    const step = (T.t_flip1 - T.t_flip0 - 0.3) / 29;
+    cal.tl.forEach((x, n) => {
+      const k = ioCub(pr(t, T.t_flip0 + step * n, 0.3));
+      x.flip.rotation.x = Math.PI * k; x.t.position.z = 20 + 46 * Math.sin(Math.PI * k);
+    });
+    const kp = oBack(pr(t, T.t_gets - 0.02, 0.22), 1.6) * (1 - ioCub(pr(t, T.t_gets + 0.8, 0.2)));
+    upPit.visible = kp > 0.001; upPit.scale.set(Math.max(0.001, kp), Math.max(0.001, 0.2 * kp), 1);
+    const kr = oBack(pr(t, T.t_gets + 0.08, 0.6), 1.2);
+    upRoot.visible = t >= T.t_gets + 0.08;
+    upRoot.position.y = wy(1000) - 640 * (1 - kr) + 8 * Math.sin(t * 2.4) * pr(t, T.t_gets + 0.7, 0.3);
+    up.g.rotation.set(0.05 * Math.sin(t * 1.2), lerp(-0.9, 0, kr) + 0.14 * Math.sin(t * 1.1), lerp(0.12, 0, kr));
+    up.g.scale.setScalar(Math.max(0.001, o * (1 + bump(t, T.t_again, 0.06))));
+    const kb = oBack(pr(t, T.t_rec + 0.08, 0.42), 2.4);
+    recBadge.root.visible = t >= T.t_rec + 0.08;
+    recBadge.g.scale.setScalar(Math.max(0.001, kb * o * (1 + bump(t, T.t_again, 0.12))));
+    recBadge.g.rotation.set(0.12 + 0.05 * Math.sin(t * 2), lerp(-3, 0, oCub(pr(t, T.t_rec + 0.08, 0.5))) + 0.3 * Math.sin(t * 1.5), 0.06 * Math.sin(t * 1.8));
   }
   if (vKeys) {
     const o = 1 - oCub(pr(t, T.tlp - 0.12, 0.1));
@@ -407,7 +395,7 @@ function render(t) {
     bubble.g.scale.setScalar(lerp(0.4, 1, kb) * o);
     bubble.badge.scale.setScalar(Math.max(0.001, oBack(pr(t, T.t_check - 0.2, 0.3), 2.5)));
   }
-  if (vFive || vTiles || vHash || vCards || vLap || vKeys) R.render(scene, cam); else R.clear();
+  if (vFive || vTiles || vHash || vCards || vCal || vKeys) R.render(scene, cam); else R.clear();
 
   // rule 5 unlock
   const vFx = t >= T.S6 - 0.08 && t < T.S6 + 0.62;
@@ -424,8 +412,8 @@ function render(t) {
 // ---------------------------------------------------------------- wiring
 async function build() {
   await Promise.all([document.fonts.load("128px Bebas"), document.fonts.load("700 40px Poppins"), document.fonts.load("600 32px Poppins"),
-    logo.decode ? logo.decode() : new Promise((r) => (logo.onload = r))]);
-  drawCard(og, { handleY: 132, badge: 0 }); drawCard(cp, { handleY: 36, badge: 0 });
+  ]);
+  drawCard(og, { handleY: 132, badge: 0 }); drawCard(cp, { handleY: 36, badge: 0 }); drawCard(up, { handleY: 132, badge: 1, handle: "@your_page" });
   R.compile(scene, cam); FR.compile(fx, fxCam);
   window.__render3d = (t) => { lastT = -1; render(t); };
   window.addEventListener("hf-seek", (e) => render(e.detail.time));
