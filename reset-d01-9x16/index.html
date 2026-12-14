@@ -208,6 +208,10 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #FDF4F
   opacity: .05; mix-blend-mode: multiply; pointer-events: none; z-index: 30; }
 
 #big5, #loop .b5, #tiles, #rcl, #ph5, #lap, #og4, #cpy4, #box7 b, #crt7, #bub7 { visibility: hidden !important; }
+/* client feedback, Dec 14: in the hook the caption is the only text; the rule 5 badge is icon-only */
+#toast1, #yr1, #mm1, #rch1 small, #lkp b { display: none !important; }
+#rch1 .bar { margin-top: 0; }
+#lkp { padding: 10px 14px; gap: 0; }
 #gl3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 26; pointer-events: none; transform-origin: 50% 50%; }
 #gl3dfx { position: absolute; left: 220px; top: 600px; width: 640px; height: 640px; z-index: 28; pointer-events: none; }
 </style>

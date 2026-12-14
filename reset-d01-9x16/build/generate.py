@@ -487,7 +487,6 @@ enter("#nx7", (W("checklist") + 0.6) - 0.05, 16, 0.3)
 # ================================================================== VISUAL REFERENCES: show what each line names
 # hook: "Instagram changed" -> an update notification; "most creators" -> creator avatars; "missed" -> question marks
 to("#toast1", {"opacity": 0, "y": -90}, {"opacity": 1, "y": 0}, W("changed") - 0.1, 0.35, "back.out(1.8)")
-sfx("es_notif", W("changed") - 0.05, -10)
 to("#toast1 .bell", {"rotation": -16}, {"rotation": 16}, W("changed") + 0.2, 0.1, "sine.inOut", pre=False, rep=5)
 to("#toast1", {"opacity": 1, "y": 0}, {"opacity": 0, "y": -90}, W("killing") - 0.3, 0.3, "power2.in", pre=False)
 enter("#rch1", W("is") - 0.1, 20, 0.25)
@@ -676,7 +675,6 @@ jump("#c5", tdk + 0.4, 34)
 to("#cam", {"scale": 1.07}, {"scale": 1}, W("changed"), 0.35, "power3.out", pre=False)
 punch("#big5 b", W("five") - 0.02, 1.14); sfx("es_glasspop", W("five"), -14)
 to("#yr1", {"opacity": 0, "rotationX": -90, "y": 30}, {"opacity": 1, "rotationX": 0, "y": 0}, W("this") - 0.12, 0.35, "back.out(1.8)")
-sfx("es_toggle", W("this") - 0.08, -10)
 to("#yr1", {"opacity": 1, "x": 0}, {"opacity": 0, "x": 160}, W("killing") - 0.3, 0.25, "power2.in", pre=False)
 shake(t_rules + 0.38, 3); sfx("es_boom", t_rules + 0.36, -16)
 # the locked 5: it shakes on "number five" and stays locked; a badge keeps it in view through rules 1-4
@@ -1040,6 +1038,10 @@ GLYPHS = (P / "plan/glyphs.json").read_text()
 # the DOM stand-ins the 3D layer replaces stay in the page (their timing hooks) but are not drawn
 CSS += """
 #big5, #loop .b5, #tiles, #rcl, #ph5, #lap, #og4, #cpy4, #box7 b, #crt7, #bub7 { visibility: hidden !important; }
+/* client feedback, Dec 14: in the hook the caption is the only text; the rule 5 badge is icon-only */
+#toast1, #yr1, #mm1, #rch1 small, #lkp b { display: none !important; }
+#rch1 .bar { margin-top: 0; }
+#lkp { padding: 10px 14px; gap: 0; }
 #gl3d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 26; pointer-events: none; transform-origin: 50% 50%; }
 #gl3dfx { position: absolute; left: 220px; top: 600px; width: 640px; height: 640px; z-index: 28; pointer-events: none; }
 """

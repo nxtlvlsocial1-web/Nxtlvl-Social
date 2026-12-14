@@ -310,13 +310,13 @@ function render(t) {
     if (t < T.S2) {
       const sIn = lerp(1.12, 1, oExpo(pr(t, 0, 0.32)));
       const spin = 2 * Math.PI * ioCub(pr(t, T.t5 - 0.08, 0.55));
-      g.rotation.y = lerp(-0.75, 0, oBack(pr(t, 0, 0.5), 1.4)) + 0.2 * Math.sin(Math.max(0, t - 0.5) * 1.7) * pr(t, 0.5, 0.6) + spin;
-      g.rotation.x = 0.06 * Math.sin(t * 1.2);
+      g.rotation.y = 0.2 * Math.sin(Math.max(0, t - 0.3) * 1.7) * pr(t, 0.3, 0.6) + spin;
+      g.rotation.x = 0.06 * Math.sin(t * 1.2) * pr(t, 0, 0.6);
       g.scale.setScalar((sIn + bump(t, T.t_changed, 0.07) + bump(t, T.t_five, 0.13) + bump(t, T.t5, 0.1)) * out(T.S2));
-      g.position.y = wy(660) + 10 * Math.sin(t * 2.1);
+      g.position.y = wy(660) + 10 * Math.sin(t * 2.1) * pr(t, 0, 0.6);
     } else {                                                          // loop: ends exactly on the frame-0 pose
       const k = pr(t, T.tlp, T.DUR - T.tlp);
-      g.rotation.y = lerp(0.5, -0.75, oCub(k)); g.rotation.x = 0;
+      g.rotation.y = lerp(0.9, 0, oCub(k)); g.rotation.x = 0;
       g.scale.setScalar(lerp(0.7, 1.12, oCub(k))); g.position.y = wy(660);
     }
   }
