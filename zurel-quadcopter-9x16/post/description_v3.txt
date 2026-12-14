@@ -1,0 +1,16 @@
+Follow ZUREL for more systems breakdowns.
+
+After a storm, an inspector needs a close look at one weld. Under a bridge. In the wind. Here is the physics a quadcopter uses to get that shot, step by step.
+
+1. Climb: the props push air down. Thrust grows with the square of rotor speed, so double the speed and you get about four times the thrust.
+2. Hold heading: every spinning prop twists the body the other way. Two spin clockwise, two counter-clockwise, and the twists cancel, so the camera stays on target.
+3. Fly the girder: it does not steer, it tilts. The back motors speed up, the nose dips and thrust carries it along. Speed up one diagonal pair and it turns to face the weld.
+4. Hold in the gust: the gyroscope feels the wobble and corrects all four motors, thousands of times a second.
+
+It holds. The shot is sharp. Four motors. One brain.
+
+Educational explainer. Illustrative scenario; numbers on screen are illustrative.
+
+#quadcopter #bridgeinspection #systemsengineering #uas #federalcontracting
+
+how does a quadcopter fly, drone bridge inspection explained, how drones hold position in wind, quadcopter physics, drone flight controller, uas engineering basics
