@@ -337,7 +337,7 @@ function frame(t) {
   PAN.rotation.y = Math.atan2(-V.x, -V.z);
   TILT.rotation.x = Math.atan2(V.y, Math.hypot(V.x, V.z));
   OBS_LED.material.opacity = .5 + .5 * (Math.sin(t * 5) > 0 ? 1 : 0);
-  for (const [sp, ph, a] of TOWN) sp.material.opacity = a * (.75 + .25 * Math.sin(t * 3 + ph));
+  placeWorld(t);
   // 3D tracking marks (outside shots only; the pov has its own display)
   const rew = t < T_RW1, gk = ss(t, T.grey, T.grey + .9), endA = 1 - ss(t, T.zurel - .1, T.zurel + .5);
   const grey = new THREE.Color(0x8A9096), blue = new THREE.Color(BLUE);
