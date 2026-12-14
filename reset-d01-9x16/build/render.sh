@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Day 1 render: HyperFrames (silent) -> mux build/mix.py output.
+#   bash build/render.sh preview   -> renders/nxtlvl_reset-d01_reels_9x16_preview.mp4 (draft quality, for approval)
+#   bash build/render.sh final     -> renders/nxtlvl_reset-d01_reels_9x16_v1.mp4 (1080x1920, 30 fps, H.264 ~12 Mbps, AAC 48k 192k)
+cd "$(dirname "$0")/.." || exit 1
+export HYPERFRAMES_NO_TELEMETRY=1
+MODE=${1:-preview}
+mkdir -p renders && rm -f renders/master.mp4
+Q=draft; [ "$MODE" = final ] && Q=delivery
+npx --yes hyperframes@0.8.203 render --quality $Q --fps 30 -w 3 -o renders/master.mp4 > renders/render.log 2>&1 || { echo "RENDER FAILED"; tail -20 renders/render.log; exit 1; }
+if [ "$MODE" = final ]; then
+  OUT=renders/nxtlvl_reset-d01_reels_9x16_v1.mp4
+  ffmpeg -y -v error -i renders/master.mp4 -i assets/music/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 12M -maxrate 14M -bufsize 24M \
+    -profile:v high -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 48000 -t 25.0 -movflags +faststart $OUT
+else
+  OUT=renders/nxtlvl_reset-d01_reels_9x16_preview.mp4
+  ffmpeg -y -v error -i renders/master.mp4 -i assets/music/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset fast -crf 26 \
+    -pix_fmt yuv420p -c:a aac -b:a 128k -t 25.0 -movflags +faststart $OUT
+fi
+ls -la renders/
