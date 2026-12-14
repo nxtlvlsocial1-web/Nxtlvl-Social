@@ -1,0 +1,740 @@
+"""Creator Reset 2027, Day 1 of 20: "5 Instagram rules you missed this year" (Creedom reels PDF, reel 1).
+
+v3 (owner feedback):
+- Background: back to the Creators 100X look. Warm off-white #FDF4F4, lime and pink corner glows that drift,
+  a slowly moving dot grid. Ink #101111 type, hot pink #FD0B68 accent, lime #CCFB79 highlighter and pills.
+- One text system: the spoken words are the on-screen headline (word by word); no separate captions or titles.
+- More visual detail so every rule reads without sound: a rule tracker (1-5), scene transitions, a tap cursor,
+  connector arrows, a reach meter, an editor UI on the laptop, an AI scan, and a comment -> DM ending.
+- Rules 2 and 3 rewritten (viewers choose topics / re-uploads get buried). Fonts stay Bebas Neue + Poppins (PDF);
+  Monument Extended is a personal-use trial licence, so small labels use Poppins SemiBold, tracked wide.
+- Scene times follow the voiceover (plan/words.json); length = voiceover + 0.9 s.
+Writes index.html and plan/sfx_events.json.
+"""
+import json
+import math
+import pathlib
+import random
+
+P = pathlib.Path(__file__).resolve().parent.parent
+WORDS = json.loads((P / "plan/words.json").read_text())
+BG, INK, GREY, PINK, LIME = "#FDF4F4", "#101111", "#6A6560", "#FD0B68", "#CCFB79"
+LINE = "#E9DEDE"
+
+# "|" marks where the on-screen headline changes to its next phrase (no one-word orphans)
+SCRIPT_RAW = ("Instagram changed | five rules this year, | and most creators | missed number five! | "
+              "One: five hashtags max. | Two: viewers can now | choose their topics, | so stick to one niche. | "
+              "Three: accounts that mostly | re-upload other people's videos | get buried. | "
+              "Four: Edits runs on desktop, | Mac only. | Five: realistic AI visuals | with no AI label | stop getting recommended. | "
+              "Comment RESET for my 2027 checklist. Day two, tomorrow.").split()
+SCRIPT, BREAK = [], set()
+for tok in SCRIPT_RAW:
+    if tok == "|":
+        BREAK.add(len(SCRIPT))
+    else:
+        SCRIPT.append(tok)
+assert len(SCRIPT) == len(WORDS), (len(SCRIPT), len(WORDS))
+DUR = round(WORDS[-1]["e"] + 0.9, 2)
+KEY = {"missed", "max", "niche", "buried", "mac", "only", "label", "recommended"}   # lime highlighter once spoken
+
+
+def W(word, nth=0):
+    """Start time of the nth script word equal to `word` (case-insensitive, punctuation ignored)."""
+    hits = [WORDS[i]["s"] for i, w in enumerate(SCRIPT) if w.lower().strip(",.!?:") == word.lower()]
+    return hits[nth]
+
+
+S2, S3, S4 = W("one") - 0.08, W("two") - 0.08, W("three") - 0.08
+S5, S6, S7 = W("four") - 0.08, W("five", 3) - 0.08, W("comment") - 0.08
+RULES = [S2, S3, S4, S5, S6]
+
+TL, SFX, EARLY = [], [], {}
+
+
+def js(d):
+    return "{" + ", ".join(f"{k}: {json.dumps(v) if isinstance(v, str) else v}" for k, v in d.items()) + "}"
+
+
+def _rec(sel, props, t, kind):
+    for k, v in props.items():
+        if (sel, k) not in EARLY or t < EARLY[(sel, k)][0]:
+            EARLY[(sel, k)] = (t, kind, v)
+
+
+def to(sel, frm, too, t, d, ease="power3.out", pre=True, rep=0):
+    r = f", repeat: {rep}, yoyo: true" if rep else ""
+    TL.append(f'tl.fromTo("{sel}", {js(frm)}, {{...{js(too)}, duration: {d:.3f}, ease: "{ease}", immediateRender: false{r}}}, {t:.3f});')
+    if pre:
+        _rec(sel, frm, t, "from")
+
+
+def st(sel, props, t):
+    TL.append(f'tl.set("{sel}", {js(props)}, {max(0, t):.3f});')
+    _rec(sel, props, t, "set")
+
+
+def sfx(kind, t, gain=0.0):
+    SFX.append({"kind": kind, "t": round(max(0, t), 3), "gain": gain})
+
+
+def show(sel, t): st(sel, {"opacity": 1}, t)
+def hide(sel, t): st(sel, {"opacity": 0}, t)
+
+
+def enter(sel, t, y=40, d=0.32, ease="power3.out"):
+    to(sel, {"opacity": 0, "y": y}, {"opacity": 1, "y": 0}, t, d, ease)
+
+
+def pop(sel, t, d=0.3, s0=0.5):
+    to(sel, {"opacity": 0, "scale": s0}, {"opacity": 1, "scale": 1}, t, d, "back.out(2)")
+
+
+def punch(sel, t, s=1.06):
+    to(sel, {"scale": s}, {"scale": 1}, t, 0.3, "power2.out")
+
+
+def shake(t, amp=4, dur=0.24):
+    for k in range(8):
+        a = amp * (1 - k / 8)
+        st("#cam", {"x": round(a * math.sin(k * 2.4), 1), "y": round(a * math.cos(k * 1.9), 1)}, t + k * dur / 8)
+    st("#cam", {"x": 0, "y": 0}, t + dur)
+
+
+def draw(sel, t, d=0.45, ease="power2.inOut"):
+    to(sel, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, t, d, ease)
+
+
+H, SPK = [], [0]
+
+
+def scene(id_, html, t0, t1, first=False):
+    """Scene in: rise + settle; out: lift away. Each cut gets a soft whoosh."""
+    H.append(f'<div class="sc" id="{id_}">{html}</div>')
+    if not first:
+        to(f"#{id_}", {"opacity": 0, "y": 70, "scale": 0.97}, {"opacity": 1, "y": 0, "scale": 1}, t0, 0.34, "power3.out")
+        sfx("es_swish", t0 - 0.06, -16)
+    to(f"#{id_}", {"opacity": 1, "y": 0}, {"opacity": 0, "y": -60}, t1 - 0.16, 0.16, "power2.in", pre=False)
+    hide(f"#{id_}", t1)
+
+
+def sparkle(t, x, y, n=7, r=130, col=PINK):
+    """A small burst of 4-point stars around (x, y)."""
+    k0 = SPK[0]
+    rd = random.Random(k0)
+    for k in range(n):
+        i = k0 + k
+        a = 2 * math.pi * k / n + rd.uniform(-0.3, 0.3)
+        sz = rd.randint(18, 34)
+        c = col if k % 2 else LIME
+        H.append(f'<i class="spk" id="sp{i}" style="left:{x - sz // 2}px;top:{y - sz // 2}px;width:{sz}px;height:{sz}px;background:{c}"></i>')
+        dx, dy = round(math.cos(a) * r * rd.uniform(0.7, 1.1)), round(math.sin(a) * r * rd.uniform(0.7, 1.1))
+        to(f"#sp{i}", {"opacity": 0, "x": 0, "y": 0, "scale": 0.2, "rotation": 0},
+           {"opacity": 1, "x": dx * 0.7, "y": dy * 0.7, "scale": 1, "rotation": 90}, t, 0.22, "power2.out")
+        to(f"#sp{i}", {"opacity": 1, "x": dx * 0.7, "y": dy * 0.7, "scale": 1, "rotation": 90},
+           {"opacity": 0, "x": dx, "y": dy, "scale": 0.3, "rotation": 180}, t + 0.22, 0.35, "power2.in", pre=False)
+    SPK[0] += n
+
+
+def path(id_, d, color=INK, w=6):
+    return (f'<path id="{id_}" d="{d}" stroke="{color}" stroke-width="{w}" fill="none" stroke-linecap="round" '
+            f'pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/>')
+
+
+# ================================================================== S1 hook: the 5, then five rule tiles
+tiles = "".join(f'<div class="tile" id="tl{i}"><b>{i + 1}</b></div>' for i in range(5))
+scene("s1", '<div id="rays1"></div><div id="big5"><b>5</b></div>' f'<div id="tiles">{tiles}</div>'
+      '<div class="pill lime" id="mm1">MOST MISSED</div>', 0, S2, first=True)
+to("#big5 b", {"scale": 1.5, "opacity": 0}, {"scale": 1, "opacity": 1}, 0, 0.3, "expo.out")
+shake(0.04, 5); sparkle(0.08, 540, 640, n=9, r=300)
+sfx("es_boom", 0, -4); sfx("es_glasspop", 0.06, -12)
+t_rules = W("rules")
+for i in range(5):
+    to(f"#tl{i}", {"opacity": 0, "rotationY": 90, "y": 30}, {"opacity": 1, "rotationY": 0, "y": 0}, t_rules - 0.1 + 0.07 * i, 0.3, "back.out(1.8)")
+    sfx("click", t_rules - 0.05 + 0.07 * i, -6)
+t_miss = W("missed")
+for i in range(4):
+    to(f"#tl{i}", {"opacity": 1}, {"opacity": 0.35}, t_miss, 0.25, "power2.out", pre=False)
+t5 = W("five", 1)
+st("#tl4", {"backgroundColor": PINK, "borderColor": PINK, "color": "#fff"}, t5 - 0.04)
+to("#tl4", {"scale": 1, "y": 0}, {"scale": 1.25, "y": -14}, t5 - 0.04, 0.25, "back.out(3)", pre=False)
+pop("#mm1", t5 + 0.08); sparkle(t5, 776, 1330, n=6, r=110)
+sfx("es_glasspop", t5, -8)
+punch("#big5 b", t5)
+
+# ================================================================== S2 rule 1: 20 hashtags -> 5, inside a caption card
+tags = ["#reels", "#viral", "#fyp", "#explore", "#creator", "#trending", "#instagood", "#reelsdaily", "#growth", "#tips",
+        "#contentcreator", "#reelsinstagram", "#explorepage", "#instadaily", "#foryou", "#reelitfeelit", "#creatortips",
+        "#socialmedia", "#instagramtips", "#reach"]
+KEEP = [10, 16, 18, 1, 8]
+rr = random.Random(4)
+pos = []
+for i in range(20):
+    col, row = i % 3, i // 3
+    pos.append((150 + col * 262 + rr.randint(-6, 6), 760 + row * 64 + rr.randint(-4, 4)))
+pills = "".join(f'<b class="hp" id="pl{i}" style="left:{x}px;top:{y}px">{tags[i]}</b>' for i, (x, y) in enumerate(pos))
+rings = "".join(f'<i class="ring" id="rg{i}" style="left:{x + 60}px;top:{y + 4}px"></i>' for i, (x, y) in enumerate(pos))
+scene("s2", '<div class="card" id="cap2"><small>CAPTION</small><i class="ln" style="width:420px"></i><i class="ln" style="width:300px;top:96px"></i><i id="crt2"></i></div>'
+      + pills + rings +
+      '<div id="cnt2"><b id="c2v">20</b><small>HASHTAGS</small></div>'
+      '<div class="pill pink" id="tm2">TOO MANY</div><div class="pill lime" id="ok2">MAX 5</div>' + "".join(f'<i class="ck" id="ck2_{n}" style="top:{766 + n * 78}px"></i>' for n in range(5)), S2, S3)
+to("#cap2", {"opacity": 0, "y": 50}, {"opacity": 1, "y": 0}, S2 + 0.02, 0.32, "power3.out")
+for i in range(20):
+    to(f"#pl{i}", {"opacity": 0, "scale": 0.3, "y": 30}, {"opacity": 1, "scale": 1, "y": 0}, S2 + 0.08 + 0.018 * i, 0.22, "back.out(2.2)")
+    if i % 4 == 0:
+        sfx("click", S2 + 0.1 + 0.018 * i, -10)
+pop("#tm2", S2 + 0.45); sfx("es_toggle", S2 + 0.45, -12)
+gone = [i for i in range(20) if i not in KEEP]
+t_pop0, t_pop1 = S2 + 0.7, S3 - 0.8
+for n, i in enumerate(gone):
+    t = t_pop0 + (t_pop1 - t_pop0) * n / (len(gone) - 1)
+    to(f"#pl{i}", {"opacity": 1, "scale": 1}, {"opacity": 0, "scale": 0.2}, t, 0.12, "power2.in", pre=False)
+    to(f"#rg{i}", {"opacity": 0.9, "scale": 0.3}, {"opacity": 0, "scale": 1.6}, t + 0.04, 0.3, "power2.out", pre=False)
+    st("#c2v", {"textContent": str(19 - n)}, t)
+    sfx("click", t, -2 if n % 2 else -4)
+to("#tm2", {"opacity": 1, "scale": 1}, {"opacity": 0, "scale": 0.6}, t_pop1 - 0.05, 0.15, "power2.in", pre=False)
+pop("#ok2", t_pop1 + 0.05); sparkle(t_pop1 + 0.05, 790, 1252, n=6, r=100)
+sfx("es_success", t_pop1, -10)
+for n, i in enumerate(KEEP):
+    x0, y0 = pos[i]
+    to(f"#pl{i}", {"x": 0, "y": 0}, {"x": 400 - x0, "y": 760 + n * 78 - y0}, t_pop1 + 0.05, 0.42, "power3.inOut", pre=False)
+    st(f"#pl{i}", {"borderColor": PINK, "color": INK}, t_pop1 + 0.3)
+st("#c2v", {"color": PINK}, t_pop1)
+punch("#cnt2", t_pop1, 1.12)
+
+# ================================================================== S3 rule 2: viewers choose topics -> one niche
+TOP = [("FITNESS", LIME), ("MEMES", "#FFB3D2"), ("TRAVEL", "#B9E3FF")]
+chips = "".join(f'<b class="chip" id="ch{i}"><i></i>{t}</b>' for i, (t, c) in enumerate(TOP))
+vcs = "".join(f'<div class="rc" id="tc{i}" style="left:{150 + i * 290}px"><u style="background:{c}"></u><em>{t}</em>'
+              f'<i></i><i></i><i></i><span class="play"></span></div>' for i, (t, c) in enumerate(TOP))
+scene("s3", '<div class="card" id="pan3"><div id="who3"><i></i><i></i></div><small>VIEWER\'S TOPICS</small>'
+      f'<div id="chips">{chips}</div></div>'
+      '<div id="cur3"><i></i></div>' + vcs +
+      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar3", "M240 868 C240 940 470 930 540 960", PINK, 6) + '</svg>'
+      '<div class="pill ink" id="sh3">SHOWN TO FITNESS FANS</div>'
+      '<div class="stamp" id="sn3">ONE NICHE</div>', S3, S4)
+to("#pan3", {"opacity": 0, "y": 40}, {"opacity": 1, "y": 0}, S3 + 0.05, 0.32, "power3.out")
+for i in range(3):
+    pop(f"#ch{i}", S3 + 0.15 + 0.06 * i, 0.25, 0.6)
+tch = W("choose") - 0.05
+to("#cur3", {"opacity": 0, "x": 260, "y": 200}, {"opacity": 1, "x": 0, "y": 0}, tch - 0.45, 0.4, "power3.out")
+to("#cur3 i", {"opacity": 0.8, "scale": 0.3}, {"opacity": 0, "scale": 2.2}, tch, 0.4, "power2.out")
+to("#cur3", {"scale": 1}, {"scale": 0.85}, tch - 0.04, 0.08, "power2.in", pre=False)
+to("#cur3", {"scale": 0.85}, {"scale": 1}, tch + 0.04, 0.15, "power2.out", pre=False)
+st("#ch0", {"backgroundColor": PINK, "borderColor": PINK, "color": "#fff"}, tch); st("#ch0 i", {"opacity": 1}, tch)
+punch("#ch0", tch, 1.12); sfx("click", tch, 2); sfx("es_toggle", tch, -10)
+to("#cur3", {"opacity": 1}, {"opacity": 0}, tch + 0.5, 0.2, "power2.out", pre=False)
+for i in range(3):
+    to(f"#tc{i}", {"opacity": 0, "y": 90}, {"opacity": 1, "y": 0}, W("topics") - 0.1 + 0.08 * i, 0.32, "back.out(1.4)")
+sfx("es_swish", W("topics") - 0.15, -12)
+tni = W("stick") - 0.05
+for i in (1, 2):
+    to(f"#tc{i}", {"opacity": 1, "y": 0, "rotation": 0}, {"opacity": 0, "y": 220, "rotation": 14 if i == 2 else -10}, tni, 0.42, "power2.in", pre=False)
+sfx("es_whoosh_tech", tni, -12)
+to("#tc0", {"x": 0, "scale": 1, "borderColor": LINE}, {"x": 240, "scale": 1.18, "borderColor": PINK}, tni + 0.1, 0.45, "power3.inOut", pre=False)
+draw("#ar3", tni + 0.45, 0.35)
+pop("#sh3", tni + 0.6, 0.3)
+to("#sn3", {"opacity": 0, "scale": 1.7, "rotation": -14}, {"opacity": 1, "scale": 1, "rotation": -6}, W("niche") - 0.08, 0.2, "power4.in")
+sfx("es_rstamp", W("niche") + 0.1, -4); shake(W("niche") + 0.1, 4); sparkle(W("niche") + 0.1, 760, 1130, n=7, r=170)
+
+# ================================================================== S4 rule 3: re-upload someone's video -> buried
+scene("s4", '<small class="lab" id="sl4" style="left:120px">SOMEONE ELSE</small><small class="lab" id="yp4" style="left:680px">YOUR PAGE</small>'
+      '<div class="vc" id="og4"><span class="play"></span><em>@someone_else</em><b class="pill ink" id="orig4">ORIGINAL</b></div>'
+      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar4", "M260 750 C360 640 700 640 800 750", PINK, 7) + '</svg>'
+      '<div class="pill ink" id="cp4l">COPY + PASTE</div>'
+      '<div id="pit4"><div class="vc" id="cpy4"><span class="play"></span><em>@someone_else</em>'
+      '<div class="stamp" id="ru4">RE-UPLOAD</div></div></div>'
+      '<i id="gnd4"></i>'
+      '<div id="rch4"><small>YOUR REACH</small><div class="bar"><i id="rb4"></i></div></div>'
+      + "".join(f'<i class="dirt" id="dt{k}"></i>' for k in range(8)), S4, S5)
+to("#og4", {"opacity": 0, "scale": 0.8}, {"opacity": 1, "scale": 1}, S4 + 0.05, 0.32, "back.out(1.6)")
+enter("#sl4", S4 + 0.15, 16, 0.25)
+to("#gnd4", {"scaleX": 0}, {"scaleX": 1}, S4 + 0.15, 0.4, "power3.out")
+enter("#rch4", S4 + 0.3, 20, 0.3)
+to("#rb4", {"scaleX": 0}, {"scaleX": 1}, S4 + 0.35, 0.5, "power2.out")
+tru = W("re-upload") - 0.08
+draw("#ar4", tru - 0.1, 0.4)
+pop("#cp4l", tru + 0.05, 0.28)
+to("#cpy4", {"opacity": 0, "x": -550, "y": -10, "rotation": -8}, {"opacity": 1, "x": 0, "y": 0, "rotation": 4}, tru, 0.5, "power3.out")
+sfx("es_swish", tru - 0.05, -8)
+enter("#yp4", tru + 0.25, 16, 0.25)
+to("#ru4", {"opacity": 0, "scale": 1.8, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -9}, W("videos") - 0.05, 0.18, "power4.in")
+sfx("es_rstamp", W("videos") + 0.1, -3)
+tb = W("buried") - 0.12
+to("#cp4l", {"opacity": 1}, {"opacity": 0}, tb - 0.1, 0.2, "power2.out", pre=False)
+to("#cpy4", {"y": 0}, {"y": 580}, tb, 0.5, "power3.in", pre=False)
+sfx("es_boom", tb + 0.45, -6); shake(tb + 0.45, 6)
+to("#rb4", {"scaleX": 1, "backgroundColor": LIME}, {"scaleX": 0.06, "backgroundColor": PINK}, tb + 0.4, 0.5, "power3.out", pre=False)
+rd = random.Random(7)
+for k in range(8):
+    dx, dy = rd.randint(-190, 190), rd.randint(-170, -70)
+    to(f"#dt{k}", {"opacity": 0, "x": 0, "y": 0}, {"opacity": 1, "x": dx * 0.6, "y": dy}, tb + 0.45, 0.22, "power2.out")
+    to(f"#dt{k}", {"opacity": 1, "x": dx * 0.6, "y": dy}, {"opacity": 0, "x": dx, "y": 10}, tb + 0.67, 0.35, "power2.in", pre=False)
+
+# ================================================================== S5 rule 4: the phone app moves onto a desktop
+tracks = "".join(f'<i class="trk" id="tk{i}" style="top:{150 + i * 44}px;left:{40 + i * 30}px;width:{300 - i * 50}px;background:{c}"></i>'
+                 for i, c in enumerate((PINK, LIME, "#B9E3FF")))
+scene("s5", '<div id="ph5"><i></i><b>EDITS</b></div>'
+      '<div id="lap"><div id="lid"><div id="scr5"><div id="pv5"><span class="play"></span></div>' + tracks +
+      '<i id="phd5"></i><i id="cur5"></i><small>EDITS · DESKTOP</small></div></div><i id="base"></i></div>'
+      '<div class="pill pink" id="mac5">MAC ONLY</div>', S5, S6)
+to("#ph5", {"opacity": 0, "y": 80}, {"opacity": 1, "y": 0}, S5 + 0.02, 0.3, "back.out(1.6)")
+tdk = W("desktop") - 0.15
+to("#lap", {"opacity": 0, "y": 60}, {"opacity": 1, "y": 0}, tdk - 0.25, 0.3, "power3.out")
+to("#lid", {"rotationX": -88}, {"rotationX": 0}, tdk - 0.15, 0.55, "power3.out")
+to("#ph5", {"x": 0, "y": 0, "scale": 1, "opacity": 1}, {"x": 0, "y": -10, "scale": 0.35, "opacity": 0}, tdk + 0.1, 0.4, "power3.in", pre=False)
+sfx("es_whoosh_tech", tdk - 0.1, -10)
+to("#scr5", {"opacity": 0}, {"opacity": 1}, tdk + 0.35, 0.25, "power2.out")
+for i in range(3):
+    to(f"#tk{i}", {"scaleX": 0}, {"scaleX": 1}, tdk + 0.45 + 0.08 * i, 0.3, "power3.out")
+to("#phd5", {"x": 0}, {"x": 470}, tdk + 0.5, S6 - tdk - 0.6, "none")
+to("#mac5", {"opacity": 0, "y": -160, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, W("mac") - 0.12, 0.32, "back.out(2.2)")
+sfx("click", W("mac") + 0.12, 0); sparkle(W("mac") + 0.1, 540, 1236, n=6, r=120)
+
+# ================================================================== S6 rule 5: AI photo, no label -> no reach; label -> back
+graph = ('<svg id="gr6" viewBox="0 0 760 220"><path d="M10 200 L750 200" stroke="#D9CCCC" stroke-width="4"/>'
+         + path("gl6", "M10 120 C120 100 220 70 330 60 C400 55 430 58 470 60 C520 150 600 190 750 196", PINK, 10)
+         + path("gl6b", "M470 60 C560 52 660 40 750 18", "#2FA36B", 10)
+         + '<text x="10" y="30" class="gl">REACH</text></svg>')
+scene("s6", '<div id="ph6"><div id="phi"></div><i id="scan6"></i><i id="shm6"></i><small id="phc">AI-MADE PHOTO</small>'
+      '<div id="slot6">LABEL?</div></div>'
+      '<div class="pill lime" id="ail6">AI LABEL</div>' + graph +
+      '<div class="pill pink" id="nr6">NOT RECOMMENDED</div>', S6, S7)
+to("#ph6", {"opacity": 0, "scale": 0.92}, {"opacity": 1, "scale": 1}, S6 + 0.1, 0.45, "power3.out")
+to("#scan6", {"y": 0, "opacity": 1}, {"y": 400, "opacity": 1}, W("visuals") - 0.3, 0.6, "power1.inOut")
+to("#scan6", {"opacity": 1}, {"opacity": 0}, W("visuals") + 0.3, 0.15, "power2.out", pre=False)
+sfx("es_riser", S6 + 0.1, -12); sfx("es_whoosh_tech", W("visuals") - 0.3, -14)
+t_lab = W("label") - 0.1
+to("#slot6", {"opacity": 0, "scale": 0.6}, {"opacity": 1, "scale": 1}, t_lab, 0.25, "back.out(2)")
+for k in range(3):
+    to("#slot6", {"scale": 1}, {"scale": 1.08}, t_lab + 0.3 + k * 0.3, 0.15, "power2.out", pre=False)
+tnr = W("stop") - 0.05
+to("#nr6", {"opacity": 0, "scale": 1.6}, {"opacity": 1, "scale": 1}, tnr, 0.2, "power4.in")
+sfx("es_boom", tnr + 0.12, -8); shake(tnr + 0.12, 3)
+to("#ph6", {"filter": "grayscale(0)"}, {"filter": "grayscale(1)"}, tnr, 0.35, "power2.out")
+draw("#gl6", S6 + 0.25, tnr - S6 - 0.1, "power1.inOut")
+tai = W("recommended") + 0.15
+hide("#slot6", tai)
+to("#ail6", {"opacity": 0, "scale": 1.8, "rotation": 12}, {"opacity": 1, "scale": 1, "rotation": 5}, tai, 0.2, "power4.in")
+sfx("rev_whoosh", tai - 0.25, -8); sfx("es_success", tai + 0.1, -10)
+sparkle(tai + 0.1, 760, 676, n=8, r=140)
+to("#ph6", {"filter": "grayscale(1)"}, {"filter": "grayscale(0)"}, tai + 0.05, 0.35, "power2.out", pre=False)
+draw("#gl6b", tai + 0.05, 0.45, "power2.out")
+to("#gl6", {"opacity": 1}, {"opacity": 0.25}, tai + 0.05, 0.3, "power2.out", pre=False)
+hide("#nr6", tai + 0.05)
+
+# ================================================================== S7 end card: COMMENT RESET -> the DM arrives
+word = "RESET"
+scene("s7", '<div id="cmt7">COMMENT</div><div id="box7"><b>' + "".join(f'<span id="rl{i}">{c}</span>' for i, c in enumerate(word)) + '</b><i id="crt7"></i></div>'
+      '<i id="glw7"></i><div id="bub7"><i></i><b id="bdg7">1</b></div>'
+      '<div class="card" id="dm7"><small>DM · NOW</small><p>Here\'s your Creator Reset checklist</p>'
+      '<div class="pill ink" id="pdf7">CREATOR RESET 2027 · CHECKLIST</div></div>'
+      '<div id="nx7">Day 2 tomorrow: build your own Wrapped</div>', S7, DUR + 1)
+enter("#cmt7", S7, 20, 0.25)
+to("#box7", {"opacity": 0, "scale": 0.8}, {"opacity": 1, "scale": 1}, S7 + 0.02, 0.3, "back.out(1.8)")
+t_rs = W("reset") - 0.12
+for i in range(len(word)):
+    to(f"#rl{i}", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, t_rs + 0.06 * i, 0.12, "power3.out")
+    sfx("click", t_rs + 0.06 * i, -6)
+to("#crt7", {"x": 0}, {"x": 470}, t_rs, 0.3, "none")
+to("#crt7", {"opacity": 1}, {"opacity": 0}, t_rs + 0.35, 0.1, "none", pre=False)
+to("#box7", {"scale": 1}, {"scale": 1.06}, t_rs + 0.45, 0.2, "power2.out", pre=False)
+to("#box7", {"scale": 1.06}, {"scale": 1}, t_rs + 0.65, 0.3, "power2.inOut", pre=False)
+sfx("es_glasspop", t_rs + 0.4, -4); sparkle(t_rs + 0.45, 540, 700, n=10, r=330)
+to("#bub7", {"opacity": 0, "y": 80, "scale": 0.4}, {"opacity": 1, "y": 0, "scale": 1}, t_rs + 0.5, 0.4, "back.out(2.5)")
+to("#dm7", {"opacity": 0, "y": 120, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, W("checklist") - 0.35, 0.4, "back.out(1.6)")
+sfx("es_notif", W("checklist") - 0.3, -8)
+pop("#pdf7", W("checklist") + 0.1, 0.3)
+enter("#nx7", W("day") - 0.05, 16, 0.3)
+
+
+# ================================================================== MOTION LAYER: something always moving
+def bob(sel, t0, t1, amp=8, per=1.2, prop="y"):
+    """Idle float between t0 and t1 (yoyo)."""
+    n = int((t1 - t0) / (per / 2))
+    if n >= 2:
+        to(sel, {prop: 0}, {prop: -amp}, t0, per / 2, "sine.inOut", pre=False, rep=n - 1)
+
+
+HEART = [0]
+
+
+def hearts(t, x, y, n=6, spread=160, rise=420, end=None):
+    """Hearts float up; all gone by `end` (the scene's cut) so none drift into the next scene."""
+    life = 1.0 if end is None else min(1.0, end - t - 0.05 - 0.09 * (n - 1))
+    if life < 0.45:
+        return
+    rd = random.Random(1000 + HEART[0])
+    for k in range(n):
+        i = HEART[0] + k
+        sz = rd.randint(34, 58)
+        H.append(f'<i class="hrt" id="ht{i}" style="left:{x - sz // 2 + rd.randint(-spread, spread)}px;top:{y}px;width:{sz}px;height:{sz}px"></i>')
+        tk = t + k * 0.09
+        to(f"#ht{i}", {"opacity": 0, "y": 0, "scale": 0.3, "rotation": rd.randint(-20, 20)},
+           {"opacity": 1, "y": -rise * 0.35, "scale": 1, "rotation": rd.randint(-20, 20)}, tk, life * 0.3, "back.out(2)")
+        to(f"#ht{i}", {"opacity": 1, "y": -rise * 0.35}, {"opacity": 0, "y": -rise}, tk + life * 0.3, life * 0.7, "power1.in", pre=False)
+    HEART[0] += n
+
+
+def ring(id_, x, y, size, t, col=PINK, d=0.6):
+    H.append(f'<i class="rng" id="{id_}" style="left:{x - size // 2}px;top:{y - size // 2}px;width:{size}px;height:{size}px;border-color:{col}"></i>')
+    to(f"#{id_}", {"opacity": 0.9, "scale": 0.25}, {"opacity": 0, "scale": 1.5}, t, d, "power2.out", pre=False)
+
+
+def chev(id_, x, y, rot, t0, t1, axis="y", amp=16, col=PINK):
+    H.append(f'<i class="chv" id="{id_}" style="left:{x}px;top:{y}px"><b style="transform:rotate({rot}deg);border-color:{col}"></b></i>')
+    to(f"#{id_}", {"opacity": 0, "scale": 0.4}, {"opacity": 1, "scale": 1}, t0, 0.2, "back.out(2)")
+    n = int((t1 - t0 - 0.2) / 0.22)
+    if n >= 2:
+        to(f"#{id_}", {axis: 0}, {axis: amp}, t0 + 0.2, 0.22, "sine.inOut", pre=False, rep=n - 1)
+    to(f"#{id_}", {"opacity": 1}, {"opacity": 0}, max(t1 - 0.15, t0 + 0.4), 0.15, "power2.in", pre=False)
+
+
+SCN = [("s1", 0, S2), ("s2", S2, S3), ("s3", S3, S4), ("s4", S4, S5), ("s5", S5, S6), ("s6", S6, S7), ("s7", S7, DUR)]
+# slow camera push inside every scene
+for sid, a, b in SCN:
+    t0 = a + (0.36 if a else 0)
+    to(f"#{sid}", {"scale": 1}, {"scale": 1.045}, t0, max(0.5, b - t0), "sine.inOut", pre=(a == 0))
+# wipe transitions: a lime panel and a pink stripe sweep across on every cut
+H.append('<i class="wp" id="wpA"></i><i class="wp pk" id="wpB"></i>')
+for k, (sid, a, b) in enumerate(SCN[1:]):
+    to("#wpA", {"x": 0}, {"x": 3000}, a - 0.22, 0.44, "power2.inOut", pre=(k == 0))
+    to("#wpB", {"x": 0}, {"x": 3000}, a - 0.16, 0.44, "power2.inOut", pre=(k == 0))
+
+# S1 extras: rotating sunburst, shock rings, bobbing tiles, more sparkle
+to("#rays1", {"opacity": 0, "scale": 0.5, "rotation": 0}, {"opacity": 0.55, "scale": 1, "rotation": 25}, 0.02, 0.5, "power3.out")
+to("#rays1", {"rotation": 25}, {"rotation": 70}, 0.52, S2 - 0.6, "none", pre=False)
+ring("rg1a", 540, 660, 700, 0.04); ring("rg1b", 540, 660, 700, t5 - 0.02, LIME)
+ring("rg1c", 778, 1330, 260, t5)
+for i in range(5):
+    bob(f"#tl{i}", t_rules + 0.35, S2 - 0.2, 7, 0.9 + 0.1 * i)
+sparkle(t_miss, 360, 1000, n=6, r=120)
+bob("#mm1", t5 + 0.4, S2 - 0.2, 6, 0.6)
+
+# S2 extras: a blinking caret, wiggling hashtags, a shaking warning, ticks on the survivors
+for k in range(int((S3 - S2 - 0.4) / 0.25)):
+    st("#crt2", {"opacity": k % 2}, S2 + 0.4 + 0.25 * k)
+for i in range(20):
+    to(f"#pl{i}", {"rotation": -3}, {"rotation": 3}, S2 + 0.35 + 0.01 * i, 0.16, "sine.inOut", pre=(i == 0), rep=int((t_pop1 - S2 - 0.5) / 0.16))
+to("#tm2", {"x": -6}, {"x": 6}, S2 + 0.8, 0.07, "sine.inOut", pre=False, rep=int((t_pop1 - S2 - 0.9) / 0.07))
+for n in range(5):
+    pop(f"#ck2_{n}", t_pop1 + 0.5 + 0.08 * n, 0.25, 0.3)
+    sfx("click", t_pop1 + 0.5 + 0.08 * n, -10)
+ring("rg2a", 790, 1260, 240, t_pop1 + 0.05, LIME)
+bob("#ok2", t_pop1 + 0.4, S3 - 0.2, 6, 0.6)
+
+# S3 extras: idle chips and cards, a pulsing viewer, hearts from the niche reel
+for i in range(3):
+    bob(f"#ch{i}", S3 + 0.5, tch - 0.05, 5, 0.8 + 0.15 * i)
+    bob(f"#tc{i}", W("topics") + 0.3, tni - 0.02, 9, 1.0 + 0.12 * i)
+to("#who3", {"scale": 1}, {"scale": 1.18}, S3 + 0.3, 0.3, "sine.inOut", pre=False, rep=int((tch - S3 - 0.4) / 0.3))
+ring("rg3a", 240, 828, 160, tch)
+hearts(W("niche") + 0.15, 490, 980, n=7, spread=130, end=S4)
+bob("#sh3", tni + 0.95, S4 - 0.2, 6, 0.7)
+
+# S4 extras: an ORIGINAL badge, a wobbling copy, chevrons pointing down at the reach bar
+pop("#orig4", S4 + 0.45, 0.3)
+to("#cpy4", {"rotation": 4}, {"rotation": -3}, W("videos") + 0.15, 0.12, "sine.inOut", pre=False, rep=3)
+bob("#og4", S4 + 0.4, S5 - 0.2, 8, 1.3)
+chev("cv4a", 880, 1360, 45, tb + 0.5, S5, "y", 14)
+chev("cv4b", 840, 1360, 45, tb + 0.58, S5, "y", 14)
+ring("rg4a", 800, 1240, 300, tb + 0.45, INK)
+
+# S5 extras: a cursor drags a clip, clips slide, the laptop glows, MAC ONLY floats
+to("#cur5", {"opacity": 0, "x": 120, "y": 120}, {"opacity": 1, "x": 0, "y": 0}, tdk + 0.7, 0.3, "power3.out")
+to("#cur5", {"x": 0}, {"x": 150}, tdk + 1.05, 0.6, "power2.inOut", pre=False)
+to("#tk0", {"x": 0}, {"x": 150}, tdk + 1.05, 0.6, "power2.inOut", pre=False)
+to("#tk1", {"x": 0}, {"x": 60}, tdk + 0.9, 0.5, "sine.inOut", pre=False, rep=3)
+to("#tk2", {"x": 0}, {"x": -40}, tdk + 1.0, 0.45, "sine.inOut", pre=False, rep=3)
+ring("rg5a", 540, 870, 760, tdk + 0.3, LIME, 0.8)
+sparkle(tdk + 0.35, 540, 860, n=8, r=380)
+bob("#mac5", W("mac") + 0.4, S6 - 0.2, 7, 0.6)
+bob("#ph5", S5 + 0.35, tdk + 0.05, 10, 0.8)
+
+# S6 extras: a light shimmer, chevrons down on NOT RECOMMENDED, then up + hearts on the AI label
+to("#shm6", {"x": -700}, {"x": 900}, S6 + 0.6, 0.8, "power2.inOut")
+to("#shm6", {"x": -700}, {"x": 900}, tai + 0.3, 0.8, "power2.inOut", pre=False)
+chev("cv6a", 860, 1150, 45, tnr + 0.1, tai, "y", 14)
+chev("cv6b", 860, 1110, 225, tai + 0.15, S7, "y", -14, "#2FA36B")
+hearts(tai + 0.1, 510, 760, n=6, spread=220, rise=360, end=S7)
+bob("#ail6", tai + 0.4, S7 - 0.2, 6, 0.6)
+
+# S7 extras: chevrons point at RESET, a pulsing glow ring, a DM badge, hearts
+chev("cv7a", 110, 686, -45, t_rs + 0.6, DUR + 0.5, "x", 16)
+chev("cv7b", 920, 686, 135, t_rs + 0.6, DUR + 0.5, "x", -16)
+to("#glw7", {"opacity": 0.7, "scale": 1}, {"opacity": 0, "scale": 1.12}, t_rs + 0.6, 0.7, "power2.out", pre=False, rep=int((DUR - t_rs - 0.8) / 0.7))
+pop("#bdg7", W("checklist") - 0.2, 0.3, 0.2)
+bob("#bub7", t_rs + 1.0, DUR, 8, 0.7)
+hearts(W("day") - 0.1, 110, 1150, n=4, spread=30, rise=420)
+hearts(W("day") - 0.05, 960, 1150, n=4, spread=30, rise=420)
+sparkle(W("checklist"), 760, 1050, n=7, r=150)
+
+# ================================================================== the rule tracker (1-5), top right
+segs = "".join(f'<i class="seg" id="sg{k}"><u id="sgf{k}"></u></i>' for k in range(5))
+H.append(f'<div id="prog"><small>RULE</small><b id="pgn">1</b>{segs}</div>')
+to("#prog", {"opacity": 0, "y": -20}, {"opacity": 1, "y": 0}, S2, 0.3, "power3.out")
+for k, t in enumerate(RULES):
+    st("#pgn", {"textContent": str(k + 1)}, t)
+    to(f"#sgf{k}", {"scaleX": 0}, {"scaleX": 1}, t + 0.05, 0.35, "power3.out")
+    if k:
+        st(f"#sgf{k - 1}", {"backgroundColor": INK}, t)
+    punch("#pgn", t, 1.3)
+to("#prog", {"opacity": 1}, {"opacity": 0}, S7 - 0.1, 0.2, "power2.out", pre=False)
+
+H.append('<div id="tag"><i></i>RESET · DAY 01/20</div>')
+
+# ================================================================== the one text: spoken words as the headline
+NUM = {"one": "1.", "two": "2.", "three": "3.", "four": "4.", "five": "5."}
+
+
+def disp(tok):
+    w = tok.strip(",.!?:")
+    if tok.endswith(":") and w.lower() in NUM:
+        return NUM[w.lower()], "num"
+    return ("5" if w.lower() == "five" else w).upper(), ("key" if w.lower() in KEY else "")
+
+
+caps, CAPT = [], []
+cw = [(SCRIPT[i], WORDS[i]["s"], WORDS[i]["e"]) for i in range(len(WORDS)) if WORDS[i]["s"] < S7 - 0.05]
+chunks, cur = [], []
+for i in range(len(cw)):
+    if i in BREAK and cur:
+        chunks.append(cur); cur = []
+    cur.append(i)
+if cur:
+    chunks.append(cur)
+for n, ch in enumerate(chunks):
+    cid = f"hl{n}"
+    hook = cw[ch[0]][1] < S2 - 0.05
+    words = [disp(cw[i][0]) for i in ch]
+    caps.append(f'<div class="hl{" hk" if hook else ""}" id="{cid}">' +
+                " ".join(f'<span id="{cid}w{a}" class="{k}">{t}</span>' for a, (t, k) in enumerate(words)) + "</div>")
+    t0 = cw[ch[0]][1] - 0.04
+    t1 = cw[ch[-1] + 1][1] - 0.04 if ch[-1] + 1 < len(cw) else min(S7 - 0.06, cw[ch[-1]][2] + 0.3)
+    CAPT.append([cid, t0, t1])
+    for a, i in enumerate(ch):
+        we = cw[i + 1][1] if i + 1 < len(cw) else cw[i][2] + 0.25
+        to(f"#{cid}w{a}", {"opacity": 0, "y": 26, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, cw[i][1] - 0.03, 0.16, "back.out(2)")
+        if words[a][1] != "num":
+            st(f"#{cid}w{a}", {"color": PINK}, cw[i][1]); st(f"#{cid}w{a}", {"color": INK}, we)
+        if words[a][1] == "key":
+            to(f"#{cid}w{a}", {"backgroundSize": "0% 38%"}, {"backgroundSize": "100% 38%"}, cw[i][1] + 0.05, 0.25, "power2.out")
+for k, (cid, t0, t1) in enumerate(CAPT):
+    if k + 1 < len(CAPT):
+        t1 = min(t1, CAPT[k + 1][1] - 0.01)
+    show(f"#{cid}", t0); hide(f"#{cid}", min(t1, S7 - 0.06))
+
+# ================================================================== living background
+for k, (dx, dy, s) in enumerate(((90, 70, 1.15), (-80, 90, 0.9), (70, -80, 1.1), (-90, -60, 0.95))):
+    to(f"#gw{k}", {"x": 0, "y": 0, "scale": 1}, {"x": dx, "y": dy, "scale": s}, 0, DUR / 2, "sine.inOut")
+    to(f"#gw{k}", {"x": dx, "y": dy, "scale": s}, {"x": 0, "y": 0, "scale": 1}, DUR / 2, DUR / 2, "sine.inOut", pre=False)
+to("#dots", {"y": 0}, {"y": -36 * round(DUR / 3)}, 0, DUR, "none")
+for t in RULES + [S7]:                                     # glows breathe on every new rule
+    to("#glowall", {"opacity": 1.0}, {"opacity": 0.7}, t - 0.05, 0.12, "power2.out", pre=False)
+    to("#glowall", {"opacity": 0.7}, {"opacity": 1.0}, t + 0.07, 0.5, "power2.out", pre=False)
+for k in range(int(DUR * 12)):                              # paper grain boils at 12 fps
+    st("#grain", {"backgroundPosition": f"{random.Random(k).randint(0, 400)}px {random.Random(k + 99).randint(0, 400)}px"}, k / 12)
+
+CSS = f"""
+@font-face {{ font-family: Bebas; src: url("assets/fonts/BebasNeue.otf"); }}
+@font-face {{ font-family: Poppins; font-weight: 400; src: url("assets/fonts/Poppins-Regular.ttf"); }}
+@font-face {{ font-family: Poppins; font-weight: 600; src: url("assets/fonts/Poppins-SemiBold.ttf"); }}
+@font-face {{ font-family: Poppins; font-weight: 700; src: url("assets/fonts/Poppins-Bold.ttf"); }}
+* {{ margin: 0; padding: 0; box-sizing: border-box; }}
+html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG}; }}
+#root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; background: {BG}; color: {INK}; font-family: Poppins; }}
+#glowall {{ position: absolute; inset: 0; overflow: hidden; }}
+.glo {{ position: absolute; width: 900px; height: 900px; border-radius: 50%; }}
+#dots {{ position: absolute; left: 0; top: 0; width: 1080px; height: 3200px;
+  background-image: radial-gradient(rgba(16,17,17,.10) 2.2px, transparent 2.8px); background-size: 36px 36px; }}
+#cam {{ position: absolute; inset: 0; }}
+.sc {{ position: absolute; inset: 0; opacity: 0; }}
+#s1 {{ opacity: 1; }}
+#tag {{ position: absolute; left: 64px; top: 220px; font: 600 26px Poppins; letter-spacing: 4px; color: rgba(16,17,17,.8); z-index: 20; display: flex; align-items: center; gap: 14px; }}
+#tag i {{ width: 12px; height: 12px; border-radius: 50%; background: {PINK}; }}
+#prog {{ position: absolute; right: 140px; top: 212px; display: flex; align-items: center; gap: 8px; z-index: 20; opacity: 0; }}
+#prog small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
+#prog b {{ font: 46px Bebas; line-height: 1; color: {PINK}; width: 30px; text-align: center; margin-right: 6px; display: inline-block; }}
+.seg {{ position: relative; width: 34px; height: 10px; border-radius: 5px; background: rgba(16,17,17,.12); overflow: hidden; }}
+.seg u {{ position: absolute; inset: 0; background: {PINK}; transform-origin: 0 50%; transform: scaleX(0); }}
+.hl {{ position: absolute; left: 64px; right: 140px; top: 360px; padding-left: 76px; text-align: center; font: 132px Bebas; line-height: .98;
+  color: {INK}; opacity: 0; z-index: 15; }}
+.hl.hk {{ top: 970px; font-size: 140px; }}
+.hl span {{ display: inline-block; padding: 0 6px; background: linear-gradient({LIME}, {LIME}) no-repeat 0 82% / 0% 38%; }}
+.hl span.num {{ color: {PINK}; }}
+.card {{ position: absolute; background: #fff; border-radius: 34px; box-shadow: 0 24px 60px rgba(120,60,80,.12), 0 2px 0 rgba(16,17,17,.04); border: 2px solid {LINE}; opacity: 0; }}
+.card small, .lab {{ font: 600 24px Poppins; letter-spacing: 5px; color: {GREY}; }}
+.lab {{ position: absolute; top: 700px; opacity: 0; }}
+.pill {{ position: absolute; font: 700 36px Poppins; border-radius: 40px; padding: 12px 30px; letter-spacing: 1px; opacity: 0; white-space: nowrap; z-index: 6; }}
+.pill.lime {{ background: {LIME}; color: {INK}; }} .pill.pink {{ background: {PINK}; color: #fff; }} .pill.ink {{ background: {INK}; color: {LIME}; }}
+.stamp {{ position: absolute; font: 84px Bebas; color: {PINK}; border: 8px solid {PINK}; border-radius: 14px; padding: 6px 26px 0; letter-spacing: .04em; opacity: 0; white-space: nowrap; background: rgba(253,244,244,.85); z-index: 6; }}
+.play {{ position: absolute; width: 0; height: 0; border-left: 56px solid rgba(16,17,17,.18); border-top: 36px solid transparent; border-bottom: 36px solid transparent; }}
+.spk {{ position: absolute; opacity: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); z-index: 25; }}
+.ov {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 4; }}
+/* S1 */
+#big5 {{ position: absolute; left: 0; width: 1080px; top: 400px; height: 520px; display: flex; justify-content: center; }}
+#big5 b {{ display: block; font: 640px Bebas; line-height: 520px; height: 520px; color: {PINK}; transform-origin: 50% 50%; text-shadow: 0 30px 60px rgba(253,11,104,.18); }}
+#tiles {{ position: absolute; left: 0; width: 1080px; top: 1270px; display: flex; justify-content: center; gap: 22px; perspective: 900px; }}
+.tile {{ width: 104px; height: 120px; border-radius: 22px; background: #fff; border: 3px solid {LINE}; display: flex; align-items: center; justify-content: center;
+  font: 80px Bebas; color: {INK}; box-shadow: 0 10px 24px rgba(120,60,80,.10); opacity: 0; }}
+#mm1 {{ left: 690px; top: 1196px; font-size: 26px; padding: 8px 20px; transform-origin: 50% 100%; }}
+/* S2 */
+#cap2 {{ left: 110px; top: 650px; width: 860px; height: 700px; padding: 30px 40px; }}
+#cap2 .ln {{ position: absolute; left: 40px; top: 70px; height: 14px; border-radius: 7px; background: #EFE6E6; display: block; }}
+.hp {{ position: absolute; font: 600 27px Poppins; color: {INK}; background: #fff; border: 2px solid {LINE}; border-radius: 40px; padding: 7px 18px; white-space: nowrap; opacity: 0; z-index: 3; }}
+.ring {{ position: absolute; width: 60px; height: 60px; margin: -10px 0 0 -10px; border-radius: 50%; border: 4px solid {PINK}; opacity: 0; z-index: 2; }}
+#cnt2 {{ position: absolute; left: 150px; top: 1220px; display: flex; align-items: baseline; gap: 14px; z-index: 3; }}
+#cnt2 b {{ font: 110px Bebas; color: {INK}; line-height: 1; }}
+#cnt2 small {{ font: 600 26px Poppins; color: {GREY}; letter-spacing: 4px; }}
+#tm2, #ok2 {{ left: 700px; top: 1236px; font-size: 30px; }}
+/* S3 */
+#pan3 {{ left: 110px; top: 640px; width: 860px; padding: 26px 30px 30px; }}
+#pan3 small {{ display: inline-block; margin-left: 66px; margin-bottom: 22px; }}
+#who3 {{ position: absolute; left: 30px; top: 18px; width: 50px; height: 50px; }}
+#who3 i:nth-child(1) {{ position: absolute; left: 15px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: {INK}; }}
+#who3 i:nth-child(2) {{ position: absolute; left: 6px; top: 26px; width: 38px; height: 20px; border-radius: 20px 20px 6px 6px; background: {INK}; }}
+#chips {{ display: flex; gap: 22px; }}
+.chip {{ display: flex; align-items: center; gap: 10px; font: 700 34px Poppins; color: {GREY}; border: 3px solid {LINE}; border-radius: 40px; padding: 12px 28px; opacity: 0; background: #fff; }}
+.chip i {{ width: 14px; height: 26px; border: solid #fff; border-width: 0 6px 6px 0; transform: rotate(45deg) translateY(-4px); opacity: 0; margin-right: 4px; }}
+#cur3 {{ position: absolute; left: 196px; top: 790px; width: 64px; height: 64px; border-radius: 50%; background: rgba(16,17,17,.22); border: 4px solid {INK}; z-index: 8; opacity: 0; }}
+#cur3 i {{ position: absolute; inset: -4px; border-radius: 50%; border: 4px solid {PINK}; opacity: 0; }}
+.rc {{ position: absolute; top: 960px; width: 200px; height: 356px; border-radius: 26px; background: #fff; border: 3px solid {LINE}; transform-origin: 50% 50%; overflow: hidden; opacity: 0;
+  box-shadow: 0 16px 36px rgba(120,60,80,.12); }}
+.rc u {{ position: absolute; left: 0; right: 0; top: 0; height: 64px; }}
+.rc em {{ position: absolute; left: 18px; top: 18px; font: 700 24px Poppins; font-style: normal; letter-spacing: 3px; color: {INK}; }}
+.rc i {{ position: absolute; left: 20px; height: 12px; border-radius: 6px; background: #EFE6E6; }}
+.rc i:nth-of-type(1) {{ top: 260px; width: 120px; }} .rc i:nth-of-type(2) {{ top: 284px; width: 150px; }} .rc i:nth-of-type(3) {{ top: 308px; width: 90px; }}
+.rc .play {{ left: 76px; top: 130px; }}
+#sh3 {{ left: 330px; top: 1352px; font-size: 26px; padding: 8px 22px; }}
+#sn3 {{ left: 600px; top: 1080px; }}
+/* S4 */
+.vc {{ position: absolute; width: 260px; height: 462px; border-radius: 30px; overflow: hidden; opacity: 0;
+  background: linear-gradient(160deg, #6b74ff 0%, #b95cff 55%, #ff7a9a 100%); border: 3px solid rgba(255,255,255,.6); box-shadow: 0 20px 44px rgba(90,60,160,.25); }}
+.vc .play {{ left: 102px; top: 195px; border-left-color: rgba(255,255,255,.9); }}
+.vc em {{ position: absolute; left: 20px; bottom: 22px; font: 700 24px Poppins; font-style: normal; color: #fff; }}
+#og4 {{ left: 120px; top: 760px; }}
+#pit4 {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1240px; overflow: hidden; }}
+#cpy4 {{ left: 670px; top: 770px; overflow: visible; }}
+#ru4 {{ left: -14px; top: 290px; font-size: 62px; padding: 4px 18px 0; }}
+#cp4l {{ left: 420px; top: 640px; font-size: 24px; padding: 8px 20px; }}
+#gnd4 {{ position: absolute; left: 90px; top: 1238px; width: 900px; height: 8px; border-radius: 4px; background: {INK}; transform-origin: 0 50%; }}
+.dirt {{ position: absolute; left: 790px; top: 1220px; width: 22px; height: 22px; border-radius: 50%; background: #8a7f7a; opacity: 0; }}
+#rch4 {{ position: absolute; left: 620px; top: 1300px; width: 320px; opacity: 0; }}
+#rch4 small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
+#rch4 .bar {{ margin-top: 10px; height: 26px; border-radius: 13px; background: rgba(16,17,17,.08); overflow: hidden; }}
+#rb4 {{ display: block; height: 100%; background: {LIME}; transform-origin: 0 50%; }}
+/* S5 */
+#ph5 {{ position: absolute; left: 450px; top: 700px; width: 180px; height: 340px; border: 8px solid {INK}; border-radius: 34px; background: #fff; opacity: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: center; }}
+#ph5 i {{ position: absolute; left: 60px; top: 10px; width: 44px; height: 8px; border-radius: 4px; background: {INK}; }}
+#ph5 b {{ font: 56px Bebas; color: {INK}; }}
+#lap {{ position: absolute; left: 190px; top: 680px; width: 700px; height: 470px; perspective: 1200px; opacity: 0; }}
+#lid {{ position: absolute; left: 60px; top: 0; width: 580px; height: 380px; border: 8px solid {INK}; border-radius: 22px; transform-origin: 50% 100%; background: {INK}; }}
+#scr5 {{ position: absolute; inset: 14px; border-radius: 10px; background: #fff; opacity: 0; overflow: hidden; }}
+#pv5 {{ position: absolute; left: 150px; top: 18px; width: 230px; height: 118px; border-radius: 10px; background: linear-gradient(160deg, #6b74ff, #ff7a9a); }}
+#pv5 .play {{ left: 98px; top: 34px; border-left: 34px solid rgba(255,255,255,.9); border-top-width: 24px; border-bottom-width: 24px; }}
+.trk {{ position: absolute; height: 30px; border-radius: 8px; transform-origin: 0 50%; display: block; }}
+#phd5 {{ position: absolute; left: 30px; top: 140px; width: 4px; height: 150px; background: {INK}; display: block; }}
+#scr5 small {{ position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font: 600 20px Poppins; letter-spacing: 6px; color: {GREY}; }}
+#base {{ position: absolute; left: 0; top: 380px; width: 700px; height: 34px; background: {INK}; border-radius: 6px 6px 30px 30px; display: block; }}
+#mac5 {{ left: 400px; top: 1210px; }}
+/* S6 */
+#ph6 {{ position: absolute; left: 200px; top: 650px; width: 620px; height: 380px; border-radius: 26px; overflow: hidden; opacity: 0; border: 3px solid {LINE}; box-shadow: 0 20px 44px rgba(120,60,80,.16); }}
+#phi {{ position: absolute; inset: 0; background: url(assets/img/d01_ai_photo.png) center/cover, linear-gradient(170deg, #f2b47a 0%, #e07a5a 40%, #6a3e5e 70%, #2a2440 100%); }}
+#scan6 {{ position: absolute; left: 0; right: 0; top: -20px; height: 20px; background: {LIME}; box-shadow: 0 0 30px 10px rgba(204,251,121,.7); opacity: 0; display: block; }}
+#phc {{ position: absolute; left: 18px; bottom: 14px; font: 600 22px Poppins; letter-spacing: 3px; color: rgba(255,255,255,.85); }}
+#slot6 {{ position: absolute; right: 18px; top: 18px; font: 700 24px Poppins; color: #fff; border: 4px dashed #fff; border-radius: 30px; padding: 6px 20px; opacity: 0; }}
+#ail6 {{ left: 640px; top: 652px; font-size: 30px; padding: 10px 24px; z-index: 5; }}
+#gr6 {{ position: absolute; left: 160px; top: 1080px; width: 760px; height: 220px; }}
+.gl {{ font: 600 22px Poppins; fill: {GREY}; letter-spacing: 4px; }}
+#nr6 {{ left: 250px; top: 1120px; }}
+/* S7 */
+#cmt7 {{ position: absolute; left: 0; right: 0; top: 470px; text-align: center; font: 600 44px Poppins; letter-spacing: 10px; color: {INK}; opacity: 0; }}
+#box7 {{ position: absolute; left: 190px; top: 550px; width: 700px; height: 300px; border: 6px solid {PINK}; border-radius: 30px; display: flex; align-items: center; justify-content: center; opacity: 0;
+  background: #fff; box-shadow: 0 24px 60px rgba(253,11,104,.16); }}
+#box7 b {{ font: 260px Bebas; color: {PINK}; line-height: 1; padding-top: 24px; }}
+#box7 span {{ display: inline-block; opacity: 0; }}
+#crt7 {{ position: absolute; left: 112px; top: 70px; width: 8px; height: 160px; background: {INK}; border-radius: 4px; display: block; }}
+#bub7 {{ position: absolute; left: 830px; top: 510px; width: 96px; height: 80px; background: {INK}; border-radius: 26px; opacity: 0; z-index: 3; }}
+#bub7 i {{ position: absolute; left: 18px; bottom: -18px; width: 0; height: 0; border-top: 22px solid {INK}; border-right: 26px solid transparent; }}
+#dm7 {{ left: 170px; top: 920px; width: 740px; padding: 26px 34px 30px; }}
+#dm7 p {{ font: 600 38px Poppins; color: {INK}; margin: 10px 0 20px; }}
+#pdf7 {{ position: relative; display: inline-block; font-size: 26px; padding: 10px 24px; }}
+#nx7 {{ position: absolute; left: 64px; right: 140px; top: 1240px; text-align: center; font: 400 30px Poppins; color: {GREY}; opacity: 0; padding-left: 76px; }}
+
+.fl {{ position: absolute; display: block; }}
+.wp {{ position: absolute; left: -1600px; top: -300px; width: 1300px; height: 2600px; background: {LIME}; transform: skewX(-14deg); z-index: 28; display: block; }}
+.wp.pk {{ width: 220px; left: -520px; background: {PINK}; }}
+.hrt {{ position: absolute; opacity: 0; z-index: 24; display: block;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'><path d='M12 21s-9-5.6-9-12A5 5 0 0 1 12 5a5 5 0 0 1 9 4c0 6.4-9 12-9 12z' fill='%23FD0B68'/></svg>") center/contain no-repeat; }}
+.rng {{ position: absolute; border: 6px solid {PINK}; border-radius: 50%; opacity: 0; z-index: 3; display: block; }}
+.chv {{ position: absolute; width: 40px; height: 40px; opacity: 0; z-index: 7; display: block; }}
+.chv b {{ position: absolute; inset: 6px; border: solid {PINK}; border-width: 0 9px 9px 0; display: block; }}
+#rays1 {{ position: absolute; left: -160px; top: -40px; width: 1400px; height: 1400px; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(rgba(204,251,121,.85) 0deg 7deg, rgba(204,251,121,0) 7deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 28%, transparent 62%); mask-image: radial-gradient(circle, #000 0%, #000 28%, transparent 62%); }}
+#crt2 {{ position: absolute; left: 470px; top: 60px; width: 4px; height: 34px; background: {PINK}; display: block; opacity: 0; }}
+.ck {{ position: absolute; left: 680px; width: 42px; height: 42px; border-radius: 50%; background: {LIME}; opacity: 0; z-index: 4; display: block; }}
+.ck:after {{ content: ""; position: absolute; left: 15px; top: 7px; width: 10px; height: 20px; border: solid {INK}; border-width: 0 5px 5px 0; transform: rotate(45deg); }}
+#orig4 {{ left: 16px; top: 18px; font-size: 20px; padding: 6px 16px; }}
+#cur5 {{ position: absolute; left: 160px; top: 150px; width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 40px solid {INK};
+  transform: rotate(-30deg); display: block; opacity: 0; z-index: 5; }}
+#shm6 {{ position: absolute; left: 0; top: -100px; width: 140px; height: 600px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: rotate(18deg); display: block; }}
+#glw7 {{ position: absolute; left: 190px; top: 550px; width: 700px; height: 300px; border-radius: 30px; border: 8px solid {PINK}; opacity: 0; display: block; }}
+#bdg7 {{ position: absolute; right: -12px; top: -14px; width: 40px; height: 40px; border-radius: 50%; background: {PINK}; color: #fff; font: 700 24px Poppins; display: flex; align-items: center; justify-content: center; opacity: 0; }}
+#grain {{ position: absolute; inset: -100px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+  opacity: .05; mix-blend-mode: multiply; pointer-events: none; z-index: 30; }}
+"""
+
+FL, FLOAT = random.Random(21), ""
+for k in range(16):
+    kind = k % 4
+    x, y, sz = FL.randint(10, 1030), FL.randint(150, 1800), FL.randint(16, 40)
+    col = (PINK, LIME, INK, PINK)[k % 4]
+    if kind == 0:
+        st_ = f"border:5px solid {col};border-radius:50%;opacity:.35"
+    elif kind == 1:
+        st_ = f"background:{col};border-radius:50%;opacity:.45"
+    elif kind == 2:
+        st_ = f"background:{col};opacity:.25;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%)"
+    else:
+        st_ = f"background:{col};opacity:.4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)"
+    FLOAT += f'<i class="fl" id="fl{k}" style="left:{x}px;top:{y}px;width:{sz}px;height:{sz}px;{st_}"></i>'
+    to(f"#fl{k}", {"y": 0, "rotation": 0}, {"y": -FL.randint(220, 420), "rotation": FL.choice((-1, 1)) * FL.randint(90, 240)}, 0, DUR, "none")
+    to(f"#fl{k}", {"x": 0}, {"x": FL.randint(20, 50)}, FL.uniform(0, 1), FL.uniform(1.4, 2.4), "sine.inOut", rep=12)
+GLOWS = ('<div id="glowall">'
+         '<i class="glo" id="gw0" style="left:-330px;top:-300px;background:radial-gradient(circle,rgba(206,251,143,.75),rgba(206,251,143,0) 68%)"></i>'
+         '<i class="glo" id="gw1" style="right:-360px;top:-260px;background:radial-gradient(circle,rgba(254,112,179,.5),rgba(254,112,179,0) 68%)"></i>'
+         '<i class="glo" id="gw2" style="left:-360px;bottom:-300px;background:radial-gradient(circle,rgba(254,112,179,.45),rgba(254,112,179,0) 68%)"></i>'
+         '<i class="glo" id="gw3" style="right:-330px;bottom:-330px;background:radial-gradient(circle,rgba(206,251,143,.7),rgba(206,251,143,0) 68%)"></i>'
+         '</div><div id="dots"></div>' + FLOAT)
+
+html = f"""<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>RESET Day 1: 5 Instagram rules you missed 9x16</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>{CSS}</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{DUR:.2f}" data-fps="30" data-width="1080" data-height="1920">
+  {GLOWS}
+  <div id="cam">{"".join(H)}</div>
+  {"".join(caps)}
+  <div id="grain"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {{}};
+const tl = gsap.timeline({{paused: true}});
+{chr(10).join(TL)}
+tl.set({{}}, {{}}, {DUR:.2f});
+{chr(10).join(f'gsap.set("{s}", {{{k}: {json.dumps(v) if isinstance(v, str) else v}}});' for (s, k), (t, kind, v) in sorted(EARLY.items()) if kind == "from")}
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
+"""
+(P / "index.html").write_text(html)
+(P / "plan/sfx_events.json").write_text(json.dumps(sorted(SFX, key=lambda e: e["t"]), indent=0))
+print(f"index.html: {len(TL)} entries, {len(SFX)} sfx, DUR {DUR}, scenes at {[round(x, 2) for x in (S2, S3, S4, S5, S6, S7)]}, {len(CAPT)} headline chunks")

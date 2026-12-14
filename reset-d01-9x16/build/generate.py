@@ -143,7 +143,9 @@ def path(id_, d, color=INK, w=6):
 # ================================================================== S1 hook: the 5, then five rule tiles
 tiles = "".join(f'<div class="tile" id="tl{i}"><b>{i + 1}</b></div>' for i in range(5))
 scene("s1", '<div id="rays1"></div><div id="big5"><b>5</b></div>' f'<div id="tiles">{tiles}</div>'
-      '<div class="pill lime" id="mm1">MOST MISSED</div>', 0, S2, first=True)
+      '<div class="pill lime" id="mm1">MOST MISSED</div>'
+      '<div class="card" id="toast1"><i class="bell"></i><div><b>Instagram</b><small>RULES UPDATED</small></div></div>'
+      '<div id="avs1">' + "".join(f'<div class="av" id="av{i}"><i></i><i></i><b id="aq{i}">?</b></div>' for i in range(6)) + '</div>', 0, S2, first=True)
 to("#big5 b", {"scale": 1.5, "opacity": 0}, {"scale": 1, "opacity": 1}, 0, 0.3, "expo.out")
 shake(0.04, 5); sparkle(0.08, 540, 640, n=9, r=300)
 sfx("es_boom", 0, -4); sfx("es_glasspop", 0.06, -12)
@@ -190,7 +192,8 @@ for n, i in enumerate(gone):
     to(f"#pl{i}", {"opacity": 1, "scale": 1}, {"opacity": 0, "scale": 0.2}, t, 0.12, "power2.in", pre=False)
     to(f"#rg{i}", {"opacity": 0.9, "scale": 0.3}, {"opacity": 0, "scale": 1.6}, t + 0.04, 0.3, "power2.out", pre=False)
     st("#c2v", {"textContent": str(19 - n)}, t)
-    sfx("click", t, -2 if n % 2 else -4)
+    if n % 2 == 0:
+        sfx("click", t, -3)
 to("#tm2", {"opacity": 1, "scale": 1}, {"opacity": 0, "scale": 0.6}, t_pop1 - 0.05, 0.15, "power2.in", pre=False)
 pop("#ok2", t_pop1 + 0.05); sparkle(t_pop1 + 0.05, 790, 1252, n=6, r=100)
 sfx("es_success", t_pop1, -10)
@@ -237,7 +240,7 @@ to("#sn3", {"opacity": 0, "scale": 1.7, "rotation": -14}, {"opacity": 1, "scale"
 sfx("es_rstamp", W("niche") + 0.1, -4); shake(W("niche") + 0.1, 4); sparkle(W("niche") + 0.1, 760, 1130, n=7, r=170)
 
 # ================================================================== S4 rule 3: re-upload someone's video -> buried
-scene("s4", '<small class="lab" id="sl4" style="left:120px">SOMEONE ELSE</small><small class="lab" id="yp4" style="left:680px">YOUR PAGE</small>'
+scene("s4", '<small class="lab" id="sl4" style="left:120px">SOMEONE ELSE</small><small class="lab" id="yp4" style="left:720px"><i class="mini"></i>YOUR PAGE</small>'
       '<div class="vc" id="og4"><span class="play"></span><em>@someone_else</em><b class="pill ink" id="orig4">ORIGINAL</b></div>'
       '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar4", "M260 750 C360 640 700 640 800 750", PINK, 7) + '</svg>'
       '<div class="pill ink" id="cp4l">COPY + PASTE</div>'
@@ -256,7 +259,7 @@ draw("#ar4", tru - 0.1, 0.4)
 pop("#cp4l", tru + 0.05, 0.28)
 to("#cpy4", {"opacity": 0, "x": -550, "y": -10, "rotation": -8}, {"opacity": 1, "x": 0, "y": 0, "rotation": 4}, tru, 0.5, "power3.out")
 sfx("es_swish", tru - 0.05, -8)
-enter("#yp4", tru + 0.25, 16, 0.25)
+enter("#yp4", W("accounts") - 0.05, 16, 0.25)
 to("#ru4", {"opacity": 0, "scale": 1.8, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -9}, W("videos") - 0.05, 0.18, "power4.in")
 sfx("es_rstamp", W("videos") + 0.1, -3)
 tb = W("buried") - 0.12
@@ -295,7 +298,7 @@ graph = ('<svg id="gr6" viewBox="0 0 760 220"><path d="M10 200 L750 200" stroke=
          + path("gl6", "M10 120 C120 100 220 70 330 60 C400 55 430 58 470 60 C520 150 600 190 750 196", PINK, 10)
          + path("gl6b", "M470 60 C560 52 660 40 750 18", "#2FA36B", 10)
          + '<text x="10" y="30" class="gl">REACH</text></svg>')
-scene("s6", '<div id="ph6"><div id="phi"></div><i id="scan6"></i><i id="shm6"></i><small id="phc">AI-MADE PHOTO</small>'
+scene("s6", '<div id="ph6"><div id="phi"></div><i id="scan6"></i><i id="shm6"></i><b class="pill ink" id="aib6">AI</b><small id="phc">AI-MADE PHOTO</small>'
       '<div id="slot6">LABEL?</div></div>'
       '<div class="pill lime" id="ail6">AI LABEL</div>' + graph +
       '<div class="pill pink" id="nr6">NOT RECOMMENDED</div>', S6, S7)
@@ -327,8 +330,10 @@ word = "RESET"
 scene("s7", '<div id="cmt7">COMMENT</div><div id="box7"><b>' + "".join(f'<span id="rl{i}">{c}</span>' for i, c in enumerate(word)) + '</b><i id="crt7"></i></div>'
       '<i id="glw7"></i><div id="bub7"><i></i><b id="bdg7">1</b></div>'
       '<div class="card" id="dm7"><small>DM · NOW</small><p>Here\'s your Creator Reset checklist</p>'
+      '<div class="cl" id="cl0"><i></i>The 5 rule changes</div><div class="cl" id="cl1"><i></i>One fix for each</div>'
       '<div class="pill ink" id="pdf7">CREATOR RESET 2027 · CHECKLIST</div></div>'
-      '<div id="nx7">Day 2 tomorrow: build your own Wrapped</div>', S7, DUR + 1)
+      '<div id="cal7"><small>TOMORROW</small><b>DAY 2</b></div>'
+      '<div id="nx7">Build your own Wrapped</div>', S7, DUR + 1)
 enter("#cmt7", S7, 20, 0.25)
 to("#box7", {"opacity": 0, "scale": 0.8}, {"opacity": 1, "scale": 1}, S7 + 0.02, 0.3, "back.out(1.8)")
 t_rs = W("reset") - 0.12
@@ -344,8 +349,33 @@ to("#bub7", {"opacity": 0, "y": 80, "scale": 0.4}, {"opacity": 1, "y": 0, "scale
 to("#dm7", {"opacity": 0, "y": 120, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, W("checklist") - 0.35, 0.4, "back.out(1.6)")
 sfx("es_notif", W("checklist") - 0.3, -8)
 pop("#pdf7", W("checklist") + 0.1, 0.3)
-enter("#nx7", W("day") - 0.05, 16, 0.3)
+enter("#nx7", W("tomorrow") - 0.05, 16, 0.3)
 
+
+# ================================================================== VISUAL REFERENCES: show what each line names
+# hook: "Instagram changed" -> an update notification; "most creators" -> creator avatars; "missed" -> question marks
+to("#toast1", {"opacity": 0, "y": -90}, {"opacity": 1, "y": 0}, W("changed") - 0.1, 0.35, "back.out(1.8)")
+sfx("es_notif", W("changed") - 0.05, -10)
+to("#toast1 .bell", {"rotation": -16}, {"rotation": 16}, W("changed") + 0.2, 0.1, "sine.inOut", pre=False, rep=5)
+to("#toast1", {"opacity": 1, "y": 0}, {"opacity": 0, "y": -90}, W("creators") - 0.3, 0.3, "power2.in", pre=False)
+for i in range(6):
+    pop(f"#av{i}", W("creators") - 0.05 + 0.06 * i, 0.28, 0.3)
+    pop(f"#aq{i}", W("missed") + 0.04 * i, 0.22, 0.2)
+sfx("es_glasspop", W("creators"), -14)
+to("#avs1", {"opacity": 1}, {"opacity": 0}, W("number") - 0.15, 0.2, "power2.out", pre=False)
+# rule 2: "viewers" -> the viewer icon jumps
+punch("#who3", W("viewers"), 1.5)
+# rule 3: "other people's" -> the original pulses
+punch("#og4", W("people's"), 1.08)
+# rule 5: "AI" -> an AI badge on the photo
+pop("#aib6", W("ai") - 0.05, 0.28, 0.3); sfx("click", W("ai"), -8)
+# end card: the checklist ticks, a calendar for Day 2
+for k in range(2):
+    to(f"#cl{k}", {"opacity": 0, "x": -30}, {"opacity": 1, "x": 0}, W("checklist") + 0.3 + 0.18 * k, 0.25, "power3.out")
+    pop(f"#cl{k} i", W("checklist") + 0.4 + 0.18 * k, 0.22, 0.2)
+    sfx("click", W("checklist") + 0.4 + 0.18 * k, -8)
+to("#cal7", {"opacity": 0, "rotationX": -90, "y": 40}, {"opacity": 1, "rotationX": 0, "y": 0}, W("day") - 0.1, 0.4, "back.out(1.6)")
+sfx("es_toggle", W("day") - 0.05, -10)
 
 # ================================================================== MOTION LAYER: something always moving
 def bob(sel, t0, t1, amp=8, per=1.2, prop="y"):
@@ -464,8 +494,8 @@ chev("cv7b", 920, 686, 135, t_rs + 0.6, DUR + 0.5, "x", -16)
 to("#glw7", {"opacity": 0.7, "scale": 1}, {"opacity": 0, "scale": 1.12}, t_rs + 0.6, 0.7, "power2.out", pre=False, rep=int((DUR - t_rs - 0.8) / 0.7))
 pop("#bdg7", W("checklist") - 0.2, 0.3, 0.2)
 bob("#bub7", t_rs + 1.0, DUR, 8, 0.7)
-hearts(W("day") - 0.1, 110, 1150, n=4, spread=30, rise=420)
-hearts(W("day") - 0.05, 960, 1150, n=4, spread=30, rise=420)
+hearts(W("day") - 0.1, 110, 1250, n=4, spread=30, rise=420)
+hearts(W("day") - 0.05, 960, 1250, n=4, spread=30, rise=420)
 sparkle(W("checklist"), 760, 1050, n=7, r=150)
 
 # ================================================================== the rule tracker (1-5), top right
@@ -656,10 +686,10 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #crt7 {{ position: absolute; left: 112px; top: 70px; width: 8px; height: 160px; background: {INK}; border-radius: 4px; display: block; }}
 #bub7 {{ position: absolute; left: 830px; top: 510px; width: 96px; height: 80px; background: {INK}; border-radius: 26px; opacity: 0; z-index: 3; }}
 #bub7 i {{ position: absolute; left: 18px; bottom: -18px; width: 0; height: 0; border-top: 22px solid {INK}; border-right: 26px solid transparent; }}
-#dm7 {{ left: 170px; top: 920px; width: 740px; padding: 26px 34px 30px; }}
-#dm7 p {{ font: 600 38px Poppins; color: {INK}; margin: 10px 0 20px; }}
+#dm7 {{ left: 170px; top: 890px; width: 740px; padding: 22px 34px 24px; }}
+#dm7 p {{ font: 600 34px Poppins; color: {INK}; margin: 6px 0 14px; }}
 #pdf7 {{ position: relative; display: inline-block; font-size: 26px; padding: 10px 24px; }}
-#nx7 {{ position: absolute; left: 64px; right: 140px; top: 1240px; text-align: center; font: 400 30px Poppins; color: {GREY}; opacity: 0; padding-left: 76px; }}
+#nx7 {{ position: absolute; left: 64px; right: 140px; top: 1446px; text-align: center; font: 400 30px Poppins; color: {GREY}; opacity: 0; padding-left: 76px; }}
 
 .fl {{ position: absolute; display: block; }}
 .wp {{ position: absolute; left: -1600px; top: -300px; width: 1300px; height: 2600px; background: {LIME}; transform: skewX(-14deg); z-index: 28; display: block; }}
@@ -681,6 +711,27 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #shm6 {{ position: absolute; left: 0; top: -100px; width: 140px; height: 600px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: rotate(18deg); display: block; }}
 #glw7 {{ position: absolute; left: 190px; top: 550px; width: 700px; height: 300px; border-radius: 30px; border: 8px solid {PINK}; opacity: 0; display: block; }}
 #bdg7 {{ position: absolute; right: -12px; top: -14px; width: 40px; height: 40px; border-radius: 50%; background: {PINK}; color: #fff; font: 700 24px Poppins; display: flex; align-items: center; justify-content: center; opacity: 0; }}
+
+#toast1 {{ left: 290px; top: 276px; width: 500px; padding: 14px 24px; display: flex; align-items: center; gap: 18px; border-radius: 26px; z-index: 9; }}
+#toast1 b {{ display: block; font: 700 28px Poppins; color: {INK}; }}
+#toast1 small {{ font: 600 20px Poppins; letter-spacing: 4px; color: {PINK}; }}
+.bell {{ position: relative; width: 52px; height: 52px; border-radius: 16px; background: {PINK}; display: block; transform-origin: 50% 20%; flex: none; }}
+.bell:before {{ content: ""; position: absolute; left: 14px; top: 11px; width: 24px; height: 22px; border-radius: 12px 12px 4px 4px; background: #fff; }}
+.bell:after {{ content: ""; position: absolute; left: 21px; top: 35px; width: 10px; height: 6px; border-radius: 0 0 5px 5px; background: #fff; }}
+#avs1 {{ position: absolute; left: 0; width: 1080px; top: 1408px; display: flex; justify-content: center; gap: 18px; }}
+.av {{ position: relative; width: 66px; height: 66px; border-radius: 50%; background: #fff; border: 3px solid {LINE}; opacity: 0; }}
+.av i:nth-child(1) {{ position: absolute; left: 20px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: {GREY}; }}
+.av i:nth-child(2) {{ position: absolute; left: 11px; top: 33px; width: 38px; height: 20px; border-radius: 20px 20px 6px 6px; background: {GREY}; }}
+.av b {{ position: absolute; right: -10px; top: -12px; width: 30px; height: 30px; border-radius: 50%; background: {PINK}; color: #fff; font: 700 20px Poppins; display: flex; align-items: center; justify-content: center; opacity: 0; }}
+.mini {{ display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: {PINK}; margin-right: 10px; vertical-align: -4px; }}
+#aib6 {{ left: 18px; top: 18px; font-size: 26px; padding: 6px 18px; }}
+.cl {{ display: flex; align-items: center; gap: 14px; font: 600 28px Poppins; color: {INK}; margin: 0 0 12px; opacity: 0; }}
+.cl i {{ position: relative; width: 34px; height: 34px; border-radius: 50%; background: {LIME}; display: block; opacity: 0; flex: none; }}
+.cl i:after {{ content: ""; position: absolute; left: 12px; top: 6px; width: 8px; height: 16px; border: solid {INK}; border-width: 0 4px 4px 0; transform: rotate(45deg); }}
+#cal7 {{ position: absolute; left: 465px; top: 1290px; width: 150px; height: 140px; border-radius: 22px; background: #fff; border: 3px solid {LINE}; overflow: hidden; opacity: 0;
+  box-shadow: 0 14px 30px rgba(120,60,80,.12); text-align: center; transform-origin: 50% 0; }}
+#cal7 small {{ display: block; background: {PINK}; color: #fff; font: 700 18px Poppins; letter-spacing: 3px; padding: 8px 0; }}
+#cal7 b {{ display: block; font: 62px Bebas; color: {INK}; line-height: 1.3; }}
 #grain {{ position: absolute; inset: -100px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
   opacity: .05; mix-blend-mode: multiply; pointer-events: none; z-index: 30; }}
 """

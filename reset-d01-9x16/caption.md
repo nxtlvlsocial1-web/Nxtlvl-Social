@@ -38,8 +38,8 @@ Comment RESET for my 2027 checklist. Day two, tomorrow.
 
 ## Production notes
 
-- Voice: supplied by the owner (v2 script above); used as recorded, no speed-up, no trims. Visuals re-time to it.
+- Voice: the owner's ElevenLabs take (Odom, v3 mood-tag script), used as recorded: no speed-up, no trims. 32.2 s, so the reel runs 32.5 s.
 - Fonts: Bebas Neue + Poppins. Monument Extended is a personal-use trial licence, so the small labels use Poppins SemiBold, tracked wide.
 - Music: licensed Epidemic Sound synth arp (104 BPM), ~20 dB under the voice, ducked further while she talks. SFX: Epidemic Sound. No CC-BY credit needed.
 - Logos: none; generic icons and text badges only.
-- Rule 5 photo: placeholder gradient until `assets/img/d01_ai_photo.png` is supplied.
+- Look: Creators 100X background (off-white, lime/pink glows, dot grid). Rule 5 photo: placeholder gradient until `assets/img/d01_ai_photo.png` is supplied.
