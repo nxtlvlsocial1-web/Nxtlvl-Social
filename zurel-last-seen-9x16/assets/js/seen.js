@@ -261,9 +261,9 @@ function th(x, z) {
         diffuseColor.rgb = mix(diffuseColor.rgb, fc * 2.3, fm);
         // the observer's hill: rough moonlit pasture, tussocks and bare patches, paths worn into it
         float hn = tf(p * 1.7), hb = tf(p * .23 + 7.);
-        vec3 hc = mix(vec3(.055, .075, .07), vec3(.12, .13, .12), hn) * (.75 + .5 * hb);
-        hc = mix(hc, vec3(.13, .125, .115), smoothstep(.62, .7, tf(p * .5 + 2.)) * .7);
-        diffuseColor.rgb = mix(diffuseColor.rgb, hc * 1.6, 1. - smoothstep(16., 30., r));
+        vec3 hl = mix(vec3(.055, .075, .07), vec3(.12, .13, .12), hn) * (.75 + .5 * hb);
+        hl = mix(hl, vec3(.13, .125, .115), smoothstep(.62, .7, tf(p * .5 + 2.)) * .7);
+        diffuseColor.rgb = mix(diffuseColor.rgb, hl * 2.5, 1. - smoothstep(16., 30., r));
       }`).replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
       {
         // the towns light the ground around them (sodium orange), fading with distance from their centres
@@ -271,6 +271,9 @@ function th(x, z) {
           vec2 d = vWP.xz - uTowns[i].xy; float k = exp(-dot(d, d) / (uTowns[i].z * uTowns[i].z));
           totalEmissiveRadiance += vec3(1., .55, .22) * k * .055 * uTowns[i].w;
         }
+        // moonlit grass on the observer's hilltop, so the crest under the camera is not a black slab
+        float rr = length(vWP.xz);
+        totalEmissiveRadiance += vec3(.045, .06, .075) * (.6 + .8 * tf(vWP.xz * 3.1)) * (1. - smoothstep(1.5, 9., rr));
       }`);
   };
   scene.add(new THREE.Mesh(g, tm));
@@ -436,7 +439,7 @@ const GRASS = (() => {
   blade.setAttribute("position", new THREE.Float32BufferAttribute([-.004, 0, 0, .004, 0, 0, 0, 1, 0], 3));
   blade.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, .5, 1], 2));
   blade.computeVertexNormals();
-  const m = new THREE.MeshStandardMaterial({ color: 0x3A5048, roughness: .9, side: THREE.DoubleSide });
+  const m = new THREE.MeshStandardMaterial({ color: 0x4A6058, emissive: 0x16222A, roughness: .9, side: THREE.DoubleSide });
   const uT = { value: 0 };
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uT = uT;
