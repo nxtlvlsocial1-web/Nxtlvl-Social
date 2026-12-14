@@ -369,10 +369,10 @@ to("#sn3", {"opacity": 0, "scale": 1.7, "rotation": -14}, {"opacity": 1, "scale"
 sfx("es_rstamp", W("niche") + 0.1, -4); shake(W("niche") + 0.1, 4); sparkle(W("niche") + 0.1, 800, 1220, n=7, r=170)
 
 # ================================================================== S4 rule 3: re-upload someone's video -> buried
-scene("s4", '<small class="lab" id="sl4" style="left:215px">SOMEONE ELSE</small><small class="lab" id="yp4" style="left:660px"><i class="mini"></i>YOUR PAGE</small>'
+scene("s4", '<small class="lab" id="sl4" style="left:245px">SOMEONE ELSE</small><small class="lab" id="yp4" style="left:625px"><i class="mini"></i>YOUR PAGE</small>'
       '<div class="vc" id="og4"><span class="play"></span><em>@someone_else</em><b class="pill ink" id="orig4">ORIGINAL</b></div>'
-      + char_svg("c4a", "#C98E68", "#1E1A1A", LIME, "bun", w=170, x=25, y=983, z=5) +
-      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar4", "M330 780 C420 650 680 650 775 780", PINK, 7) + '</svg>'
+      + char_svg("c4a", "#C98E68", "#1E1A1A", LIME, "bun", w=170, x=82, y=983, z=5) +
+      '<svg class="ov" viewBox="0 0 1080 1920">' + path("ar4", "M360 780 C440 650 660 650 740 780", PINK, 7) + '</svg>'
       '<div class="pill ink" id="cp4l">COPY + PASTE</div>'
       '<div id="pit4">' + char_svg("c4b", "#F5D2B0", PINK, "#2B2B2E", "beanie", shades=True, w=170, x=470, y=983, z=5) +
       '<div class="vc" id="cpy4"><span class="play"></span><em>@someone_else</em>'
@@ -407,14 +407,14 @@ for k in range(8):
 # ================================================================== S5 rule 4: 30 days of mostly original posts -> recommended again
 # The calendar, the card rising out of the pit and the check badge are 3D (build/three_layer.js, group "cal").
 scene("s5", '<div id="rch5"><small>YOUR REACH</small><div class="bar"><i id="rb5"></i></div></div>'
-      + char_svg("c5", "#E8B48C", "#5A3A2A", "#B9E3FF", "short", w=180, x=60, y=1150, z=5), S5, S6)
+      + char_svg("c5", "#E8B48C", "#5A3A2A", "#B9E3FF", "short", w=180, x=112, y=1150, z=5), S5, S6)
 t_thirty, t_posts, t_gets, t_rec, t_again = W("thirty"), W("posts"), W("gets"), W("recommended"), W("again")
 t_flip0, t_flip1 = t_thirty - 0.05, t_posts + 0.3
 sfx("es_whoosh_tech", S5 + 0.12, -14)
 for k in range(6):
     sfx(f"domino{k % 4}", t_flip0 + (t_flip1 - t_flip0) * k / 5, -12)
 sfx("es_swish", t_gets - 0.08, -12); sfx("es_riser", t_gets, -14)
-sfx("es_success", t_rec + 0.12, -10); sparkle(t_rec + 0.12, 860, 800, n=8, r=150, col=LIME)
+sfx("es_success", t_rec + 0.12, -10); sparkle(t_rec + 0.12, 862, 742, n=8, r=130, col=LIME)
 enter("#rch5", t_gets + 0.1, 20, 0.3)
 to("#rb5", {"scaleX": 0.06, "backgroundColor": PINK}, {"scaleX": 1, "backgroundColor": LIME}, t_again - 0.05, 0.6, "power3.out")
 pop("#c5", S5 + 0.15, 0.3, 0.6)
@@ -592,12 +592,12 @@ bob("#sh3", tni + 0.95, S4 - 0.2, 6, 0.7)
 pop("#orig4", S4 + 0.45, 0.3)
 to("#cpy4", {"rotation": 4}, {"rotation": -3}, W("videos") + 0.15, 0.12, "sine.inOut", pre=False, rep=3)
 bob("#og4", S4 + 0.4, S5 - 0.2, 8, 1.3)
-chev("cv4a", 880, 1360, 45, tb + 0.5, S5, "y", 14)
+chev("cv4a", 845, 1360, 45, tb + 0.5, S5, "y", 14)
 # rule 4 extras (defined after the helpers)
-ring("rg5a", 760, 1000, 520, t_rec + 0.1, LIME, 0.7)
-chev("cv5a", 720, 1330, -135, t_again + 0.2, S6, "y", -14, LIME)
-chev("cv4b", 840, 1360, 45, tb + 0.58, S5, "y", 14)
-ring("rg4a", 800, 1240, 300, tb + 0.45, INK)
+ring("rg5a", 750, 1000, 460, t_rec + 0.1, LIME, 0.7)
+chev("cv5a", 716, 1360, -135, t_again + 0.2, S6, "y", -14, LIME)
+chev("cv4b", 805, 1360, 45, tb + 0.58, S5, "y", 14)
+ring("rg4a", 765, 1240, 300, tb + 0.45, INK)
 
 
 
@@ -798,9 +798,9 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #cam {{ position: absolute; inset: 0; }}
 .sc {{ position: absolute; inset: 0; opacity: 0; }}
 #s1 {{ opacity: 1; }}
-#tag {{ position: absolute; left: 64px; top: 220px; font: 600 26px Poppins; letter-spacing: 4px; color: rgba(16,17,17,.8); z-index: 20; display: flex; align-items: center; gap: 14px; }}
+#tag {{ position: absolute; left: 120px; top: 220px; font: 600 26px Poppins; letter-spacing: 4px; color: rgba(16,17,17,.8); z-index: 20; display: flex; align-items: center; gap: 14px; }}
 #tag i {{ width: 12px; height: 12px; border-radius: 50%; background: {PINK}; }}
-#prog {{ position: absolute; right: 140px; top: 212px; display: flex; align-items: center; gap: 8px; z-index: 20; opacity: 0; }}
+#prog {{ position: absolute; right: 170px; top: 212px; display: flex; align-items: center; gap: 8px; z-index: 20; opacity: 0; }}
 #prog small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
 #prog b {{ font: 46px Bebas; line-height: 1; color: {PINK}; width: 30px; text-align: center; margin-right: 6px; display: inline-block; }}
 .seg {{ position: relative; width: 34px; height: 10px; border-radius: 5px; background: rgba(16,17,17,.12); overflow: hidden; }}
@@ -836,7 +836,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #cnt2 small {{ font: 600 26px Poppins; color: {GREY}; letter-spacing: 4px; }}
 #tm2, #ok2 {{ left: 700px; top: 1236px; font-size: 30px; }}
 /* S3 */
-#pan3 {{ left: 110px; top: 640px; width: 860px; padding: 26px 30px 30px; }}
+#pan3 {{ left: 130px; top: 640px; width: 820px; padding: 26px 30px 30px; }}
 #pan3 small {{ display: inline-block; margin-left: 66px; margin-bottom: 22px; }}
 #who3 {{ position: absolute; left: 30px; top: 18px; width: 50px; height: 50px; }}
 #who3 i:nth-child(1) {{ position: absolute; left: 15px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: {INK}; }}
@@ -854,7 +854,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .tile {{ position: relative; }}
 .lock {{ position: absolute; left: 50%; top: 50%; width: 38px; height: 30px; margin: -4px 0 0 -19px; border-radius: 7px; background: currentColor; color: {INK}; display: block; }}
 .lock u {{ position: absolute; left: 7px; top: -19px; width: 24px; height: 24px; border: 6px solid currentColor; border-bottom: none; border-radius: 14px 14px 0 0; transform-origin: 100% 100%; display: block; }}
-#lkp {{ position: absolute; right: 140px; top: 266px; display: flex; align-items: center; gap: 12px; background: {INK}; color: {LIME}; border-radius: 30px; padding: 8px 20px 8px 16px; z-index: 20; opacity: 0; transform-origin: 100% 50%; }}
+#lkp {{ position: absolute; right: 170px; top: 266px; display: flex; align-items: center; gap: 12px; background: {INK}; color: {LIME}; border-radius: 30px; padding: 8px 20px 8px 16px; z-index: 20; opacity: 0; transform-origin: 100% 50%; }}
 #lkp b {{ font: 700 20px Poppins; letter-spacing: 3px; }}
 .lock.sm {{ position: relative; left: auto; top: auto; margin: 8px 0 0; width: 22px; height: 18px; border-radius: 4px; color: {LIME}; }}
 .lock.sm u {{ left: 4px; top: -11px; width: 14px; height: 14px; border-width: 4px; }}
@@ -882,21 +882,21 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #els5 img {{ width: 30px; height: 30px; border-radius: 8px; box-shadow: none; }}
 .rc em {{ position: absolute; left: 18px; top: 18px; font: 700 24px Poppins; font-style: normal; letter-spacing: 3px; color: {INK}; }}
 #sh3 {{ left: 350px; top: 1392px; font-size: 26px; padding: 8px 22px; }}
-#sn3 {{ left: 610px; top: 1170px; }}
+#sn3 {{ left: 560px; top: 1170px; }}
 /* S4 */
 .vc {{ position: absolute; width: 230px; height: 410px; border-radius: 30px; overflow: hidden; opacity: 0;
   background: linear-gradient(160deg, #6b74ff 0%, #b95cff 55%, #ff7a9a 100%); border: 3px solid rgba(255,255,255,.6); box-shadow: 0 20px 44px rgba(90,60,160,.25); }}
 .vc .play {{ left: 90px; top: 170px; border-left-color: rgba(255,255,255,.9); }}
 .vc em {{ position: absolute; left: 18px; top: 66px; font-size: 21px !important; font: 700 24px Poppins; font-style: normal; color: #fff; }}
-#og4 {{ left: 215px; top: 790px; }}
+#og4 {{ left: 245px; top: 790px; }}
 #cpy4 em {{ top: 20px; }}
 #pit4 {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1240px; overflow: hidden; }}
-#cpy4 {{ left: 660px; top: 790px; overflow: visible; }}
+#cpy4 {{ left: 625px; top: 790px; overflow: visible; }}
 #ru4 {{ left: -16px; top: 250px; font-size: 62px; padding: 4px 18px 0; }}
 #cp4l {{ left: 425px; top: 655px; font-size: 24px; padding: 8px 20px; }}
-#gnd4 {{ position: absolute; left: 90px; top: 1238px; width: 900px; height: 8px; border-radius: 4px; background: {INK}; transform-origin: 0 50%; }}
-.dirt {{ position: absolute; left: 790px; top: 1220px; width: 22px; height: 22px; border-radius: 50%; background: #8a7f7a; opacity: 0; }}
-#rch4 {{ position: absolute; left: 620px; top: 1300px; width: 320px; opacity: 0; }}
+#gnd4 {{ position: absolute; left: 140px; top: 1238px; width: 800px; height: 8px; border-radius: 4px; background: {INK}; transform-origin: 0 50%; }}
+.dirt {{ position: absolute; left: 755px; top: 1220px; width: 22px; height: 22px; border-radius: 50%; background: #8a7f7a; opacity: 0; }}
+#rch4 {{ position: absolute; left: 590px; top: 1300px; width: 320px; opacity: 0; }}
 #rch1 {{ position: absolute; left: 380px; top: 1430px; width: 320px; opacity: 0; }}
 #rch4 small, #rch1 small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
 #rch4 .bar, #rch1 .bar {{ margin-top: 10px; height: 26px; border-radius: 13px; background: rgba(16,17,17,.08); overflow: hidden; }}

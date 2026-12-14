@@ -136,7 +136,7 @@ for (let i = 0; i < 5; i++) {
 }
 
 // rule 1: floating 3D hashtags that shatter
-const HASH = [[92, 694, 1.05], [986, 672, 1.2], [70, 1012, 0.95], [1000, 990, 1.05], [128, 1410, 1.2], [860, 1450, 1.05], [404, 1446, 0.95], [636, 1478, 1.1]];
+const HASH = [[150, 694, 1.0], [935, 672, 1.1], [128, 1012, 0.9], [950, 990, 1.0], [180, 1410, 1.1], [850, 1450, 1.0], [404, 1446, 0.95], [636, 1478, 1.05]];
 const HMAT = [M.pink, M.lime, M.ink, M.pink, M.lime, M.ink, M.pink, M.lime];
 const hashes = HASH.map(([x, y, s], k) => {
   const root = grp("hash", x, y);
@@ -152,13 +152,23 @@ const hashes = HASH.map(([x, y, s], k) => {
 
 // rule 3: the original video and the re-upload, as 3D cards; a pit opens in the ground
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), -wy(1238));   // keeps y >= ground
+let _cardBody = null;
+function cardBody() {                                   // 230 x 410 outer, 25 px corners like the face, 14 deep
+  if (_cardBody) return _cardBody;
+  const w = 226, h = 406, r = 23, s = new THREE.Shape();
+  s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+  s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2);
+  s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 14, bevelEnabled: true, bevelThickness: 2, bevelSize: 2, bevelSegments: 3, curveSegments: 16 });
+  geo.center(); return (_cardBody = geo);
+}
 function videoCard(clip) {
   const { cv, ctx, tex } = canvasTex(460, 820);
   const edge = M.cardEdge.clone(), face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0, alphaTest: 0.5 });
   if (clip) { edge.clippingPlanes = [ground]; face.clippingPlanes = [ground]; }
   const g = new THREE.Group();
-  g.add(new THREE.Mesh(rbox(230, 410, 14, 24), edge));
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(228, 408), face); f.position.z = 7.6; g.add(f);
+  g.add(new THREE.Mesh(cardBody(), edge));
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(230, 410), face); f.position.z = 9.2; g.add(f);
   return { g, cv, ctx, tex };
 }
 function drawCard(c, opts) {
@@ -177,9 +187,9 @@ function drawCard(c, opts) {
   }
   c.tex.needsUpdate = true;
 }
-const og = videoCard(false); grp("cards", 330, 995).add(og.g);
+const og = videoCard(false); grp("cards", 360, 995).add(og.g);
 const ogSh = shadow(260, 50); og.g.parent.add(ogSh); ogSh.position.set(0, -238, -40);
-const cp = videoCard(true); const cpRoot = grp("cards", 775, 995); cpRoot.add(cp.g);
+const cp = videoCard(true); const cpRoot = grp("cards", 740, 995); cpRoot.add(cp.g);
 drawCard(cp, { handleY: 36, badge: 0 });
 const stamp = (() => {
   const { ctx, tex } = canvasTex(560, 172);
@@ -190,7 +200,7 @@ const stamp = (() => {
 })();
 cp.g.add(stamp);
 const pit = new THREE.Mesh(new THREE.CircleGeometry(150, 64), M.hole); pit.renderOrder = -1;
-grp("cards", 775, 1240).add(pit);
+grp("cards", 740, 1240).add(pit);
 
 // rule 4: a 30-day calendar fills with original posts (a few pink re-uploads: "mostly"), then the buried card
 // rises back out of the pit and a lime check badge lands on it: recommended again
@@ -229,13 +239,13 @@ const cal = (() => {
   }
   return { root, g, sh, tl };
 })();
-const up = videoCard(true); const upRoot = grp("cal", 790, 1000); upRoot.add(up.g);
-const upPit = new THREE.Mesh(new THREE.CircleGeometry(150, 64), M.hole); upPit.renderOrder = -1; grp("cal", 790, 1240).add(upPit);
+const up = videoCard(true); const upRoot = grp("cal", 750, 1000); upRoot.add(up.g);
+const upPit = new THREE.Mesh(new THREE.CircleGeometry(150, 64), M.hole); upPit.renderOrder = -1; grp("cal", 750, 1240).add(upPit);
 const recBadge = (() => {
-  const root = grp("cal", 905, 800), g = new THREE.Group(); root.add(g);
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(84, 84, 34, 64), M.lime); disc.rotation.x = Math.PI / 2; g.add(disc);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(84, 7, 16, 64), M.white); g.add(rim);
-  const ck = check(M.ink, 2.3); ck.position.set(-4, -2, 22); g.add(ck);
+  const root = grp("cal", 862, 742), g = new THREE.Group(); root.position.z = 90; root.add(g);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(72, 72, 30, 64), M.lime); disc.rotation.x = Math.PI / 2; g.add(disc);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(72, 6, 16, 64), M.white); g.add(rim);
+  const ck = check(M.ink, 2.0); ck.position.set(-3, -2, 20); g.add(ck);
   return { root, g };
 })();
 
@@ -344,7 +354,7 @@ function render(t) {
     // the copy flies over, spins, gets stamped, then drops into the pit
     const kf = oCub(pr(t, T.tru, 0.55)), kb = iCub(pr(t, T.tb, 0.5));
     cp.g.visible = t >= T.tru;
-    cpRoot.position.x = wx(lerp(330, 775, kf));
+    cpRoot.position.x = wx(lerp(360, 740, kf));
     cpRoot.position.y = wy(995 - 160 * Math.sin(Math.PI * kf)) - 620 * kb;
     const wob = t > T.t_videos + 0.15 ? 0.07 * Math.sin((t - T.t_videos - 0.15) * 22) * Math.exp(-3 * (t - T.t_videos - 0.15)) : 0;
     cp.g.rotation.set(-0.55 * kb, 2 * Math.PI * kf, lerp(-0.18, 0.07, kf) + wob);
@@ -358,7 +368,7 @@ function render(t) {
   if (vCal) {
     const o = out(T.S6);
     const kin = oBack(pr(t, T.S5 + 0.15, 0.42), 1.5), km = ioCub(pr(t, T.t_gets - 0.05, 0.42));
-    cal.root.position.set(wx(lerp(540, 290, km)), wy(lerp(1010, 930, km)) - 160 * (1 - kin), 0);
+    cal.root.position.set(wx(lerp(540, 318, km)), wy(lerp(1010, 930, km)) - 160 * (1 - kin), 0);
     cal.root.scale.setScalar(Math.max(0.001, lerp(0.6, 1, kin) * lerp(1, 0.6, km) * o * (1 + bump(t, T.t_rec + 0.1, 0.05))));
     cal.g.rotation.set(lerp(-0.9, 0.1, kin) + 0.03 * Math.sin(t * 1.3), lerp(0.5, 0, kin) + 0.12 * Math.sin(t * 0.9) + lerp(0, 0.28, km), 0);
     cal.sh.material.opacity = kin * o;

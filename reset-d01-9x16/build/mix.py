@@ -20,8 +20,8 @@ def src(kind):
 
 # owner, Dec 14: no background music on this reel (voice + SFX only). MUSIC=1 brings the arp back at -24 dB.
 MUS_VOL = "-24dB" if os.environ.get("MUSIC") == "1" else "0"
-# owner, Dec 14 (final): sound effects quieter under the voice. SFX_DB overrides.
-SFX_DB = float(os.environ.get("SFX_DB", "-7"))
+# owner, Dec 14: sound effects quieter under the voice (-7 dB, then -10 dB). SFX_DB overrides.
+SFX_DB = float(os.environ.get("SFX_DB", "-10"))
 cmd = ["ffmpeg", "-y", "-v", "error"] + (["-f", "lavfi", "-t", str(DUR), "-i", "anullsrc=r=48000:cl=stereo"] if NOVO else ["-i", str(P / "assets/vo/d01_vo.mp3")]) + ["-i", str(P / "assets/music/arp104.mp3")]
 fl = ["[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][key]",
       f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{DUR},volume={MUS_VOL},"
