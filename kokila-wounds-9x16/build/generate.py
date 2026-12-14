@@ -84,13 +84,16 @@ SPLIT_END = 32                        # the split runs to "That's it." (after th
 TOP_VIDS = [(0, "t_boy", 0.0)]   # hurt boy looks down, the whole split
 QUOTE = (25, 32, "Why can't you be more like <b>him?</b>")
 # full-screen B-roll: (first word, word after the last, clip, media start)
-FULL_REFS = [(36, 43, "f_brain", 0.0),         # Because your brain's threat system, the amygdala,
-             (49, 51, "f_tiger", 0.0),         # a tiger
-             (62, 69, "f_cortisol", 0.0),      # So it floods you with cortisol
+FULL_REFS = [(36, 43, "f_brain", 0.0),         # Because your brain's threat system, the amygdala,   (amygdala lights up)
+             (49, 52, "f_tiger", 0.0),         # a tiger and
+             (52, 55, "f_boy", 0.0),           # a parent's disappointment.   (the child on the receiving end)
+             (55, 62, "f_brain", 0.0),         # Both feel like danger to the brain.   (amygdala alarm)
+             (62, 69, "f_blood", 0.0),         # So it floods you with cortisol   (blood rushing, cortisol gauge fills)
+             (69, 87, "f_brain", 0.0),         # and shuts down the brain's prefrontal cortex ... focus.   (PFC goes dark, checklist)
              (87, 96, "f_cry", 0.0),           # And tells you one thing, you're not good enough.
-             (96, 100, "f_years", 0.0),        # On repeat for years.
-             (112, 129, "f_calm", 0.0),        # Which means you were never broken, your brain was just doing what it was trained to do.
-             (129, 135, "f_retrain", 0.0)]     # And what's trained can be retrained.
+             (96, 100, "f_years", 0.0),        # On repeat for years.   (diary pages riffle, the stamp slams again and again)
+             (118, 129, "f_trained", 0.0),     # Your brain was just doing what it was trained to do.   (signals on one path)
+             (129, 135, "f_retrain", 0.0)]     # And what's trained can be retrained.   (a new pathway is drawn)     # And what's trained can be retrained.
 
 
 # ------------------------------------------------------------------------------------------------ captions
@@ -236,12 +239,25 @@ def layout():
         js(f'tl.to("#{vid}", {{scale: 1.06, duration: {max(.3, t1 - t0 - .5):.2f}, ease: "none"}}, {t0 + .5:.3f});')
         if k == 0 or FULL_REFS[k - 1][1] != a:            # no whoosh on a quick cut from one clip to the next
             CUES.append((t0 - .05, "whoosh"))
-    title3d(T(55) - .05, line_end(61), "TO YOUR BRAIN", "Both =<br><b>DANGER</b>")
-    checklist(T(69) - .05, T(87) + .05, [(T(82) - .05, "Confidence"), (T(83) - .05, "Decision-making"), (T(86) - .05, "Focus")],
+    AMY, PFC = (430, 800), (285, 680)           # on f_brain (1080x1920): amygdala, prefrontal cortex
+    brain_tag(T(39) - .05, CUT(43), *AMY, 150, 130, "AMYGDALA", "threat system", side="right", ly=380)
+    title3d(T(50) - .05, CUT(52), "", "Tiger")
+    title3d(T(53) - .05, CUT(55), "", "Parent's<br>disappointment")
+    alarm_edge(CUT(55), CUT(62))
+    brain_tag(T(55) - .05, CUT(62), *AMY, 170, 150, "DANGER", "both, to the amygdala", side="right", ly=380)
+    meter(T(64) - .1, CUT(69), "CORTISOL")
+    brain_tag(T(72) - .1, T(80) - .1, *PFC, 330, 330, "PREFRONTAL CORTEX", "confidence &middot; focus", mode="off",
+              t_hit=T(74) + .25, side="left", ly=380)
+    checklist(T(80) - .05, T(87) + .05, [(T(82) - .05, "Confidence"), (T(83) - .05, "Decision-making"), (T(86) - .05, "Focus")],
               "PREFRONTAL CORTEX: SHUT DOWN", "&#10005;", bad=True)
     stamp(T(92) - .05, CUT(96) + .1, "You're not<br>good enough")
+    stamp_repeat(CUT(96) + .05, CUT(100), "You're not<br>good enough", ["AGE 6", "AGE 12", "AGE 18"])
     strike_to(T(100) - .05, T(105) - .05, line_end(111), "Personality trait", "Biological response")
+    pathway(CUT(118), CUT(129), [(140, 760), (330, 560), (560, 980), (760, 720), (900, 600), (960, 640), (980, 470)],
+            "THREAT &rarr; ALARM", "a trained pathway", ly=1080)
     flip_word(T(129) - .05, T(134) - .25, line_end(134), "TRAINED", "RETRAINED")
+    pathway(T(130) - .05, CUT(135), [(120, 1000), (320, 640), (520, 1060), (700, 760), (820, 560), (900, 820), (980, 620)],
+            "NEW PATHWAY", "it can be rewired", color="46,204,113", loops=False, ly=1080)
     title3d(T(135) - .05, line_end(150), "SAVE THIS", "Send it to someone<br>who needs it")
     title3d(T(151) - .05, DUR, "", "It wasn't<br><b>their fault.</b>", hold=True)
     HIDE.append("#hold")
@@ -272,7 +288,7 @@ def brain_tag(t0, t1, x, y, w, h, label, sub, mode="alarm", t_hit=None, side="ri
                 f'background:radial-gradient(ellipse at center, rgba({col},.95) 0%, rgba({col},.55) 38%, rgba({col},0) 70%)"></div>'
                 + "".join(f'<div class="btr" style="left:{x - w / 2:.0f}px;top:{y - h / 2:.0f}px;width:{w}px;height:{h}px;border-color:rgba({col},.9)"></div>' for _ in range(2 if mode == "alarm" else 0))
                 + f'<svg class="btl" viewBox="0 0 {FW} {FH}"><polyline points="{x:.0f},{y:.0f} {x + (lx - x) * .35:.0f},{ly:.0f} {lx:.0f},{ly:.0f}" /></svg>'
-                f'<div class="btlab {side} {mode}" style="top:{ly - 54:.0f}px"><b>{label}</b><span>{sub}</span></div></div>')
+                f'<div class="btlab {side} m-{mode}" style="top:{ly - 54:.0f}px"><b>{label}</b><span>{sub}</span></div></div>')
     show(f"#{i}", t0, t1)
     js(f'tl.fromTo("#{i} .btg", {{scale: .2, opacity: 0}}, {{scale: 1, opacity: 1, duration: .45, ease: "back.out(2)", immediateRender: false}}, {t0:.3f});')
     js(f'tl.fromTo("#{i} .btl polyline", {{strokeDashoffset: 1400}}, {{strokeDashoffset: 0, duration: .45, ease: "power2.out", immediateRender: false}}, {t0 + .2:.3f});')
@@ -318,7 +334,7 @@ def meter(t0, t1, label):
 def stamp_repeat(t0, t1, txt, tags):
     """the same stamp slams again and again, year after year (on repeat for years)"""
     i = nid("sr")
-    spots = [(330, -6), (620, 5), (910, -9), (1200, 4)][:len(tags)]
+    spots = [(300, -6), (610, 5), (920, -7)][:len(tags)]
     POST.append(f'<div class="srep" id="{i}">' + "".join(
         f'<div class="srk" style="top:{y}px"><div class="spb" style="transform:rotate({r}deg)">{txt}</div><div class="srt">{tag}</div></div>'
         for (y, r), tag in zip(spots, tags)) + '</div>')
@@ -487,7 +503,7 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 .btlab {{ position: absolute; background: #fff; border-radius: 18px; padding: 14px 26px 16px; box-shadow: 0 8px 22px rgba(0,0,0,.35); }}
 .btlab.right {{ right: 60px; text-align: right; }} .btlab.left {{ left: 60px; }}
 .btlab b {{ display: block; font: italic 900 58px/1.02 "Mont"; color: #111; }}
-.btlab.alarm b {{ color: #e3202b; }}
+.btlab.m-alarm b {{ color: #e3202b; }}
 .btlab span {{ display: block; margin-top: 6px; font: 800 26px/1 "Inter"; letter-spacing: .2em; color: #555; text-transform: uppercase; }}
 .alarm {{ inset: 0; z-index: 7; box-shadow: inset 0 0 160px 40px rgba(227,32,43,.75); }}
 .meter {{ right: 70px; top: 470px; width: 190px; height: 820px; z-index: 9; }}
@@ -499,8 +515,8 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 .mfill {{ position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transform-origin: 50% 100%;
   background: linear-gradient(0deg, #8f0d14, #e3202b 60%, #ff6a4d); }}
 .srk {{ position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }}
-.srk .spb {{ display: inline-block; }}
-.srt {{ margin-top: 10px; font: 800 26px/1 "Inter"; letter-spacing: .3em; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.8); }}
+.srk .spb {{ display: inline-block; font-size: 64px; }}
+.srt {{ display: block; width: max-content; margin: 12px auto 0; font: 800 28px/1 "Inter"; letter-spacing: .3em; color: #fff; background: #111; padding: 8px 16px; border-radius: 8px; }}
 .pw svg {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
 .pw path {{ fill: none; stroke-width: 12; stroke-linecap: round; }}
 .pw .pws {{ stroke-width: 16; }}
