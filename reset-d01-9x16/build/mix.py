@@ -18,9 +18,11 @@ def src(kind):
         return "click.mp3", 0.0, 0.25, 10
     return f"{kind}.mp3", 0.0, None, 0
 
+# owner, Dec 14: no background music on this reel (voice + SFX only). MUSIC=1 brings the arp back at -24 dB.
+MUS_VOL = "-24dB" if os.environ.get("MUSIC") == "1" else "0"
 cmd = ["ffmpeg", "-y", "-v", "error"] + (["-f", "lavfi", "-t", str(DUR), "-i", "anullsrc=r=48000:cl=stereo"] if NOVO else ["-i", str(P / "assets/vo/d01_vo.mp3")]) + ["-i", str(P / "assets/music/arp104.mp3")]
 fl = ["[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][key]",
-      f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{DUR},volume=-24dB,"
+      f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{DUR},volume={MUS_VOL},"
       f"afade=t=in:d=0.3,afade=t=out:st={DUR - 1.0}:d=1.0[m0]",
       "[m0][key]sidechaincompress=threshold=0.02:ratio=2:attack=30:release=300:makeup=1[mus]"]
 for n, e in enumerate(ev, start=2):
