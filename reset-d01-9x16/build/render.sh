@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Day 1 render: HyperFrames (silent) -> mux build/mix.py output.
 #   bash build/render.sh preview   -> renders/nxtlvl_reset-d01_reels_9x16_preview.mp4 (draft quality, for approval)
-#   bash build/render.sh final     -> renders/nxtlvl_reset-d01_reels_9x16_v1.mp4 (1080x1920, 30 fps, H.264 ~12 Mbps, AAC 48k 192k)
+#   bash build/render.sh final     -> renders/nxtlvl_reset-d01_reels_9x16_v1.mp4 (1080x1920, 30 fps, H.264 ~12 Mbps; audio = mix.m4a copied as-is,
+#   AAC 48k 192k: re-encoding it a second time put a +1.4 dBFS click at 0.08 s)
 cd "$(dirname "$0")/.." || exit 1
 export HYPERFRAMES_NO_TELEMETRY=1
 MODE=${1:-preview}
@@ -11,7 +12,7 @@ npx --yes hyperframes@0.8.203 render --quality $Q --fps 30 -w 3 -o renders/maste
 if [ "$MODE" = final ]; then
   OUT=renders/nxtlvl_reset-d01_reels_9x16_v1.mp4
   ffmpeg -y -v error -i renders/master.mp4 -i assets/music/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 12M -maxrate 14M -bufsize 24M \
-    -profile:v high -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 48000 -t $(python3 -c "import json;print(round(json.load(open('plan/words.json'))[-1]['e']+1.5,2))") -movflags +faststart $OUT
+    -profile:v high -pix_fmt yuv420p -r 30 -c:a copy -t $(python3 -c "import json;print(round(json.load(open('plan/words.json'))[-1]['e']+1.5,2))") -movflags +faststart $OUT
 else
   OUT=renders/nxtlvl_reset-d01_reels_9x16_preview.mp4
   ffmpeg -y -v error -i renders/master.mp4 -i assets/music/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset fast -crf 26 \
