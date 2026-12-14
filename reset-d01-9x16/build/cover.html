@@ -3,17 +3,19 @@
 @font-face{font-family:Poppins;font-weight:400;src:url(../assets/fonts/Poppins-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:600;src:url(../assets/fonts/Poppins-SemiBold.ttf)}
 @font-face{font-family:Poppins;font-weight:700;src:url(../assets/fonts/Poppins-Bold.ttf)}
-html,body{margin:0;width:1080px;height:1920px;background:#0E0E10;overflow:hidden}
-#c{position:relative;width:1080px;height:1920px;background:radial-gradient(120% 70% at 50% 45%,#1a1a1e 0%,#0E0E10 60%)}
-#tag{position:absolute;left:120px;top:330px;font:600 34px Poppins;color:#A1A1AA;letter-spacing:6px;display:flex;align-items:center;gap:16px}
-#tag i{width:16px;height:16px;border-radius:50%;background:#FF4D2E;display:block}
-#five{position:absolute;left:100px;top:490px;font:600px/0.8 Bebas;color:#FF4D2E;letter-spacing:-6px}
-#t{position:absolute;left:120px;top:990px;font:180px/0.9 Bebas;color:#fff}
-#t u{text-decoration:none;position:relative}
-#t u:after{content:"";position:absolute;left:0;right:0;bottom:14px;height:14px;background:#FF4D2E}
-#s{position:absolute;left:124px;top:1545px;font:600 40px Poppins;color:#A1A1AA}
-#s b{color:#fff}
-</style></head><body><div id="c">
+html,body{margin:0;width:1080px;height:1920px;background:#FDF4F4;overflow:hidden}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FDF4F4}
+.glo{position:absolute;width:900px;height:900px;border-radius:50%}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(16,17,17,.10) 2.2px,transparent 2.8px);background-size:36px 36px}
+#tag{position:absolute;left:120px;top:330px;font:600 34px Poppins;color:rgba(16,17,17,.8);letter-spacing:6px;display:flex;align-items:center;gap:16px}
+#tag i{width:16px;height:16px;border-radius:50%;background:#FD0B68;display:block}
+#five{position:absolute;left:100px;top:490px;font:600px/0.8 Bebas;color:#FD0B68;letter-spacing:-6px;text-shadow:0 30px 60px rgba(253,11,104,.18)}
+#t{position:absolute;left:120px;top:990px;font:180px/0.9 Bebas;color:#101111}
+#t u{text-decoration:none;position:relative;z-index:0}
+#t u:after{content:"";position:absolute;left:-6px;right:-6px;bottom:62px;height:60px;background:#CCFB79;z-index:-1}
+#s{position:absolute;left:124px;top:1545px;font:600 40px Poppins;color:#6A6560}
+#s b{color:#FD0B68}
+</style></head><body><div id="c"><i class="glo" style="left:-330px;top:-300px;background:radial-gradient(circle,rgba(206,251,143,.75),rgba(206,251,143,0) 68%)"></i><i class="glo" style="right:-360px;top:-260px;background:radial-gradient(circle,rgba(254,112,179,.5),rgba(254,112,179,0) 68%)"></i><i class="glo" style="left:-360px;bottom:-300px;background:radial-gradient(circle,rgba(254,112,179,.45),rgba(254,112,179,0) 68%)"></i><i class="glo" style="right:-330px;bottom:-330px;background:radial-gradient(circle,rgba(206,251,143,.7),rgba(206,251,143,0) 68%)"></i><div id="dots"></div>
 <div id="tag"><i></i>RESET · DAY 01/20</div>
 <div id="five">5</div>
 <div id="t">INSTAGRAM<br>RULES YOU<br><u>MISSED</u></div>
