@@ -100,8 +100,8 @@ function placeCamera(t, s, u) {
     const e = smr(x);
     lookAt(camera, v3(lerp(.5, .3, e), lerp(.44, .4, e), lerp(.98, .62, e)), v3(lerp(-.25, -.18, e), .24, -.6), lerp(44, 40, e));
   } else if (s.k === "inst") {
-    const G0 = basis(SG[0].u), mid = SG[0].p.clone().lerp(pathAt(u), .5);
-    lookAt(camera, at(G0, lerp(.2, .9, x), 6.2, lerp(-.9, -.6, x)), mid, 36, 170);
+    const G0 = basis(SG[0].u), mid = SG[0].p.clone().lerp(pathAt(u), .6);
+    lookAt(camera, at(G0, lerp(.2, .9, x), 7.6, lerp(-.9, -.6, x)), mid, 38, 170);
   } else if (s.k === "trk") {
     lookAt(camera, at(B, -1.6, 5.6, .25), at(B, -.6, 0, 0), 42, 150);
   } else if (s.k === "cin") {
@@ -285,7 +285,7 @@ function drawDisplay(t, s, u, acVis) {
     if (acP && xa > 0) { circ(acP, 30, "rgba(115,183,255,.12)", B, 3, xa, "7 6"); }
     lab("act", acP, pw, 0, -64);
     lab("still", acP, s.k === "mist" ? ss(t, T.doesnt - .15, T.doesnt + .15) : 0, 0, -110);
-    lab("now", acP, s.k === "inst" ? ss(t, s.a + .7, s.a + 1.1) * (1 - ss(t, s.b - .3, s.b)) : 0, 0, -90);
+    lab("now", acP, s.k === "inst" ? ss(t, s.a + .7, s.a + 1.1) * (1 - ss(t, s.b - .3, s.b)) : 0, 0, -200);
     // the hook's gap: from the screen's dot to where the aircraft really is
     if (s.k === "pull" && head) line(head, acP, "#F5F7FA", 3, "8 10", pw);
   } else { lab("obs", null, 0); lab("los", null, 0); lab("act", null, 0); lab("still", null, 0); lab("now", null, 0); }

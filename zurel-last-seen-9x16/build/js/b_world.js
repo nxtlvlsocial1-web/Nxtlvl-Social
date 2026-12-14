@@ -7,6 +7,8 @@ const SKY = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), new THREE.Shad
   vertexShader: "varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
   fragmentShader: `uniform vec3 uSun, uHz; uniform float uTime, uStar; varying vec3 vD;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
     void main(){
       vec3 d = normalize(vD); float e = d.y;
       vec3 zen = vec3(.012, .03, .075), mid = vec3(.045, .085, .17), hor = vec3(.15, .2, .3);
@@ -17,12 +19,27 @@ const SKY = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), new THREE.Shad
       c += vec3(.8, .42, .24) * pow(a, 3.) * exp(-ee * 9.) * .75;
       c += vec3(1., .66, .42) * pow(a, 18.) * exp(-ee * 22.) * .55;
       c += vec3(.25, .18, .3) * exp(-ee * 5.) * .18;                 // a violet band above the haze
-      // stars
-      vec2 sp = vec2(atan(d.z, d.x), asin(clamp(e, -1., 1.))) * 260.;
-      vec2 cell = floor(sp); vec2 f = fract(sp) - .5;
-      float r = h(cell);
-      float star = step(.9965, r) * smoothstep(.14, .5, e) * smoothstep(.09, 0., length(f)) * (.6 + .4 * sin(uTime * (2. + r * 9.) + r * 40.));
-      c += vec3(.8, .88, 1.) * star * 1.6 * uStar;
+      // airglow: a faint green-teal band just above the haze
+      c += vec3(.03, .07, .06) * exp(-abs(e - .07) * 18.) * .5;
+      // the Milky Way: a soft, mottled band arching over the sky
+      vec3 mwN = normalize(vec3(.55, .35, -.76));
+      float mw = exp(-pow(dot(d, mwN) / .2, 2.));
+      vec2 mp = vec2(atan(d.z, d.x) * 3., e * 6.);
+      float mn = .5 * vn(mp * 2.) + .3 * vn(mp * 5.3 + 7.) + .2 * vn(mp * 11. + 3.);
+      c += vec3(.12, .13, .18) * mw * smoothstep(.3, .8, mn) * smoothstep(.06, .4, e) * .9 * uStar;
+      // stars: three layers (many faint, some medium, a few bright with a soft halo), colours from blue-white to warm
+      for (int L = 0; L < 3; L++) {
+        float fL = float(L), sc = 260. - fL * 70., th = .993 + fL * .0028 - mw * smoothstep(.3, .8, mn) * .004;
+        vec2 sp = vec2(atan(d.z, d.x), asin(clamp(e, -1., 1.))) * sc;
+        vec2 cell = floor(sp); vec2 f = fract(sp) - .5;
+        float r = h(cell + fL * 31.7);
+        vec2 jo = vec2(h(cell + 3.1 + fL), h(cell + 7.7 + fL)) - .5;
+        float dd = length(f - jo * .6);
+        float core = smoothstep(.06 + fL * .03, 0., dd), halo = exp(-dd * dd * 60.) * fL * .18;
+        float tw = .7 + .3 * sin(uTime * (1.5 + r * 7.) + r * 40.);
+        vec3 sc3 = mix(vec3(.75, .85, 1.), vec3(1., .86, .7), h(cell + 11.3 + fL));
+        c += sc3 * step(th, r) * (core + halo) * tw * (.55 + fL * .55) * smoothstep(.1, .45, e) * uStar;
+      }
       c = mix(c, uHz, smoothstep(.02, -.04, e));
       gl_FragColor = vec4(c, 1.);
     }`,
@@ -96,6 +113,7 @@ function th(x, z) {
         float hn = tf(p * 1.7), hb = tf(p * .23 + 7.);
         vec3 hl = mix(vec3(.055, .075, .07), vec3(.12, .13, .12), hn) * (.75 + .5 * hb);
         hl = mix(hl, vec3(.13, .125, .115), smoothstep(.62, .7, tf(p * .5 + 2.)) * .7);
+        hl *= .62 + .55 * tf(p * 7.) + .25 * (tf(p * 23. + 4.) - .5);
         diffuseColor.rgb = mix(diffuseColor.rgb, hl * 2.5, 1. - smoothstep(16., 30., r));
       }`).replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
       {
@@ -106,7 +124,7 @@ function th(x, z) {
         }
         // moonlit grass on the observer's hilltop, so the crest under the camera is not a black slab
         float rr = length(vWP.xz);
-        totalEmissiveRadiance += vec3(.045, .06, .075) * (.6 + .8 * tf(vWP.xz * 3.1)) * (1. - smoothstep(1.5, 9., rr));
+        totalEmissiveRadiance += vec3(.045, .06, .075) * (.4 + .7 * tf(vWP.xz * 3.1) + .5 * tf(vWP.xz * 17.)) * (1. - smoothstep(1.5, 9., rr));
       }`);
   };
   scene.add(new THREE.Mesh(g, tm));
@@ -268,11 +286,11 @@ function placeWorld(t) {
 
 // ---------------------------------------------------------------- grass and rocks around the post (seen in the outside shots)
 const GRASS = (() => {
-  const N = 3200, blade = new THREE.BufferGeometry();
-  blade.setAttribute("position", new THREE.Float32BufferAttribute([-.004, 0, 0, .004, 0, 0, 0, 1, 0], 3));
+  const N = 7500, blade = new THREE.BufferGeometry();
+  blade.setAttribute("position", new THREE.Float32BufferAttribute([-.006, 0, 0, .006, 0, 0, 0, 1, 0], 3));
   blade.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, .5, 1], 2));
   blade.computeVertexNormals();
-  const m = new THREE.MeshStandardMaterial({ color: 0x4A6058, emissive: 0x16222A, roughness: .9, side: THREE.DoubleSide });
+  const m = new THREE.MeshStandardMaterial({ color: 0x587262, emissive: 0x1C2C32, roughness: .9, side: THREE.DoubleSide });
   const uT = { value: 0 };
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uT = uT;
@@ -282,7 +300,7 @@ const GRASS = (() => {
   const im = new THREE.InstancedMesh(blade, m, N);
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3();
   for (let i = 0; i < N; i++) {
-    const a = hash(i * 1.37) * Math.PI * 2, r = .5 + 7 * hash(i * 4.41) ** 1.3;
+    const a = hash(i * 1.37) * Math.PI * 2, r = .35 + 7 * hash(i * 4.41) ** 1.7;
     const x = Math.cos(a) * r, z = Math.sin(a) * r, h = .02 + .035 * hash(i * 9.1);
     Q.setFromEuler(new THREE.Euler((hash(i * 2.9) - .5) * .5, hash(i * 6.6) * Math.PI, (hash(i * 3.3) - .5) * .5));
     M.compose(v3(x, th(x, z) - .003, z), Q, S.set(1, h, 1));
@@ -297,46 +315,89 @@ for (let i = 0; i < 26; i++) {
   k.scale.set(1, .55, 1.2); k.rotation.set(hash(i) * 3, hash(i * 2) * 3, 0);
 }
 
-// ---------------------------------------------------------------- the stationary observer: a sensor head on a pan-tilt mount, on a tripod
+// ---------------------------------------------------------------- the stationary observer: an electro-optical sensor head (day lens and
+// an infrared window) on a pan-tilt yoke, on a survey tripod, cabled to a rugged field case with an antenna
 const OBS = new THREE.Group(); scene.add(OBS);
 const EYE = v3(0, .3, 0);                              // the sensor's eye (the observer view is shot from here)
 const PAN = new THREE.Group(), TILT = new THREE.Group();
 let OBS_LED;
 {
   PARENT = OBS;
-  const dark = metal(0x3A4047, .45), matte = clay(0x262B31, { roughness: .8 }), white = clay(0xD6DADE, { roughness: .45 }), rubber = clay(0x15181B, { roughness: .9 });
+  const dark = hmetal(0x30363E, .4), alu = hmetal(0x8E98A3, .32), matte = hclay(0x22272D, .75), white = paint({ color: 0xE3E7EB, roughness: .38, clearcoat: .5 }),
+    rubber = hclay(0x121417, .9), olive = paint({ color: 0x3E463F, roughness: .6, clearcoat: .2 }), orange = hclay(0xD9822B, .5);
   const top = v3(0, .165, 0);
+  // tripod: cast hub, two-section legs with flip locks, spreaders, rubber feet
+  cyl(.014, .012, .014, dark, 0, .165, 0, 24);
   for (let k = 0; k < 3; k++) {
-    const a = k / 3 * Math.PI * 2 + .4, f = v3(Math.cos(a) * .11, th(Math.cos(a) * .11, Math.sin(a) * .11), Math.sin(a) * .11);
-    rod(top, f, .0042, dark);
-    const mid = top.clone().lerp(f, .55);
-    rod(mid, v3(0, .085, 0), .0022, dark);                      // spreader
-    cyl(.007, .009, .008, rubber, f.x, f.y + .004, f.z);
+    const a = k / 3 * Math.PI * 2 + .4, ca = Math.cos(a), sa = Math.sin(a);
+    const f = v3(ca * .115, th(ca * .115, sa * .115), sa * .115), hinge = v3(ca * .012, .162, sa * .012);
+    rbox(.008, .012, .01, dark, hinge.x, hinge.y, hinge.z, .002).rotation.y = -a;
+    const mid = hinge.clone().lerp(f, .52);
+    rod(hinge, mid, .0052, alu);
+    rod(mid, f, .0036, dark);
+    const lk = rbox(.011, .012, .009, matte, mid.x, mid.y, mid.z, .002); lk.lookAt(f); lk.rotateX(Math.PI / 2);
+    cyl(.0055, .0075, .01, rubber, f.x, f.y + .004, f.z, 14);
+    rod(hinge.clone().lerp(f, .4), v3(0, .092, 0), .0016, alu);                               // spreader
   }
-  cyl(.012, .012, .018, matte, 0, .165, 0);
-  cyl(.0065, .0065, .1, dark, 0, .215, 0);                       // mast
-  cyl(.017, .019, .012, matte, 0, .268, 0);                      // pan base
+  cyl(.006, .006, .012, dark, 0, .092, 0, 14);
+  // centre column: two telescoping sections with a locking collar
+  cyl(.0075, .0075, .06, alu, 0, .2, 0, 20);
+  cyl(.0095, .0095, .008, matte, 0, .231, 0, 20);
+  cyl(.0062, .0062, .03, alu, 0, .248, 0, 20);
+  // pan base: a motor drum with a graduated ring
+  cyl(.018, .021, .014, dark, 0, .266, 0, 32);
+  cyl(.0215, .0215, .0025, alu, 0, .2715, 0, 40);
   OBS.add(PAN); PAN.position.set(0, .274, 0);
   PARENT = PAN;
-  cyl(.02, .02, .006, dark, 0, 0, 0, 24);
-  rbox(.008, .042, .022, dark, -.042, .022, 0, .003);           // yoke arms
-  rbox(.008, .042, .022, dark, .042, .022, 0, .003);
-  rbox(.092, .007, .024, dark, 0, .003, 0, .003);
+  cyl(.02, .02, .006, dark, 0, 0, 0, 32);
+  for (const s of [-1, 1]) {
+    rbox(.009, .05, .026, dark, s * .047, .022, 0, .004);                                         // yoke arms
+    cyl(.015, .015, .012, matte, s * .047, .026, 0, 28, { rz: Math.PI / 2 });                     // tilt motor hubs
+    cyl(.009, .009, .0135, alu, s * .047, .026, 0, 24, { rz: Math.PI / 2 });
+  }
+  rbox(.1, .008, .028, dark, 0, .003, 0, .003);
   PAN.add(TILT); TILT.position.set(0, EYE.y - .274, 0);
   PARENT = TILT;
-  rbox(.074, .046, .066, white, 0, 0, .004, .008);              // housing
-  rbox(.078, .012, .07, matte, 0, .026, .002, .004);            // sun shield
-  cyl(.017, .017, .02, matte, 0, 0, -.034, 28, { rx: Math.PI / 2 });          // lens barrel
-  cyl(.0145, .0145, .002, new THREE.MeshStandardMaterial({ color: 0x0A1A2C, roughness: .05, metalness: .2, envMapIntensity: 1 }), 0, 0, -.0445, 28, { rx: Math.PI / 2 });
-  cyl(.019, .017, .008, matte, 0, 0, -.046, 28, { rx: Math.PI / 2, open: true });
-  rbox(.03, .02, .006, matte, .015, -.005, .038, .002);         // back panel
-  OBS_LED = glowSprite(BLUE, .035, TILT); OBS_LED.position.set(-.022, .008, .039);
-  mesh(new THREE.SphereGeometry(.0032, 10, 8), glow(BLUE), -.022, .008, .037);
+  rbox(.074, .05, .074, white, 0, 0, .004, .012);                                              // housing
+  rbox(.078, .056, .008, matte, 0, 0, -.034, .006);                                            // front bezel
+  for (let i = 0; i < 9; i++) rbox(.0022, .007, .05, dark, -.032 + i * .008, .0285, .01, .001); // heat-sink fins
+  rbox(.084, .0035, .088, white, 0, .034, -.006, .0017);                                       // sun shield
+  rbox(.03, .02, .004, matte, .012, -.004, .042, .002);                                         // back panel
+  for (const x of [-.022, -.012]) cyl(.0035, .0035, .008, alu, x, -.014, .044, 14, { rx: Math.PI / 2 });   // cable glands
+  // day lens: barrel, hood, coated glass
+  const ex = -.013;
+  cyl(.0175, .0175, .018, matte, ex, -.001, -.044, 36, { rx: Math.PI / 2 });
+  cyl(.0205, .018, .01, matte, ex, -.001, -.056, 36, { rx: Math.PI / 2, open: true });
+  cyl(.0182, .0182, .0015, alu, ex, -.001, -.0532, 36, { rx: Math.PI / 2 });
+  cyl(.0158, .0158, .0012, hglass(0x0A1526), ex, -.001, -.0535, 36, { rx: Math.PI / 2 });
+  cyl(.007, .007, .0008, hglass(0x2A1B48, { envMapIntensity: 2.2 }), ex, -.001, -.0542, 24, { rx: Math.PI / 2 });
+  // infrared window (germanium, faintly amber) and a laser-rangefinder port
+  rbox(.024, .024, .006, matte, .022, .004, -.04, .003);
+  cyl(.0085, .0085, .0012, hglass(0x2A1A0C, { envMapIntensity: 1.8, metalness: .5 }), .022, .004, -.0435, 28, { rx: Math.PI / 2 });
+  cyl(.0038, .0038, .002, hglass(0x101820), .022, -.014, -.039, 18, { rx: Math.PI / 2 });
+  // a small ID plate
+  const ID = cvs(256, 64, (g, w, h) => { g.fillStyle = "#1E242B"; g.fillRect(0, 0, w, h); g.fillStyle = "#C9D2DB"; g.font = "700 34px 'IBM Plex Mono', monospace"; g.textBaseline = "middle"; g.fillText("OBS-01", 18, h / 2 + 2); g.fillStyle = "#73B7FF"; g.fillRect(w - 46, 18, 28, 28); });
+  for (const s of [-1, 1]) mesh(new THREE.PlaneGeometry(.032, .008), new THREE.MeshStandardMaterial({ map: ID, roughness: .5 }), s * .0373, .008, .01, { ry: s * Math.PI / 2 });
+  OBS_LED = glowSprite(BLUE, .035, TILT); OBS_LED.position.set(-.022, .008, .043);
+  mesh(new THREE.SphereGeometry(.0032, 10, 8), glow(BLUE), -.022, .008, .041);
   PARENT = OBS;
-  // a field case on the ground, cabled to the mast
-  rbox(.08, .045, .055, clay(0x3B4249, { roughness: .7 }), .16, th(.16, .07) + .022, .07, .006);
-  rbox(.05, .006, .02, dark, .16, th(.16, .07) + .047, .07, .003);
-  const cable = new THREE.CatmullRomCurve3([v3(.13, th(.13, .06) + .01, .06), v3(.07, th(.07, .03) + .002, .03), v3(.02, .02, .01), v3(.004, .12, 0), v3(.004, .2, 0)]);
-  add(new THREE.Mesh(new THREE.TubeGeometry(cable, 30, .0022, 6), rubber));
+  // rugged field case on the ground: ribbed lid, latches, handle, status light and a whip antenna; cabled to the mast
+  const cx = .16, cz = .07, cy = th(cx, cz);
+  const cs = new THREE.Group(); OBS.add(cs); cs.position.set(cx, cy, cz); cs.rotation.y = -.35;
+  PARENT = cs;
+  rbox(.086, .036, .058, olive, 0, .018, 0, .007);
+  rbox(.088, .014, .06, olive, 0, .041, 0, .007);
+  for (const x of [-.03, -.01, .01, .03]) rbox(.004, .004, .056, olive, x, .049, 0, .0015);
+  for (const x of [-.026, .026]) rbox(.012, .012, .004, dark, x, .034, .031, .0015);
+  rbox(.03, .004, .006, dark, 0, .051, 0, .0015);
+  rod(v3(-.016, .05, 0), v3(-.016, .056, 0), .0015, dark); rod(v3(.016, .05, 0), v3(.016, .056, 0), .0015, dark);
+  rod(v3(-.016, .056, 0), v3(.016, .056, 0), .0018, rubber);
+  cyl(.0035, .0045, .006, dark, .034, .05, -.02, 12);
+  rod(v3(.034, .053, -.02), v3(.034, .17, -.024), .0009, rubber);
+  rbox(.006, .003, .004, orange, -.034, .036, .031, .001);
+  const cl = glowSprite(0x6BFF9A, .008, cs); cl.position.set(-.02, .036, .032); cl.material.opacity = .55;
+  PARENT = OBS;
+  const cable = new THREE.CatmullRomCurve3([v3(.125, th(.125, .06) + .012, .062), v3(.07, th(.07, .03) + .003, .03), v3(.02, .018, .012), v3(.006, .1, .004), v3(.007, .23, .004)]);
+  add(new THREE.Mesh(new THREE.TubeGeometry(cable, 40, .0024, 8), rubber));
   PARENT = scene;
 }

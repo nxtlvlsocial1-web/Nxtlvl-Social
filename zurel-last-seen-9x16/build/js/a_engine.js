@@ -90,9 +90,10 @@ const grade = new ShaderPass({
       float band = smoothstep(.0, .02, abs(fract(uv.y * 1.3 + uTime * 2.7) - .5) - .44);
       uv.x += uRew * ((h(vec2(floor(uv.y * 240.), floor(uTime * 30.))) - .5) * .012 + band * .02);
       vec3 c;
-      c.r = texture2D(tDiffuse, uv + vec2(uRew * .006, 0.)).r;
+      vec2 cq = vUv - .5; vec2 ca = cq * dot(cq, cq) * .014;               // lens: colour fringe toward the edges
+      c.r = texture2D(tDiffuse, uv + vec2(uRew * .006, 0.) + ca).r;
       c.g = texture2D(tDiffuse, uv).g;
-      c.b = texture2D(tDiffuse, uv - vec2(uRew * .006, 0.)).b;
+      c.b = texture2D(tDiffuse, uv - vec2(uRew * .006, 0.) - ca).b;
       float g = dot(c, vec3(.299, .587, .114));
       c = mix(c, vec3(g) * vec3(.9, .97, 1.08), uRew * .55);
       c += uRew * band * .06;
@@ -104,6 +105,11 @@ const grade = new ShaderPass({
         c = mix(c, vec3(.5, .55, .66) * (.78 + .38 * n), m);
       }
       // sensor-view scanlines (very faint), only in the observer's view
+      // film look: a gentle S-curve, cool shadows and warm highlights
+      c = clamp(c, 0., 1.);
+      c = mix(c, c * c * (3. - 2. * c), .16);
+      float lu = dot(c, vec3(.2126, .7152, .0722));
+      c += vec3(-.006, .002, .014) * (1. - smoothstep(0., .35, lu)) + vec3(.012, .006, -.008) * smoothstep(.45, 1., lu);
       c *= 1. - uScan * .045 * step(.5, fract(vUv.y * 960.));
       vec2 q = vUv - .5; float r = dot(q, q);
       c *= 1. - r * uVig * 2.2;
@@ -119,7 +125,7 @@ composer.addPass(grade);
 // ---------------------------------------------------------------- lights: blue-hour sky fill, a low warm afterglow from the west, a cool moon key
 const hemi = new THREE.HemisphereLight(0x7088AE, 0x0A0D12, .75);
 scene.add(hemi);
-const glowSun = new THREE.DirectionalLight(0xFFB07A, 1.5);
+const glowSun = new THREE.DirectionalLight(0xFFB894, 1.1);
 glowSun.position.set(-100, 14, -30);
 scene.add(glowSun, glowSun.target);
 const moon = new THREE.DirectionalLight(0xA9C1E8, .55);
@@ -164,3 +170,96 @@ function vnoise(x, y) {
   return lerp(lerp(hh(xi, yi), hh(xi + 1, yi), u), lerp(hh(xi, yi + 1), hh(xi + 1, yi + 1), u), v);
 }
 function fbm(x, y, o = 5) { let a = 0, s = .5, f = 1; for (let i = 0; i < o; i++) { a += s * vnoise(x * f, y * f); f *= 2.03; s *= .5; } return a; }
+
+// ---------------------------------------------------------------- reflections: a small night-sky environment (afterglow in the west,
+// town glow below, a bright cloud bank ahead) baked to a PMREM map; used only by the hero models' paint, glass and metal
+const ENV = (() => {
+  const es = new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 64, 32), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    vertexShader: "varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+    fragmentShader: `varying vec3 vD;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      void main(){
+        vec3 d = normalize(vD); float e = d.y;
+        vec3 c = mix(vec3(.2, .27, .4), vec3(.05, .09, .2), smoothstep(0., .6, e));
+        vec3 sun = normalize(vec3(-1., 0., -.25));
+        float a = max(dot(normalize(d.xz), normalize(sun.xz)), 0.);
+        c += vec3(1.4, .7, .38) * pow(a, 6.) * exp(-max(e, 0.) * 6.);
+        c += vec3(.55, .6, .75) * smoothstep(.75, .95, dot(d, normalize(vec3(-.2, .35, -1.)))) * 1.1;    // the cloud bank, moonlit
+        c += vec3(.9, .95, 1.1) * smoothstep(.985, .995, dot(d, normalize(vec3(.4, .8, .3)))) * 3.;     // the moon, high behind
+        vec3 g = vec3(.03, .035, .045) + vec3(.5, .3, .14) * pow(h(floor(d.xz * 40.)), 18.) * 3.;      // ground with town lights
+        g += vec3(.25, .14, .06) * smoothstep(-.02, -.25, e) * .4;
+        c = mix(c, g, smoothstep(.0, -.06, e));
+        gl_FragColor = vec4(c, 1.);
+      }`,
+  })));
+  const pm = new THREE.PMREMGenerator(renderer);
+  const t = pm.fromScene(es, .02).texture;
+  pm.dispose();
+  return t;
+})();
+const paint = (o = {}) => new THREE.MeshPhysicalMaterial({ roughness: .32, metalness: 0, clearcoat: .9, clearcoatRoughness: .1, envMap: ENV, envMapIntensity: 1, ...o });
+const hmetal = (c, r = .3, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: .9, envMap: ENV, envMapIntensity: 1.1, ...o });
+const hclay = (c, r = .6, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, envMap: ENV, envMapIntensity: .8, ...o });
+const hglass = (c = 0x06101C, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .03, metalness: .1, clearcoat: 1, clearcoatRoughness: .02, envMap: ENV, envMapIntensity: 1.6, ...o });
+
+// loft a closed surface through rings of points (each ring an array of Vector3, all the same length, ordered round the
+// section); u runs round each ring (seam duplicated), v along the rings; optional end caps fan to the ring centroid
+function loft(rings, o = {}) {
+  const n = rings[0].length, m = rings.length, pos = [], uv = [], idx = [];
+  for (let i = 0; i < m; i++) for (let j = 0; j <= n; j++) {
+    const p = rings[i][j % n]; pos.push(p.x, p.y, p.z); uv.push(j / n, o.v ? o.v[i] : i / (m - 1));
+  }
+  for (let i = 0; i < m - 1; i++) for (let j = 0; j < n; j++) {
+    const a = i * (n + 1) + j, b = a + 1, c = a + n + 1, d = c + 1;
+    if (o.flip) idx.push(a, b, c, b, d, c); else idx.push(a, c, b, b, c, d);
+  }
+  const cap = (ri, rev) => {
+    const base = pos.length / 3, r = rings[ri], cen = new THREE.Vector3();
+    for (const p of r) cen.add(p); cen.multiplyScalar(1 / n);
+    pos.push(cen.x, cen.y, cen.z); uv.push(.5, ri ? 1 : 0);
+    for (let j = 0; j < n; j++) { pos.push(r[j].x, r[j].y, r[j].z); uv.push(j / n, ri ? 1 : 0); }
+    for (let j = 0; j < n; j++) { const a = base + 1 + j, b = base + 1 + (j + 1) % n; if (rev ^ !!o.flip) idx.push(base, a, b); else idx.push(base, b, a); }
+  };
+  if (o.cap0) cap(0, true);
+  if (o.cap1) cap(m - 1, false);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+// a NACA-style aerofoil loop: trailing edge -> upper -> leading edge -> lower -> trailing edge, as [chord 0..1, thickness]
+function aerofoil(t = .12, camber = .02, N = 18) {
+  const pts = [], yt = (x) => 5 * t * (.2969 * Math.sqrt(x) - .126 * x - .3516 * x * x + .2843 * x ** 3 - .1036 * x ** 4);
+  const yc = (x) => x < .4 ? camber / .16 * (.8 * x - x * x) : camber / .36 * (.2 + .8 * x - x * x);
+  for (let k = N; k >= 0; k--) { const x = (1 - Math.cos(Math.PI * k / N)) / 2; pts.push([x, yc(x) + yt(x)]); }
+  for (let k = 1; k < N; k++) { const x = (1 - Math.cos(Math.PI * k / N)) / 2; pts.push([x, yc(x) - yt(x)]); }
+  return pts;
+}
+// a streamlined rod (oval section, long axis along `flow`) between two points
+function strut(a, b, r, m, flow = v3(0, 0, 1), parent) {
+  const d = b.clone().sub(a), L = d.length(); d.normalize();
+  const g = new THREE.CylinderGeometry(r, r, L, 14); g.scale(1, 1, 2.6);
+  const z = flow.clone().addScaledVector(d, -flow.dot(d)).normalize(), x = new THREE.Vector3().crossVectors(d, z);
+  const k = add(new THREE.Mesh(g, m), parent);
+  k.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, d, z));
+  k.position.copy(a).addScaledVector(b.clone().sub(a), .5);
+  return k;
+}
+// cinematic lens streak for bright point lights: a thin horizontal flare added on top of a glow sprite
+const STREAKTEX = cvs(256, 32, (g, w, h) => {
+  const r = g.createLinearGradient(0, 0, w, 0);
+  r.addColorStop(0, "rgba(255,255,255,0)"); r.addColorStop(.42, "rgba(255,255,255,.25)"); r.addColorStop(.5, "rgba(255,255,255,1)");
+  r.addColorStop(.58, "rgba(255,255,255,.25)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, w, h);
+  const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, "rgba(0,0,0,1)"); v.addColorStop(.5, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,1)");
+  g.globalCompositeOperation = "destination-out"; g.fillStyle = v; g.fillRect(0, 0, w, h);
+});
+function streak(color, size, parent) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: STREAKTEX, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }));
+  s.scale.set(size * 5, size * .22, 1);
+  add(s, parent);
+  return s;
+}

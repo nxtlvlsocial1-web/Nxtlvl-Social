@@ -11,21 +11,34 @@ const PUFF = [];
 let CY0 = 1e9, CY1 = -1e9, CX = 0;
 for (const L of LOBES) { CY0 = Math.min(CY0, L.c.y - L.r.y); CY1 = Math.max(CY1, L.c.y + L.r.y); CX += L.c.x / LOBES.length; }
 {
-  // four puff textures: a soft round falloff broken up by fbm, with a little internal shading
+  // four puff textures: cauliflower billows (several round lumps, each lit from above and shaded underneath),
+  // edges eroded by fbm, fine detail on top
   const PT = [0, 1, 2, 3].map((k) => cvs(256, 256, (g, w) => {
     const im = g.createImageData(w, w);
+    const lumps = [];
+    for (let i = 0; i < 8; i++) {
+      const an = hash(k * 31 + i * 7.1) * Math.PI * 2, rr = .42 * Math.sqrt(hash(k * 13 + i * 3.3));
+      lumps.push([Math.cos(an) * rr, Math.sin(an) * rr * .8 + .05, .26 + .2 * hash(k * 5 + i * 9.7)]);
+    }
+    lumps.push([0, .05, .5]);
     for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
-      const dx = (x - w / 2) / (w / 2), dy = (y - w / 2) / (w / 2), r = Math.hypot(dx, dy);
-      const n = fbm(x / 38 + k * 17.3, y / 38 + k * 5.1, 5), n2 = fbm(x / 13 + k * 3.7, y / 13 + 9, 3);
-      const a = clamp(1 - smr(clamp(r * (1.05 + (n - .5) * .9))), 0, 1) * clamp(.35 + n * 1.1) ;
-      const sh = .78 + .22 * n2 - .12 * dy;                          // slightly darker toward the bottom of each puff
+      const dx = (x - w / 2) / (w / 2), dy = (y - w / 2) / (w / 2);
+      let dens = 0, top = 0;
+      for (const [lx, ly, lr] of lumps) {
+        const q = Math.hypot(dx - lx, dy - ly) / lr, wgt = Math.exp(-q * q * 2.4);
+        dens += wgt; top += wgt * clamp(.5 - (dy - ly) / lr * .45);
+      }
+      top /= Math.max(dens, 1e-4);
+      const n = fbm(x / 30 + k * 17.3, y / 30 + k * 5.1, 5), n2 = fbm(x / 11 + k * 3.7, y / 11 + 9, 3);
+      const a = smr(clamp((dens * .9 + (n - .5) * .5 - .12) / .7)) * clamp(1.3 - Math.hypot(dx, dy) * 1.05);
+      const sh = .64 + .28 * top + .1 * (n2 - .5) + .06 * (n - .5);
       const i = (y * w + x) * 4;
       im.data[i] = im.data[i + 1] = im.data[i + 2] = 255 * clamp(sh);
-      im.data[i + 3] = 255 * a;
+      im.data[i + 3] = 255 * clamp(a);
     }
     g.putImageData(im, 0, 0);
   }));
-  const shadow = new THREE.Color(.13, .16, .23), lit = new THREE.Color(.6, .64, .76), warm = new THREE.Color(1, .6, .42), tmp = new THREE.Color();
+  const shadow = new THREE.Color(.1, .12, .19), lit = new THREE.Color(.6, .65, .78), warm = new THREE.Color(1, .6, .42), tmp = new THREE.Color();
   let n = 0;
   for (const L of LOBES) {
     const cnt = Math.round(10 + L.r.x * L.r.y * L.r.z * .45);
@@ -41,9 +54,14 @@ for (const L of LOBES) { CY0 = Math.min(CY0, L.c.y - L.r.y); CY1 = Math.max(CY1,
       const light = .2 + .8 * smr(clamp((p.y - CY0) / (CY1 - CY0)));
       const west = clamp(.5 - (p.x - CX) / 14);
       tmp.copy(shadow).lerp(lit, light);
-      tmp.r += warm.r * west * light * .36 + warm.r * (1 - light) * west * .1;
-      tmp.g += warm.g * west * light * .36 + warm.g * (1 - light) * west * .1;
-      tmp.b += warm.b * west * light * .36 + warm.b * (1 - light) * west * .1;
+      tmp.r += warm.r * west * light * .3 + warm.r * (1 - light) * west * .08;
+      tmp.g += warm.g * west * light * .3 + warm.g * (1 - light) * west * .08;
+      tmp.b += warm.b * west * light * .3 + warm.b * (1 - light) * west * .08;
+      // moonlit silver lining on the outer puffs, and the towns' sodium glow on the undersides
+      const qe = clamp(Math.hypot((p.x - L.c.x) / L.r.x, (p.y - L.c.y) / L.r.y, (p.z - L.c.z) / L.r.z) / .8);
+      tmp.r += .16 * qe * qe * light; tmp.g += .18 * qe * qe * light; tmp.b += .24 * qe * qe * light;
+      const und = (1 - light) ** 2;
+      tmp.r += .1 * und; tmp.g += .055 * und; tmp.b += .02 * und;
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: PT[n % 4], color: tmp.clone(), transparent: true, depthWrite: false, fog: true }));
       s.position.copy(p); s.scale.set(size, size, 1);
       s.material.rotation = hash(n * 4.2) * Math.PI * 2;
