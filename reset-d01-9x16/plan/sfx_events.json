@@ -10,11 +10,6 @@
 "gain": -12
 },
 {
-"kind": "es_notif",
-"t": 0.81,
-"gain": -10
-},
-{
 "kind": "es_glasspop",
 "t": 1.3,
 "gain": -14
@@ -38,11 +33,6 @@
 "kind": "click",
 "t": 1.86,
 "gain": -6
-},
-{
-"kind": "es_toggle",
-"t": 1.92,
-"gain": -10
 },
 {
 "kind": "click",
