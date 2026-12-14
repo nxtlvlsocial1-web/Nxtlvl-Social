@@ -43,6 +43,9 @@ def legal_line():
     return '<p class="company">' + ' · '.join(e(b) for b in bits) + '</p>'
 
 LINKEDIN = ''  # company LinkedIn page URL; the link appears on the site once this is set
+CF_ANALYTICS_TOKEN = ''  # Cloudflare Web Analytics site token (cookieless visitor counts); the beacon and the privacy wording switch on once set
+ANALYTICS_TAG = (f'\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>' if CF_ANALYTICS_TOKEN else '')
+ANALYTICS_LI = ('<li><strong>Visit counts.</strong> We use Cloudflare Web Analytics to count visits: which pages are viewed, the referring site, country, and browser and device type. It sets no cookies, does not use your IP address to identify you and does not follow you across other sites.</li>' if CF_ANALYTICS_TOKEN else '')
 INSTAGRAM = [('Instagram · @ai.nxtlvl', 'https://www.instagram.com/ai.nxtlvl/')] + ([('LinkedIn · LinkedIn', LINKEDIN)] if LINKEDIN else [])
 STAR = json.load(open(os.path.join(HERE, 'star.json')))
 e = html.escape
@@ -243,7 +246,7 @@ def page(path, title, desc, body, active='', crumbs=None, extra_schema=(), noind
 {body}
 </main>
 {footer()}
-<script src="/site.js?v={UPDATED}" defer></script>
+<script src="/site.js?v={UPDATED}" defer></script>{ANALYTICS_TAG}
 </body>
 </html>
 '''
@@ -834,7 +837,7 @@ PRIVACY = [
     ('What this policy covers', [f'This policy explains what {WE} ("we") collects when you use {SITE} or contact us, why, and the choices you have. It is written to meet India\'s Digital Personal Data Protection Act, 2023, and we apply it to everyone who uses the site, wherever they are.']),
     ('What we collect', ['<ul><li><strong>What you send us.</strong> When you book a call or write to us, we receive the details you enter: your name, business name, work email, what you need and your message. If you email us or message us on Instagram or WhatsApp, we receive what you send and your contact details.</li>'
                          '<li><strong>Technical logs.</strong> Our hosting provider, Cloudflare, records standard server logs (IP address, browser type, pages requested, time) to serve the site and protect it from abuse. We do not use these to identify you.</li>'
-                         '<li><strong>Nothing else.</strong> The site sets no cookies and runs no analytics, advertising pixels or tracking scripts. Fonts and images are served from our own domain.</li></ul>']),
+                         + ANALYTICS_LI + '<li><strong>Nothing else.</strong> The site sets no cookies and runs no ' + ('advertising pixels or tracking scripts.' if CF_ANALYTICS_TOKEN else 'analytics, advertising pixels or tracking scripts.') + ' Fonts and images are served from our own domain.</li></ul>']),
     ('How we use it', ['<ul><li>To reply to your enquiry, set up the call you asked for and send you the scope and quote you requested.</li><li>To deliver and support services you buy from us, and to invoice you.</li><li>To keep the site secure and working.</li></ul>',
                        'We do not sell personal data, and we do not add you to marketing lists unless you ask to receive updates. If you do, every email will include a way to stop.']),
     ('Who else sees it', ['Form submissions are delivered to our inbox by Resend, an email delivery service, and stored in our business email (Google Workspace). The site is served by Cloudflare. When you contact us on Instagram or WhatsApp, Meta processes those messages under its own terms. If you become a client, we may use tools such as Google Sheets or a CRM to track your project; we will tell you which. These providers process data on our instructions and may store it outside India under their own safeguards.']),
@@ -883,7 +886,7 @@ def refund_policy():
 
 def privacy():
     return legal_page('/privacy', 'Privacy Policy | Nxtlvl Social', 'How Nxtlvl Social collects and uses personal data when you use the site or contact us, and the rights you have under India\'s DPDP Act.',
-                      'Privacy policy', 'What we collect, why, and the choices you have. Short version: only what you send us, no cookies, no tracking.', PRIVACY, updated='8 December 2026')
+                      'Privacy policy', 'What we collect, why, and the choices you have. Short version: only what you send us' + (' and anonymous visit counts, no cookies.' if CF_ANALYTICS_TOKEN else ', no cookies, no tracking.'), PRIVACY, updated=('14 December 2026' if CF_ANALYTICS_TOKEN else '8 December 2026'))
 
 def terms():
     return legal_page('/terms', 'Terms of Service | Nxtlvl Social', 'The terms for using the Nxtlvl Social website and services: subscriptions, payment, approvals, ownership, results and liability.',
