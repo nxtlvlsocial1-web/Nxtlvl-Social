@@ -77,10 +77,34 @@
    "slot": "b_bhay_b"
   }
  ],
- "pexels:18333010": [
+ "pexels:18388881": [
   {
    "project": "kokila-wounds-9x16",
    "slot": "f_brain"
+  }
+ ],
+ "pexels:29184317": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_trained"
+  }
+ ],
+ "pexels:35003022": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_retrain"
+  }
+ ],
+ "pexels:35219401": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_blood"
+  }
+ ],
+ "pexels:35332817": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_years"
   }
  ],
  "pexels:3801360": [
@@ -165,12 +189,6 @@
   {
    "project": "kokila-peace-9x16",
    "slot": "earlier version"
-  }
- ],
- "pexels:5835697": [
-  {
-   "project": "kokila-wounds-9x16",
-   "slot": "f_calm"
   }
  ],
  "pexels:5838469": [
@@ -353,12 +371,6 @@
    "slot": "earlier version"
   }
  ],
- "pexels:7714899": [
-  {
-   "project": "kokila-wounds-9x16",
-   "slot": "f_retrain"
-  }
- ],
  "pexels:8045183": [
   {
    "project": "kokila-sixthings-9x16",
@@ -423,12 +435,6 @@
    "slot": "earlier version"
   }
  ],
- "pexels:8477559": [
-  {
-   "project": "kokila-wounds-9x16",
-   "slot": "f_years"
-  }
- ],
  "pexels:8496801": [
   {
    "project": "kokila-sixthings-9x16",
@@ -439,12 +445,6 @@
   {
    "project": "kokila-peace-9x16",
    "slot": "earlier version"
-  }
- ],
- "pexels:8555702": [
-  {
-   "project": "kokila-wounds-9x16",
-   "slot": "f_cortisol"
   }
  ],
  "pexels:8632780": [
