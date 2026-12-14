@@ -155,9 +155,34 @@
 "gain": -10
 },
 {
+"kind": "click",
+"t": 5.64,
+"gain": -10
+},
+{
+"kind": "click",
+"t": 5.72,
+"gain": -10
+},
+{
+"kind": "click",
+"t": 5.8,
+"gain": -10
+},
+{
 "kind": "es_swish",
 "t": 5.88,
 "gain": -16
+},
+{
+"kind": "click",
+"t": 5.88,
+"gain": -10
+},
+{
+"kind": "click",
+"t": 5.96,
+"gain": -10
 },
 {
 "kind": "click",
@@ -241,12 +266,12 @@
 },
 {
 "kind": "rev_whoosh",
-"t": 21.13,
+"t": 20.93,
 "gain": -8
 },
 {
 "kind": "es_success",
-"t": 21.48,
+"t": 21.28,
 "gain": -10
 },
 {
