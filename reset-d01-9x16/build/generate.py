@@ -22,11 +22,11 @@ BG, INK, GREY, PINK, LIME = "#FDF4F4", "#101111", "#6A6560", "#FD0B68", "#CCFB79
 LINE = "#E9DEDE"
 
 # "|" marks where the on-screen headline changes to its next phrase (no one-word orphans)
-SCRIPT_RAW = ("Instagram changed | five rules this year, | and most creators | missed number five! | "
-              "One: five hashtags max. | Two: viewers can now | choose their topics, | so stick to one niche. | "
-              "Three: accounts that mostly | re-upload other people's videos | get buried. | "
-              "Four: Edits runs on desktop, | Mac only. | Five: realistic AI visuals | with no AI label | stop getting recommended. | "
-              "Comment RESET for my 2027 checklist. Day two, tomorrow.").split()
+SCRIPT_RAW = ("Instagram quietly changed five rules | this year, and number five | is killing your reach. | "
+              "One: use three to five hashtags, | not 30. | Two: viewers now | choose their topics, | so stick to one niche. | "
+              "Three: pages that mostly | re-upload other people's videos | get buried. | "
+              "Four: Edits now runs on Mac. | And five: realistic AI visuals | with no AI label | stop getting recommended. | "
+              "Comment RESET and I'll send you the checklist.").split()
 SCRIPT, BREAK = [], set()
 for tok in SCRIPT_RAW:
     if tok == "|":
@@ -34,8 +34,8 @@ for tok in SCRIPT_RAW:
     else:
         SCRIPT.append(tok)
 assert len(SCRIPT) == len(WORDS), (len(SCRIPT), len(WORDS))
-DUR = round(WORDS[-1]["e"] + 0.9, 2)
-KEY = {"missed", "max", "niche", "buried", "mac", "only", "label", "recommended"}   # lime highlighter once spoken
+DUR = round(WORDS[-1]["e"] + 1.5, 2)
+KEY = {"killing", "30", "niche", "buried", "mac", "label", "recommended"}   # lime highlighter once spoken
 
 
 def W(word, nth=0):
@@ -44,11 +44,12 @@ def W(word, nth=0):
     return hits[nth]
 
 
-S2, S3, S4 = W("one") - 0.08, W("two") - 0.08, W("three") - 0.08
+S2, S3, S4 = W("one") - 0.08, W("two") - 0.08, W("three", 1) - 0.08
 S5, S6, S7 = W("four") - 0.08, W("five", 3) - 0.08, W("comment") - 0.08
 RULES = [S2, S3, S4, S5, S6]
 
 TL, SFX, EARLY = [], [], {}
+OVER = []      # overlays drawn above the headline (rule cards)
 
 
 def js(d):
@@ -260,19 +261,21 @@ def jump(sel, t, h=34):
 
 
 # ================================================================== S1 hook: the 5, then five rule tiles
-tiles = "".join(f'<div class="tile" id="tl{i}"><b>{i + 1}</b></div>' for i in range(5))
+tiles = "".join(f'<div class="tile" id="tl{i}"><b>{i + 1}</b></div>' for i in range(4)) + \
+    '<div class="tile" id="tl4"><b style="filter:blur(10px);opacity:.55">5</b><i class="lock" id="lk1"><u></u></i></div>'
 scene("s1", '<div id="rays1"></div><div id="big5"><b>5</b></div>' f'<div id="tiles">{tiles}</div>'
-      '<div class="pill lime" id="mm1">MOST MISSED</div>'
+      '<div class="pill lime" id="mm1">KILLING REACH</div>'
+      '<div class="card" id="yr1"><small>THIS YEAR</small><b>2026</b></div>'
       '<div class="card" id="toast1"><i class="bell"></i><div><b>Instagram</b><small>RULES UPDATED</small></div></div>'
-      '<div id="avs1">' + "".join(f'<div class="av" id="av{i}"><i></i><i></i><b id="aq{i}">?</b></div>' for i in range(6)) + '</div>', 0, S2, first=True)
-to("#big5 b", {"scale": 1.5, "opacity": 0}, {"scale": 1, "opacity": 1}, 0, 0.3, "expo.out")
+      '<div id="rch1"><small>YOUR REACH</small><div class="bar"><i id="rb1"></i></div></div>', 0, S2, first=True)
+to("#big5 b", {"scale": 1.35}, {"scale": 1}, 0, 0.3, "expo.out")
 shake(0.04, 5); sparkle(0.08, 540, 640, n=9, r=300)
 sfx("es_boom", 0, -4); sfx("es_glasspop", 0.06, -12)
 t_rules = W("rules")
 for i in range(5):
     to(f"#tl{i}", {"opacity": 0, "rotationY": 90, "y": 30}, {"opacity": 1, "rotationY": 0, "y": 0}, t_rules - 0.1 + 0.07 * i, 0.3, "back.out(1.8)")
     sfx("click", t_rules - 0.05 + 0.07 * i, -6)
-t_miss = W("missed")
+t_miss = W("number")
 for i in range(4):
     to(f"#tl{i}", {"opacity": 1}, {"opacity": 0.35}, t_miss, 0.25, "power2.out", pre=False)
 t5 = W("five", 1)
@@ -296,8 +299,8 @@ pills = "".join(f'<b class="hp" id="pl{i}" style="left:{x}px;top:{y}px">{tags[i]
 rings = "".join(f'<i class="ring" id="rg{i}" style="left:{x + 60}px;top:{y + 4}px"></i>' for i, (x, y) in enumerate(pos))
 scene("s2", '<div class="card" id="cap2"><small>CAPTION</small><i class="ln" style="width:420px"></i><i class="ln" style="width:300px;top:96px"></i><i id="crt2"></i></div>'
       + pills + rings +
-      '<div id="cnt2"><b id="c2v">20</b><small>HASHTAGS</small></div>'
-      '<div class="pill pink" id="tm2">TOO MANY</div><div class="pill lime" id="ok2">MAX 5</div>' + "".join(f'<i class="ck" id="ck2_{n}" style="top:{766 + n * 78}px"></i>' for n in range(5)), S2, S3)
+      '<div id="cnt2"><b id="c2v">30</b><small>HASHTAGS</small></div>'
+      '<div class="pill pink" id="tm2">TOO MANY</div><div class="pill lime" id="ok2">3 TO 5</div>' + "".join(f'<i class="ck" id="ck2_{n}" style="top:{766 + n * 78}px"></i>' for n in range(5)), S2, S3)
 to("#cap2", {"opacity": 0, "y": 50}, {"opacity": 1, "y": 0}, S2 + 0.02, 0.32, "power3.out")
 for i in range(20):
     to(f"#pl{i}", {"opacity": 0, "scale": 0.3, "y": 30}, {"opacity": 1, "scale": 1, "y": 0}, S2 + 0.08 + 0.018 * i, 0.22, "back.out(2.2)")
@@ -310,7 +313,7 @@ for n, i in enumerate(gone):
     t = t_pop0 + (t_pop1 - t_pop0) * n / (len(gone) - 1)
     to(f"#pl{i}", {"opacity": 1, "scale": 1}, {"opacity": 0, "scale": 0.2}, t, 0.12, "power2.in", pre=False)
     to(f"#rg{i}", {"opacity": 0.9, "scale": 0.3}, {"opacity": 0, "scale": 1.6}, t + 0.04, 0.3, "power2.out", pre=False)
-    st("#c2v", {"textContent": str(19 - n)}, t)
+    st("#c2v", {"textContent": str(round(30 - 25 * (n + 1) / len(gone)))}, t)
     if n % 2 == 0:
         sfx("click", t, -3)
 to("#tm2", {"opacity": 1, "scale": 1}, {"opacity": 0, "scale": 0.6}, t_pop1 - 0.05, 0.15, "power2.in", pre=False)
@@ -387,7 +390,7 @@ draw("#ar4", tru - 0.1, 0.4)
 pop("#cp4l", tru + 0.05, 0.28)
 to("#cpy4", {"opacity": 0, "x": -445, "y": -10, "rotation": -8}, {"opacity": 1, "x": 0, "y": 0, "rotation": 4}, tru, 0.5, "power3.out")
 sfx("es_swish", tru - 0.05, -8)
-enter("#yp4", W("accounts") - 0.05, 16, 0.25)
+enter("#yp4", W("pages") - 0.05, 16, 0.25)
 to("#ru4", {"opacity": 0, "scale": 1.8, "rotation": -18}, {"opacity": 1, "scale": 1, "rotation": -9}, W("videos") - 0.05, 0.18, "power4.in")
 sfx("es_rstamp", W("videos") + 0.1, -3)
 tb = W("buried") - 0.12
@@ -407,10 +410,10 @@ tracks = "".join(f'<i class="trk" id="tk{i}" style="top:{150 + i * 44}px;left:{4
 scene("s5", '<div id="ph5"><i></i><img class="elg" id="elg5" src="assets/img/edits_logo.jpg"><b id="eln5">Edits</b></div>'
       '<div id="lap"><div id="lid"><div id="scr5"><div id="pv5"><span class="play"></span></div>' + tracks +
       '<i id="phd5"></i><i id="cur5"></i><img class="elg" id="elg5b" src="assets/img/edits_logo.jpg">'
-      '<small id="els5"><img class="elg" src="assets/img/edits_logo.jpg">EDITS · DESKTOP</small></div></div><i id="base"></i></div>'
+      '<small id="els5"><img class="elg" src="assets/img/edits_logo.jpg">EDITS · MAC</small></div></div><i id="base"></i></div>'
       '<div class="pill pink" id="mac5">MAC ONLY</div>' + char_svg("c5", "#E8B48C", "#5A3A2A", "#B9E3FF", "short", w=180, x=60, y=1150, z=5), S5, S6)
 to("#ph5", {"opacity": 0, "y": 80}, {"opacity": 1, "y": 0}, S5 + 0.02, 0.3, "back.out(1.6)")
-tdk = W("desktop") - 0.15
+tdk = W("runs") - 0.15
 to("#lap", {"opacity": 0, "y": 60}, {"opacity": 1, "y": 0}, tdk - 0.25, 0.3, "power3.out")
 to("#lid", {"rotationX": -88}, {"rotationX": 0}, tdk - 0.15, 0.55, "power3.out")
 to("#ph5", {"x": 0, "y": 0, "scale": 1, "opacity": 1}, {"x": 0, "y": -10, "scale": 0.35, "opacity": 0}, tdk + 0.1, 0.4, "power3.in", pre=False)
@@ -478,7 +481,7 @@ to("#bub7", {"opacity": 0, "y": 80, "scale": 0.4}, {"opacity": 1, "y": 0, "scale
 to("#dm7", {"opacity": 0, "y": 120, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, W("checklist") - 0.35, 0.4, "back.out(1.6)")
 sfx("es_notif", W("checklist") - 0.3, -8)
 pop("#pdf7", W("checklist") + 0.1, 0.3)
-enter("#nx7", W("tomorrow") - 0.05, 16, 0.3)
+enter("#nx7", (W("checklist") + 0.6) - 0.05, 16, 0.3)
 
 
 # ================================================================== VISUAL REFERENCES: show what each line names
@@ -486,12 +489,10 @@ enter("#nx7", W("tomorrow") - 0.05, 16, 0.3)
 to("#toast1", {"opacity": 0, "y": -90}, {"opacity": 1, "y": 0}, W("changed") - 0.1, 0.35, "back.out(1.8)")
 sfx("es_notif", W("changed") - 0.05, -10)
 to("#toast1 .bell", {"rotation": -16}, {"rotation": 16}, W("changed") + 0.2, 0.1, "sine.inOut", pre=False, rep=5)
-to("#toast1", {"opacity": 1, "y": 0}, {"opacity": 0, "y": -90}, W("creators") - 0.3, 0.3, "power2.in", pre=False)
-for i in range(6):
-    pop(f"#av{i}", W("creators") - 0.05 + 0.06 * i, 0.28, 0.3)
-    pop(f"#aq{i}", W("missed") + 0.04 * i, 0.22, 0.2)
-sfx("es_glasspop", W("creators"), -14)
-to("#avs1", {"opacity": 1}, {"opacity": 0}, W("number") - 0.15, 0.2, "power2.out", pre=False)
+to("#toast1", {"opacity": 1, "y": 0}, {"opacity": 0, "y": -90}, W("killing") - 0.3, 0.3, "power2.in", pre=False)
+enter("#rch1", W("is") - 0.1, 20, 0.25)
+to("#rb1", {"scaleX": 1, "backgroundColor": LIME}, {"scaleX": 0.07, "backgroundColor": PINK}, W("killing"), 0.55, "power3.out")
+sfx("es_boom", W("killing"), -8); shake(W("killing") + 0.05, 5)
 # rule 2: "viewers" -> the viewer icon jumps
 punch("#who3", W("viewers"), 1.5)
 # rule 3: "other people's" -> the original pulses
@@ -503,8 +504,8 @@ for k in range(2):
     to(f"#cl{k}", {"opacity": 0, "x": -30}, {"opacity": 1, "x": 0}, W("checklist") + 0.3 + 0.18 * k, 0.25, "power3.out")
     pop(f"#cl{k} i", W("checklist") + 0.4 + 0.18 * k, 0.22, 0.2)
     sfx("click", W("checklist") + 0.4 + 0.18 * k, -8)
-to("#cal7", {"opacity": 0, "rotationX": -90, "y": 40}, {"opacity": 1, "rotationX": 0, "y": 0}, W("day") - 0.1, 0.4, "back.out(1.6)")
-sfx("es_toggle", W("day") - 0.05, -10)
+to("#cal7", {"opacity": 0, "rotationX": -90, "y": 40}, {"opacity": 1, "rotationX": 0, "y": 0}, (W("checklist") + 0.45) - 0.1, 0.4, "back.out(1.6)")
+sfx("es_toggle", (W("checklist") + 0.45) - 0.05, -10)
 
 # ================================================================== MOTION LAYER: something always moving
 def bob(sel, t0, t1, amp=8, per=1.2, prop="y"):
@@ -555,9 +556,8 @@ for sid, a, b in SCN:
     to(f"#{sid}", {"scale": 1}, {"scale": 1.045}, t0, max(0.5, b - t0), "sine.inOut", pre=(a == 0))
 # wipe transitions: a lime panel and a pink stripe sweep across on every cut
 H.append('<i class="wp" id="wpA"></i><i class="wp pk" id="wpB"></i>')
-for k, (sid, a, b) in enumerate(SCN[1:]):
-    to("#wpA", {"x": 0}, {"x": 3000}, a - 0.22, 0.44, "power2.inOut", pre=(k == 0))
-    to("#wpB", {"x": 0}, {"x": 3000}, a - 0.16, 0.44, "power2.inOut", pre=(k == 0))
+to("#wpA", {"x": 0}, {"x": 3000}, S7 - 0.22, 0.44, "power2.inOut")
+to("#wpB", {"x": 0}, {"x": 3000}, S7 - 0.16, 0.44, "power2.inOut")
 
 # S1 extras: rotating sunburst, shock rings, bobbing tiles, more sparkle
 to("#rays1", {"opacity": 0, "scale": 0.5, "rotation": 0}, {"opacity": 0.55, "scale": 1, "rotation": 25}, 0.02, 0.5, "power3.out")
@@ -568,6 +568,7 @@ for i in range(5):
     bob(f"#tl{i}", t_rules + 0.35, S2 - 0.2, 7, 0.9 + 0.1 * i)
 sparkle(t_miss, 360, 1000, n=6, r=120)
 bob("#mm1", t5 + 0.4, S2 - 0.2, 6, 0.6)
+chev("cv1a", 720, 1436, 45, W("killing") + 0.3, S2, "y", 14)
 
 # S2 extras: a blinking caret, wiggling hashtags, a shaking warning, ticks on the survivors
 for k in range(int((S3 - S2 - 0.4) / 0.25)):
@@ -647,9 +648,9 @@ arm("c4a", "L", 0, 155, tb + 0.45, 0.25); arm("c4a", "R", 0, -155, tb + 0.45, 0.
 jump("#c4a", tb + 0.5, 34); jump("#c4a", tb + 0.85, 24)
 sparkle(tb + 0.55, 110, 1010, n=6, r=110)
 # the copycat sneaks in, shows off the copy, then sinks with it
-to("#c4b", {"opacity": 0, "x": -70}, {"opacity": 1, "x": 0}, W("accounts") - 0.05, 0.35, "power2.out")
-life("c4b", W("accounts") + 0.3, S5, 13)
-to("#c4b", {"rotation": -4}, {"rotation": 4}, W("accounts") + 0.3, 0.2, "sine.inOut", pre=False, rep=int((tru - W("accounts")) / 0.2))
+to("#c4b", {"opacity": 0, "x": -70}, {"opacity": 1, "x": 0}, W("pages") - 0.05, 0.35, "power2.out")
+life("c4b", W("pages") + 0.3, S5, 13)
+to("#c4b", {"rotation": -4}, {"rotation": 4}, W("pages") + 0.3, 0.2, "sine.inOut", pre=False, rep=int((tru - W("pages")) / 0.2))
 arm("c4b", "R", 0, -80, tru + 0.4, 0.25)
 arm("c4b", "L", 0, 40, W("videos"), 0.2)
 face("c4b", "shock", tb - 0.05)
@@ -668,8 +669,54 @@ life("c5", S5 + 0.4, S6, 17)
 face("c5", "laugh", tdk + 0.35)
 arm("c5", "L", 0, 155, tdk + 0.35, 0.25); arm("c5", "R", 0, -155, tdk + 0.35, 0.25)
 jump("#c5", tdk + 0.4, 34)
-arm("c5", "L", 155, 0, W("mac") - 0.2, 0.25, "power2.inOut"); arm("c5", "R", -155, -78, W("mac") - 0.2, 0.25)
-face("c5", "smile", W("mac") - 0.2)
+
+
+# ================================================================== v8 retention pass
+# intro beats every ~1-1.5 s: punch on "changed", the 5 jumps on "five", a calendar on "this year", tiles thud
+to("#cam", {"scale": 1.07}, {"scale": 1}, W("changed"), 0.35, "power3.out", pre=False)
+punch("#big5 b", W("five") - 0.02, 1.14); sfx("es_glasspop", W("five"), -14)
+to("#yr1", {"opacity": 0, "rotationX": -90, "y": 30}, {"opacity": 1, "rotationX": 0, "y": 0}, W("this") - 0.12, 0.35, "back.out(1.8)")
+sfx("es_toggle", W("this") - 0.08, -10)
+to("#yr1", {"opacity": 1, "x": 0}, {"opacity": 0, "x": 160}, W("killing") - 0.3, 0.25, "power2.in", pre=False)
+shake(t_rules + 0.38, 3); sfx("es_boom", t_rules + 0.36, -16)
+# the locked 5: it shakes on "number five" and stays locked; a badge keeps it in view through rules 1-4
+to("#lk1", {"rotation": -14}, {"rotation": 14}, t5 + 0.05, 0.07, "sine.inOut", pre=False, rep=5)
+st("#lk1", {"color": "#fff"}, t5 - 0.04)
+H.append('<div id="lkp"><i class="lock sm"><u></u></i><b>RULE 5 LOCKED</b></div>')
+to("#lkp", {"opacity": 0, "scale": 0.5}, {"opacity": 1, "scale": 1}, S2 + 0.3, 0.3, "back.out(2)")
+for t in RULES[1:4]:
+    punch("#lkp", t + 0.35, 1.15)
+    to("#lkp .lock", {"rotation": -14}, {"rotation": 14}, t + 0.35, 0.07, "sine.inOut", pre=False, rep=3)
+to("#lkp", {"opacity": 1, "scale": 1}, {"opacity": 0, "scale": 1.6}, S6 - 0.3, 0.2, "power2.in", pre=False)
+
+# a hard rule card on every new rule: the screen flashes to a giant number for ~0.4 s
+OVER.append('<div id="rcd"><small>RULE</small><b id="rcn">1</b><i class="lock big" id="rcl"><u></u></i></div>')
+for k, a in enumerate(RULES):
+    ta = a - 0.14
+    last = k == 4
+    st("#rcn", {"textContent": str(k + 1)}, ta)
+    st("#rcd", {"backgroundColor": INK if last else PINK}, ta)
+    st("#rcn", {"color": PINK if last else "#fff"}, ta)
+    to("#rcd", {"y": 1920}, {"y": 0}, ta, 0.13, "power3.out", pre=(k == 0))
+    to("#rcn", {"scale": 1.6}, {"scale": 1}, ta + 0.08, 0.2, "back.out(2)", pre=(k == 0))
+    sfx("es_rstamp", ta + 0.1, -11)
+    out = a + (0.5 if last else 0.28)
+    to("#rcd", {"y": 0}, {"y": -1920}, out, 0.16, "power3.in", pre=False)
+# rule 5 unlocks on its card
+st("#rcl", {"opacity": 1}, S6 - 0.14)
+to("#rcl u", {"rotation": 0, "y": 0}, {"rotation": -35, "y": -12}, S6 + 0.08, 0.18, "back.out(2)", pre=False)
+sfx("es_success", S6 + 0.08, -10); sparkle(S6 + 0.12, 540, 640, n=10, r=300)
+st("#rcl", {"opacity": 0}, S6 + 0.7)
+
+# loop: the last beat turns back into the opening frame, so the replay starts seamlessly
+H.append('<div id="loop"><div class="b5"><b>5</b></div></div>')
+H.append('<div class="hl hk" id="hlloop">' + " ".join(f'<span>{w}</span>' for w in ("INSTAGRAM", "QUIETLY", "CHANGED", "5", "RULES")) + '</div>')
+tlp = DUR - 0.42
+to("#wpA", {"x": 0}, {"x": 3000}, tlp - 0.2, 0.44, "power2.inOut", pre=False)
+to("#wpB", {"x": 0}, {"x": 3000}, tlp - 0.14, 0.44, "power2.inOut", pre=False)
+hide("#s7", tlp); hide("#cv7a", tlp); hide("#cv7b", tlp); show("#loop", tlp); show("#hlloop", tlp)
+to("#loop .b5 b", {"scale": 0.8}, {"scale": 1.3}, tlp, 0.42, "power2.out", pre=False)
+sfx("es_swish", tlp - 0.2, -14)
 
 # S6 extras: a light shimmer, chevrons down on NOT RECOMMENDED, then up + hearts on the AI label
 to("#shm6", {"x": -700}, {"x": 900}, S6 + 0.6, 0.8, "power2.inOut")
@@ -685,8 +732,8 @@ chev("cv7b", 920, 686, 135, t_rs + 0.6, DUR + 0.5, "x", -16)
 to("#glw7", {"opacity": 0.7, "scale": 1}, {"opacity": 0, "scale": 1.12}, t_rs + 0.6, 0.7, "power2.out", pre=False, rep=int((DUR - t_rs - 0.8) / 0.7))
 pop("#bdg7", W("checklist") - 0.2, 0.3, 0.2)
 bob("#bub7", t_rs + 1.0, DUR, 8, 0.7)
-hearts(W("day") - 0.1, 110, 1250, n=4, spread=30, rise=420)
-hearts(W("day") - 0.05, 960, 1250, n=4, spread=30, rise=420)
+hearts((W("checklist") + 0.45) - 0.1, 110, 1250, n=4, spread=30, rise=420, end=DUR - 0.45)
+hearts((W("checklist") + 0.45) - 0.05, 960, 1250, n=4, spread=30, rise=420, end=DUR - 0.45)
 sparkle(W("checklist"), 760, 1050, n=7, r=150)
 
 # ================================================================== the rule tracker (1-5), top right
@@ -711,7 +758,7 @@ def disp(tok):
     w = tok.strip(",.!?:")
     if tok.endswith(":") and w.lower() in NUM:
         return NUM[w.lower()], "num"
-    return ("5" if w.lower() == "five" else w).upper(), ("key" if w.lower() in KEY else "")
+    return {"five": "5", "three": "3"}.get(w.lower(), w).upper(), ("key" if w.lower() in KEY else "")
 
 
 caps, CAPT = [], []
@@ -727,14 +774,17 @@ for n, ch in enumerate(chunks):
     cid = f"hl{n}"
     hook = cw[ch[0]][1] < S2 - 0.05
     words = [disp(cw[i][0]) for i in ch]
-    caps.append(f'<div class="hl{" hk" if hook else ""}" id="{cid}">' +
+    caps.append(f'<div class="hl{" hk" if hook else ""}" id="{cid}"{' style="opacity:1"' if n == 0 else ''}>' +
                 " ".join(f'<span id="{cid}w{a}" class="{k}">{t}</span>' for a, (t, k) in enumerate(words)) + "</div>")
     t0 = cw[ch[0]][1] - 0.04
     t1 = cw[ch[-1] + 1][1] - 0.04 if ch[-1] + 1 < len(cw) else min(S7 - 0.06, cw[ch[-1]][2] + 0.3)
     CAPT.append([cid, t0, t1])
     for a, i in enumerate(ch):
         we = cw[i + 1][1] if i + 1 < len(cw) else cw[i][2] + 0.25
-        to(f"#{cid}w{a}", {"opacity": 0, "y": 26, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, cw[i][1] - 0.03, 0.16, "back.out(2)")
+        if n == 0:     # frame one: the whole phrase is already there, the spoken word lights up
+            punch(f"#{cid}w{a}", cw[i][1] - 0.02, 1.06)
+        else:
+            to(f"#{cid}w{a}", {"opacity": 0, "y": 26, "scale": 0.9}, {"opacity": 1, "y": 0, "scale": 1}, cw[i][1] - 0.03, 0.16, "back.out(2)")
         if words[a][1] != "num":
             st(f"#{cid}w{a}", {"color": PINK}, cw[i][1]); st(f"#{cid}w{a}", {"color": INK}, we)
         if words[a][1] == "key":
@@ -779,7 +829,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .seg u {{ position: absolute; inset: 0; background: {PINK}; transform-origin: 0 50%; transform: scaleX(0); }}
 .hl {{ position: absolute; left: 64px; right: 140px; top: 360px; padding-left: 76px; text-align: center; font: 132px Bebas; line-height: .98;
   color: {INK}; opacity: 0; z-index: 15; }}
-.hl.hk {{ top: 970px; font-size: 140px; }}
+.hl.hk {{ top: 970px; font-size: 120px; }}
 .hl span {{ display: inline-block; padding: 0 6px; background: linear-gradient({LIME}, {LIME}) no-repeat 0 82% / 0% 38%; }}
 .hl span.num {{ color: {PINK}; }}
 .card {{ position: absolute; background: #fff; border-radius: 34px; box-shadow: 0 24px 60px rgba(120,60,80,.12), 0 2px 0 rgba(16,17,17,.04); border: 2px solid {LINE}; opacity: 0; }}
@@ -823,6 +873,23 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .rc u {{ position: absolute; left: 0; right: 0; top: 0; height: 60px; z-index: 3; }}
 .rc em {{ z-index: 4; }}
 .chr {{ position: absolute; display: block; }}
+.tile {{ position: relative; }}
+.lock {{ position: absolute; left: 50%; top: 50%; width: 38px; height: 30px; margin: -4px 0 0 -19px; border-radius: 7px; background: currentColor; color: {INK}; display: block; }}
+.lock u {{ position: absolute; left: 7px; top: -19px; width: 24px; height: 24px; border: 6px solid currentColor; border-bottom: none; border-radius: 14px 14px 0 0; transform-origin: 100% 100%; display: block; }}
+#lkp {{ position: absolute; right: 140px; top: 266px; display: flex; align-items: center; gap: 12px; background: {INK}; color: {LIME}; border-radius: 30px; padding: 8px 20px 8px 16px; z-index: 20; opacity: 0; transform-origin: 100% 50%; }}
+#lkp b {{ font: 700 20px Poppins; letter-spacing: 3px; }}
+.lock.sm {{ position: relative; left: auto; top: auto; margin: 8px 0 0; width: 22px; height: 18px; border-radius: 4px; color: {LIME}; }}
+.lock.sm u {{ left: 4px; top: -11px; width: 14px; height: 14px; border-width: 4px; }}
+#rcd {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: {PINK}; z-index: 27; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: translateY(1920px); }}
+#rcd small {{ position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 600 44px Poppins; letter-spacing: 16px; color: rgba(255,255,255,.85); }}
+#rcd b {{ font: 860px Bebas; line-height: .9; color: #fff; display: block; }}
+.lock.big {{ left: 540px; top: 470px; margin: 0; transform: translate(-50%, -50%) scale(3.2); color: {LIME}; opacity: 0; }}
+#yr1 {{ left: 770px; top: 560px; width: 170px; height: 150px; overflow: hidden; text-align: center; transform-origin: 50% 0; }}
+#yr1 small {{ display: block; background: {PINK}; color: #fff; font: 700 18px Poppins; letter-spacing: 3px; padding: 8px 0; }}
+#yr1 b {{ display: block; font: 76px Bebas; color: {INK}; line-height: 1.3; }}
+#loop {{ position: absolute; inset: 0; opacity: 0; z-index: 2; }}
+#loop .b5 {{ position: absolute; left: 0; width: 1080px; top: 400px; height: 520px; display: flex; justify-content: center; }}
+#loop .b5 b {{ display: block; font: 640px Bebas; line-height: 520px; height: 520px; color: {PINK}; transform-origin: 50% 50%; text-shadow: 0 30px 60px rgba(253,11,104,.18); }}
 .chr svg {{ display: block; overflow: visible; }}
 .ha {{ position: absolute; font: 46px Bebas; color: {PINK}; opacity: 0; z-index: 4; }}
 .sun {{ position: absolute; left: 160px; top: 80px; width: 52px; height: 52px; border-radius: 50%; background: #FFD24A; box-shadow: 0 0 0 10px rgba(255,210,74,.3); display: block; }}
@@ -852,9 +919,10 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #gnd4 {{ position: absolute; left: 90px; top: 1238px; width: 900px; height: 8px; border-radius: 4px; background: {INK}; transform-origin: 0 50%; }}
 .dirt {{ position: absolute; left: 790px; top: 1220px; width: 22px; height: 22px; border-radius: 50%; background: #8a7f7a; opacity: 0; }}
 #rch4 {{ position: absolute; left: 620px; top: 1300px; width: 320px; opacity: 0; }}
-#rch4 small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
-#rch4 .bar {{ margin-top: 10px; height: 26px; border-radius: 13px; background: rgba(16,17,17,.08); overflow: hidden; }}
-#rb4 {{ display: block; height: 100%; background: {LIME}; transform-origin: 0 50%; }}
+#rch1 {{ position: absolute; left: 380px; top: 1430px; width: 320px; opacity: 0; }}
+#rch4 small, #rch1 small {{ font: 600 22px Poppins; letter-spacing: 4px; color: {GREY}; }}
+#rch4 .bar, #rch1 .bar {{ margin-top: 10px; height: 26px; border-radius: 13px; background: rgba(16,17,17,.08); overflow: hidden; }}
+#rb1, #rb4 {{ display: block; height: 100%; background: {LIME}; transform-origin: 0 50%; }}
 /* S5 */
 #ph5 {{ position: absolute; left: 450px; top: 700px; width: 180px; height: 340px; border: 8px solid {INK}; border-radius: 34px; background: #fff; opacity: 0; z-index: 3;
   display: flex; align-items: center; justify-content: center; }}
@@ -976,6 +1044,7 @@ html = f"""<!doctype html>
   {GLOWS}
   <div id="cam">{"".join(H)}</div>
   {"".join(caps)}
+  {"".join(OVER)}
   <div id="grain"></div>
 </div>
 <script>

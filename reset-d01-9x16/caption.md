@@ -16,15 +16,17 @@ Comment RESET for the checklist. Instagram changed 5 rules this year, and number
 - DM text: Here's your Creator Reset checklist: the 5 rule changes and one fix for each. [checklist link] Day 2 drops tomorrow, follow so you don't miss it.
 - Still to make before Dec 22: the Creator Reset checklist (one-page PDF or Notion page), with the 5 rule changes and one fix for each. Paste its link into the DM.
 
-## Voiceover script v2 (to record; rules 2 and 3 rewritten)
+## Voiceover script v3 (recorded: Eryn, 27.8 s)
 
-Instagram changed five rules this year, and most creators missed number five!
-One: five hashtags max.
-Two: viewers can now choose their topics, so stick to one niche.
-Three: accounts that mostly re-upload other people's videos get buried.
-Four: Edits runs on desktop, Mac only.
-Five: realistic AI visuals with no AI label stop getting recommended.
-Comment RESET for my 2027 checklist. Day two, tomorrow.
+Instagram quietly changed five rules this year, and number five is killing your reach.
+One: use three to five hashtags, not thirty.
+Two: viewers now choose their topics, so stick to one niche.
+Three: pages that mostly re-upload other people's videos get buried.
+Four: Edits now runs on Mac.
+And five: realistic AI visuals with no AI label stop getting recommended.
+Comment RESET and I'll send you the checklist.
+
+"Day 2 tomorrow" is on-screen text only. Rule 1 now says "three to five", which avoids the disputed "5 max" claim.
 
 ## Fact check (before posting)
 
@@ -38,8 +40,10 @@ Comment RESET for my 2027 checklist. Day two, tomorrow.
 
 ## Production notes
 
-- Voice: the owner's ElevenLabs take (Odom, v3 mood-tag script), used as recorded: no speed-up, no trims. 32.2 s, so the reel runs 32.5 s.
+- Voice: the owner's ElevenLabs take (Eryn, script v3), used as recorded: no speed-up, no trims. 27.8 s, so the reel runs 28.7 s (1.5 s end tail that loops back to frame one).
+- Retention pass (v8): full hook phrase on screen from frame 0, rule 5 locked until it plays, a rule card on every rule, the ending loops into the opening frame.
+- Post with Instagram's AI label on (AI voice and AI photo).
 - Fonts: Bebas Neue + Poppins. Monument Extended is a personal-use trial licence, so the small labels use Poppins SemiBold, tracked wide.
 - Music: licensed Epidemic Sound synth arp (104 BPM), ~20 dB under the voice, ducked further while she talks. SFX: Epidemic Sound. No CC-BY credit needed.
-- Logos: none; generic icons and text badges only.
-- Look: Creators 100X background (off-white, lime/pink glows, dot grid). Rule 5 photo: placeholder gradient until `assets/img/d01_ai_photo.png` is supplied.
+- Logos: the Edits app icon on rule 4 (owner's request, overrides the PDF's no-logo rule for Edits only); generic icons elsewhere.
+- Look: Creators 100X background (off-white, lime/pink glows, dot grid). Rule 5 photo: owner's ChatGPT image (`assets/img/d01_ai_photo.png`, kept out of git).
