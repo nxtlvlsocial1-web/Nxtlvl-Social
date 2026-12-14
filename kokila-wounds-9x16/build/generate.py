@@ -255,7 +255,7 @@ def layout():
     strike_to(T(100) - .05, T(105) - .05, line_end(111), "Personality trait", "Biological response")
     pathway(CUT(118), CUT(129), [(140, 760), (330, 560), (560, 980), (760, 720), (900, 600), (960, 640), (980, 470)],
             "THREAT &rarr; ALARM", "a trained pathway", ly=1080)
-    flip_word(T(129) - .05, T(134) - .25, line_end(134), "TRAINED", "RETRAINED")
+    flip_word(T(129) - .05, T(132) - .1, CUT(135), "TRAINED", "RETRAINED")
     pathway(T(130) - .05, CUT(135), [(120, 1000), (320, 640), (520, 1060), (700, 760), (820, 560), (900, 820), (980, 620)],
             "NEW PATHWAY", "it can be rewired", color="46,204,113", loops=False, ly=1080)
     title3d(T(135) - .05, line_end(150), "SAVE THIS", "Send it to someone<br>who needs it")
