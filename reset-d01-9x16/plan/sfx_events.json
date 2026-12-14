@@ -6,7 +6,7 @@
 },
 {
 "kind": "es_swish",
-"t": 0.3,
+"t": 1.9,
 "gain": -10
 },
 {
@@ -95,78 +95,78 @@
 "gain": -6
 },
 {
-"kind": "domino0",
-"t": 7.78,
-"gain": -2
+"kind": "click",
+"t": 7.21,
+"gain": 2
 },
 {
-"kind": "domino1",
-"t": 7.94,
-"gain": -2
+"kind": "es_toggle",
+"t": 7.21,
+"gain": -10
 },
 {
-"kind": "domino2",
-"t": 8.1,
-"gain": -2
+"kind": "es_swish",
+"t": 7.865,
+"gain": -12
 },
 {
-"kind": "domino3",
-"t": 8.26,
-"gain": -2
+"kind": "es_whoosh_tech",
+"t": 8.585,
+"gain": -12
 },
 {
 "kind": "es_rstamp",
-"t": 8.32,
+"t": 9.575,
 "gain": -4
 },
 {
-"kind": "domino0",
-"t": 8.42,
-"gain": -2
+"kind": "es_swish",
+"t": 11.505,
+"gain": -8
 },
 {
 "kind": "es_rstamp",
-"t": 10.34,
-"gain": -2
+"t": 13.115,
+"gain": -3
 },
 {
-"kind": "flag",
-"t": 11.02,
+"kind": "es_boom",
+"t": 14.01,
 "gain": -6
 },
 {
 "kind": "es_whoosh_tech",
-"t": 12.16,
+"t": 14.37,
 "gain": -10
 },
 {
 "kind": "click",
-"t": 14.36,
+"t": 16.57,
 "gain": 0
 },
 {
 "kind": "es_riser",
-"t": 15.48,
+"t": 17.69,
 "gain": -10
 },
 {
 "kind": "es_boom",
-"t": 17.75,
+"t": 19.96,
 "gain": -8
 },
 {
 "kind": "rev_whoosh",
-"t": 18.42,
+"t": 20.63,
 "gain": -8
 },
 {
 "kind": "es_glasspop",
-"t": 20.05,
+"t": 22.26,
 "gain": -4
 },
 {
 "kind": "es_success",
-"t": 21.67,
+"t": 23.88,
 "gain": -12
 }
 ]

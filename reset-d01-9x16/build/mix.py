@@ -3,7 +3,9 @@ talks, faded out by 25.0 s), Epidemic SFX from plan/sfx_events.json. Output -14 
 The voice is used exactly as generated: no speed change, no trimming."""
 import json, pathlib, subprocess
 P = pathlib.Path(__file__).resolve().parent.parent
-DUR = 25.0
+import os
+DUR = round(json.loads((P / "plan/words.json").read_text())[-1]["e"] + 0.9, 2)
+NOVO = os.environ.get("NOVO") == "1"   # preview before the voiceover arrives: music + sfx only
 ev = json.loads((P / "plan/sfx_events.json").read_text())
 DOM = [0.06, 1.06, 2.0, 2.95]                        # clean clacks inside domino.mp3
 def src(kind):
@@ -16,10 +18,10 @@ def src(kind):
         return "click.mp3", 0.0, 0.25, 10
     return f"{kind}.mp3", 0.0, None, 0
 
-cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(P / "assets/vo/d01_vo.mp3"), "-i", str(P / "assets/music/arp104.mp3")]
+cmd = ["ffmpeg", "-y", "-v", "error"] + (["-f", "lavfi", "-t", str(DUR), "-i", "anullsrc=r=48000:cl=stereo"] if NOVO else ["-i", str(P / "assets/vo/d01_vo.mp3")]) + ["-i", str(P / "assets/music/arp104.mp3")]
 fl = ["[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][key]",
       f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{DUR},volume=-24dB,"
-      f"afade=t=in:d=0.3,afade=t=out:st=24.1:d=0.9[m0]",
+      f"afade=t=in:d=0.3,afade=t=out:st={DUR - 0.9}:d=0.9[m0]",
       "[m0][key]sidechaincompress=threshold=0.02:ratio=2:attack=30:release=300:makeup=1[mus]"]
 for n, e in enumerate(ev, start=2):
     f, ss, ln, g = src(e["kind"])
