@@ -1,0 +1,90 @@
+[
+{
+"t": 0.0,
+"type": "boom"
+},
+{
+"t": 10.69,
+"type": "pop"
+},
+{
+"t": 11.89,
+"type": "hit"
+},
+{
+"t": 12.283,
+"type": "whoosh_big"
+},
+{
+"t": 14.16,
+"type": "whoosh"
+},
+{
+"t": 18.87,
+"type": "whoosh"
+},
+{
+"t": 21.95,
+"type": "shimmer"
+},
+{
+"t": 23.962,
+"type": "whoosh"
+},
+{
+"t": 30.93,
+"type": "pop"
+},
+{
+"t": 31.67,
+"type": "pop"
+},
+{
+"t": 32.73,
+"type": "pop"
+},
+{
+"t": 33.462,
+"type": "whoosh"
+},
+{
+"t": 35.47,
+"type": "stamp"
+},
+{
+"t": 38.73,
+"type": "pop"
+},
+{
+"t": 41.09,
+"type": "hit"
+},
+{
+"t": 41.39,
+"type": "stamp"
+},
+{
+"t": 44.216,
+"type": "whoosh"
+},
+{
+"t": 49.85,
+"type": "pop"
+},
+{
+"t": 51.45,
+"type": "whoosh"
+},
+{
+"t": 51.8,
+"type": "hit"
+},
+{
+"t": 52.51,
+"type": "shimmer"
+},
+{
+"t": 57.314,
+"type": "shimmer"
+}
+]
