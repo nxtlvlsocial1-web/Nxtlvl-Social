@@ -87,8 +87,21 @@ function occEntry(b, a = EYE) {
   return best;
 }
 function placeCloud(t, k) {
+  // puffs right next to the camera fade out (the mist pass in the grade stands in for them), so a camera inside the
+  // cloud still sees the aircraft a few metres away
+  const cp = camera.position;
   for (const p of PUFF) {
-    p.s.material.opacity = p.a * k;
+    const near = p.far ? 1 : ss(p.s.position.distanceTo(cp) - p.size * .35, .5, 3.2);
+    p.s.material.opacity = p.a * k * near;
     if (!p.far) { p.s.material.rotation = p.r0 + t * p.rot; const b = 1 + .025 * Math.sin(t * .5 + p.ph); p.s.scale.set(p.size * b, p.size * b, 1); }
   }
+}
+// how deep a point sits inside the cloud (0 outside .. 1 at a lobe's core)
+function cloudDepth(c) {
+  let d = 0;
+  for (const L of LOBES) {
+    const q = Math.hypot((c.x - L.c.x) / (L.r.x * .95), (c.y - L.c.y) / (L.r.y * .95), (c.z - L.c.z) / (L.r.z * .95));
+    d = Math.max(d, 1 - q);
+  }
+  return clamp(d);
 }

@@ -77,10 +77,13 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const VS = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }";
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: .3 }, uFlash: { value: 0 }, uDark: { value: 0 }, uGrain: { value: .03 }, uRew: { value: 0 }, uScan: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: .3 }, uFlash: { value: 0 }, uDark: { value: 0 }, uGrain: { value: .03 }, uRew: { value: 0 }, uScan: { value: 0 }, uMist: { value: 0 }, uMistV: { value: new THREE.Vector2(0, 0) } },
   vertexShader: VS,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig, uFlash, uDark, uGrain, uRew, uScan; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig, uFlash, uDark, uGrain, uRew, uScan, uMist; uniform vec2 uMistV; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
+    float fb(vec2 p){ return .5 * vn(p) + .3 * vn(p * 2.1 + 3.7) + .2 * vn(p * 4.3 + 9.1); }
     void main(){
       vec2 uv = vUv;
       // rewind: tape-style line jitter, a rolling band and a chroma split
@@ -93,6 +96,13 @@ const grade = new ShaderPass({
       float g = dot(c, vec3(.299, .587, .114));
       c = mix(c, vec3(g) * vec3(.9, .97, 1.08), uRew * .55);
       c += uRew * band * .06;
+      // cloud mist when the camera is inside or at the edge of the cloud: drifting soft wisps
+      if (uMist > 0.) {
+        vec2 mp = vec2(vUv.x * 2.2, vUv.y * 3.6) + uMistV;
+        float n = fb(mp) * .65 + fb(mp * 2.3 - uMistV * 1.7) * .35;
+        float m = clamp(uMist * (.45 + .85 * n), 0., .92);
+        c = mix(c, vec3(.5, .55, .66) * (.78 + .38 * n), m);
+      }
       // sensor-view scanlines (very faint), only in the observer's view
       c *= 1. - uScan * .045 * step(.5, fract(vUv.y * 960.));
       vec2 q = vUv - .5; float r = dot(q, q);

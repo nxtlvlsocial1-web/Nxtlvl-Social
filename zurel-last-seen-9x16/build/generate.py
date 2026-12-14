@@ -151,7 +151,7 @@ def labels():
     L = [("last", "g", "LAST SEEN"), ("live", "b", "LIVE"), ("was", "b", "SIGHTING 01 // WAS HERE"), ("unk", "w", "HEADING: ?"),
          ("dir", "b", "DIRECTION OF TRAVEL"), ("nos", "w", "NO SIGHTING"), ("ring", "w", "COULD BE ANYWHERE IN HERE"),
          ("old", "w", "OLD TRACK"), ("act", "b", "ACTUAL POSITION"), ("obs", "w", "STATIONARY OBSERVER"),
-         ("los", "w", "NO LINE OF SIGHT"), ("still", "b", "STILL FLYING"), ("notseen", "w", "NOT SEEN")]
+         ("los", "w", "NO LINE OF SIGHT"), ("still", "b", "STILL FLYING"), ("notseen", "w", "NOT SEEN"), ("now", "b", "AIRCRAFT NOW")]
     return "".join(f'<div class="lab {c}" data-lab="{k}">{t}</div>' for k, c, t in L)
 
 
@@ -181,8 +181,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05080
 .clip { position: absolute; inset: 0; }
 #gl { width: 1080px; height: 1920px; display: block; }
 #trk { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; filter: drop-shadow(0 0 6px rgba(115,183,255,.35)); }
-#brand { position: absolute; left: 70px; right: 70px; top: 258px; display: flex; justify-content: space-between; font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #A9B0B7; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
-#brand em { font-style: normal; color: #73B7FF; }
+#brand { position: absolute; left: 70px; right: 70px; top: 258px; display: flex; justify-content: space-between; font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #E4E9EE; text-shadow: 0 2px 10px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9), 0 0 18px rgba(10,16,28,.8); }
+#brand em { font-style: normal; color: #A3D0FF; }
 #frame { position: absolute; left: 50px; right: 50px; top: 404px; height: 724px; }
 #frame > i { position: absolute; width: 46px; height: 46px; border: 0 solid rgba(245,247,250,.8); }
 #frame > .tl { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; } #frame > .tr { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }

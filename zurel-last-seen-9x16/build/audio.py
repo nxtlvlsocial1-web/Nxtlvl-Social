@@ -94,6 +94,19 @@ K = [(0, -14, .85), (T["isnt"] - .1, -14, .85), (T["isnt"], -20, .9), (T["rew"],
      (T["every"] - .1, -16, .55), (T["every"], -22, .95), (OUT - .5, -20, .9), (OUT + .3, -8, 0), (T["newS"] + 1.2, -10, .05),
      (T["land"], -13, .1), (T["land"] + .3, -15, .3), (T["zurel"] - .5, -18, .5), (T["zurel"] + 1.5, -60, 1), (DUR + 1, -60, 1)]
 kt = np.array([k[0] for k in K]); lv = np.interp(t, kt, [k[1] for k in K]); lp = np.interp(t, kt, [k[2] for k in K])
+# the close outside shots put the camera next to the aircraft: the engine comes up and opens out (same cuts as f_shots.js)
+CLOSE = [(T["isnt"] - .05, T["isnt"] + .7, 9, .55), (T["rew"], T["watch"] - .05, 7, .3), (T["inst0"] - .15, T["notgo"] - .15, 8, 0),
+         (T["more"], T["moving"] - .15, 8, 0), (T["s7"] - 1.3, T["stop"] - .1, 9, 0), (T["doesnt"] - .2, T["every"], 8, .6),
+         (T["there"] - .45, T["newS"] - .1, 9, .1)]
+cb, cm = np.zeros(N), np.zeros(N)
+for a0, b0, g, mf in CLOSE:
+    w = np.clip(np.minimum((t - a0) / .06, (b0 - t) / .06), 0, 1)
+    cb = np.maximum(cb, w * g); cm = cm * (1 - w) + w * mf
+lp = lp * (1 - (cb > 0)) + np.minimum(lp, cm) * (cb > 0)
+lv = lv + cb
+if True:  # the cloud chase: muffle grows as the aircraft is swallowed
+    k = np.clip((t - (T["s7"] + .2)) / 1.2, 0, 1) * ((t >= T["s7"] - 1.3) & (t < T["stop"] - .1))
+    lp = np.maximum(lp, k * .85)
 plane = (dry * (1 - lp) + wet * lp * 1.8) * db(lv)
 
 # ---- wind bed: low-passed gusts, end to end
@@ -125,8 +138,11 @@ place("data", T["rew"] + .55, -14, af="asetrate=48000*1.8,aresample=48000,arever
 place("glitchhit", T["rew"] + 1.15, -12)
 place("swipe", T["watch"] - .08, -14)
 # ---- cuts
-for nm, tt, g in [("whooshair", T["pov"], -14), ("whooshdeep3", T["wst"] - .35, -14), ("whooshair", T["every"], -14),
-                  ("swooshwind", T["land"] - .05, -12)]:
+for nm, tt, g in [("whooshair", T["pov"], -14), ("whooshair", T["inst0"] - .15, -15), ("swipe", T["notgo"] - .15, -17),
+                  ("whooshdeep", T["more"] - .25, -15), ("swipe", T["moving"] - .15, -17), ("whooshair", T["s7"] - 1.3, -14),
+                  ("swipe", T["stop"] - .1, -17), ("whooshdeep3", T["wst"] - .35, -14), ("whooshair", T["doesnt"] - .2, -15),
+                  ("whooshair", T["every"], -15), ("whooshdeep", T["there"] - .7, -13), ("swipe", T["newS"] - .1, -17),
+                  ("swooshwind", T["land"] - .25, -12), ("whooshair", T["land"] + 2.1, -16)]:
     place(nm, tt - .05, g, fade_out=.3)
 # ---- chapter headers
 for tt in (T["pov"] + .1, G.Ls("more") - .2, G.Ls("cloud") - .2, G.Ls("back") - .2):

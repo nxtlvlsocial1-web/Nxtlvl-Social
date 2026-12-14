@@ -64,7 +64,7 @@ for (const k in NAV) NAV[k].renderOrder = 5;
 
 // pose the aircraft at path position u (bank from the turn rate), plus the ghost
 const YAW = (u) => { const t = tanAt(u, V2); return Math.atan2(-t.x, -t.z); };
-function placeAircraft(t, u, vis, ghostA) {
+function placeAircraft(t, u, vis, ghostA, lightO) {
   const p = pathAt(u, V), tg = tanAt(u, new THREE.Vector3());
   AC.position.copy(p);
   const yaw = Math.atan2(-tg.x, -tg.z), pitch = Math.asin(clamp(tg.y, -1, 1));
@@ -75,7 +75,7 @@ function placeAircraft(t, u, vis, ghostA) {
   AC.visible = vis > .001;
   for (const m of ACMATS) m.opacity = vis;
   // lights fade inside the cloud (scatter), the beacon and strobes blink
-  const o = clamp(1 - occ(p) * 1.25);
+  const o = lightO === undefined ? clamp(1 - occ(p) * 1.25) : lightO;
   const bl = (ph, per, w) => { const x = ((t + ph) % per) / per; return x < w ? 1 : 0; };
   NAV.red.material.opacity = NAV.green.material.opacity = NAV.tail.material.opacity = .95 * o * vis;
   NAV.bcn.material.opacity = bl(.1, 1.1, .12) * o * vis;
