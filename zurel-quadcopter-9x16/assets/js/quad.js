@@ -239,13 +239,22 @@ function placeWind(t, amt, c) {        // amt 0..1; c: the drone centre the stre
   windI.instanceMatrix.needsUpdate = true;
 }
 
-// ---------------------------------------------------------------- the bridge (v2 story): a riveted steel through-truss the drone
-// holds beside. Clay steel on concrete piers, the same grey world as the drone. Seen only in the hook and the gust shots.
-const BRIDGE = new THREE.Group(); WORLD.add(BRIDGE); BRIDGE.visible = false;
-const BR = { XN: -0.95, XF: -2.7, YB: .9, YT: 2.3, Z0: 11.7, P: 1.05, N: 12 };
+// ---------------------------------------------------------------- the bridge (v3 scenario): a riveted steel through-truss on tall
+// piers, wet after a storm. The drone climbs from a pad beside it, flies along the bottom chord and holds under it to
+// photograph one repair weld on a gusset plate. Clay steel on concrete piers, the same grey world as the drone.
+const BRIDGE = new THREE.Group(); WORLD.add(BRIDGE);
+const BR = { XN: -0.95, XF: -2.7, YB: 2.05, YT: 3.45, Z0: 11.7, P: 1.05, N: 12 };
+const ZW = BR.Z0 - 10 * BR.P;                                            // the node with the weld (1.2)
+const WELD = v3(BR.XN + .083, BR.YB - .1, ZW);                            // the weld seam on the outer gusset face
+const HOLDP = v3(-.42, 1.78, ZW);                                         // where the drone holds to take the photo
+const PAD = v3(-.12, 0, ZW + 3.9);                                         // the launch pad on the ground
+const CLB = v3(PAD.x, HOLDP.y, PAD.z);                                     // top of the climb (waypoint 01)
+const GND = .118;                                                          // drone centre height when it sits on the pad
+// the doubler plate (welded repair) on the outer gusset at the weld node: no rivets under it
+const DBL = { y0: BR.YB - .165, y1: BR.YB - .035, z0: ZW - .12, z1: ZW + .12 };
 {
-  const STEEL = clay(0x4F565E, { roughness: .5, metalness: .3 });
-  const STEEL_D = clay(0x40464D, { roughness: .55, metalness: .25 });
+  const STEEL = clay(0x4F565E, { roughness: .3, metalness: .42 });       // wet after the storm: a low sheen
+  const STEEL_D = clay(0x40464D, { roughness: .34, metalness: .38 });
   const CONC = clay(0x383D43, { roughness: .92 });
   const RIVET = metal(0xA0A7AE, .34);
   const up = v3(0, 1, 0), BX = (w, h, d) => new THREE.BoxGeometry(w, h, d);
@@ -276,7 +285,11 @@ const BR = { XN: -0.95, XF: -2.7, YB: .9, YT: 2.3, Z0: 11.7, P: 1.05, N: 12 };
       // gusset plates at every node, on both faces, with a rivet grid on the face the camera sees
       for (const y of [BR.YB, BR.YT]) {
         for (const s of [-1, 1]) dark.push(...beam(v3(x + s * .068, y - .17, z), v3(x + s * .068, y + .17, z), .34, .012, false));
-        if (near) for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if (Math.abs(r) + Math.abs(c) > 0) rivets.push(v3(x + .077, y + r * .058, z + c * .058));
+        if (near) for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if (Math.abs(r) + Math.abs(c) > 0) {
+          const ry = y + r * .058, rz = z + c * .058;
+          if (Math.abs(z - ZW) < .01 && ry > DBL.y0 - .012 && ry < DBL.y1 + .012) continue;
+          rivets.push(v3(x + .077, ry, rz));
+        }
       }
     });
   }
@@ -304,6 +317,21 @@ const BR = { XN: -0.95, XF: -2.7, YB: .9, YT: 2.3, Z0: 11.7, P: 1.05, N: 12 };
   const rg = new THREE.SphereGeometry(.0105, 10, 6); rg.scale(.55, 1, 1);
   const RV = new THREE.InstancedMesh(rg, RIVET, rivets.length); RV.castShadow = false; RV.receiveShadow = true;
   rivets.forEach((p, i) => { M4.makeTranslation(p.x, p.y, p.z); RV.setMatrixAt(i, M4); }); BRIDGE.add(RV);
+  // the weld: a doubler plate on the gusset with a rippled bead all round, a little brighter than the old steel
+  const xs = BR.XN + .074;
+  add2([BX(.008, DBL.y1 - DBL.y0, DBL.z1 - DBL.z0).translate(xs + .004, (DBL.y0 + DBL.y1) / 2, ZW)], STEEL_D);
+  const BEAD = clay(0x7E868E, { roughness: .38, metalness: .55 });
+  const loop = [[DBL.y0, DBL.z0], [DBL.y0, DBL.z1], [DBL.y1, DBL.z1], [DBL.y1, DBL.z0]], bead = [];
+  for (let e = 0; e < 4; e++) {
+    const [ya, za] = loop[e], [yb, zb] = loop[(e + 1) % 4], n = 60;
+    for (let k = 0; k < n; k++) {
+      const u = k / n, y = lerp(ya, yb, u), z = lerp(za, zb, u), r = .0042 + .0011 * Math.sin(k * 1.9);
+      const g = new THREE.SphereGeometry(r, 8, 6); g.scale(.7, 1, 1); g.translate(xs + .006, y, z); bead.push(g);
+    }
+  }
+  add2(bead, BEAD);
+  // the bridge stays out of the shadow map so the drone under it keeps its key light
+  BRIDGE.traverse((o) => { o.castShadow = false; });
 }
 
 // ---------------------------------------------------------------- the quadcopter: a detailed mid-size X frame, modelled in metres
@@ -608,7 +636,7 @@ PARENT = scene;
 const CG = v3(0, .005, 0);                      // centre of mass (local)
 function poseDrone(p) {
   DRONE.position.set(p.x, p.y, p.z);
-  DRONE.rotation.set(p.pitch || 0, p.yaw || 0, p.roll || 0);
+  DRONE.rotation.set(p.pitch || 0, p.yaw || 0, p.roll || 0, "YXZ");      // yaw last: pitch and roll stay in the body frame
   DRONE.updateMatrixWorld(true);
 }
 function lookMotor(i, angle, blur, glowK, ringK, ledK) {
@@ -802,7 +830,7 @@ const MOTE_N = 560;
 const moteM = glow(0xC9D6E4, { transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
 moteM.color.multiplyScalar(.8);
 const MOTES = noAO(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), moteM, MOTE_N)); MOTES.frustumCulled = false; scene.add(MOTES);
-const MOTE0 = Array.from({ length: MOTE_N }, (_, i) => [(hash(i * 1.31) - .5) * 2.6, .75 + hash(i * 2.17) * 1.5, 1.3 - hash(i * 3.71) * 6, .0007 + hash(i * 4.9) ** 3 * .0024, hash(i * 7.3) * 6.28]);
+const MOTE0 = Array.from({ length: MOTE_N }, (_, i) => [-.75 + hash(i * 1.31) * 2.4, .2 + hash(i * 2.17) * 2.3, ZW - 1.2 + hash(i * 3.71) * 7.4, .0007 + hash(i * 4.9) ** 3 * .0024, hash(i * 7.3) * 6.28]);
 function placeMotes(st, amt) {
   MOTES.visible = amt > .01; if (!MOTES.visible) return;
   moteM.opacity = .6 * amt;
@@ -834,8 +862,8 @@ const holdM = fxMat(BLUE, 1.05), holdM2 = fxMat(BLUE, .8);
   for (let q = 0; q < 4; q++) { const a = q * Math.PI / 2; segs.push([v3(Math.cos(a) * (R + .03), 0, Math.sin(a) * (R + .03)), v3(Math.cos(a) * (R - .06), 0, Math.sin(a) * (R - .06))]); }
   segs.push([v3(-.035, 0, 0), v3(.035, 0, 0)], [v3(0, 0, -.035), v3(0, 0, .035)]);
   HOLD.add(tubes(segs, .0024, holdM));
-  const drop = []; for (let y = -.06; y > -1.42; y -= .09) drop.push([v3(0, y, 0), v3(0, Math.max(-1.44, y - .045), 0)]);
-  drop.push([v3(-.14, -1.44, 0), v3(.14, -1.44, 0)], [v3(0, -1.44, -.14), v3(0, -1.44, .14)]);
+  const H0 = HOLDP.y - .005, drop = []; for (let y = -.06; y > -H0 + .02; y -= .09) drop.push([v3(0, y, 0), v3(0, Math.max(-H0, y - .045), 0)]);
+  drop.push([v3(-.14, -H0, 0), v3(.14, -H0, 0)], [v3(0, -H0, -.14), v3(0, -H0, .14)]);
   HOLD.add(tubes(drop, .0018, holdM2));
 }
 const DRIFT = noAO(new THREE.Mesh(new THREE.CylinderGeometry(.0026, .0026, 1, 6, 1, true).translate(0, .5, 0), fxMat(OFF, .95)));
@@ -850,31 +878,103 @@ function placeHold(p, d, a, da) {          // p: hold point, d: drone centre, a:
   DRIFT.quaternion.setFromUnitVectors(V.set(0, 1, 0), V2.copy(d).sub(p).normalize()); DRIFT_DOT.position.copy(d);
 }
 
-// ---------------------------------------------------------------- the film: every state is a function of t, timed to the voiceover
+// ---------------------------------------------------------------- v3 scenario: the launch pad, the flight path with its two
+// waypoints, the heading line off the nose, and water dripping off the wet steel
+const PADG = new THREE.Group(); scene.add(PADG); PADG.position.copy(PAD);
+{
+  const slab = mesh(new RoundedBoxGeometry(.56, .012, .56, 2, .006), clay(0x24282D, { roughness: .8 }), 0, .006, 0, { parent: PADG });
+  slab.castShadow = false;
+  const ringM = fxMat(OFF, .6), segs = [], R = .19; ringM.opacity = .75;
+  for (let k = 0; k < 48; k++) { const a0 = k / 48 * Math.PI * 2, a1 = (k + 1) / 48 * Math.PI * 2; segs.push([v3(Math.cos(a0) * R, .0135, Math.sin(a0) * R), v3(Math.cos(a1) * R, .0135, Math.sin(a1) * R)]); }
+  segs.push([v3(-.07, .0135, 0), v3(.07, .0135, 0)], [v3(0, .0135, -.07), v3(0, .0135, .07)]);
+  PADG.add(tubes(segs, .0032, ringM));
+  const cs = [];                                                             // blue corner brackets
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const c = v3(sx * .25, .0135, sz * .25); cs.push([c, v3(sx * .17, .0135, sz * .25)], [c, v3(sx * .25, .0135, sz * .17)]); }
+  const cm = fxMat(BLUE, 1.05); cm.opacity = .9; PADG.add(tubes(cs, .0036, cm));
+}
+// the dashed flight path: up from the pad to waypoint 01, then along the bottom chord to the hold point (waypoint 02)
+const PATHG = new THREE.Group(); scene.add(PATHG);
+const pathM = fxMat(BLUE, .9), PATH_D = [];
+{
+  const legs = [[v3(PAD.x, .05, PAD.z), CLB], [CLB, HOLDP]];
+  for (const [a, b] of legs) {
+    const len = a.distanceTo(b), n = Math.floor(len / .085);
+    for (let k = 0; k < n; k++) {
+      const p0 = a.clone().lerp(b, k / n), p1 = a.clone().lerp(b, (k + .55) / n);
+      const m = tubes([[p0, p1]], .0034, pathM); PATHG.add(m); PATH_D.push(m);
+    }
+  }
+  for (const c of [CLB, HOLDP]) {                                            // waypoint diamonds
+    const d = .055, P = [v3(d, 0, 0), v3(-d, 0, 0), v3(0, d * 1.3, 0), v3(0, -d * 1.3, 0), v3(0, 0, d), v3(0, 0, -d)];
+    const e = [[0, 2], [0, 3], [1, 2], [1, 3], [4, 2], [4, 3], [5, 2], [5, 3], [0, 4], [4, 1], [1, 5], [5, 0]];
+    const w = tubes(e.map(([i, j]) => [P[i].clone().add(c), P[j].clone().add(c)]), .0026, pathM); PATHG.add(w); w.userData.wp = true;
+  }
+}
+function placePath(prog, a) {                    // prog: how much of the path is drawn (0..1), a: alpha
+  PATHG.visible = a > .01; if (!PATHG.visible) return;
+  pathM.opacity = .9 * a;
+  const n = PATH_D.length;
+  PATH_D.forEach((m, k) => { m.visible = k < prog * n; });
+  PATHG.children.forEach((c) => { if (c.userData.wp) c.visible = prog > .98; });
+}
+// the heading line off the nose (drone-local, so it twists with the body): length 1, scaled to reach the target
+const HDGL = new THREE.Group(); DRONE.add(HDGL);
+{
+  const segs = []; for (let z = -.14; z > -1; z -= .06) segs.push([v3(0, .004, z), v3(0, .004, Math.max(-1, z - .032))]);
+  HDGL.add(tubes(segs, .0021, fxMat(BLUE, 1.0)));
+}
+function placeHdg(a, len) { HDGL.visible = a > .01; if (!HDGL.visible) return; HDGL.children[0].material.opacity = a; HDGL.scale.set(1, 1, len); }
+// drips: water falling off the wet bottom chord (sim time, so they hang in the slow-motion hook)
+const DRIP_N = 90;
+const dripM = glow(0xD8E8FF, { transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+const DRIPS = noAO(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), dripM, DRIP_N)); DRIPS.frustumCulled = false; scene.add(DRIPS);
+const DRIP0 = Array.from({ length: DRIP_N }, (_, i) => [BR.XN + (hash(i * 3.3) < .7 ? .055 : -.055) + (hash(i * 9.1) - .5) * .02, ZW - 2.2 + hash(i * 1.7) * 7.5, 1.1 + hash(i * 5.9) * 1.6, hash(i * 2.3)]);
+function placeDrips(st, amt) {
+  DRIPS.visible = amt > .01; if (!DRIPS.visible) return;
+  dripM.opacity = .55 * amt;
+  const y0 = BR.YB - .085, g = 3.2;
+  for (let i = 0; i < DRIP_N; i++) {
+    const [x, z, per, ph] = DRIP0[i];
+    const u = ((st / per + ph) % 1) * per, form = .45;
+    let y = y0, sx = .0032, sy = .0042;
+    if (u < form) { const f = u / form; sx = sy = .0034 * f + .0004; y = y0 - .002 * f; }
+    else { const tf = u - form; y = y0 - .5 * g * tf * tf; const v = g * tf; sy = .0035 + Math.min(.05, v * .012); sx = .0026; if (y < .01) { sx = sy = 0; } }
+    M4.compose(V.set(x, y, z), Q.identity(), V2.set(sx, sy, sx)); DRIPS.setMatrixAt(i, M4);
+  }
+  DRIPS.instanceMatrix.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------- the film (v3 scenario): every state is a function of t, timed to
+// the voiceover. After a storm the drone climbs from a pad beside a truss bridge, flies the bottom chord, turns to face one
+// weld, rides out a gust and takes the photo.
 const T = {
-  spec: Ls("spec") - .25,                                                                  // cut: the wide bridge hook -> push-in
-  s1: Ls("nowings") - .15, wings: wordAt("nowings", "wings") - .1, rudder: wordAt("nowings", "rudder") - .12, flaps: wordAt("nowings", "flaps") - .12, just: wordAt("nowings", "just"), props: wordAt("nowings", "propellers"),
-  s2: Ls("req1") - .25, pushes: wordAt("push", "push"), double: wordAt("double", "double"), thrust: wordAt("double", "thrust"),
-  s5: Ls("req2") - .3, twists: wordAt("req2", "spin"),
+  s1: Ls("under") - .25, oneW: wordAt("hook", "one"), weld: wordAt("hook", "weld"),        // weld push-in -> under the bridge
+  s2p: Ls("how") - .25, spin: wordAt("how", "drone") - .35,                                  // the drone on its pad spins up
+  s2: Ls("req1") - .25, lift: wordAt("req1", "climb"), pushes: wordAt("push", "push"), double: wordAt("double", "double"), thrust: wordAt("double", "thrust"),
+  s5: Ls("req2") - .3, twists: wordAt("req2", "steady"),
   cw: wordAt("cancel", "clockwise"), ccw: wordAt("cancel", "counter"), cancel: wordAt("twist", "cancel"),
-  s7: Ls("req3") - .3, tilts: wordAt("tilt", "tilts") - .05,
-  s8: Ls("back") - .25, dips: wordAt("back", "dips") - .08, push2: wordAt("back", "pushes"), ahead: wordAt("back", "ahead"),
-  s9: Ls("turn") - .3, speeds: wordAt("turn", "speed"), slows: wordAt("turn", "diagonal"), rotates: wordAt("turn", "turns"),
-  s10: Ls("req4") - .3, gust: wordAt("req4", "gust"),                                       // the gust: wide by the bridge
-  s11: wordAt("gyro", "every") - .15,                                                       // cut into the flight controller
-  gyro: wordAt("gyro", "every") + .15, wobble: wordAt("gyro", "wobble"), corrects: wordAt("gyro", "corrects"), motors: wordAt("gyro", "motors"), thousands: wordAt("gyro", "thousands"),
-  s12: Ls("four") - .3, one: wordAt("four", "one"), every: wordAt("trace", "every"),
+  s7: Ls("req3") - .3, girder: wordAt("req3", "girder"), tilts: wordAt("tilt", "tilts") - .05,
+  s8: Ls("back") - .25, dips: wordAt("back", "dips") - .08, carries: wordAt("back", "carries"), along: wordAt("back", "along"),
+  s9: Ls("turn") - .3, speeds: wordAt("turn", "speed"), slows: wordAt("turn", "diagonal"), rotates: wordAt("turn", "turns"), face: wordAt("turn", "face"),
+  s10: Ls("req4") - .3, gust: wordAt("req4", "gust"),                                       // the gust under the chord
+  s11: wordAt("gyro", "feels") - .15,                                                       // cut into the flight controller
+  wobble: wordAt("gyro", "wobble"), corrects: wordAt("gyro", "corrects"), motors: wordAt("gyro", "motors"), thousands: wordAt("gyro", "thousands"),
+  vf: Ls("holds") - .3, holds: wordAt("holds", "holds"), shot: wordAt("holds", "shot"), sharp: wordAt("holds", "sharp"),   // the photo
+  s12: Ls("four") - .3, one: wordAt("four", "one"),
   s13: Ls("zurel") - .35,
 };
-T.s4 = T.s5; T.weight = T.s5; T.hovers = T.s5;                                            // v2 has no hover beat
-T.ctrl = T.s11 + .1;
-const HOV = v3(0, 1.45, 0);
+T.gyro = T.s11 + .3; T.ctrl = T.s11 + .1;
+T.s4 = T.s5; T.weight = T.s5; T.hovers = T.s5;                                            // no hover beat
+T.climb1 = T.s5 - .35;                                                                    // the climb ends at waypoint 01
+T.go0 = T.tilts - .1; T.go1 = T.rotates - .3;                                             // the flight along the chord
+const HOV = HOLDP;
 
-// ---- slow motion: windows where the physical world (props, air, dust, micro-motion) runs slower than the voiceover.
+// ---- slow motion: windows where the physical world (props, air, drips, dust, flight) runs slower than the voiceover.
 // [start, ramp in, hold until, ramp out, speed]; the story beats stay on the voice, only the physics slows.
 const SLOMO = [
-  [-1, .01, 2.5, 1.0, .14],                                 // hook: opens in slow motion (blades visible), ramps to real speed
-  [T.s8 + .85, .35, T.dips + .7, .55, .2],                  // forward flight: the nose dips in slow motion, the push snaps back
+  [-1, .01, 2.6, 1.2, .2],                                  // hook: the drips hang in the air, then fall
+  [T.spin - .1, .3, T.s2 - .55, .45, .3],                   // the props spin up in slow motion
+  [T.s8 + .85, .35, T.dips + .7, .55, .2],                  // forward flight: the nose dips in slow motion
   [T.gust - .4, .3, T.gust + 1.1, .6, .2],                   // the gust hits in slow motion, the recovery runs at real speed
   [T.s12 + .15, .45, T.s13 - .35, .45, .15],                // hero: four motors, one brain
 ];
@@ -884,10 +984,8 @@ const HV = 5.6;                                   // hover prop speed on screen 
 
 // ---- prop speed per motor (rev/s on screen) and the glows
 function rate(i, t) {
-  if (t < T.s1) return HV;
-  if (t < T.s2) return 1.25;                                                     // slow motion macro
+  if (t < T.s2) return HV * ss(t, T.spin, T.spin + 1.5);                         // off on the pad, then the spin-up
   if (t < T.s4) return lerp(1.0, 2.0, ss(t, T.double, T.double + .7));            // lift: x2 on "double"
-  if (t < T.s5) return lerp(2.6, HV, ss(t, T.s4, T.s4 + .6));
   if (t < T.cw) return i === 0 ? lerp(0, 3.2, ss(t, T.s5 + .1, T.s5 + .9)) : 0;   // one prop alone
   if (t < T.s7) {
     if (i === 0) return 3.2;
@@ -909,120 +1007,112 @@ const simT = (t) => { const f = Math.max(0, t) / ANG_DT, k = Math.min(SIM.length
 const angleAt = (i, t) => { const f = t / ANG_DT, k = Math.min(ANG[i].length - 2, Math.floor(f)); return lerp(ANG[i][k], ANG[i][k + 1], f - k); };
 const blurOf = (r) => clamp((r - .7) / 3.2);
 
+// ---- the flight: climb, then along the chord, both eased in sim time (so slow motion slows the flight too)
+const SL0 = simT(T.lift), SL1 = simT(T.climb1), SG0 = simT(T.go0), SG1 = simT(T.go1);
+const TRAVEL = CLB.distanceTo(HOLDP), AMAX = 5.7735 * TRAVEL / ((SG1 - SG0) ** 2);
+const travK = (st) => smr(clamp((st - SG0) / (SG1 - SG0)));
+
 // ---- the drone's pose
 function droneAt(t) {
-  const p = { x: HOV.x, y: HOV.y, z: HOV.z, yaw: 0, pitch: 0, roll: 0 };
-  // wind and micro-corrections: tiny, always on (it holds still)
-  const wn = t < T.s1 ? 1 : .45, st = simT(t);
+  const st = simT(t), air = ss(t, T.lift - .05, T.lift + .6);
+  const cy = smr(clamp((st - SL0) / (SL1 - SL0))), k = travK(st);
+  const p = { x: lerp(CLB.x, HOLDP.x, k), y: lerp(GND, CLB.y, cy), z: lerp(CLB.z, HOLDP.z, k), yaw: 0, pitch: 0, roll: 0 };
+  // wind and micro-corrections: tiny, always on once it flies (it holds still)
+  const wn = air * .55;
   p.roll += wn * (.012 * Math.sin(st * 2.3) + .006 * Math.sin(st * 5.1 + 1));
   p.pitch += wn * (.008 * Math.sin(st * 1.7 + 2) + .004 * Math.sin(st * 4.3));
   p.y += wn * .006 * Math.sin(st * 1.3);
   p.x += wn * .004 * Math.sin(st * .9);
-  // hover: a small bob that settles on "it hovers"
-  if (t > T.s4 && t < T.s5) p.y += .045 * Math.sin((t - T.s4) * 3.1) * (1 - ss(t, T.s4, T.hovers + .2)) * ss(t, T.s4, T.s4 + .3);
   // twist demo: the body turns against the one spinning prop, then the pairs cancel it
   if (t > T.s5 && t < T.s7) p.yaw = .55 * ss(t, T.s5 + .5, T.twists + 1.2) * (1 - ss(t, T.ccw + .2, T.cancel + .5));
-  // forward flight: nose dips on "tilts", back motors push, glide ahead
-  if (t > T.s7 && t < T.s9) {
-    if (t < T.s8) p.pitch += -.2 * ss(t, T.tilts - .15, T.tilts + .45);
-    else {
-      p.pitch += -.26 * ss(t, T.dips - .2, T.dips + .5);
-      const u = Math.max(0, t - T.push2 + .3);
-      p.z -= .5 * u * u * .55 + .35 * Math.max(0, t - T.dips);
-    }
+  // forward flight: the pitch follows the acceleration (nose down to speed up, up to brake), plus the commanded tilt
+  if (t > T.s7) {
+    const h = .04, acc = TRAVEL * (travK(st + h) - 2 * travK(st) + travK(st - h)) / (h * h);
+    p.pitch += -.24 * acc / AMAX - .06 * ss(t, T.tilts - .15, T.tilts + .4) * (1 - ss(t, T.dips, T.along));
   }
-  // turn: yaw 90 degrees in place
-  if (t > T.s9 && t < T.s10) p.yaw = Math.PI / 2 * ss(t, T.slows + .15, T.rotates + 1.1);
-  if (t > T.s10 && t < T.s11) p.yaw = -.3;
-  if (t > T.s11) p.yaw = Math.PI / 2 - .35;
-  // the gust (sim time, so the hit plays in slow motion): pushed toward the bridge, rolled, then pulled back onto the hold point
+  // turn: yaw 90 degrees in place, to face the weld
+  if (t > T.s9) p.yaw = Math.PI / 2 * ss(t, T.slows + .15, T.rotates + 1.1);
+  // the gust (sim time, so the hit plays in slow motion): pushed toward the steel, leans back into it, pulled back onto the hold point
   if (t > T.s10 && t < T.s12) {
     const u = simT(t) - simT(T.gust);
     if (u > 0) {
-      const k = 2.1, push = u * k * Math.exp(1 - u * k);
-      p.x -= .17 * push; p.y -= .025 * push;
-      p.roll += .2 * push + .07 * Math.sin(u * 11) * Math.exp(-u * 1.8);
-      p.pitch += .05 * Math.sin(u * 8 + 1) * Math.exp(-u * 1.6);
+      const kk = 2.1, push = u * kk * Math.exp(1 - u * kk);
+      p.x -= .15 * push; p.y -= .022 * push;
+      p.pitch += .2 * push + .06 * Math.sin(u * 11) * Math.exp(-u * 1.8);
+      p.roll += .05 * Math.sin(u * 8 + 1) * Math.exp(-u * 1.6);
     }
   }
-  // end: it climbs away
-  if (t > T.s13) { const u = t - T.s13; p.y += .55 * u * u; p.z -= .45 * u; p.pitch += -.05 * ss(t, T.s13, T.s13 + 1); }
+  // end: it backs away from the bridge and climbs out
+  if (t > T.s13) { const u = t - T.s13; p.x += .2 * u * u; p.y += .13 * u * u; p.pitch += .07 * ss(t, T.s13, T.s13 + 1); }
   return p;
 }
 
-// ---- cameras: one function per shot -> {p: position, l: look-at, fov, f: focus distance, ap: aperture, sy: frame shift px}
+// ---- cameras: one function per shot -> {p: position, l: look-at, fov, f: focus distance, ap: aperture, ty: frame centre px}
+const camKeys = (t, keys) => { const k = kf(t, keys); return { p: v3(k.x, k.y, k.z), l: v3(k.lx, k.ly, k.lz), fov: k.fov, ap: k.ap, ty: 960 }; };
 const SHOTS = [
-  [0, T.spec, (t, u, D) => {             // hook, wide: the drone holds beside the truss in the wind, slow dolly in
+  [0, T.s1, (t, u, D) => camKeys(t, [     // hook: low and wide on the wet truss, a slow push in to one weld
+    [0, { x: 1.55, y: .85, z: ZW - 2.9, lx: -.85, ly: 2.15, lz: ZW + .6, fov: 42, ap: .004 }],
+    [T.oneW - .2, { x: .55, y: 1.42, z: ZW - 1.75, lx: -.86, ly: 2.0, lz: ZW + .15, fov: 35, ap: .008 }],
+    [T.s1, { x: .4, y: 1.66, z: ZW - 1.55, lx: WELD.x, ly: WELD.y, lz: WELD.z, fov: 31, ap: .012 }],
+  ])],
+  [T.s1, T.s2p, (t, u, D) => {           // under the bridge: from behind the pad, the whole route draws in
     const k = smr(u);
-    return { p: v3(HOV.x + lerp(1.3, 1.1, k), HOV.y + lerp(.36, .28, k), HOV.z - lerp(2.0, 1.75, k)), l: v3(HOV.x - .25, HOV.y + .08, HOV.z + .3), fov: 40, ap: .005, ty: 1010 };
+    return { p: v3(lerp(.34, .3, k), lerp(.4, .48, k), PAD.z + lerp(2.3, 2.0, k)), l: v3(-.42, lerp(.82, .9, k), ZW + 1.9), fov: 50, ap: .003, ty: 1000 };
   }],
-  [T.spec, T.s1, (t, u, D) => {          // hook, close: low 3/4 front orbit from the open side, push in
-    const a = lerp(.85, .66, u), r = lerp(1.45, 1.2, smr(u));
-    return { p: v3(D.x + Math.sin(a) * r, D.y + lerp(.22, .26, u), D.z - Math.cos(a) * r), l: v3(D.x, D.y - .03, D.z), fov: 36, ap: .008, ty: 960 };
+  [T.s2p, T.s2, (t, u, D) => {           // on the pad: low 3/4 front, push in while the props spin up
+    const a = lerp(.78, .52, u), r = lerp(1.0, .8, smr(u));
+    return { p: v3(D.x + Math.sin(a) * r, D.y + lerp(.09, .13, u), D.z - Math.cos(a) * r), l: v3(D.x, D.y + .01, D.z), fov: 36, ap: .01, ty: 1010 };
   }],
-  [T.s1, T.s2, (t, u, D) => {            // macro moves: side along the arm, rear, wing trailing edge, then a rise to top 3/4
-    const k = kf(t, [
-      [T.s1, { x: -.5, y: .4, z: -.9, lx: 0, ly: 0, lz: 0, fov: 38 }],
-      [T.rudder - .1, { x: -.66, y: .38, z: -.62, lx: 0, ly: .01, lz: .02, fov: 38 }],
-      [T.rudder + .3, { x: -1.0, y: .26, z: .18, lx: 0, ly: .05, lz: .1, fov: 38 }],
-      [T.flaps - .1, { x: -.95, y: .32, z: .38, lx: 0, ly: .04, lz: .1, fov: 38 }],
-      [T.flaps + .3, { x: -.55, y: .62, z: .78, lx: 0, ly: 0, lz: .04, fov: 38 }],
-      [T.just - .1, { x: -.45, y: .72, z: .7, lx: 0, ly: 0, lz: .02, fov: 38 }],
-      [T.props + .5, { x: -.02, y: 1.22, z: .3, lx: 0, ly: 0, lz: 0, fov: 40 }],
-      [T.s2, { x: -.02, y: 1.26, z: .3, lx: 0, ly: 0, lz: 0, fov: 40 }],
-    ]);
-    return { p: v3(D.x + k.x, D.y + k.y, D.z + k.z), l: v3(D.x + k.lx, D.y + k.ly, D.z + k.lz), fov: k.fov, ap: .012, ty: 930 };
-  }],
-  [T.s2, T.s4, (t, u, D) => {            // lift: side view into one rotor (front-right), pull back as thrust grows
+  [T.s2, T.s4, (t, u, D) => {            // climb: side view into one rotor, pull back as thrust grows (the world drops away)
     const m = DRONE.localToWorld(MP[1].clone());
     const k = kf(t, [[T.s2, { d: .44, h: .05, a: .55 }], [T.double, { d: .5, h: .06, a: .5 }], [T.thrust + .4, { d: .72, h: .08, a: .42 }], [T.s4, { d: .74, h: .08, a: .4 }]]);
     return { p: v3(m.x + Math.sin(k.a) * k.d, m.y + k.h, m.z - Math.cos(k.a) * k.d), l: v3(m.x, m.y + .02, m.z), fov: 36, ap: .02, ty: 1060 };
   }],
-  [T.s4, T.s5, (t, u, D) => {            // hover: front 3/4 eye level, wide enough for the four arrows and the weight arrow
-    const a = lerp(-.5, -.35, u);
-    return { p: v3(D.x + Math.sin(a) * 2.2, D.y + .2, D.z - Math.cos(a) * 2.2), l: v3(D.x, D.y - .02, D.z), fov: 34, ap: .004, ty: 900 };
+  [T.s4, T.s5, (t, u, D) => ({ p: v3(D.x + 2, D.y, D.z), l: D.clone(), fov: 34, ap: .004, ty: 960 })],   // (no hover beat)
+  [T.s5, T.s7, (t, u, D) => {            // hold heading: high from the open side, the chord below on the left
+    return { p: v3(D.x + lerp(.92, 1.0, u), D.y + lerp(2.28, 2.42, u), D.z + .32), l: v3(D.x, D.y, D.z - .04), fov: 34, ap: .003, ty: 930 };
   }],
-  [T.s5, T.s7, (t, u, D) => {            // balance: straight top view, slowly rising
-    const h = lerp(2.15, 2.35, u);
-    return { p: v3(D.x + .0, D.y + h, D.z + .28), l: v3(D.x, D.y, D.z + .02), fov: 34, ap: .003, ty: 990 };
-  }],
-  [T.s7, T.s8, (t, u, D) => {            // tilt: clean side profile
+  [T.s7, T.s8, (t, u, D) => {            // tilt: clean side profile against the truss
     return { p: v3(D.x + lerp(1.95, 1.8, u), D.y + .08, D.z + .05), l: v3(D.x, D.y + .02, D.z), fov: 32, ap: .004, ty: 950 };
   }],
-  [T.s8, T.s9, (t, u, D) => {            // forward flight: rear 3/4 chase, the world slides by
+  [T.s8, T.s9, (t, u, D) => {            // fly the girder: rear 3/4 chase, the chord slides by
     const a = lerp(2.25, 2.0, u);
     return { p: v3(D.x + Math.sin(a) * 1.75, D.y + .4, D.z - Math.cos(a) * 1.75), l: v3(D.x, D.y, D.z - .1), fov: 36, ap: .006, ty: 930 };
   }],
-  [T.s9, T.s10, (t, u, D) => {           // turn: high 3/4 over the heading ring
-    const a = lerp(-.25, .05, u);
-    return { p: v3(D.x + Math.sin(a) * 1.3, D.y + 1.85, D.z + Math.cos(a) * 1.3), l: v3(D.x, D.y - .05, D.z), fov: 36, ap: .003, ty: 990 };
+  [T.s9, T.s10, (t, u, D) => {           // turn to face the weld: high 3/4 from behind, the target beyond
+    const l = D.clone().lerp(WELD, .35);
+    return { p: v3(D.x + lerp(1.72, 1.52, u), D.y + lerp(.95, .84, u), D.z + lerp(1.32, 1.12, u)), l, fov: 38, ap: .004, ty: 880 };
   }],
-  [T.s10, T.s11, (t, u, D) => {          // the gust: wide from the front, locked on the hold point so the drift reads
+  [T.s10, T.s11, (t, u, D) => {          // the gust: along the chord, locked on the hold point so the drift toward the steel reads
     const k = smr(u);
-    return { p: v3(HOV.x + lerp(.62, .52, k), HOV.y + .2, HOV.z - lerp(1.75, 1.6, k)), l: v3(HOV.x - .2, HOV.y - .02, HOV.z + .2), fov: 38, ap: .005, ty: 980 };
+    return { p: v3(HOV.x + lerp(.42, .36, k), HOV.y + .1, HOV.z - lerp(1.65, 1.5, k)), l: v3(HOV.x - .2, HOV.y - .02, HOV.z + .1), fov: 38, ap: .005, ty: 980 };
   }],
-  [T.s11, T.s12, (t, u, D) => {          // brain: dive onto the flight controller, orbit the IMU, then pull out along a motor wire
+  [T.s11, T.vf, (t, u, D) => {           // brain: dive onto the flight controller, orbit the IMU, then pull out along a motor wire
     const k = kf(t, [
       [T.s11, { x: .3, y: .26, z: -.44, lx: 0, ly: .04, lz: 0, fov: 36 }],
       [T.s11 + .9, { x: .07, y: .1, z: -.11, lx: -.002, ly: .043, lz: -.004, fov: 34 }],
       [T.wobble + .3, { x: -.02, y: .085, z: -.1, lx: -.007, ly: .043, lz: -.008, fov: 32 }],
       [T.corrects + .6, { x: -.08, y: .09, z: -.07, lx: -.004, ly: .042, lz: -.004, fov: 34 }],
       [T.thousands + .5, { x: -.3, y: .32, z: -.34, lx: -.06, ly: .02, lz: -.06, fov: 36 }],
-      [T.s12, { x: -.62, y: .55, z: -.82, lx: 0, ly: 0, lz: 0, fov: 36 }],
+      [T.vf, { x: -.5, y: .48, z: -.66, lx: 0, ly: 0, lz: 0, fov: 36 }],
     ]);
     const p = DRONE.localToWorld(v3(k.x, k.y, k.z)), l = DRONE.localToWorld(v3(k.lx, k.ly, k.lz));
     return { p, l, fov: k.fov, ap: .035, ty: 980 };
   }],
-  [T.s12, T.s13, (t, u, D) => {          // four motors, one brain: hero, slow orbit
-    const a = lerp(-2.45, -2.3, u), r = lerp(1.05, 1.2, u);
-    return { p: v3(D.x + Math.sin(a) * r, D.y + .38, D.z - Math.cos(a) * r), l: v3(D.x, D.y - .02, D.z), fov: 34, ap: lerp(.006, .013, slowK(t)), ty: 930 };
+  [T.vf, T.s12, (t, u, D) => {           // the photo: through the drone's camera, settling, then the focus snaps onto the weld
+    const p = DRONE.localToWorld(v3(0, .022, -.09)), sh = .006 * (1 - ss(t, T.vf, T.holds + .7));
+    const l = v3(WELD.x, DBL.y1, ZW).add(v3(0, sh * Math.sin(t * 23), sh * Math.sin(t * 17 + 1) + .004));
+    return { p, l, fov: 31, ap: .065, ty: 930, ff: lerp(.62, 1, ss(t, T.sharp - .3, T.sharp + .02)), vf: true };
   }],
-  [T.s13, DUR + 1, (t, u, D) => {        // end: low, wide; it climbs away over the terrain
-    const b = v3(0, HOV.y, HOV.z);
-    return { p: v3(b.x - .55, b.y - .15, b.z + 2.4), l: v3(b.x, b.y + .35, b.z - 1), fov: 40, ap: .002, ty: 960 };
+  [T.s12, T.s13, (t, u, D) => {          // four motors, one brain: hero, slow orbit on the open side, the weld behind
+    const a = lerp(1.3, 1.05, u), r = lerp(1.05, 1.2, u);
+    return { p: v3(D.x + Math.sin(a) * r, D.y + .36, D.z - Math.cos(a) * r), l: v3(D.x - .05, D.y - .02, D.z), fov: 34, ap: lerp(.006, .013, slowK(t)), ty: 930 };
+  }],
+  [T.s13, DUR + 1, (t, u, D) => {        // end: low and wide; it backs away from the bridge and climbs out
+    return { p: v3(HOV.x + 2.5, HOV.y - .5, HOV.z - 1.5), l: v3(HOV.x + .5, HOV.y + .45, HOV.z + .2), fov: 40, ap: .002, ty: 960 };
   }],
 ];
-const SH = { GUST: 9, BRAIN: 10, HERO: 11, END: 12 };
+const SH = { GUST: 9, BRAIN: 10, VF: 11, HERO: 12, END: 13 };
 function shotAt(t) { for (let i = SHOTS.length - 1; i >= 0; i--) if (t >= SHOTS[i][0]) return i; return 0; }
 
 // ---- HTML labels pinned to 3D points (positions written each frame)
@@ -1045,76 +1135,63 @@ function frame(t) {
   const c = fn(t, clamp((t - s0) / (s1 - s0)), D);
   // polish: a short settle after each cut (the camera eases in), and a soft handheld drift
   const dist = c.p.distanceTo(c.l);
-  if (si > 0 && si < SH.END) { const k = 1 - ss(t, s0, s0 + .55); c.p.sub(c.l).multiplyScalar(1 + .07 * k).add(c.l); }
+  if (si > 0 && si < SH.END && !c.vf) { const k = 1 - ss(t, s0, s0 + .55); c.p.sub(c.l).multiplyScalar(1 + .07 * k).add(c.l); }
   const hx = .6 * Math.sin(t * .73 + 1.1) + .4 * Math.sin(t * 1.37 + .3), hy = .6 * Math.sin(t * .61 + 2.2) + .4 * Math.sin(t * 1.13), hz = Math.sin(t * .53 + .7);
-  const amp = (si === SH.BRAIN ? .0012 : .004) * dist;
+  const amp = (si === SH.BRAIN ? .0012 : c.vf ? 0 : .004) * dist;
   c.p.x += hx * amp; c.p.y += hy * amp; c.p.z += hz * amp * .6; c.l.x += hx * amp * .3; c.l.y += hy * amp * .3;
   camera.fov = c.fov; camera.position.copy(c.p); camera.up.set(0, 1, 0); camera.lookAt(c.l);
   camera.setViewOffset(W, H, 0, 960 - (c.ty ?? 960), W, H);
   camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
-  // focus on the look-at point
+  // focus on the look-at point (the photo shot racks focus onto the weld)
   cocPass.uniforms.uF.value = c.p.distanceTo(c.l) * (c.ff || 1); cocPass.uniforms.uAp.value = c.ap;
   // lights follow the drone
   key.position.copy(D).add(V.set(-1.6, 3.2, 1.2)); key.target.position.copy(D);
-  // the hero gets a slow light sweep across the metal
   const rimA = si === SH.HERO ? lerp(-.55, .75, ss(t, T.s12, T.s13)) : 0;
   rim.position.copy(D).add(V.set(2.2, 1.0, -2.6).applyAxisAngle(V2.set(0, 1, 0), rimA)); rim.target.position.copy(D);
   rim.intensity = si === SH.HERO ? 2.3 : 1.6;
   fill.position.copy(D).add(V.set(2, -.6, 2)); fill.target.position.copy(D);
 
   // props
-  const blurBoost = si === 2 ? .0 : 0;
   for (let i = 0; i < 4; i++) {
     const r = rate(i, t);
-    let glowK = 0, ringK = 0, ledK = .25;
-    // "just four propellers": each disc rings up in turn
-    const pr = ss(t, T.props - .5 + i * .14, T.props - .2 + i * .14) * (1 - ss(t, T.s2 - .4, T.s2));
-    setLines(PROPRING[i], pr);
+    let glowK = 0, ringK = 0, ledK = t < T.spin ? .05 : .25;
     if (t > T.s8 && t < T.s9 && i >= 2) { glowK = ss(t, T.s8 + .1, T.s8 + .6); ringK = glowK; ledK = 1; }
     if (t > T.s9 && t < T.s10 && i % 2 === 0) { glowK = ss(t, T.speeds - .1, T.speeds + .4) * (1 - ss(t, T.rotates + 1.2, T.rotates + 1.8)); ringK = glowK; ledK = .25 + glowK; }
-    if (t > T.motors - .4 && t < T.s13 + .6) { const g = ss(t, T.motors - .3 + i * .08, T.motors + .1 + i * .08) * (1 - ss(t, T.s13, T.s13 + .6)); ringK = Math.max(ringK, g); ledK = Math.max(ledK, .25 + g); glowK = Math.max(glowK, g * .6); }
-    lookMotor(i, angleAt(i, t), blurOf(r * speedAt(t)) + blurBoost, glowK, ringK, ledK);
+    if (t > T.motors - .4 && t < T.s13 + .6 && si !== SH.VF) { const g = ss(t, T.motors - .3 + i * .08, T.motors + .1 + i * .08) * (1 - ss(t, T.s13, T.s13 + .6)); ringK = Math.max(ringK, g); ledK = Math.max(ledK, .25 + g); glowK = Math.max(glowK, g * .6); }
+    lookMotor(i, angleAt(i, t), blurOf(r * speedAt(t)), glowK, ringK, ledK);
   }
 
-  // wind (hook) and the world
+  // wind: on the bridge in the hook, behind the flight, and the gust
   const gustW = t > T.s10 && t < T.s11 ? ss(t, T.gust - .55, T.gust - .1) * (1 - ss(t, T.gust + 1.4, T.s11)) : 0;
-  placeWind(simT(t), (1 - ss(t, T.s1 - .3, T.s1)) * .9 + (t > T.s8 && t < T.s9 ? .7 * ss(t, T.push2, T.push2 + .6) : 0) + 1.5 * gustW, D);
+  const wc = si <= 1 ? V3.set(-.2, 1.55, si === 0 ? ZW - .2 : ZW + 2.2) : D;
+  placeWind(simT(t), (si === 0 ? .5 : si === 1 ? .85 : 0) + (t > T.s8 && t < T.s9 ? .7 * ss(t, T.carries - .4, T.carries + .3) : 0) + 1.5 * gustW, wc);
 
-  // v2 story: the bridge, the hold point and the drift line (hook and gust shots), and the drift readout
-  BRIDGE.visible = si <= 1 || si === SH.GUST;
-  const holdA = si === 0 ? ss(t, .5, 1.2) * .85 : si === 1 ? .55 * (1 - ss(t, T.s1 - .5, T.s1)) : si === SH.GUST ? .9 * ss(t, T.s10, T.s10 + .4) : 0;
+  // the scenario: the drips, the flight path (drawn under the bridge, then followed), the heading line, the hold point
+  placeDrips(simT(t), (si === SH.BRAIN ? 0 : 1) * (1 - ss(t, T.s13, T.s13 + 1)));
+  const pathA = si === 1 ? 1 : si >= 2 && si <= 8 ? (si === 3 ? .7 : .5) * (si === 8 ? 1 - ss(t, T.rotates - .2, T.rotates + .6) : 1) : 0;
+  placePath(si === 1 ? ss(t, T.s1 + .35, Le("under") + .1) : 1, pathA);
+  const hdgA = si === 5 ? ss(t, T.s5 + .2, T.s5 + .6) * (1 - ss(t, T.s7 - .35, T.s7)) * .95 : si === 8 ? ss(t, T.rotates, T.rotates + .5) * .95 : 0;
+  placeHdg(hdgA, si === 8 ? Math.max(.2, D.distanceTo(WELD) - .06) : 1.2);
+  const holdA = si === 8 ? .75 * ss(t, T.rotates + .2, T.face + .3) : si === SH.GUST ? .9 * ss(t, T.s10, T.s10 + .4) : 0;
   placeHold(HOV, D, holdA, si === SH.GUST ? .95 : 0);
   { const de = document.getElementById("v_drift"); if (de) { const v = Math.round(Math.hypot(D.x - HOV.x, D.z - HOV.z) * 100) + " CM"; if (de.textContent !== v) de.textContent = v; de.classList.toggle("on", t > T.gust + .2); } }
-
-  // ghosts on "no wings / no rudder / no flaps"
-  const flick = (a, b) => { const on = ss(t, a, a + .22) * (1 - ss(t, b - .2, b)); return on * (.75 + .25 * Math.sin(t * 60)); };
-  setLines(GH_WING, flick(T.wings, T.rudder + .05) + flick(T.flaps - .1, T.just - .05) * .35);
-  setLines(GH_RUDDER, flick(T.rudder, T.flaps));
-  setLines(GH_TAIL, flick(T.rudder, T.flaps) * .5);
-  setLines(GH_FLAP, flick(T.flaps, T.just - .05));
 
   // lift: airflow through the front-right rotor, the thrust arrow grows x4 on "four times the thrust"
   const liftOn = t > T.s2 - .1 && t < T.s4 + .1;
   for (let i = 0; i < 4; i++) {
     let amt = 0, sp = 1;
     if (liftOn && i === 1) { amt = ss(t, T.s2 + .1, T.pushes + .2); sp = lerp(.55, 1.15, ss(t, T.double, T.double + .7)); }
-    if (t > T.s4 && t < T.s5) { amt = .55 * ss(t, T.s4 + .2, T.s4 + .8); sp = 1; }
     if (t > T.s8 && t < T.s9 && i >= 2) { amt = .5 * ss(t, T.s8 + .2, T.s8 + .8); sp = 1.2; }
     placeFlow(i, simT(t), amt, sp, i === 1 && liftOn ? .5 : .36);
   }
   const big = ss(t, T.pushes - .1, T.pushes + .5), x4 = ss(t, T.thrust - .55, T.thrust + .35);
   setArrow(BIG, lerp(.035, .11, x4) * big, liftOn ? big : 0, lerp(.8, 1.1, x4));
-
-  // hover: four thrust arrows up, the weight arrow down
-  const hov = t > T.s4 && t < T.s5 ? ss(t, T.s4 + .1, T.s4 + .5) * (1 - ss(t, T.s5 - .3, T.s5)) : 0;
-  const bal = ss(t, T.weight - .2, T.hovers + .1);
   for (let i = 0; i < 4; i++) {
-    let len = lerp(.075, .095, bal) * hov, a = hov;
-    if (t > T.s7 && t < T.s9) { const f = t < T.s8 ? ss(t, T.tilts, T.tilts + .4) : 1; const fo = t < T.s9 ? 1 - ss(t, T.s9 - .3, T.s9) : 0; a = f * fo * .95; len = (i >= 2 && t > T.s8 ? .19 : .13) * a; }
+    let len = 0, a = 0;
+    if (t > T.s7 && t < T.s9) { const f = t < T.s8 ? ss(t, T.tilts, T.tilts + .4) : 1; const fo = 1 - ss(t, T.s9 - .3, T.s9); a = f * fo * .95; len = (i >= 2 && t > T.s8 ? .19 : .13) * a; }
     setArrow(THR[i], len, a);
   }
-  WGT.position.copy(DRONE.localToWorld(CG.clone())).add(V.set(0, -.06, 0));
-  setArrow(WGT, .19 * hov, hov * ss(t, T.weight - .35, T.weight + .15), 1.2);
+  setArrow(WGT, 0, 0);
 
   // balance: the body arc and the start ghost (twist), then the paired arcs (cancel)
   const tw = t > T.s5 && t < T.s7;
@@ -1133,41 +1210,46 @@ function frame(t) {
     ARC[i].rotation.y = -(t * 1.1) * MOT[i].dir * .25;
     setArc(ARC[i], p, a * .95);
   }
+  for (const g of [GH_WING, GH_RUDDER, GH_TAIL, GH_FLAP]) setLines(g, 0);
+  for (let i = 0; i < 4; i++) setLines(PROPRING[i], 0);
 
   // turn: the heading ring under the drone
-  const tn = t > T.s9 - .1 && t < T.s10 ? ss(t, T.s9, T.s9 + .5) * (1 - ss(t, T.s10 - .3, T.s10)) : 0;
+  const tn = si === 8 ? ss(t, T.s9, T.s9 + .5) * (1 - ss(t, T.s10 - .3, T.s10)) : 0;
   HEADING.position.copy(D).add(V.set(0, -.15, 0)); HEADING.userData.needle.rotation.y = P.yaw;
   setLines(HEADING, tn * .9);
 
   // brain: chip frames, the gyro gizmo, pulses to the motors
-  const br = t > T.s11 - .05 && t < T.s13 + .4;
-  IMU_FR.userData.m.opacity = br ? ss(t, T.gyro - .3, T.gyro + .2) * (1 - ss(t, T.s13 - .2, T.s13 + .3)) : 0;
+  const br = si === SH.BRAIN;
+  IMU_FR.userData.m.opacity = br ? ss(t, T.gyro - .3, T.gyro + .2) : 0;
   MCU_FR.userData.m.opacity = br ? ss(t, T.ctrl - .2, T.ctrl + .3) * (1 - ss(t, T.gyro, T.gyro + .5)) * .9 : 0;
   setLines(GYRO, br ? ss(t, T.gyro, T.gyro + .4) * (1 - ss(t, T.corrects + .6, T.corrects + 1.2)) : 0);
   GYRO.rotation.set(-P.pitch * 2, 0, -P.roll * 2);
-  placeBeads(t, br ? ss(t, T.corrects - .3, T.corrects + .3) * (1 - ss(t, T.s13, T.s13 + .5)) : 0, lerp(.8, 1.7, ss(t, T.corrects, T.thousands + .4)));
-  glowL.position.copy(DRONE.localToWorld(v3(0, FC_Y + .02, 0))); glowL.intensity = br ? .02 * ss(t, T.ctrl - .2, T.ctrl + .3) * (1 - ss(t, T.s12, T.s13)) : 0;
+  placeBeads(t, (br || si === SH.HERO) ? ss(t, T.corrects - .3, T.corrects + .3) * (1 - ss(t, T.s13, T.s13 + .5)) : 0, lerp(.8, 1.7, ss(t, T.corrects, T.thousands + .4)));
+  glowL.position.copy(DRONE.localToWorld(v3(0, FC_Y + .02, 0))); glowL.intensity = br ? .02 * ss(t, T.ctrl - .2, T.ctrl + .3) : 0;
 
-  // world fades for the end card
+  // world, grade and the shutter flash on "sharp"
   TERR.children[0].material.opacity = .26 * (t > T.s13 ? 1 + .3 * ss(t, T.s13, T.s13 + 1) : 1);
   renderer.toneMappingExposure = si === SH.BRAIN ? .7 : 1;
   grade.uniforms.uTime.value = t;
-  grade.uniforms.uVig.value = .32 + .14 * slowK(t);                        // slow motion reads tighter
-  placeMotes(simT(t), 1 - ss(t, T.s13, T.s13 + 1));
+  grade.uniforms.uVig.value = .32 + .14 * slowK(t) + (c.vf ? .12 : 0);
+  placeMotes(simT(t), (c.vf ? .4 : 1) * (1 - ss(t, T.s13, T.s13 + 1)));
   grade.uniforms.uTop.value = .55;
-  grade.uniforms.uDark.value = .35 * ss(t, T.s13 + .4, T.s13 + 1.4);
-  grade.uniforms.uFlash.value = 0;
+  grade.uniforms.uDark.value = .6 * ss(t, T.s13 + .4, T.s13 + 1.4);
+  grade.uniforms.uFlash.value = t > T.sharp ? .75 * Math.exp(-(t - T.sharp) * 9) : 0;
 
   // pinned labels
   const lbl = (id, p, a, dx, dy) => pin(id, p, a, dx, dy);
   for (let i = 0; i < 4; i++) {
     const a = tw ? (i === 0 ? ss(t, T.s5 + .6, T.s5 + 1) : i === 2 ? ss(t, T.cw, T.cw + .4) : ss(t, T.ccw, T.ccw + .4)) * (1 - ss(t, T.s7 - .35, T.s7)) : 0;
-    lbl("rot" + i, DRONE.localToWorld(along(i, R_ARM + .07, .04)), a);
+    lbl("rot" + i, DRONE.localToWorld(along(i, R_ARM + .07, .04)), a, i === 2 ? -235 : 0, i === 2 ? 75 : 0);   // the bottom label steps aside of the captions
   }
-  lbl("mg", WGT.position.clone().add(V.set(0, -.12, 0)), hov * ss(t, T.weight - .2, T.weight + .3), 170, 0);
-  lbl("thr", DRONE.localToWorld(MP[1].clone().add(V.set(0, .2, 0))), 0);
   lbl("imu", DRONE.localToWorld(FC.userData.imu.clone().add(V.set(0, .004, 0))), br ? ss(t, T.gyro, T.gyro + .3) * (1 - ss(t, T.thousands + .2, T.thousands + .6)) : 0, -150, -40);
   lbl("mcu", DRONE.localToWorld(FC.userData.mcu.clone().add(V.set(0, .004, 0))), br ? ss(t, T.ctrl, T.ctrl + .3) * (1 - ss(t, T.gyro - .1, T.gyro + .3)) : 0, 120, -70);
+  const tgA = si === 0 ? ss(t, T.weld - .1, T.weld + .2) : si === 1 ? 1 - ss(t, T.s2p - .4, T.s2p) : si === 8 ? ss(t, T.face - .3, T.face + .1) * (1 - ss(t, T.s10 - .3, T.s10)) : 0;
+  lbl("tgt", WELD, tgA);
+  { const e = LABELS.tgt; if (e) e.classList.toggle("lock", si !== 0 || t > T.weld + .35); }
+  lbl("lz", V3.copy(PAD).add(V.set(0, .02, 0)), si === 1 ? ss(t, T.s1 + .3, T.s1 + .7) * (1 - ss(t, T.s2p - .4, T.s2p)) : 0, 0, 46);
+  lbl("wp2", HOV.clone().add(V.set(0, .09, 0)), si === 1 ? ss(t, Le("under") - .1, Le("under") + .3) * (1 - ss(t, T.s2p - .4, T.s2p)) : 0, 0, -40);
 }
 
 // ---------------------------------------------------------------- boot: textures after the fonts load, then render on every hf-seek
@@ -1178,7 +1260,7 @@ async function buildTextures() {
     g.fillStyle = "#596069"; g.fillRect(0, 0, 18, h);
     g.font = "700 96px 'Barlow Condensed'"; g.fillStyle = "#D9DDE1"; g.fillText("LiPo 6S", 52, 118);
     g.font = "500 44px 'IBM Plex Mono'"; g.fillStyle = "#A9B0B7"; g.fillText("22.2V  5000mAh", 56, 192);
-    g.font = "600 30px 'IBM Plex Mono'"; g.fillStyle = "#8FC4FF"; g.fillText("ZUREL // FLT-01", 640, 224);
+    g.font = "600 30px 'IBM Plex Mono'"; g.fillStyle = "#8FC4FF"; g.fillText("FLT-01", 760, 224);
     g.strokeStyle = "#A9B0B7"; g.lineWidth = 4; for (let k = 0; k < 6; k++) { g.strokeRect(640 + k * 58, 76, 44, 96); g.fillStyle = k < 5 ? "#A9B0B7" : "#3A4047"; g.fillRect(648 + k * 58, 84, 28, 80); }
   });
   for (const [m, k] of LATE) if (TEX[k]) { m.map = TEX[k]; m.needsUpdate = true; }

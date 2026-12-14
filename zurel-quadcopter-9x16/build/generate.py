@@ -1,4 +1,4 @@
-"""ZUREL "How a quadcopter flies" reel: writes index.html and assets/js/quad.js. 1080x1920, 30 fps, about 54 s.
+"""ZUREL "How a quadcopter flies" reel, v3 (bridge-inspection scenario): writes index.html and assets/js/quad.js. 1080x1920, 30 fps, about 53 s.
 
 The 3D film (build/js/*.js joined into assets/js/quad.js, Three.js, drawn on hf-seek) plays full frame. This file adds
 the HTML layer in ZUREL's brand (brands/zurel/brand.md), a blend of the two client references: the mono breadcrumb, the
@@ -63,62 +63,53 @@ def chapters(K):
     h = []
     T = {
         "s2": Ls("req1") - .25, "s5": Ls("req2") - .3, "s7": Ls("req3") - .3, "s10": Ls("req4") - .3,
-        "s11": wd("gyro", "every") - .15, "s12": Ls("four") - .3, "s13": Ls("zurel") - .35,
+        "s11": wd("gyro", "feels") - .15, "vf": Ls("holds") - .3, "s12": Ls("four") - .3, "s13": Ls("zurel") - .35,
     }
     # brand lock (client brief 2026-12-13): small labels top-left and top-right, on from frame 0 until the end card
     h.append('<div id="brand"><span><em>ZUREL</em> / HOW IT WORKS</span><span>QUADCOPTER</span></div>')
     add(f'tl.to("#brand",{{opacity:0,duration:.35}},{T["s13"] + .2:.3f});')
-    # the hook is a spec: one requirement, typed in on the voice, then collapsed to the single line it is
-    h.append('<div id="spec"><div class="sh"><span>SPEC // REQ-001</span><span>STATUS: OPEN</span></div>'
-             '<div class="sl" id="sl1">HOLD POSITION</div><div class="sl" id="sl2">NEXT TO A <em>BRIDGE.</em></div>'
-             '<div class="sl" id="sl3">IN A <em>GUST.</em></div><div class="sl" id="sl4">WITH <em>NO PILOT INPUT.</em></div></div>'
-             '<div id="specl"><b>REQ-001</b> HOLD POSITION IN WIND. NO PILOT INPUT.</div>')
-    HIDE.extend(["#sl2", "#sl3", "#sl4", "#specl"])
-    for sid, w in (("sl2", wd("hook", "next")), ("sl3", wd("hook", "in")), ("sl4", wd("hook", "with"))):
+    # the hook is a mission brief, typed in on the voice; it is tagged as an illustrative scenario
+    h.append('<div id="spec"><div class="sh"><span>MISSION // INSPECTION</span><span>ILLUSTRATIVE SCENARIO</span></div>'
+             '<div class="sl" id="sl1">AFTER A <em>STORM.</em></div><div class="sl" id="sl2">ONE <em>WELD.</em></div>'
+             '<div class="sl" id="sl3">UNDER A <em>BRIDGE.</em></div><div class="sl" id="sl4">IN THE <em>WIND.</em></div></div>')
+    HIDE.extend(["#sl2", "#sl3", "#sl4"])
+    for sid, w in (("sl2", wd("hook", "one")), ("sl3", wd("under", "under")), ("sl4", wd("under", "in"))):
         add(f'tl.fromTo("#{sid}",{{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"}},{{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"}},{w - .06:.3f});')
         EV.append([round(w - .06, 3), "specline"])
-    add(f'tl.to("#spec",{{opacity:0,y:-20,duration:.35,ease:"power2.in"}},{Ls("spec") - .3:.3f});')
-    add(f'tl.fromTo("#specl",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{wd("spec", "one") - .05:.3f});')
-    add(f'tl.to("#specl",{{opacity:0,duration:.25}},{Ls("nowings") - .45:.3f});')
+    add(f'tl.to("#spec",{{opacity:0,y:-20,duration:.35,ease:"power2.in"}},{Ls("how") - .3:.3f});')
     chs = [
-        ("c1", "REQ 01", "LIFT", "STAY <em>UP</em>", "", "lift", T["s2"], T["s5"]),
-        ("c2", "REQ 02", "BALANCE", "DON'T <em>SPIN</em>", "", "twist", T["s5"], T["s7"]),
-        ("c3", "REQ 03", "CONTROL", "MOVE ON <em>COMMAND</em>", "", None, T["s7"], T["s10"]),
-        ("c4", "REQ 04", "STABILITY", "REJECT THE <em>GUST</em>", "", None, T["s10"], T["s12"]),
+        ("c1", "STEP 01", "LIFT", "<em>CLIMB</em>", "", "lift", T["s2"], T["s5"]),
+        ("c2", "STEP 02", "BALANCE", "HOLD <em>HEADING</em>", "", "twist", T["s5"], T["s7"]),
+        ("c3", "STEP 03", "CONTROL", "FLY THE <em>GIRDER</em>", "", None, T["s7"], T["s10"]),
+        ("c4", "STEP 04", "STABILITY", "HOLD IN THE <em>GUST</em>", "", None, T["s10"], T["s11"] + .4),
     ]
     for i, (cid, num, name, title, sub, fk, a, z) in enumerate(chs):
-        same = i > 0 and chs[i - 1][1] == num
         h.append(f'<div class="chap" id="{cid}"><div class="kick"><i>{num}</i><span>{name}</span><u></u></div>'
                  f'<h2>{title}</h2>' + (f'<div class="fx">{K[fk]}</div>' if fk else "") + '</div>')
         HIDE.append(f"#{cid}")
-        if same:
-            add(f'tl.set("#{cid}",{{opacity:1}},{a:.3f}); tl.set("#{chs[i - 1][0]}",{{opacity:0}},{a:.3f});')
-            add(f'tl.fromTo("#{cid} h2, #{cid} p, #{cid} .fx",{{opacity:0,y:18}},{{opacity:1,y:0,duration:.35,stagger:.06,ease:"power3.out"}},{a:.3f});')
-        else:
-            add(f'tl.set("#{cid}",{{opacity:1}},{a:.3f});')
-            add(f'tl.fromTo("#{cid} .kick",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.35,ease:"power3.out"}},{a:.3f});')
-            add(f'tl.fromTo("#{cid} .kick u",{{scaleX:0}},{{scaleX:1,duration:.5,ease:"power2.out"}},{a + .1:.3f});')
-            add(f'tl.fromTo("#{cid} h2",{{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"}},{{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"}},{a + .08:.3f});')
-            if fk:
-                add(f'tl.fromTo("#{cid} .fx",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.4,ease:"power2.out"}},{a + .3:.3f});')
-            hold = 3.0 if fk else 2.2
-            add(f'tl.to("#{cid} h2' + (f', #{cid} .fx' if fk else '') + f'",{{opacity:0,y:-14,duration:.35,ease:"power2.in"}},{a + hold:.3f});')
-            EV.append([round(a, 3), "chapter"])
-        nxt = chs[i + 1] if i + 1 < len(chs) else None
-        if not (nxt and nxt[1] == num):
-            add(f'tl.to("#{cid}",{{opacity:0,duration:.22}},{z - .25:.3f});')
+        add(f'tl.set("#{cid}",{{opacity:1}},{a:.3f});')
+        add(f'tl.fromTo("#{cid} .kick",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.35,ease:"power3.out"}},{a:.3f});')
+        add(f'tl.fromTo("#{cid} .kick u",{{scaleX:0}},{{scaleX:1,duration:.5,ease:"power2.out"}},{a + .1:.3f});')
+        add(f'tl.fromTo("#{cid} h2",{{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"}},{{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"}},{a + .08:.3f});')
+        if fk:
+            add(f'tl.fromTo("#{cid} .fx",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.4,ease:"power2.out"}},{a + .3:.3f});')
+        hold = 3.0 if fk else 2.2
+        add(f'tl.to("#{cid} h2' + (f', #{cid} .fx' if fk else '') + f'",{{opacity:0,y:-14,duration:.35,ease:"power2.in"}},{a + hold:.3f});')
+        EV.append([round(a, 3), "chapter"])
+        add(f'tl.to("#{cid}",{{opacity:0,duration:.22}},{z - .25:.3f});')
     return "".join(h), T
 
 
 def panels(T):
-    """Small mono HUD panels (reference 2). Numbers that move are written by the inline seek script."""
+    """Small mono HUD panels. Numbers that move are written by the inline seek script."""
     h = []
     th = wd("double", "double")
     P = [
         ("p1", th - .3, T["s5"], [("THRUST", '<b id="v_thr">x1.0</b>')]),
-        ("p3", wd("cancel", "clockwise") - .2, T["s7"], [("NET TWIST", '<b id="v_net">TWISTING</b>')]),
+        ("p3", wd("req2", "camera") - .1, T["s7"], [("HEADING", '<b id="v_hd1">000&deg;</b><small class="note" id="v_hd1n">HOLDING</small>')]),
+        ("p8", wd("turn", "diagonal") - .2, T["s10"], [("HEADING", '<b id="v_hd2">000&deg;</b><small class="note" id="v_hd2n">TURNING</small>')]),
         ("p7", T["s10"] + .35, T["s11"], [("HOLD ERROR", '<b id="v_drift">0 CM</b><small class="note">ILLUSTRATIVE</small>')]),
-        ("p6", wd("gyro", "thousands") - .5, T["s12"], [("UPDATES / SEC", '<b id="v_ups">0</b>')]),
+        ("p6", wd("gyro", "thousands") - .5, T["vf"], [("UPDATES / SEC", '<b id="v_ups">0</b>')]),
     ]
     for pid, a, z, rows in P:
         cells = "".join(f'<div class="cell"><small>{k}</small>{v}</div>' for k, v in rows)
@@ -126,19 +117,45 @@ def panels(T):
         HIDE.append(f"#{pid}")
         add(f'tl.fromTo("#{pid}",{{opacity:0,y:24,xPercent:-50,x:0}},{{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"}},{a:.3f});')
         add(f'tl.to("#{pid}",{{opacity:0,duration:.2}},{z - .22:.3f});')
+    # the altitude ladder during the climb (no numbers: pad to deck)
+    ticks = "".join(f'<s style="top:{60 + k * 34}px"></s>' for k in range(16))
+    h.append(f'<div id="alt"><small>ALT</small><div class="lad">{ticks}<em class="deck">DECK</em><em class="pad">PAD</em>'
+             '<div class="mk" id="altm"><span id="altt">ON PAD</span></div></div></div>')
+    HIDE.append("#alt")
+    a = wd("req1", "climb") - .4
+    add(f'tl.fromTo("#alt",{{opacity:0,x:30}},{{opacity:1,x:0,duration:.4,ease:"power3.out"}},{a:.3f});')
+    add(f'tl.to("#alt",{{opacity:0,duration:.25}},{T["s5"] - .3:.3f});')
     return "".join(h)
 
 
-KEY = {"wings", "rudder", "flaps", "four", "propellers", "down", "double", "times", "thrust", "spec", "requirement",
-       "spin", "clockwise", "counter-", "cancel", "move", "tilts", "dips", "ahead", "diagonal", "turns", "gust",
-       "gyroscope", "wobble", "thousands", "corrects", "one", "brain", "physics", "up", "met"}
-NOT_KEY = {("thrust", "back"), ("one", "turn"), ("up", "back"), ("up", "turn"), ("four", "gyro"), ("one", "spec"), ("up", "req1")}
+def viewfinder(T):
+    """The photo: the drone's camera view, focus box, and the capture on "sharp"."""
+    g = "".join(f'<s class="g{k}"></s>' for k in range(4))
+    h = (f'<div id="vf"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>{g}'
+         '<div class="vt"><span>CAM 01 // GIMBAL</span><span><b class="rec"></b>REC</span></div>'
+         '<div class="fb" id="vffb"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><u id="vfscan"></u></div>'
+         '<div class="vb"><span>AF-C</span><span id="vfs">FOCUSING</span><span>TARGET // WELD</span></div></div>')
+    HIDE.extend(["#vf", "#vfscan"])
+    sharp = wd("holds", "sharp")
+    add(f'tl.fromTo("#vf",{{opacity:0,scale:1.04}},{{opacity:1,scale:1,duration:.3,ease:"power3.out"}},{T["vf"]:.3f});')
+    add(f'tl.fromTo("#vfscan",{{opacity:0,y:0}},{{opacity:1,y:218,duration:.9,ease:"none"}},{wd("holds", "shot") - .1:.3f});')
+    add(f'tl.to("#vfscan",{{opacity:0,duration:.1}},{wd("holds", "shot") + .8:.3f});')
+    add(f'tl.set("#vffb",{{attr:{{class:"fb on"}}}},{sharp:.3f});')
+    add(f'tl.to("#vf",{{opacity:0,duration:.2}},{T["s12"] - .2:.3f});')
+    EV.append([round(sharp, 3), "shutter"])
+    return h
+
+
+KEY = {"drone", "shot", "climb", "down", "double", "four", "times", "thrust", "camera", "steady", "clockwise", "counter-",
+       "cancel", "girder", "tilts", "dips", "along", "diagonal", "turns", "weld", "gust", "gyroscope", "wobble", "thousands",
+       "corrects", "holds", "sharp", "one", "brain"}
+NOT_KEY = {("four", "gyro"), ("one", "turn"), ("one", "req1"), ("four", "req4")}
 
 
 def captions():
     html, allch = [], []
     for k, (a, z) in LN.items():
-        if k in ("zurel", "hook"):
+        if k in ("zurel", "hook", "under"):
             continue
         ws = [w for w in WORDS if w["line"] == k]
         chunks, cur = [], []
@@ -178,6 +195,10 @@ def labels():
     for i, (txt, cls) in enumerate([("CW", "b"), ("CCW", "w"), ("CW", "b"), ("CCW", "w")]):
         h.append(f'<div class="pin {cls}" data-anchor="rot{i}">{txt}</div>')
     h.append('<div class="pin b lead" data-anchor="imu">IMU &middot; GYROSCOPE</div>')
+    h.append('<div class="tgt" data-anchor="tgt"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>'
+             '<b></b><span>TARGET // GIRDER WELD</span></div>')
+    h.append('<div class="pin w" data-anchor="lz">LAUNCH PAD</div>')
+    h.append('<div class="pin b" data-anchor="wp2">WP 02 // HOLD POINT</div>')
     return "".join(h)
 
 
@@ -198,21 +219,28 @@ def endcard(T):
 
 
 def checklist(T):
-    """Over the hero: the four requirements tick off as the voice says "every requirement, traced back to physics"."""
-    rows = [("REQ 01", "STAY UP"), ("REQ 02", "DON'T SPIN"), ("REQ 03", "MOVE ON COMMAND"), ("REQ 04", "REJECT THE GUST")]
-    h = '<div id="trace"><div class="th"><span>REQ-001</span><span>TRACEABILITY</span></div>'
+    """The mission plan: shown when the drone is on its pad ("here's how"), then again over the hero, where all four
+    steps tick off and the photo is logged."""
+    rows = [("01", "CLIMB"), ("02", "HOLD HEADING"), ("03", "FLY THE GIRDER"), ("04", "HOLD IN THE GUST")]
+    h = '<div id="trace"><div class="th"><span>MISSION PLAN</span><span>4 STEPS</span></div>'
     for i, (n, t) in enumerate(rows):
         h += f'<div class="tr" id="tr{i}"><i>{n}</i><span>{t}</span><u><s></s></u></div>'
-    h += '<div class="tf" id="tf">TRACED TO <em>PHYSICS</em></div></div>'
+    h += '<div class="tf" id="tf">TARGET IMAGE: <em>CAPTURED</em></div></div>'
     HIDE.extend(["#trace", "#tf"] + [f"#tr{i}" for i in range(4)] + [f"#tr{i} s" for i in range(4)])
-    a, r = wd("trace", "every") - .12, wd("trace", "requirement")
+    a = Ls("how") - .05
     add(f'tl.fromTo("#trace",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{a:.3f});')
     for i in range(4):
-        add(f'tl.fromTo("#tr{i}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.25,ease:"power3.out"}},{a + .08 + i * .09:.3f});')
+        add(f'tl.fromTo("#tr{i}",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.25,ease:"power3.out"}},{a + .12 + i * .1:.3f});')
+        EV.append([round(a + .12 + i * .1, 3), "row"])
+    add(f'tl.to("#trace",{{opacity:0,y:-16,duration:.3,ease:"power2.in"}},{T["s2"] - .3:.3f});')
+    b = T["s12"]
+    add(f'tl.fromTo("#trace",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.35,ease:"power3.out",immediateRender:false}},{b:.3f});')
+    r = wd("four", "four") + .05
+    for i in range(4):
         add(f'tl.fromTo("#tr{i} s",{{opacity:0,scale:1.8}},{{opacity:1,scale:1,duration:.22,ease:"back.out(2)"}},{r + i * .2:.3f});')
         add(f'tl.set("#tr{i}",{{attr:{{class:"tr on"}}}},{r + i * .2:.3f});')
         EV.append([round(r + i * .2, 3), "tick"])
-    add(f'tl.fromTo("#tf",{{opacity:0,y:12}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{wd("trace", "physics") - .1:.3f});')
+    add(f'tl.fromTo("#tf",{{opacity:0,y:12}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},{wd("four", "one") - .1:.3f});')
     add(f'tl.to("#trace",{{opacity:0,y:-16,duration:.3,ease:"power2.in"}},{T["s13"] - .15:.3f});')
     return h
 
@@ -252,7 +280,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 #trace .tr u s { position: absolute; left: 14px; top: 5px; width: 13px; height: 25px; border: solid #73B7FF; border-width: 0 5px 5px 0; transform: rotate(45deg); }
 #trace .tf { margin-top: 16px; font: 700 40px/1 "Barlow Condensed"; letter-spacing: 3px; color: #F5F7FA; }
 #trace .tf em { font-style: normal; color: #73B7FF; }
-.hud .note { margin: 10px 0 0; font: 500 16px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #6A7076; text-align: center; }
+.hud .note { margin: 10px 0 0; font: 500 17px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #8F959B; text-align: center; }
 .hookt { position: absolute; left: 70px; right: 70px; top: 330px; display: flex; flex-direction: column; }
 .hookt small { font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #73B7FF; margin-bottom: 22px; }
 .hookt b { font: 700 128px/.92 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
@@ -273,7 +301,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 .hud .tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; } .hud .tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; }
 .hud .bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; } .hud .br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
 .hud .cell { flex: 1; padding: 0 22px; border-left: 1px solid rgba(245,247,250,.12); } .hud .cell:first-of-type { border-left: 0; }
-.hud small { display: block; font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #757575; margin-bottom: 12px; white-space: nowrap; }
+.hud small { display: block; font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #8F959B; margin-bottom: 12px; white-space: nowrap; }
 .hud b { display: block; font: 700 76px/1 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; white-space: nowrap; text-align: center; } .hud small { text-align: center; } .hud b.on { color: #73B7FF; }
 .hud sub { font-size: .6em; }
 .pin { position: absolute; left: 0; top: 0; padding: 8px 14px 9px; font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 2px; border-radius: 4px; white-space: nowrap; opacity: 0; background: rgba(6,7,8,.7); }
@@ -285,6 +313,43 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 #endc .tag em { font-style: normal; color: #73B7FF; }
 #endc .url { position: absolute; left: 0; right: 0; top: 1015px; text-align: center; font: 500 26px/1 "IBM Plex Mono"; letter-spacing: 6px; color: #8A9096; }
 #endc .fol { position: absolute; left: 50%; top: 1360px; transform: translateX(-50%); white-space: nowrap; padding: 18px 30px 20px; border: 1px solid rgba(115,183,255,.6); background: rgba(115,183,255,.08); font: 500 26px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #DCEBFF; }
+.tgt { position: absolute; left: 0; top: 0; width: 250px; height: 250px; opacity: 0; }
+.tgt.lock { width: 176px; height: 176px; }
+.tgt i { position: absolute; width: 34px; height: 34px; border: 0 solid #F5F7FA; }
+.tgt.lock i { border-color: #73B7FF; box-shadow: 0 0 18px rgba(115,183,255,.35); }
+.tgt .tl { left: 0; top: 0; border-left-width: 4px; border-top-width: 4px; } .tgt .tr { right: 0; top: 0; border-right-width: 4px; border-top-width: 4px; }
+.tgt .bl { left: 0; bottom: 0; border-left-width: 4px; border-bottom-width: 4px; } .tgt .br { right: 0; bottom: 0; border-right-width: 4px; border-bottom-width: 4px; }
+.tgt b { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid #F5F7FA; }
+.tgt.lock b { border-color: #73B7FF; }
+.tgt span { position: absolute; left: 50%; top: 100%; margin-top: 16px; transform: translateX(-50%); white-space: nowrap; padding: 8px 14px 9px; background: rgba(6,7,8,.72); border: 1px solid rgba(245,247,250,.45); font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #F5F7FA; }
+.tgt.lock span { border-color: rgba(115,183,255,.8); color: #A4CEFF; }
+#alt { position: absolute; right: 64px; top: 470px; width: 170px; height: 640px; }
+#alt small { display: block; text-align: right; font: 500 22px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #73B7FF; margin-bottom: 14px; }
+#alt .lad { position: relative; height: 600px; border-right: 2px solid rgba(245,247,250,.35); }
+#alt .lad s { position: absolute; right: 0; width: 22px; height: 2px; background: rgba(245,247,250,.35); }
+#alt .lad s:nth-child(4n+1) { width: 40px; background: rgba(245,247,250,.6); }
+#alt em { position: absolute; right: 52px; font: 500 20px/1 "IBM Plex Mono"; font-style: normal; letter-spacing: 3px; color: #8A9096; }
+#alt .deck { top: 50px; color: #A4CEFF; } #alt .pad { top: 562px; }
+#alt .mk { position: absolute; right: -2px; top: 570px; width: 150px; height: 3px; background: #73B7FF; box-shadow: 0 0 14px rgba(115,183,255,.6); }
+#alt .mk span { position: absolute; right: 0; bottom: 10px; white-space: nowrap; padding: 6px 10px 7px; background: rgba(6,7,8,.72); border: 1px solid rgba(115,183,255,.7); font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #DCEBFF; }
+#vf { position: absolute; left: 70px; right: 70px; top: 330px; height: 1150px; }
+#vf > i { position: absolute; width: 70px; height: 70px; border: 0 solid #F5F7FA; }
+#vf > .tl { left: 0; top: 0; border-left-width: 4px; border-top-width: 4px; } #vf > .tr { right: 0; top: 0; border-right-width: 4px; border-top-width: 4px; }
+#vf > .bl { left: 0; bottom: 0; border-left-width: 4px; border-bottom-width: 4px; } #vf > .br { right: 0; bottom: 0; border-right-width: 4px; border-bottom-width: 4px; }
+#vf > s { position: absolute; background: rgba(245,247,250,.16); }
+#vf .g0 { left: 33.33%; top: 0; bottom: 0; width: 1px; } #vf .g1 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+#vf .g2 { top: 33.33%; left: 0; right: 0; height: 1px; } #vf .g3 { top: 66.66%; left: 0; right: 0; height: 1px; }
+#vf .vt, #vf .vb { position: absolute; left: 34px; right: 34px; display: flex; justify-content: space-between; font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #F5F7FA; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+#vf .vt { top: 30px; } #vf .vb { bottom: 30px; }
+#vf .rec { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #FF4D4D; margin-right: 12px; vertical-align: 1px; }
+#vfs.on { color: #73B7FF; }
+#vf .fb { position: absolute; left: 50%; top: 490px; width: 300px; height: 220px; margin-left: -150px; overflow: hidden; }
+#vf .fb i { position: absolute; width: 30px; height: 30px; border: 0 solid #F5F7FA; }
+#vf .fb.on i { border-color: #73B7FF; }
+#vf .fb .tl { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; } #vf .fb .tr { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+#vf .fb .bl { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; } #vf .fb .br { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+#vf .fb u { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #73B7FF; box-shadow: 0 0 12px #73B7FF; }
+#spec .sh span:last-child { color: #A4CEFF; }
 """
 
 SEEK = r"""
@@ -296,20 +361,20 @@ SEEK = r"""
         const set = (id, v, on) => { const e = $(id); if (!e) return; if (e.textContent !== v) e.textContent = v; e.classList.toggle("on", !!on); };
         function ui(t) {
           const sp = 1 + sm(T.double, T.double + .7, t), th = sp * sp * (1 - sm(T.thrust - .55, T.thrust + .35, t)) + 4 * sm(T.thrust - .55, T.thrust + .35, t);
-          set("v_rpm", "x" + sp.toFixed(1), sp > 1.05); set("v_thr", "x" + th.toFixed(1), th > 1.05);
-          set("v_hov", t > T.hovers ? "HOVER" : "CLIMB", t > T.hovers);
-          const cw = t > T.cw ? 2 : t > T.s5 + .5 ? 1 : 0, ccw = t > T.ccw ? 2 : 0;
-          set("v_cw", String(cw), cw === 2); set("v_ccw", String(ccw), ccw === 2);
-          set("v_net", t > T.cancel ? "0" : "TWISTING", t > T.cancel);
-          const pitch = t < T.s8 ? 11.5 * sm(T.tilts - .15, T.tilts + .45, t) : 11.5 + 3.4 * sm(T.dips - .2, T.dips + .5, t);
-          set("v_pitch", (pitch < .05 ? "" : "-") + pitch.toFixed(1) + "°", pitch > .5);
-          set("v_rear", t > T.s8 + .2 ? "FASTER" : "HOLD", t > T.s8 + .2);
-          set("v_mot", t > T.push2 ? "FORWARD" : t > T.tilts ? "TILT" : "HOVER", t > T.push2);
+          set("v_thr", "x" + th.toFixed(1), th > 1.05);
+          const deg = (d) => String(Math.round(d)).padStart(3, "0") + "\u00b0";
+          const tw = 31.5 * sm(T.s5 + .5, T.twists + 1.2, t) * (1 - sm(T.ccw + .2, T.cancel + .5, t));
+          set("v_hd1", deg(tw), false);
+          set("v_hd1n", t > T.cancel + .3 ? "LOCKED" : t > T.twists - .2 ? "DRIFTING" : "HOLDING", t > T.cancel + .3);
           const hd = 90 * sm(T.slows + .15, T.rotates + 1.1, t);
-          set("v_hdg", String(Math.round(hd)).padStart(3, "0") + "°", hd > 1);
-          set("v_pa", t > T.speeds ? "FASTER" : "HOLD", t > T.speeds); set("v_pb", t > T.slows ? "SLOWER" : "HOLD", t > T.slows);
+          set("v_hd2", deg(hd), hd > 89.5);
+          set("v_hd2n", hd > 89.5 ? "ON TARGET" : "TURNING", hd > 89.5);
+          const c = sm(T.lift, T.climb1, t), mk = $("altm");
+          if (mk) { const y = (570 - 470 * c).toFixed(1) + "px"; if (mk.style.top !== y) mk.style.top = y; }
+          set("altt", c > .995 ? "WP 01" : t > T.lift ? "CLIMB" : "ON PAD", c > .995);
           const u = sm(T.thousands - .2, T.thousands + 1.4, t);
           set("v_ups", u > .99 ? "1,000s" : Math.round(1000 * u * u).toLocaleString("en-US"), u > .99);
+          set("vfs", t > T.sharp + .05 ? "IMAGE CAPTURED" : "FOCUSING", t > T.sharp + .05);
         }
         window.addEventListener("hf-seek", (e) => ui(e.detail.time));
         ui(0);
@@ -327,12 +392,10 @@ def build_js():
 def times():
     g = lambda k, w: wd(k, w)  # noqa: E731
     return {
-        "s5": Ls("req2") - .3, "s8": Ls("back") - .25,
-        "double": g("double", "double"), "thrust": g("double", "thrust"), "hovers": Ls("req2") - .3,
-        "cw": g("cancel", "clockwise"), "ccw": g("cancel", "counter"), "cancel": g("twist", "cancel"),
-        "tilts": g("tilt", "tilts") - .05, "dips": g("back", "dips") - .08, "push2": g("back", "pushes"),
-        "speeds": g("turn", "speed"), "slows": g("turn", "diagonal"), "rotates": g("turn", "turns"),
-        "thousands": g("gyro", "thousands"),
+        "s5": Ls("req2") - .3, "double": g("double", "double"), "thrust": g("double", "thrust"),
+        "twists": g("req2", "steady"), "ccw": g("cancel", "counter"), "cancel": g("twist", "cancel"),
+        "slows": g("turn", "diagonal"), "rotates": g("turn", "turns"), "thousands": g("gyro", "thousands"),
+        "lift": g("req1", "climb"), "climb1": Ls("req2") - .3 - .35, "sharp": g("holds", "sharp"),
     }
 
 
@@ -345,6 +408,7 @@ def main():
     lab = labels()
     end = endcard(T)
     trace = checklist(T)
+    vfh = viewfinder(T)
     crumb = ""
     add("gsap.set(" + json.dumps(list(dict.fromkeys(HIDE))) + ",{opacity:0});")
     A.insert(0, A.pop())
@@ -365,7 +429,7 @@ def main():
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-fps="30" data-width="1080" data-height="1920">
       <canvas id="gl" class="clip" data-hold data-start="0" data-duration="{DUR}" data-track-index="0"></canvas>
       <div id="pins" class="clip" data-start="0" data-duration="{DUR}" data-track-index="2" data-layout-allow-overflow>{lab}</div>
-      <div id="ui" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3" data-layout-allow-overflow>{crumb}{chap_html}{hud}{trace}{end}</div>
+      <div id="ui" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3" data-layout-allow-overflow>{crumb}{chap_html}{hud}{trace}{vfh}{end}</div>
       <div id="caps" class="clip" data-start="0" data-duration="{DUR}" data-track-index="4">{caps}</div>
       <audio id="mix" src="assets/audio/{mix}" data-start="0" data-duration="{DUR}" data-track-index="10" data-volume="1"></audio>
     </div>

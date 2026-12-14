@@ -26,3 +26,6 @@ All sounds are from Freesound, found through Openverse, and released under CC0 1
 | whooshair.mp3 | Swosh swoosh whoosh air sound, free, high quality | qubodup | CC0 1.0 | https://freesound.org/people/qubodup/sounds/60026 |
 | whooshdeep.mp3 | Deep Whoosh #1 | Kinoton | CC0 1.0 | https://freesound.org/people/Kinoton/sounds/351256 |
 | whooshdeep3.mp3 | Deep Whoosh #3 | Kinoton | CC0 1.0 | https://freesound.org/people/Kinoton/sounds/369502 |
+| shutter.mp3 | Camera Shutter | roachpowder | CC0 1.0 | https://freesound.org/people/roachpowder/sounds/170229 |
+| drips.mp3 | water dripping 1 | hybu | CC0 1.0 | https://freesound.org/people/hybu/sounds/139748 |
+| drop.mp3 | Single Water Drop | paespedro | CC0 1.0 | https://freesound.org/people/paespedro/sounds/174718 |

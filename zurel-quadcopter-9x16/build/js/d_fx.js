@@ -178,7 +178,7 @@ const MOTE_N = 560;
 const moteM = glow(0xC9D6E4, { transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
 moteM.color.multiplyScalar(.8);
 const MOTES = noAO(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), moteM, MOTE_N)); MOTES.frustumCulled = false; scene.add(MOTES);
-const MOTE0 = Array.from({ length: MOTE_N }, (_, i) => [(hash(i * 1.31) - .5) * 2.6, .75 + hash(i * 2.17) * 1.5, 1.3 - hash(i * 3.71) * 6, .0007 + hash(i * 4.9) ** 3 * .0024, hash(i * 7.3) * 6.28]);
+const MOTE0 = Array.from({ length: MOTE_N }, (_, i) => [-.75 + hash(i * 1.31) * 2.4, .2 + hash(i * 2.17) * 2.3, ZW - 1.2 + hash(i * 3.71) * 7.4, .0007 + hash(i * 4.9) ** 3 * .0024, hash(i * 7.3) * 6.28]);
 function placeMotes(st, amt) {
   MOTES.visible = amt > .01; if (!MOTES.visible) return;
   moteM.opacity = .6 * amt;
@@ -210,8 +210,8 @@ const holdM = fxMat(BLUE, 1.05), holdM2 = fxMat(BLUE, .8);
   for (let q = 0; q < 4; q++) { const a = q * Math.PI / 2; segs.push([v3(Math.cos(a) * (R + .03), 0, Math.sin(a) * (R + .03)), v3(Math.cos(a) * (R - .06), 0, Math.sin(a) * (R - .06))]); }
   segs.push([v3(-.035, 0, 0), v3(.035, 0, 0)], [v3(0, 0, -.035), v3(0, 0, .035)]);
   HOLD.add(tubes(segs, .0024, holdM));
-  const drop = []; for (let y = -.06; y > -1.42; y -= .09) drop.push([v3(0, y, 0), v3(0, Math.max(-1.44, y - .045), 0)]);
-  drop.push([v3(-.14, -1.44, 0), v3(.14, -1.44, 0)], [v3(0, -1.44, -.14), v3(0, -1.44, .14)]);
+  const H0 = HOLDP.y - .005, drop = []; for (let y = -.06; y > -H0 + .02; y -= .09) drop.push([v3(0, y, 0), v3(0, Math.max(-H0, y - .045), 0)]);
+  drop.push([v3(-.14, -H0, 0), v3(.14, -H0, 0)], [v3(0, -H0, -.14), v3(0, -H0, .14)]);
   HOLD.add(tubes(drop, .0018, holdM2));
 }
 const DRIFT = noAO(new THREE.Mesh(new THREE.CylinderGeometry(.0026, .0026, 1, 6, 1, true).translate(0, .5, 0), fxMat(OFF, .95)));
@@ -224,4 +224,70 @@ function placeHold(p, d, a, da) {          // p: hold point, d: drone centre, a:
   if (!DRIFT.visible) return;
   DRIFT.material.opacity = da; DRIFT.position.copy(p); DRIFT.scale.set(1, len, 1);
   DRIFT.quaternion.setFromUnitVectors(V.set(0, 1, 0), V2.copy(d).sub(p).normalize()); DRIFT_DOT.position.copy(d);
+}
+
+// ---------------------------------------------------------------- v3 scenario: the launch pad, the flight path with its two
+// waypoints, the heading line off the nose, and water dripping off the wet steel
+const PADG = new THREE.Group(); scene.add(PADG); PADG.position.copy(PAD);
+{
+  const slab = mesh(new RoundedBoxGeometry(.56, .012, .56, 2, .006), clay(0x24282D, { roughness: .8 }), 0, .006, 0, { parent: PADG });
+  slab.castShadow = false;
+  const ringM = fxMat(OFF, .6), segs = [], R = .19; ringM.opacity = .75;
+  for (let k = 0; k < 48; k++) { const a0 = k / 48 * Math.PI * 2, a1 = (k + 1) / 48 * Math.PI * 2; segs.push([v3(Math.cos(a0) * R, .0135, Math.sin(a0) * R), v3(Math.cos(a1) * R, .0135, Math.sin(a1) * R)]); }
+  segs.push([v3(-.07, .0135, 0), v3(.07, .0135, 0)], [v3(0, .0135, -.07), v3(0, .0135, .07)]);
+  PADG.add(tubes(segs, .0032, ringM));
+  const cs = [];                                                             // blue corner brackets
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const c = v3(sx * .25, .0135, sz * .25); cs.push([c, v3(sx * .17, .0135, sz * .25)], [c, v3(sx * .25, .0135, sz * .17)]); }
+  const cm = fxMat(BLUE, 1.05); cm.opacity = .9; PADG.add(tubes(cs, .0036, cm));
+}
+// the dashed flight path: up from the pad to waypoint 01, then along the bottom chord to the hold point (waypoint 02)
+const PATHG = new THREE.Group(); scene.add(PATHG);
+const pathM = fxMat(BLUE, .9), PATH_D = [];
+{
+  const legs = [[v3(PAD.x, .05, PAD.z), CLB], [CLB, HOLDP]];
+  for (const [a, b] of legs) {
+    const len = a.distanceTo(b), n = Math.floor(len / .085);
+    for (let k = 0; k < n; k++) {
+      const p0 = a.clone().lerp(b, k / n), p1 = a.clone().lerp(b, (k + .55) / n);
+      const m = tubes([[p0, p1]], .0034, pathM); PATHG.add(m); PATH_D.push(m);
+    }
+  }
+  for (const c of [CLB, HOLDP]) {                                            // waypoint diamonds
+    const d = .055, P = [v3(d, 0, 0), v3(-d, 0, 0), v3(0, d * 1.3, 0), v3(0, -d * 1.3, 0), v3(0, 0, d), v3(0, 0, -d)];
+    const e = [[0, 2], [0, 3], [1, 2], [1, 3], [4, 2], [4, 3], [5, 2], [5, 3], [0, 4], [4, 1], [1, 5], [5, 0]];
+    const w = tubes(e.map(([i, j]) => [P[i].clone().add(c), P[j].clone().add(c)]), .0026, pathM); PATHG.add(w); w.userData.wp = true;
+  }
+}
+function placePath(prog, a) {                    // prog: how much of the path is drawn (0..1), a: alpha
+  PATHG.visible = a > .01; if (!PATHG.visible) return;
+  pathM.opacity = .9 * a;
+  const n = PATH_D.length;
+  PATH_D.forEach((m, k) => { m.visible = k < prog * n; });
+  PATHG.children.forEach((c) => { if (c.userData.wp) c.visible = prog > .98; });
+}
+// the heading line off the nose (drone-local, so it twists with the body): length 1, scaled to reach the target
+const HDGL = new THREE.Group(); DRONE.add(HDGL);
+{
+  const segs = []; for (let z = -.14; z > -1; z -= .06) segs.push([v3(0, .004, z), v3(0, .004, Math.max(-1, z - .032))]);
+  HDGL.add(tubes(segs, .0021, fxMat(BLUE, 1.0)));
+}
+function placeHdg(a, len) { HDGL.visible = a > .01; if (!HDGL.visible) return; HDGL.children[0].material.opacity = a; HDGL.scale.set(1, 1, len); }
+// drips: water falling off the wet bottom chord (sim time, so they hang in the slow-motion hook)
+const DRIP_N = 90;
+const dripM = glow(0xD8E8FF, { transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+const DRIPS = noAO(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), dripM, DRIP_N)); DRIPS.frustumCulled = false; scene.add(DRIPS);
+const DRIP0 = Array.from({ length: DRIP_N }, (_, i) => [BR.XN + (hash(i * 3.3) < .7 ? .055 : -.055) + (hash(i * 9.1) - .5) * .02, ZW - 2.2 + hash(i * 1.7) * 7.5, 1.1 + hash(i * 5.9) * 1.6, hash(i * 2.3)]);
+function placeDrips(st, amt) {
+  DRIPS.visible = amt > .01; if (!DRIPS.visible) return;
+  dripM.opacity = .55 * amt;
+  const y0 = BR.YB - .085, g = 3.2;
+  for (let i = 0; i < DRIP_N; i++) {
+    const [x, z, per, ph] = DRIP0[i];
+    const u = ((st / per + ph) % 1) * per, form = .45;
+    let y = y0, sx = .0032, sy = .0042;
+    if (u < form) { const f = u / form; sx = sy = .0034 * f + .0004; y = y0 - .002 * f; }
+    else { const tf = u - form; y = y0 - .5 * g * tf * tf; const v = g * tf; sy = .0035 + Math.min(.05, v * .012); sx = .0026; if (y < .01) { sx = sy = 0; } }
+    M4.compose(V.set(x, y, z), Q.identity(), V2.set(sx, sy, sx)); DRIPS.setMatrixAt(i, M4);
+  }
+  DRIPS.instanceMatrix.needsUpdate = true;
 }

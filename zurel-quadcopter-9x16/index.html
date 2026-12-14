@@ -42,7 +42,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 #trace .tr u s { position: absolute; left: 14px; top: 5px; width: 13px; height: 25px; border: solid #73B7FF; border-width: 0 5px 5px 0; transform: rotate(45deg); }
 #trace .tf { margin-top: 16px; font: 700 40px/1 "Barlow Condensed"; letter-spacing: 3px; color: #F5F7FA; }
 #trace .tf em { font-style: normal; color: #73B7FF; }
-.hud .note { margin: 10px 0 0; font: 500 16px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #6A7076; text-align: center; }
+.hud .note { margin: 10px 0 0; font: 500 17px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #8F959B; text-align: center; }
 .hookt { position: absolute; left: 70px; right: 70px; top: 330px; display: flex; flex-direction: column; }
 .hookt small { font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #73B7FF; margin-bottom: 22px; }
 .hookt b { font: 700 128px/.92 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
@@ -63,7 +63,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 .hud .tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; } .hud .tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; }
 .hud .bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; } .hud .br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
 .hud .cell { flex: 1; padding: 0 22px; border-left: 1px solid rgba(245,247,250,.12); } .hud .cell:first-of-type { border-left: 0; }
-.hud small { display: block; font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #757575; margin-bottom: 12px; white-space: nowrap; }
+.hud small { display: block; font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #8F959B; margin-bottom: 12px; white-space: nowrap; }
 .hud b { display: block; font: 700 76px/1 "Barlow Condensed"; letter-spacing: 1px; color: #F5F7FA; white-space: nowrap; text-align: center; } .hud small { text-align: center; } .hud b.on { color: #73B7FF; }
 .hud sub { font-size: .6em; }
 .pin { position: absolute; left: 0; top: 0; padding: 8px 14px 9px; font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 2px; border-radius: 4px; white-space: nowrap; opacity: 0; background: rgba(6,7,8,.7); }
@@ -75,161 +75,197 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 #endc .tag em { font-style: normal; color: #73B7FF; }
 #endc .url { position: absolute; left: 0; right: 0; top: 1015px; text-align: center; font: 500 26px/1 "IBM Plex Mono"; letter-spacing: 6px; color: #8A9096; }
 #endc .fol { position: absolute; left: 50%; top: 1360px; transform: translateX(-50%); white-space: nowrap; padding: 18px 30px 20px; border: 1px solid rgba(115,183,255,.6); background: rgba(115,183,255,.08); font: 500 26px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #DCEBFF; }
+.tgt { position: absolute; left: 0; top: 0; width: 250px; height: 250px; opacity: 0; }
+.tgt.lock { width: 176px; height: 176px; }
+.tgt i { position: absolute; width: 34px; height: 34px; border: 0 solid #F5F7FA; }
+.tgt.lock i { border-color: #73B7FF; box-shadow: 0 0 18px rgba(115,183,255,.35); }
+.tgt .tl { left: 0; top: 0; border-left-width: 4px; border-top-width: 4px; } .tgt .tr { right: 0; top: 0; border-right-width: 4px; border-top-width: 4px; }
+.tgt .bl { left: 0; bottom: 0; border-left-width: 4px; border-bottom-width: 4px; } .tgt .br { right: 0; bottom: 0; border-right-width: 4px; border-bottom-width: 4px; }
+.tgt b { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid #F5F7FA; }
+.tgt.lock b { border-color: #73B7FF; }
+.tgt span { position: absolute; left: 50%; top: 100%; margin-top: 16px; transform: translateX(-50%); white-space: nowrap; padding: 8px 14px 9px; background: rgba(6,7,8,.72); border: 1px solid rgba(245,247,250,.45); font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #F5F7FA; }
+.tgt.lock span { border-color: rgba(115,183,255,.8); color: #A4CEFF; }
+#alt { position: absolute; right: 64px; top: 470px; width: 170px; height: 640px; }
+#alt small { display: block; text-align: right; font: 500 22px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #73B7FF; margin-bottom: 14px; }
+#alt .lad { position: relative; height: 600px; border-right: 2px solid rgba(245,247,250,.35); }
+#alt .lad s { position: absolute; right: 0; width: 22px; height: 2px; background: rgba(245,247,250,.35); }
+#alt .lad s:nth-child(4n+1) { width: 40px; background: rgba(245,247,250,.6); }
+#alt em { position: absolute; right: 52px; font: 500 20px/1 "IBM Plex Mono"; font-style: normal; letter-spacing: 3px; color: #8A9096; }
+#alt .deck { top: 50px; color: #A4CEFF; } #alt .pad { top: 562px; }
+#alt .mk { position: absolute; right: -2px; top: 570px; width: 150px; height: 3px; background: #73B7FF; box-shadow: 0 0 14px rgba(115,183,255,.6); }
+#alt .mk span { position: absolute; right: 0; bottom: 10px; white-space: nowrap; padding: 6px 10px 7px; background: rgba(6,7,8,.72); border: 1px solid rgba(115,183,255,.7); font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #DCEBFF; }
+#vf { position: absolute; left: 70px; right: 70px; top: 330px; height: 1150px; }
+#vf > i { position: absolute; width: 70px; height: 70px; border: 0 solid #F5F7FA; }
+#vf > .tl { left: 0; top: 0; border-left-width: 4px; border-top-width: 4px; } #vf > .tr { right: 0; top: 0; border-right-width: 4px; border-top-width: 4px; }
+#vf > .bl { left: 0; bottom: 0; border-left-width: 4px; border-bottom-width: 4px; } #vf > .br { right: 0; bottom: 0; border-right-width: 4px; border-bottom-width: 4px; }
+#vf > s { position: absolute; background: rgba(245,247,250,.16); }
+#vf .g0 { left: 33.33%; top: 0; bottom: 0; width: 1px; } #vf .g1 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+#vf .g2 { top: 33.33%; left: 0; right: 0; height: 1px; } #vf .g3 { top: 66.66%; left: 0; right: 0; height: 1px; }
+#vf .vt, #vf .vb { position: absolute; left: 34px; right: 34px; display: flex; justify-content: space-between; font: 500 24px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #F5F7FA; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+#vf .vt { top: 30px; } #vf .vb { bottom: 30px; }
+#vf .rec { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #FF4D4D; margin-right: 12px; vertical-align: 1px; }
+#vfs.on { color: #73B7FF; }
+#vf .fb { position: absolute; left: 50%; top: 490px; width: 300px; height: 220px; margin-left: -150px; overflow: hidden; }
+#vf .fb i { position: absolute; width: 30px; height: 30px; border: 0 solid #F5F7FA; }
+#vf .fb.on i { border-color: #73B7FF; }
+#vf .fb .tl { left: 0; top: 0; border-left-width: 3px; border-top-width: 3px; } #vf .fb .tr { right: 0; top: 0; border-right-width: 3px; border-top-width: 3px; }
+#vf .fb .bl { left: 0; bottom: 0; border-left-width: 3px; border-bottom-width: 3px; } #vf .fb .br { right: 0; bottom: 0; border-right-width: 3px; border-bottom-width: 3px; }
+#vf .fb u { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #73B7FF; box-shadow: 0 0 12px #73B7FF; }
+#spec .sh span:last-child { color: #A4CEFF; }
 </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="58.95" data-fps="30" data-width="1080" data-height="1920">
-      <canvas id="gl" class="clip" data-hold data-start="0" data-duration="58.95" data-track-index="0"></canvas>
-      <div id="pins" class="clip" data-start="0" data-duration="58.95" data-track-index="2" data-layout-allow-overflow><div class="pin b" data-anchor="rot0">CW</div><div class="pin w" data-anchor="rot1">CCW</div><div class="pin b" data-anchor="rot2">CW</div><div class="pin w" data-anchor="rot3">CCW</div><div class="pin b lead" data-anchor="imu">IMU &middot; GYROSCOPE</div></div>
-      <div id="ui" class="clip" data-start="0" data-duration="58.95" data-track-index="3" data-layout-allow-overflow><div id="brand"><span><em>ZUREL</em> / HOW IT WORKS</span><span>QUADCOPTER</span></div><div id="spec"><div class="sh"><span>SPEC // REQ-001</span><span>STATUS: OPEN</span></div><div class="sl" id="sl1">HOLD POSITION</div><div class="sl" id="sl2">NEXT TO A <em>BRIDGE.</em></div><div class="sl" id="sl3">IN A <em>GUST.</em></div><div class="sl" id="sl4">WITH <em>NO PILOT INPUT.</em></div></div><div id="specl"><b>REQ-001</b> HOLD POSITION IN WIND. NO PILOT INPUT.</div><div class="chap" id="c1"><div class="kick"><i>REQ 01</i><span>LIFT</span><u></u></div><h2>STAY <em>UP</em></h2><div class="fx"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div></div><div class="chap" id="c2"><div class="kick"><i>REQ 02</i><span>BALANCE</span><u></u></div><h2>DON'T <em>SPIN</em></h2><div class="fx"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.01389em;">CW</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.01389em;">CCW</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></div></div><div class="chap" id="c3"><div class="kick"><i>REQ 03</i><span>CONTROL</span><u></u></div><h2>MOVE ON <em>COMMAND</em></h2></div><div class="chap" id="c4"><div class="kick"><i>REQ 04</i><span>STABILITY</span><u></u></div><h2>REJECT THE <em>GUST</em></h2></div><div class="hud" id="p1"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>THRUST</small><b id="v_thr">x1.0</b></div></div><div class="hud" id="p3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>NET TWIST</small><b id="v_net">TWISTING</b></div></div><div class="hud" id="p7"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>HOLD ERROR</small><b id="v_drift">0 CM</b><small class="note">ILLUSTRATIVE</small></div></div><div class="hud" id="p6"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>UPDATES / SEC</small><b id="v_ups">0</b></div></div><div id="trace"><div class="th"><span>REQ-001</span><span>TRACEABILITY</span></div><div class="tr" id="tr0"><i>REQ 01</i><span>STAY UP</span><u><s></s></u></div><div class="tr" id="tr1"><i>REQ 02</i><span>DON'T SPIN</span><u><s></s></u></div><div class="tr" id="tr2"><i>REQ 03</i><span>MOVE ON COMMAND</span><u><s></s></u></div><div class="tr" id="tr3"><i>REQ 04</i><span>REJECT THE GUST</span><u><s></s></u></div><div class="tf" id="tf">TRACED TO <em>PHYSICS</em></div></div><div id="endc"><img class="logo" src="assets/img/zurel-logo.svg" alt="ZUREL"/><div class="tag">ENGINEERED FOR THE <em>MISSION.</em></div><div class="rule"></div><div class="url">ZURELCONTRACTING.COM</div><div class="fol">FOLLOW FOR MORE SYSTEMS BREAKDOWNS</div></div></div>
-      <div id="caps" class="clip" data-start="0" data-duration="58.95" data-track-index="4"><div class="cap" id="c_spec_0"><span class="">THAT'S</span> <span class="">ONE</span> <span class="">LINE</span> <span class="">IN</span></div><div class="cap" id="c_spec_1"><span class="">A</span> <span class="k">SPEC</span></div><div class="cap" id="c_spec_2"><span class="">HERE'S</span> <span class="">HOW</span> <span class="">IT'S</span> <span class="k">MET</span></div><div class="cap" id="c_nowings_0"><span class="">NO</span> <span class="k">WINGS</span></div><div class="cap" id="c_nowings_1"><span class="">NO</span> <span class="k">RUDDER</span></div><div class="cap" id="c_nowings_2"><span class="">NO</span> <span class="k">FLAPS</span></div><div class="cap" id="c_nowings_3"><span class="">JUST</span> <span class="k">FOUR</span> <span class="k">PROPELLERS</span></div><div class="cap" id="c_req1_0"><span class="k">REQUIREMENT</span> <span class="k">ONE:</span> <span class="">STAY</span></div><div class="cap" id="c_req1_1"><span class="">UP</span></div><div class="cap" id="c_push_0"><span class="">THE</span> <span class="">PROPS</span> <span class="">PUSH</span> <span class="">AIR</span></div><div class="cap" id="c_push_1"><span class="k">DOWN</span></div><div class="cap" id="c_double_0"><span class="k">DOUBLE</span> <span class="">THE</span> <span class="">SPEED</span></div><div class="cap" id="c_double_1"><span class="">AND</span> <span class="">YOU</span> <span class="">GET</span> <span class="k">FOUR</span> <span class="k">TIMES</span></div><div class="cap" id="c_double_2"><span class="">THE</span> <span class="k">THRUST</span></div><div class="cap" id="c_req2_0"><span class="">TWO:</span> <span class="">DON'T</span> <span class="k">SPIN</span></div><div class="cap" id="c_cancel_0"><span class="">TWO</span> <span class="">PROPS</span> <span class="">TURN</span> <span class="k">CLOCKWISE</span></div><div class="cap" id="c_cancel_1"><span class="">TWO</span> <span class="">COUNTER-CLOCKWISE</span></div><div class="cap" id="c_twist_0"><span class="">THE</span> <span class="">TWISTS</span> <span class="k">CANCEL</span></div><div class="cap" id="c_req3_0"><span class="">THREE:</span> <span class="k">MOVE</span></div><div class="cap" id="c_tilt_0"><span class="">IT</span> <span class="k">TILTS</span></div><div class="cap" id="c_back_0"><span class="">THE</span> <span class="">BACK</span> <span class="">MOTORS</span> <span class="">SPEED</span></div><div class="cap" id="c_back_1"><span class="">UP</span></div><div class="cap" id="c_back_2"><span class="">THE</span> <span class="">NOSE</span> <span class="k">DIPS</span></div><div class="cap" id="c_back_3"><span class="">AND</span> <span class="">THRUST</span> <span class="">PUSHES</span></div><div class="cap" id="c_back_4"><span class="">IT</span> <span class="k">AHEAD</span></div><div class="cap" id="c_turn_0"><span class="">SPEED</span> <span class="">UP</span> <span class="">ONE</span> <span class="k">DIAGONAL</span></div><div class="cap" id="c_turn_1"><span class="">PAIR</span></div><div class="cap" id="c_turn_2"><span class="">AND</span> <span class="">IT</span> <span class="k">TURNS</span> <span class="">IN</span> <span class="">PLACE</span></div><div class="cap" id="c_req4_0"><span class="k">FOUR:</span> <span class="">THE</span> <span class="k">GUST</span></div><div class="cap" id="c_gyro_0"><span class="">THE</span> <span class="k">GYROSCOPE</span> <span class="">FEELS</span></div><div class="cap" id="c_gyro_1"><span class="">EVERY</span> <span class="k">WOBBLE</span></div><div class="cap" id="c_gyro_2"><span class="">AND</span> <span class="k">CORRECTS</span> <span class="">ALL</span> <span class="">FOUR</span></div><div class="cap" id="c_gyro_3"><span class="">MOTORS</span></div><div class="cap" id="c_gyro_4"><span class="k">THOUSANDS</span> <span class="">OF</span> <span class="k">TIMES</span></div><div class="cap" id="c_gyro_5"><span class="">A</span> <span class="">SECOND</span></div><div class="cap" id="c_four_0"><span class="k">FOUR</span> <span class="">MOTORS</span></div><div class="cap" id="c_four_1"><span class="k">ONE</span> <span class="k">BRAIN</span></div><div class="cap" id="c_trace_0"><span class="">EVERY</span> <span class="k">REQUIREMENT</span></div><div class="cap" id="c_trace_1"><span class="">TRACED</span> <span class="">BACK</span> <span class="">TO</span> <span class="k">PHYSICS</span></div></div>
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="58.95" data-track-index="10" data-volume="1"></audio>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.23" data-fps="30" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" data-hold data-start="0" data-duration="53.23" data-track-index="0"></canvas>
+      <div id="pins" class="clip" data-start="0" data-duration="53.23" data-track-index="2" data-layout-allow-overflow><div class="pin b" data-anchor="rot0">CW</div><div class="pin w" data-anchor="rot1">CCW</div><div class="pin b" data-anchor="rot2">CW</div><div class="pin w" data-anchor="rot3">CCW</div><div class="pin b lead" data-anchor="imu">IMU &middot; GYROSCOPE</div><div class="tgt" data-anchor="tgt"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><b></b><span>TARGET // GIRDER WELD</span></div><div class="pin w" data-anchor="lz">LAUNCH PAD</div><div class="pin b" data-anchor="wp2">WP 02 // HOLD POINT</div></div>
+      <div id="ui" class="clip" data-start="0" data-duration="53.23" data-track-index="3" data-layout-allow-overflow><div id="brand"><span><em>ZUREL</em> / HOW IT WORKS</span><span>QUADCOPTER</span></div><div id="spec"><div class="sh"><span>MISSION // INSPECTION</span><span>ILLUSTRATIVE SCENARIO</span></div><div class="sl" id="sl1">AFTER A <em>STORM.</em></div><div class="sl" id="sl2">ONE <em>WELD.</em></div><div class="sl" id="sl3">UNDER A <em>BRIDGE.</em></div><div class="sl" id="sl4">IN THE <em>WIND.</em></div></div><div class="chap" id="c1"><div class="kick"><i>STEP 01</i><span>LIFT</span><u></u></div><h2><em>CLIMB</em></h2><div class="fx"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ω</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div></div><div class="chap" id="c2"><div class="kick"><i>STEP 02</i><span>BALANCE</span><u></u></div><h2>HOLD <em>HEADING</em></h2><div class="fx"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.01389em;">CW</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.01389em;">CCW</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></div></div><div class="chap" id="c3"><div class="kick"><i>STEP 03</i><span>CONTROL</span><u></u></div><h2>FLY THE <em>GIRDER</em></h2></div><div class="chap" id="c4"><div class="kick"><i>STEP 04</i><span>STABILITY</span><u></u></div><h2>HOLD IN THE <em>GUST</em></h2></div><div class="hud" id="p1"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>THRUST</small><b id="v_thr">x1.0</b></div></div><div class="hud" id="p3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>HEADING</small><b id="v_hd1">000&deg;</b><small class="note" id="v_hd1n">HOLDING</small></div></div><div class="hud" id="p8"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>HEADING</small><b id="v_hd2">000&deg;</b><small class="note" id="v_hd2n">TURNING</small></div></div><div class="hud" id="p7"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>HOLD ERROR</small><b id="v_drift">0 CM</b><small class="note">ILLUSTRATIVE</small></div></div><div class="hud" id="p6"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="cell"><small>UPDATES / SEC</small><b id="v_ups">0</b></div></div><div id="alt"><small>ALT</small><div class="lad"><s style="top:60px"></s><s style="top:94px"></s><s style="top:128px"></s><s style="top:162px"></s><s style="top:196px"></s><s style="top:230px"></s><s style="top:264px"></s><s style="top:298px"></s><s style="top:332px"></s><s style="top:366px"></s><s style="top:400px"></s><s style="top:434px"></s><s style="top:468px"></s><s style="top:502px"></s><s style="top:536px"></s><s style="top:570px"></s><em class="deck">DECK</em><em class="pad">PAD</em><div class="mk" id="altm"><span id="altt">ON PAD</span></div></div></div><div id="trace"><div class="th"><span>MISSION PLAN</span><span>4 STEPS</span></div><div class="tr" id="tr0"><i>01</i><span>CLIMB</span><u><s></s></u></div><div class="tr" id="tr1"><i>02</i><span>HOLD HEADING</span><u><s></s></u></div><div class="tr" id="tr2"><i>03</i><span>FLY THE GIRDER</span><u><s></s></u></div><div class="tr" id="tr3"><i>04</i><span>HOLD IN THE GUST</span><u><s></s></u></div><div class="tf" id="tf">TARGET IMAGE: <em>CAPTURED</em></div></div><div id="vf"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><s class="g0"></s><s class="g1"></s><s class="g2"></s><s class="g3"></s><div class="vt"><span>CAM 01 // GIMBAL</span><span><b class="rec"></b>REC</span></div><div class="fb" id="vffb"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><u id="vfscan"></u></div><div class="vb"><span>AF-C</span><span id="vfs">FOCUSING</span><span>TARGET // WELD</span></div></div><div id="endc"><img class="logo" src="assets/img/zurel-logo.svg" alt="ZUREL"/><div class="tag">ENGINEERED FOR THE <em>MISSION.</em></div><div class="rule"></div><div class="url">ZURELCONTRACTING.COM</div><div class="fol">FOLLOW FOR MORE SYSTEMS BREAKDOWNS</div></div></div>
+      <div id="caps" class="clip" data-start="0" data-duration="53.23" data-track-index="4"><div class="cap" id="c_how_0"><span class="">HERE'S</span> <span class="">HOW</span> <span class="">A</span> <span class="k">DRONE</span></div><div class="cap" id="c_how_1"><span class="">GETS</span> <span class="">THE</span> <span class="k">SHOT</span></div><div class="cap" id="c_req1_0"><span class="">ONE:</span> <span class="k">CLIMB</span></div><div class="cap" id="c_push_0"><span class="">THE</span> <span class="">PROPS</span> <span class="">PUSH</span> <span class="">AIR</span></div><div class="cap" id="c_push_1"><span class="k">DOWN</span></div><div class="cap" id="c_double_0"><span class="k">DOUBLE</span> <span class="">THE</span> <span class="">SPEED</span></div><div class="cap" id="c_double_1"><span class="k">FOUR</span> <span class="k">TIMES</span> <span class="">THE</span> <span class="k">THRUST</span></div><div class="cap" id="c_req2_0"><span class="">TWO:</span> <span class="">KEEP</span> <span class="">THE</span> <span class="k">CAMERA</span></div><div class="cap" id="c_req2_1"><span class="k">STEADY</span></div><div class="cap" id="c_cancel_0"><span class="">TWO</span> <span class="">PROPS</span> <span class="">SPIN</span> <span class="k">CLOCKWISE</span></div><div class="cap" id="c_cancel_1"><span class="">TWO</span> <span class="">COUNTER-CLOCKWISE</span></div><div class="cap" id="c_twist_0"><span class="">SO</span> <span class="">THEIR</span> <span class="">TWISTS</span> <span class="k">CANCEL</span></div><div class="cap" id="c_req3_0"><span class="">THREE:</span> <span class="">FLY</span> <span class="">THE</span> <span class="k">GIRDER</span></div><div class="cap" id="c_tilt_0"><span class="">IT</span> <span class="k">TILTS</span></div><div class="cap" id="c_back_0"><span class="">THE</span> <span class="">BACK</span> <span class="">MOTORS</span> <span class="">SPEED</span></div><div class="cap" id="c_back_1"><span class="">UP</span></div><div class="cap" id="c_back_2"><span class="">THE</span> <span class="">NOSE</span> <span class="k">DIPS</span></div><div class="cap" id="c_back_3"><span class="">AND</span> <span class="k">THRUST</span> <span class="">CARRIES</span></div><div class="cap" id="c_back_4"><span class="">IT</span> <span class="k">ALONG</span></div><div class="cap" id="c_turn_0"><span class="">SPEED</span> <span class="">UP</span> <span class="">ONE</span> <span class="k">DIAGONAL</span></div><div class="cap" id="c_turn_1"><span class="">PAIR</span></div><div class="cap" id="c_turn_2"><span class="">AND</span> <span class="">IT</span> <span class="k">TURNS</span> <span class="">TO</span> <span class="">FACE</span></div><div class="cap" id="c_turn_3"><span class="">THE</span> <span class="k">WELD</span></div><div class="cap" id="c_req4_0"><span class="">FOUR:</span> <span class="">THE</span> <span class="k">GUST</span></div><div class="cap" id="c_gyro_0"><span class="">THE</span> <span class="k">GYROSCOPE</span> <span class="">FEELS</span></div><div class="cap" id="c_gyro_1"><span class="">THE</span> <span class="k">WOBBLE</span></div><div class="cap" id="c_gyro_2"><span class="">AND</span> <span class="k">CORRECTS</span> <span class="">ALL</span> <span class="">FOUR</span></div><div class="cap" id="c_gyro_3"><span class="">MOTORS</span></div><div class="cap" id="c_gyro_4"><span class="k">THOUSANDS</span> <span class="">OF</span> <span class="k">TIMES</span></div><div class="cap" id="c_gyro_5"><span class="">A</span> <span class="">SECOND</span></div><div class="cap" id="c_holds_0"><span class="">IT</span> <span class="k">HOLDS</span></div><div class="cap" id="c_holds_1"><span class="">THE</span> <span class="k">SHOT</span> <span class="">IS</span> <span class="k">SHARP</span></div><div class="cap" id="c_four_0"><span class="k">FOUR</span> <span class="">MOTORS</span></div><div class="cap" id="c_four_1"><span class="k">ONE</span> <span class="k">BRAIN</span></div></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="53.23" data-track-index="10" data-volume="1"></audio>
     </div>
     <script>
-      window.CT = {"lines": {"hook": [0.0, 4.96], "spec": [5.58, 8.34], "nowings": [9.06, 13.3], "req1": [13.92, 15.78], "push": [16.24, 17.96], "double": [18.44, 21.12], "req2": [21.76, 23.2], "cancel": [23.76, 27.26], "twist": [27.26, 28.22], "req3": [28.82, 30.14], "tilt": [30.76, 31.56], "back": [31.92, 36.54], "turn": [36.9, 40.0], "req4": [40.72, 41.98], "gyro": [42.58, 48.36], "four": [48.88, 50.76], "trace": [51.24, 53.74], "zurel": [54.58, 56.66]}, "end": 58.95, "words": [{"w": "Hold", "line": "hook", "s": 0.0, "e": 0.28}, {"w": "position", "line": "hook", "s": 0.28, "e": 0.68}, {"w": "next", "line": "hook", "s": 0.68, "e": 1.1}, {"w": "to", "line": "hook", "s": 1.1, "e": 1.32}, {"w": "a", "line": "hook", "s": 1.32, "e": 1.44}, {"w": "bridge.", "line": "hook", "s": 1.44, "e": 1.84}, {"w": "In", "line": "hook", "s": 1.84, "e": 2.46}, {"w": "a", "line": "hook", "s": 2.46, "e": 2.64}, {"w": "gust.", "line": "hook", "s": 2.64, "e": 2.94}, {"w": "With", "line": "hook", "s": 2.94, "e": 3.56}, {"w": "no", "line": "hook", "s": 3.56, "e": 4.02}, {"w": "pilot", "line": "hook", "s": 4.02, "e": 4.46}, {"w": "input.", "line": "hook", "s": 4.46, "e": 4.96}, {"w": "That's", "line": "spec", "s": 5.58, "e": 5.88}, {"w": "one", "line": "spec", "s": 5.88, "e": 6.12}, {"w": "line", "line": "spec", "s": 6.12, "e": 6.46}, {"w": "in", "line": "spec", "s": 6.46, "e": 6.6}, {"w": "a", "line": "spec", "s": 6.6, "e": 6.72}, {"w": "spec.", "line": "spec", "s": 6.72, "e": 6.98}, {"w": "Here's", "line": "spec", "s": 7.58, "e": 7.8}, {"w": "how", "line": "spec", "s": 7.8, "e": 7.9}, {"w": "it's", "line": "spec", "s": 7.9, "e": 8.08}, {"w": "met.", "line": "spec", "s": 8.08, "e": 8.34}, {"w": "No", "line": "nowings", "s": 9.06, "e": 9.06}, {"w": "wings.", "line": "nowings", "s": 9.06, "e": 9.38}, {"w": "No", "line": "nowings", "s": 9.82, "e": 10.02}, {"w": "rudder.", "line": "nowings", "s": 10.02, "e": 10.46}, {"w": "No", "line": "nowings", "s": 10.76, "e": 10.98}, {"w": "flaps.", "line": "nowings", "s": 10.98, "e": 11.5}, {"w": "Just", "line": "nowings", "s": 11.94, "e": 12.16}, {"w": "four", "line": "nowings", "s": 12.16, "e": 12.62}, {"w": "propellers.", "line": "nowings", "s": 12.62, "e": 13.3}, {"w": "Requirement", "line": "req1", "s": 13.92, "e": 14.3}, {"w": "one:", "line": "req1", "s": 14.3, "e": 14.72}, {"w": "stay", "line": "req1", "s": 15.12, "e": 15.46}, {"w": "up.", "line": "req1", "s": 15.46, "e": 15.78}, {"w": "The", "line": "push", "s": 16.24, "e": 16.34}, {"w": "props", "line": "push", "s": 16.34, "e": 16.7}, {"w": "push", "line": "push", "s": 16.7, "e": 17.08}, {"w": "air", "line": "push", "s": 17.08, "e": 17.38}, {"w": "down.", "line": "push", "s": 17.38, "e": 17.96}, {"w": "Double", "line": "double", "s": 18.44, "e": 18.6}, {"w": "the", "line": "double", "s": 18.6, "e": 18.8}, {"w": "speed,", "line": "double", "s": 18.8, "e": 19.14}, {"w": "and", "line": "double", "s": 19.14, "e": 19.48}, {"w": "you", "line": "double", "s": 19.48, "e": 19.56}, {"w": "get", "line": "double", "s": 19.56, "e": 19.72}, {"w": "four", "line": "double", "s": 19.72, "e": 20.1}, {"w": "times", "line": "double", "s": 20.1, "e": 20.56}, {"w": "the", "line": "double", "s": 20.56, "e": 20.78}, {"w": "thrust.", "line": "double", "s": 20.78, "e": 21.12}, {"w": "Two:", "line": "req2", "s": 21.76, "e": 21.94}, {"w": "don't", "line": "req2", "s": 22.38, "e": 22.86}, {"w": "spin.", "line": "req2", "s": 22.86, "e": 23.2}, {"w": "Two", "line": "cancel", "s": 23.76, "e": 23.94}, {"w": "props", "line": "cancel", "s": 23.94, "e": 24.34}, {"w": "turn", "line": "cancel", "s": 24.34, "e": 24.62}, {"w": "clockwise,", "line": "cancel", "s": 24.62, "e": 25.34}, {"w": "two", "line": "cancel", "s": 25.64, "e": 25.82}, {"w": "counter-clockwise.", "line": "cancel", "s": 25.82, "e": 27.26}, {"w": "The", "line": "twist", "s": 27.26, "e": 27.38}, {"w": "twists", "line": "twist", "s": 27.38, "e": 27.76}, {"w": "cancel.", "line": "twist", "s": 27.76, "e": 28.22}, {"w": "Three:", "line": "req3", "s": 28.82, "e": 29.18}, {"w": "move.", "line": "req3", "s": 29.9, "e": 30.14}, {"w": "It", "line": "tilt", "s": 30.76, "e": 30.94}, {"w": "tilts.", "line": "tilt", "s": 30.94, "e": 31.56}, {"w": "The", "line": "back", "s": 31.92, "e": 32.06}, {"w": "back", "line": "back", "s": 32.06, "e": 32.34}, {"w": "motors", "line": "back", "s": 32.34, "e": 32.64}, {"w": "speed", "line": "back", "s": 32.64, "e": 33.08}, {"w": "up,", "line": "back", "s": 33.08, "e": 33.36}, {"w": "the", "line": "back", "s": 33.68, "e": 33.78}, {"w": "nose", "line": "back", "s": 33.78, "e": 34.16}, {"w": "dips,", "line": "back", "s": 34.16, "e": 34.52}, {"w": "and", "line": "back", "s": 34.52, "e": 35.04}, {"w": "thrust", "line": "back", "s": 35.04, "e": 35.48}, {"w": "pushes", "line": "back", "s": 35.48, "e": 36.0}, {"w": "it", "line": "back", "s": 36.0, "e": 36.18}, {"w": "ahead.", "line": "back", "s": 36.18, "e": 36.54}, {"w": "Speed", "line": "turn", "s": 36.9, "e": 37.24}, {"w": "up", "line": "turn", "s": 37.24, "e": 37.42}, {"w": "one", "line": "turn", "s": 37.42, "e": 37.74}, {"w": "diagonal", "line": "turn", "s": 37.74, "e": 38.2}, {"w": "pair,", "line": "turn", "s": 38.2, "e": 38.6}, {"w": "and", "line": "turn", "s": 38.6, "e": 38.92}, {"w": "it", "line": "turn", "s": 38.92, "e": 39.04}, {"w": "turns", "line": "turn", "s": 39.04, "e": 39.4}, {"w": "in", "line": "turn", "s": 39.4, "e": 39.66}, {"w": "place.", "line": "turn", "s": 39.66, "e": 40.0}, {"w": "Four:", "line": "req4", "s": 40.72, "e": 40.98}, {"w": "the", "line": "req4", "s": 41.44, "e": 41.6}, {"w": "gust.", "line": "req4", "s": 41.6, "e": 41.98}, {"w": "The", "line": "gyro", "s": 42.58, "e": 42.74}, {"w": "gyroscope", "line": "gyro", "s": 42.74, "e": 43.34}, {"w": "feels", "line": "gyro", "s": 43.34, "e": 43.7}, {"w": "every", "line": "gyro", "s": 43.7, "e": 44.24}, {"w": "wobble,", "line": "gyro", "s": 44.24, "e": 44.76}, {"w": "and", "line": "gyro", "s": 44.76, "e": 45.02}, {"w": "corrects", "line": "gyro", "s": 45.02, "e": 45.52}, {"w": "all", "line": "gyro", "s": 45.52, "e": 45.74}, {"w": "four", "line": "gyro", "s": 45.74, "e": 46.1}, {"w": "motors,", "line": "gyro", "s": 46.1, "e": 46.54}, {"w": "thousands", "line": "gyro", "s": 46.54, "e": 47.2}, {"w": "of", "line": "gyro", "s": 47.2, "e": 47.52}, {"w": "times", "line": "gyro", "s": 47.52, "e": 47.82}, {"w": "a", "line": "gyro", "s": 47.82, "e": 48.02}, {"w": "second.", "line": "gyro", "s": 48.02, "e": 48.36}, {"w": "Four", "line": "four", "s": 48.88, "e": 49.16}, {"w": "motors.", "line": "four", "s": 49.16, "e": 49.62}, {"w": "One", "line": "four", "s": 50.04, "e": 50.32}, {"w": "brain.", "line": "four", "s": 50.32, "e": 50.76}, {"w": "Every", "line": "trace", "s": 51.24, "e": 51.58}, {"w": "requirement,", "line": "trace", "s": 51.58, "e": 52.18}, {"w": "traced", "line": "trace", "s": 52.18, "e": 52.7}, {"w": "back", "line": "trace", "s": 52.7, "e": 53.12}, {"w": "to", "line": "trace", "s": 53.12, "e": 53.34}, {"w": "physics.", "line": "trace", "s": 53.34, "e": 53.74}, {"w": "ZUREL.", "line": "zurel", "s": 54.58, "e": 54.8}, {"w": "Engineered", "line": "zurel", "s": 55.28, "e": 55.64}, {"w": "for", "line": "zurel", "s": 55.64, "e": 56.18}, {"w": "the", "line": "zurel", "s": 56.18, "e": 56.28}, {"w": "mission.", "line": "zurel", "s": 56.28, "e": 56.66}], "T": {"s5": 21.46, "s8": 31.67, "double": 18.44, "thrust": 20.78, "hovers": 21.46, "cw": 24.62, "ccw": 25.82, "cancel": 27.76, "tilts": 30.89, "dips": 34.08, "push2": 35.48, "speeds": 36.9, "slows": 37.74, "rotates": 39.04, "thousands": 46.54}};
+      window.CT = {"lines": {"hook": [0.0, 4.06], "under": [4.96, 7.04], "how": [7.7, 9.4], "req1": [10.12, 11.04], "push": [11.68, 13.32], "double": [13.7, 15.96], "req2": [16.42, 18.46], "cancel": [19.0, 22.2], "twist": [22.2, 23.38], "req3": [24.0, 25.64], "tilt": [26.04, 26.76], "back": [27.16, 31.3], "turn": [31.76, 35.24], "req4": [35.88, 37.12], "gyro": [37.86, 43.14], "holds": [43.62, 45.86], "four": [46.58, 48.36], "zurel": [49.06, 50.94]}, "end": 53.23, "words": [{"w": "After", "line": "hook", "s": 0.0, "e": 0.34}, {"w": "a", "line": "hook", "s": 0.34, "e": 0.58}, {"w": "storm,", "line": "hook", "s": 0.58, "e": 1.02}, {"w": "an", "line": "hook", "s": 1.5, "e": 1.52}, {"w": "inspector", "line": "hook", "s": 1.52, "e": 1.96}, {"w": "needs", "line": "hook", "s": 1.96, "e": 2.28}, {"w": "a", "line": "hook", "s": 2.28, "e": 2.52}, {"w": "close", "line": "hook", "s": 2.52, "e": 2.82}, {"w": "look", "line": "hook", "s": 2.82, "e": 3.18}, {"w": "at", "line": "hook", "s": 3.18, "e": 3.38}, {"w": "one", "line": "hook", "s": 3.38, "e": 3.68}, {"w": "weld.", "line": "hook", "s": 3.68, "e": 4.06}, {"w": "Under", "line": "under", "s": 4.96, "e": 5.1}, {"w": "a", "line": "under", "s": 5.1, "e": 5.32}, {"w": "bridge.", "line": "under", "s": 5.32, "e": 5.68}, {"w": "In", "line": "under", "s": 6.26, "e": 6.4}, {"w": "the", "line": "under", "s": 6.4, "e": 6.62}, {"w": "wind.", "line": "under", "s": 6.62, "e": 7.04}, {"w": "Here's", "line": "how", "s": 7.7, "e": 7.96}, {"w": "how", "line": "how", "s": 7.96, "e": 8.08}, {"w": "a", "line": "how", "s": 8.08, "e": 8.3}, {"w": "drone", "line": "how", "s": 8.3, "e": 8.54}, {"w": "gets", "line": "how", "s": 8.54, "e": 8.82}, {"w": "the", "line": "how", "s": 8.82, "e": 9.08}, {"w": "shot.", "line": "how", "s": 9.08, "e": 9.4}, {"w": "One:", "line": "req1", "s": 10.12, "e": 10.22}, {"w": "climb.", "line": "req1", "s": 10.68, "e": 11.04}, {"w": "The", "line": "push", "s": 11.68, "e": 11.82}, {"w": "props", "line": "push", "s": 11.82, "e": 12.1}, {"w": "push", "line": "push", "s": 12.1, "e": 12.46}, {"w": "air", "line": "push", "s": 12.46, "e": 12.8}, {"w": "down.", "line": "push", "s": 12.8, "e": 13.32}, {"w": "Double", "line": "double", "s": 13.7, "e": 13.98}, {"w": "the", "line": "double", "s": 13.98, "e": 14.16}, {"w": "speed,", "line": "double", "s": 14.16, "e": 14.54}, {"w": "four", "line": "double", "s": 14.9, "e": 15.1}, {"w": "times", "line": "double", "s": 15.1, "e": 15.42}, {"w": "the", "line": "double", "s": 15.42, "e": 15.66}, {"w": "thrust.", "line": "double", "s": 15.66, "e": 15.96}, {"w": "Two:", "line": "req2", "s": 16.42, "e": 16.78}, {"w": "keep", "line": "req2", "s": 17.24, "e": 17.46}, {"w": "the", "line": "req2", "s": 17.46, "e": 17.68}, {"w": "camera", "line": "req2", "s": 17.68, "e": 18.0}, {"w": "steady.", "line": "req2", "s": 18.0, "e": 18.46}, {"w": "Two", "line": "cancel", "s": 19.0, "e": 19.2}, {"w": "props", "line": "cancel", "s": 19.2, "e": 19.56}, {"w": "spin", "line": "cancel", "s": 19.56, "e": 19.84}, {"w": "clockwise,", "line": "cancel", "s": 19.84, "e": 20.56}, {"w": "two", "line": "cancel", "s": 20.92, "e": 21.02}, {"w": "counter-clockwise,", "line": "cancel", "s": 21.02, "e": 22.2}, {"w": "so", "line": "twist", "s": 22.2, "e": 22.4}, {"w": "their", "line": "twist", "s": 22.4, "e": 22.58}, {"w": "twists", "line": "twist", "s": 22.58, "e": 22.98}, {"w": "cancel.", "line": "twist", "s": 22.98, "e": 23.38}, {"w": "Three:", "line": "req3", "s": 24.0, "e": 24.34}, {"w": "fly", "line": "req3", "s": 24.86, "e": 25.12}, {"w": "the", "line": "req3", "s": 25.12, "e": 25.34}, {"w": "girder.", "line": "req3", "s": 25.34, "e": 25.64}, {"w": "It", "line": "tilt", "s": 26.04, "e": 26.24}, {"w": "tilts.", "line": "tilt", "s": 26.24, "e": 26.76}, {"w": "The", "line": "back", "s": 27.16, "e": 27.26}, {"w": "back", "line": "back", "s": 27.26, "e": 27.52}, {"w": "motors", "line": "back", "s": 27.52, "e": 27.82}, {"w": "speed", "line": "back", "s": 27.82, "e": 28.2}, {"w": "up,", "line": "back", "s": 28.2, "e": 28.46}, {"w": "the", "line": "back", "s": 28.72, "e": 28.84}, {"w": "nose", "line": "back", "s": 28.84, "e": 29.12}, {"w": "dips,", "line": "back", "s": 29.12, "e": 29.42}, {"w": "and", "line": "back", "s": 29.42, "e": 29.9}, {"w": "thrust", "line": "back", "s": 29.9, "e": 30.3}, {"w": "carries", "line": "back", "s": 30.3, "e": 30.74}, {"w": "it", "line": "back", "s": 30.74, "e": 30.92}, {"w": "along.", "line": "back", "s": 30.92, "e": 31.3}, {"w": "Speed", "line": "turn", "s": 31.76, "e": 32.08}, {"w": "up", "line": "turn", "s": 32.08, "e": 32.24}, {"w": "one", "line": "turn", "s": 32.24, "e": 32.54}, {"w": "diagonal", "line": "turn", "s": 32.54, "e": 33.0}, {"w": "pair,", "line": "turn", "s": 33.0, "e": 33.42}, {"w": "and", "line": "turn", "s": 33.42, "e": 33.84}, {"w": "it", "line": "turn", "s": 33.84, "e": 33.98}, {"w": "turns", "line": "turn", "s": 33.98, "e": 34.26}, {"w": "to", "line": "turn", "s": 34.26, "e": 34.56}, {"w": "face", "line": "turn", "s": 34.56, "e": 34.76}, {"w": "the", "line": "turn", "s": 34.76, "e": 34.96}, {"w": "weld.", "line": "turn", "s": 34.96, "e": 35.24}, {"w": "Four:", "line": "req4", "s": 35.88, "e": 36.1}, {"w": "the", "line": "req4", "s": 36.58, "e": 36.76}, {"w": "gust.", "line": "req4", "s": 36.76, "e": 37.12}, {"w": "The", "line": "gyro", "s": 37.86, "e": 38.04}, {"w": "gyroscope", "line": "gyro", "s": 38.04, "e": 38.58}, {"w": "feels", "line": "gyro", "s": 38.58, "e": 38.98}, {"w": "the", "line": "gyro", "s": 38.98, "e": 39.24}, {"w": "wobble,", "line": "gyro", "s": 39.24, "e": 39.66}, {"w": "and", "line": "gyro", "s": 39.66, "e": 39.96}, {"w": "corrects", "line": "gyro", "s": 39.96, "e": 40.48}, {"w": "all", "line": "gyro", "s": 40.48, "e": 40.68}, {"w": "four", "line": "gyro", "s": 40.68, "e": 41.02}, {"w": "motors,", "line": "gyro", "s": 41.02, "e": 41.42}, {"w": "thousands", "line": "gyro", "s": 41.42, "e": 42.02}, {"w": "of", "line": "gyro", "s": 42.02, "e": 42.38}, {"w": "times", "line": "gyro", "s": 42.38, "e": 42.64}, {"w": "a", "line": "gyro", "s": 42.64, "e": 42.84}, {"w": "second.", "line": "gyro", "s": 42.84, "e": 43.14}, {"w": "It", "line": "holds", "s": 43.62, "e": 43.84}, {"w": "holds.", "line": "holds", "s": 43.84, "e": 44.22}, {"w": "The", "line": "holds", "s": 44.74, "e": 44.82}, {"w": "shot", "line": "holds", "s": 44.82, "e": 45.16}, {"w": "is", "line": "holds", "s": 45.16, "e": 45.42}, {"w": "sharp.", "line": "holds", "s": 45.42, "e": 45.86}, {"w": "Four", "line": "four", "s": 46.58, "e": 46.82}, {"w": "motors.", "line": "four", "s": 46.82, "e": 47.18}, {"w": "One", "line": "four", "s": 47.82, "e": 47.92}, {"w": "brain.", "line": "four", "s": 47.92, "e": 48.36}, {"w": "ZUREL.", "line": "zurel", "s": 49.06, "e": 49.28}, {"w": "Engineered", "line": "zurel", "s": 49.74, "e": 50.12}, {"w": "for", "line": "zurel", "s": 50.12, "e": 50.54}, {"w": "the", "line": "zurel", "s": 50.54, "e": 50.66}, {"w": "mission.", "line": "zurel", "s": 50.66, "e": 50.94}], "T": {"s5": 16.12, "double": 13.7, "thrust": 15.66, "twists": 18.0, "ccw": 21.02, "cancel": 22.98, "slows": 32.54, "rotates": 33.98, "thousands": 41.42, "lift": 10.68, "climb1": 15.770000000000001, "sharp": 45.42}};
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } });
-      gsap.set(["#sl2", "#sl3", "#sl4", "#specl", "#c1", "#c2", "#c3", "#c4", "#p1", "#p3", "#p7", "#p6", "#c_spec_0", "#c_spec_1", "#c_spec_2", "#c_nowings_0", "#c_nowings_1", "#c_nowings_2", "#c_nowings_3", "#c_req1_0", "#c_req1_1", "#c_push_0", "#c_push_1", "#c_double_0", "#c_double_1", "#c_double_2", "#c_req2_0", "#c_cancel_0", "#c_cancel_1", "#c_twist_0", "#c_req3_0", "#c_tilt_0", "#c_back_0", "#c_back_1", "#c_back_2", "#c_back_3", "#c_back_4", "#c_turn_0", "#c_turn_1", "#c_turn_2", "#c_req4_0", "#c_gyro_0", "#c_gyro_1", "#c_gyro_2", "#c_gyro_3", "#c_gyro_4", "#c_gyro_5", "#c_four_0", "#c_four_1", "#c_trace_0", "#c_trace_1", "#endc .logo", "#endc .tag", "#endc .rule", "#endc .url", "#endc .fol", "#trace", "#tf", "#tr0", "#tr1", "#tr2", "#tr3", "#tr0 s", "#tr1 s", "#tr2 s", "#tr3 s"],{opacity:0});
-      tl.to("#brand",{opacity:0,duration:.35},54.430);
-      tl.fromTo("#sl2",{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"},{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"},0.620);
-      tl.fromTo("#sl3",{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"},{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"},1.780);
-      tl.fromTo("#sl4",{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"},{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"},2.880);
-      tl.to("#spec",{opacity:0,y:-20,duration:.35,ease:"power2.in"},5.280);
-      tl.fromTo("#specl",{opacity:0,y:16},{opacity:1,y:0,duration:.35,ease:"power3.out"},5.830);
-      tl.to("#specl",{opacity:0,duration:.25},8.610);
-      tl.set("#c1",{opacity:1},13.670);
-      tl.fromTo("#c1 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},13.670);
-      tl.fromTo("#c1 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},13.770);
-      tl.fromTo("#c1 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},13.750);
-      tl.fromTo("#c1 .fx",{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power2.out"},13.970);
-      tl.to("#c1 h2, #c1 .fx",{opacity:0,y:-14,duration:.35,ease:"power2.in"},16.670);
-      tl.to("#c1",{opacity:0,duration:.22},21.210);
-      tl.set("#c2",{opacity:1},21.460);
-      tl.fromTo("#c2 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},21.460);
-      tl.fromTo("#c2 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},21.560);
-      tl.fromTo("#c2 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},21.540);
-      tl.fromTo("#c2 .fx",{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power2.out"},21.760);
-      tl.to("#c2 h2, #c2 .fx",{opacity:0,y:-14,duration:.35,ease:"power2.in"},24.460);
-      tl.to("#c2",{opacity:0,duration:.22},28.270);
-      tl.set("#c3",{opacity:1},28.520);
-      tl.fromTo("#c3 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},28.520);
-      tl.fromTo("#c3 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},28.620);
-      tl.fromTo("#c3 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},28.600);
-      tl.to("#c3 h2",{opacity:0,y:-14,duration:.35,ease:"power2.in"},30.720);
-      tl.to("#c3",{opacity:0,duration:.22},40.170);
-      tl.set("#c4",{opacity:1},40.420);
-      tl.fromTo("#c4 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},40.420);
-      tl.fromTo("#c4 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},40.520);
-      tl.fromTo("#c4 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},40.500);
-      tl.to("#c4 h2",{opacity:0,y:-14,duration:.35,ease:"power2.in"},42.620);
-      tl.to("#c4",{opacity:0,duration:.22},48.330);
-      tl.fromTo("#p1",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},18.140);
-      tl.to("#p1",{opacity:0,duration:.2},21.240);
-      tl.fromTo("#p3",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},24.420);
-      tl.to("#p3",{opacity:0,duration:.2},28.300);
-      tl.fromTo("#p7",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},40.770);
-      tl.to("#p7",{opacity:0,duration:.2},43.330);
-      tl.fromTo("#p6",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},46.040);
-      tl.to("#p6",{opacity:0,duration:.2},48.360);
-      tl.fromTo("#c_spec_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},5.540);
-      tl.to("#c_spec_0",{opacity:0,duration:.08},6.480);
-      tl.fromTo("#c_spec_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},6.560);
-      tl.to("#c_spec_1",{opacity:0,duration:.08},7.460);
-      tl.fromTo("#c_spec_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},7.540);
-      tl.to("#c_spec_2",{opacity:0,duration:.08},8.610);
-      tl.fromTo("#c_nowings_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},9.020);
-      tl.to("#c_nowings_0",{opacity:0,duration:.08},9.700);
-      tl.fromTo("#c_nowings_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},9.780);
-      tl.to("#c_nowings_1",{opacity:0,duration:.08},10.640);
-      tl.fromTo("#c_nowings_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},10.720);
-      tl.to("#c_nowings_2",{opacity:0,duration:.08},11.820);
-      tl.fromTo("#c_nowings_3",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},11.900);
-      tl.to("#c_nowings_3",{opacity:0,duration:.08},13.570);
-      tl.fromTo("#c_req1_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},13.880);
-      tl.to("#c_req1_0",{opacity:0,duration:.08},15.340);
-      tl.fromTo("#c_req1_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},15.420);
-      tl.to("#c_req1_1",{opacity:0,duration:.08},16.050);
-      tl.fromTo("#c_push_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},16.200);
-      tl.to("#c_push_0",{opacity:0,duration:.08},17.260);
-      tl.fromTo("#c_push_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},17.340);
-      tl.to("#c_push_1",{opacity:0,duration:.08},18.230);
-      tl.fromTo("#c_double_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},18.400);
-      tl.to("#c_double_0",{opacity:0,duration:.08},19.020);
-      tl.fromTo("#c_double_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},19.100);
-      tl.to("#c_double_1",{opacity:0,duration:.08},20.440);
-      tl.fromTo("#c_double_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},20.520);
-      tl.to("#c_double_2",{opacity:0,duration:.08},21.390);
-      tl.fromTo("#c_req2_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},21.720);
-      tl.to("#c_req2_0",{opacity:0,duration:.08},23.470);
-      tl.fromTo("#c_cancel_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},23.720);
-      tl.to("#c_cancel_0",{opacity:0,duration:.08},25.520);
-      tl.fromTo("#c_cancel_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},25.600);
-      tl.to("#c_cancel_1",{opacity:0,duration:.08},27.140);
-      tl.fromTo("#c_twist_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},27.220);
-      tl.to("#c_twist_0",{opacity:0,duration:.08},28.490);
-      tl.fromTo("#c_req3_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},28.780);
-      tl.to("#c_req3_0",{opacity:0,duration:.08},30.410);
-      tl.fromTo("#c_tilt_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},30.720);
-      tl.to("#c_tilt_0",{opacity:0,duration:.08},31.800);
-      tl.fromTo("#c_back_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},31.880);
-      tl.to("#c_back_0",{opacity:0,duration:.08},32.960);
-      tl.fromTo("#c_back_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},33.040);
-      tl.to("#c_back_1",{opacity:0,duration:.08},33.560);
-      tl.fromTo("#c_back_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},33.640);
-      tl.to("#c_back_2",{opacity:0,duration:.08},34.400);
-      tl.fromTo("#c_back_3",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},34.480);
-      tl.to("#c_back_3",{opacity:0,duration:.08},35.880);
-      tl.fromTo("#c_back_4",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},35.960);
-      tl.to("#c_back_4",{opacity:0,duration:.08},36.780);
-      tl.fromTo("#c_turn_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},36.860);
-      tl.to("#c_turn_0",{opacity:0,duration:.08},38.080);
-      tl.fromTo("#c_turn_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},38.160);
-      tl.to("#c_turn_1",{opacity:0,duration:.08},38.480);
-      tl.fromTo("#c_turn_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},38.560);
-      tl.to("#c_turn_2",{opacity:0,duration:.08},40.270);
-      tl.fromTo("#c_req4_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},40.680);
-      tl.to("#c_req4_0",{opacity:0,duration:.08},42.250);
-      tl.fromTo("#c_gyro_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},42.540);
-      tl.to("#c_gyro_0",{opacity:0,duration:.08},43.580);
-      tl.fromTo("#c_gyro_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},43.660);
-      tl.to("#c_gyro_1",{opacity:0,duration:.08},44.640);
-      tl.fromTo("#c_gyro_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},44.720);
-      tl.to("#c_gyro_2",{opacity:0,duration:.08},45.980);
-      tl.fromTo("#c_gyro_3",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},46.060);
-      tl.to("#c_gyro_3",{opacity:0,duration:.08},46.420);
-      tl.fromTo("#c_gyro_4",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},46.500);
-      tl.to("#c_gyro_4",{opacity:0,duration:.08},47.700);
-      tl.fromTo("#c_gyro_5",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},47.780);
-      tl.to("#c_gyro_5",{opacity:0,duration:.08},48.630);
-      tl.fromTo("#c_four_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},48.840);
-      tl.to("#c_four_0",{opacity:0,duration:.08},49.920);
-      tl.fromTo("#c_four_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},50.000);
-      tl.to("#c_four_1",{opacity:0,duration:.08},51.030);
-      tl.fromTo("#c_trace_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},51.200);
-      tl.to("#c_trace_0",{opacity:0,duration:.08},52.060);
-      tl.fromTo("#c_trace_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},52.140);
-      tl.to("#c_trace_1",{opacity:0,duration:.08},54.010);
-      tl.fromTo("#endc .logo",{opacity:0,scale:.92,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.6,ease:"power3.out"},54.480);
-      tl.fromTo("#endc .rule",{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:.6,ease:"power2.inOut"},54.880);
-      tl.fromTo("#endc .tag",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power3.out"},55.230);
-      tl.fromTo("#endc .url",{opacity:0},{opacity:1,duration:.4},56.760);
-      tl.fromTo("#endc .fol",{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power3.out"},56.960);
-      tl.fromTo("#trace",{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:"power3.out"},51.120);
-      tl.fromTo("#tr0",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},51.200);
-      tl.fromTo("#tr0 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},51.580);
-      tl.set("#tr0",{attr:{class:"tr on"}},51.580);
-      tl.fromTo("#tr1",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},51.290);
-      tl.fromTo("#tr1 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},51.780);
-      tl.set("#tr1",{attr:{class:"tr on"}},51.780);
-      tl.fromTo("#tr2",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},51.380);
-      tl.fromTo("#tr2 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},51.980);
-      tl.set("#tr2",{attr:{class:"tr on"}},51.980);
-      tl.fromTo("#tr3",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},51.470);
-      tl.fromTo("#tr3 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},52.180);
-      tl.set("#tr3",{attr:{class:"tr on"}},52.180);
-      tl.fromTo("#tf",{opacity:0,y:12},{opacity:1,y:0,duration:.35,ease:"power3.out"},53.240);
-      tl.to("#trace",{opacity:0,y:-16,duration:.3,ease:"power2.in"},54.080);
-      tl.set({}, {}, 58.95);
+      gsap.set(["#sl2", "#sl3", "#sl4", "#c1", "#c2", "#c3", "#c4", "#p1", "#p3", "#p8", "#p7", "#p6", "#alt", "#c_how_0", "#c_how_1", "#c_req1_0", "#c_push_0", "#c_push_1", "#c_double_0", "#c_double_1", "#c_req2_0", "#c_req2_1", "#c_cancel_0", "#c_cancel_1", "#c_twist_0", "#c_req3_0", "#c_tilt_0", "#c_back_0", "#c_back_1", "#c_back_2", "#c_back_3", "#c_back_4", "#c_turn_0", "#c_turn_1", "#c_turn_2", "#c_turn_3", "#c_req4_0", "#c_gyro_0", "#c_gyro_1", "#c_gyro_2", "#c_gyro_3", "#c_gyro_4", "#c_gyro_5", "#c_holds_0", "#c_holds_1", "#c_four_0", "#c_four_1", "#endc .logo", "#endc .tag", "#endc .rule", "#endc .url", "#endc .fol", "#trace", "#tf", "#tr0", "#tr1", "#tr2", "#tr3", "#tr0 s", "#tr1 s", "#tr2 s", "#tr3 s", "#vf", "#vfscan"],{opacity:0});
+      tl.to("#brand",{opacity:0,duration:.35},48.910);
+      tl.fromTo("#sl2",{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"},{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"},3.320);
+      tl.fromTo("#sl3",{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"},{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"},4.900);
+      tl.fromTo("#sl4",{opacity:0,x:-26,clipPath:"inset(0 100% 0 0)"},{opacity:1,x:0,clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"},6.200);
+      tl.to("#spec",{opacity:0,y:-20,duration:.35,ease:"power2.in"},7.400);
+      tl.set("#c1",{opacity:1},9.870);
+      tl.fromTo("#c1 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},9.870);
+      tl.fromTo("#c1 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},9.970);
+      tl.fromTo("#c1 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},9.950);
+      tl.fromTo("#c1 .fx",{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power2.out"},10.170);
+      tl.to("#c1 h2, #c1 .fx",{opacity:0,y:-14,duration:.35,ease:"power2.in"},12.870);
+      tl.to("#c1",{opacity:0,duration:.22},15.870);
+      tl.set("#c2",{opacity:1},16.120);
+      tl.fromTo("#c2 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},16.120);
+      tl.fromTo("#c2 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},16.220);
+      tl.fromTo("#c2 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},16.200);
+      tl.fromTo("#c2 .fx",{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power2.out"},16.420);
+      tl.to("#c2 h2, #c2 .fx",{opacity:0,y:-14,duration:.35,ease:"power2.in"},19.120);
+      tl.to("#c2",{opacity:0,duration:.22},23.450);
+      tl.set("#c3",{opacity:1},23.700);
+      tl.fromTo("#c3 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},23.700);
+      tl.fromTo("#c3 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},23.800);
+      tl.fromTo("#c3 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},23.780);
+      tl.to("#c3 h2",{opacity:0,y:-14,duration:.35,ease:"power2.in"},25.900);
+      tl.to("#c3",{opacity:0,duration:.22},35.330);
+      tl.set("#c4",{opacity:1},35.580);
+      tl.fromTo("#c4 .kick",{opacity:0,x:-30},{opacity:1,x:0,duration:.35,ease:"power3.out"},35.580);
+      tl.fromTo("#c4 .kick u",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},35.680);
+      tl.fromTo("#c4 h2",{opacity:0,y:30,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.45,ease:"power3.out"},35.660);
+      tl.to("#c4 h2",{opacity:0,y:-14,duration:.35,ease:"power2.in"},37.780);
+      tl.to("#c4",{opacity:0,duration:.22},38.580);
+      tl.fromTo("#p1",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},13.400);
+      tl.to("#p1",{opacity:0,duration:.2},15.900);
+      tl.fromTo("#p3",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},17.580);
+      tl.to("#p3",{opacity:0,duration:.2},23.480);
+      tl.fromTo("#p8",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},32.340);
+      tl.to("#p8",{opacity:0,duration:.2},35.360);
+      tl.fromTo("#p7",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},35.930);
+      tl.to("#p7",{opacity:0,duration:.2},38.210);
+      tl.fromTo("#p6",{opacity:0,y:24,xPercent:-50,x:0},{opacity:1,y:0,xPercent:-50,x:0,duration:.35,ease:"power3.out"},40.920);
+      tl.to("#p6",{opacity:0,duration:.2},43.100);
+      tl.fromTo("#alt",{opacity:0,x:30},{opacity:1,x:0,duration:.4,ease:"power3.out"},10.280);
+      tl.to("#alt",{opacity:0,duration:.25},15.820);
+      tl.fromTo("#c_how_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},7.660);
+      tl.to("#c_how_0",{opacity:0,duration:.08},8.420);
+      tl.fromTo("#c_how_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},8.500);
+      tl.to("#c_how_1",{opacity:0,duration:.08},9.670);
+      tl.fromTo("#c_req1_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},10.080);
+      tl.to("#c_req1_0",{opacity:0,duration:.08},11.310);
+      tl.fromTo("#c_push_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},11.640);
+      tl.to("#c_push_0",{opacity:0,duration:.08},12.680);
+      tl.fromTo("#c_push_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},12.760);
+      tl.to("#c_push_1",{opacity:0,duration:.08},13.580);
+      tl.fromTo("#c_double_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},13.660);
+      tl.to("#c_double_0",{opacity:0,duration:.08},14.780);
+      tl.fromTo("#c_double_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},14.860);
+      tl.to("#c_double_1",{opacity:0,duration:.08},16.230);
+      tl.fromTo("#c_req2_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},16.380);
+      tl.to("#c_req2_0",{opacity:0,duration:.08},17.880);
+      tl.fromTo("#c_req2_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},17.960);
+      tl.to("#c_req2_1",{opacity:0,duration:.08},18.730);
+      tl.fromTo("#c_cancel_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},18.960);
+      tl.to("#c_cancel_0",{opacity:0,duration:.08},20.800);
+      tl.fromTo("#c_cancel_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},20.880);
+      tl.to("#c_cancel_1",{opacity:0,duration:.08},22.080);
+      tl.fromTo("#c_twist_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},22.160);
+      tl.to("#c_twist_0",{opacity:0,duration:.08},23.650);
+      tl.fromTo("#c_req3_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},23.960);
+      tl.to("#c_req3_0",{opacity:0,duration:.08},25.910);
+      tl.fromTo("#c_tilt_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},26.000);
+      tl.to("#c_tilt_0",{opacity:0,duration:.08},27.030);
+      tl.fromTo("#c_back_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},27.120);
+      tl.to("#c_back_0",{opacity:0,duration:.08},28.080);
+      tl.fromTo("#c_back_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},28.160);
+      tl.to("#c_back_1",{opacity:0,duration:.08},28.600);
+      tl.fromTo("#c_back_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},28.680);
+      tl.to("#c_back_2",{opacity:0,duration:.08},29.300);
+      tl.fromTo("#c_back_3",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},29.380);
+      tl.to("#c_back_3",{opacity:0,duration:.08},30.620);
+      tl.fromTo("#c_back_4",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},30.700);
+      tl.to("#c_back_4",{opacity:0,duration:.08},31.570);
+      tl.fromTo("#c_turn_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},31.720);
+      tl.to("#c_turn_0",{opacity:0,duration:.08},32.880);
+      tl.fromTo("#c_turn_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},32.960);
+      tl.to("#c_turn_1",{opacity:0,duration:.08},33.300);
+      tl.fromTo("#c_turn_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},33.380);
+      tl.to("#c_turn_2",{opacity:0,duration:.08},34.640);
+      tl.fromTo("#c_turn_3",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},34.720);
+      tl.to("#c_turn_3",{opacity:0,duration:.08},35.510);
+      tl.fromTo("#c_req4_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},35.840);
+      tl.to("#c_req4_0",{opacity:0,duration:.08},37.390);
+      tl.fromTo("#c_gyro_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},37.820);
+      tl.to("#c_gyro_0",{opacity:0,duration:.08},38.860);
+      tl.fromTo("#c_gyro_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},38.940);
+      tl.to("#c_gyro_1",{opacity:0,duration:.08},39.540);
+      tl.fromTo("#c_gyro_2",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},39.620);
+      tl.to("#c_gyro_2",{opacity:0,duration:.08},40.900);
+      tl.fromTo("#c_gyro_3",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},40.980);
+      tl.to("#c_gyro_3",{opacity:0,duration:.08},41.300);
+      tl.fromTo("#c_gyro_4",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},41.380);
+      tl.to("#c_gyro_4",{opacity:0,duration:.08},42.520);
+      tl.fromTo("#c_gyro_5",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},42.600);
+      tl.to("#c_gyro_5",{opacity:0,duration:.08},43.410);
+      tl.fromTo("#c_holds_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},43.580);
+      tl.to("#c_holds_0",{opacity:0,duration:.08},44.620);
+      tl.fromTo("#c_holds_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},44.700);
+      tl.to("#c_holds_1",{opacity:0,duration:.08},46.130);
+      tl.fromTo("#c_four_0",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},46.540);
+      tl.to("#c_four_0",{opacity:0,duration:.08},47.700);
+      tl.fromTo("#c_four_1",{opacity:0,y:14,scale:.96,xPercent:-50,x:0},{opacity:1,y:0,scale:1,xPercent:-50,x:0,duration:.16,ease:"power3.out"},47.780);
+      tl.to("#c_four_1",{opacity:0,duration:.08},48.630);
+      tl.fromTo("#endc .logo",{opacity:0,scale:.92,filter:"blur(10px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.6,ease:"power3.out"},48.960);
+      tl.fromTo("#endc .rule",{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:.6,ease:"power2.inOut"},49.360);
+      tl.fromTo("#endc .tag",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power3.out"},49.690);
+      tl.fromTo("#endc .url",{opacity:0},{opacity:1,duration:.4},51.040);
+      tl.fromTo("#endc .fol",{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power3.out"},51.240);
+      tl.fromTo("#trace",{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:"power3.out"},7.650);
+      tl.fromTo("#tr0",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},7.770);
+      tl.fromTo("#tr1",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},7.870);
+      tl.fromTo("#tr2",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},7.970);
+      tl.fromTo("#tr3",{opacity:0,x:-20},{opacity:1,x:0,duration:.25,ease:"power3.out"},8.070);
+      tl.to("#trace",{opacity:0,y:-16,duration:.3,ease:"power2.in"},9.570);
+      tl.fromTo("#trace",{opacity:0,y:20},{opacity:1,y:0,duration:.35,ease:"power3.out",immediateRender:false},46.280);
+      tl.fromTo("#tr0 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},46.630);
+      tl.set("#tr0",{attr:{class:"tr on"}},46.630);
+      tl.fromTo("#tr1 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},46.830);
+      tl.set("#tr1",{attr:{class:"tr on"}},46.830);
+      tl.fromTo("#tr2 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},47.030);
+      tl.set("#tr2",{attr:{class:"tr on"}},47.030);
+      tl.fromTo("#tr3 s",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},47.230);
+      tl.set("#tr3",{attr:{class:"tr on"}},47.230);
+      tl.fromTo("#tf",{opacity:0,y:12},{opacity:1,y:0,duration:.35,ease:"power3.out"},47.720);
+      tl.to("#trace",{opacity:0,y:-16,duration:.3,ease:"power2.in"},48.560);
+      tl.fromTo("#vf",{opacity:0,scale:1.04},{opacity:1,scale:1,duration:.3,ease:"power3.out"},43.320);
+      tl.fromTo("#vfscan",{opacity:0,y:0},{opacity:1,y:218,duration:.9,ease:"none"},44.720);
+      tl.to("#vfscan",{opacity:0,duration:.1},45.620);
+      tl.set("#vffb",{attr:{class:"fb on"}},45.420);
+      tl.to("#vf",{opacity:0,duration:.2},46.080);
+      tl.set({}, {}, 53.23);
       window.__timelines["main"] = tl;
 
       // numbers in the HUD panels follow time (deterministic on every seek)
@@ -240,20 +276,20 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
         const set = (id, v, on) => { const e = $(id); if (!e) return; if (e.textContent !== v) e.textContent = v; e.classList.toggle("on", !!on); };
         function ui(t) {
           const sp = 1 + sm(T.double, T.double + .7, t), th = sp * sp * (1 - sm(T.thrust - .55, T.thrust + .35, t)) + 4 * sm(T.thrust - .55, T.thrust + .35, t);
-          set("v_rpm", "x" + sp.toFixed(1), sp > 1.05); set("v_thr", "x" + th.toFixed(1), th > 1.05);
-          set("v_hov", t > T.hovers ? "HOVER" : "CLIMB", t > T.hovers);
-          const cw = t > T.cw ? 2 : t > T.s5 + .5 ? 1 : 0, ccw = t > T.ccw ? 2 : 0;
-          set("v_cw", String(cw), cw === 2); set("v_ccw", String(ccw), ccw === 2);
-          set("v_net", t > T.cancel ? "0" : "TWISTING", t > T.cancel);
-          const pitch = t < T.s8 ? 11.5 * sm(T.tilts - .15, T.tilts + .45, t) : 11.5 + 3.4 * sm(T.dips - .2, T.dips + .5, t);
-          set("v_pitch", (pitch < .05 ? "" : "-") + pitch.toFixed(1) + "°", pitch > .5);
-          set("v_rear", t > T.s8 + .2 ? "FASTER" : "HOLD", t > T.s8 + .2);
-          set("v_mot", t > T.push2 ? "FORWARD" : t > T.tilts ? "TILT" : "HOVER", t > T.push2);
+          set("v_thr", "x" + th.toFixed(1), th > 1.05);
+          const deg = (d) => String(Math.round(d)).padStart(3, "0") + "\u00b0";
+          const tw = 31.5 * sm(T.s5 + .5, T.twists + 1.2, t) * (1 - sm(T.ccw + .2, T.cancel + .5, t));
+          set("v_hd1", deg(tw), false);
+          set("v_hd1n", t > T.cancel + .3 ? "LOCKED" : t > T.twists - .2 ? "DRIFTING" : "HOLDING", t > T.cancel + .3);
           const hd = 90 * sm(T.slows + .15, T.rotates + 1.1, t);
-          set("v_hdg", String(Math.round(hd)).padStart(3, "0") + "°", hd > 1);
-          set("v_pa", t > T.speeds ? "FASTER" : "HOLD", t > T.speeds); set("v_pb", t > T.slows ? "SLOWER" : "HOLD", t > T.slows);
+          set("v_hd2", deg(hd), hd > 89.5);
+          set("v_hd2n", hd > 89.5 ? "ON TARGET" : "TURNING", hd > 89.5);
+          const c = sm(T.lift, T.climb1, t), mk = $("altm");
+          if (mk) { const y = (570 - 470 * c).toFixed(1) + "px"; if (mk.style.top !== y) mk.style.top = y; }
+          set("altt", c > .995 ? "WP 01" : t > T.lift ? "CLIMB" : "ON PAD", c > .995);
           const u = sm(T.thousands - .2, T.thousands + 1.4, t);
           set("v_ups", u > .99 ? "1,000s" : Math.round(1000 * u * u).toLocaleString("en-US"), u > .99);
+          set("vfs", t > T.sharp + .05 ? "IMAGE CAPTURED" : "FOCUSING", t > T.sharp + .05);
         }
         window.addEventListener("hf-seek", (e) => ui(e.detail.time));
         ui(0);

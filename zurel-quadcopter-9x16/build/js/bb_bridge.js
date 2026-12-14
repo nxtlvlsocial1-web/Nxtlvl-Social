@@ -1,10 +1,19 @@
-// ---------------------------------------------------------------- the bridge (v2 story): a riveted steel through-truss the drone
-// holds beside. Clay steel on concrete piers, the same grey world as the drone. Seen only in the hook and the gust shots.
-const BRIDGE = new THREE.Group(); WORLD.add(BRIDGE); BRIDGE.visible = false;
-const BR = { XN: -0.95, XF: -2.7, YB: .9, YT: 2.3, Z0: 11.7, P: 1.05, N: 12 };
+// ---------------------------------------------------------------- the bridge (v3 scenario): a riveted steel through-truss on tall
+// piers, wet after a storm. The drone climbs from a pad beside it, flies along the bottom chord and holds under it to
+// photograph one repair weld on a gusset plate. Clay steel on concrete piers, the same grey world as the drone.
+const BRIDGE = new THREE.Group(); WORLD.add(BRIDGE);
+const BR = { XN: -0.95, XF: -2.7, YB: 2.05, YT: 3.45, Z0: 11.7, P: 1.05, N: 12 };
+const ZW = BR.Z0 - 10 * BR.P;                                            // the node with the weld (1.2)
+const WELD = v3(BR.XN + .083, BR.YB - .1, ZW);                            // the weld seam on the outer gusset face
+const HOLDP = v3(-.42, 1.78, ZW);                                         // where the drone holds to take the photo
+const PAD = v3(-.12, 0, ZW + 3.9);                                         // the launch pad on the ground
+const CLB = v3(PAD.x, HOLDP.y, PAD.z);                                     // top of the climb (waypoint 01)
+const GND = .118;                                                          // drone centre height when it sits on the pad
+// the doubler plate (welded repair) on the outer gusset at the weld node: no rivets under it
+const DBL = { y0: BR.YB - .165, y1: BR.YB - .035, z0: ZW - .12, z1: ZW + .12 };
 {
-  const STEEL = clay(0x4F565E, { roughness: .5, metalness: .3 });
-  const STEEL_D = clay(0x40464D, { roughness: .55, metalness: .25 });
+  const STEEL = clay(0x4F565E, { roughness: .3, metalness: .42 });       // wet after the storm: a low sheen
+  const STEEL_D = clay(0x40464D, { roughness: .34, metalness: .38 });
   const CONC = clay(0x383D43, { roughness: .92 });
   const RIVET = metal(0xA0A7AE, .34);
   const up = v3(0, 1, 0), BX = (w, h, d) => new THREE.BoxGeometry(w, h, d);
@@ -35,7 +44,11 @@ const BR = { XN: -0.95, XF: -2.7, YB: .9, YT: 2.3, Z0: 11.7, P: 1.05, N: 12 };
       // gusset plates at every node, on both faces, with a rivet grid on the face the camera sees
       for (const y of [BR.YB, BR.YT]) {
         for (const s of [-1, 1]) dark.push(...beam(v3(x + s * .068, y - .17, z), v3(x + s * .068, y + .17, z), .34, .012, false));
-        if (near) for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if (Math.abs(r) + Math.abs(c) > 0) rivets.push(v3(x + .077, y + r * .058, z + c * .058));
+        if (near) for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if (Math.abs(r) + Math.abs(c) > 0) {
+          const ry = y + r * .058, rz = z + c * .058;
+          if (Math.abs(z - ZW) < .01 && ry > DBL.y0 - .012 && ry < DBL.y1 + .012) continue;
+          rivets.push(v3(x + .077, ry, rz));
+        }
       }
     });
   }
@@ -63,4 +76,19 @@ const BR = { XN: -0.95, XF: -2.7, YB: .9, YT: 2.3, Z0: 11.7, P: 1.05, N: 12 };
   const rg = new THREE.SphereGeometry(.0105, 10, 6); rg.scale(.55, 1, 1);
   const RV = new THREE.InstancedMesh(rg, RIVET, rivets.length); RV.castShadow = false; RV.receiveShadow = true;
   rivets.forEach((p, i) => { M4.makeTranslation(p.x, p.y, p.z); RV.setMatrixAt(i, M4); }); BRIDGE.add(RV);
+  // the weld: a doubler plate on the gusset with a rippled bead all round, a little brighter than the old steel
+  const xs = BR.XN + .074;
+  add2([BX(.008, DBL.y1 - DBL.y0, DBL.z1 - DBL.z0).translate(xs + .004, (DBL.y0 + DBL.y1) / 2, ZW)], STEEL_D);
+  const BEAD = clay(0x7E868E, { roughness: .38, metalness: .55 });
+  const loop = [[DBL.y0, DBL.z0], [DBL.y0, DBL.z1], [DBL.y1, DBL.z1], [DBL.y1, DBL.z0]], bead = [];
+  for (let e = 0; e < 4; e++) {
+    const [ya, za] = loop[e], [yb, zb] = loop[(e + 1) % 4], n = 60;
+    for (let k = 0; k < n; k++) {
+      const u = k / n, y = lerp(ya, yb, u), z = lerp(za, zb, u), r = .0042 + .0011 * Math.sin(k * 1.9);
+      const g = new THREE.SphereGeometry(r, 8, 6); g.scale(.7, 1, 1); g.translate(xs + .006, y, z); bead.push(g);
+    }
+  }
+  add2(bead, BEAD);
+  // the bridge stays out of the shadow map so the drone under it keeps its key light
+  BRIDGE.traverse((o) => { o.castShadow = false; });
 }

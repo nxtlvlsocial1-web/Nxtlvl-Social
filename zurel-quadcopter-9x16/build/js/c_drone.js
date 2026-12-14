@@ -300,7 +300,7 @@ PARENT = scene;
 const CG = v3(0, .005, 0);                      // centre of mass (local)
 function poseDrone(p) {
   DRONE.position.set(p.x, p.y, p.z);
-  DRONE.rotation.set(p.pitch || 0, p.yaw || 0, p.roll || 0);
+  DRONE.rotation.set(p.pitch || 0, p.yaw || 0, p.roll || 0, "YXZ");      // yaw last: pitch and roll stay in the body frame
   DRONE.updateMatrixWorld(true);
 }
 function lookMotor(i, angle, blur, glowK, ringK, ledK) {
