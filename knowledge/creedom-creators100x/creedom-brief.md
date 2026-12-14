@@ -134,7 +134,7 @@ iPhone, 1320 x 2868, 60 fps, 113.48 s, HEVC 10-bit, recorded dimmed (brightened 
 | Pricing / plans | UNKNOWN. Only commercial claim: "a free audit of your whole account" (client's own script). |
 | Website | creedom.ai |
 | App store links | UNKNOWN |
-| Link for the keyword auto-DMs ("[CREEDOM LINK]") | UNKNOWN. Asked for on 2026-11-13 (03:30:50, 04:02:04, 04:11:04, 04:22:45, 04:45:19, 05:42:22, 06:04:52, 06:17:54) and 2026-11-17 (11:43:19, 16:34:56). Never sent. |
+| Link for the keyword auto-DMs ("[CREEDOM LINK]") | https://link.creedom.ai/creators100x (sent by the owner 2026-12-14, for the Creators 100X automation PDFs and DMs). Before that it was asked for on 2026-11-13 and 2026-11-17 and never sent. |
 | Founders | UNKNOWN |
 | Client contacts (names, email, phone, WhatsApp) | UNKNOWN |
 | Google Drive folder | UNKNOWN (no Drive link exists for Creedom; files were delivered as chat attachments) |

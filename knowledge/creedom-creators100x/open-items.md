@@ -23,7 +23,7 @@ Times UTC. "UNKNOWN" = not in any source. "UNCERTAIN" = inferred, not confirmed.
 
 | # | Item | Brand | Type | Since | Who acts |
 |---|---|---|---|---|---|
-| 2.1 | Real Creedom link for the CREE, CHECK and SCRIPT auto-DMs | Creedom | blocking | 2026-11-13 | owner / client |
+| 2.1 | Real Creedom link for the CREE, CHECK and SCRIPT auto-DMs | Creedom | resolved 2026-12-14: https://link.creedom.ai/creators100x | 2026-11-13 | owner / client |
 | 2.2 | Hosted links for the HOOK, STUDY and PROMPT PDFs | Creators 100X | blocking | 2026-11-12 | owner |
 | 2.3 | CHECK and CREE auto-DM texts never written; HOOK and STUDY DM blocks never written | both | deliverable | 2026-11-12 / 13 | us, once links exist |
 | 3.1 | "Reads your reels" / "takes your measurements" claim unconfirmed | Creedom | client question | 2026-11-17 | owner / client |
@@ -47,7 +47,7 @@ Times UTC. "UNKNOWN" = not in any source. "UNCERTAIN" = inferred, not confirmed.
 
 ### 2.1 The real Creedom link (CREE, CHECK, SCRIPT)
 
-- Every Creedom keyword DM points at `[CREEDOM LINK]`. The owner never sent the link (NOT FOUND in chat or files).
+- Every Creedom keyword DM points at `[CREEDOM LINK]`. The owner never sent the link (NOT FOUND in chat or files). **Resolved 2026-12-14:** the owner sent https://link.creedom.ai/creators100x.
 - Asked on: 2026-11-13 03:30:50, 04:02:04, 04:11:04, 04:22:45, 04:45:19, 05:42:22, 06:04:52, 06:17:54 ("For the CHECK
   auto-DM, I still need the Creedom link. Send it and I'll hand over the DM text, or a PDF if you'd prefer one.");
   2026-11-17 11:43:19 and 16:34:56 ("still needs the Creedom link").

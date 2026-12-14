@@ -251,6 +251,11 @@ Links: no hosted link exists for any resource. The Creedom link was asked for at
 04:02:04, 04:11:04, 04:22:45, 04:45:19, 05:42:22, 06:04:52, 06:17:54; 2026-11-17T11:43:19, 16:34:56) and never sent.
 PDF links ([PDF LINK]) were never hosted; a Google Drive upload was offered (2026-11-12T09:01:45), no answer.
 
+**Update 2026-12-14:** the owner sent the Creedom link: https://link.creedom.ai/creators100x. Use it wherever "[CREEDOM LINK]" appears.
+Owner's standing rule from the same message: every reel's automation PDF adds the Creedom link, pitched to that reel's
+topic, after the main guide, then a "how to use Creedom with this" page, and Cree may be used. Structure and rules:
+`brands/creators-100x/brand.md` § "Every automation PDF carries Creedom".
+
 ### 3.2 Keywords used in reels
 
 | Keyword | Reel | Brand / page | What it sends | Link / file status | Auto-DM text |

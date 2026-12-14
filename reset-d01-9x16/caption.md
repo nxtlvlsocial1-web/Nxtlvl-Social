@@ -2,19 +2,37 @@
 
 Post date: Dec 22 · Keyword: RESET
 
-## Caption (from the PDF)
+## Description (final, Dec 14)
 
-Comment RESET for the checklist. Instagram changed 5 rules this year, and number 5 can quietly kill your reach. Day 1 of 20.
+Comment RESET and I'll send you the free Creator Reset checklist: all 5 rule changes and one fix for each.
+
+Instagram quietly changed 5 rules this year. Here is what changed and what to do:
+1. Hashtags: use 3 to 5 specific hashtags, not 30.
+2. Topics: viewers now pick their own topics, so stick to one niche.
+3. Originality: pages that mostly re-upload other people's videos stop getting recommended. Share through Collab or Remix instead.
+4. The comeback: 30 days of mostly original posts gets a flagged account recommended again.
+5. AI label: realistic AI images and videos with no AI label stop being recommended to new audiences.
+
+Open Account Status in your Instagram settings to see where you stand.
+
+Day 1 of the Creator Reset. Follow @creators.100x for Day 2 tomorrow.
+
+Instagram algorithm update, Instagram rules 2026, how to grow on Instagram, Instagram reach, Reels tips, original content, Instagram AI label, Instagram hashtags
 
 #instagramtips #reelstips #contentcreator #instagramgrowth #creatortips
 
-(CTA moved to the front, per our standing rule; the wording is the PDF's.)
+(CTA first, no emojis, 5 hashtags. Creedom is not named in the caption: it lives in the PDF, so the post itself needs no partner label.)
+
+## Cover
+
+`renders/nxtlvl_reset-d01_cover_9x16_v3.png` (1080x1920; the 4:5 grid crop keeps the 5, the title and the pill). Built from `build/cover_base.cjs` (reel frame at 0.6 s, text layers hidden) and `build/cover.html`.
 
 ## Comment-to-DM automation
 
 - Keyword: RESET
-- DM text: Here's your Creator Reset checklist: the 5 rule changes and one fix for each. [checklist link] Day 2 drops tomorrow, follow so you don't miss it.
-- Still to make before Dec 22: the Creator Reset checklist (one-page PDF or Notion page), with the 5 rule changes and one fix for each. Paste its link into the DM.
+- DM text: Here's your free Creator Reset checklist: the 5 rule changes, one fix for each, and a page to tick off. [PDF link] Day 2 drops tomorrow, follow so you don't miss it.
+- PDF: `brands/creators-100x/pdf/creators100x_creator-reset-d01.pdf` (7 pages: cover, how to use, 5 rule cards, Creedom partner page, "Use Creedom with your reset", checklist). Host it (Drive, Notion or Stan) and paste that link into the DM.
+- The PDF carries the Creedom partner link https://link.creedom.ai/creators100x. If Creators 100X is paid for it, tag the reel or the DM with Instagram's paid-partnership label.
 
 ## Voiceover script v4 (Eryn; v3 take with a re-recorded rule 4 line spliced in)
 

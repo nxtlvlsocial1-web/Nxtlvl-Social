@@ -1,0 +1,131 @@
+{
+  "title": [
+    "THE CREATOR",
+    "*RESET*",
+    "CHECKLIST"
+  ],
+  "kicker": "Free checklist · Day 1",
+  "subtitle": "The 5 Instagram rules that changed this year, and the one fix for each.",
+  "tagline": "From the reel: Instagram quietly changed 5 rules",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How to *use* this",
+      "intro": "Each rule below has what changed, the fix and an example. Fix your next post first. Old posts can stay as they are.",
+      "steps": [
+        [
+          "Check your Account Status",
+          "In your Instagram settings, open Account Status. It shows whether your content can be recommended to people who don't follow you yet."
+        ],
+        [
+          "Go rule by rule",
+          "Read each card and tick it off on the last page once your next post follows it."
+        ],
+        [
+          "Start with your weakest rule",
+          "If you re-upload other people's clips, start with rule 3. If you post AI images, start with rule 5."
+        ],
+        [
+          "Recheck in 30 days",
+          "After a month of original posts, open Account Status again."
+        ]
+      ],
+      "note": "Tip: rules 3 and 4 work together. Original posts are what get you recommended, and they are also what bring you back if you were flagged."
+    },
+    {
+      "type": "cards",
+      "heading": "The *5* rules",
+      "per_page": 3,
+      "items": [
+        {
+          "tag": "Rule 1 · Hashtags",
+          "line": "Use [3 to 5] specific hashtags, not 30.",
+          "example": "#homeworkout #beginnerworkout #workoutathome, not 30 tags like #instagood.",
+          "why": "Trade press reported a 5-hashtag cap from December 2025. A few precise tags say what the post is about."
+        },
+        {
+          "tag": "Rule 2 · Topics",
+          "line": "Pick [one niche] and say it in your first line, on-screen text and caption.",
+          "example": "Home workouts for beginners, every post. Not workouts one day and travel the next.",
+          "why": "Viewers now pick their own topics (Your Algorithm). One clear topic is easier to match to them."
+        },
+        {
+          "tag": "Rule 3 · Originality",
+          "line": "Post your own videos. Sharing someone else's? Use [Collab], [Remix] or add your own take.",
+          "example": "A border, watermark, subtitles or caption credit does not make a re-upload original (Instagram's own list).",
+          "why": "Since April 30, 2026, pages that mostly re-upload are not recommended to non-followers."
+        },
+        {
+          "tag": "Rule 4 · The comeback",
+          "line": "Flagged? Post [mostly original] content for [30 days].",
+          "example": "Account Status says you can't be recommended: pause re-uploads, post your own work, check again in a month.",
+          "why": "Instagram gives eligibility back when most of your recent posts over 30 days are original."
+        },
+        {
+          "tag": "Rule 5 · AI label",
+          "line": "Realistic AI image or video? Turn on the [AI label] when you post.",
+          "example": "An AI photo of a person or place that looks real: switch on the AI label in Advanced settings.",
+          "why": "Since December 2, 2026, unlabelled realistic AI is not recommended to new audiences."
+        }
+      ]
+    },
+    {
+      "type": "partner",
+      "kicker": "Partner pick",
+      "heading": "Know a reel is ready *before* you post",
+      "logo": "brands/creedom/logo.png",
+      "intro": "The reset fixes the rules. Your reel still has to hold people. Creedom is an AI coach for Instagram creators, and Cree is the assistant inside it.",
+      "points": [
+        "It watches your reel second by second, like a real viewer would.",
+        "It scores the reel before you post, so you know where it stands.",
+        "It flags the exact moments that need work, each with the timestamp and the fix.",
+        "It reads your page and gives a content score out of 100 from your public posts."
+      ],
+      "pose": "brands/creedom/cree/mag.png",
+      "cta": "Get your free account audit",
+      "url": "https://link.creedom.ai/creators100x",
+      "note": "Partner link. Creedom shows you what to fix. No app can promise views, and it doesn't."
+    },
+    {
+      "type": "text",
+      "heading": "Use *Creedom* with your reset",
+      "pose": "brands/creedom/cree/phone.png",
+      "intro": "Four steps. This is where it fits into the reset.",
+      "steps": [
+        [
+          "Open the link and sign up",
+          "Tap the button below and set up your account."
+        ],
+        [
+          "Audit your page",
+          "Tap [Audit my Instagram profile]. In about 20 seconds you get a content score out of 100 and the first thing to fix."
+        ],
+        [
+          "Plan 30 days of original posts",
+          "Ask for [ideas tuned to your account], or type [@write-script] for a script with a hook, a story and a call to action. One niche, all original: rules 2, 3 and 4."
+        ],
+        [
+          "Check every reel before it goes up",
+          "Upload your reel or paste its link and ask Cree to analyse it. Fix the flagged seconds, then post."
+        ]
+      ],
+      "link": {
+        "label": "Open Creedom",
+        "url": "https://link.creedom.ai/creators100x"
+      }
+    },
+    {
+      "type": "checklist",
+      "heading": "Your *reset* checklist",
+      "items": [
+        "3 to 5 specific hashtags on my next post",
+        "One niche, said in my first line, on-screen text and caption",
+        "No re-uploads: shared clips go through Collab or Remix",
+        "Account Status checked, and a reminder set for 30 days",
+        "AI label on for every realistic AI visual",
+        "Next reel checked in Creedom before I post"
+      ],
+      "closing": "Day 2 drops tomorrow. Follow *@creators.100x*."
+    }
+  ]
+}

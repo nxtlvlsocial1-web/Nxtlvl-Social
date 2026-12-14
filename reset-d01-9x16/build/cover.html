@@ -1,23 +1,16 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
+/* Day 1 cover (v3, Dec 14): the reel's 3D 5 (renders/cover_base.png from build/cover_base.cjs) + one title, centred,
+   everything inside the 4:5 grid crop (y 285 to 1635). Same words as the reel's first screen. */
 @font-face{font-family:Bebas;src:url(../assets/fonts/BebasNeue.otf)}
-@font-face{font-family:Poppins;font-weight:400;src:url(../assets/fonts/Poppins-Regular.ttf)}
-@font-face{font-family:Poppins;font-weight:600;src:url(../assets/fonts/Poppins-SemiBold.ttf)}
 @font-face{font-family:Poppins;font-weight:700;src:url(../assets/fonts/Poppins-Bold.ttf)}
-html,body{margin:0;width:1080px;height:1920px;background:#FDF4F4;overflow:hidden}
-#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FDF4F4}
-.glo{position:absolute;width:900px;height:900px;border-radius:50%}
-#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(16,17,17,.10) 2.2px,transparent 2.8px);background-size:36px 36px}
-#tag{position:absolute;left:120px;top:330px;font:600 34px Poppins;color:rgba(16,17,17,.8);letter-spacing:6px;display:flex;align-items:center;gap:16px}
-#tag i{width:16px;height:16px;border-radius:50%;background:#FD0B68;display:block}
-#five{position:absolute;left:100px;top:490px;font:600px/0.8 Bebas;color:#FD0B68;letter-spacing:-6px;text-shadow:0 30px 60px rgba(253,11,104,.18)}
-#t{position:absolute;left:120px;top:990px;font:180px/0.9 Bebas;color:#101111}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FDF4F4 url(../renders/cover_base.png) 0 0/1080px 1920px}
+#t{position:absolute;left:0;right:0;top:968px;text-align:center;font:134px/0.92 Bebas;color:#101111;letter-spacing:1px}
+#t b{font-weight:400;color:#FD0B68}
 #t u{text-decoration:none;position:relative;z-index:0}
-#t u:after{content:"";position:absolute;left:-6px;right:-6px;bottom:62px;height:60px;background:#CCFB79;z-index:-1}
-#s{position:absolute;left:124px;top:1545px;font:600 40px Poppins;color:#6A6560}
-#s b{color:#FD0B68}
-</style></head><body><div id="c"><i class="glo" style="left:-330px;top:-300px;background:radial-gradient(circle,rgba(206,251,143,.75),rgba(206,251,143,0) 68%)"></i><i class="glo" style="right:-360px;top:-260px;background:radial-gradient(circle,rgba(254,112,179,.5),rgba(254,112,179,0) 68%)"></i><i class="glo" style="left:-360px;bottom:-300px;background:radial-gradient(circle,rgba(254,112,179,.45),rgba(254,112,179,0) 68%)"></i><i class="glo" style="right:-330px;bottom:-330px;background:radial-gradient(circle,rgba(206,251,143,.7),rgba(206,251,143,0) 68%)"></i><div id="dots"></div>
-<div id="tag"><i></i>RESET · DAY 01/20</div>
-<div id="five">5</div>
-<div id="t">INSTAGRAM<br>RULES YOU<br><u>MISSED</u></div>
-<div id="s">Changed this year. Most creators missed <b>#5</b>.</div>
+#t u:after{content:"";position:absolute;left:-8px;right:-8px;bottom:22px;height:52px;background:#CCFB79;z-index:-1}
+#d{position:absolute;left:50%;top:1330px;transform:translateX(-50%);padding:14px 34px;border-radius:999px;background:#101111;color:#CCFB79;font:700 30px Poppins;letter-spacing:5px;white-space:nowrap}
+</style></head><body><div id="c">
+<div id="t"><b>INSTAGRAM</b> QUIETLY<br>CHANGED <u>5 RULES</u></div>
+<div id="d">CREATOR RESET · DAY 1</div>
 </div></body></html>
