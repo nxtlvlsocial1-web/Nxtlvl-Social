@@ -1,0 +1,16 @@
+Follow ZUREL for more systems breakdowns.
+
+The screen says the aircraft is right here. It isn't. Here is why a tracking display can show a spot the aircraft has already left, watched from one stationary observer on the ground.
+
+1. One sighting: one dot on the screen. It shows where the aircraft was at that instant, not where it is going.
+2. The track: more sightings come in and the display joins them into a line. Now you can see how it has been moving.
+3. Updates stop: the aircraft flies into cloud, the line of sight breaks and the sightings stop. The trail turns grey. Last seen. The dot stays put. The aircraft does not.
+4. Back in view: a new sighting, the live dot returns, and not where the old track pointed.
+
+The screen shows what the sensor has seen, not everything that's happening in the sky.
+
+Educational explainer. Illustrative scenario; numbers on screen are illustrative.
+
+#tracking #situationalawareness #systemsengineering #aviation #federalcontracting
+
+how aircraft tracking works, what last seen means on a tracking display, line of sight and sensor tracking explained, why tracks go stale, sensor tracking basics, systems engineering explained
