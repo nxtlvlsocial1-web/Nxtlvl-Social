@@ -238,7 +238,7 @@ def layout():
         if k == 0 or FULL_REFS[k - 1][1] != a:            # no whoosh on a quick cut from one clip to the next
             CUES.append((t0 - .05, "whoosh"))
     title3d(T(55) - .05, line_end(61), "TO YOUR BRAIN", "Both =<br><b>DANGER</b>")
-    checklist(T(69) - .05, line_end(86), [(T(82) - .05, "Confidence"), (T(83) - .05, "Decision-making"), (T(86) - .05, "Focus")],
+    checklist(T(69) - .05, T(87) + .05, [(T(82) - .05, "Confidence"), (T(83) - .05, "Decision-making"), (T(86) - .05, "Focus")],
               "PREFRONTAL CORTEX: SHUT DOWN", "&#10005;", bad=True)
     stamp(T(92) - .05, CUT(96) + .1, "You're not<br>good enough")
     strike_to(T(100) - .05, T(105) - .05, line_end(111), "Personality trait", "Biological response")
