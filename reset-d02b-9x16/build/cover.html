@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Day 2 cover, concept B: the reel's 3D Spotify record (renders/cover_base.png) + one title, centred,
+   everything inside the 4:5 grid crop (y 285 to 1635). */
+@font-face{font-family:UB;font-weight:900;src:url(../assets/fonts/unbounded-latin-900-normal.woff)}
+@font-face{font-family:Poppins;font-weight:700;src:url(../assets/fonts/Poppins-Bold.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#120E14}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:url(../renders/cover_base.png) 0 0/1080px 1920px}
+#t{position:absolute;left:0;right:0;top:1000px;text-align:center;font:900 104px/1.02 UB;color:#CCFB79;letter-spacing:-1px;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+#s{position:absolute;left:0;right:0;top:1232px;text-align:center;font:900 47px/1.15 UB;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.6)}
+#s b{color:#F343A2}
+#d{position:absolute;left:50%;top:1440px;transform:translateX(-50%);padding:14px 34px;border-radius:999px;background:#CCFB79;color:#120E14;font:700 30px Poppins;letter-spacing:5px;white-space:nowrap}
+</style></head><body><div id="c">
+<div id="t">SPOTIFY<br>WRAPPED</div>
+<div id="s">BUT FOR YOUR <b>INSTAGRAM</b></div>
+<div id="d">CREATOR RESET · DAY 2</div>
+</div></body></html>

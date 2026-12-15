@@ -30,7 +30,7 @@ function rng(seed) { let s = (seed * 9301 + 49297) % 233280 || 7; return () => (
 // ---------------------------------------------------------------- renderers
 function makeRenderer(canvas, w, h) {
   const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
-  r.setPixelRatio(1); r.setSize(w, h, false);
+  r.setPixelRatio(Math.max(1, window.devicePixelRatio || 1)); r.setSize(w, h, false);   // sharp 3D when the final renders at 2x
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.0;
   r.localClippingEnabled = true; r.setClearColor(0x000000, 0);

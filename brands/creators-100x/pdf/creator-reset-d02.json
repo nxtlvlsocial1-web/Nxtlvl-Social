@@ -1,0 +1,124 @@
+{
+  "title": [
+    "YOUR",
+    "INSTAGRAM",
+    "*WRAPPED*"
+  ],
+  "kicker": "Free guide · Day 2",
+  "subtitle": "Spotify gives you a Wrapped. Instagram doesn't. Here is how to get yours, and what to do with it.",
+  "tagline": "From the reel: Spotify Wrapped, but for your Instagram",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "How to get your *Wrapped*",
+      "intro": "It takes one line. Creedom builds it from your own account numbers.",
+      "steps": [
+        [
+          "Open Creedom",
+          "Tap the button at the end of this guide, sign up and add your Instagram account."
+        ],
+        [
+          "Type one line",
+          "In the chat, type [Send my 2026 Wrapped] and send it."
+        ],
+        [
+          "Let Cree lay it out",
+          "Cree checks your account numbers, looks up your reels and lays it all out on one page."
+        ],
+        [
+          "Ask the follow-up",
+          "Then type [Why didn't my last reel work?]. That is the one that stings, and the one that helps most."
+        ]
+      ],
+      "note": "Tip: take a screenshot of your Wrapped. It is the baseline you will compare against after the reset."
+    },
+    {
+      "type": "cards",
+      "heading": "What to *read* in it",
+      "per_page": 2,
+      "items": [
+        {
+          "tag": "Followers gained and lost",
+          "line": "Look at [both numbers], not just the total.",
+          "example": "Gained a lot but lost a lot too? New people found you, then didn't stay. Check what you posted after they followed.",
+          "why": "Your follower count only shows the difference. The two numbers show who came and who left."
+        },
+        {
+          "tag": "Your peak month",
+          "line": "Find the month marked [Your peak] and list what you posted then.",
+          "example": "Same format every week? Same topic? Shorter reels? Write down what was different.",
+          "why": "Your best month is proof of what works for your page. Repeat its format first."
+        },
+        {
+          "tag": "Your most played reel",
+          "line": "Open your [most played] post and copy its first 3 seconds.",
+          "example": "The same hook style, the same on-screen text size, the same length, on a new topic.",
+          "why": "Plays start with the hook. A hook that already worked for your audience is your best template."
+        },
+        {
+          "tag": "Your most commented post",
+          "line": "Read the comments on your [most commented] post.",
+          "example": "Questions people asked there are your next posts. Answer one in a reel.",
+          "why": "Comments show what your audience wants more of, in their own words."
+        }
+      ]
+    },
+    {
+      "type": "partner",
+      "kicker": "Partner pick",
+      "heading": "Your Instagram Wrapped, *made by Cree*",
+      "logo": "brands/creedom/logo.png",
+      "intro": "Creedom is an AI coach for Instagram creators, and Cree is the assistant inside it. Ask for your Wrapped and it builds the page for you.",
+      "points": [
+        "One line in the chat builds your Wrapped from your account numbers.",
+        "Followers gained and lost, and month by month with your peak marked.",
+        "Your most played and most commented posts, and how people engaged at your peak.",
+        "Ideas to win back your peak, and a full audit when you want one."
+      ],
+      "pose": "brands/creedom/cree/mag.png",
+      "cta": "Get your Instagram Wrapped",
+      "url": "https://link.creedom.ai/creators100x"
+    },
+    {
+      "type": "text",
+      "heading": "Use *Creedom* with your Wrapped",
+      "pose": "brands/creedom/cree/phone.png",
+      "intro": "Four steps. This is how the Wrapped turns into next month's plan.",
+      "steps": [
+        [
+          "Get your Wrapped",
+          "Type [Send my 2026 Wrapped] and screenshot the result."
+        ],
+        [
+          "Ask why",
+          "Type [Why didn't my last reel work?], then ask what your peak month did differently."
+        ],
+        [
+          "Plan from your peak",
+          "Ask for [hook ideas] and [ideas tuned to your account], built on what your best posts already did."
+        ],
+        [
+          "Check every reel before it goes up",
+          "Upload your reel or paste its link and ask Cree to analyse it. Fix the flagged seconds, then post."
+        ]
+      ],
+      "link": {
+        "label": "Open Creedom",
+        "url": "https://link.creedom.ai/creators100x"
+      }
+    },
+    {
+      "type": "checklist",
+      "heading": "Your *Wrapped* checklist",
+      "items": [
+        "Got my 2026 Wrapped in Creedom and saved a screenshot",
+        "Wrote down my followers gained and lost",
+        "Listed what I posted in my peak month",
+        "Saved my most played reel's hook as a template",
+        "Asked Cree why my last reel didn't work",
+        "Next reel checked in Creedom before I post"
+      ],
+      "closing": "Day 3 drops tomorrow. Follow *@creators.100x*."
+    }
+  ]
+}

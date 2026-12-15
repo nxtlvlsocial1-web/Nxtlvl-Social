@@ -8,10 +8,13 @@ export HYPERFRAMES_NO_TELEMETRY=1
 MODE=${1:-preview}
 mkdir -p renders && rm -f renders/master.mp4
 Q=draft; [ "$MODE" = final ] && Q=delivery
-npx --yes hyperframes@0.8.203 render --quality $Q --fps 30 -w 3 -o renders/master.mp4 > renders/render.log 2>&1 || { echo "RENDER FAILED"; tail -20 renders/render.log; exit 1; }
+# final: supersampled. Chrome renders at 2x (portrait-4k, deviceScaleFactor 2) into a near-lossless master, then it is
+# downscaled with lanczos to 1080x1920: text, 3D edges and glass blur come out sharp instead of soft
+EXTRA=""; [ "$MODE" = final ] && EXTRA="--resolution portrait-4k --crf 10"
+npx --yes hyperframes@0.8.203 render --quality $Q $EXTRA --fps 30 -w 3 -o renders/master.mp4 > renders/render.log 2>&1 || { echo "RENDER FAILED"; tail -20 renders/render.log; exit 1; }
 if [ "$MODE" = final ]; then
   OUT=renders/nxtlvl_reset-d02b_reels_9x16_v1.mp4
-  ffmpeg -y -v error -i renders/master.mp4 -i assets/music/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 12M -maxrate 14M -bufsize 24M \
+  ffmpeg -y -v error -i renders/master.mp4 -i assets/music/mix.m4a -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -crf 15 -maxrate 22M -bufsize 44M \
     -profile:v high -pix_fmt yuv420p -r 30 -c:a copy -t $(python3 -c "import json;print(round(json.load(open('plan/words.json'))[-1]['e']+1.5,2))") -movflags +faststart $OUT
 else
   OUT=renders/nxtlvl_reset-d02b_reels_9x16_preview.mp4
