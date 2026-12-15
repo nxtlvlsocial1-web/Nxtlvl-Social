@@ -81,7 +81,7 @@ def show(sel, t0, t1):
 
 SPLIT_END = 32                        # the split runs to "That's it." (after the parent's sentence)
 # top of the split: (start word, clip in assets/video, media start); cross-dissolves between them
-TOP_VIDS = [(0, "t_boy", 0.0)]   # hurt boy looks down, the whole split
+TOP_VIDS = [(0, "t_hook", 0.0)]   # hurt little boy stares into the lens, the whole split
 QUOTE = (25, 32, "Why can't you be more like <b>him?</b>")
 # full-screen B-roll: (first word, word after the last, clip, media start)
 FULL_REFS = [(36, 43, "f_brain", 0.0),         # Because your brain's threat system, the amygdala,   (amygdala lights up)

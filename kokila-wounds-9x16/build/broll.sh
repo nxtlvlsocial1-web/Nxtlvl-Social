@@ -11,7 +11,7 @@ top() { w=$(ffprobe -v error -select_streams v -show_entries stream=width -of cs
 full() { w=$(ffprobe -v error -select_streams v -show_entries stream=width -of csv=p=0 $P/$1.mp4); h=$(ffprobe -v error -select_streams v -show_entries stream=height -of csv=p=0 $P/$1.mp4)
   cw=$(python3 -c "print(min($w, round($h*9/16/2)*2))"); x=$(python3 -c "print(max(0,min($w-$cw,round($w*$5-$cw/2))))")
   enc $1 $2 $3 "crop=$cw:$h:$x:0,scale=1080:1920:flags=lanczos" $4; }
-top 17996190 1.0 13.5 t_boy 0.38       # the whole split: One sentence from a parent ... more like him? (South Asian boy looking down)
+enc 9574720 0.5 13.0 "crop=1206:960:300:0,scale=1080:860:flags=lanczos" t_hook   # the whole split: a small South Asian boy, hurt, stares into the lens (crop keeps his wrist thread and the paper out)
 full 17996190 12.0 3.0 f_boy 0.38      # a parent's disappointment: the same boy, full screen (the child on the receiving end)
 full 7492891 0.8 2.0 f_tiger 0.47      # a tiger (roar)
 full 35219401 3.0 3.0 f_blood 0.5      # floods you with cortisol (3D render: red blood cells rushing through a vessel)
