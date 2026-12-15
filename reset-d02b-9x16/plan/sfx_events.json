@@ -1,0 +1,317 @@
+[
+{
+"kind": "boom",
+"t": 0,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 0.05,
+"gain": -2
+},
+{
+"kind": "pop",
+"t": 1.32,
+"gain": -2
+},
+{
+"kind": "whoosh",
+"t": 2.04,
+"gain": -8
+},
+{
+"kind": "scratch",
+"t": 2.54,
+"gain": -4
+},
+{
+"kind": "boom",
+"t": 2.9,
+"gain": -14
+},
+{
+"kind": "shimmer",
+"t": 4.47,
+"gain": -8
+},
+{
+"kind": "swish",
+"t": 4.73,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 4.83,
+"gain": 0
+},
+{
+"kind": "notif",
+"t": 7.27,
+"gain": -2
+},
+{
+"kind": "typing",
+"t": 7.4,
+"gain": 2
+},
+{
+"kind": "click",
+"t": 9.26,
+"gain": 4
+},
+{
+"kind": "swish",
+"t": 9.26,
+"gain": -4
+},
+{
+"kind": "whoosh",
+"t": 9.36,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 9.63,
+"gain": 0
+},
+{
+"kind": "counter",
+"t": 9.92,
+"gain": -16
+},
+{
+"kind": "whoosh",
+"t": 11.02,
+"gain": -14
+},
+{
+"kind": "click",
+"t": 11.07,
+"gain": 2
+},
+{
+"kind": "click",
+"t": 12.51,
+"gain": 2
+},
+{
+"kind": "riser",
+"t": 12.58,
+"gain": -10
+},
+{
+"kind": "click",
+"t": 13.01,
+"gain": 2
+},
+{
+"kind": "pop",
+"t": 13.11,
+"gain": -2
+},
+{
+"kind": "pop",
+"t": 13.21,
+"gain": -2
+},
+{
+"kind": "pop",
+"t": 13.31,
+"gain": -2
+},
+{
+"kind": "pop",
+"t": 13.41,
+"gain": -2
+},
+{
+"kind": "whoosh",
+"t": 13.58,
+"gain": -8
+},
+{
+"kind": "swish",
+"t": 13.76,
+"gain": -6
+},
+{
+"kind": "counter",
+"t": 13.98,
+"gain": -8
+},
+{
+"kind": "click",
+"t": 14.423,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 14.93,
+"gain": 0
+},
+{
+"kind": "pop",
+"t": 14.93,
+"gain": 0
+},
+{
+"kind": "swish",
+"t": 15.16,
+"gain": -6
+},
+{
+"kind": "counter",
+"t": 15.38,
+"gain": -8
+},
+{
+"kind": "click",
+"t": 16.077,
+"gain": 0
+},
+{
+"kind": "swish",
+"t": 16.28,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 16.33,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 16.52,
+"gain": -2
+},
+{
+"kind": "click",
+"t": 16.62,
+"gain": -2
+},
+{
+"kind": "success",
+"t": 16.68,
+"gain": -4
+},
+{
+"kind": "click",
+"t": 16.72,
+"gain": -2
+},
+{
+"kind": "swish",
+"t": 17.4,
+"gain": -6
+},
+{
+"kind": "whoosh",
+"t": 17.47,
+"gain": -10
+},
+{
+"kind": "riser",
+"t": 17.66,
+"gain": -16
+},
+{
+"kind": "counter",
+"t": 17.73,
+"gain": -10
+},
+{
+"kind": "pop",
+"t": 18.68,
+"gain": 0
+},
+{
+"kind": "pop",
+"t": 19.16,
+"gain": -4
+},
+{
+"kind": "pop",
+"t": 19.87,
+"gain": 0
+},
+{
+"kind": "typing",
+"t": 20.07,
+"gain": -6
+},
+{
+"kind": "buzz",
+"t": 21.88,
+"gain": -6
+},
+{
+"kind": "boom",
+"t": 22.55,
+"gain": -8
+},
+{
+"kind": "glitch",
+"t": 22.55,
+"gain": -6
+},
+{
+"kind": "whoosh",
+"t": 23.58,
+"gain": -10
+},
+{
+"kind": "click",
+"t": 23.76,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 23.82,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 23.88,
+"gain": 0
+},
+{
+"kind": "pop",
+"t": 23.93,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 23.94,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 24.0,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 24.06,
+"gain": 0
+},
+{
+"kind": "click",
+"t": 24.12,
+"gain": 0
+},
+{
+"kind": "pop",
+"t": 24.21,
+"gain": 2
+},
+{
+"kind": "pop",
+"t": 25.55,
+"gain": -4
+},
+{
+"kind": "whoosh",
+"t": 26.36,
+"gain": -10
+}
+]
