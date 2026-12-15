@@ -2,8 +2,8 @@
 
 The real flow, shown as motion graphics: you type "Send my 2026 Wrapped" into Creedom's chat, Cree works through
 its status steps (checking your numbers, looking up your reels, laying it out), and the Wrapped comes back as cards.
-Look: Creedom's light warm-grey app UI pushed into glass (frosted translucent cards over drifting pink/peach glass
-orbs, light sheens, CSS 3D depth); Creedom accents (logo gradient #E240C7 -> #E16972 -> #E38569, Cree pink #F343A2),
+Look: Creedom's light warm-grey app UI pushed into glass (frosted translucent cards over drifting glass slabs,
+chips and rings with light sheens, CSS 3D depth); Creedom accents (logo gradient #E240C7 -> #E16972 -> #E38569, Cree pink #F343A2),
 near-black #1A1020 type, Poppins in the UI, Bebas Neue for the spoken headline (the series' system); Cree from the
 approved poses only (never redrawn or recoloured). 3D layer (build/three_layer.js): the hook gift, WRAPPED keycaps.
 
@@ -140,6 +140,13 @@ def scene(id_, html, t0, t1, first=False):
     hide(f"#{id_}", t1)
 
 
+def star(c):
+    """A 4-point star as an SVG background (cheaper to composite than a clip-path)."""
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,0 62,38 100,50 62,62 50,100 38,62 0,50 38,38' "
+           f"fill='{c}'/></svg>")
+    return "url(&quot;data:image/svg+xml," + svg.replace("#", "%23").replace("<", "%3C").replace(">", "%3E") + "&quot;)"
+
+
 def sparkle(t, x, y, n=7, r=130, col=PINK):
     """A small burst of 4-point stars around (x, y)."""
     k0 = SPK[0]
@@ -149,7 +156,7 @@ def sparkle(t, x, y, n=7, r=130, col=PINK):
         a = 2 * math.pi * k / n + rd.uniform(-0.3, 0.3)
         sz = rd.randint(18, 34)
         c = col if k % 2 else SPK2
-        H.append(f'<i class="spk" id="sp{i}" style="left:{x - sz // 2}px;top:{y - sz // 2}px;width:{sz}px;height:{sz}px;background:{c}"></i>')
+        H.append(f'<i class="spk" id="sp{i}" style="left:{x - sz // 2}px;top:{y - sz // 2}px;width:{sz}px;height:{sz}px;background-image:{star(c)}"></i>')
         dx, dy = round(math.cos(a) * r * rd.uniform(0.7, 1.1)), round(math.sin(a) * r * rd.uniform(0.7, 1.1))
         to(f"#sp{i}", {"opacity": 0, "x": 0, "y": 0, "scale": 0.2, "rotation": 0},
            {"opacity": 1, "x": dx * 0.7, "y": dy * 0.7, "scale": 1, "rotation": 90}, t, 0.22, "power2.out")
@@ -159,7 +166,7 @@ def sparkle(t, x, y, n=7, r=130, col=PINK):
 
 
 def path(id_, d, color=INK, w=6):
-    return (f'<path id="{id_}" d="{d}" stroke="{color}" stroke-width="{w}" fill="none" stroke-linecap="round" '
+    return (f'<path id="{id_}" d="{d}" stroke="{color}" stroke-width="{w}" fill="none" stroke-linecap="butt" stroke-linejoin="round" '
             f'pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/>')
 
 
@@ -312,7 +319,7 @@ REELS = [("#F7A8CF", "#E240C7", "4.8K"), ("#FFD0B8", "#E38569", "3K"), ("#D9C9FF
 belt = ("".join(f'<b class="nch" id="nc{k}">{v}</b>' for k, v in enumerate(NUMS)) +
         "".join(f'<i class="rth" id="rt{k}" style="background:linear-gradient(160deg,{a},{b})"><u></u><em>{v}</em></i>'
                 for k, (a, b, v) in enumerate(REELS)))
-scene("s2", f'<div class="glass" id="app2"><i class="shn"></i>{home}{status}{inp}</div>'
+scene("s2", f'<div class="fg bd slab bk" id="bk2"><i class="gsh"></i></div><div class="glass" id="app2"><i class="shn"></i>{home}{status}{inp}</div>'
       '<div id="cur2"><i></i></div>'
       f'<div class="glass" id="tray3"><i class="shn"></i></div>{belt}'
       + cree("cr3", "mag", 120, 1090, 400, 9) +
@@ -390,7 +397,12 @@ cards4 = (
     '<i class="cov" id="cov4"><u></u><em>#1</em></i><div class="cap"><i></i><i></i><i></i></div>'
     '<div class="dst4"><p><b>48K</b>plays</p><p><b>1.2K</b>likes</p><p><b>310</b>comments</p></div></div>'
     + cree("cr4", "cheer", 830, 1318, 210, 12))
-scene("s4", cards4, S4, S5)
+to("#bk2", {"rotation": -4, "y": 80}, {"rotation": -4, "y": 0}, S2, 0.6, "power3.out")
+to("#bk2 .gsh", {"x": -500}, {"x": 1100}, S2 + 0.5, 1.2, "power1.inOut", pre=False)
+to("#bk2 .gsh", {"x": -500}, {"x": 1100}, S3 + 0.2, 1.2, "power1.inOut", pre=False)
+scene("s4", '<div class="fg slab bk" id="bk4"><i class="gsh"></i></div>' + cards4, S4, S5)
+to("#bk4", {"rotation": 3, "y": 60}, {"rotation": 3, "y": 0}, S4, 0.6, "power3.out")
+to("#bk4 .gsh", {"x": -500}, {"x": 1100}, S4 + 0.5, 1.2, "power1.inOut", pre=False)
 enter("#wh4", S4 + 0.1, 24, 0.3)
 glass_in("#rA", t_g, 0.5); glass_in("#rB", t_l, 0.5, -60, -300, 120)
 glass_in("#rC", t_pk - 0.1, 0.5); glass_in("#rD", t_mp - 0.1, 0.5)
@@ -559,12 +571,43 @@ for k, (cid, t0, t1) in enumerate(CAPT):
 for k, (dx, dy, s) in enumerate(((90, 70, 1.15), (-80, 90, 0.9), (70, -80, 1.1), (-90, -60, 0.95))):
     to(f"#gw{k}", {"x": 0, "y": 0, "scale": 1}, {"x": dx, "y": dy, "scale": s}, 0, DUR / 2, "sine.inOut")
     to(f"#gw{k}", {"x": dx, "y": dy, "scale": s}, {"x": 0, "y": 0, "scale": 1}, DUR / 2, DUR / 2, "sine.inOut", pre=False)
-ORBS = [(60, 560, 190, 0), (860, 420, 150, 1), (900, 1180, 230, 0), (-40, 1380, 170, 2), (420, 1600, 120, 1), (700, 260, 90, 2), (160, 980, 80, 1)]
-OB = ""
-for k, (x, y, s, v) in enumerate(ORBS):
-    OB += f'<i class="orb v{v}" id="ob{k}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px{";filter:blur(6px)" if s < 100 else ""}"></i>'
-    rd = random.Random(40 + k)
-    to(f"#ob{k}", {"y": 0, "x": 0, "rotation": 0}, {"y": -rd.randint(120, 260), "x": rd.randint(-60, 60), "rotation": rd.choice((-1, 1)) * 40}, 0, DUR, "sine.inOut")
+# glass decoration (replaces the old glossy orbs): a few large real-backdrop slabs + cheap fake-glass chips, pills,
+# a mini-chart tile and rings, all textless, kept in the top band, the side gutters and the bottom band, never in a
+# headline zone. They drift with gentle parallax (yoyo, so the loop lands back on frame 0) and catch moving sheens.
+# (id, class, left, top, w, h, rotation, depth 0..1, inner html)
+DECO = [
+    ("gsB", "fg bd slab", 742, -96, 500, 360, 10, 0.35, '<i class="gsh"></i>'),
+    ("gsA", "fg bd slab", -170, 1500, 660, 460, -8, 0.5, '<i class="gsh"></i>'),
+    ("gsC", "fg slab", 912, 900, 330, 540, 6, 0.25, '<i class="gsh"></i>'),
+    ("gsD", "fg slab", -236, 640, 320, 420, -6, 0.3, '<i class="gsh"></i>'),
+    ("gc2", "fg chip", 46, 112, 250, 92, -4, 0.7, '<img src="assets/img/cree_stand.png"><i class="dt"></i><i class="dt"></i><i class="dt"></i>'),
+    ("gr1", "grg", 560, 70, 140, 140, 0, 0.55, '<i class="arc"></i>'),
+    ("gc0", "fg chip", 560, 1588, 360, 98, 4, 0.8, '<i class="gi"></i><u></u><u class="s"></u>'),
+    ("gc1", "fg chip", 150, 1668, 240, 112, -5, 0.9, '<i class="up"></i><u></u><u class="s"></u>'),
+    ("gc3", "fg tile", 650, 1722, 270, 176, -3, 0.7, "".join(f'<b style="left:{26 + 46 * k}px;height:{h}px"></b>' for k, h in enumerate((44, 70, 58, 104, 82)))),
+    ("gr0", "grg", 430, 1752, 170, 170, 0, 0.6, '<i class="arc"></i>'),
+    ("gc4", "fg chip", -60, 1000, 170, 80, 8, 0.6, '<i class="dt"></i><i class="dt"></i><u class="s"></u>'),
+    ("gc5", "fg chip", 968, 1480, 160, 84, -8, 0.65, '<i class="up"></i><u class="s"></u>'),
+]
+OB = '<div id="deco">'
+for k, (did, cls, x, y, w, h, r, dep, inner) in enumerate(DECO):
+    OB += f'<div class="{cls}" id="{did}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{inner}</div>'
+    rd = random.Random(70 + k)
+    dy, dx, dr = -round(40 + 90 * dep), rd.randint(-24, 24), rd.choice((-1, 1)) * rd.randint(2, 5)
+    st(f"#{did}", {"rotation": r}, 0)
+    to(f"#{did}", {"y": 0, "x": 0, "rotation": r}, {"y": dy, "x": dx, "rotation": r + dr}, 0, DUR / 2, "sine.inOut")
+    to(f"#{did}", {"y": dy, "x": dx, "rotation": r + dr}, {"y": 0, "x": 0, "rotation": r}, DUR / 2, DUR / 2, "sine.inOut", pre=False)
+    if "gsh" in inner:                                   # a light band sweeps across the slab every few seconds
+        per = 3.6 + 0.5 * k
+        to(f"#{did} .gsh", {"x": -500}, {"x": 900}, 0.4 + 0.7 * k, 1.1, "power1.inOut", pre=False, rep=int((DUR - 1.5 - 0.7 * k) / per), yoyo=False)
+    if cls == "grg":                                     # the ring's highlight arc turns exactly once per loop
+        to(f"#{did} .arc", {"rotation": 0}, {"rotation": 360 if k % 2 else -360}, 0, DUR, "none")
+OB += '</div>'
+# parallax: on every cut the decoration shifts a little with depth (near pieces more), then settles
+for t in (S2, S4, S5, S6):
+    for k, (did, cls, x, y, w, h, r, dep, inner) in enumerate(DECO):
+        to(f"#{did}", {"scale": 1}, {"scale": 1 + 0.05 * dep}, t - 0.2, 0.22, "power2.out", pre=False)
+        to(f"#{did}", {"scale": 1 + 0.05 * dep}, {"scale": 1}, t + 0.02, 0.6, "power3.out", pre=False)
 to("#dots", {"y": 0}, {"y": -36 * round(DUR / 3)}, 0, DUR, "none")
 for t in (S2, S3, S4, S5, S6):                           # glows breathe on every new beat
     to("#glowall", {"opacity": 1.0}, {"opacity": 0.7}, t - 0.05, 0.12, "power2.out", pre=False)
@@ -584,11 +627,34 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .glo {{ position: absolute; width: 1000px; height: 1000px; border-radius: 50%; }}
 #dots {{ position: absolute; left: 0; top: 0; width: 1080px; height: 3200px;
   background-image: radial-gradient(rgba(26,16,32,.07) 2.2px, transparent 2.8px); background-size: 36px 36px; }}
-.orb {{ position: absolute; border-radius: 50%; display: block; opacity: .9;
-  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,214,236,.8) 20%, rgba(243,67,162,.55) 58%, rgba(226,64,199,.8) 100%);
-  box-shadow: inset -12px -16px 34px rgba(120,20,90,.35), 0 24px 50px rgba(226,64,199,.22); }}
-.orb.v1 {{ background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,226,214,.85) 22%, rgba(227,133,105,.6) 60%, rgba(225,105,114,.85) 100%); }}
-.orb.v2 {{ background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(232,224,255,.85) 22%, rgba(178,150,255,.55) 60%, rgba(226,64,199,.6) 100%); }}
+#bk2 {{ left: 64px; top: 600px; width: 952px; height: 880px; z-index: 1; opacity: .9; }}
+#bk4 {{ left: 76px; top: 690px; width: 928px; height: 800px; z-index: 0; opacity: .85; }}
+#deco {{ position: absolute; inset: 0; }}
+.fg {{ position: absolute; display: block; overflow: hidden; border-radius: 34px;
+  background: linear-gradient(150deg, rgba(255,255,255,.64), rgba(255,255,255,.22) 55%, rgba(255,236,246,.36));
+  border: 2px solid rgba(255,255,255,.88);
+  box-shadow: 0 26px 60px rgba(110,40,80,.11), inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 34px rgba(255,198,224,.42), inset 0 -2px 8px rgba(226,64,199,.07); }}
+.fg:before {{ content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,0) 70%, rgba(255,214,236,.35) 100%); }}
+.fg.bd {{ backdrop-filter: blur(16px) saturate(1.45); -webkit-backdrop-filter: blur(16px) saturate(1.45); }}
+.fg.slab {{ border-radius: 56px; }}
+.gsh {{ position: absolute; left: 0; top: -30%; width: 120px; height: 160%; display: block; transform: translateX(-500px) skewX(-20deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); }}
+.fg.chip {{ border-radius: 999px; display: flex; align-items: center; gap: 14px; padding: 0 22px; }}
+.fg.chip img {{ width: 58px; height: 58px; border-radius: 50%; background: {BLUSH}; border: 2px solid #fff; object-fit: cover; object-position: 50% 30%; }}
+.fg.chip u {{ display: block; width: 120px; height: 16px; border-radius: 8px; background: rgba(26,16,32,.16); }}
+.fg.chip u.s {{ width: 70px; background: {GRAD}; opacity: .75; }}
+.fg .dt {{ display: block; width: 14px; height: 14px; border-radius: 50%; background: {PINK}; opacity: .7; }}
+.fg .gi {{ display: block; width: 58px; height: 58px; border-radius: 16px; background: {GRAD}; position: relative; flex: none; }}
+.fg .gi:before {{ content: ""; position: absolute; left: 25px; top: 0; width: 8px; height: 58px; background: rgba(255,255,255,.85); }}
+.fg .gi:after {{ content: ""; position: absolute; left: 0; top: 25px; width: 58px; height: 8px; background: rgba(255,255,255,.85); }}
+.fg .up {{ display: block; width: 58px; height: 58px; border-radius: 50%; background: {LIME}; position: relative; flex: none; }}
+.fg .up:after {{ content: ""; position: absolute; left: 17px; top: 16px; border: solid transparent; border-width: 0 12px 20px 12px; border-bottom-color: {INK}; }}
+.fg.tile {{ border-radius: 30px; }}
+.fg.tile b {{ position: absolute; bottom: 30px; width: 30px; border-radius: 10px 10px 4px 4px; background: {GRAD}; opacity: .7; display: block; }}
+.grg {{ position: absolute; display: block; border-radius: 50%; border: 14px solid rgba(255,255,255,.5);
+  box-shadow: 0 18px 40px rgba(110,40,80,.1), inset 0 0 18px rgba(255,198,224,.5); }}
+.grg .arc {{ position: absolute; inset: -14px; border-radius: 50%; border: 14px solid transparent; border-top-color: rgba(255,255,255,.98); border-right-color: rgba(255,255,255,.45); display: block; }}
 #cam {{ position: absolute; inset: 0; }}
 .sc {{ position: absolute; inset: 0; opacity: 0; }}
 #s1 {{ opacity: 1; }}
@@ -599,7 +665,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .hl.hk {{ top: 1130px; font-size: 124px; }}
 .hl span {{ display: inline-block; padding: 0 6px; background: linear-gradient({SOFT}, {SOFT}) no-repeat 0 82% / 0% 38%; }}
 #hlloop {{ opacity: 0; }}
-.spk {{ position: absolute; opacity: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); z-index: 25; }}
+.spk {{ position: absolute; opacity: 0; background-size: 100% 100%; background-repeat: no-repeat; z-index: 25; display: block; }}
 .wp {{ position: absolute; left: -1600px; top: -300px; width: 1300px; height: 2600px; background: {GRAD}; transform: skewX(-14deg); z-index: 28; display: block; }}
 .wp.gl {{ width: 220px; left: -520px; background: rgba(255,255,255,.92); box-shadow: 0 0 60px rgba(255,255,255,.9); }}
 .hrt {{ position: absolute; opacity: 0; z-index: 24; display: block;
