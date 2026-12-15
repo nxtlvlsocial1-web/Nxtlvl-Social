@@ -1,7 +1,7 @@
-// DMZ / Dora Observatory B-roll, 16:9. Three stylised 3D shots for a documentary: (1) a tour group led along the
-// wire fence, (2) the group held at the checkpoint line until the barrier lifts, (3) the observatory deck, then the
-// view through a telescope of the village and flag tower across the border. Blocky figures with pixel faces (the house
-// character rig). Everything is a pure function of time t, drawn on hf-seek, so any frame renders the same.
+// DMZ / Dora Observatory B-roll, 16:9, one 5-second clip in three quick shots for a documentary: (1) a tour group
+// led along the wire fence at night, (2) the group held at the checkpoint line by a soldier while the guide shows the
+// permit, (3) visitors at the observatory telescopes looking across the border. Semi-realistic 3D figures (MakeHuman,
+// see mh.js) under low-key lamp light. Everything is a pure function of time t, drawn on hf-seek.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -9,6 +9,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { loadMH, makeHuman, stand, walk } from "./mh.js";
 
 const S = window.SH;
 const W = 1920, H = 1080, PI = Math.PI;
@@ -38,7 +39,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 const ENV = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-const HAZE = new THREE.Color(0xC9D8E2);
+const HAZE = new THREE.Color(0x18222E);
 scene.fog = new THREE.Fog(HAZE, 60, 900);
 const camera = new THREE.PerspectiveCamera(40, W / H, .05, 7000);
 scene.add(camera);
@@ -76,7 +77,7 @@ const dofPass = new ShaderPass({
     }`,
 });
 composer.addPass(dofPass);
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .1, .5, .9);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .22, .5, .95);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 // grade: saturation, warmth, contrast, vignette, grain, and the two-circle telescope mask for the last shot
@@ -112,22 +113,18 @@ const grade = new ShaderPass({
 });
 composer.addPass(grade);
 
-// ---------------------------------------------------------------- lights (one shadow-casting sun)
-const hemi = new THREE.HemisphereLight(0xCFE2FF, 0x9A8F6C, 1.05);
+// ---------------------------------------------------------------- lights: night sky fill, two cool directionals, lamps
+const hemi = new THREE.HemisphereLight(0x6F86A8, 0x15130F, .11);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xFFE4BC, 3.3);
-sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
-sun.shadow.bias = -.0004;
-sun.shadow.normalBias = .03;
-scene.add(sun, sun.target);
-const SUND = v3(.58, .52, .62).normalize();
-function sunAt(x, y, z, ext, dist = 80) {
-  sun.target.position.set(x, y, z);
-  sun.position.set(x + SUND.x * dist, y + SUND.y * dist, z + SUND.z * dist);
-  Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: dist * 2.2 });
-  sun.shadow.camera.updateProjectionMatrix();
-}
+const sun = new THREE.DirectionalLight(0x9DB4D6, .5);       // cool fill from the camera side
+const rim = new THREE.DirectionalLight(0xA9C0E4, .8);       // cool back light
+scene.add(sun, sun.target, rim, rim.target);
+const key = new THREE.SpotLight(0xFFCF9A, 400, 60, .7, .6, 1.5);      // the lamp of each shot, the only shadow caster
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .02;
+const key2 = new THREE.SpotLight(0xFFCF9A, 0, 60, .7, .6, 1.5);
+scene.add(key, key.target, key2, key2.target);
+const aimSpot = (L, a) => { if (!a) { L.intensity = 0; return; } L.position.copy(a[0]); L.target.position.copy(a[1]); L.intensity = a[2]; L.angle = a[3] || .7; };
+const aimDir = (L, at, d, i) => { L.target.position.copy(at); L.position.copy(at).addScaledVector(d, 40); L.intensity = i; };
 
 // ---------------------------------------------------------------- materials, primitives, textures
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .88, metalness: 0, ...o });
@@ -169,184 +166,39 @@ function board(w, h, m, x, y, z, ry = 0, parent) { const p = add(new THREE.Mesh(
 const SET = {};
 const mkSet = (k) => { const g = new THREE.Group(); g.visible = false; scene.add(g); SET[k] = g; PARENT = g; return g; };
 
-// ---------------------------------------------------------------- characters: blocky figures with pixel faces (the house rig)
-const HIP = .82;
-// pixel art, 24 x 24: fringe rows 0-4, brows row 8, eyes rows 10-12 at x 6 and 16, nose 13-14, mouth 16-18
-function drawFace(g, sp, eyes, mouth, brows) {
-  const Sk = sp.skin, Hc = sp.hair, D = "#1E1B18", Mo = "#5A2A22", Rd = "#C8483A", Wt = "#FFFDF8";
-  px(g, Sk, 0, 0, 24, 24);
-  if (sp.style === "cap") { px(g, sp.cap, 0, 0, 24, 5); px(g, shc(sp.cap, -.3), 0, 4, 24, 1); px(g, Hc, 0, 5, 2, 4); px(g, Hc, 22, 5, 2, 4); }
-  else {
-    px(g, Hc, 0, 0, 24, 4);
-    if (sp.style === "short") { px(g, Hc, 0, 4, 3, 3); px(g, Hc, 21, 4, 3, 3); px(g, Hc, 4, 4, 7, 1); px(g, Hc, 14, 4, 4, 1); }
-    if (sp.style === "long" || sp.style === "bun") { px(g, Hc, 0, 4, 24, 1); px(g, Hc, 0, 5, 9, 1); px(g, Hc, 15, 5, 9, 1); px(g, Hc, 0, 6, 3, 10); px(g, Hc, 21, 6, 3, 10); }
-    if (sp.style === "bob") { px(g, Hc, 0, 4, 24, 2); px(g, Hc, 0, 6, 3, 11); px(g, Hc, 21, 6, 3, 11); }
-    if (sp.style === "puff") { px(g, Hc, 0, 4, 2, 5); px(g, Hc, 22, 4, 2, 5); px(g, Hc, 5, 4, 14, 1); }
-  }
-  px(g, shc(Sk, -.1), 11, 13, 2, 2);
-  if (!sp.beard) { px(g, "#EC9A86", 4, 15, 2, 1); px(g, "#EC9A86", 18, 15, 2, 1); }
-  if (sp.beard) { const B = sp.beard; px(g, B, 3, 17, 18, 7); px(g, B, 2, 12, 2, 9); px(g, B, 20, 12, 2, 9); px(g, B, 7, 15, 10, 1); px(g, Sk, 9, 16, 6, 2); }
-  const eye = (ex, kind) => {
-    if (kind === "open") { px(g, D, ex, 10, 2, 3); px(g, Wt, ex, 10, 1, 1); }
-    else if (kind === "closed") px(g, D, ex - 1, 11, 4, 1);
-    else if (kind === "happy") { px(g, D, ex - 1, 11, 1, 1); px(g, D, ex, 10, 2, 1); px(g, D, ex + 2, 11, 1, 1); }
-    else if (kind === "wide") { px(g, Wt, ex - 1, 10, 4, 3); px(g, D, ex, 10, 2, 2); px(g, Wt, ex, 10, 1, 1); }
-    else if (kind === "side") { px(g, D, ex + 1, 10, 2, 3); px(g, Wt, ex + 1, 10, 1, 1); }
-    if (sp.lash && kind !== "closed" && kind !== "happy") px(g, D, ex + (ex < 12 ? -1 : 2), 9, 1, 1);
-  };
-  eye(6, eyes); eye(16, eyes);
-  const Bc = sp.brow || Hc;
-  if (brows === "flat") { px(g, Bc, 5, 8, 4, 1); px(g, Bc, 15, 8, 4, 1); }
-  if (brows === "up") { px(g, Bc, 5, 7, 4, 1); px(g, Bc, 15, 7, 4, 1); }
-  if (brows === "worry") { px(g, Bc, 5, 8, 2, 1); px(g, Bc, 7, 7, 2, 1); px(g, Bc, 15, 7, 2, 1); px(g, Bc, 17, 8, 2, 1); }
-  if (mouth === "smile") { px(g, Mo, 10, 17, 4, 1); px(g, Mo, 9, 16, 1, 1); px(g, Mo, 14, 16, 1, 1); }
-  if (mouth === "grin") { px(g, Mo, 9, 16, 6, 2); px(g, Wt, 10, 16, 4, 1); px(g, Mo, 8, 15, 1, 1); px(g, Mo, 15, 15, 1, 1); }
-  if (mouth === "talk") { px(g, Mo, 10, 16, 4, 2); px(g, Rd, 11, 17, 2, 1); }
-  if (mouth === "o") { px(g, Mo, 11, 16, 2, 1); px(g, Mo, 10, 17, 1, 1); px(g, Mo, 13, 17, 1, 1); px(g, Mo, 11, 18, 2, 1); px(g, Rd, 11, 17, 2, 1); }
-  if (mouth === "flat") px(g, Mo, 10, 17, 4, 1);
-  if (sp.glasses) {
-    const G = sp.glasses;
-    for (const x0 of [4, 14]) { px(g, G, x0, 9, 6, 1); px(g, G, x0, 13, 6, 1); px(g, G, x0, 9, 1, 5); px(g, G, x0 + 5, 9, 1, 5); }
-    px(g, G, 10, 10, 4, 1); px(g, G, 0, 10, 4, 1); px(g, G, 20, 10, 4, 1);
-  }
-}
-const FACES = new Map(), CHM = new Map();
-function faceTex(sp, eyes, mouth, brows) {
-  const k = sp.id + "|" + eyes + "|" + mouth + "|" + brows;
-  let t = FACES.get(k);
-  if (!t) { t = pix(24, 24, (g) => drawFace(g, sp, eyes, mouth, brows)); t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; FACES.set(k, t); }
-  return t;
-}
-const headSide = (sp) => pix(24, 24, (g) => {
-  px(g, sp.skin, 0, 0, 24, 24);
-  const long = sp.style === "long" || sp.style === "bun" || sp.style === "bob";
-  if (sp.style === "cap") { px(g, sp.cap, 0, 0, 24, 5); px(g, sp.hair, 0, 5, 24, 2); }
-  else px(g, sp.hair, 0, 0, 24, long ? 16 : 7);
-  px(g, shc(sp.skin, -.12), 10, 10, 3, 4);
-  if (sp.beard) px(g, sp.beard, 0, 14, 24, 10);
-  if (sp.glasses) px(g, sp.glasses, 0, 10, 24, 1);
-});
-const headBack = (sp) => pix(24, 24, (g) => { px(g, sp.skin, 0, 0, 24, 24); if (sp.style === "cap") { px(g, sp.cap, 0, 0, 24, 8); px(g, sp.hair, 0, 8, 24, sp.lash ? 12 : 6); } else px(g, sp.hair, 0, 0, 24, sp.style === "short" || sp.style === "puff" ? 18 : 24); });
+// ---------------------------------------------------------------- the cast: semi-realistic figures (see mh.js)
 const CAMO = ["#5C6642", "#3F4B30", "#7B704C", "#2C3424"];
-const camoAt = (i, j, n = 0) => CAMO[Math.floor(hash(Math.floor(i / 2) * 13.7 + Math.floor(j / 2) * 3.9 + n) * 3.99)];
-function torsoTex(sp, back) {
-  return pix(16, 20, (g) => {
-    const T = sp.top, Dk = shc(T, -.22), Lt = shc(T, .25);
-    px(g, T, 0, 0, 16, 20);
-    if (sp.topStyle === "hoodie") { px(g, Dk, 0, 0, 16, 2); px(g, Dk, 0, 18, 16, 2); if (back) px(g, Dk, 3, 1, 10, 5); else { px(g, "#FFFDF8", 6, 2, 1, 6); px(g, "#FFFDF8", 9, 2, 1, 6); px(g, Dk, 3, 12, 10, 5); px(g, T, 4, 13, 8, 3); } }
-    if (sp.topStyle === "jacket" && !back) { px(g, "#FFFDF8", 6, 0, 4, 12); px(g, "#FFFDF8", 7, 12, 2, 2); px(g, Dk, 5, 0, 1, 12); px(g, Dk, 10, 0, 1, 12); px(g, "#F2B33D", 7, 14, 2, 1); px(g, "#F2B33D", 7, 17, 2, 1); }
-    if (sp.topStyle === "tee") { if (!back) { px(g, Dk, 5, 0, 6, 1); px(g, Dk, 6, 1, 4, 1); px(g, Lt, 9, 5, 3, 3); } px(g, Dk, 0, 19, 16, 1); }
-    if (sp.topStyle === "cardigan" && !back) { px(g, Dk, 7, 0, 2, 20); for (let k = 0; k < 4; k++) px(g, "#FFFDF8", 7, 4 + k * 4, 1, 1); px(g, "#FFFDF8", 6, 0, 4, 2); }
-    if (sp.topStyle === "camo") { for (let i = 0; i < 16; i++) for (let j = 0; j < 20; j++) px(g, camoAt(i, j, back ? 5 : 0), i, j); px(g, "#2A2A22", 0, 17, 16, 2); if (!back) { px(g, "#C9B36A", 7, 17, 2, 2); px(g, "#3F4B30", 2, 4, 4, 3); px(g, "#3F4B30", 10, 4, 4, 3); } }
-    if (sp.lanyard && !back) { px(g, "#1E1B18", 6, 0, 1, 9); px(g, "#1E1B18", 9, 0, 1, 9); px(g, "#FFFDF8", 6, 9, 4, 5); px(g, "#3A6FD0", 6, 9, 4, 1); }
-  });
-}
-function makeChar(sp, parent) {
-  const M = (c, map = null) => { const k = map ? null : "c" + c; if (k && CHM.has(k)) return CHM.get(k); const m = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : c, map, roughness: .85 }); if (k) CHM.set(k, m); return m; };
-  const root = new THREE.Group(); parent.add(root); root.scale.setScalar(sp.s || 1);
-  const hips = new THREE.Group(); hips.position.y = HIP; root.add(hips);
-  const mk = (geo, m, par, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; par.add(o); return o; };
-  const Bx = (w, h, d) => new THREE.BoxGeometry(w, h, d);
-  const topM = M(sp.top), pantsM = M(sp.pants), skinM = M(sp.skin), shoeM = M(sp.shoe), hairM = M(sp.hair);
-  const torso = new THREE.Group(); hips.add(torso);
-  mk(Bx(.56, .62, .3), [topM, topM, topM, topM, M(0xffffff, torsoTex(sp, false)), M(0xffffff, torsoTex(sp, true))], torso, 0, .31, 0);
-  mk(Bx(.55, .14, .29), pantsM, hips, 0, -.04, 0);
-  if (sp.topStyle === "hoodie") mk(Bx(.42, .14, .12), M(shc(sp.top, -.15)), torso, 0, .58, -.18);
-  mk(Bx(.22, .08, .2), skinM, torso, 0, .64, 0);
-  if (sp.pack) { mk(Bx(.44, .5, .2), M(sp.pack), torso, 0, .33, -.25); mk(Bx(.3, .2, .06), M(shc(sp.pack, -.25)), torso, 0, .24, -.37); for (const s of [-1, 1]) mk(Bx(.07, .5, .33), M(shc(sp.pack, -.3)), torso, s * .2, .36, -.01); }
-  if (sp.cam) { mk(Bx(.2, .14, .1), M("#26282C"), torso, 0, .27, .2); mk(Bx(.09, .09, .06), M("#101114"), torso, 0, .27, .27); mk(Bx(.36, .03, .32), M("#101114"), torso, 0, .6, 0); }
-  const neck = new THREE.Group(); neck.position.y = .66; torso.add(neck);
-  const head = new THREE.Group(); head.rotation.order = "YXZ"; neck.add(head);
-  const faceM = M(0xffffff, faceTex(sp, "open", "smile", "flat"));
-  const sideM = M(0xffffff, headSide(sp));
-  const capC = sp.style === "cap" ? sp.cap : sp.hair;
-  mk(Bx(.52, .52, .52), [sideM, sideM, M(capC), skinM, faceM, M(0xffffff, headBack(sp))], head, 0, .26, 0);
-  if (sp.style === "cap") { mk(Bx(.56, .17, .56), M(capC), head, 0, .5, 0); mk(Bx(.5, .04, .24), M(shc(sp.cap, -.15)), head, 0, .425, .36).castShadow = false; }
-  else {
-    mk(Bx(.56, .13, .56), hairM, head, 0, .475, 0);
-    if (sp.style === "short") mk(Bx(.22, .07, .2), hairM, head, .07, .57, .06);
-    if (sp.style === "long" || sp.style === "bun") { mk(Bx(.58, .7, .08), hairM, head, 0, .18, -.3); for (const s of [-1, 1]) mk(Bx(.06, .5, .24), hairM, head, s * .29, .22, -.12); }
-    if (sp.style === "bun") mk(Bx(.22, .2, .22), hairM, head, 0, .63, -.1);
-    if (sp.style === "bob") { for (const s of [-1, 1]) mk(Bx(.06, .36, .44), hairM, head, s * .29, .3, -.03); mk(Bx(.58, .4, .08), hairM, head, 0, .3, -.3); }
-    if (sp.style === "puff") mk(Bx(.44, .3, .4), hairM, head, 0, .66, -.04);
-  }
-  const sh = [], el = [], hand = [], hip = [], knee = [];
-  for (let k = 0; k < 2; k++) {
-    const s = k ? 1 : -1;
-    const a = new THREE.Group(); a.position.set(s * .37, .56, 0); torso.add(a); sh.push(a);
-    mk(Bx(.17, .32, .18), topM, a, 0, -.13, 0);
-    if (sp.band && k === 0) { mk(Bx(.19, .13, .2), M("#16171A"), a, 0, -.14, 0); mk(Bx(.012, .07, .1), M("#F4F1EA"), a, -.1, -.14, 0); }
-    const e = new THREE.Group(); e.position.y = -.29; a.add(e); el.push(e);
-    mk(Bx(.16, .27, .17), sp.topStyle === "tee" ? skinM : topM, e, 0, -.13, 0);
-    hand.push(mk(Bx(.15, .13, .16), skinM, e, 0, -.32, 0));
-    const h = new THREE.Group(); h.position.set(s * .135, 0, 0); hips.add(h); hip.push(h);
-    mk(Bx(.23, .42, .25), pantsM, h, 0, -.19, 0);
-    const kn = new THREE.Group(); kn.position.y = -.4; h.add(kn); knee.push(kn);
-    mk(Bx(.22, .34, .24), pantsM, kn, 0, -.17, 0);
-    mk(Bx(.24, .09, .32), shoeM, kn, 0, -.37, .04);
-  }
-  const P = { sp, root, hips, torso, head, sh, el, hand, hip, knee, faceM, seed: hash(sp.id.length * 7.3 + sp.id.charCodeAt(sp.id.length - 1)) * 10 };
-  if (sp.flag) {            // the guide's pole and pennant, held along the right forearm
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.013, .013, 1.5, 8), metal(0xD9DCE0, .35)); pole.position.set(0, -1.0, .06); pole.castShadow = true; el[1].add(pole);
-    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.Float32BufferAttribute([0, -.02, 0, 0, -.36, 0, 0, -.19, .56], 3)); pg.computeVertexNormals();
-    const pen = new THREE.Group(); pen.position.set(0, -1.38, .06); el[1].add(pen);
-    const pm = new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ color: 0xF6C52E, roughness: .7, side: THREE.DoubleSide })); pm.castShadow = true; pen.add(pm);
-    P.pen = pen;
-  }
-  if (sp.permit) { const pp = mk(Bx(.2, .27, .012), M("#FBFAF5"), el[0], 0, -.44, .06); P.permit = pp; mk(Bx(.14, .03, .014), M("#3A6FD0"), el[0], 0, -.36, .06).visible = true; }
-  if (sp.phone) mk(Bx(.1, .19, .016), M("#15161A"), el[1], 0, -.44, .07);
-  return P;
-}
-const pose = (o = {}) => ({ x: 0, y: 0, z: 0, ry: 0, lean: 0, tw: 0, hy: 0, hp: 0, hr: 0, a: [[.07, .08, .15], [.07, .08, .15]], l: [[0, 0], [0, 0]], ...o });
-function applyPose(P, p) {
-  P.root.position.set(p.x, p.y, p.z); P.root.rotation.y = p.ry;
-  P.torso.rotation.set(p.lean, p.tw, 0);
-  P.head.rotation.set(p.hp, p.hy, p.hr);
-  for (let k = 0; k < 2; k++) {
-    P.sh[k].rotation.set(-p.a[k][0], 0, (k ? 1 : -1) * p.a[k][1]);
-    P.el[k].rotation.x = -p.a[k][2];
-    P.hip[k].rotation.x = -p.l[k][0];
-    P.knee[k].rotation.x = p.l[k][1];
-  }
-}
-const blinkAt = (seed, t) => { const p = 2.8 + hash(seed) * 1.7, u = (t + hash(seed * 3) * 7) % p; return u < .13; };
-let NOW = 0;
-function setFace(P, f) {
-  let eyes = f.eyes || "open";
-  if ((eyes === "open" || eyes === "side") && blinkAt(P.seed, NOW)) eyes = "closed";
-  let mouth = f.mouth || "smile";
-  if (f.talk) { const ph = Math.floor(NOW * 8.5 + P.seed) % 3; mouth = ph === 0 ? (f.mouth || "smile") : (ph === 1 ? "talk" : "o"); }
-  const tx = faceTex(P.sp, eyes, mouth, f.brows || "flat");
-  if (P.faceM.map !== tx) { P.faceM.map = tx; P.faceM.needsUpdate = true; }
-}
-function walk(p, ph, amp = 1) {
-  const s = Math.sin(ph), c = Math.cos(ph);
-  return { ...p, y: p.y + .035 * Math.abs(c) * amp, l: [[.42 * s * amp, (.35 + .3 * Math.max(0, -c)) * amp * (s < 0 ? 1 : .3)], [-.42 * s * amp, (.35 + .3 * Math.max(0, c)) * amp * (s > 0 ? 1 : .3)]],
-    a: [[lerp(p.a[0][0], -.38 * s, amp), .1, lerp(p.a[0][2], .25, amp)], [lerp(p.a[1][0], .38 * s, amp), .1, lerp(p.a[1][2], .25, amp)]] };
-}
-const idle = (p, t, seed) => ({ ...p, lean: p.lean + .012 * Math.sin(t * 1.3 + seed), hr: p.hr + .025 * Math.sin(t * .9 + seed * 2), hy: p.hy + .04 * Math.sin(t * .6 + seed) });
-function placeChar(P, vis, p, f) { P.root.visible = !!vis; if (!vis) return; applyPose(P, p); setFace(P, f || {}); }
-const FLAGARM = [.95, .12, PI - .95];
-const STRIDE = 4.9;      // walk-cycle radians per metre
-
-// the cast: a guide, seven visitors, a soldier, three villagers far away
 const CAST = new THREE.Group(); scene.add(CAST);
-const SPEC = {
-  guide: { id: "guide", skin: "#F0C49C", hair: "#1E1B18", style: "cap", cap: "#F4F1EA", lash: true, top: "#D9483B", topStyle: "hoodie", pants: "#2E3A55", shoe: "#FFFDF8", lanyard: true, flag: true, permit: true, s: .96 },
-  t1: { id: "t1", skin: "#B57D58", hair: "#1E1B18", style: "short", top: "#23345E", topStyle: "hoodie", pants: "#6B665E", shoe: "#FFFDF8", pack: "#E8735A", cam: true, s: 1 },
-  t2: { id: "t2", skin: "#F3CBA5", hair: "#B88A4A", style: "long", lash: true, top: "#EFE6D6", topStyle: "cardigan", pants: "#8FB6E0", shoe: "#7A2E2E", pack: "#2F6F5E", s: .94 },
-  t3: { id: "t3", skin: "#8E5E40", hair: "#1E1B18", style: "puff", lash: true, top: "#F2B33D", topStyle: "tee", pants: "#2E3A55", shoe: "#1E1B18", phone: true, s: .97 },
-  t4: { id: "t4", skin: "#E2AE86", hair: "#D8D4CC", style: "cap", cap: "#3A5A8C", glasses: "#1E1B18", top: "#4E6B4A", topStyle: "jacket", pants: "#C9B79A", shoe: "#3A2618", s: .98 },
-  t5: { id: "t5", skin: "#C68E68", hair: "#3B2A1E", style: "bun", lash: true, top: "#7E5BB0", topStyle: "tee", pants: "#3A3A3A", shoe: "#FFFDF8", pack: "#F2B33D", s: .93 },
-  t6: { id: "t6", skin: "#F0C49C", hair: "#8A4A2A", style: "short", beard: "#8A4A2A", top: "#2F6F5E", topStyle: "hoodie", pants: "#C9B79A", shoe: "#3A2618", cam: true, s: 1.03 },
-  t7: { id: "t7", skin: "#A8714C", hair: "#1E1B18", style: "bob", lash: true, top: "#5B7FC4", topStyle: "cardigan", pants: "#26282C", shoe: "#E8735A", s: .92 },
-  sold: { id: "sold", skin: "#E2AE86", hair: "#1E1B18", style: "cap", cap: "#4B5535", top: "#5C6642", topStyle: "camo", pants: "#525B3B", shoe: "#1A1B1E", band: true, s: 1.03 },
-  v1: { id: "v1", skin: "#E2AE86", hair: "#1E1B18", style: "short", top: "#4A5A6A", topStyle: "tee", pants: "#3A3A3A", shoe: "#1E1B18", s: 1 },
-  v2: { id: "v2", skin: "#F0C49C", hair: "#1E1B18", style: "bob", lash: true, top: "#8A8F72", topStyle: "cardigan", pants: "#2E3A55", shoe: "#1E1B18", s: .95 },
-  v3: { id: "v3", skin: "#E2AE86", hair: "#1E1B18", style: "cap", cap: "#5C6642", top: "#6B6F4E", topStyle: "tee", pants: "#4A4A40", shoe: "#1E1B18", s: 1 },
-};
 const C = {};
-const GROUP = ["guide", "t1", "t2", "t3", "t4", "t5", "t6", "t7"];
+let MH = null;
+const GROUP = ["guide", "t1", "t2", "t3", "t4", "t5", "t6"];
+function buildCast() {
+  const mk = (k, spec) => { const h = makeHuman(MH, { env: ENV, ...spec }); CAST.add(h.root); C[k] = h; return h; };
+  const camo = tex(512, 512, (g) => {
+    px(g, "#4A5238", 0, 0, 512, 512);
+    for (let k = 0; k < 2600; k++) { g.fillStyle = ["#2F3626", "#5E6646", "#6F6A4A", "#1F241A"][Math.floor(hash(k * 3.3) * 3.99)]; g.fillRect(Math.floor(hash(k * 5.1) * 86) * 6, Math.floor(hash(k * 7.7) * 86) * 6, Math.round((8 + hash(k * 1.7) * 30) / 6) * 6, Math.round((6 + hash(k * 2.9) * 18) / 6) * 6); }
+  });
+  mk("guide", { body: "am", skin: "young_asian_male", hair: "short02", wear: [{ part: "suit5", color: 0xC9C2B4 }, "shoes3"], height: 1.73 });
+  mk("t1", { body: "cm", skin: "young_caucasian_male", hair: "short01", wear: [{ part: "suit3", color: 0xA9B4C0 }, "shoes6", "rucksack"], height: 1.81 });
+  mk("t2", { body: "af", skin: "young_asian_female", hair: "ponytail01", hairColor: 0x3A3330, wear: [{ part: "coat", color: 0x8C7A66 }, "shoes1"], height: 1.6 });
+  mk("t3", { body: "am", skin: "middleage_asian_male", hair: "short04", wear: ["suit1", "shoes1"], height: 1.69 });
+  mk("t4", { body: "cf", skin: "young_caucasian_female", hair: "long01", wear: [{ part: "suit5", color: 0x9FA68F }, "shoes5"], height: 1.66 });
+  mk("t5", { body: "cm", skin: "young_caucasian_male", brows: "brow2", wear: [{ part: "suit6", color: 0x6F6A60 }, "shoes1", "buckethat"], height: 1.77 });
+  mk("t6", { body: "af", skin: "middleage_asian_female", hair: "bob02", wear: [{ part: "coat", color: 0x4E5A6E }, "shoes3"], height: 1.57 });
+  const so = mk("sold", { body: "am", skin: "young_asian_male", hair: "short04", wear: [{ part: "suit1", map: camo }, "shoes3"], height: 1.77 });
+  // the soldier's helmet, on the head joint (decimetres, the head pivots at the top of the neck)
+  const hel = new THREE.Mesh(new THREE.SphereGeometry(1.3, 28, 14, 0, PI * 2, 0, PI * .55), gloss(0x101214, { roughness: .35 }));
+  hel.position.set(0, 1.12, .08); hel.scale.set(.97, 1, 1.12); hel.rotation.x = -.1; hel.castShadow = true; so.j.head.add(hel);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(1.285, 1.3, .2, 28, 1, true), mat(0xE8E6DE)); band.position.set(0, .28, 0); hel.add(band);
+  // the permit in the guide's left hand
+  const g = C.guide, hr = g.handRest.L, lat = hr.d.clone().cross(hr.n);
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.1), new THREE.MeshStandardMaterial({ roughness: .8, side: THREE.DoubleSide, map: tex(150, 210, (c) => {
+    px(c, "#F3F0E6", 0, 0, 150, 210); px(c, "#2B4C8C", 12, 14, 126, 20); for (let k = 0; k < 9; k++) px(c, "#8D8A80", 14, 52 + k * 13, 60 + hash(k) * 60, 4);
+    c.strokeStyle = "#B3261E"; c.lineWidth = 5; c.beginPath(); c.arc(108, 168, 22, 0, 7); c.stroke();
+  }) }));
+  paper.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lat, hr.d, hr.n));
+  paper.position.copy(hr.d).multiplyScalar(1.35).addScaledVector(hr.n, .22); paper.castShadow = true; g.j["wrist.L"].add(paper); g.paper = paper;
+}
 
 // ---------------------------------------------------------------- sky, far ridges, ground (shared by all shots)
 let sky, ridges, ground, patches, birds;
@@ -559,7 +411,6 @@ function buildWalk() {
 }
 
 // ================================================================= SHOT 2: the checkpoint line
-const STOPS = [[.15, -1.75], [-1.2, -1.6], [1.25, -2.15], [-.45, -2.9], [-2.05, -2.75], [1.0, -3.45], [-1.25, -4.05], [.15, -4.45]];
 let barrier, discM;
 function buildGate() {
   B = mkSet("gate");
@@ -729,147 +580,131 @@ function waveFlag(t) {
   p.needsUpdate = true; flagMesh.geometry.computeVertexNormals();
 }
 
+// ================================================================= night dressing: lamps, dim signage, village lights
+const LAMPS = {};
+function lampPost(k, x, z, h, hx, hz) {
+  const g = LAMPS[k] || (LAMPS[k] = new THREE.Group()); scene.add(g);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, h, 10), steelM); pole.position.set(x, h / 2, z); g.add(pole);
+  const dx = hx - x, dz = hz - z, len = Math.hypot(dx, dz);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(len + .1, .06, .06), steelM); arm.position.set((x + hx) / 2, h, (z + hz) / 2); arm.rotation.y = -Math.atan2(dz, dx); g.add(arm);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.5, .1, .26), mat(0x2A2D33)); head.position.set(hx, h - .03, hz); head.rotation.y = arm.rotation.y; g.add(head);
+  const glow = new THREE.Mesh(new THREE.BoxGeometry(.4, .03, .18), new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 4.6, 2.4), fog: false })); glow.position.set(hx, h - .1, hz); glow.rotation.y = arm.rotation.y; g.add(glow);
+}
+function nightDress() {
+  sky.material.color.setRGB(.075, .105, .15); for (const m of ridges.children) m.material.color.setRGB(.035, .05, .072);
+  scene.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) for (const m of [].concat(o.material)) if (m.envMap) m.envMapIntensity *= .22; });
+  SET.deck.traverse((o) => { if (o.isMesh && o.material.transparent && o.material.isMeshPhysicalMaterial) o.material.opacity = .05; });
+  for (const [x, rz] of [[-1.2, .04], [3.6, -.03]]) mineSign(SET.walk, x, 1.0, 2.96, rz).rotation.y = PI;
+  for (const n in SET) SET[n].traverse((o) => { if (o.isMesh && o.material.isMeshBasicMaterial && o.material.map) o.material.color.multiplyScalar(.16); });
+  for (const h of teleHeads) h.parent.scale.y = .92;
+  lampPost("walk", -2.0, -2.3, 5.7, -2.0, -1.5); lampPost("walk", -9.5, -2.3, 5.7, -9.5, -1.5); lampPost("walk", 5.5, -2.3, 5.7, 5.5, -1.5);
+  lampPost("gate", -4.6, -.9, 5.5, -.5, -.9);
+  lampPost("deck", -3.5, 6.6, 5.3, -3.5, 5.5);
+  // lights in the village and a beacon on the flag tower
+  const dot = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.4, 1.7), fog: false }), red = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, .5, .3), fog: false });
+  for (let k = 0; k < 22; k++) { const m = new THREE.Mesh(BOXG, dot); m.scale.set(1.1, .9, .4); m.position.set(VIL.x - 70 + hash(k * 2.3) * 150, VIL.y + 3 + hash(k * 4.1) * 13, VIL.z + 30 - Math.floor(hash(k * 6.7) * 3) * 26 + 8); SET.deck.add(m); }
+  const b = new THREE.Mesh(BOXG, red); b.scale.setScalar(1.6); b.position.set(POLE.x, POLE.y + 78, POLE.z); SET.deck.add(b);
+}
+
 // ================================================================= the shots
-const face = (eyes, mouth, brows, talk) => ({ eyes, mouth, brows, talk });
-const stand = (o = {}) => pose(o);
 const hideAll = () => { for (const k in C) C[k].root.visible = false; birds.visible = false; };
+const show = (h, x, z, ry) => { h.root.visible = true; h.place(x, 0, z, ry); return h; };
+// head yaw (figure's left +) that looks at a world point
+const yawTo = (h, x, z, lim = 1.0) => { let a = Math.atan2(x - h.root.position.x, z - h.root.position.z) - h.root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); return clamp(a, -lim, lim); };
+const _eye = v3(0, 0, 0), _eye2 = v3(0, 0, 0);
 
-// ---- shot 1: led single-file along the fence; the camera starts behind the wire and rises over it
-const CAM_A = camSpline([[0, [-9.3, 1.22, 6.25], [-6.6, 1.35, 0]], [1.8, [-7.5, 1.34, 6.15], [-4.4, 1.35, 0]], [3.3, [-7.6, 4.1, 4.8], [-1.8, 1.4, -1.2]], [4.6, [-10.2, 4.0, 2.9], [1.5, 2.3, -5.5]], [6.0, [-13, 3.6, 2.2], [3.4, 2.7, -6.6]]]);
-const OFF_A = [[0, 0], [-1.4, -.5], [-1.7, .55], [-2.95, -.55], [-3.2, .5], [-4.45, -.35], [-4.75, .65], [-6.0, .1]];
+// ---- shot 1: led along the wire fence at night, walking towards a low camera that backs away
+const V_WALK = 1.0;
+const OFF_A = [[0, .15], [-1.35, -.5], [-1.7, .62], [-3.0, -.35], [-3.3, .72], [-4.6, .1], [-5.0, -.62]];
 function shotWalk(t) {
-  const gx = -6.0 + 1.25 * t;
+  const gx = -3.3 + V_WALK * t;
   GROUP.forEach((k, i) => {
-    const x = gx + OFF_A[i][0], z = OFF_A[i][1];
-    let p = walk(stand({ x, z, ry: PI / 2 }), x * STRIDE + i * 1.9, 1);
-    let f = face("open", "smile", "flat");
-    if (i === 0) { p.a[1] = FLAGARM.slice(); p.hy = -.62 * bump(t, .15, 2.5, .5) - .5 * bump(t, 2.9, 5.2, .7); f = face("open", "smile", "up", t > .3 && t < 5); }
-    if (i === 1) { p.hy = -.95 * bump(t, .4, 3.4, .6) + .7 * ss(t, 3.6, 4.6); f = face(t < 3.3 ? "wide" : "open", t < 3.3 ? "o" : "smile", "up"); }
-    if (i === 2) { p.hy = -.95 * (1 - ss(t, 1.9, 2.7)) + .6 * ss(t, 3.2, 4.2); f = t < 2.3 ? face("wide", "o", "up") : face("open", "smile", "up"); }
-    if (i === 3) { p.hy = -.7 * bump(t, 2.2, 5.6, .6); p.a[1] = [1.5, .2, 1.1]; }
-    if (i === 4) { p.hy = -1.0 * bump(t, -.4, 2.7, .6) + .45 * ss(t, 3.4, 4.4); f = face("open", t < 2.4 ? "o" : "smile", "up"); }
-    if (i === 5) { p.hy = .8 * bump(t, 1, 4.4, .7); f = face("happy", "grin", "up"); }
-    if (i === 6) { p.hy = -.6 * bump(t, 3, 6.5, .7); }
-    if (i === 7) { p.hy = .55; f = face("open", "o", "flat"); }
-    placeChar(C[k], true, p, f);
+    const h = show(C[k], gx + OFF_A[i][0], OFF_A[i][1], PI / 2), cyc = 1.1 * (.94 + .14 * hash(i * 3.1)) * (h.spec.height / 1.7);
+    // the fence is on their right: a few of them look at the wire and the sign as they pass
+    const lk = [0, [-.5, .25, -.7, 0, -.35, .3, -.6][i] * (.75 + .25 * Math.sin(t * 1.3 + i * 2)), 0][1];
+    walk(h, (h.root.position.x + 30) / cyc + i * .37, { cycle: cyc, look: [lk, i === 2 ? .08 : .02], arm: .8 + .35 * hash(i * 7.7), lean: .04 + .02 * hash(i) });
+    if (i === 0) h.paper.visible = false;
   });
-  if (C.guide.pen) C.guide.pen.rotation.y = .15 * Math.sin(t * 7);
-  // the soldier at the booth, watching them pass
-  const sx = 7.7, sz = -4.7;
-  placeChar(C.sold, true, idle(stand({ x: sx, z: sz, ry: 0, hy: clamp(Math.atan2(gx - 1.5 - sx, -sz), -1.15, 1.15), a: [[-.25, .12, .3], [-.25, .12, .3]] }), t, 3), face("open", "flat", "flat"));
-  flock(t, 44, 30, -70, -6.5, .6, 1.5);
-  const { p, l } = CAM_A(t), up = ss(t, 1.7, 5.1);
-  const sign = v3(-8.75, .98, 3.11), grp = v3(gx - 2.6, 1.3, 0);
-  const rack = ss(t, .8, 1.7);
-  sunAt(gx + 1, 0, -1, 21);
-  return { p, l, fov: lerp(36, 46, up), focus: lerp(p.distanceTo(sign), p.distanceTo(grp), rack), ap: lerp(.52, .2, up), fog: [70, 900], ridgeY: 0, vig: .24 };
+  const p = v3(gx + 4.4 + .25 * t, 1.02 + .03 * t, 1.8), l = v3(gx - 1.1, 1.3, .1);
+  return { p, l, fov: 35, focus: p.distanceTo(v3(gx, 1.4, .15)), ap: .3, fog: [7, 110], ridgeY: 0, vig: .55,
+    key: [v3(-2.0, 5.6, -1.5), v3(-1.9, 0, .4), 200, .62], key2: [v3(-6.2, 5.6, -1.5), v3(-5.6, 0, .3), 190, .66],
+    sun: [v3(.8, .45, .55), .3], rim: [v3(-.75, .5, -.45), .5], at: v3(gx - 2, 1, 0) };
 }
 
-// ---- shot 2: held at the line; the permit is checked, the barrier lifts, they are waved through
-const GATE_CUT = 1.4;
-const smoothGo = (x, tau = .35) => x <= 0 ? 0 : x - tau * (1 - Math.exp(-x / tau));
+// ---- shot 2: held at the line; the soldier's palm goes up, the guide holds out the permit
+const STOPS = [[-1.05, -1.5], [-2.3, -1.95], [.95, -2.1], [-.1, -2.7], [-1.75, -3.0], [.75, -3.5], [-.9, -3.9]];
 function shotGate(t) {
-  const lift = ss(t, 3.55, 4.5), th = 1.36 * (lift + .045 * Math.sin(lift * PI) * (1 - lift) * 3 + .02 * Math.exp(-Math.max(0, t - 4.5) * 5) * Math.sin((t - 4.5) * 16) * (t > 4.5 ? 1 : 0));
-  barrier.rotation.z = -th;
+  barrier.rotation.z = 0;
+  const sx = 1.02, sz = 2.0, e = t / 1.7;
   GROUP.forEach((k, i) => {
-    const [sx, sz] = STOPS[i];
-    const ta = .8 + .1 * i, d0 = 1.9 + .12 * i, u = clamp(t / ta), arr = 1 - (1 - u) * (1 - u);
-    const tg = 4.2 + .12 * i + (i > 3 ? .1 : 0), go = 1.38 * smoothGo(t - tg);
-    let z = sz - d0 * (1 - arr) + go, amp = Math.max(clamp((1 - u) * 2.5), clamp(go * 3)), ph = (d0 * arr + go) * STRIDE + i * 2.1;
-    let hy = 0, hp = 0;
-    let f = face("open", "flat", "worry");
-    if (i === 1) {          // the eager one: toes up to the line, then steps straight back
-      const over = .8 * (ss(t, 1.5, 2.0) - ss(t, 2.25, 2.8));
-      z += over; ph += over * STRIDE; amp = Math.max(amp, bump(t, 1.5, 2.8, .2));
-      f = t > 1.95 && t < 3.1 ? face("wide", "o", "up") : face("open", "flat", "worry");
-    }
-    const wait = t > ta && t < 3.5;
-    if (wait && i > 1) { hy = (1.5 - sx) * .16 * ss(t, ta, ta + .5); }
-    if (t > 3.5) { const lk = bump(t, 3.55, 4.9, .35); hp = -.3 * lk; hy = (2.6 - sx) * .1 * lk; f = t > 4.1 ? face(i % 3 === 0 ? "happy" : "open", i % 2 ? "grin" : "smile", "up") : face("wide", "o", "up"); }
-    let p = walk(stand({ x: sx, z, ry: 0, hy, hp }), ph, amp);
-    if (i === 0) {          // the guide: flag up in one hand, the permit held out in the other
-      p.a[1] = FLAGARM.slice();
-      const show = bump(t, 2.4, 3.8, .5);
-      p.a[0] = [lerp(p.a[0][0], 1.28, show), lerp(.1, .22, show), lerp(p.a[0][2], .55, show)];
-      f = t < 3.5 ? face("open", "smile", "up", t > 2.3 && t < 3.4) : face("happy", "grin", "up");
-    }
-    if (i === 3 && t > 4.5) p.a[1] = [1.6, .15, .9];
-    placeChar(C[k], true, t < 3.5 || i === 0 ? idle(p, t, i) : p, f);
+    const [x, z] = STOPS[i], h = show(C[k], x, z, (hash(i * 5.3) - .5) * .25);
+    stand(h, { t, seed: i * 1.7, shift: i % 2 ? .65 : -.6, look: [yawTo(h, sx, sz + 1) * (i ? .85 : .5), i === 3 ? .06 : 0], lean: .03 + .02 * hash(i * 2.2) });
   });
-  C.guide.permit.visible = true;
-  if (C.guide.pen) C.guide.pen.rotation.y = -1.15 + .14 * Math.sin(t * 6.5);
-  // the soldier: palm up, reads the permit, nods, steps aside
-  const down = ss(t, 3.25, 3.7), aside = ss(t, 3.5, 4.6), halt = bump(t, 1.75, 2.6, .25);
-  const nod = .22 * bump(t, 3.0, 3.5, .16) + .12 * bump(t, 2.6, 3.05, .2);
-  let sp = stand({ x: lerp(1.9, 2.25, aside), z: lerp(1.6, 1.0, aside), ry: PI + .75 * aside, hp: nod, hy: .12 * bump(t, 2.3, 3.4, .4) + .22 * halt - .5 * aside,
-    a: [[.06, .09, .2], [lerp(1.32, .1, down) + .12 * halt + .35 * bump(t, 4.5, 6.2, .4), .06 + .5 * bump(t, 4.5, 6.2, .4), lerp(1.28, .2, down) - .45 * halt]] });
-  if (aside > 0 && aside < 1) sp = walk(sp, aside * 1.0 * STRIDE, .6 * Math.sin(aside * PI));
-  placeChar(C.sold, true, idle(sp, t, 5), face("open", t > 3.2 ? "smile" : "flat", "flat"));
-  sunAt(0, 0, -1, 15);
-  if (t < GATE_CUT)       // angle A: low on the asphalt, boots arriving at the line
-    return { p: v3(-2.75 + .3 * t, .2 + .03 * t, 1.95), l: v3(-1.05, .78 + .05 * t, -1.0), fov: 40, focus: 3.1, ap: .55, fog: [70, 900], ridgeY: 0, vig: .24 };
-  // angle B: over the soldier's shoulder, slowly easing back as the barrier lifts
-  const e = (t - GATE_CUT) / (S.gate[1] - S.gate[0] - GATE_CUT), pb = e * (2 - e) * .55 + sm(e) * .45;
-  return { p: v3(.3, 1.66 + .12 * pb, 5.7 + 1.6 * pb), l: v3(.5, 1.3, -1.6), fov: 34, focus: 7.3 + 1.4 * pb - 1.3 * ss(t, 4.4, 6.2), ap: .28, fog: [70, 900], ridgeY: 0, vig: .24 };
+  { // the guide: the left hand brings the permit up and out
+    const g = C.guide, up = ss(t, .1, .95);
+    g.paper.visible = true;
+    g.hand("L", mix3(v3(2.3, -.9, .9), v3(1.7, 3.9, 3.7), up), v3(.7, -1, -.4));
+    g.palm("L", mix3(v3(.1, -1, .25), v3(.05, .92, .4), up), mix3(v3(-1, 0, 0), v3(0, -.25, 1), up));
+    g.fingers("L", .32 - .14 * up, .25);
+  }
+  { // the soldier, back to camera: weight set, the left palm raised to stop them
+    const s = show(C.sold, sx, sz, PI - .12), up = ss(t, .05, .65), hold = 1 + .02 * Math.sin(t * 9) * (1 - up);
+    stand(s, { t, seed: 9, shift: -.3, width: 1.25, look: [.08, 0], lean: .02 });
+    s.hand("L", mix3(v3(2.4, -.9, .9), v3(1.6, 3.9 * hold, 4.3), up), v3(.9, -1, -.2));
+    s.palm("L", mix3(v3(.1, -1, .25), v3(0, 1, .22), up), mix3(v3(-1, 0, 0), v3(0, -.12, 1), up));
+    s.fingers("L", .32 * (1 - up) + .04, .1);
+  }
+  return { p: v3(.2, 1.62, 5.05 - .45 * sm(e)), l: v3(-.5, 1.3, -2.0), fov: 36, focus: 6.4 - .4 * sm(e), ap: .2, fog: [7, 90], ridgeY: 0, vig: .55,
+    key: [v3(-.5, 5.2, .4), v3(-.7, .6, -2.6), 150, .62], key2: [v3(3.4, 4.2, 3.4), v3(1.0, 1, 1.4), 45, .6],
+    sun: [v3(.25, .4, .9), .34], rim: [v3(-.5, .55, -.7), .22], at: v3(0, 1, -1) };
 }
 
-// ---- shot 3: the deck and its row of telescopes, then the view through one
-const peer = (x, t, seed) => idle(pose({ x, z: TELZ + .96, ry: PI, lean: .27, hp: -.12, hy: .05 * Math.sin(t * .8 + seed), a: [[1.12, .2, .92], [1.12, .2, .92]] }), t, seed);
-function shotDeck(t) {
-  const TP = S.pov, pov = t >= TP, tau = t - TP;
-  // on the deck (hidden once we are looking through the lens)
-  const on = !pov;
-  placeChar(C.t4, on, peer(TELX[0], t, 1), face("open", "smile", "up"));
-  placeChar(C.t2, on, peer(TELX[1], t, 2), face("open", "o", "up"));
-  placeChar(C.t1, on, peer(TELX[3], t, 3), face("open", "o", "up"));
-  placeChar(C.t5, on, peer(TELX[5], t, 4), face("open", "smile", "up"));
-  placeChar(C.t6, on, idle(stand({ x: -1.75, z: -1.55, ry: PI - .25, a: [[.07, .08, .15], [1.42, .08, .08]], hy: .1 }), t, 6), face("open", "smile", "up", true));
-  placeChar(C.t7, on, idle(stand({ x: -.55, z: -1.3, ry: PI + .2, hy: .25, a: [[.5, .1, 1.6], [.07, .08, .15]] }), t, 7), face("wide", "o", "up"));
-  placeChar(C.t3, on, idle(stand({ x: 5.0, z: -.3, ry: PI + .15, a: [[.07, .08, .15], [1.72, .1, .5]] }), t, 8), face("happy", "grin", "up"));
-  placeChar(C.guide, on, idle(stand({ x: -8.4, z: .7, ry: PI / 2 + .9, a: [[1.3, .3, .25], FLAGARM.slice()], hy: -.3 }), t, 9), face("open", "smile", "up", true));
-  C.guide.permit.visible = false;
-  if (C.guide.pen) C.guide.pen.rotation.y = .6 + .15 * Math.sin(t * 6);
-  placeChar(C.sold, on, idle(stand({ x: 9.6, z: 1.6, ry: -PI / 2 - .3, a: [[-.25, .12, .3], [-.25, .12, .3]], hy: .25 * Math.sin(t * .5) }), t, 5), face("open", "flat", "flat"));
-  teleHeads.forEach((h, i) => { h.rotation.y = [.06, -.05, .3, .04, -.08, -.03][i] + (i === 0 || i === 1 || i === 3 || i === 5 ? .05 * Math.sin(t * .8 + [1, 2, 0, 3, 0, 4][i]) : 0); });
-  waveFlag(t);
-  // villagers, far away, only resolved through the lens
-  truck.position.set(-44 + 7.5 * Math.max(0, t - S.pov + .6), 0, 70);
-  [C.v1, C.v2, C.v3].forEach((P, i) => { const dir = i === 1 ? -1 : 1, x = VIL.x + [-30, 24, -8][i] + dir * 1.15 * t, z = VIL.z + [61, 59, 63][i]; placeChar(P, true, walk(stand({ x, y: VIL.y, z, ry: dir * PI / 2 }), x * STRIDE, 1), face("open", "smile", "flat")); });
-  if (!pov) {
-    const x = t / TP, u = lerp(x, x * x, .55);
-    const P0 = v3(-6.8, 2.4, 7.4), P1 = v3(4.9, 2.05, 5.2), P2 = v3(TELX[4], 1.725, TELZ + .64);
-    const p = P0.clone().multiplyScalar((1 - u) * (1 - u)).add(P1.clone().multiplyScalar(2 * u * (1 - u))).add(P2.clone().multiplyScalar(u * u));
-    const l = mix3(v3(-1.2, 1.2, -4), v3(TELX[4], 1.722, TELZ - .4), ss(u, .2, .97));
-    flock(t, -30, 6, -90, 7, 0, 1.6);
-    sunAt(0, 0, 0, 16);
-    return { p, l, fov: 40, focus: lerp(p.distanceTo(v3(1.2, 1.5, TELZ + .7)), .22, ss(u, .62, 1)), ap: .32, fog: [90, 1900], ridgeY: -34, vig: .24, dark: ss(t, TP - .26, TP - .02) };
+// ---- shot 3: the observatory deck; visitors bent to the telescopes, the far side of the border in the haze
+const EYE_Y = 1.585;
+function peer(h, x, t, seed) {
+  show(h, x, TELZ + .8, PI);
+  const o = { t, seed, shift: .25 * (seed % 2 ? 1 : -1), lean: .42, look: [.03 * Math.sin(t * .9 + seed), -.3], arms: false, width: 1.05, off: [0, 0, 0] };
+  for (let pass = 0; pass < 3; pass++) {      // slide the hips until the eyes sit at the eyepiece
+    stand(h, o); h.root.updateMatrixWorld(true);
+    h.j["eye.L"].getWorldPosition(_eye); h.j["eye.R"].getWorldPosition(_eye2); _eye.add(_eye2).multiplyScalar(.5);
+    o.off[1] += (EYE_Y - _eye.y) / h.s; o.off[2] += -((TELZ + .5) - _eye.z) / h.s;
   }
-  const pan = ss(tau, .25, 2.45), tilt = ss(tau, 1.75, 3.75);
-  const sw = (a, b, c) => Math.sin(tau * a + c) * b;
-  const l = v3(lerp(VIL.x - 40, VIL.x + 20, pan) + (POLE.x + 8.9 - VIL.x - 20) * tilt + sw(2.1, .5, 0) + sw(3.9, .22, 1), lerp(-27.5, -26, pan) + (POLE.y + 70.4 + 26) * tilt + sw(1.7, .4, 2) + sw(4.3, .16, 0), -474);
-  flock(tau, VIL.x + 150, 22, -400, -15, 0, 2.4, 1.4);
-  sunAt(VIL.x + 10, VIL.y, VIL.z + 20, 125, 260);
-  return { p: v3(TELX[4], 1.72, TELZ - .5), l, fov: lerp(6.6, 5.2, ss(tau, .3, 3.9)), focus: 480, ap: 0, all: .95 * (1 - ss(tau, .1, .95)) + .3 * bump(tau, 1.9, 2.75, .3), near: 60, fog: [220, 3000], ridgeY: -34, vig: .1, bino: 1, open: ss(tau, 0, .5), dark: 0 };
+  stand(h, o);
+  for (const S of ["L", "R"]) { const sg = S === "L" ? -1 : 1; h.hand(S, h.toModel(v3(x + sg * .27, 1.46, TELZ + .12)), v3(-sg * .8, -1, -.2)); h.fingers(S, .7, .3); }
+}
+function shotDeck(t) {
+  const e = t / 1.6;
+  peer(C.t6, TELX[1], t, 1); peer(C.t2, TELX[2], t, 2); peer(C.t1, TELX[3], t, 3); peer(C.t4, TELX[4], t, 4);
+  { const h = show(C.guide, -5.0, -.9, PI + .5); stand(h, { t, seed: 6, shift: -.5, look: [.3, 0] }); h.paper.visible = false; }
+  { const h = show(C.t5, 5.3, -1.6, PI - .3); stand(h, { t, seed: 7, shift: .4, look: [-.25, -.05] }); }
+  { const h = show(C.sold, 7.6, .6, PI + .9); stand(h, { t, seed: 8, shift: -.2, width: 1.25, look: [.4, 0] }); }
+  teleHeads.forEach((h, i) => { h.rotation.y = [.06, -.05, .04, -.03, .05, -.03][i] + .03 * Math.sin(t * .8 + i); });
+  waveFlag(t);
+  truck.position.set(-44 + 7.5 * t, 0, 70);
+  return { p: v3(-1.5 + .3 * sm(e), 1.84, 4.0 - .7 * sm(e)), l: v3(1.3, 1.2, -6), fov: 40, focus: 5.8, ap: .2, fog: [70, 1700], ridgeY: -34, vig: .55,
+    key: [v3(-3.5, 5.2, 5.5), v3(.8, .8, -2.2), 330, .6], key2: null,
+    sun: [v3(.2, .7, -.5), .14], rim: [v3(.1, .35, -1), .3], at: v3(0, 1, -2) };
 }
 const SHOOT = { walk: shotWalk, gate: shotGate, deck: shotDeck };
 
 function frame(t) {
-  NOW = t;
   const k = t < S.gate[0] ? "walk" : t < S.deck[0] ? "gate" : "deck";
   for (const n in SET) SET[n].visible = n === k;
   hideAll();
-  if (C.guide.permit) C.guide.permit.visible = false;
   const r = SHOOT[k](t - S[k][0]);
   camera.position.copy(r.p); camera.fov = r.fov; camera.near = r.near || .05; camera.far = 7000;
   camera.updateProjectionMatrix(); camera.up.set(0, 1, 0); camera.lookAt(r.l);
   sky.position.copy(camera.position);
   ridges.position.y = r.ridgeY; ground.position.y = r.ridgeY - .6; patches.visible = k !== "deck";
   scene.fog.near = r.fog[0]; scene.fog.far = r.fog[1];
+  aimSpot(key, r.key); aimSpot(key2, r.key2);
+  aimDir(sun, r.at, r.sun[0].normalize(), r.sun[1]); aimDir(rim, r.at, r.rim[0].normalize(), r.rim[1]);
+  for (const n in LAMPS) LAMPS[n].visible = n === k;
   scene.updateMatrixWorld(true);
   const cu = cocPass.uniforms; cu.uF.value = r.focus; cu.uAp.value = r.ap; cu.uAll.value = r.all || 0; cu.cn.value = camera.near; cu.cf.value = camera.far;
   const gu = grade.uniforms;
-  gu.uTime.value = t; gu.uSat.value = 1.08; gu.uWarm.value = .05; gu.uCon.value = .05; gu.uVig.value = r.vig; gu.uGrain.value = .028;
-  gu.uDark.value = r.dark || 0; gu.uBino.value = r.bino || 0; gu.uOpen.value = r.open ?? 1;
+  gu.uTime.value = t; gu.uSat.value = .72; gu.uWarm.value = -.3; gu.uCon.value = .16; gu.uVig.value = r.vig; gu.uGrain.value = .04;
+  gu.uDark.value = r.dark || 0; gu.uBino.value = 0; gu.uOpen.value = 1;
 }
 function renderAt(t) {
   if (!T.ready) return;
@@ -880,10 +715,12 @@ function renderAt(t) {
 
 const ready = (async () => {
   try { await Promise.all([document.fonts.load('700 40px "Noto Sans KR"', "도라전망대지뢰정지출입통제촬영금분단의끝통일시작디엠투어"), document.fonts.load('800 40px "Barlow Condensed"', "DORA"), document.fonts.load('700 40px "Barlow Condensed"', "DORA")]); } catch (e) {}
+  MH = await loadMH(new URL("../mh/", import.meta.url).href);
   buildTextures();
   buildWorld();
-  for (const k in SPEC) C[k] = makeChar(SPEC[k], CAST);
+  buildCast();
   buildWalk(); buildGate(); buildDeck();
+  nightDress();
   PARENT = scene;
   scene.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
   T.ready = true;
@@ -895,4 +732,4 @@ window.__hf = window.__hf || {};
 window.__hf.buildReady = window.__hf.buildReady || {};
 window.__hf.buildReady["dmz"] = ready;
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
-window.DMZ = { renderAt, ready, camera, SET, C, S };
+window.DMZ = { renderAt, ready, camera, SET, C, S, scene };

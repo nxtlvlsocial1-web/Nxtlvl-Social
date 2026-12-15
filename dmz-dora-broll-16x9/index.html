@@ -18,15 +18,15 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0B0D1
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="19.2" data-fps="30" data-width="1920" data-height="1080">
-      <canvas id="gl" class="clip" data-hold data-layout-allow-overflow data-start="0" data-duration="19.2" data-track-index="0"></canvas>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-fps="30" data-width="1920" data-height="1080">
+      <canvas id="gl" class="clip" data-hold data-layout-allow-overflow data-start="0" data-duration="5" data-track-index="0"></canvas>
     </div>
     <script>
-      // Three B-roll shots, hard cuts. Times in seconds: [start, end]. "pov" is where shot 3 switches to the telescope view.
-      window.SH = { walk: [0, 6], gate: [6, 12.2], deck: [12.2, 19.2], pov: 2.9, end: 19.2 };
+      // One 5-second clip, three shots, hard cuts. Times in seconds: [start, end].
+      window.SH = { walk: [0, 1.7], gate: [1.7, 3.4], deck: [3.4, 5], end: 5 };
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 19.2 }, 0);
+      tl.to({}, { duration: 5 }, 0);
       window.__timelines["main"] = tl;
     </script>
     <script type="module" src="assets/js/dmz.js"></script>
