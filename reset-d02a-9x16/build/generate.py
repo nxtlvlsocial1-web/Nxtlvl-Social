@@ -524,7 +524,7 @@ st("#spl", {"rotationY": 0}, tlp); st("#av1", {"opacity": 0}, tlp); st("#sl1", {
 to("#spot", {"x": -420, "opacity": 0, "rotation": -40, "scale": 1}, {"x": 0, "opacity": 1, "rotation": -22, "scale": 1.18}, tlp, DUR - tlp, "power3.out", pre=False)
 sfx("es_swish", tlp - 0.2, -14)
 
-H.append('<div id="tag"><i></i>RESET · DAY 02/20</div>')
+# owner, Dec 15: no "Creator Reset" series line in the videos or covers
 
 # ================================================================== the one text: spoken words as the headline
 

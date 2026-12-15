@@ -378,7 +378,8 @@ sfx("whoosh", tlp - 0.22, -10)
 # ================================================================== story bars (top) + series tag + honest note
 segs = "".join(f'<i class="seg"><u id="sgf{k}"></u></i>' for k in range(len(STORY)))
 H.append(f'<div id="bars">{segs}</div>')
-H.append('<div id="tag"><span><i></i>RESET · DAY 02/20</span><b class="lgo"></b></div>')
+# owner, Dec 15: no "Creator Reset" series line in the videos or covers (the Creedom logo stays, top right)
+H.append('<div id="tag"><span></span><b class="lgo"></b></div>')
 to("#bars", {"opacity": 0}, {"opacity": 1}, S3, 0.25, "power2.out")
 to("#bars", {"opacity": 1}, {"opacity": 0}, S6 - 0.1, 0.2, "power2.out", pre=False)
 for k, (a, b) in enumerate(STORY):

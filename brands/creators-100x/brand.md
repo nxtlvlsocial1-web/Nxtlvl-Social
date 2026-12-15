@@ -28,6 +28,11 @@ lime highlighter on the words to fill in, black pills with lime text for labels.
 
 Inter (OFL, `fonts/`): 800 for titles and hook lines, 700 for labels, 600 for body. Titles tight (-0.035 to -0.045 em).
 
+## Reels and covers (owner's standing rule, Dec 15, 2026)
+
+No "Creator Reset" series line in the videos or on the covers: no "RESET · DAY 02/20" tag, no "CREATOR RESET · DAY 2" pill.
+The series name can stay in the caption and the PDF.
+
 ## PDFs
 
 `make_pdf.cjs` turns a content JSON into a branded, phone-friendly PDF (4:5 pages, 1080 x 1350): a cover (logo,
