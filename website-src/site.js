@@ -462,7 +462,7 @@
     if (reduce) {
       c.a.forEach(function (line) { body.appendChild(el('ph-msg out', esc(line) + '<small>' + t + '</small>')); });
       body.appendChild(el('ph-chip', esc(c.chip))); trim();
-      if (timer) timer.innerHTML = 'Replied in <b>' + (c.ms / 1000).toFixed(1) + ' s</b>'; return;
+      if (timer) timer.innerHTML = 'Example reply time: <b>' + (c.ms / 1000).toFixed(1) + ' s</b>'; return;
     }
     var typing = el('ph-typing', '<i></i><i></i><i></i>');
     later(function () { body.appendChild(typing); trim(); }, 350);
@@ -473,7 +473,7 @@
         body.appendChild(el('ph-msg out ph-new', esc(line) + '<small>' + t + '</small>'));
         if (k < c.a.length - 1) body.appendChild(typing);
         trim();
-        if (k === 0 && timer) timer.innerHTML = 'Replied in <b>' + (c.ms / 1000).toFixed(1) + ' s</b>';
+        if (k === 0 && timer) timer.innerHTML = 'Example reply time: <b>' + (c.ms / 1000).toFixed(1) + ' s</b>';
       }, at); at += 900;
     });
     later(function () { body.appendChild(el('ph-chip ph-new', esc(c.chip))); trim(); }, at - 500);
