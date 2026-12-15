@@ -42,7 +42,7 @@ def legal_line():
         bits.append(COMPANY['phone'])
     return '<p class="company">' + ' · '.join(e(b) for b in bits) + '</p>'
 
-LINKEDIN = ''  # company LinkedIn page URL; the link appears on the site once this is set
+LINKEDIN = 'https://www.linkedin.com/company/nxtlvl-social/'  # company LinkedIn page; shown in the footer, the contact page, llms.txt and the Organization sameAs
 CF_ANALYTICS_TOKEN = ''  # Cloudflare Web Analytics site token (cookieless visitor counts); the beacon and the privacy wording switch on once set
 ANALYTICS_TAG = (f'\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>' if CF_ANALYTICS_TOKEN else '')
 ANALYTICS_LI = ('<li><strong>Visit counts.</strong> We use Cloudflare Web Analytics to count visits: which pages are viewed, the referring site, country, and browser and device type. It sets no cookies, does not use your IP address to identify you and does not follow you across other sites.</li>' if CF_ANALYTICS_TOKEN else '')
@@ -809,7 +809,7 @@ def contact():
     <h2 id="book-h" class="sr">Booking form</h2>{contact_form()}</div>
   <div class="aside">
     <div class="tile night" data-rise><p class="small soft">Email</p><p style="font-size:var(--step-lead);font-weight:600;letter-spacing:-0.02em;overflow-wrap:anywhere"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-    <div class="tile t2" data-rise><p class="small soft">Instagram</p><p style="font-size:18px;font-weight:500;display:grid;gap:4px">{social}</p></div>
+    <div class="tile t2" data-rise><p class="small soft">{"Social" if LINKEDIN else "Instagram"}</p><p style="font-size:18px;font-weight:500;display:grid;gap:4px">{social}</p></div>
     <div class="tile pale office" data-rise><p class="small soft">Registered office</p><address><b>{e(COMPANY["name"])}</b><br>DPT 808B, 8th Floor, DLF Prime Tower<br>F-79 &amp; 80, Okhla Industrial Area Phase I<br>New Delhi, Delhi 110020</address>
       <p class="small soft">CIN {COMPANY["cin"]}</p><a class="link" href="{MAPS}" rel="noopener" target="_blank">Open in Google Maps</a>
       <p class="small soft">We work remote-first across India and abroad, and shoot on location.</p></div>
