@@ -11,372 +11,372 @@
 },
 {
 "kind": "es_glasspop",
-"t": 1.055,
+"t": 1.24,
 "gain": -8
 },
 {
 "kind": "es_whoosh_tech",
-"t": 1.705,
+"t": 2.16,
 "gain": -10
 },
 {
 "kind": "domino0",
-"t": 2.412,
+"t": 3.29,
 "gain": -10
 },
 {
 "kind": "domino1",
-"t": 2.542,
+"t": 3.42,
 "gain": -10
 },
 {
 "kind": "domino2",
-"t": 2.672,
+"t": 3.55,
 "gain": -10
 },
 {
 "kind": "domino3",
-"t": 2.802,
+"t": 3.68,
 "gain": -10
 },
 {
 "kind": "domino0",
-"t": 2.932,
+"t": 3.81,
 "gain": -10
 },
 {
 "kind": "es_success",
-"t": 3.095,
+"t": 3.82,
 "gain": -10
 },
 {
 "kind": "es_swish",
-"t": 3.31,
+"t": 5.04,
 "gain": -16
 },
 {
 "kind": "click",
-"t": 3.852,
+"t": 5.58,
 "gain": 2
 },
 {
 "kind": "es_toggle",
-"t": 3.852,
+"t": 5.58,
 "gain": -10
 },
 {
 "kind": "es_whoosh_tech",
-"t": 4.565,
+"t": 6.51,
 "gain": -10
 },
 {
 "kind": "click",
-"t": 4.855,
+"t": 6.794,
 "gain": -12
 },
 {
 "kind": "click",
-"t": 4.996,
+"t": 6.931,
 "gain": -12
 },
 {
 "kind": "click",
-"t": 5.123,
+"t": 7.053,
 "gain": -12
 },
 {
 "kind": "click",
-"t": 5.241,
+"t": 7.168,
 "gain": -12
 },
 {
 "kind": "click",
-"t": 5.353,
+"t": 7.277,
 "gain": -12
 },
 {
 "kind": "es_glasspop",
-"t": 5.408,
+"t": 7.33,
 "gain": -8
 },
 {
 "kind": "shutter",
-"t": 5.92,
+"t": 8.3,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 5.98,
+"t": 8.36,
 "gain": -16
 },
 {
 "kind": "shutter",
-"t": 6.388,
+"t": 8.797,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 6.447,
+"t": 8.857,
 "gain": -16
 },
 {
 "kind": "shutter",
-"t": 6.855,
+"t": 9.295,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 6.915,
+"t": 9.355,
 "gain": -16
 },
 {
 "kind": "shutter",
-"t": 7.322,
+"t": 9.792,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 7.382,
+"t": 9.852,
 "gain": -16
 },
 {
 "kind": "shutter",
-"t": 7.79,
+"t": 10.29,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 7.85,
-"gain": -16
-},
-{
-"kind": "es_swish",
-"t": 7.91,
+"t": 10.35,
 "gain": -16
 },
 {
 "kind": "es_glasspop",
-"t": 7.94,
+"t": 10.44,
 "gain": -8
 },
 {
 "kind": "es_swish",
-"t": 8.1,
+"t": 10.9,
+"gain": -16
+},
+{
+"kind": "es_swish",
+"t": 11.09,
 "gain": -10
 },
 {
 "kind": "click",
-"t": 8.4,
+"t": 11.39,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 8.46,
+"t": 11.45,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 8.52,
+"t": 11.51,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 8.58,
+"t": 11.56,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 8.64,
+"t": 11.57,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 8.845,
+"t": 11.63,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 9.417,
+"t": 12.6,
 "gain": -6
 },
 {
 "kind": "typing",
-"t": 9.709,
+"t": 13.06,
 "gain": -12
 },
 {
 "kind": "typing",
-"t": 9.906,
+"t": 13.248,
 "gain": -12
 },
 {
 "kind": "typing",
-"t": 10.104,
+"t": 13.435,
 "gain": -12
 },
 {
 "kind": "typing",
-"t": 10.301,
+"t": 13.623,
 "gain": -12
 },
 {
 "kind": "es_rstamp",
-"t": 10.348,
+"t": 13.66,
 "gain": -8
 },
 {
-"kind": "es_swish",
-"t": 10.62,
-"gain": -12
-},
-{
 "kind": "click",
-"t": 10.648,
+"t": 13.96,
 "gain": 0
 },
 {
 "kind": "es_whoosh_tech",
-"t": 10.698,
+"t": 14.01,
 "gain": -12
 },
 {
 "kind": "es_swish",
-"t": 10.76,
+"t": 14.2,
+"gain": -12
+},
+{
+"kind": "es_swish",
+"t": 14.34,
 "gain": -16
 },
 {
 "kind": "es_swish",
-"t": 10.84,
+"t": 14.42,
 "gain": -8
 },
 {
 "kind": "click",
-"t": 11.04,
+"t": 14.62,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 11.64,
+"t": 15.3,
 "gain": -8
 },
 {
 "kind": "click",
-"t": 11.84,
+"t": 15.5,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 12.44,
+"t": 16.46,
 "gain": -8
 },
 {
 "kind": "click",
-"t": 12.64,
+"t": 16.66,
 "gain": -4
 },
 {
 "kind": "es_boom",
-"t": 13.29,
+"t": 17.27,
 "gain": -4
 },
 {
 "kind": "es_swish",
-"t": 13.61,
+"t": 17.84,
 "gain": -16
 },
 {
 "kind": "es_glasspop",
-"t": 14.007,
+"t": 18.19,
 "gain": -14
 },
 {
 "kind": "es_rstamp",
-"t": 15.253,
+"t": 19.61,
 "gain": -4
 },
 {
 "kind": "click",
-"t": 15.59,
+"t": 20.04,
 "gain": -4
 },
 {
 "kind": "buzz",
-"t": 15.9,
+"t": 20.83,
 "gain": -10
 },
 {
 "kind": "es_boom",
-"t": 16.837,
+"t": 21.43,
 "gain": -8
 },
 {
 "kind": "es_swish",
-"t": 17.51,
+"t": 22.26,
 "gain": -16
 },
 {
 "kind": "click",
-"t": 17.955,
+"t": 22.58,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 18.015,
+"t": 22.64,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 18.075,
+"t": 22.7,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 18.135,
+"t": 22.76,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 18.195,
+"t": 22.82,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 18.255,
+"t": 22.88,
 "gain": -6
 },
 {
 "kind": "click",
-"t": 18.315,
+"t": 22.94,
 "gain": -6
 },
 {
 "kind": "es_glasspop",
-"t": 18.405,
+"t": 23.03,
 "gain": -4
 },
 {
 "kind": "es_notif",
-"t": 18.868,
+"t": 23.67,
 "gain": -8
 },
 {
 "kind": "click",
-"t": 19.973,
+"t": 24.38,
 "gain": -8
 },
 {
 "kind": "click",
-"t": 20.153,
+"t": 24.56,
 "gain": -8
 },
 {
 "kind": "es_toggle",
-"t": 20.523,
+"t": 24.93,
 "gain": -10
 },
 {
 "kind": "es_swish",
-"t": 21.0,
+"t": 25.3,
 "gain": -14
 }
 ]
