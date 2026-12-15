@@ -485,11 +485,11 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
   border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }}
 #kw .kws {{ margin-top: 18px; font: 800 34px/1.2 "Inter"; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.6); }}
 .topv {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {SEAM}px; object-fit: cover; opacity: 0; }}
-#quote {{ position: absolute; left: 0; right: 0; top: 300px; text-align: center; z-index: 7; opacity: 0; }}
-#quote .qb {{ position: relative; display: inline-block; background: #fff; border-radius: 34px; padding: 26px 40px 30px; max-width: 860px;
-  font: italic 900 64px/1.1 "Mont"; color: #111; box-shadow: 0 22px 50px rgba(0,0,0,.45); }}
+#quote {{ position: absolute; left: 14px; top: 300px; width: 272px; text-align: left; z-index: 7; opacity: 0; }}
+#quote .qb {{ position: relative; display: inline-block; background: #fff; border-radius: 34px; padding: 18px 22px 22px; max-width: 860px;
+  font: italic 900 40px/1.08 "Mont"; color: #111; box-shadow: 0 22px 50px rgba(0,0,0,.45); }}
 #quote .qb b {{ color: #e3202b; }}
-#quote .qb::after {{ content: ""; position: absolute; left: 120px; bottom: -36px; border: 22px solid transparent; border-top: 26px solid #fff; border-left: 26px solid #fff; }}
+#quote .qb::after {{ content: ""; position: absolute; right: -30px; top: 55%; border: 16px solid transparent; border-left: 22px solid #fff; border-bottom: 18px solid #fff; }}
 .stamp {{ position: absolute; left: 0; right: 0; top: 330px; text-align: center; z-index: 9; opacity: 0; }}
 .spb {{ display: inline-block; font: italic 900 84px/1.04 "Mont"; color: #e3202b; text-transform: uppercase; padding: 18px 40px 24px;
   border: 12px solid #e3202b; border-radius: 26px; background: rgba(255,255,255,.88); box-shadow: 0 20px 50px rgba(0,0,0,.4); }}
