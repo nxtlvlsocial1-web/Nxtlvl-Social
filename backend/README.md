@@ -24,7 +24,9 @@ npm run deploy
 
 The deploy attaches `nxtlvlsocial.ai` and `www.nxtlvlsocial.ai` (the `routes` in `wrangler.toml`) once the domain is on
 the Cloudflare account; `www` is redirected to the bare domain by the Worker. The GitHub Actions workflow in
-`.github/workflows/deploy.yml` does the same from GitHub; see DEPLOY.md.
+`.github/workflows/deploy.yml` does the same from GitHub; see DEPLOY.md. After a deploy the workflow also runs
+`scripts/indexnow.mjs`, which tells Bing and the other IndexNow search engines which pages changed
+(`node scripts/indexnow.mjs --all --dry` prints what it would send without sending anything).
 
 Optional: `npx wrangler kv namespace create LEADS`, paste the id into `wrangler.toml`, and every lead is also stored
 (and the form is rate-limited to 5 requests per IP per hour).

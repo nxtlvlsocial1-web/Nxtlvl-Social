@@ -614,7 +614,7 @@ def service_page(path, name, title, desc, h1, intro, facts, included, how, who, 
            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': name, 'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': t}} for _, t, _ in included]}}
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
-  <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">{h1}</h1><p class="lead soft">{intro}</p>
+  <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h"{h1_attr(h1)}>{h1}</h1><p class="lead soft">{intro}</p>
     <div class="btns"><a class="btn btn-primary" href="/contact?need={need}">Book a free call {a}</a><a class="btn btn-light" href="#included">What is included</a></div></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">{name} at a glance</h2><dl>{facts_html}</dl></aside>
 </div></section>
@@ -895,7 +895,7 @@ def legal_page(path, title, desc, h1, lead, sections, updated='5 December 2026')
     body_html = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{x}</p>' if not x.startswith('<') else x for x in ps) for h, ps in sections)
     body = f"""
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph" style="grid-template-columns:1fr">
-  <div class="tile main" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h">{e(h1)}</h1><p class="lead soft">{lead}</p><p class="meta"><span>Last updated {updated}</span><span>{e(WE)}</span></p></div>
+  <div class="tile main" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h"{h1_attr(h1)}>{e(h1)}</h1><p class="lead soft">{lead}</p><p class="meta"><span>Last updated {updated}</span><span>{e(WE)}</span></p></div>
 </div></section>
 <section class="sec frame" style="padding-top:48px" data-sec><div class="prose" data-rise style="max-width:72ch">{body_html}</div></section>
 """
@@ -1166,6 +1166,11 @@ GUIDE_CTA = {   # the sidebar offer on a guide, by its related service
     '/software-development': ('Want a quote for your build?', 'Tell us the process you want to fix. We reply with a written scope, timeline and price.'),
 }
 
+def h1_attr(text):
+    """Inner-page headlines over 45 characters take the smaller size (site.css .ph .main h1.long) so they stay within three lines."""
+    return ' class="long"' if len(html.unescape(re.sub(r'<[^>]+>', '', text))) > 45 else ''
+
+
 def label_tables(markup):
     """Phones show each table row as a stacked card (site.css), so every cell carries its column heading as data-label.
     The roles keep the table readable by screen readers when the cells stop being laid out as a table."""
@@ -1197,7 +1202,7 @@ def guide_page(g):
     ind_links = ', '.join(f'<a href="/industries/{x["slug"]}">{x["name"]}</a>' for x in inds)
     body = f'''<div class="progress" aria-hidden="true"><i></i></div>
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph" style="grid-template-columns:1fr">
-  <div class="tile main gh" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h" style="max-width:20ch">{g["h1"]}</h1>
+  <div class="tile main gh" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h"{h1_attr(g["h1"])} style="max-width:24ch">{g["h1"]}</h1>
     <p class="meta"><span>{g["tag"]}</span><span>{read_time(g)}</span><span>By the <a href="/about#founders">Nxtlvl Social team</a></span>{dates}</p></div>
 </div></section>
 <div class="frame cover" data-rise><img src="/img/guide-{g["slug"]}-1280.webp" srcset="/img/guide-{g["slug"]}-640.webp 640w, /img/guide-{g["slug"]}-1280.webp 1280w" sizes="(max-width: 1280px) 100vw, 1280px" width="1280" height="720" alt="{g["cover_alt"]}" fetchpriority="high"></div>
@@ -1280,7 +1285,7 @@ def industry_page(d):
            'provider': {'@id': f'{SITE}/#org'}, 'areaServed': AREA, 'availableLanguage': ['English', 'Hindi'], 'audience': {'@type': 'BusinessAudience', 'audienceType': d['audience']}}
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
-  <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h" style="max-width:16ch">{d["h1"]}</h1><p class="lead soft">{d["lead"]}</p>
+  <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h"{h1_attr(d["h1"])}>{d["h1"]}</h1><p class="lead soft">{d["lead"]}</p>
     <div class="btns"><a class="btn btn-primary" href="/contact?need={d["need"]}">Book a free call {a}</a><a class="btn btn-light" href="#setup">What we set up</a></div></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">{d["name"]} at a glance</h2><dl>{facts_html}</dl></aside>
 </div></section>
@@ -1333,7 +1338,7 @@ def industries_hub():
               'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': html.unescape(x['name']), 'url': f'{SITE}/industries/{x["slug"]}'} for i, x in enumerate(INDUSTRIES)]}
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
-  <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h" style="max-width:15ch">One system, set up for your industry</h1>
+  <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">One system, set up for your industry</h1>
     <p class="lead soft">Nxtlvl Social sets up the same six AI agents differently for each kind of business in Delhi NCR and across India. The questions customers ask, the handover points and the advertising rules all change. Here are the four we have written up.</p>
     <div class="btns"><a class="btn btn-primary" href="/contact">Book a free call {a}</a><a class="btn btn-light" href="#list">See the industries</a></div></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">In short</h2><dl>

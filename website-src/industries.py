@@ -93,7 +93,7 @@ INDUSTRIES = [
         ],
         rules=dict(
             title='Advertising rules for doctors and clinics in India',
-            intro="Clinic communication is regulated more tightly than ordinary marketing. This is how we read the 2002 ethics regulations and the National Medical Commission's guidelines of 6 October 2026, as on 15 December 2026, and what we will and will not do.",
+            intro="Clinic communication is regulated more tightly than ordinary marketing. This is how we read the 2002 ethics regulations and the October 2026 guidelines on ethical advertising, as on 15 December 2026, and what we will and will not do.",
             allowed=[
                 'Factual, checkable information: clinic name, address, contact details, timings, departments, facilities, services and fees',
                 "Each doctor's name, recognised qualifications, speciality and registration number, which the guidelines ask to be shown on online posts",

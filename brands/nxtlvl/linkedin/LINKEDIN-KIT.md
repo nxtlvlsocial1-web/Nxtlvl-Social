@@ -128,9 +128,20 @@ LinkedIn's help page (read on 15 December 2026) asks for:
 - PNG or JPEG, 3 MB at most. LinkedIn may trim the cover on small screens, so nothing important sits near an edge
   or in the lower corners. The page logo covers the lower-left corner.
 
-Files for the new positioning are in this folder (see `README.md` here once they are added). The older banners in
-`../linkedin-banner/` say "Your entire creative team, in one studio" and list prices that are no longer on the
-website; do not use those for the company page.
+The files for the new positioning are in this folder:
+
+| File | Use it for |
+| --- | --- |
+| `logo-400.png` | The page logo: the shooting-star mark on the violet tile, 400 x 400 px. |
+| `banner-1512x256.png` | The cover: "Better output. Lower cost.", the one-line description and the website address. |
+| `banner-3024x512.png` | The same cover at double size. Upload this one if LinkedIn accepts it, because it stays sharp on large screens. |
+
+All three are PNG and under 3 MB. On the cover, the text starts to the right of where the logo sits, and the six
+agent characters at the far right are decoration, so nothing is lost if a phone trims them. To change the wording,
+edit the `linkedin` line in `website-src/covers.py` and run `python3 website-src/covers.py linkedin`.
+
+The older banners in `../linkedin-banner/` say "Your entire creative team, in one studio" and list prices that are
+no longer on the website; do not use those for the company page.
 
 ## 4. People
 
