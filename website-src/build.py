@@ -262,7 +262,6 @@ def page(path, title, desc, body, active='', crumbs=None, extra_schema=(), noind
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
 {header(active)}
 <main id="main">
 {body}
@@ -363,12 +362,12 @@ FRAG['app'] = ('<div class="frag" data-ui><div class="fbox"><div class="fhead">O
 FRAG['ship'] = ('<div class="frag" data-ui><div class="fbox"><div class="fhead">Release 1.4 <small>Example · client portal</small></div><div class="check"><div>Automated tests<em>128 of 128</em></div>'
                 '<div>Security and speed checks<em>Pass</em></div><div>Approved by the client<em>Yes</em></div></div></div></div>')
 
-# The five services on the home page: url, icon, name, line, items, product fragment, accent
-SVC5 = [('/ai-marketing', 'mega', 'AI Marketing', 'Campaigns and content planned on research and optimised every week.', ['Social media management', 'Meta and Google Ads', 'SEO and AEO', 'Content calendar'], 'ads', 'v'),
-        ('/ai-automation', 'bolt', 'AI Automation', 'Replies, lead capture and follow-ups that run around the clock.', ['WhatsApp automation', 'Instagram DM automation', 'Lead capture and CRM', 'Bookings and reminders'], 'flow', 'g'),
-        ('/creative-studio', 'film', 'Creative Studio', 'Shoots, edits and design that look like your brand.', ['Reels and video editing', 'Product and brand shoots', 'Graphic design', 'Brand identity'], 'reel', 'p'),
-        ('/website-development', 'globe', 'Websites', 'Fast sites and landing pages that rank and turn visitors into enquiries.', ['Websites and landing pages', 'Built for Google and AI search', 'Enquiry and WhatsApp forms', 'Hosting and updates'], 'web', 'b'),
-        ('/software-development', 'code', 'Software Development', 'Custom web apps, dashboards, CRMs and AI tools, built around how you work.', ['Web apps and portals', 'CRMs and booking systems', 'AI tools on your data', 'Integrations and APIs'], 'app', 'y')]
+# The five services on the home page: url, icon, name, line, items
+SVC5 = [('/ai-marketing', 'mega', 'AI Marketing', 'Campaigns and content planned on research and optimised every week.', ['Social media management', 'Meta and Google Ads', 'SEO and AEO', 'Content calendar']),
+        ('/ai-automation', 'bolt', 'AI Automation', 'Replies, lead capture and follow-ups that run around the clock.', ['WhatsApp automation', 'Instagram DM automation', 'Lead capture and CRM', 'Bookings and reminders']),
+        ('/creative-studio', 'film', 'Creative Studio', 'Shoots, edits and design that look like your brand.', ['Reels and video editing', 'Product and brand shoots', 'Graphic design', 'Brand identity']),
+        ('/website-development', 'globe', 'Websites', 'Fast sites and landing pages that rank and turn visitors into enquiries.', ['Websites and landing pages', 'Built for Google and AI search', 'Enquiry and WhatsApp forms', 'Hosting and updates']),
+        ('/software-development', 'code', 'Software Development', 'Custom web apps, dashboards, CRMs and AI tools, built around how you work.', ['Web apps and portals', 'CRMs and booking systems', 'AI tools on your data', 'Integrations and APIs'])]
 
 # The relay: one agent between four channels and the work it does. Each scenario: source, what it says, then four results.
 RELAY = [('b:instagram', 'Instagram DM', '"Price for the 2 BHK?"', [('chat', 'Replied in your voice', 'In seconds'), ('users', 'Lead qualified', 'Budget, area, timeline'), ('b:googlesheets', 'Saved to your CRM', 'Sheets, HubSpot or Zoho'), ('b:whatsapp', 'Owner notified', 'Hot lead, call today')]),
@@ -383,7 +382,7 @@ def relay_html():
     return f'''<div class="relay" data-relay data-nosnippet data-rise data-scen='{data}'>
     <svg class="rl-wires" aria-hidden="true"><defs><linearGradient id="rlg" x1="0" x2="1"><stop offset="0" stop-color="#A95CFF"/><stop offset="1" stop-color="#5BE3FF"/></linearGradient></defs></svg>
     <div class="rl-src" role="group" aria-label="Channels: pick one to see what happens">{srcs}</div>
-    <div class="rl-core" data-rl-core><span class="rl-halo" aria-hidden="true"></span><img src="/img/pin-nextyy.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><b>Reply Agent</b><small data-rl-say>Reads, replies, qualifies</small><span class="rl-lat">replies in <b>seconds</b></span></div>
+    <div class="rl-core" data-rl-core><img src="/img/pin-nextyy.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><b>Reply Agent</b><small data-rl-say>Reads, replies, qualifies</small><span class="rl-lat">replies in <b>seconds</b></span></div>
     <div class="rl-out-w"><p class="rl-h">What happens next (example)</p><ol class="rl-out" data-rl-out aria-live="polite">{outs(RELAY[0][3])}</ol></div>
     <div class="rl-foot"><span><b>24/7</b> replies</span><span><b>Every</b> lead logged</span><span><b>1 tap</b> human handover</span><span class="rl-count">Example: handled today <b data-handled>1,284</b></span></div>
   </div>'''
@@ -401,32 +400,59 @@ def home():
              ('razorpay', 'Razorpay'), ('zapier', 'Zapier'), ('googlegemini', 'Gemini')]
     mq = ''.join(f'<span role="listitem">{brand(b, mono=True)}{t}</span>' for b, t in tools)
     tools_txt = ', '.join(t for _, t in tools)
-    SVC_HTML = ''.join(f'''<article class="sc sc-{acc}" style="--i:{i}" data-sc>
-      <div class="sc-copy"><div class="sc-top"><span class="sc-ic">{icon(ic)}</span><span class="sc-n">0{i + 1} / 05</span></div>
-        <h3><a href="{u}">{t}</a></h3><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul><span class="sc-go" aria-hidden="true">Explore {icon("arrow")}</span></div>
-      <div class="sc-vis" aria-hidden="true">{FRAG[fr]}</div>
-    </article>''' for i, (u, ic, t, d, li, fr, acc) in enumerate(SVC5))
+    SVC_HTML = ''.join(f'''<article class="svc"><span class="svc-ic" aria-hidden="true">{icon(ic)}</span>
+      <h3><a href="{u}">{t}</a></h3><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul><span class="svc-go" aria-hidden="true">Explore {icon("arrow")}</span>
+    </article>''' for u, ic, t, d, li in SVC5)
     old = [('Social media agency', '₹30,000 to ₹1,50,000 a month'), ('Ads manager', '10 to 20% of ad spend, or from ₹10,000 a month'), ('Editor and shoots', '₹8,000 to ₹30,000 a shoot day'),
            ('Automation setup', '₹40,000 to ₹2,50,000 once'), ('Website or software build', '₹25,000 to ₹12 lakh once')]
-    old_html = '<i class="op" aria-hidden="true">+</i>'.join(f'<div class="term"><b>{t}</b><span>{d}</span></div>' for t, d in old)
+    new = [('6 AI agents', 'Research, drafts, replies and reports'), ('A senior team', 'Strategy, editing, design and code'), ('One strategist', 'Your single point of contact'),
+           ('One monthly report', 'Every channel, in plain words'), ('No long contract', 'Cancel at the end of any month')]
+    rows = lambda items: ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in items)
     body = f'''
 <section class="hero" data-sec aria-labelledby="hero-h">
   <div class="frame hero-in">
    <div class="hero-copy">
-    <p class="eyebrow" data-rise><span class="pulse" aria-hidden="true"></span>Nxtlvl Social · AI startup, New Delhi</p>
+    <p class="eyebrow" data-rise>Nxtlvl Social · AI startup, New Delhi</p>
     <h1 id="hero-h" data-rise><span>Better output.</span> <span>Lower cost.</span></h1>
-    <p class="lead" data-rise>Six AI agents write your posts, answer the midnight WhatsApp messages, run your ads and pull the numbers. A small senior team checks the work. You get marketing, automation, creative, websites and software on one monthly plan.</p>
-    <div class="btns" data-rise><a class="btn btn-primary" href="/contact">Book a free call {a}</a><a class="btn btn-ghost" href="#equation">See the cost comparison</a></div>
+    <p class="lead" data-rise>Six AI agents and a small senior team run your marketing, WhatsApp replies, creative, website and software on one monthly plan.</p>
+    <div class="btns" data-rise><a class="btn btn-primary" href="/contact">Book a free call {a}</a><a class="btn btn-ghost" href="#equation">Compare the cost</a></div>
     <p class="hero-note" data-rise><span>Cancel at the end of any month</span><span>A person checks the work</span><span>You own everything</span></p>
    </div>
-   <div class="stage" data-stage data-nosnippet data-rise aria-hidden="true"><div class="stage-in">
-    <div class="stage-floor"></div>
-    <div class="stage-shadow"></div>
-    <img class="stage-mascot" src="/img/mascot.webp" width="480" height="582" alt="" fetchpriority="high" data-depth="0.5">
-    <div class="card3d k1" data-depth="1.1">{brand("whatsapp")}<div><b>Table for 4 booked</b><small>WhatsApp, 11:43 pm</small></div></div>
-    <div class="card3d k2" data-depth="0.8">{brand("meta")}<div><b>12 new leads</b><small>Meta lead ads, today</small></div></div>
-    <div class="card3d k3" data-depth="1.4">{brand("instagram")}<div><b>"Price?" answered in seconds</b><small>Reply Agent</small></div></div>
-   </div></div>
+   <div class="hero-demo" data-nosnippet data-rise>
+    <img class="hero-demo-m" src="/img/pose-phone.webp" width="360" height="456" alt="" decoding="async">
+    <div class="phone" data-ui data-phone>
+      <div class="ph-head"><span class="ph-av" aria-hidden="true">CA</span><div><b>Café Aroma</b><small>Business account</small></div>{brand("whatsapp", cls="ph-wa")}</div>
+      <div class="ph-body" data-ph-body>
+        <div class="ph-day">Today</div>
+        <div class="ph-msg in">Are you open tonight? Table for 4 at 9?<small>11:42 pm</small></div>
+        <div class="ph-msg out">Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?<small>11:42 pm</small></div>
+        <div class="ph-chip">Replied in 1.2 s · booking offered</div>
+      </div>
+    </div>
+    <p class="hero-demo-l" id="demo-l">Example: a café's Reply Agent. Pick a customer message.</p>
+    <div class="try-qs" role="group" aria-labelledby="demo-l">
+      <button type="button" class="try-q" aria-pressed="true">Are you open tonight? Table for 4 at 9?</button>
+      <button type="button" class="try-q" aria-pressed="false">Do you have vegan options?</button>
+      <button type="button" class="try-q" aria-pressed="false">Birthday party for 20, any discount?</button>
+      <button type="button" class="try-q" aria-pressed="false">Kya aaj live music hai?</button>
+    </div>
+   </div>
+  </div>
+</section>
+
+<section class="sec frame" id="equation" data-sec aria-labelledby="eq-h">
+  <div class="sec-head center"><h2 id="eq-h" data-rise>Five invoices, or one plan</h2>
+    <p class="soft" data-rise>Hiring separately means an agency, an ads manager, an editor, an automation setup and a developer. Here is what that usually costs in India, and what changes when AI agents do the hours-heavy work.</p></div>
+  <div class="eq" data-rise>
+    <div class="eq-col old"><h3>The usual way</h3><ul>{rows(old)}</ul>
+      <p class="eq-total"><b>5 vendors, 5 invoices</b><span>From about ₹48,000 a month, plus setup fees</span></p></div>
+    <div class="eq-col new"><h3>The Nxtlvl way</h3><ul>{rows(new)}</ul>
+      <p class="eq-total win"><b>1 plan, 1 invoice</b><span>Built to cost less. Quoted in writing, so you can compare.</span></p></div>
+    <div class="eq-why">
+      <div><h3>Why it costs less</h3><p>Agencies charge for people's hours. Nxtlvl Social's AI agents do the hours-heavy part: research, first drafts, first replies and reports. The same scope needs fewer paid hours, so you pay mostly for a senior team's judgement.</p></div>
+      <div><h3>Why the output is better</h3><p>Replies go out in seconds, at any hour. A first draft takes minutes, so there is time to revise it before anything goes out. A strategist, editor or designer checks content, ads and reports before they reach you.</p></div>
+    </div>
+    <p class="eq-src">The usual-way figures are typical 2026 rates in India, from our guides to <a href="/guides/social-media-management-cost-india">social media management costs</a> and <a href="/guides/custom-software-development-cost-india">custom software costs</a>. ₹48,000 is the lowest agency retainer (₹30,000) plus the lowest ads fee (₹10,000) plus one shoot day (₹8,000). Your own plan is quoted in writing after a free 20-minute call. <a href="/guides/agency-vs-in-house-vs-ai-team">Agency, in-house or an AI team: the full comparison</a>.</p>
   </div>
 </section>
 
@@ -436,23 +462,7 @@ def home():
 <section class="sec frame" id="services" data-sec aria-labelledby="eng-h">
   <div class="sec-head"><h2 id="eng-h" data-rise>Five jobs you would hire five vendors for</h2>
     <p class="soft" data-rise>Pick what your business needs this quarter. You get one plan and one strategist, and a single monthly report covers everything.</p></div>
-  <div class="stack">{SVC_HTML}</div>
-</section>
-
-<section class="sec frame" id="equation" data-sec aria-labelledby="eq-h">
-  <div class="sec-head center"><h2 id="eq-h" data-rise>Five invoices, or one plan</h2>
-    <p class="soft" data-rise>Hiring separately means an agency, an ads manager, an editor, an automation setup and a developer. Here is what that usually costs in India, and what changes when AI agents do the hours-heavy work.</p></div>
-  <div class="eq" data-eq data-rise>
-    <div class="eq-row old"><p class="eq-lab">The usual way</p>
-      <div class="eq-terms">{old_html}<i class="op eqs" aria-hidden="true">=</i><div class="term total"><b>5 vendors, 5 invoices</b><span>From about ₹48,000 a month, plus setup fees</span></div></div></div>
-    <div class="eq-row new"><p class="eq-lab">The Nxtlvl way</p>
-      <div class="eq-terms"><div class="term"><b>6 AI agents</b><span>Research, drafts, replies and reports</span></div><i class="op" aria-hidden="true">+</i><div class="term"><b>A senior team</b><span>Strategy, editing, design and code</span></div><i class="op eqs" aria-hidden="true">=</i><div class="term total win"><b>1 plan, 1 invoice</b><span>Built to cost less. Quoted in writing, so you can compare.</span></div></div></div>
-    <div class="eq-why">
-      <div><h3>Why it costs less</h3><p>Agencies charge for people's hours. Nxtlvl Social's AI agents do the hours-heavy part: research, first drafts, first replies and reports. The same scope needs fewer paid hours, so you pay mostly for a senior team's judgement.</p></div>
-      <div><h3>Why the output is better</h3><p>Replies go out in seconds, at any hour. A first draft takes minutes, so there is time to revise it before anything goes out. A strategist, editor or designer checks content, ads and reports before they reach you.</p></div>
-    </div>
-    <p class="eq-src">The usual-way figures are typical 2026 rates in India, from our guides to <a href="/guides/social-media-management-cost-india">social media management costs</a> and <a href="/guides/custom-software-development-cost-india">custom software costs</a>. ₹48,000 is the lowest agency retainer (₹30,000) plus the lowest ads fee (₹10,000) plus one shoot day (₹8,000). Your own plan is quoted in writing after a free 20-minute call. <a href="/guides/agency-vs-in-house-vs-ai-team">Agency, in-house or an AI team: the full comparison</a>.</p>
-  </div>
+  <div class="svcs" data-rise>{SVC_HTML}</div>
 </section>
 
 <section class="sec frame" id="workspace" data-sec aria-labelledby="ws-h">
@@ -486,41 +496,9 @@ def home():
   <div class="logos" data-rise><p>Works with the platforms your customers already use</p><div class="plat" role="list" aria-label="Platforms: {tools_txt}">{mq}</div></div>
 </section>
 
-<section class="sec frame" id="try" data-sec aria-labelledby="try-h">
-  <div class="try">
-    <div class="try-copy">
-      <h2 id="try-h" data-rise>Send it a message</h2>
-      <p class="soft" data-rise>Tap something a customer might send at midnight. The Reply Agent answers the way it would on your WhatsApp: in seconds, in your voice, in English or Hinglish, and it hands the conversation to a person when it should.</p>
-      <div class="try-qs" role="group" aria-label="Customer messages to try" data-rise>
-        <button type="button" class="try-q" data-q="0" aria-pressed="true">Are you open tonight? Table for 4 at 9?</button>
-        <button type="button" class="try-q" data-q="1" aria-pressed="false">Do you have vegan options?</button>
-        <button type="button" class="try-q" data-q="2" aria-pressed="false">Birthday party for 20, any discount?</button>
-        <button type="button" class="try-q" data-q="3" aria-pressed="false">Kya aaj live music hai?</button>
-      </div>
-      <p class="try-note" data-rise>An example for a café. Your agent learns your own menu, prices, timings and tone before it goes live.</p>
-    </div>
-    <div class="phone-wrap" data-rise>
-      <div class="phone" data-ui data-phone>
-        <div class="ph-notch" aria-hidden="true"></div>
-        <div class="ph-status" aria-hidden="true"><span data-ph-clock>11:42</span><span class="ph-sig"><i></i><i></i><i></i><i></i></span></div>
-        <div class="ph-head"><span class="ph-back" aria-hidden="true">‹</span><span class="ph-av">CA</span><div><b>Café Aroma</b><small>Business account</small></div>{brand("whatsapp", cls="ph-wa")}</div>
-        <div class="ph-body" data-ph-body aria-live="polite">
-          <div class="ph-day">Today</div>
-          <div class="ph-msg in">Are you open tonight? Table for 4 at 9?<small>11:42 pm</small></div>
-          <div class="ph-msg out">Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?<small>11:42 pm</small></div>
-          <div class="ph-chip">Booking offered · lead saved</div>
-        </div>
-        <div class="ph-input" aria-hidden="true"><span>Message</span><i></i></div>
-      </div>
-      <p class="ph-timer" data-ph-timer>Example reply time: 1.2 s</p>
-    </div>
-  </div>
-</section>
-
 <section class="sec frame" id="agents" data-sec aria-labelledby="ag-h">
   <div class="sec-head center"><h2 id="ag-h" data-rise>Meet your six agents</h2>
     <p class="soft" data-rise>Six specialist AI agents work on your brand every day, and a strategist directs them. Posts, ads and reports go live only after you approve them. Customer replies follow answers you approve in advance.</p></div>
-  <div class="orbit" aria-hidden="true"><div class="orbit-tilt"><div class="orbit-ring"><span style="--i:0"><i><img src="/img/agent-content.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:1"><i><img src="/img/agent-reply.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:2"><i><img src="/img/agent-ads.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:3"><i><img src="/img/agent-edit.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:4"><i><img src="/img/agent-seo.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span><span style="--i:5"><i><img src="/img/agent-report.webp" width="64" height="64" alt="" loading="lazy" decoding="async"></i></span></div></div><img class="orbit-core" src="/img/pin-nextyy.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></div>
   {agent_app()}
 </section>
 
@@ -1251,9 +1229,8 @@ def guides_hub():
 
 # ---------------------------------------------------------------- industries
 def industry_cards(skip=None):
-    bgs = ['', 't2', 'pale', 't2']
-    return ''.join(f'<a class="tile engine {bgs[i % 4]}" href="/industries/{x["slug"]}" data-rise><i class="e-ic" aria-hidden="true">{icon(x["icon"])}</i><b>{x["name"]}</b><span>{x["card"]}</span></a>'
-                   for i, x in enumerate(y for y in INDUSTRIES if y['slug'] != skip))
+    return ''.join(f'<a class="tile engine" href="/industries/{x["slug"]}" data-rise><i class="e-ic" aria-hidden="true">{icon(x["icon"])}</i><b>{x["name"]}</b><span>{x["card"]}</span></a>'
+                   for x in INDUSTRIES if x['slug'] != skip)
 
 def og_or_default(src):
     return src if os.path.exists(os.path.join(OUT, src.strip('/'))) else '/og-image.png'

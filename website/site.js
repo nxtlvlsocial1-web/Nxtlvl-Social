@@ -197,7 +197,7 @@
   // the content agent types its hook, then starts the next one
   var typed = $('[data-type]');
   if (typed) {
-    var lines = ['60 seconds inside our kitchen', 'Why regulars order this first', 'Rate our new menu, honestly'], li = 0;
+    var lines = ['60 seconds inside our kitchen', 'Why regulars order this first', 'Rate our new menu out of 10'], li = 0;
     var type = function () {
       var text = lines[li++ % lines.length], j = 0;
       var t = setInterval(function () { typed.textContent = text.slice(0, ++j); if (j >= text.length) { clearInterval(t); setTimeout(type, 2600); } }, 55);
@@ -292,12 +292,12 @@
     spans.forEach(function (s) { if (s.hasAttribute('data-hi')) s.classList.add('hi'); });
   }
 
-  // the workspace panel tilts flat as it scrolls in; the mascot drifts slower than the page
-  var settle = [].slice.call(document.querySelectorAll('#workspace .console, [data-settle]')), stage = document.querySelector('[data-stage]');
+  // the workspace panel and the agent app tilt flat as they scroll in
+  var settle = [].slice.call(document.querySelectorAll('#workspace .console, [data-settle]'));
   var ticking = false;
   var frame = function () {
     ticking = false;
-    var vh = window.innerHeight, y = window.scrollY;
+    var vh = window.innerHeight;
     if (spans.length) {
       var r = words.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
       var n = Math.round(p * spans.length);
@@ -307,7 +307,6 @@
       var rc = el.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh - rc.top) / (vh * 0.75)));
       el.style.transform = 'perspective(1800px) rotateX(' + ((1 - q) * 8).toFixed(2) + 'deg) scale(' + (0.97 + 0.03 * q).toFixed(3) + ')';
     });
-    if (stage && !reduce && y < vh * 1.2) stage.style.setProperty('--sy', (y * -0.06).toFixed(1) + 'px');
   };
   var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); frame();
@@ -320,36 +319,6 @@
   if (reduce || !('IntersectionObserver' in window)) { vids.forEach(function (v) { v.setAttribute('controls', ''); v.preload = 'metadata'; }); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.25 });
   vids.forEach(function (v) { io.observe(v); });
-})();
-
-// ---------- dark theme motion: card tilt, headings word by word ----------
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  // section headings rise word by word (text stays in the DOM for search)
-  var heads = document.querySelectorAll('.sec-head h2, .faq h2, .close h2');
-  heads.forEach(function (h) {
-    if (h.querySelector('.w')) return;
-    var k = 0;
-    var walk = function (node) {
-      [].slice.call(node.childNodes).forEach(function (ch) {
-        if (ch.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          ch.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var sp = document.createElement('span'); sp.className = 'w'; sp.style.setProperty('--i', k++); sp.textContent = part; frag.appendChild(sp);
-          });
-          node.replaceChild(frag, ch);
-        } else if (ch.nodeType === 1) walk(ch);
-      });
-    };
-    walk(h); h.classList.add('split');
-  });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.4 });
-    heads.forEach(function (h) { io.observe(h); });
-  } else heads.forEach(function (h) { h.classList.add('in'); });
 })();
 
 // ---------- product UI motion: stat bumps, nav glide, read ticks, typed suggestions, sequenced automation flow ----------
@@ -382,103 +351,60 @@
   }
 })();
 
-// ---------- thin section lines that draw in as each section arrives ----------
-(function () {
-  var secs = document.querySelectorAll('section.sec:not(.ink)');
-  if (!secs.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var beams = [];
-  secs.forEach(function (s) { var b = document.createElement('div'); b.className = 'beam'; b.setAttribute('aria-hidden', 'true'); s.insertBefore(b, s.firstChild); beams.push(b); });
-  if (reduce || !('IntersectionObserver' in window)) { beams.forEach(function (b) { b.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -15% 0px' });
-  beams.forEach(function (b) { io.observe(b); });
-})();
-
-
-// ---------- 3D stage: the mascot and the product cards lean with the pointer ----------
-(function () {
-  var stage = document.querySelector('[data-stage]');
-  if (!stage) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (reduce || !fine) return;
-  var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-  var step = function () {
-    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-    stage.style.setProperty('--ry', cx.toFixed(2) + 'px'); stage.style.setProperty('--rx', cy.toFixed(2) + 'px');
-    stage.style.setProperty('--ay', (cx * 0.7).toFixed(2) + 'deg'); stage.style.setProperty('--ax', (-cy * 0.7).toFixed(2) + 'deg');
-    if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) raf = requestAnimationFrame(step); else raf = null;
-  };
-  var kick = function () { if (!raf) raf = requestAnimationFrame(step); };
-  window.addEventListener('pointermove', function (e) {
-    var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-    tx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 10; ty = ((e.clientY - (r.top + r.height / 2)) / r.height) * 10; kick();
-  }, { passive: true });
-  document.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
-})();
-
-
-// ---------- photo cards tilt a little toward the pointer ----------
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-  if (reduce || !fine) return;
-  document.querySelectorAll('.ind, .guide, .sys-item').forEach(function (c) {
-    c.classList.add('tilt3d');
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      c.style.setProperty('--ty', (x * 6).toFixed(2) + 'deg'); c.style.setProperty('--tx', (-y * 6).toFixed(2) + 'deg');
-    });
-    c.addEventListener('pointerleave', function () { c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); });
-  });
-})();
-
-
-// ---------- try it: the visitor sends a message, the Reply Agent types and answers ----------
+// ---------- hero chat: the visitor picks a customer message, the Reply Agent types and answers ----------
 (function () {
   var body = document.querySelector('[data-ph-body]'), qs = [].slice.call(document.querySelectorAll('.try-q'));
   if (!body || !qs.length) return;
-  var timer = document.querySelector('[data-ph-timer]'), clock = document.querySelector('[data-ph-clock]'), phone = document.querySelector('[data-phone]');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CHATS = [
-    { q: 'Are you open tonight? Table for 4 at 9?', a: ["Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?"], chip: 'Booking offered · lead saved', ms: 1200 },
-    { q: 'Do you have vegan options?', a: ['Yes! There are 8 vegan dishes on the menu, including the jackfruit tacos and oat-milk lattes.', 'Want me to send the full menu here?'], chip: 'Menu sent as PDF', ms: 900 },
-    { q: 'Birthday party for 20, any discount?', a: ['Happy early birthday! Groups of 15 or more get our party set menus.', "I've passed this to Rohan, our manager. He'll message you in a few minutes with options."], chip: 'Handed to a person · high-value lead', ms: 1400 },
-    { q: 'Kya aaj live music hai?', a: ['Haan! Aaj raat 8 baje se acoustic set hai.', 'Aapke liye table book kar doon?'], chip: 'Replied in Hinglish', ms: 1100 }
+    { q: 'Are you open tonight? Table for 4 at 9?', a: ["Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?"], chip: 'booking offered', ms: 1200 },
+    { q: 'Do you have vegan options?', a: ['Yes! There are 8 vegan dishes on the menu, including the jackfruit tacos and oat-milk lattes.', 'Want me to send the full menu here?'], chip: 'menu offered', ms: 900 },
+    { q: 'Birthday party for 20, any discount?', a: ['Happy early birthday! Groups of 15 or more get our party set menus.', "I've passed this to Rohan, our manager. He'll message you in a few minutes with options."], chip: 'handed to a person', ms: 1400 },
+    { q: 'Kya aaj live music hai?', a: ['Haan! Aaj raat 8 baje se acoustic set hai.', 'Aapke liye table book kar doon?'], chip: 'answered in Hinglish', ms: 1100 }
   ];
-  var timers = [], t0 = 42;
+  var timers = [], t0 = 42, finish = null;
   var stamp = function () { t0 += 1; var m = t0 % 60, h = 11 + Math.floor(t0 / 60); return (h > 12 ? h - 12 : h) + ':' + (m < 10 ? '0' : '') + m + ' pm'; };
   var el = function (cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; };
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
   var trim = function () { while (body.children.length > 9) body.removeChild(body.children[1]); };
-  var run = function (i) {
-    timers.forEach(clearTimeout); timers = [];
-    qs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    var c = CHATS[i], t = stamp();
-    if (clock) clock.textContent = t.replace(' pm', '');
-    body.appendChild(el('ph-msg in ph-new', esc(c.q) + '<small>' + t + '</small>')); trim();
-    if (timer) timer.textContent = 'Typing…';
-    if (reduce) {
-      c.a.forEach(function (line) { body.appendChild(el('ph-msg out', esc(line) + '<small>' + t + '</small>')); });
-      body.appendChild(el('ph-chip', esc(c.chip))); trim();
-      if (timer) timer.innerHTML = 'Example reply time: <b>' + (c.ms / 1000).toFixed(1) + ' s</b>'; return;
-    }
-    var typing = el('ph-typing', '<i></i><i></i><i></i>');
-    later(function () { body.appendChild(typing); trim(); }, 350);
-    var at = 350 + c.ms;
-    c.a.forEach(function (line, k) {
+  var line = function (text, t, fresh) { return el('ph-msg out' + (fresh ? ' ph-new' : ''), esc(text) + '<small>' + t + '</small>'); };
+  var chip = function (c, fresh) { return el('ph-chip' + (fresh ? ' ph-new' : ''), 'Replied in ' + (c.ms / 1000).toFixed(1) + ' s · ' + esc(c.chip)); };
+  // the agent types, then its lines arrive one by one, then the note; `finish` lands whatever is still on its way at once
+  var answer = function (c, t, wait) {
+    var typing = el('ph-typing', '<i></i><i></i><i></i>'), sent = 0, at = wait + 350 + c.ms;
+    finish = function () {
+      finish = null; timers.forEach(clearTimeout); timers = [];
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      c.a.slice(sent).forEach(function (text) { body.appendChild(line(text, t)); });
+      body.appendChild(chip(c)); trim();
+    };
+    later(function () { body.appendChild(typing); trim(); }, wait + 350);
+    c.a.forEach(function (text, k) {
       later(function () {
         if (typing.parentNode) typing.parentNode.removeChild(typing);
-        body.appendChild(el('ph-msg out ph-new', esc(line) + '<small>' + t + '</small>'));
-        if (k < c.a.length - 1) body.appendChild(typing);
+        body.appendChild(line(text, t, true)); sent = k + 1;
+        if (sent < c.a.length) body.appendChild(typing);
         trim();
-        if (k === 0 && timer) timer.innerHTML = 'Example reply time: <b>' + (c.ms / 1000).toFixed(1) + ' s</b>';
       }, at); at += 900;
     });
-    later(function () { body.appendChild(el('ph-chip ph-new', esc(c.chip))); trim(); }, at - 500);
+    later(function () { finish = null; body.appendChild(chip(c, true)); trim(); }, at - 500);
   };
-  qs.forEach(function (b, k) { b.addEventListener('click', function () { if (phone) phone.classList.add('flat'); run(k); }); });
+  var run = function (i) {
+    if (finish) finish();
+    body.setAttribute('aria-live', 'polite');   // answers the visitor asked for are announced; the one typed on arrival is not
+    qs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var c = CHATS[i], t = stamp();
+    body.appendChild(el('ph-msg in' + (reduce ? '' : ' ph-new'), esc(c.q) + '<small>' + t + '</small>')); trim();
+    if (reduce) { c.a.forEach(function (text) { body.appendChild(line(text, t)); }); body.appendChild(chip(c)); trim(); return; }
+    answer(c, t, 0);
+  };
+  qs.forEach(function (b, k) { b.addEventListener('click', function () { run(k); }); });
+  // on arrival the first answer is typed once, so the chat reads as live; with reduced motion it stays as written
+  if (!reduce) {
+    [].slice.call(body.querySelectorAll('.ph-msg.out, .ph-chip')).forEach(function (n) { body.removeChild(n); });
+    answer(CHATS[0], '11:42 pm', 500);
+  }
 })();
 
 // ---------- December 2026: reel sound, guide progress and contents, guide filter ----------
@@ -512,38 +438,10 @@
   });
 })();
 
-// ---------- v3: service cards stack, the equation adds up, the relay answers ----------
+// ---------- the relay answers ----------
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var seen = function (el, fn, th) {
-    if (!('IntersectionObserver' in window)) return fn();
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: th || 0.25 }); io.observe(el);
-  };
-
-  // services: each card dims and shrinks a little as the next one slides over it
-  var cards = $$('[data-sc]');
-  if (cards.length && !reduce) {
-    var tick = false;
-    var frame = function () {
-      tick = false;
-      if (window.innerWidth <= 820) { cards.forEach(function (c) { c.style.removeProperty('--p'); }); return; }
-      for (var i = 0; i < cards.length - 1; i++) {
-        var r = cards[i].getBoundingClientRect(), n = cards[i + 1].getBoundingClientRect();
-        var p = Math.min(1, Math.max(0, 1 - (n.top - r.top) / r.height));
-        cards[i].style.setProperty('--p', p.toFixed(3));
-      }
-    };
-    var go = function () { if (!tick) { tick = true; requestAnimationFrame(frame); } };
-    window.addEventListener('scroll', go, { passive: true }); window.addEventListener('resize', go); frame();
-  }
-
-  // the equation: terms arrive one by one, then the Nxtlvl line lands
-  var eq = document.querySelector('[data-eq]');
-  if (eq) {
-    $$('.term, .op', eq).forEach(function (el, i) { el.style.setProperty('--k', i); });
-    seen(eq, function () { eq.classList.add('go'); }, 0.3);
-  }
 
   // the relay: pick a channel (or let it cycle); the message travels to the agent, then the results tick in
   var box = document.querySelector('[data-relay]');
