@@ -1,0 +1,146 @@
+{
+ "dur": 41.3,
+ "card": 32.23,
+ "shots": [
+  {
+   "id": "s00",
+   "src": "32928952",
+   "t": 0.0,
+   "d": 1.73,
+   "what": "HOOK a batter settles into his stance in the nets"
+  },
+  {
+   "id": "s01",
+   "src": "33923676",
+   "t": 1.33,
+   "d": 1.2,
+   "what": "HOOK close-up: a batter's gloves on the handle, the bowler beyond"
+  },
+  {
+   "id": "s02",
+   "src": "32067873",
+   "t": 2.13,
+   "d": 1.26,
+   "what": "HOOK close-up: an athlete's eyes lift before the start (every other sport)"
+  },
+  {
+   "id": "s03",
+   "src": "32928952",
+   "t": 2.99,
+   "d": 2.3,
+   "what": "HOOK the batter plays his shot"
+  },
+  {
+   "id": "s04",
+   "src": "20784262",
+   "t": 4.89,
+   "d": 3.11,
+   "what": "HOOK wide: a cricket stadium from the air (Eden Gardens, Kolkata)"
+  },
+  {
+   "id": "s05",
+   "src": "37317945",
+   "t": 7.6,
+   "d": 1.42,
+   "what": "DEMANDS cricket: a bowler's delivery stride in the nets"
+  },
+  {
+   "id": "s06",
+   "src": "38997477",
+   "t": 8.62,
+   "d": 1.3,
+   "what": "DEMANDS cricket: a batter plays a drive"
+  },
+  {
+   "id": "s07",
+   "src": "32067871",
+   "t": 9.52,
+   "d": 1.78,
+   "what": "DEMANDS athletics: a sprinter in the set position"
+  },
+  {
+   "id": "s08",
+   "src": "18234770",
+   "t": 10.9,
+   "d": 1.66,
+   "what": "DEMANDS football: close control through the cones"
+  },
+  {
+   "id": "s09",
+   "src": "6084027",
+   "t": 12.16,
+   "d": 1.74,
+   "what": "DEMANDS football: a change of direction around the cones"
+  },
+  {
+   "id": "s10",
+   "src": "36754728",
+   "t": 13.5,
+   "d": 2.21,
+   "what": "DEMANDS cricket: a bowler runs in at the nets"
+  },
+  {
+   "id": "s11",
+   "src": "38997514",
+   "t": 15.31,
+   "d": 2.38,
+   "what": "APPROACH a coach observes the session"
+  },
+  {
+   "id": "s12",
+   "src": "38997513",
+   "t": 17.29,
+   "d": 1.74,
+   "what": "APPROACH a structured batting drill, a line of players"
+  },
+  {
+   "id": "s13",
+   "src": "9441630",
+   "t": 18.63,
+   "d": 1.92,
+   "what": "APPROACH a coach explains, crouched with the players"
+  },
+  {
+   "id": "s14",
+   "src": "6454295",
+   "t": 20.15,
+   "d": 1.74,
+   "what": "APPROACH one-to-one: a trainer works with an athlete"
+  },
+  {
+   "id": "s15",
+   "src": "37317949",
+   "t": 21.49,
+   "d": 2.24,
+   "what": "APPROACH a bowling drill, the coach watching"
+  },
+  {
+   "id": "s16",
+   "src": "38997508",
+   "t": 23.33,
+   "d": 3.38,
+   "what": "VISION one athlete runs in"
+  },
+  {
+   "id": "s17",
+   "src": "38997509",
+   "t": 26.31,
+   "d": 2.18,
+   "what": "VISION a whole group in the same drill"
+  },
+  {
+   "id": "s18",
+   "src": "6078635",
+   "t": 28.09,
+   "d": 2.5,
+   "what": "VISION a team huddle around the coach"
+  },
+  {
+   "id": "s19",
+   "src": "38997506",
+   "t": 30.19,
+   "d": 2.84,
+   "what": "VISION the whole squad on the field"
+  }
+ ]
+}

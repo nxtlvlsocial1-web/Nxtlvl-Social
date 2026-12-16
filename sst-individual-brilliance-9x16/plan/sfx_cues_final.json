@@ -1,0 +1,92 @@
+[
+{
+"t": 1.29,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 2.09,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 2.95,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 4.84,
+"kind": "scan_tick",
+"file": "scan_tick_scan.wav"
+},
+{
+"t": 4.85,
+"kind": "swish",
+"file": "swish_whoosh_a.wav"
+},
+{
+"t": 7.49,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 7.68,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 8.7,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 9.6,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 10.98,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 12.24,
+"kind": "click",
+"file": "click_click.wav"
+},
+{
+"t": 15.2,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 23.22,
+"kind": "whoosh",
+"file": "whoosh_whoosh_a.wav"
+},
+{
+"t": 26.31,
+"kind": "shimmer_soft",
+"file": "shimmer_soft_shimmer.wav"
+},
+{
+"t": 28.36,
+"kind": "bass",
+"file": "bass_bass.wav"
+},
+{
+"t": 31.23,
+"kind": "riser_low",
+"file": "riser_low_riser.wav"
+},
+{
+"t": 32.53,
+"kind": "impact_soft",
+"file": "impact_soft_impact.wav"
+},
+{
+"t": 38.65,
+"kind": "pop",
+"file": "pop_pop.wav"
+}
+]

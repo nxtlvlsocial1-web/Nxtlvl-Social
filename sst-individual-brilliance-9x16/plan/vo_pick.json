@@ -1,0 +1,165 @@
+{
+ "duration": 38.92,
+ "takes": [
+  {
+   "line": "b1",
+   "take": 0,
+   "heard": "A sport like cricket and every other sport deserves access to this level of detail and cutting -edge systems.",
+   "errors": 0,
+   "pitch_spread_hz": 63,
+   "dynamics": 0.613
+  },
+  {
+   "line": "b1",
+   "take": 1,
+   "heard": "A sport like cricket and every other sport deserves access to this level of detail and cutting -edge systems.",
+   "errors": 0,
+   "pitch_spread_hz": 68,
+   "dynamics": 0.612
+  },
+  {
+   "line": "b1",
+   "take": 2,
+   "heard": "A sport like cricket and every other sport deserves access to this level of detail and cutting -edge systems.",
+   "errors": 0,
+   "pitch_spread_hz": 54,
+   "dynamics": 0.628
+  },
+  {
+   "line": "b1",
+   "take": 3,
+   "heard": "A sport like cricket and every other sport deserves access to this level of detail and cutting -edge systems.",
+   "errors": 0,
+   "pitch_spread_hz": 55,
+   "dynamics": 0.577
+  },
+  {
+   "line": "b2",
+   "take": 0,
+   "heard": "Because every sport has its own demands. Understanding those sporting requirements is where the process begins.",
+   "errors": 0,
+   "pitch_spread_hz": 76,
+   "dynamics": 0.55
+  },
+  {
+   "line": "b2",
+   "take": 1,
+   "heard": "because every sport has its own demands. Understanding those sporting requirements is where the process begins.",
+   "errors": 0,
+   "pitch_spread_hz": 61,
+   "dynamics": 0.571
+  },
+  {
+   "line": "b2",
+   "take": 2,
+   "heard": "Because every sport has its own demands. Understanding those sporting requirements is where the process begins.",
+   "errors": 0,
+   "pitch_spread_hz": 71,
+   "dynamics": 0.555
+  },
+  {
+   "line": "b2",
+   "take": 3,
+   "heard": "Because every sport has its own demands understanding those sporting requirements is where the process begins",
+   "errors": 0,
+   "pitch_spread_hz": 53,
+   "dynamics": 0.554
+  },
+  {
+   "line": "b3",
+   "take": 0,
+   "heard": "With those requirements in mind, a structured system can help bring greater understanding to the individual athlete and the needs of the game.",
+   "errors": 0,
+   "pitch_spread_hz": 86,
+   "dynamics": 0.533
+  },
+  {
+   "line": "b3",
+   "take": 1,
+   "heard": "With those requirements in mind, a structured system can help bring greater understanding to the individual athlete and the needs of the game.",
+   "errors": 0,
+   "pitch_spread_hz": 74,
+   "dynamics": 0.529
+  },
+  {
+   "line": "b3",
+   "take": 2,
+   "heard": "With those requirements in mind, a structured system can help bring greater understanding to the individual athlete and the needs of the game.",
+   "errors": 0,
+   "pitch_spread_hz": 69,
+   "dynamics": 0.528
+  },
+  {
+   "line": "b3",
+   "take": 3,
+   "heard": "With those requirements in mind, a structured system can help bring greater understanding to the individual athlete and the needs of the game.",
+   "errors": 0,
+   "pitch_spread_hz": 96,
+   "dynamics": 0.526
+  },
+  {
+   "line": "b4",
+   "take": 0,
+   "heard": "The vision is to take individual brilliance beyond the individual and create benefits that can contribute to the wider sporting system.",
+   "errors": 0,
+   "pitch_spread_hz": 85,
+   "dynamics": 0.571
+  },
+  {
+   "line": "b4",
+   "take": 1,
+   "heard": "The vision is to take individual brilliance beyond the individual and create benefits that can contribute to the wider sporting system.",
+   "errors": 0,
+   "pitch_spread_hz": 66,
+   "dynamics": 0.6
+  },
+  {
+   "line": "b4",
+   "take": 2,
+   "heard": "The vision is to take individual brilliance beyond the individual and create benefits that can contribute to the wider sporting system.",
+   "errors": 0,
+   "pitch_spread_hz": 83,
+   "dynamics": 0.6
+  },
+  {
+   "line": "b4",
+   "take": 3,
+   "heard": "The vision is to take individual brilliance beyond the individual and create benefits that can contribute to the wider sporting system.",
+   "errors": 0,
+   "pitch_spread_hz": 65,
+   "dynamics": 0.582
+  },
+  {
+   "line": "b5",
+   "take": 0,
+   "heard": "Sport science technology. Understanding sport. Building a more informed approach to performance.",
+   "errors": 1,
+   "pitch_spread_hz": 83,
+   "dynamics": 0.534
+  },
+  {
+   "line": "b5",
+   "take": 1,
+   "heard": "Sport science technology, understanding sport, building a more informed approach to performance.",
+   "errors": 1,
+   "pitch_spread_hz": 76,
+   "dynamics": 0.572
+  },
+  {
+   "line": "b5",
+   "take": 2,
+   "heard": "Sports science technology understanding sport building a more informed approach to performance",
+   "errors": 0,
+   "pitch_spread_hz": 63,
+   "dynamics": 0.519
+  },
+  {
+   "line": "b5",
+   "take": 3,
+   "heard": "Sport science technology. Understanding sport. Building a more informed approach to performance.",
+   "errors": 1,
+   "pitch_spread_hz": 66,
+   "dynamics": 0.544
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+assets/audio/
+assets/sfx/
+assets/video/
+renders/
+cache/
+sfx/
+footage/pexels/
+.hyperframes/
+footage/pexels2/*.mp4

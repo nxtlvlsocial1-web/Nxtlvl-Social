@@ -1,0 +1,47 @@
+[
+ {
+  "id": "b1",
+  "beat": "HOOK (calm, assured)",
+  "at": null,
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "A sport like cricket, and every other sport, deserves access to this level of detail and cutting-edge systems.",
+  "say": "A sport like cricket... and every other sport... deserves access to this level of detail, and cutting-edge systems."
+ },
+ {
+  "id": "b2",
+  "beat": "UNDERSTAND THE SPORT (measured, stress 'every sport has its own demands')",
+  "at": null,
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Because every sport has its own demands. Understanding those sporting requirements is where the process begins.",
+  "say": "Because every sport... has its own demands. Understanding those sporting requirements, is where the process begins."
+ },
+ {
+  "id": "b3",
+  "beat": "SST APPROACH (steady, informed)",
+  "at": null,
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "With those requirements in mind, a structured system can help bring greater understanding to the individual athlete and the needs of the game.",
+  "say": "With those requirements in mind, a structured system can help bring greater understanding... to the individual athlete, and the needs of the game."
+ },
+ {
+  "id": "b4",
+  "beat": "BIGGER VISION (lift, stress 'individual brilliance' and 'wider sporting system')",
+  "at": null,
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "The vision is to take individual brilliance beyond the individual, and create benefits that can contribute to the wider sporting system.",
+  "say": "The vision... is to take individual brilliance beyond the individual, and create benefits that can contribute to the wider sporting system."
+ },
+ {
+  "id": "b5",
+  "beat": "BRAND CLOSE (confident, slower)",
+  "at": null,
+  "ex": 0.5,
+  "cfg": 0.45,
+  "text": "Sports Science Technology. Understanding sport. Building a more informed approach to performance.",
+  "say": "Sports Science Technology. Understanding sport. Building a more informed approach to performance."
+ }
+]
