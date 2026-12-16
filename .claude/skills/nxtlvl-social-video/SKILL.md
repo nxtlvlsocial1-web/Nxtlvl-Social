@@ -53,6 +53,14 @@ Build the **master** at the first row the request needs, then make the other for
   § 4 for how to lay this out on the timeline.
 - **One message per video.** End on a clear CTA card (follow, link in bio, shop now) held ≥ 1.5 s.
 - **Loopable** when it's a Reel/TikTok under 15 s: the last frame should cut cleanly back to the first.
+- **Script arc: the story loop** (owner, Dec 16, 2026; from a reference reel by @many.talks.biz). Build every
+  voiceover script from four beats, and run more than one loop when the reel is long enough:
+  1. **Stakes**: a character the viewer roots for (usually the viewer), something at risk, and urgency.
+  2. **Big question**: give just enough context that a question pops into the viewer's head.
+  3. **Head fake**: lead them to expect A, then snap to B. This is the beat that hooks them.
+  4. **Re-hook**: the moment one loop closes, open the next one. Don't let the story rest until the CTA.
+  The visuals follow the same beats: something at risk on screen in frame one, the question shown as an open
+  element (a blurred line, a locked card), a visible snap on the head fake, and a new open element on each re-hook.
 - Music: only licensed or generated tracks (`/media-use`). Never pull audio from a random URL.
 
 ## 4. Brand kits

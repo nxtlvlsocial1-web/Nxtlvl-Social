@@ -1,16 +1,21 @@
 Creator Reset Day 3 - Your whole January plan in one prompt (keyword PLAN)
-Voice: ElevenLabs, Eryn. Target length about 22 s (about 50 words).
+Voice: ElevenLabs, Eryn. Version B (Creedom), chosen by the owner. About 24 s (about 60 words).
+Arc: the story loop (stakes, big question, head fake, re-hook); see nxtlvl-social-video section 3.
+Lines that describe Creedom wait for the owner's screen recording of Creedom answering the prompt.
 
-VERSION A - the brief's script, lightly tightened (works in any AI chat)
-[confident] Skip the resolutions. Write thirty-one days of reels... with one prompt.
-[curious] And the last line is the secret.
-[clear] Give it your niche. Your three best reels. Ask for thirty-one hooks... and mark which ones can become a series.
-[serious] Then the last line: "Rewrite every hook so it works with the sound off."
-[warm] Comment PLAN and I'll send you the full prompt.
+[confident] Skip the resolutions. January starts next week... and you don't have one reel planned.
+[clear] One prompt fixes that. Paste it into Creedom... Cree reads your page, and plans thirty-one days of reels.
+[curious] But the plan isn't the secret. The last line is.
+[teasing] And no... it's not "make it go viral."
+[serious] It's: "Rewrite every hook so it works with the sound off."
+[warm] Comment PLAN and I'll send you the whole prompt.
 
-VERSION B - Creedom version (needs a screen recording of Creedom answering this prompt before we claim it)
-[confident] Skip the resolutions. Plan thirty-one days of reels... with one prompt.
-[clear] Paste it into Creedom. Cree reads your page first... so every idea fits your account.
-[clear] Thirty-one hooks. The ones that can become a series, marked.
-[curious] And the last line is the secret: "Rewrite every hook so it works with the sound off."
-[warm] Comment PLAN and I'll send you the prompt.
+Beat map
+- Stakes: "January starts next week... and you don't have one reel planned." (the viewer, an empty month, a deadline)
+- Loop 1 closes: "One prompt fixes that." Creedom writes the 31 days.
+- Re-hook and big question: "But the plan isn't the secret. The last line is." (what is the last line?)
+- Head fake: "it's not 'make it go viral'" (they expect a growth trick)
+- Snap: "Rewrite every hook so it works with the sound off."
+- CTA: Comment PLAN.
+
+Earlier drafts (Dec 16): Version A (any AI chat) and the first Version B, before the story loop.
