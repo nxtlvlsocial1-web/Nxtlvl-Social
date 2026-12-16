@@ -1,4 +1,4 @@
-// Cover base: the reel's own frame (resolution cards, glass layers) with the headline, tag and story bars hidden, at 2x for a sharp cover.
+// Cover base: the reel's own frame with titles, captions and the timeline hidden, at 2x for a sharp cover.
 //   node build/cover_base.cjs http://127.0.0.1:8784/index.html renders/cover_base.png 0.6   (serve this folder first)
 const { chromium } = require("playwright");
 (async () => {
@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 2 });
   await p.goto(url, { waitUntil: "load" });
   await p.waitForFunction(() => window.__render3d, null, { timeout: 60000 });
-  await p.addStyleTag({ content: ".hl, #tag, #prog { visibility: hidden !important; }" });
+  await p.addStyleTag({ content: ".ttl, .cap, #tlb { visibility: hidden !important; }" });
   await p.evaluate(t => { window.__timelines.main.seek(t, false); window.__render3d(t); }, Number(t));
   await p.waitForTimeout(200);
   await p.screenshot({ path: out });

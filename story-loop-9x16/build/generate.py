@@ -199,7 +199,7 @@ T_E = W("comment") - 0.12                # CTA
 T_PL = W("plus") - 0.1                   # "plus the Creedom prompt" (title)
 T_APP = W("creedom") - 0.35              # the Creedom card replaces the comment + keys
 CUTS = (T_B, T_C, T_D, T_S1, ST[1], T_S2, ST[2], T_S3, ST[3], T_E, W("creedom") - 0.35)
-assert abs(T_KN - 10.10) < 0.2 and abs(T_S2 - 19.36) < 0.2 and abs(T_S3 - 24.68) < 0.2, (T_KN, T_S2, T_S3)
+assert 9.5 < T_KN < 10.6 and 18.8 < T_S2 < 19.6 and 24.2 < T_S3 < 25.0, (T_KN, T_S2, T_S3)
 
 # ================================================================== titles (top band, y 300-560)
 def fit(text, mx, width=840):
@@ -434,8 +434,8 @@ for k in range(4):
 for k in range(4):
     sfx("swish", ST[k] + 0.05, -10)
     sfx("pop", ST[k] + 0.55, -6)
-sfx("lock", W("4") - 0.05, -2)
-sfx("buzz", W("4"), -12)
+sfx("lock", W("four") - 0.05, -2)
+sfx("buzz", W("four"), -12)
 sfx("riser", W("keeps") - 1.5, -10)
 for k in range(3):
     sfx("whoosh_tech", W("keeps") + 0.32 * k - 0.4, -14)
@@ -545,10 +545,10 @@ hide("#ph0", t_lp)
 pop("#snd", WE("loop", 1) + 0.05, 0.3, 0.4, "notif", -8)
 for k in range(4):
     pop(f"#cp{k}", W("send") + 0.1 * k, 0.3, 0.3, "pop", -8)
-cls("#cp3", "chp ok", W("four") + 0.1)
-punch("#cp3", W("four") + 0.1, 1.25)
-sparkle(W("four") + 0.15, 816, 1010, 8, 150)
-sfx("shimmer", W("four") - 0.5, -10)
+cls("#cp3", "chp ok", W("four", 1) + 0.1)
+punch("#cp3", W("four", 1) + 0.1, 1.25)
+sparkle(W("four", 1) + 0.15, 816, 1010, 8, 150)
+sfx("shimmer", W("four", 1) - 0.5, -10)
 
 CQ = "What if your next seven days decide whether your Instagram finally grows?"
 e2 = ('<div id="app"><div class="ahd"><img src="assets/img/creedom_logo.png" class="alg"><span class="acc"><i></i>creators.100x</span></div>'
@@ -557,10 +557,10 @@ e2 = ('<div id="app"><div class="ahd"><img src="assets/img/creedom_logo.png" cla
       '<div class="crow" id="crw"><img src="assets/img/cree_stand.png"><span>CREE &middot; ON IT</span></div>'
       '<div class="rep" id="rep"><h4>The Three Instagram Growth Tips That Fail</h4><small>32-36 seconds</small>'
       '<b>HOOK (0-3s)</b><p id="rq">' + typer("rq", CQ, W("prompt") + 0.2, W("script") + 0.1, gain=-18) + '</p></div></div>'
-      '<svg class="glp" id="inf" viewBox="0 0 400 200" style="left:130px;top:1140px;width:380px;height:150px">'
+      '<svg class="glp" id="inf" viewBox="0 0 400 200" style="left:200px;top:1128px;width:280px;height:110px;z-index:6">'
       + path("infp", "M200 100 C 160 40, 60 30, 60 100 S 160 160, 200 100 S 240 40, 340 100 S 240 160, 200 100", "url(#ig)", 14)
       + f'<defs><linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="{HOT}"/><stop offset=".5" stop-color="{MID}"/><stop offset="1" stop-color="{CORAL}"/></linearGradient></defs></svg>'
-      + cree("crE", "wave", 700, 1080, 240, op=0))
+      + cree("crE", "wave", 830, 1050, 180, op=0))
 scene("sE2", e2, T_APP, DUR + 1)
 glass_in("#app", T_APP + 0.02, 0.5, -50, -280, 140)
 sfx("notif", W("creedom") - 0.1, -6)
@@ -611,7 +611,7 @@ svg {{ position: absolute; overflow: visible; }}
 .neo.dim {{ border-color: rgba(255,255,255,.28); box-shadow: none; opacity: .55; }}
 .g {{ background: {GRAD}; -webkit-background-clip: text; background-clip: text; color: transparent; }}
 /* titles */
-.ttl {{ position: absolute; left: 100px; right: 100px; top: 300px; text-align: center; z-index: 20; }}
+.ttl {{ position: absolute; left: 100px; right: 100px; top: 336px; text-align: center; z-index: 20; }}
 .tsm {{ font: 700 46px Poppins; letter-spacing: 10px; margin-bottom: 4px; }}
 .tsm span {{ display: inline-block; background: {GRAD}; -webkit-background-clip: text; background-clip: text; color: transparent; }}
 .tbg {{ font-weight: 700; line-height: 1.04; letter-spacing: -1px; text-shadow: 0 0 26px rgba(255,255,255,.35); white-space: nowrap; }}
@@ -619,6 +619,7 @@ svg {{ position: absolute; overflow: visible; }}
 .tbg span.g {{ text-shadow: none; filter: drop-shadow(0 0 16px rgba(245,75,168,.6)); }}
 /* captions */
 .cap {{ position: absolute; left: 60px; right: 60px; top: 1286px; display: flex; justify-content: center; gap: 0; opacity: 0; z-index: 21; }}
+.cap {{ top: 1236px; }}
 .w {{ font: 600 50px Poppins; padding: 2px 8px 0; margin: 0 -2px; border-radius: 12px; color: rgba(255,255,255,.4); }}
 .w.on {{ background: #fff; color: #050406; box-shadow: 0 0 22px rgba(255,255,255,.6); }}
 .w.on.pk {{ background: {GRAD}; color: #fff; box-shadow: 0 0 24px rgba(245,75,168,.75); }}
@@ -641,7 +642,7 @@ svg {{ position: absolute; overflow: visible; }}
 .pbar {{ position: absolute; left: 26px; right: 26px; top: 214px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.25); display: block; }}
 #pfill {{ position: absolute; inset: 0; background: {GRAD}; border-radius: 3px; display: block; transform-origin: 0 50%; }}
 /* B */
-#pap {{ left: 190px; top: 600px; width: 600px; height: 660px; border-radius: 22px; background: #F4F2EE; color: #121212; z-index: 3;
+#pap {{ left: 190px; top: 600px; width: 600px; height: 630px; border-radius: 22px; background: #F4F2EE; color: #121212; z-index: 3;
   box-shadow: 0 0 30px rgba(255,255,255,.35), 0 0 90px rgba(255,255,255,.12); }}
 #pap > * {{ position: absolute; }}
 .pmh {{ left: 44px; right: 44px; top: 34px; display: flex; justify-content: space-between; align-items: baseline; }}
@@ -651,10 +652,10 @@ svg {{ position: absolute; overflow: visible; }}
 .ptl {{ left: 44px; right: 44px; top: 122px; font: 600 31px/1.32 Poppins; }}
 .pau {{ left: 44px; top: 300px; font: 400 24px Poppins; color: #666; }}
 .ax {{ font: 600 20px Poppins; fill: #555; }}
-#chw {{ left: 44px; top: 350px; width: 470px; height: 250px; }}
+#chw {{ left: 44px; top: 336px; width: 470px; height: 250px; }}
 .bar {{ position: absolute; width: 48px; border-radius: 6px; display: block; transform-origin: 50% 100%; }}
-.pxl {{ left: 0; right: 0; top: 606px; text-align: center; font: 400 21px Poppins; color: #666; }}
-#pk50 {{ left: 228px; top: 316px; width: 120px; height: 52px; border-radius: 26px; background: {GRAD}; display: block; opacity: 0; text-align: center;
+.pxl {{ left: 0; right: 0; top: 590px; text-align: center; font: 400 21px Poppins; color: #666; }}
+#pk50 {{ left: 228px; top: 302px; width: 120px; height: 52px; border-radius: 26px; background: {GRAD}; display: block; opacity: 0; text-align: center;
   box-shadow: 0 6px 20px rgba(245,75,168,.45); }}
 #pk50 b {{ font: 700 26px/52px Poppins; color: #fff; }}
 #gg {{ position: absolute; left: 720px; top: 980px; width: 240px; height: 190px; z-index: 8; opacity: 0; }}
@@ -685,11 +686,11 @@ svg {{ position: absolute; overflow: visible; }}
 .row b {{ display: block; font: 700 50px/1.12 Poppins; white-space: nowrap; }}
 .row b + b {{ font-weight: 600; font-size: 42px; color: #FF8AD0; }}
 /* step 2 */
-#scr {{ left: 140px; top: 900px; width: 800px; height: 360px; padding: 26px 40px; }}
+#scr {{ left: 140px; top: 885px; width: 800px; height: 335px; padding: 26px 40px; }}
 #scr small, #ans small {{ display: block; font: 700 22px Poppins; letter-spacing: 6px; color: rgba(255,255,255,.6); }}
 #qt {{ margin-top: 8px; font: 600 38px/1.36 Poppins; }}
 .ch {{ display: none; }}
-#ans {{ position: absolute; left: 40px; right: 40px; top: 254px; opacity: 0; }}
+#ans {{ position: absolute; left: 40px; right: 40px; top: 236px; opacity: 0; }}
 #blr {{ position: absolute; left: 150px; top: -6px; width: 440px; height: 36px; border-radius: 18px; display: block; filter: blur(7px);
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.8) 0 60px, rgba(255,255,255,.2) 60px 80px); }}
 #alk {{ left: 640px; top: -26px; width: 56px; height: 68px; opacity: 0; filter: drop-shadow(0 0 10px rgba(245,75,168,.9)); }}
@@ -720,7 +721,7 @@ svg {{ position: absolute; overflow: visible; }}
 .chp b {{ font: 700 64px/112px Poppins; }}
 #cp0 {{ left: 0; }} #cp1 {{ left: 200px; }} #cp2 {{ left: 400px; }} #cp3 {{ left: 600px; }}
 .chp.ok {{ background: {GRAD}; border-color: #FF8AD0; box-shadow: 0 0 26px rgba(245,75,168,.9); }}
-#app {{ left: 150px; top: 590px; width: 780px; height: 575px; border-radius: 40px; background: #F6F6F4; color: #0B0B0B; z-index: 4;
+#app {{ left: 150px; top: 590px; width: 780px; height: 590px; border-radius: 40px; background: #F6F6F4; color: #0B0B0B; z-index: 4;
   box-shadow: 0 0 34px rgba(255,255,255,.3), 0 0 110px rgba(245,75,168,.25); overflow: hidden; }}
 #app > * {{ position: absolute; }}
 .ahd {{ left: 32px; right: 32px; top: 26px; height: 60px; display: flex; justify-content: space-between; align-items: center; }}
@@ -734,6 +735,7 @@ svg {{ position: absolute; overflow: visible; }}
 .crow img {{ width: 44px; height: 44px; border-radius: 50%; background: #FDE6F1; object-fit: cover; object-position: 50% 25%; }}
 .crow span {{ font: 600 20px Poppins; letter-spacing: 4px; color: #8a8a83; }}
 .rep {{ left: 34px; right: 34px; top: 356px; opacity: 0; }}
+.rep p {{ margin-right: 120px; }}
 .rep h4 {{ font: 700 28px/1.25 Poppins; white-space: nowrap; }}
 .rep small {{ display: block; font: 400 21px Poppins; color: #8a8a83; margin: 2px 0 10px; }}
 .rep b {{ display: block; font: 700 21px Poppins; letter-spacing: 1px; }}
@@ -744,7 +746,7 @@ svg {{ position: absolute; overflow: visible; }}
 GLOWS = '<div id="glowall"></div>'          # owner, Dec 16: one flat black, no floor band or tinted glows
 
 T3 = {"DUR": DUR, "T_B": T_B, "T_D": T_D, "ST": ST, "T_S1": T_S1, "T_S2": T_S2, "T_S3": T_S3, "T_E": T_E, "T_PL": T_APP,
-      "imp": W("impossible"), "skip": W("skip"), "keeps": W("keeps"), "end": WE("end"), "four": W("4"),
+      "imp": W("impossible"), "skip": W("skip"), "keeps": W("keeps"), "end": WE("end"), "four": W("four"),
       "q": W("question"), "hold": W("hold"), "lp": t_lp}
 T3 = {k: ([round(x, 3) for x in v] if isinstance(v, list) else round(v, 3)) for k, v in T3.items()}
 GLYPHS = (P / "plan/glyphs.json").read_text()

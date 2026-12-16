@@ -33,9 +33,9 @@ Storytelling for reels, how to hook viewers, reel retention, reel script structu
 
   Script: [paste your script]
 
-## Voiceover (Eryn, Dec 16, used as recorded, 37.4 s)
+## Voiceover (Eryn, Dec 16, second take, no whisper, used as recorded, 37.1 s)
 
-Here's how to write reels that feel impossible to skip. A study in Science found dopamine neurons fire hardest when the outcome is uncertain. Not the reward. The not knowing. Here's the loop. Step one, stakes. Someone to root for, something to lose, a clock ticking. Step two, the big question. Open it in your first line and hold the answer. Step three, the head fake. Let them guess where it's going, then snap the other way. Step four is the one that keeps them to the end. Comment LOOP and I'll send all four, plus the Creedom prompt that rewrites your script into a loop.
+Here's how to write reels that feel impossible to skip. A study in Science found dopamine neurons fire hardest when the outcome is uncertain. Not the reward, the not knowing. Here's the loop. Step one, stakes. Someone to root for, something to lose, a clock ticking. Step two, the big question. Open it in your first line and hold the answer. Step three, the head fake. Let them guess where it's going, then snap the other way. Step four is the one that keeps them to the end. Comment LOOP and I'll send all four, plus the Creedom prompt that rewrites your script into a loop.
 
 ## Fact check
 
