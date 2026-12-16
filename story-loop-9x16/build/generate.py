@@ -624,8 +624,8 @@ svg {{ position: absolute; overflow: visible; }}
 .tbg span {{ display: inline-block; }}
 .tbg span.g {{ text-shadow: none; filter: drop-shadow(0 0 16px rgba(245,75,168,.6)); }}
 /* captions */
-.cap {{ position: absolute; left: 60px; right: 60px; top: 1286px; display: flex; justify-content: center; gap: 8px; opacity: 0; z-index: 21; }}
-.w {{ font: 600 50px Poppins; padding: 2px 16px 0; border-radius: 14px; color: rgba(255,255,255,.4); }}
+.cap {{ position: absolute; left: 60px; right: 60px; top: 1286px; display: flex; justify-content: center; gap: 0; opacity: 0; z-index: 21; }}
+.w {{ font: 600 50px Poppins; padding: 2px 9px 0; border-radius: 12px; color: rgba(255,255,255,.4); }}
 .w.on {{ background: #fff; color: #050406; box-shadow: 0 0 22px rgba(255,255,255,.6); }}
 .w.on.pk {{ background: {GRAD}; color: #fff; box-shadow: 0 0 24px rgba(245,75,168,.75); }}
 .w.past {{ color: #fff; }}
