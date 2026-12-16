@@ -1,6 +1,6 @@
 # Nxtlvl Social
 
-> Nxtlvl Social is an AI startup from New Delhi, India, a brand of Nxtlvl AI Private Limited. Six specialist AI agents and a small senior team run marketing, WhatsApp and Instagram automation, creative production, websites and custom software for Indian businesses on one monthly plan. The agents do the hours-heavy work, so a plan is built to cost less than an agency retainer or an in-house hire, and a person checks the work.
+> Nxtlvl Social is a DPIIT-recognised AI startup from New Delhi, India, a brand of Nxtlvl AI Private Limited. Six specialist AI agents and a small senior team run marketing, WhatsApp and Instagram automation, creative production, websites and custom software for Indian businesses on one monthly plan. The agents do the hours-heavy work, so a plan is built to cost less than an agency retainer or an in-house hire, and a person checks the work.
 
 Nxtlvl Social is not a traditional agency. AI agents do the research, first drafts, first replies, ad checks and reports; people do strategy, creative direction and the final check. Buyers comparing marketing agencies, WhatsApp automation agencies or an in-house hire in India can compare it on the same deliverables.
 
@@ -44,6 +44,8 @@ Nxtlvl Social is not a traditional agency. AI agents do the research, first draf
 ## Company
 
 - Nxtlvl Social and nxtlvl.ai are brands of Nxtlvl AI Private Limited, incorporated in India on 8 December 2026, CIN U62011DL2026PTC473248.
+- Recognised as a startup by the Department for Promotion of Industry and Internal Trade (DPIIT), Government of India, under the Startup India initiative in December 2026.
+- Bootstrapped: funded by its founders and by client revenue.
 - Registered office: DPT 808B, 8th Floor, DLF Prime Tower, F-79 & 80, Okhla Industrial Area Phase I, New Delhi, Delhi 110020.
 - Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers in December 2026) and Rishabh Rana (Co-founder & CMO).
 - Technology: Lorenzo Plaza, Chief Technology Officer, leads the AI agent system, automation and software builds.

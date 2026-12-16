@@ -51,6 +51,12 @@ C:
 AI startup. Six AI agents and a small senior team run marketing, WhatsApp automation, creative, websites and software.
 ```
 
+D, after the DPIIT recognition (December 2026):
+
+```
+DPIIT-recognised AI startup, New Delhi. Six AI agents and a senior team run marketing, WhatsApp replies and content.
+```
+
 ### About (LinkedIn allows 2,000 characters)
 
 ```
@@ -233,6 +239,26 @@ Three of us run it:
 Next we are building the Nxtlvl growth platform: one workspace for trends, scripts, reels, scheduling and DM automation. It is in development.
 
 If you run a clinic, a real estate firm, a restaurant or a coaching institute in Delhi NCR and want to see how this would work for you, book a free 20-minute call: https://nxtlvlsocial.ai/contact
+```
+
+### Post 1B: the DPIIT recognition (post once the certificate is downloaded)
+
+Goes on Shubhjeet's profile and is reposted by the page. Attach a photo of the team or a plain brand graphic. Do not use the
+Startup India logo: it needs permission. Post the certificate only with its number and QR code covered.
+
+```
+Nxtlvl AI Private Limited is now recognised as a startup by DPIIT, Government of India, under Startup India.
+
+We applied as what we are: an AI software company. Six specialist AI agents work from one brand brief to do the content, video, customer replies, ads, search and reporting that small businesses usually buy from five different vendors. A person checks the work before it goes out.
+
+Because the agents carry the volume, cost does not rise with headcount. That is why a business gets better output for a lower cost.
+
+What comes next:
+1. The Nxtlvl growth platform, launched as a self-serve AI tool: trends, account audit, scripts in English and Hinglish, reels, scheduling and reply automation in one workspace.
+2. A connection through MCP, so a business can run it from the AI assistant it already uses.
+3. India first, then businesses abroad.
+
+We are bootstrapped and building. If you run an incubator, invest in early-stage AI companies, or want early access to the platform, write to connect@nxtlvlsocial.ai.
 ```
 
 ### Post 2: WhatsApp rates

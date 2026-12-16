@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..', 'website'))
 SITE = 'https://nxtlvlsocial.ai'
 EMAIL = 'connect@nxtlvlsocial.ai'
-UPDATED = '2026-12-15'   # date of the last sitewide change: versions site.css and site.js, WebPage dateModified and the sitemap (guides and industry pages carry their own dates)
+UPDATED = '2026-12-16'   # date of the last sitewide change: versions site.css and site.js, WebPage dateModified and the sitemap (guides and industry pages carry their own dates)
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 def nice_date(iso):
     """'2026-12-15' -> '15 December 2026'."""
@@ -23,7 +23,7 @@ def nice_date(iso):
     return f'{int(d)} {MONTHS[int(m) - 1]} {y}'
 LASTMOD = {}   # path -> ISO date, filled by page() and read by the sitemap
 # The one sentence that says what Nxtlvl Social is. Used in the schema, llms.txt, the About page and the home FAQ, so every source agrees.
-ENTITY = ('Nxtlvl Social is an AI startup from New Delhi, India, a brand of Nxtlvl AI Private Limited. Six specialist AI agents and a small senior team run marketing, '
+ENTITY = ('Nxtlvl Social is a DPIIT-recognised AI startup from New Delhi, India, a brand of Nxtlvl AI Private Limited. Six specialist AI agents and a small senior team run marketing, '
           'WhatsApp and Instagram automation, creative production, websites and custom software for Indian businesses on one monthly plan. The agents do the hours-heavy work, '
           'so a plan is built to cost less than an agency retainer or an in-house hire, and a person checks the work.')
 NCR = ['New Delhi', 'Gurugram', 'Noida', 'Ghaziabad', 'Faridabad']
@@ -37,7 +37,11 @@ COMPANY = {
     'street': 'DPT 808B, 8th Floor, DLF Prime Tower, F-79 & 80, Okhla Industrial Area Phase I',
     'locality': 'New Delhi', 'region': 'Delhi', 'postcode': '110020',
     'phone': '',
+    'dpiit': 'December 2026',   # recognised as a startup by DPIIT (Startup India); month of recognition
+    'dpiit_no': '',             # recognition number, exactly as printed on the certificate; shown once filled in
 }
+DPIIT = 'Recognised as a startup by DPIIT, Government of India' + (f" ({COMPANY['dpiit_no']})" if COMPANY['dpiit_no'] else '')
+DPIIT_FULL = ('the Department for Promotion of Industry and Internal Trade (DPIIT), Government of India, under the Startup India initiative')
 COMPANY['address'] = f"{COMPANY['street']}, {COMPANY['locality']}, {COMPANY['region']} {COMPANY['postcode']}"
 MAPS = 'https://www.google.com/maps/search/?api=1&query=' + __import__('urllib.parse').parse.quote('DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020')
 FOUNDERS = [('Shubhjeet Singh', 'Founder & CEO', 'Founder and Chief Executive Officer'), ('Rishabh Rana', 'Co-founder & CMO', 'Co-founder and Chief Marketing Officer')]
@@ -50,7 +54,7 @@ def legal_line():
     """The company details Indian company law asks a website to show, once the company exists."""
     if not INCORPORATED:
         return ''
-    bits = [f"Nxtlvl Social and nxtlvl.ai are brands of {COMPANY['name']}", f"CIN {COMPANY['cin']}", f"Registered office: {COMPANY['address']}", EMAIL]
+    bits = [f"Nxtlvl Social and nxtlvl.ai are brands of {COMPANY['name']}", f"CIN {COMPANY['cin']}", DPIIT, f"Registered office: {COMPANY['address']}", EMAIL]
     if COMPANY['phone']:
         bits.append(COMPANY['phone'])
     return '<p class="company">' + ' · '.join(e(b) for b in bits) + '</p>'
@@ -153,7 +157,7 @@ def footer():
     ind = ''.join(f'<li><a href="/industries/{x["slug"]}">{e(x["name"])}</a></li>' for x in INDUSTRIES)
     return f'''<footer class="frame">
   <div class="fcols">
-    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social by Nxtlvl AI Private Limited, home">{logo_html("fl", "by Nxtlvl AI Private Limited")}</a><p>An AI startup from New Delhi. Six AI agents and a senior team run your marketing, automation, creative, websites and software on one monthly plan.</p></div>
+    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social by Nxtlvl AI Private Limited, home">{logo_html("fl", "by Nxtlvl AI Private Limited")}</a><p>A DPIIT-recognised AI startup from New Delhi. Six AI agents and a senior team run your marketing, automation, creative, websites and software on one monthly plan.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
     <div><h2>Industries</h2><ul>{ind}<li><a href="/industries">All industries</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="/technology">Technology</a></li><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund-policy">Refunds and cancellation</a></li></ul></div>
@@ -161,7 +165,7 @@ def footer():
   </div>
   <div class="bigmark" aria-hidden="true"><span class="word">{wordmark_svg()}</span></div>
   {legal_line()}
-  <div class="legal"><span>© 2026 {e(LEGAL_NAME)} · AI startup, New Delhi, India</span><span>AI agents do the drafts. People check the work.</span></div>
+  <div class="legal"><span>© 2026 {e(LEGAL_NAME)} · DPIIT-recognised AI startup, New Delhi, India</span><span>AI agents do the drafts. People check the work.</span></div>
 </footer>'''
 
 def faq_block(items, title='Questions, answered'):
@@ -205,6 +209,9 @@ ORG = {
     'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': EMAIL, 'areaServed': 'IN', 'availableLanguage': ['English', 'Hindi']},
     'sameAs': [u for _, u in INSTAGRAM],
     'legalName': COMPANY['name'], 'foundingDate': COMPANY['incorporated'],
+    'hasCredential': {'@type': 'EducationalOccupationalCredential', 'name': 'Startup recognition (Startup India)', 'credentialCategory': 'Government recognition',
+                      'recognizedBy': {'@type': 'GovernmentOrganization', 'name': 'Department for Promotion of Industry and Internal Trade (DPIIT), Government of India',
+                                       'url': 'https://www.startupindia.gov.in/'}},
     'identifier': {'@type': 'PropertyValue', 'propertyID': 'CIN', 'value': COMPANY['cin']},
     'address': {'@type': 'PostalAddress', 'streetAddress': COMPANY['street'], 'addressLocality': COMPANY['locality'], 'addressRegion': COMPANY['region'],
                 'postalCode': COMPANY['postcode'], 'addressCountry': 'IN'},
@@ -279,10 +286,10 @@ def crumbs_html(crumbs):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(out) + '</nav>'
 
 # ---------------------------------------------------------------- home
-AGENCY_FAQ = ('Is Nxtlvl Social a marketing agency?', ['No. Nxtlvl Social is an AI startup from New Delhi (Nxtlvl AI Private Limited). It delivers what a digital marketing agency delivers: social media, Meta and Google Ads, SEO, WhatsApp and Instagram automation, creative, websites and software. The difference is who does the work: six AI agents do the research, drafts, first replies and reports, and a senior team checks the work. If you are comparing AI marketing agencies in India, compare us on the same written list of deliverables. <a href="/guides/agency-vs-in-house-vs-ai-team">Agency, in-house or an AI team: the full comparison</a>.'])
+AGENCY_FAQ = ('Is Nxtlvl Social a marketing agency?', ['No. Nxtlvl Social is an AI startup from New Delhi. Its company, Nxtlvl AI Private Limited, is recognised as a startup by DPIIT, Government of India. It delivers what a digital marketing agency delivers: social media, Meta and Google Ads, SEO, WhatsApp and Instagram automation, creative, websites and software. The difference is who does the work: six AI agents do the research, drafts, first replies and reports, and a senior team checks the work. If you are comparing AI marketing agencies in India, compare us on the same written list of deliverables. <a href="/guides/agency-vs-in-house-vs-ai-team">Agency, in-house or an AI team: the full comparison</a>.'])
 COST_FAQ = ('How does it cost less than an agency?', ['Agencies charge for people\'s hours. Our AI agents do the hours-heavy part (research, first drafts, first replies and reports), so the same scope needs fewer paid hours and you pay mostly for a senior team\'s judgement. Your quote comes in writing after a free 20-minute call, so you can compare it line by line with an agency quote or the cost of a hire.'])
 HOME_FAQ = [
-    ('What is Nxtlvl Social?', ['Nxtlvl Social is an AI startup from New Delhi, India, a brand of Nxtlvl AI Private Limited. Six specialist AI agents and a small senior team run marketing, WhatsApp and Instagram automation, creative production, websites and custom software for businesses on one monthly plan. The agents do the research, first drafts, first replies and reports. People set the strategy, direct the creative work and check content, campaigns and reports before they go out.']),
+    ('What is Nxtlvl Social?', ['Nxtlvl Social is an AI startup from New Delhi, India, a brand of Nxtlvl AI Private Limited, which is recognised as a startup by DPIIT, Government of India. Six specialist AI agents and a small senior team run marketing, WhatsApp and Instagram automation, creative production, websites and custom software for businesses on one monthly plan. The agents do the research, first drafts, first replies and reports. People set the strategy, direct the creative work and check content, campaigns and reports before they go out.']),
     AGENCY_FAQ, COST_FAQ,
     ('What can a plan include?', ['Plans are built from five parts: <a href="/ai-marketing">AI marketing</a> (social media management, campaigns, ads, SEO and being named by AI assistants), <a href="/ai-automation">AI automation</a> (WhatsApp and Instagram DM flows, lead capture, a CRM to track every enquiry, and follow-ups), the <a href="/creative-studio">creative studio</a> (shoots, reel and video editing, graphic design), <a href="/website-development">website development</a> and <a href="/software-development">custom software development</a> (web apps, dashboards, CRMs and AI tools). You choose what you need, and we scope it with you on a free call.']),
     ('How does the monthly plan work?', ['Each plan has a written monthly scope and one point of contact. There is no long contract: you can change the scope, pause or stop at the end of any billing month. Pricing depends on the scope, so we send a written quote after a free 20-minute call, before any work starts.']),
@@ -412,7 +419,7 @@ def home():
 <section class="hero" data-sec aria-labelledby="hero-h">
   <div class="frame hero-in">
    <div class="hero-copy">
-    <p class="eyebrow" data-rise>Nxtlvl Social · AI startup, New Delhi</p>
+    <p class="eyebrow" data-rise>DPIIT-recognised AI startup · New Delhi</p>
     <h1 id="hero-h" data-rise><span>Better output.</span> <span>Lower cost.</span></h1>
     <p class="lead" data-rise>Six AI agents and a small senior team run your marketing, WhatsApp replies, creative, website and software on one monthly plan.</p>
     <div class="btns" data-rise><a class="btn btn-primary" href="/contact">Book a free call {a}</a><a class="btn btn-ghost" href="#equation">Compare the cost</a></div>
@@ -785,11 +792,11 @@ def about():
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
   <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">An AI startup from New Delhi</h1>
-    <p class="lead soft">Nxtlvl Social (Next Level Social) is an AI startup in New Delhi, a brand of Nxtlvl AI Private Limited, incorporated on 8 December 2026. Six AI agents and a senior team led by founder and CEO Shubhjeet Singh, co-founder and CMO Rishabh Rana and CTO Lorenzo Plaza run marketing, automation, creative, websites and software on one monthly plan.</p></div>
+    <p class="lead soft">Nxtlvl Social (Next Level Social) is an AI startup in New Delhi, a brand of Nxtlvl AI Private Limited, incorporated on 8 December 2026 and recognised as a startup by DPIIT, Government of India, the same month. Six AI agents and a senior team led by founder and CEO Shubhjeet Singh, co-founder and CMO Rishabh Rana and CTO Lorenzo Plaza run marketing, automation, creative, websites and software on one monthly plan.</p></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">In short</h2><dl>
     <div><dt>What we are</dt><dd>An AI startup, founded in December 2026</dd></div><div><dt>What we do</dt><dd>Marketing, automation, creative production, websites and custom software</dd></div>
     <div><dt>How we work</dt><dd>Six AI agents do the volume work; people check it</dd></div><div><dt>How you pay</dt><dd>A monthly plan; cancel at the end of any month</dd></div>
-    <div><dt>Company</dt><dd>Nxtlvl AI Private Limited, New Delhi</dd></div></dl></aside>
+    <div><dt>Company</dt><dd>Nxtlvl AI Private Limited, New Delhi</dd></div><div><dt>Recognition</dt><dd>DPIIT-recognised startup (Startup India), {COMPANY["dpiit"]}</dd></div></dl></aside>
 </div></section>
 <section class="sec frame" data-sec aria-labelledby="ab-h"><div class="about">
   <div class="prose" data-rise>
@@ -808,8 +815,13 @@ def about():
       <li><strong>You own everything.</strong> Once the work is paid for, files, accounts and systems belong to your business.</li></ul>
     <h2>Why it costs less</h2>
     <p>An agency hires another person for every few clients, so its costs and its prices rise together. Here six specialist AI agents do the research, drafting, replies and reporting, and a senior strategist directs several businesses at once. Because the agents carry the volume, adding a client adds a brief, not a new hire. The same agent workflows serve a café, a clinic and a D2C brand (a brand that sells directly to its customers), and each client's brief, data and results stay in that client's account. <a href="/technology">How the technology works</a>.</p>
-    <h2>What is next</h2>
+    <h2 id="roadmap">Where we are and what comes next</h2>
     <p>We are building the Nxtlvl growth platform: one AI workspace that finds trends, audits a brand's socials, writes scripts, creates reels, schedules posts and automates replies, and that also works inside AI assistants such as Claude. Today we deliver that work for clients with AI tools and our own hands; subscribers will be first to use the platform.</p>
+    <ul><li><strong>December 2026:</strong> Nxtlvl AI Private Limited is incorporated in New Delhi on the 8th, and recognised as a startup by {DPIIT_FULL} later the same month.</li>
+      <li><strong>Now:</strong> the six-agent system runs our client work every day, and the growth platform is in development.</li>
+      <li><strong>Next:</strong> the platform launches as a self-serve AI tool. A business signs up, connects its accounts and runs the same system on its own, from the app or from an AI assistant through MCP.</li>
+      <li><strong>Later:</strong> more Indian languages, then businesses outside India. Instagram, WhatsApp and the other channels we build on are used worldwide, so the product is not tied to one market.</li></ul>
+    <p>The company is bootstrapped: it is funded by its founders and by revenue from clients. Incubators, investors and partners who want to talk can write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     <h2 id="founders">Who is behind it</h2>
     <div class="founders">
       <div class="tile founder" id="shubhjeet"><span class="fi" aria-hidden="true">SS</span><div><h3>Shubhjeet Singh</h3><p class="role">Founder &amp; CEO, Director, Nxtlvl AI Private Limited</p>
@@ -819,7 +831,7 @@ def about():
       <div class="tile founder" id="lorenzo"><span class="fi" aria-hidden="true">LP</span><div><h3>Lorenzo Plaza</h3><p class="role">Chief Technology Officer, Nxtlvl AI Private Limited</p>
         <p>Leads technology: the AI agent system, automation flows, integrations and the websites and software we build for clients.</p></div></div>
     </div>
-    <p>Nxtlvl Social and nxtlvl.ai are brands of <strong>{e(COMPANY["name"])}</strong>, incorporated on 8 December 2026 under the Companies Act, 2013 (CIN {COMPANY["cin"]}), in the information technology sector. Registered office: {e(COMPANY["address"])}. <a href="/guides/meet-the-founders-of-nxtlvl-social">Read more about the team</a>.</p>
+    <p>Nxtlvl Social and nxtlvl.ai are brands of <strong>{e(COMPANY["name"])}</strong>, incorporated on 8 December 2026 under the Companies Act, 2013 (CIN {COMPANY["cin"]}), in the information technology sector, and is recognised as a startup by DPIIT, Government of India. Registered office: {e(COMPANY["address"])}. <a href="/guides/meet-the-founders-of-nxtlvl-social">Read more about the team</a>.</p>
   </div>
   <div class="facts">
     {ig_card()}
@@ -837,7 +849,9 @@ def about():
 ABOUT_FAQ = [
     AGENCY_FAQ,
     ('Who founded Nxtlvl Social?', ['Shubhjeet Singh (Founder and CEO) and Rishabh Rana (Co-founder and CMO) founded Nxtlvl Social; both are directors of Nxtlvl AI Private Limited. Lorenzo Plaza is Chief Technology Officer. The company was incorporated in New Delhi on 8 December 2026 (CIN ' + COMPANY['cin'] + ').']),
+    ('Is Nxtlvl Social a DPIIT-recognised startup?', ['Yes. Nxtlvl AI Private Limited, the company behind Nxtlvl Social, was recognised as a startup by ' + DPIIT_FULL + ' in ' + COMPANY['dpiit'] + '. Recognition is given to young companies working on an innovative product or a scalable business model. Ours is the six-agent AI system and the Nxtlvl growth platform built on it.']),
     ('Where is Nxtlvl Social based?', ['The registered office is at DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020. The team works remote-first, with businesses across Delhi NCR, the rest of India and abroad, and shoots on location.']),
+    ('Is Nxtlvl Social a product company or a service company?', ['Both, in that order. The product is the AI agent system: the workflows, the brand memory, the review loop and the integrations. Today we run it for clients as a monthly plan, which is how most businesses meet us. The same system is being built into the Nxtlvl growth platform, a self-serve AI tool a business will run on its own.']),
     COST_FAQ,
 ]
 
@@ -1417,6 +1431,8 @@ Nxtlvl Social is not a traditional agency. AI agents do the research, first draf
 ## Company
 
 - Nxtlvl Social and nxtlvl.ai are brands of {COMPANY['name']}, incorporated in India on 8 December 2026, CIN {COMPANY['cin']}.
+- Recognised as a startup by {DPIIT_FULL} in {COMPANY['dpiit']}.
+- Bootstrapped: funded by its founders and by client revenue.
 - Registered office: {COMPANY['address']}.
 - Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers in December 2026) and Rishabh Rana (Co-founder & CMO).
 - Technology: Lorenzo Plaza, Chief Technology Officer, leads the AI agent system, automation and software builds.
