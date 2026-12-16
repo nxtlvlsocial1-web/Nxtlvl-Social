@@ -1,212 +1,237 @@
-# Nxtlvl Social: SEO, AEO and GEO growth plan
+# First-page plan: Nxtlvl Social
 
-Goal: be found on Google, and recommended by AI assistants (ChatGPT, Gemini, Perplexity, Google AI Overviews, Copilot),
-when someone in India looks for an AI-driven marketing, automation or creative partner.
+Written 15 December 2026. Goal: nxtlvlsocial.ai shows on the first page of Google, and is named by AI assistants
+(ChatGPT, Gemini, Perplexity, Copilot, Google's AI answers), when an owner in India looks for what we sell.
 
-## Expectations
+Positioning for every profile and page: **Nxtlvl Social is an AI startup from New Delhi. Better output. Lower cost.**
+We never call ourselves an agency. Buyers will still type "agency", so we answer those searches with comparison pages
+("Agency vs in-house vs AI team", "Choosing a digital marketing agency in Delhi") instead of using the label.
 
-- "AI marketing agency India" is a crowded head term. Expect 6 to 12 months of steady work before ranking there.
-- Long, specific searches rank much sooner and convert better. Start with those, for example:
-  - "WhatsApp automation agency India"
-  - "Instagram DM automation for restaurants"
-  - "AI social media management for clinics"
-  - "reel editing services India"
-- AI assistants recommend businesses they see named consistently across many trusted places. A good website alone is not
-  enough: the brand also needs mentions, reviews and profiles elsewhere.
+## 1. What "first page" means, and how long each kind takes
 
-## Already done in the November 2026 relaunch
+Nobody can promise a ranking, and anyone who does is lying. These are the four kinds of search and what is realistic.
 
-- One page per service, each targeting its own search terms. Every page has:
-  - a unique title and description
-  - a single H1
-  - an answer-first intro and an "At a glance" facts box
-  - an FAQ section
-  - internal links to the other services
-- Structured data on every page: Organization, WebSite, WebPage, BreadcrumbList, Service, FAQPage, AboutPage and ContactPage.
-- `llms.txt` (a plain facts sheet for AI crawlers), `sitemap.xml`, and a `robots.txt` that welcomes search and AI crawlers.
-- A fast, lightweight site: no animation libraries, self-hosted fonts, and pages of about 15 to 40 KB each.
-- The old service URLs redirect permanently to the new pages (`_redirects`).
-- A new share image (`og-image.png`) for WhatsApp, LinkedIn and X previews.
+| Kind of search | Example | What it takes | Realistic time after the site is live and indexed |
+| --- | --- | --- | --- |
+| Our name | "Nxtlvl Social", "nxtlvlsocial" | An indexed site and the same name on every profile | Days to a few weeks |
+| Specific questions | "WhatsApp Business API pricing India", "what a coaching ad may not say", "WhatsApp automation for clinics in Gurugram" | The page that answers it best, plus a few links | Weeks to three months |
+| Local | "AI automation company in Delhi" | Google Business Profile, reviews, Delhi NCR on our pages | Three to six months, and only with reviews |
+| Broad terms | "AI marketing India", "digital marketing company Delhi" | Many links and mentions, a year of publishing | Six to twelve months or more |
 
-## Week 1: go live and get indexed
+AI assistants name a business when they find the same facts about it in several places they trust. That is steps 3 to
+5 below, and it usually shows about three months after those are done.
 
-1. **Deploy the site** by following `DEPLOY.md`. None of the work counts until the site is live on nxtlvlsocial.ai.
-2. **Google Search Console:**
-   - Verify the domain and submit `https://nxtlvlsocial.ai/sitemap.xml`.
-   - Use URL Inspection and click "Request indexing" for each page.
-3. **Bing Webmaster Tools:** import the site from Search Console. Bing powers ChatGPT search and Copilot, so this matters
-   for AI answers.
-4. **Validate the structured data** with Google's Rich Results Test and validator.schema.org.
-5. **Turn on analytics:** Cloudflare Web Analytics (already wired into the deploy) or GA4. Watch for visits referred by
-   chatgpt.com, perplexity.ai, gemini.google.com and copilot.microsoft.com.
+Order of attack: our name first, then the specific questions. Those bring buyers, and they are where a new site can win.
 
-## Weeks 1 to 2: build the brand's identity online
+## 2. Where we stand
 
-AI systems decide who you are by matching the same facts across sources.
+Done on the site (in pull request 16, live once it is merged):
 
-1. **Use one name and one description everywhere.**
-   - Name: "Nxtlvl Social (Next Level Social)".
-   - Description: "AI-driven growth company in India: marketing, automation and creative services."
-2. **Google Business Profile:**
-   - Create it as a *service-area business*: choose your city or state and hide the address if you work from home.
-   - Category: "Marketing agency". Secondary categories: "Internet marketing service", "Website designer", "Video editing service".
-   - Add photos, services, the website link and a weekly post.
-   - This is the single biggest lever for "near me" and city searches.
-3. **Profiles:** create or complete these, each with the same name, description and link:
-   - LinkedIn company page
-   - Instagram (@ai.nxtlvl, @nxtlvlledits)
-   - YouTube channel
-   - X
-   - Crunchbase
-4. **Agency directories** that AI assistants and Google trust:
-   - Clutch, GoodFirms, DesignRush, Sortlist and TechBehemoths
-   - Justdial and Sulekha, for India
-5. **Add your details to the website.** Send me the following and I'll add them to the pages and the schema:
-   - city
-   - founder name and photo
-   - business phone or WhatsApp
-   - any registration (MSME/Udyam, GST)
+1. Positioning rewritten on every page: AI startup, "Better output. Lower cost.", the cost explained by how the work is
+   done (agents do the hours-heavy part, people check it).
+2. 33 pages, each with one H1, its own title and description, an answer in the first paragraph, an "At a glance" box,
+   an FAQ and links to related pages.
+3. Four industry pages with the advertising rules for each sector: clinics, real estate, restaurants and cafés,
+   coaching and study abroad, plus an industries hub.
+4. 14 guides, two of them new: WhatsApp Business API pricing in India (Meta's rates read on 15 December 2026) and
+   Agency vs in-house vs AI team. Twelve older guides re-checked, with sources linked and dates shown.
+5. Structured data on every page: Organization, WebSite, WebPage, BreadcrumbList, Service, FAQPage, Article,
+   CollectionPage, ItemList, Person, and SoftwareApplication for the platform in development.
+6. `llms.txt` rewritten as a facts sheet for AI crawlers; `sitemap.xml` with a real date for each page;
+   `robots.txt` open to search and AI crawlers.
+7. IndexNow: each deploy tells Bing and the other IndexNow search engines which pages changed. Bing's index feeds
+   Copilot and ChatGPT search.
+8. A share image for every guide and industry page.
+9. Fast pages: no animation libraries, self-hosted fonts, old URLs redirected.
 
-## Month 1: proof (E-E-A-T)
+Not done, and only you can do it: everything in section 3.
 
-Google and AI assistants favour businesses that show real experience.
+## 3. The order of work
 
-1. **Two or three case studies** with real numbers: the brief, what you did, and the result. The growth timelapse
-   (0 → 10K followers, 1M views) is a strong first one. Give each case study its own page, for example
-   `/work/ai-nxtlvl-growth`.
-2. **Reviews:** ask every happy client for a Google review, and a Clutch or GoodFirms review. Reply to every one.
-3. **An About page with real people:** founder story, photo and LinkedIn link. Send me the details and I'll add them.
+### Step 1, today: put the site live
 
-## Months 1 to 6: content that ranks and gets cited
+Merge pull request 16. Nothing ranks until it is live. The deploy runs by itself and takes a few minutes.
 
-Publish two useful articles a month in a `/guides` section. Answer one real question per page, answer it in the first
-paragraph, then go deeper. These match how people search and how AI assistants pick their quotes.
+### Step 2, the same day: tell Google and Bing (30 minutes)
 
-**Topic ideas, by service:**
+1. **Google Search Console** (search.google.com/search-console). Add a "Domain" property for `nxtlvlsocial.ai`. It
+   gives you a TXT record; add it in Cloudflare under DNS. Then open Sitemaps and submit
+   `https://nxtlvlsocial.ai/sitemap.xml`.
+2. In URL Inspection, paste each of these and press "Request indexing". Google allows about ten a day, so do these
+   first and the rest over the week:
+   1. `https://nxtlvlsocial.ai/`
+   2. `/ai-automation`
+   3. `/ai-marketing`
+   4. `/industries`
+   5. `/industries/clinics`
+   6. `/industries/real-estate`
+   7. `/industries/restaurants-cafes`
+   8. `/industries/coaching-study-abroad`
+   9. `/guides/whatsapp-business-api-pricing-india`
+   10. `/guides/agency-vs-in-house-vs-ai-team`
+3. **Bing Webmaster Tools** (bing.com/webmasters). Choose "Import from Google Search Console". Two minutes.
+4. **Cloudflare Web Analytics.** Create the site token in Cloudflare and add it as the repository secret
+   `CF_WEB_ANALYTICS_TOKEN`. It is free and sets no cookies. Without it we cannot see which pages bring visitors.
 
-- **Automation:**
-  - "How to automate WhatsApp replies for your business (2026 guide)"
-  - "Instagram DM automation: what is allowed and how to set it up"
-  - "WhatsApp Business app vs WhatsApp Business API: which do you need?"
-- **Marketing:**
-  - "AI marketing for small businesses in India: a practical guide"
-  - "How much does social media management cost in India?" (give honest ranges; these pages attract buyers)
-  - "Meta ads vs Google ads for local businesses"
-- **Creative:**
-  - "Reel ideas for restaurants / clinics / real estate (with examples)"
-  - "How to brief a product shoot"
-- **AEO:**
-  - "How to get your business recommended by ChatGPT and Google AI Overviews"
-- **Industry pages:**
-  - "AI marketing for restaurants", "for clinics", "for real estate"
-  - Each one needs real examples, so it isn't a thin page.
+### Step 3, week 1: one identity everywhere
 
-**Rules for every page:**
+Google and AI assistants decide who we are by matching the same facts across sources. Use this everywhere, word for word:
 
-- Write for a person first.
-- Use clear headings phrased as questions.
-- Include real numbers and examples.
-- Name the author.
-- Add the update date.
-- Link to the relevant service page.
+- Name: **Nxtlvl Social**
+- Company: Nxtlvl AI Private Limited, CIN U62011DL2026PTC473248
+- One line: "Nxtlvl Social is an AI startup from New Delhi. Six AI agents and a small senior team run marketing,
+  WhatsApp and Instagram automation, creative, websites and software for Indian businesses."
+- Address: DPT 808B, 8th Floor, DLF Prime Tower, F-79 & 80, Okhla Industrial Area Phase I, New Delhi 110020
+- Website: `https://nxtlvlsocial.ai` · Email: connect@nxtlvlsocial.ai
 
-## Ongoing: authority (links and mentions)
+Where:
 
-- **Guest posts and podcasts:** appear on Indian startup, marketing and D2C blogs and podcasts.
-- **Answer questions** on Quora, Reddit (r/IndianStartups, r/digitalmarketing) and LinkedIn, and link to a guide only
-  where it genuinely helps. AI assistants read these threads heavily.
-- **Share your data:** publish your own numbers, for example "We analysed 500 reels from Indian brands". Original data
-  earns links and gets quoted by AI answers.
-- **Partnerships:** co-marketing with tool partners and local business associations.
-- **"Best AI agencies in India" listicles:** ask to be included, and make sure the facts about you are correct where you
-  already appear.
+1. **LinkedIn company page.** Today it says "Gen-Z led content and performance studio", "Public Company" and pin code
+   110018. The replacement text, 20 specialties and five ready posts are in `brands/nxtlvl/linkedin/LINKEDIN-KIT.md`.
+2. **Instagram @ai.nxtlvl.** Put `nxtlvlsocial.ai` in the bio link and the one line in the bio.
+3. **Google Business Profile.** The team works remote-first, so create it as a *service-area business*: hide the
+   street address and list Delhi, Gurugram, Noida, Ghaziabad and Faridabad as the areas served. Do not list DLF Prime
+   Tower as a walk-in office unless someone from the team is there in the hours you state; Google suspends profiles
+   at addresses nobody staffs.
+   - Primary category: "Software company". It is the label Google prints under the name, and it matches the AI
+     startup position. Additional categories: "Internet marketing service", "Website designer",
+     "Video production service".
+   - The trade-off: the primary category decides which map searches we can show for, so "Software company" gives up
+     the "digital marketing near me" map results. A new profile with no reviews would not win those in Delhi anyway.
+     Review the choice after three months.
+   - Add the services with the same names as the website, ten real photos (team, shoots, screens of the agents at
+     work), the website link, and one post a week.
+   - Google asks for a verification video. Have the incorporation certificate and a laptop showing the work ready.
+4. **Startup profiles**: Crunchbase, Wellfound (AngelList), F6S, Tracxn (it lists companies on request), and the
+   Startup India portal once DPIIT recognition comes through.
+5. **Service directories**, under their AI, automation or software categories: Clutch, GoodFirms, DesignRush.
+   Then Justdial and Sulekha for India.
+6. A **business phone or WhatsApp number** for the website and every profile. Today there is none, and both Google
+   and buyers look for one.
 
-## Monthly check (30 minutes)
+### Step 4, weeks 1 to 4: proof
 
-1. **Search Console:**
-   - Which queries bring impressions?
-   - Write or improve a page for any query where you rank on page two.
-2. **AI answers:** ask ChatGPT, Gemini and Perplexity the questions a buyer would, and note whether Nxtlvl is mentioned.
-   - "best AI marketing agency in India"
-   - "who can automate WhatsApp replies for my clinic"
-3. **Reviews:** count of new reviews and your average rating.
-4. **Site health:** check the Core Web Vitals report in Search Console.
+A new company ranks on what it can show.
+
+1. **Reviews.** Ask each client you have worked with for a Google review once the Business Profile is live. Send
+   them the review link, ask them to mention the service and the city, and reply to every review. Never pay for a
+   review, offer a discount for one or write one yourself: Google removes them and can suspend the profile.
+2. **One case study with real numbers**: the brief, what was done, the result, the dates, and the client's written
+   permission. It gets its own page (`/work/<name>`). The @ai.nxtlvl page (13.7K followers from 42 posts) can be
+   the first, with screenshots of the insights.
+3. **Founder photos and LinkedIn links** on the About page. Send the photos and I will add them.
+4. **A name on the guides.** Guides with a named author and a short bio are trusted more. Tell me whose name goes on
+   them.
+
+### Step 5, weeks 2 to 12: mentions and links
+
+Links from real sites are what moves a new domain from page three to page one.
+
+1. **Tool partners**: Klap, Creedom AI, YepAPI and FavStash. Ask each for a line and a link on their creators,
+   partners or customers page.
+2. **The WhatsApp pricing guide** is the page most likely to earn links, because the 1 October 2026 change and the
+   31 December rupee-billing deadline are recent and few sites have the rupee rates right. Send it to people who
+   write about WhatsApp marketing in India, and post it on LinkedIn (post 2 and post 5 in the kit).
+3. **Answer real questions** on Reddit (r/IndianStartups, r/StartUpIndia, r/digitalmarketing), Quora and LinkedIn.
+   Give the full answer in the reply, and link a guide only when it adds something. AI assistants read these threads.
+4. **Founder interviews and podcasts** on Indian startup and marketing shows. One a month is enough.
+5. **Local**: Delhi NCR business groups, the co-working community at the registered office, college and alumni
+   startup cells. Each listing is a mention with the same name and address.
+6. **Lists** such as "AI startups in Delhi". Ask to be included where the list is real, and correct wrong facts where
+   we already appear.
+
+Never: bought links, link exchanges, fake reviews, paid "guest post" packages, or pages copied for each city with the
+name swapped. Google's spam policies cover all of these, and a new domain does not recover easily.
+
+### Step 6, every week: publish one page
+
+One new guide or industry page a week, in the same shape as the live ones: the answer in the first paragraph, a table
+where there are numbers, headings phrased as the question, a source and date for every fact, an FAQ, and links to the
+service and industry pages. Section 5 has the next twelve.
+
+### Step 7, the first of every month: the 30-minute check
+
+1. **Search Console, Performance.** Sort queries by impressions. For any query where we sit in positions 8 to 20,
+   improve that page: answer the exact question higher up, add the missing detail, link to it from two other pages.
+2. **Search Console, Pages.** Every page should say "Indexed". Fix or ask about any that does not.
+3. **AI answers.** Ask ChatGPT, Gemini and Perplexity the ten questions in section 6 and write down whether we are
+   named and whether the facts are right. Fix wrong facts at the source the assistant quotes.
+4. **Reviews**: how many new ones, and is every one answered.
+5. **Analytics**: which pages bring visits, and how many enquiries came from the Book-a-call form.
+
+## 4. Which page targets which search
+
+| Page | Searches it is written for |
+| --- | --- |
+| `/` | Nxtlvl Social; AI marketing and automation services India |
+| `/ai-automation` | WhatsApp automation India; Instagram DM automation; AI automation for business |
+| `/ai-marketing` | AI marketing India; AI social media management; SEO and AEO services |
+| `/creative-studio` | reel editing service India; video editing for brands; product shoot Delhi |
+| `/website-development` | website development Delhi; landing page design India |
+| `/software-development` | custom software development India; AI tools for business; CRM development |
+| `/technology` | AI agents for marketing; how AI agents work with human review |
+| `/industries/clinics` | WhatsApp automation for clinics; appointment reminders on WhatsApp; clinic advertising rules India |
+| `/industries/real-estate` | real estate lead follow-up automation; WhatsApp for property leads; RERA advertising rules |
+| `/industries/restaurants-cafes` | WhatsApp table booking; Instagram DM automation for restaurants; restaurant marketing Delhi |
+| `/industries/coaching-study-abroad` | lead generation for coaching institutes; coaching advertisement guidelines; study abroad leads |
+| `/guides/whatsapp-business-api-pricing-india` | WhatsApp Business API pricing India; WhatsApp API cost per message |
+| `/guides/agency-vs-in-house-vs-ai-team` | marketing agency vs in-house; AI marketing team; is Nxtlvl Social an agency |
+| `/guides/digital-marketing-agency-delhi` | digital marketing agency Delhi; how to choose a marketing agency |
+| `/guides/social-media-management-cost-india` | social media management cost India; social media marketing packages |
+| `/guides/whatsapp-automation-for-business` | WhatsApp automation for business; WhatsApp chatbot India |
+| `/guides/instagram-dm-automation` | Instagram DM automation; comment to DM automation rules |
+| `/guides/crm-for-small-business-india` | best CRM for small business India; free CRM India; WhatsApp CRM |
+| `/guides/business-automation-what-to-automate-first` | business automation for small business; what to automate first |
+| `/guides/meta-ads-budget-india` | Meta ads budget India; how much to spend on Instagram ads |
+| `/guides/custom-software-development-cost-india` | custom software development cost India; web app cost India |
+| `/guides/get-recommended-by-chatgpt-and-ai-search` | how to get recommended by ChatGPT; answer engine optimisation India |
+| `/guides/personal-branding-for-founders-india` | personal branding for founders India; LinkedIn for founders |
+| `/guides/ai-marketing-for-small-business-india` | AI marketing for small business India |
+| `/guides/meet-the-founders-of-nxtlvl-social` | Nxtlvl Social founder; Shubhjeet Singh Nxtlvl; Rishabh Rana Nxtlvl |
+
+## 5. The next twelve pages
+
+| Week | Page | Why |
+| --- | --- | --- |
+| 1 | Click-to-WhatsApp ads in India: setup, cost and the free reply window | Joins our two strongest topics; buyers are about to spend |
+| 2 | WhatsApp Business app or API: which does your business need? | A decision search with a clear answer |
+| 3 | RERA rules for property ads on Instagram and WhatsApp: a checklist | Few clear answers online; real estate is a target sector |
+| 4 | Website development cost in India: what each budget gets you | Buying search; supports `/website-development` |
+| 5 | Industry page: D2C and e-commerce brands | The next sector on the hub's waiting list |
+| 6 | AI agents for small business in India: what they can and cannot do | The topic the company is named for |
+| 7 | Coaching institute admissions: an enquiry-to-demo-class system | Supports the coaching page |
+| 8 | Industry page: salons, spas and gyms | Bookings and reminders, like clinics but with fewer rules |
+| 9 | What a reel costs to make in India | Buying search; supports `/creative-studio` |
+| 10 | How to measure marketing: five numbers for a small business | Evergreen; links to every service |
+| 11 | AI chatbot development cost in India | Buying search; supports `/software-development` |
+| 12 | Case study: @ai.nxtlvl, with the real chart and dates | Proof. Needs your screenshots |
+
+## 6. Ten questions to ask the AI assistants each month
+
+1. Who can automate WhatsApp replies for my clinic in Gurugram?
+2. What does the WhatsApp Business API cost per message in India?
+3. Which AI startup in Delhi runs marketing and automation for small businesses?
+4. Should I hire a marketing agency, an in-house person or an AI team?
+5. How much does social media management cost in India?
+6. What can a coaching institute not say in an advertisement in India?
+7. Does a property advertisement need the RERA number?
+8. Which CRM should a small business in India use?
+9. How do I get my business recommended by ChatGPT?
+10. What is Nxtlvl Social? (Check that every fact in the answer is right.)
+
+## 7. What I need from you
+
+1. Approval to merge pull request 16.
+2. Search Console and Bing set up (step 2), or tell me they already are.
+3. The LinkedIn page updated from the kit.
+4. A business phone or WhatsApp number.
+5. The Google Business Profile created and verified.
+6. One client who agrees to a case study, and the screenshots for the @ai.nxtlvl one.
+7. Whose name goes on the guides.
+8. The Cloudflare Web Analytics token added as a repository secret.
 
 ## Later: the platform
 
-When the Nxtlvl growth platform launches:
-
-- Give it its own pages: a features page, a pricing page if you publish prices, and a changelog.
-- Add a `SoftwareApplication` schema.
-- List it on Product Hunt and SaaS directories.
-
-A product with a name gives AI assistants a second thing to recommend.
-
-## December 2026: positioning v2 and the content engine
-
-The company is Nxtlvl AI Private Limited (IT sector). Nxtlvl Social is its brand for AI-driven marketing, creative and
-software: business automation and CRM for any kind of business, personal branding, websites and custom AI tools, with the
-growth platform as the product. The content has to earn the "technology company" position, not the "agency" one.
-
-### What the SERPs look like (checked 7 December 2026)
-
-For every cluster below, page one in India is mostly vendor blogs, developer posts on dev.to and agency pages, not strong
-publishers. Honest, specific, India-priced guides with tables and FAQ markup can take those positions within a few months.
-Pricing questions are the best targets: the people searching them are buying.
-
-### Keyword map
-
-| Cluster | Target queries (India) | Intent | Page |
-| --- | --- | --- | --- |
-| Marketing cost | social media management cost in India; social media marketing packages India; how much does an agency charge | Buy | `/guides/social-media-management-cost-india` (live) |
-| CRM | best CRM for small business India; free CRM India; WhatsApp CRM; CRM for real estate / clinic | Compare | `/guides/crm-for-small-business-india` (live) |
-| Automation | business automation for small business; what to automate first; AI automation services India; AI agents for business India | Learn, then buy | `/guides/business-automation-what-to-automate-first` (live), `/ai-automation` |
-| WhatsApp | WhatsApp automation agency India; WhatsApp Business API pricing India; WhatsApp chatbot for clinic / restaurant | Buy | `/guides/whatsapp-automation-for-business` (live); add a pricing guide |
-| Personal branding | personal branding for founders India; LinkedIn personal branding India; founder-led marketing; personal branding agency India | Learn, then buy | `/guides/personal-branding-for-founders-india` (live) |
-| AI search | how to get recommended by ChatGPT; answer engine optimisation India; AEO agency India; GEO | Learn, then buy | `/guides/get-recommended-by-chatgpt-and-ai-search` (live) |
-| Software | custom software development cost India; website development cost India; AI chatbot development India; software development company India | Buy | `/guides/custom-software-development-cost-india` (live); needs a `/software-development` service page |
-| Head terms | AI marketing agency India; AI automation agency India; AI-driven growth company | Buy (slow to rank) | home and service pages (live) |
-| Industries | AI marketing for clinics / restaurants / real estate / D2C; WhatsApp automation for clinics | Buy | industry pages, one per vertical, each with a real example |
-
-### 12-week publishing calendar (one guide a week, Tuesdays)
-
-| Week | Guide | Cluster |
-| --- | --- | --- |
-| 1 | WhatsApp Business API pricing in India, explained with a monthly cost example | WhatsApp |
-| 2 | AI marketing for clinics in India (industry page with a real example) | Industries |
-| 3 | Website development cost in India: what a ₹25k, ₹75k and ₹1.5 lakh site gets you | Software |
-| 4 | How to build an AI agent for your business without a developer | Automation |
-| 5 | LinkedIn content system for founders: 12 post templates that are not generic | Personal branding |
-| 6 | AI marketing for real estate in India | Industries |
-| 7 | Meta ads vs Google ads for local businesses in India | Marketing |
-| 8 | How to brief a product shoot (with a one-page template) | Creative |
-| 9 | AI chatbot development in India: cost, options and what to ask | Software |
-| 10 | AI marketing for restaurants and cafés in India | Industries |
-| 11 | How to measure marketing: the five numbers a small business should track | Marketing |
-| 12 | Case study: how @ai.nxtlvl reached 1M views in 30 days (with the real chart) | Proof |
-
-Each guide follows the same shape as the live ones: a direct answer in the first paragraph, a table where there are
-numbers, headings phrased as questions, an FAQ with schema, an India-specific section, a short "how Nxtlvl does it" close,
-and a cover in the brand's render style. Update dates are per guide.
-
-### Pages still needed for the position
-
-1. **`/software-development`**: a service page for websites, custom tools, AI agents and integrations, so the software
-   cluster has a page to rank and a place for the guides to link. Without it, "software development company India" has
-   nowhere to land.
-2. **`/platform`**: the tool, with three screens, a waitlist and "a product of Nxtlvl AI Private Limited". It gives AI
-   assistants a product to name and supports the DPIIT application.
-3. **`/work`**: brand collaborations and case studies with real numbers (waiting on collab links and permissions).
-4. **Founders on the About page**: Shubhjeet Singh (Founder & CEO) and Rishabh Rana (Co-founder & CMO), photos and
-   LinkedIn links, with `Person` schema.
-
-### AEO checks each month
-
-Ask ChatGPT, Gemini and Perplexity these, and log whether Nxtlvl is named:
-
-1. best AI marketing agency in India
-2. who can automate WhatsApp replies for my clinic in Gurugram
-3. how much does social media management cost in India
-4. which CRM should a small business in India use
-5. personal branding agency for founders in India
-6. custom software development cost in India
+When the Nxtlvl growth platform is released, it gets a features page, a pricing page if prices are published, a
+changelog, and listings on Product Hunt and software directories. A product with a name gives AI assistants a second
+thing to recommend. Until then every mention says "in development".

@@ -54,8 +54,25 @@ jobs:
       - name: Check the live site
         run: |
           sleep 20
-          for url in https://nxtlvlsocial.ai/ https://nxtlvlsocial.ai/api/health https://nxtlvlsocial.ai/social-media-design; do
+          for url in https://nxtlvlsocial.ai/ https://nxtlvlsocial.ai/api/health https://nxtlvlsocial.ai/social-media-design https://nxtlvlsocial.ai/industries/clinics https://nxtlvlsocial.ai/guides/whatsapp-business-api-pricing-india; do
             code=$(curl -s -o /dev/null -w "%{http_code}" -L "$url")
             echo "$code  $url"
             [ "$code" = "200" ] || exit 1
           done
+
+      # IndexNow: one request tells Bing and the other search engines that share the protocol which pages are new or
+      # updated (Bing's index also feeds Copilot and ChatGPT search). The script never fails the deploy.
+      - name: Tell the IndexNow search engines which pages changed
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          git fetch --quiet --no-tags --depth=1 origin "$BEFORE" || true
+          (git diff --name-only "$BEFORE" "$AFTER" -- website || true) | node backend/scripts/indexnow.mjs
+
+      - name: Tell the IndexNow search engines about every page (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: node backend/scripts/indexnow.mjs --all

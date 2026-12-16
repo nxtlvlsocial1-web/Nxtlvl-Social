@@ -79,7 +79,8 @@ deploy again. The Worker answers `www` with a permanent redirect to `nxtlvlsocia
 
 - [ ] `https://nxtlvlsocial.ai` loads, and the padlock shows.
 - [ ] `https://www.nxtlvlsocial.ai` redirects to it.
-- [ ] `/ai-marketing`, `/ai-automation`, `/creative-studio`, `/website-development`, `/about` and `/contact` load.
+- [ ] `/ai-marketing`, `/ai-automation`, `/creative-studio`, `/website-development`, `/software-development`,
+      `/industries`, `/guides`, `/about` and `/contact` load.
 - [ ] An old address like `/reel-editing` redirects to its new page.
 - [ ] A made-up address like `/abc` shows the "page not found" page.
 - [ ] `https://nxtlvlsocial.ai/api/health` shows `{"ok":true}`.
@@ -90,10 +91,16 @@ deploy again. The Worker answers `www` with a permanent redirect to `nxtlvlsocia
 
 1. **Google Search Console** (search.google.com/search-console): add a **Domain** property for `nxtlvlsocial.ai`.
    Verify with the TXT record it gives you (add it in Cloudflare DNS). Then go to **Sitemaps** and submit `sitemap.xml`.
-   Use **URL Inspection → Request indexing** on the home page and the three service pages.
+   Use **URL Inspection → Request indexing** on the ten pages listed in `website-src/SEO-GROWTH-PLAN.md`, step 2.
 2. **Bing Webmaster Tools** (bing.com/webmasters): sign in and **import from Google Search Console**. Bing also feeds
    ChatGPT search and Copilot answers.
 3. Check the structured data at **search.google.com/test/rich-results** and **validator.schema.org**.
+4. **IndexNow needs no setup.** After every deploy the workflow sends the addresses of the pages that changed to Bing
+   and the other search engines that take part in IndexNow (`backend/scripts/indexnow.mjs`). Google does not take
+   part, so Search Console in point 1 is still needed. The key is public by design: it is the file
+   `website/d0e896ec71549cae84a979c596b633d7.txt`, and its name and its content must stay the same. To send every
+   page once, for example after the first deploy: **Actions → Deploy to Cloudflare → Run workflow**. If the step
+   fails, the deploy still succeeds and the log shows a warning.
 
 ## 8. Visitor stats (Cloudflare Web Analytics)
 

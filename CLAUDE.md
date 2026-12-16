@@ -161,16 +161,24 @@ Our own skills (currently `nxtlvl-social-video`) are ours to edit.
 
 ```
 .claude/skills/       Claude Code skills
-brands/<client>/      Brand kits: brand.md, logo.svg, fonts/ (see nxtlvl-social-video § 4); brands/nxtlvl/ is our own logo kit,
+brands/<client>/      Brand kits: brand.md, logo.svg, fonts/ (see nxtlvl-social-video § 4); brands/nxtlvl/ is our own logo kit
+                      (company.md = company facts and positioning, linkedin/ = LinkedIn page kit, banner and logo),
                       brands/nxtlvl-edits/ the editing account's logo kit (the N Disc, brand.md) and concepts
-website/              Our site (generated: don't hand-edit the .html): home, service pages (ai-marketing, ai-automation,
-                      creative-studio, website-development), about, contact, 404, site.css, site.js, fonts/, icons,
-                      og-image.png, manifest, robots.txt, sitemap.xml, llms.txt, _headers, _redirects (old URLs);
-                      deployed by the Worker in backend/, step by step in DEPLOY.md
-website-src/          Source of the site: build.py holds all page copy and schema; edit there, then
-                      `python3 website-src/build.py`. SEO-GROWTH-PLAN.md is the ranking roadmap
+website/              Our site (generated: don't hand-edit the .html, site.css, site.js, sitemap.xml or llms.txt): home,
+                      service pages (ai-marketing, ai-automation, creative-studio, website-development,
+                      software-development), industries/ (clinics, real-estate, restaurants-cafes,
+                      coaching-study-abroad), guides/, technology, about, contact, policies, 404, fonts/, icons, img/,
+                      og-image.png, manifest. Kept by hand: robots.txt, _headers, _redirects (old URLs) and the
+                      IndexNow key file (<key>.txt, its name must equal its content).
+                      Deployed by the Worker in backend/, step by step in DEPLOY.md
+website-src/          Source of the site: build.py holds the page builders, service-page copy and schema; guides.py the
+                      guides; industries.py the industry pages; site.css and site.js the styles and scripts. Edit
+                      there, then `python3 website-src/build.py`. covers.py draws guide covers and share images
+                      (one line in COVERS, then `python3 website-src/covers.py`). SEO-GROWTH-PLAN.md is the
+                      first-page plan. We present Nxtlvl Social as an AI startup, never as an agency
 backend/              Cloudflare Worker: serves website/ and the Book-a-call API (POST /api/book -> connect@nxtlvlsocial.ai
-                      via Resend); npm test runs it locally, npm run deploy ships it. See backend/README.md
+                      via Resend); npm test runs it locally, npm run deploy ships it. scripts/indexnow.mjs tells the
+                      IndexNow search engines which pages changed after a deploy. See backend/README.md
 nxtlvl-social-audit/  SEO audit of website/index.html: FULL-AUDIT-REPORT.md, ACTION-PLAN.md, PDF, findings/
 knowledge/            Client context exported from earlier sessions (briefs, scripts, brand rules, open items); index in
                       knowledge/README.md. Read the client's files before starting work for them
