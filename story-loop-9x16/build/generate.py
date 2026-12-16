@@ -575,12 +575,6 @@ sparkle(WE("loop", 2) + 0.05, 320, 1210, 10, 200)
 sfx("pop", WE("loop", 2), -6)
 
 # ================================================================== background life
-for t in CUTS:
-    to("#glowall", {"opacity": 1.0}, {"opacity": 0.55}, t - 0.05, 0.1, "power2.out", pre=False)
-    to("#glowall", {"opacity": 0.55}, {"opacity": 1.0}, t + 0.05, 0.5, "power2.out", pre=False)
-to("#gw0", {"x": 0, "y": 0}, {"x": 120, "y": 80}, 0, DUR, "sine.inOut")
-to("#gw1", {"x": 0, "y": 0}, {"x": -100, "y": 120}, 0, DUR, "sine.inOut")
-to("#spot", {"opacity": 0.8}, {"opacity": 1}, 0, 1.3, "sine.inOut", pre=False, rep=int(DUR / 1.3) - 1)
 for k in range(int(DUR * 12)):
     st("#grain", {"backgroundPosition": f"{random.Random(k).randint(0, 400)}px {random.Random(k + 99).randint(0, 400)}px"}, k / 12)
 
@@ -600,7 +594,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 #vig {{ position: absolute; inset: 0; display: block; z-index: 29; pointer-events: none;
   background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }}
 #grain {{ position: absolute; inset: -100px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
-  opacity: .07; mix-blend-mode: screen; pointer-events: none; z-index: 30; }}
+  opacity: .035; mix-blend-mode: screen; pointer-events: none; z-index: 30; }}
 #cam {{ position: absolute; inset: 0; }}
 .sc {{ position: absolute; inset: 0; opacity: 0; }}
 .sc > * {{ position: absolute; }}
@@ -625,7 +619,7 @@ svg {{ position: absolute; overflow: visible; }}
 .tbg span.g {{ text-shadow: none; filter: drop-shadow(0 0 16px rgba(245,75,168,.6)); }}
 /* captions */
 .cap {{ position: absolute; left: 60px; right: 60px; top: 1286px; display: flex; justify-content: center; gap: 0; opacity: 0; z-index: 21; }}
-.w {{ font: 600 50px Poppins; padding: 2px 9px 0; border-radius: 12px; color: rgba(255,255,255,.4); }}
+.w {{ font: 600 50px Poppins; padding: 2px 8px 0; margin: 0 -2px; border-radius: 12px; color: rgba(255,255,255,.4); }}
 .w.on {{ background: #fff; color: #050406; box-shadow: 0 0 22px rgba(255,255,255,.6); }}
 .w.on.pk {{ background: {GRAD}; color: #fff; box-shadow: 0 0 24px rgba(245,75,168,.75); }}
 .w.past {{ color: #fff; }}
@@ -747,10 +741,7 @@ svg {{ position: absolute; overflow: visible; }}
 #gl3d {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 14; pointer-events: none; transform-origin: 50% 50%; }}
 """
 
-GLOWS = ('<div id="glowall"><i id="spot"></i><i id="floor"></i>'
-         '<i class="glo" id="gw0" style="left:-520px;top:-380px;background:radial-gradient(circle,rgba(245,21,232,.13),rgba(245,21,232,0) 64%)"></i>'
-         '<i class="glo" id="gw1" style="right:-560px;bottom:-300px;background:radial-gradient(circle,rgba(245,135,108,.11),rgba(245,135,108,0) 64%)"></i>'
-         '</div>')
+GLOWS = '<div id="glowall"></div>'          # owner, Dec 16: one flat black, no floor band or tinted glows
 
 T3 = {"DUR": DUR, "T_B": T_B, "T_D": T_D, "ST": ST, "T_S1": T_S1, "T_S2": T_S2, "T_S3": T_S3, "T_E": T_E, "T_PL": T_APP,
       "imp": W("impossible"), "skip": W("skip"), "keeps": W("keeps"), "end": WE("end"), "four": W("4"),
@@ -775,7 +766,6 @@ html = f"""<!doctype html>
   {"".join(caps)}
   <canvas id="gl3d" width="1080" height="1920"></canvas>
   {"".join(OVER)}
-  <i id="vig"></i>
   <div id="grain"></div>
 </div>
 <script>
