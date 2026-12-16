@@ -1,0 +1,19 @@
+Story loop reel (Creators 100X x Creedom). Voice: owner's ElevenLabs Eryn recording (assets/vo/loop_vo.mp3, 37.4 s),
+used as recorded. Checked word for word against plan/words.json (106 words).
+
+Here's how to write reels that feel impossible to skip. A study in Science found dopamine neurons fire hardest when the
+outcome is uncertain. Not the reward. The not knowing. Here's the loop. Step one, stakes. Someone to root for, something
+to lose, a clock ticking. Step two, the big question. Open it in your first line and hold the answer. Step three, the head
+fake. Let them guess where it's going, then snap the other way. Step four is the one that keeps them to the end. Comment
+LOOP and I'll send all four, plus the Creedom prompt that rewrites your script into a loop.
+
+Beats (the reel itself runs the loop): stakes = "impossible to skip"; question = the study; head fake = "not the reward,
+the not knowing"; re-hook = step four held back for the comment.
+
+Facts
+- Science study: Fiorillo, Tobler & Schultz, "Discrete coding of reward probability and uncertainty by dopamine neurons",
+  Science 299 (2003). Sustained dopamine activity was highest when the reward chance was 50%. Done in monkeys, so the
+  script says "a study found", not "your brain". The on-screen bars show the shape of the finding, not the paper's figure.
+- Creedom line: proven by the owner's screen recording (plan/cree_reply_proof.txt). Cree rewrote a flat script with all
+  four beats. It labelled HOOK / BODY / CTA, not the four step names, so the reel does not claim it labels the steps.
+  Tested on one script, so the line says "your script", not "any script".
