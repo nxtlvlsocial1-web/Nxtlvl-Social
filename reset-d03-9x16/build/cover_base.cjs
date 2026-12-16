@@ -1,4 +1,4 @@
-// Cover base: the reel's own frame (3D gift, Spotify sticker, glass layers) with the headline, tag and story bars hidden, at 2x for a sharp cover.
+// Cover base: the reel's own frame (resolution cards, glass layers) with the headline, tag and story bars hidden, at 2x for a sharp cover.
 //   node build/cover_base.cjs http://127.0.0.1:8784/index.html renders/cover_base.png 0.6   (serve this folder first)
 const { chromium } = require("playwright");
 (async () => {
