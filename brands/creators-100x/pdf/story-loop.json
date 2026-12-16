@@ -1,0 +1,147 @@
+{
+  "title": [
+    "THE STORY",
+    "*LOOP*"
+  ],
+  "kicker": "Free guide",
+  "subtitle": "Four steps that make reels feel impossible to skip, plus the Creedom prompt that rewrites your script into a loop.",
+  "tagline": "From the reel: reels that feel impossible to skip",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why the loop *works*",
+      "intro": "Viewers don't stay for the answer. They stay because they don't have it yet.",
+      "steps": [
+        [
+          "The science",
+          "A study in Science (Fiorillo, Tobler & Schultz, 2003) found that dopamine neurons in monkeys showed the most sustained activity when a reward had a [50/50 chance]."
+        ],
+        [
+          "Not the reward, the not knowing",
+          "The pull comes from the open question, not the payoff. A reel that answers everything in the first line has nothing left to hold people."
+        ],
+        [
+          "The loop",
+          "Four steps, in order: [stakes], [the big question], [the head fake], [the re-hook]. Each one opens or holds a question."
+        ]
+      ],
+      "note": "The study was in monkeys, not viewers. Use it as the idea behind the loop, not as a promise of views."
+    },
+    {
+      "type": "cards",
+      "heading": "The *four steps*",
+      "per_page": 2,
+      "items": [
+        {
+          "tag": "Step 1 · Stakes",
+          "line": "Show [who] wants [what], what they could [lose], and the [clock] they're on.",
+          "example": "\"I gave myself seven days to fix my Instagram before I quit posting.\"",
+          "why": "Stakes give viewers someone to root for and a reason to care how it ends."
+        },
+        {
+          "tag": "Step 2 · The big question",
+          "line": "Open one question in your [first line] and hold the answer until [the end].",
+          "example": "\"What if your next seven days decide whether your Instagram finally grows?\"",
+          "why": "An open question is the loop itself. Answer it early and viewers have no reason to stay."
+        },
+        {
+          "tag": "Step 3 · The head fake",
+          "line": "Set up [what they expect], then snap to [something else].",
+          "example": "\"Here are the three tips everyone gives you. Actually, forget all three for a second.\"",
+          "why": "The snap resets attention right where viewers usually start to drift."
+        },
+        {
+          "tag": "Step 4 · The re-hook",
+          "line": "Before the first loop closes, open [the next question].",
+          "example": "\"That fixes your hook. But the part most people get wrong comes after it.\"",
+          "why": "Closing one loop while opening another carries viewers to the end, and into your next reel."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "The story loop *prompt*",
+      "intro": "Paste these lines into Creedom as one message, then paste your script at the end.",
+      "steps": [
+        [
+          "Open with",
+          "Rewrite this reel script using the story loop:"
+        ],
+        [
+          "Stakes",
+          "1. Stakes: someone to root for, something to lose, a clock ticking."
+        ],
+        [
+          "Big question",
+          "2. Big question: open one question in the first line and hold the answer."
+        ],
+        [
+          "Head fake",
+          "3. Head fake: let viewers expect one thing, then snap to another."
+        ],
+        [
+          "Re-hook",
+          "4. Re-hook: before the first loop closes, open the next one."
+        ]
+      ],
+      "note": "Then add: Keep it under 40 seconds, keep my voice, and label each step. Script: [paste your script]"
+    },
+    {
+      "type": "partner",
+      "kicker": "Partner pick",
+      "heading": "Your script, *looped by Cree*",
+      "logo": "brands/creedom/logo.png",
+      "intro": "Creedom is an AI coach for Instagram creators, and Cree is the assistant inside it. Give it your script and the story loop prompt, and it rewrites the script for you.",
+      "points": [
+        "Cree rewrites your script with stakes, a big question, a head fake and a re-hook.",
+        "It comes back timed, with the hook written for the first 3 seconds.",
+        "It stays reel length: our test script came back at 32 to 36 seconds.",
+        "Upload your reel or paste its link and Cree analyses it before you post."
+      ],
+      "pose": "brands/creedom/cree/present.png",
+      "cta": "Loop your script in Creedom",
+      "url": "https://link.creedom.ai/creators100x"
+    },
+    {
+      "type": "text",
+      "heading": "Use *Creedom* with the loop",
+      "pose": "brands/creedom/cree/phone.png",
+      "intro": "Four steps, from a flat script to a reel that holds.",
+      "steps": [
+        [
+          "Open Creedom",
+          "Tap the button below, sign up and add your Instagram account."
+        ],
+        [
+          "Paste the prompt and your script",
+          "Send the story loop prompt from page 5 with your script after [Script:]."
+        ],
+        [
+          "Check the four steps",
+          "Read the rewrite and find each step: stakes, the big question, the head fake, the re-hook. Ask Cree to add any that are missing."
+        ],
+        [
+          "Check the reel before it goes up",
+          "Record it, then upload the reel or paste its link and ask Cree to analyse it. Fix the flagged seconds, then post."
+        ]
+      ],
+      "link": {
+        "label": "Open Creedom",
+        "url": "https://link.creedom.ai/creators100x"
+      }
+    },
+    {
+      "type": "checklist",
+      "heading": "Your *story loop* checklist",
+      "items": [
+        "Stakes: who, what they could lose, and the clock",
+        "One big question in my first line, answer held",
+        "A head fake where viewers usually drift",
+        "The next loop opened before the first one closes",
+        "Script run through the story loop prompt in Creedom",
+        "Under 40 seconds, in my own voice"
+      ],
+      "closing": "Follow *@creators.100x* for the next one."
+    }
+  ]
+}
