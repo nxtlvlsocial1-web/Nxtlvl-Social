@@ -1,7 +1,9 @@
 Creator Reset Day 3 - Your whole January plan in one prompt (keyword PLAN)
 Voice: ElevenLabs, Eryn. Version B (Creedom), chosen by the owner. About 24 s (about 60 words).
 Arc: the story loop (stakes, big question, head fake, re-hook); see nxtlvl-social-video section 3.
-Lines that describe Creedom wait for the owner's screen recording of Creedom answering the prompt.
+Checked against the owner's screen recording (Dec 16, @creators.100x): Cree answers "I built 31 January reels around what
+already works on your page", and each idea has a type, a spoken hook, a format, a 3-part series marker and a sound-off rewrite.
+Recorded by the owner (Eryn), 25.97 s; used as recorded.
 
 [confident] Skip the resolutions. January starts next week... and you don't have one reel planned.
 [clear] One prompt fixes that. Paste it into Creedom... Cree reads your page, and plans thirty-one days of reels.

@@ -1,0 +1,367 @@
+[
+{
+"kind": "es_boom",
+"t": 0,
+"gain": -6
+},
+{
+"kind": "marker",
+"t": 0.26,
+"gain": -2
+},
+{
+"kind": "marker",
+"t": 0.52,
+"gain": -2
+},
+{
+"kind": "marker",
+"t": 0.8,
+"gain": -2
+},
+{
+"kind": "es_swish",
+"t": 1.25,
+"gain": -8
+},
+{
+"kind": "es_whoosh_tech",
+"t": 1.45,
+"gain": -10
+},
+{
+"kind": "es_glasspop",
+"t": 1.8,
+"gain": -6
+},
+{
+"kind": "tick",
+"t": 2.66,
+"gain": -4
+},
+{
+"kind": "es_whoosh_tech",
+"t": 3.26,
+"gain": -12
+},
+{
+"kind": "tick",
+"t": 3.51,
+"gain": -10
+},
+{
+"kind": "es_swish",
+"t": 3.69,
+"gain": -12
+},
+{
+"kind": "tick",
+"t": 3.71,
+"gain": -12
+},
+{
+"kind": "buzz",
+"t": 4.79,
+"gain": -10
+},
+{
+"kind": "es_whoosh_tech",
+"t": 6.0,
+"gain": -10
+},
+{
+"kind": "typing",
+"t": 6.28,
+"gain": -8
+},
+{
+"kind": "typing",
+"t": 6.73,
+"gain": -10
+},
+{
+"kind": "shimmer",
+"t": 6.8,
+"gain": -12
+},
+{
+"kind": "es_glasspop",
+"t": 7.03,
+"gain": -8
+},
+{
+"kind": "es_swish",
+"t": 7.8,
+"gain": -16
+},
+{
+"kind": "es_whoosh_tech",
+"t": 7.86,
+"gain": -12
+},
+{
+"kind": "es_swish",
+"t": 8.11,
+"gain": -8
+},
+{
+"kind": "es_glasspop",
+"t": 8.56,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 8.98,
+"gain": 0
+},
+{
+"kind": "es_whoosh_tech",
+"t": 9.02,
+"gain": -12
+},
+{
+"kind": "es_swish",
+"t": 9.59,
+"gain": -12
+},
+{
+"kind": "tick",
+"t": 9.99,
+"gain": -10
+},
+{
+"kind": "tick",
+"t": 10.27,
+"gain": -10
+},
+{
+"kind": "tick",
+"t": 10.55,
+"gain": -10
+},
+{
+"kind": "es_notif",
+"t": 10.66,
+"gain": -10
+},
+{
+"kind": "es_whoosh_tech",
+"t": 11.36,
+"gain": -12
+},
+{
+"kind": "tick",
+"t": 11.61,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 11.678,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 11.746,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 11.814,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 11.882,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 11.95,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.018,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.086,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.154,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.222,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.29,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.358,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.426,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.494,
+"gain": -9
+},
+{
+"kind": "revwhoosh",
+"t": 12.56,
+"gain": -10
+},
+{
+"kind": "tick",
+"t": 12.562,
+"gain": -9
+},
+{
+"kind": "tick",
+"t": 12.63,
+"gain": -9
+},
+{
+"kind": "es_success",
+"t": 12.664,
+"gain": -8
+},
+{
+"kind": "es_swish",
+"t": 13.11,
+"gain": -12
+},
+{
+"kind": "es_swish",
+"t": 13.9,
+"gain": -14
+},
+{
+"kind": "es_glasspop",
+"t": 15.38,
+"gain": -6
+},
+{
+"kind": "riser",
+"t": 16.06,
+"gain": -6
+},
+{
+"kind": "shimmer",
+"t": 17.93,
+"gain": -10
+},
+{
+"kind": "buzz",
+"t": 19.15,
+"gain": -6
+},
+{
+"kind": "es_swish",
+"t": 19.56,
+"gain": -8
+},
+{
+"kind": "revwhoosh",
+"t": 19.92,
+"gain": -6
+},
+{
+"kind": "shimmer",
+"t": 20.37,
+"gain": -8
+},
+{
+"kind": "es_success",
+"t": 20.47,
+"gain": -12
+},
+{
+"kind": "es_whoosh_tech",
+"t": 20.98,
+"gain": -14
+},
+{
+"kind": "es_glasspop",
+"t": 21.03,
+"gain": -10
+},
+{
+"kind": "es_glasspop",
+"t": 21.18,
+"gain": -6
+},
+{
+"kind": "click",
+"t": 22.56,
+"gain": 2
+},
+{
+"kind": "es_boom",
+"t": 23.01,
+"gain": -10
+},
+{
+"kind": "es_swish",
+"t": 23.22,
+"gain": -10
+},
+{
+"kind": "es_swish",
+"t": 23.36,
+"gain": -16
+},
+{
+"kind": "click",
+"t": 23.68,
+"gain": -4
+},
+{
+"kind": "click",
+"t": 23.75,
+"gain": -4
+},
+{
+"kind": "click",
+"t": 23.82,
+"gain": -4
+},
+{
+"kind": "click",
+"t": 23.89,
+"gain": -4
+},
+{
+"kind": "es_glasspop",
+"t": 24.03,
+"gain": -4
+},
+{
+"kind": "es_notif",
+"t": 24.51,
+"gain": -6
+},
+{
+"kind": "es_glasspop",
+"t": 25.3,
+"gain": -8
+},
+{
+"kind": "es_swish",
+"t": 26.48,
+"gain": -14
+}
+]
