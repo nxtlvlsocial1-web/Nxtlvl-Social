@@ -110,19 +110,42 @@ dimmer.position.z = CFG.dimZ ?? 0.45; scene.add(dimmer);
 const CW = 0.64, CH = 1.08, CD = 0.014;
 const cardGeo = new RoundedBoxGeometry(CW, CH, CD, 2, 0.006);
 let backTexture;
-function makeBackTex() {
+// Card back: Ely Tarot branding (client logo on a cream disc with a gold ring, wordmark, URL) on midnight violet with a gold frame.
+// The fronts are unchanged.
+function makeBackTex(logo) {
   return canvasTex(1024, 1728, (x, w, h) => {
     x.scale(2, 2); w = 512; h = 864;
+    const cx = w / 2, cy = 352;
     const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#2c0f5c"); g.addColorStop(0.55, "#1a0840"); g.addColorStop(1, "#13072e");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.strokeStyle = GOLD(x, 0, h); x.fillStyle = GOLD(x, 0, h);
-    x.lineWidth = 9; x.strokeRect(16, 16, w - 32, h - 32); x.lineWidth = 3; x.strokeRect(34, 34, w - 68, h - 68);
-    const cx = w / 2, cy = h / 2 - 16; x.lineWidth = 4;
-    for (const r of [185, 160, 96]) { x.beginPath(); x.arc(cx, cy, r, 0, PI * 2); x.stroke(); }
-    for (let i = 0; i < 12; i++) { const a = (i / 12) * PI * 2; x.beginPath(); x.moveTo(cx + Math.cos(a) * 96, cy + Math.sin(a) * 96); x.lineTo(cx + Math.cos(a) * 160, cy + Math.sin(a) * 160); x.stroke(); }
-    starPath(x, cx, cy, 72, 29, 8); x.fill();
-    for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 128, cy - 265, 27, 0, PI * 2); x.fill(); x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc(cx + s * 128 + s * 11, cy - 269, 24, 0, PI * 2); x.fill(); x.globalCompositeOperation = "source-over"; }
-    x.textAlign = "center"; x.textBaseline = "middle"; x.font = '700 40px "Cinzel"'; x.fillText("ELY TAROT", cx, h - 118);
+    const v = x.createRadialGradient(cx, cy, 20, cx, cy, 330); v.addColorStop(0, "rgba(120,60,200,.45)"); v.addColorStop(1, "rgba(120,60,200,0)");
+    x.fillStyle = v; x.fillRect(0, 0, w, h);
+    const gold = GOLD(x, 0, h);
+    x.strokeStyle = gold; x.fillStyle = gold;
+    x.lineWidth = 9; x.strokeRect(16, 16, w - 32, h - 32); x.lineWidth = 2.5; x.strokeRect(34, 34, w - 68, h - 68);
+    for (const [sx, sy] of [[58, 58], [w - 58, 58], [58, h - 58], [w - 58, h - 58]]) { starPath(x, sx, sy, 13, 3.5, 4); x.fill(); }
+    // starfield
+    x.globalAlpha = 0.7; for (let i = 0; i < 46; i++) { const px = 50 + rnd() * (w - 100), py = 50 + rnd() * (h - 100); if (Math.hypot(px - cx, py - cy) < 200 || (py > 560 && py < 720)) continue; x.beginPath(); x.arc(px, py, 0.8 + rnd() * 1.6, 0, PI * 2); x.fill(); }
+    x.globalAlpha = 1;
+    // glow + rings around the logo disc
+    const hg = x.createRadialGradient(cx, cy, 140, cx, cy, 215); hg.addColorStop(0, "rgba(255,200,110,.5)"); hg.addColorStop(1, "rgba(255,200,110,0)");
+    x.fillStyle = hg; x.beginPath(); x.arc(cx, cy, 215, 0, PI * 2); x.fill();
+    x.fillStyle = gold; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, 178, 0, PI * 2); x.stroke();
+    x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, 188, 0, PI * 2); x.stroke();
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * PI * 2; x.beginPath(); x.arc(cx + Math.cos(a) * 183, cy + Math.sin(a) * 183, i % 6 ? 2 : 4, 0, PI * 2); x.fill(); }
+    for (let i = 0; i < 4; i++) { const a = (i / 4) * PI * 2 - PI / 2; starPath(x, cx + Math.cos(a) * 206, cy + Math.sin(a) * 206, 12, 3, 4); x.fill(); }
+    const d = x.createRadialGradient(cx, cy - 30, 10, cx, cy, 152); d.addColorStop(0, "#fffaf0"); d.addColorStop(0.65, "#fff1dc"); d.addColorStop(1, "#f6dcae");
+    x.fillStyle = d; x.beginPath(); x.arc(cx, cy, 152, 0, PI * 2); x.fill();
+    x.strokeStyle = gold; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, 152, 0, PI * 2); x.stroke();
+    if (logo) x.drawImage(logo, cx - 124, cy - 124, 248, 248);
+    // wordmark, divider, URL
+    x.fillStyle = gold; x.textAlign = "center"; x.textBaseline = "middle";
+    x.letterSpacing = "6px"; x.font = '800 58px "Cinzel"'; x.fillText("ELY TAROT", cx + 3, 612);
+    x.letterSpacing = "0px"; x.strokeStyle = gold; x.lineWidth = 1.5;
+    for (const sgn of [-1, 1]) { x.beginPath(); x.moveTo(cx + sgn * 22, 660); x.lineTo(cx + sgn * 150, 660); x.stroke(); }
+    x.save(); x.translate(cx, 660); x.rotate(PI / 4); x.fillRect(-6, -6, 12, 12); x.restore();
+    x.font = 'italic 600 25px "Playfair"'; x.fillStyle = "#f8e3b0"; x.fillText("When you need divine guidance", cx, 704);
+    x.font = '700 24px "Inter"'; x.fillStyle = "#f5c35a"; x.letterSpacing = "2px"; x.fillText("elytarot.com", cx + 1, 770); x.letterSpacing = "0px";
   });
 }
 const frontTex = (img) => canvasTex(1024, 1728, (x, w, h) => { x.fillStyle = GOLD(x, 0, h); x.fillRect(0, 0, w, h); x.drawImage(img, 18, 18, w - 36, h - 36); });
@@ -689,8 +712,8 @@ function renderAt(t) {
 }
 let built = false;
 async function build() {
-  await Promise.all([document.fonts.load('800 120px "Cinzel"'), document.fonts.load('italic 600 54px "Playfair"'), document.fonts.ready]);
-  backTexture = makeBackTex();
+  await Promise.all([document.fonts.load('800 120px "Cinzel"'), document.fonts.load('italic 600 54px "Playfair"'), document.fonts.load('700 24px "Inter"'), document.fonts.ready]);
+  backTexture = makeBackTex(await loadImg("assets/img/logo.png").catch(() => null));
   await loadFronts(E.names);
   E.build();
   built = true;
