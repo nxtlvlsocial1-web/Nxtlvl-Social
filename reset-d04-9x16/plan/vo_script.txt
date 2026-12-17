@@ -1,0 +1,15 @@
+Creator Reset 2027 · Day 4 of 20 · "Instagram stopped judging reels one at a time"
+ElevenLabs voiceover script (voice: Eryn, model: Eleven v3 so the mood brackets work). Paste everything below the line.
+About 62 words, about 26 seconds. No Creedom in the reel; Creedom goes in the SERIES PDF.
+Fact check: Meta Q3 2026 earnings call, Oct 21 2026, CFO Susan Li: "our upgraded model architecture that ranks
+sequences of Reels at a time instead of evaluating each Reel independently".
+--------------------------------------------------------------------------------
+[serious] Instagram stopped judging your reels one at a time.
+
+[clear] Meta said it in October: Reels are ranked in sequences.
+
+[fast] So post in parts. Use the same cover every time. End each reel by naming the next one... like this series.
+
+[honest] Meta didn't share details. But a series gives people a reason to watch the next one.
+
+[warm] Comment SERIES for my cover template.
