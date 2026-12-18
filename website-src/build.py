@@ -425,25 +425,14 @@ def home():
     <div class="btns" data-rise><a class="btn btn-primary" href="/contact">Book a free call {a}</a><a class="btn btn-ghost" href="#equation">Compare the cost</a></div>
     <p class="hero-note" data-rise><span>Cancel at the end of any month</span><span>A person checks the work</span><span>You own everything</span></p>
    </div>
-   <div class="hero-demo" data-nosnippet data-rise>
-    <img class="hero-demo-m" src="/img/pose-phone.webp" width="360" height="456" alt="" decoding="async">
-    <div class="phone" data-ui data-phone>
-      <div class="ph-head"><span class="ph-av" aria-hidden="true">CA</span><div><b>Café Aroma</b><small>Business account</small></div>{brand("whatsapp", cls="ph-wa")}</div>
-      <div class="ph-body" data-ph-body>
-        <div class="ph-day">Today</div>
-        <div class="ph-msg in">Are you open tonight? Table for 4 at 9?<small>11:42 pm</small></div>
-        <div class="ph-msg out">Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?<small>11:42 pm</small></div>
-        <div class="ph-chip">Replied in 1.2 s · booking offered</div>
-      </div>
-    </div>
-    <p class="hero-demo-l" id="demo-l">Example: a café's Reply Agent. Pick a customer message.</p>
-    <div class="try-qs" role="group" aria-labelledby="demo-l">
-      <button type="button" class="try-q" aria-pressed="true">Are you open tonight? Table for 4 at 9?</button>
-      <button type="button" class="try-q" aria-pressed="false">Do you have vegan options?</button>
-      <button type="button" class="try-q" aria-pressed="false">Birthday party for 20, any discount?</button>
-      <button type="button" class="try-q" aria-pressed="false">Kya aaj live music hai?</button>
-    </div>
-   </div>
+   <div class="stage" data-stage data-nosnippet data-rise><div class="stage-in" aria-hidden="true">
+    <div class="stage-floor"></div>
+    <div class="stage-shadow"></div>
+    <img class="stage-mascot" src="/img/mascot.webp" width="480" height="582" alt="" fetchpriority="high" decoding="async">
+    <div class="card3d k1">{brand("whatsapp")}<div><b>Table for 4 booked</b><small>WhatsApp, 11:43 pm</small></div></div>
+    <div class="card3d k2">{brand("meta")}<div><b>New lead from Meta ads</b><small>Sent to the owner</small></div></div>
+    <div class="card3d k3">{brand("instagram")}<div><b>"Price?" answered in seconds</b><small>Reply Agent</small></div></div>
+   </div><p class="stage-l">Nextyy, our mascot, with example agent activity</p></div>
   </div>
 </section>
 
@@ -501,6 +490,35 @@ def home():
       </div>
     </div>
   <div class="logos" data-rise><p>Works with the platforms your customers already use</p><div class="plat" role="list" aria-label="Platforms: {tools_txt}">{mq}</div></div>
+</section>
+
+<section class="sec frame" id="try" data-sec aria-labelledby="try-h">
+  <div class="try">
+    <div class="try-copy">
+      <h2 id="try-h" data-rise>Send it a message</h2>
+      <p class="soft" data-rise>Pick something a customer might send at midnight. The Reply Agent answers the way it would on your WhatsApp: in seconds, in English or Hinglish, and it hands the conversation to a person when it should.</p>
+      <p class="try-note" data-rise>Your agent learns your own menu, prices, timings and tone before it goes live.</p>
+    </div>
+  <div class="chat-demo" data-nosnippet data-rise>
+   <img class="chat-demo-m" src="/img/pose-phone.webp" width="360" height="456" alt="" decoding="async">
+   <div class="phone" data-ui data-phone>
+     <div class="ph-head"><span class="ph-av" aria-hidden="true">CA</span><div><b>Café Aroma</b><small>Business account</small></div>{brand("whatsapp", cls="ph-wa")}</div>
+     <div class="ph-body" data-ph-body>
+       <div class="ph-day">Today</div>
+       <div class="ph-msg in">Are you open tonight? Table for 4 at 9?<small>11:42 pm</small></div>
+       <div class="ph-msg out">Hi! Yes, we're open till 11 tonight. I can hold a table for 4 at 9:00 pm. Shall I book it in your name?<small>11:42 pm</small></div>
+       <div class="ph-chip">Replied in 1.2 s · booking offered</div>
+     </div>
+   </div>
+   <p class="chat-demo-l" id="demo-l">Example: a café's Reply Agent. Pick a customer message.</p>
+   <div class="try-qs" role="group" aria-labelledby="demo-l">
+     <button type="button" class="try-q" aria-pressed="true">Are you open tonight? Table for 4 at 9?</button>
+     <button type="button" class="try-q" aria-pressed="false">Do you have vegan options?</button>
+     <button type="button" class="try-q" aria-pressed="false">Birthday party for 20, any discount?</button>
+     <button type="button" class="try-q" aria-pressed="false">Kya aaj live music hai?</button>
+   </div>
+  </div>
+  </div>
 </section>
 
 <section class="sec frame" id="agents" data-sec aria-labelledby="ag-h">
