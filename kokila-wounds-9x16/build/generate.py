@@ -81,19 +81,21 @@ def show(sel, t0, t1):
 
 SPLIT_END = 32                        # the split runs to "That's it." (after the parent's sentence)
 # top of the split: (start word, clip in assets/video, media start); cross-dissolves between them
-TOP_VIDS = [(0, "t_hook", 0.0)]   # hurt little boy stares into the lens, the whole split
+TOP_VIDS = [(0, "t_hook", 0.0)]   # v8: Indian boy by a sunlit curtain, looking up, pensive, the whole split
 QUOTE = (25, 32, "Why can't you be more like <b>him?</b>")
-# full-screen B-roll: (first word, word after the last, clip, media start)
+# v8 (owner: clips should feel positive and look beautiful): warm, soft-light clips; the brain still recoloured light
 FULL_REFS = [(36, 43, "f_brain", 0.0),         # Because your brain's threat system, the amygdala,   (amygdala lights up)
-             (49, 52, "f_tiger", 0.0),         # a tiger and
-             (52, 55, "f_boy", 0.0),           # a parent's disappointment.   (the child on the receiving end)
+             (49, 52, "f_tiger", 0.0),         # a tiger and   (Bengal tiger on a forest track)
+             (52, 55, "f_boy", 0.0),           # a parent's disappointment.   (the boy closes his eyes, sighs)
              (55, 62, "f_brain", 0.0),         # Both feel like danger to the brain.   (amygdala alarm)
-             (62, 69, "f_blood", 0.0),         # So it floods you with cortisol   (blood rushing, cortisol gauge fills)
+             (62, 69, "f_flood", 0.0),         # So it floods you with cortisol   (amber ink floods the water, cortisol gauge fills)
              (69, 87, "f_brain", 0.0),         # and shuts down the brain's prefrontal cortex ... focus.   (PFC goes dark, checklist)
-             (87, 96, "f_cry", 0.0),           # And tells you one thing, you're not good enough.
-             (96, 100, "f_years", 0.0),        # On repeat for years.   (diary pages riffle, the stamp slams again and again)
-             (118, 129, "f_trained", 0.0),     # Your brain was just doing what it was trained to do.   (signals on one path)
-             (129, 135, "f_retrain", 0.0)]     # And what's trained can be retrained.   (a new pathway is drawn)     # And what's trained can be retrained.
+             (87, 96, "f_rain", 0.0),          # And tells you one thing, you're not good enough.   (rain on glass, golden bokeh)
+             (96, 100, "f_years", 0.0),        # On repeat for years.   (clouds drifting, the stamp slams again and again)
+             (112, 118, "f_broken", 0.0),      # Which means you were never broken.   (reaching for the sun)
+             (118, 129, "f_road", 0.0),        # Your brain was just doing what it was trained to do.   (one winding road: the trained path)
+             (129, 135, "f_sunrise", 0.0)]     # And what's trained can be retrained.   (sunrise over mist, a new pathway)
+END_CLIP = (151, "f_hug")                      # They need to know it wasn't their fault.   (mother and daughter, golden hour) to the end
 
 
 # ------------------------------------------------------------------------------------------------ captions
@@ -239,6 +241,14 @@ def layout():
         js(f'tl.to("#{vid}", {{scale: 1.06, duration: {max(.3, t1 - t0 - .5):.2f}, ease: "none"}}, {t0 + .5:.3f});')
         if k == 0 or FULL_REFS[k - 1][1] != a:            # no whoosh on a quick cut from one clip to the next
             CUES.append((t0 - .05, "whoosh"))
+    ea, eclip = END_CLIP                               # the closing clip runs under the last title to the end
+    vid = nid("fv")
+    OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{eclip}.mp4" data-start="{CUT(ea):.3f}" data-duration="{DUR - CUT(ea):.3f}" '
+                f'data-media-start="0.000" data-track-index="7" muted playsinline></video>')
+    show(f"#{vid}", CUT(ea), DUR)
+    js(f'tl.fromTo("#{vid}", {{opacity: 0, scale: 1.08}}, {{opacity: 1, scale: 1.0, duration: .6, ease: "power2.out", immediateRender: false}}, {CUT(ea):.3f});')
+    js(f'tl.to("#{vid}", {{scale: 1.05, duration: {DUR - CUT(ea) - .6:.2f}, ease: "none"}}, {CUT(ea) + .6:.3f});')
+    CUES.append((CUT(ea) - .05, "shimmer"))
     AMY, PFC = (430, 800), (285, 680)           # on f_brain (1080x1920): amygdala, prefrontal cortex
     brain_tag(T(39) - .05, CUT(43), *AMY, 150, 130, "AMYGDALA", "threat system", side="right", ly=380)
     title3d(T(50) - .05, CUT(52), "", "Tiger")
@@ -253,8 +263,9 @@ def layout():
     stamp(T(92) - .05, CUT(96) + .1, "You're not<br>good enough")
     stamp_repeat(CUT(96) + .05, CUT(100), "You're not<br>good enough", ["AGE 6", "AGE 12", "AGE 18"])
     strike_to(T(100) - .05, T(105) - .05, line_end(111), "Personality trait", "Biological response")
-    pathway(CUT(118), CUT(129), [(140, 760), (330, 560), (560, 980), (760, 720), (900, 600), (960, 640), (980, 470)],
-            "THREAT &rarr; ALARM", "a trained pathway", ly=1080)
+    pathway(CUT(118), CUT(129), [(600, 850), (430, 930), (490, 1040), (640, 1110), (900, 1200), (1010, 1290), (1050, 1380),
+                                 (1000, 1480), (930, 1600), (870, 1710), (780, 1800), (600, 1860), (500, 1880)],   # along the road in f_road
+            "THREAT &rarr; ALARM", "a trained pathway", ly=330)
     flip_word(T(129) - .05, T(132) - .1, CUT(135), "TRAINED", "RETRAINED")
     pathway(T(130) - .05, CUT(135), [(120, 1000), (320, 640), (520, 1060), (700, 760), (820, 560), (900, 820), (980, 620)],
             "NEW PATHWAY", "it can be rewired", color="46,204,113", loops=False, ly=1080)
@@ -388,7 +399,7 @@ def pathway(t0, t1, pts, label, sub, color="227,32,43", t_draw=None, loops=True,
 
 
 def share():
-    ref = CUT(SPLIT_END) + sum(CUT(b) - CUT(a) for a, b, _, _ in FULL_REFS)
+    ref = CUT(SPLIT_END) + sum(CUT(b) - CUT(a) for a, b, _, _ in FULL_REFS) + DUR - CUT(END_CLIP[0])
     return ref, ref / DUR
 
 
@@ -485,11 +496,11 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
   border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }}
 #kw .kws {{ margin-top: 18px; font: 800 34px/1.2 "Inter"; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.6); }}
 .topv {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {SEAM}px; object-fit: cover; opacity: 0; }}
-#quote {{ position: absolute; left: 14px; top: 300px; width: 272px; text-align: left; z-index: 7; opacity: 0; }}
+#quote {{ position: absolute; left: 700px; top: 28px; width: 366px; text-align: left; z-index: 7; opacity: 0; }}
 #quote .qb {{ position: relative; display: inline-block; background: #fff; border-radius: 34px; padding: 18px 22px 22px; max-width: 860px;
-  font: italic 900 40px/1.08 "Mont"; color: #111; box-shadow: 0 22px 50px rgba(0,0,0,.45); }}
+  font: italic 900 40px/1.08 "Mont"; color: #111; box-shadow: 0 18px 40px rgba(0,0,0,.28); }}
 #quote .qb b {{ color: #e3202b; }}
-#quote .qb::after {{ content: ""; position: absolute; right: -30px; top: 55%; border: 16px solid transparent; border-left: 22px solid #fff; border-bottom: 18px solid #fff; }}
+#quote .qb::after {{ content: ""; position: absolute; left: 34px; bottom: -30px; border: 16px solid transparent; border-top: 22px solid #fff; border-left: 18px solid #fff; }}
 .stamp {{ position: absolute; left: 0; right: 0; top: 330px; text-align: center; z-index: 9; opacity: 0; }}
 .spb {{ display: inline-block; font: italic 900 84px/1.04 "Mont"; color: #e3202b; text-transform: uppercase; padding: 18px 40px 24px;
   border: 12px solid #e3202b; border-radius: 26px; background: rgba(255,255,255,.88); box-shadow: 0 20px 50px rgba(0,0,0,.4); }}
