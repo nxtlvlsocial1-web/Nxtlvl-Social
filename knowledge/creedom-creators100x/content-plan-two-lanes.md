@@ -21,9 +21,9 @@ people it brings in. Change the ratio once Insights show which lane brings follo
 
 ## Lane A ideas (each fact re-checked against the primary source before scripting)
 
-1. **Trial Reels: test before your followers see it.** Post a reel to non-followers only; share it later, or let
+1. **Trial Reels: test before your followers see it.** ON HOLD (Dec 18): not enabled on the Creators 100X page, so we can't record it. Reported requirements: public professional account, about 200+ followers, eligible for recommendations. Post a reel to non-followers only; share it later, or let
    Instagram share it automatically if it does well in the first 72 hours. Official since Dec 2024; scheduling added later.
-2. **Stop reading views. Read rates.** Mosseri's advice: sends per reach, likes per reach, average watch time.
+2. **Stop reading views. Read rates.** NEXT (keyword RATES). Mosseri's advice: sends per reach, likes per reach, average watch time.
 3. **Hashtags won't grow you.** Mosseri says they barely affect reach, and Instagram now caps posts at 5 (check the cap first).
 4. **Reposting other people's reels hides you.** Accounts that mostly post others' content aren't recommended to
    non-followers; use the repost button or a collab post instead.
