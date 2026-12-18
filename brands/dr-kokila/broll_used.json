@@ -1,4 +1,16 @@
 {
+ "gen:happywan-hook-a": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "t_hook"
+  }
+ ],
+ "gen:happywan-hook-b": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "t_hook/f_boy"
+  }
+ ],
  "pexels:10220590": [
   {
    "project": "kokila-sixthings-9x16",
