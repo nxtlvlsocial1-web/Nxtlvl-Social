@@ -81,12 +81,12 @@ def show(sel, t0, t1):
 
 SPLIT_END = 32                        # the split runs to "That's it." (after the parent's sentence)
 # top of the split: (start word, clip in assets/video, media start); cross-dissolves between them
-TOP_VIDS = [(0, "t_hook", 0.0)]   # v8: Indian boy by a sunlit curtain, looking up, pensive, the whole split
+TOP_VIDS = [(0, "t_hook", 0.0)]   # v9: generated mother-and-son scene (she reads his paper, then says the line; his eyes drop)
 QUOTE = (25, 32, "Why can't you be more like <b>him?</b>")
 # v8 (owner: clips should feel positive and look beautiful): warm, soft-light clips; the brain still recoloured light
 FULL_REFS = [(36, 43, "f_brain", 0.0),         # Because your brain's threat system, the amygdala,   (amygdala lights up)
              (49, 52, "f_tiger", 0.0),         # a tiger and   (Bengal tiger on a forest track)
-             (52, 55, "f_boy", 0.0),           # a parent's disappointment.   (the boy closes his eyes, sighs)
+             (52, 55, "f_boy", 0.0),           # a parent's disappointment.   (the hook's boy, eyes down, hurt)
              (55, 62, "f_brain", 0.0),         # Both feel like danger to the brain.   (amygdala alarm)
              (62, 69, "f_flood", 0.0),         # So it floods you with cortisol   (amber ink floods the water, cortisol gauge fills)
              (69, 87, "f_brain", 0.0),         # and shuts down the brain's prefrontal cortex ... focus.   (PFC goes dark, checklist)
@@ -496,11 +496,11 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
   border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }}
 #kw .kws {{ margin-top: 18px; font: 800 34px/1.2 "Inter"; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.6); }}
 .topv {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {SEAM}px; object-fit: cover; opacity: 0; }}
-#quote {{ position: absolute; left: 700px; top: 28px; width: 366px; text-align: left; z-index: 7; opacity: 0; }}
+#quote {{ position: absolute; left: 24px; top: 520px; width: 400px; text-align: left; z-index: 7; opacity: 0; }}
 #quote .qb {{ position: relative; display: inline-block; background: #fff; border-radius: 34px; padding: 18px 22px 22px; max-width: 860px;
   font: italic 900 40px/1.08 "Mont"; color: #111; box-shadow: 0 18px 40px rgba(0,0,0,.28); }}
 #quote .qb b {{ color: #e3202b; }}
-#quote .qb::after {{ content: ""; position: absolute; left: 34px; bottom: -30px; border: 16px solid transparent; border-top: 22px solid #fff; border-left: 18px solid #fff; }}
+#quote .qb::after {{ content: ""; position: absolute; left: 70px; top: -30px; border: 16px solid transparent; border-bottom: 22px solid #fff; border-left: 18px solid #fff; }}
 .stamp {{ position: absolute; left: 0; right: 0; top: 330px; text-align: center; z-index: 9; opacity: 0; }}
 .spb {{ display: inline-block; font: italic 900 84px/1.04 "Mont"; color: #e3202b; text-transform: uppercase; padding: 18px 40px 24px;
   border: 12px solid #e3202b; border-radius: 26px; background: rgba(255,255,255,.88); box-shadow: 0 20px 50px rgba(0,0,0,.4); }}
