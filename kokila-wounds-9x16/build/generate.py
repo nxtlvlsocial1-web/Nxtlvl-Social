@@ -95,6 +95,7 @@ FULL_REFS = [(49, 52, "f_tiger", 0.0),         # a tiger and   (Bengal tiger on 
 # warm cream-peach stage, drawn in, gold signals running through it, the amygdala glowing, both threats flowing into it,
 # amber cortisol flooding out of it, the prefrontal cortex dimming. Spans of words, as in FULL_REFS.
 BRAIN_SPANS = [(36, 43), (55, 87)]
+BRAIN_CFG = {}
 END_CLIP = (151, "f_hug")                      # They need to know it wasn't their fault.   (mother and daughter, golden hour) to the end
 
 
@@ -251,14 +252,14 @@ def layout():
     CUES.append((CUT(ea) - .05, "shimmer"))
     AMY, PFC = (430, 800), (285, 680)           # on the brain stage (1080x1920): amygdala, prefrontal cortex
     brain_stage(AMY, PFC)
-    brain_tag(T(39) - .05, CUT(43), *AMY, 150, 130, "AMYGDALA", "threat system", side="right", ly=380)
+    brain_tag(T(39) - .05, CUT(43), *AMY, 150, 130, "AMYGDALA", "threat system", side="right", ly=1150, anchor="amy")
     title3d(T(50) - .05, CUT(52), "", "Tiger")
     title3d(T(53) - .05, CUT(55), "", "Parent's<br>disappointment")
     alarm_edge(CUT(55), CUT(62))
-    brain_tag(T(55) - .05, CUT(62), *AMY, 170, 150, "DANGER", "both, to the amygdala", side="right", ly=1190)
+    brain_tag(T(55) - .05, CUT(62), *AMY, 170, 150, "DANGER", "both, to the amygdala", side="right", ly=1150, anchor="amy")
     meter(T(64) - .1, CUT(69), "CORTISOL")
     brain_tag(T(72) - .1, T(80) - .1, *PFC, 330, 330, "PREFRONTAL CORTEX", "confidence &middot; focus", mode="off",
-              t_hit=T(74) + .25, side="left", ly=380)
+              t_hit=T(74) + .25, side="left", ly=330, anchor="pfc")
     checklist(T(80) - .05, T(87) + .05, [(T(82) - .05, "Confidence"), (T(83) - .05, "Decision-making"), (T(86) - .05, "Focus")],
               "PREFRONTAL CORTEX: SHUT DOWN", "&#10005;", bad=True)
     stamp(T(92) - .05, CUT(96) + .1, "You're not<br>good enough")
@@ -288,18 +289,19 @@ def stamp(t0, t1, txt):
     CUES.append((t0 + .3, "stamp"))
 
 
-def brain_tag(t0, t1, x, y, w, h, label, sub, mode="alarm", t_hit=None, side="right", ly=None):
+def brain_tag(t0, t1, x, y, w, h, label, sub, mode="alarm", t_hit=None, side="right", ly=None, anchor=None):
     """a glowing region on the brain clip (x, y = its centre on the 1080x1920 frame; w x h its size), a leader line and
     a label. mode "alarm": red glow pulses with ripples; "off": the region glows, then at t_hit flickers and goes dark"""
     i = nid("bt")
     col = "227,32,43" if mode == "alarm" else "120,220,255"
     ly = y - 260 if ly is None else ly
     lx = 120 if side == "left" else FW - 120
-    POST.append(f'<div class="bt" id="{i}">'
+    POST.append(f'<div class="bt{" anch" if anchor else ""}" id="{i}">'
                 f'<div class="btg" style="left:{x - w / 2:.0f}px;top:{y - h / 2:.0f}px;width:{w}px;height:{h}px;'
                 f'background:radial-gradient(ellipse at center, rgba({col},.95) 0%, rgba({col},.55) 38%, rgba({col},0) 70%)"></div>'
                 + "".join(f'<div class="btr" style="left:{x - w / 2:.0f}px;top:{y - h / 2:.0f}px;width:{w}px;height:{h}px;border-color:rgba({col},.9)"></div>' for _ in range(2 if mode == "alarm" else 0))
-                + f'<svg class="btl" viewBox="0 0 {FW} {FH}"><polyline points="{x:.0f},{y:.0f} {x + (lx - x) * .35:.0f},{ly:.0f} {lx:.0f},{ly:.0f}" /></svg>'
+                + f'<svg class="btl" viewBox="0 0 {FW} {FH}"><polyline points="{x:.0f},{y:.0f} {x + (lx - x) * .35:.0f},{ly:.0f} {lx:.0f},{ly:.0f}"'
+                + (f' data-anchor="{anchor}" data-lx="{lx}" data-ly="{ly}"' if anchor else '') + ' /></svg>'
                 f'<div class="btlab {side} m-{mode}" style="top:{ly - 54:.0f}px"><b>{label}</b><span>{sub}</span></div></div>')
     show(f"#{i}", t0, t1)
     js(f'tl.fromTo("#{i} .btg", {{scale: .2, opacity: 0}}, {{scale: 1, opacity: 1, duration: .45, ease: "back.out(2)", immediateRender: false}}, {t0:.3f});')
@@ -322,80 +324,33 @@ def brain_tag(t0, t1, x, y, w, h, label, sub, mode="alarm", t_hit=None, side="ri
 
 
 def brain_stage(AMY, PFC):
-    """v10: the animated brain (assets/img/brain_head.png + brain_rose.png, build/brain_layers.py) on a warm stage"""
-    import math
+    """v11: an original procedural 3D brain (assets/brain3d.js, three.js) on the warm stage. The brain, the amygdala's
+    glow, the two threat streams, the cortisol wave and the prefrontal cortex dimming all happen in WebGL; the labels,
+    chips, gauge and checklist stay HTML. BRAIN_CFG passes the cue times to the script."""
     import random
     rnd = random.Random(7)
     (a1, b1), (a2, b2) = BRAIN_SPANS
     T1, E1, T2, E2 = CUT(a1), CUT(b1), CUT(a2), CUT(b2)
+    chips = [("TIGER", 150, (190, 200)), ("A PARENT'S DISAPPOINTMENT", 238, (420, 290))]
+    BRAIN_CFG.update(T1=T1, E1=E1, T2=T2, E2=E2, tAmy=T(39) - .05, tDanger=T(55) - .05, tDangerEnd=CUT(62) - .1,
+                     tc=T(64) - .1, tcEnd=CUT(69), tPfc=T(72) - .1, tOff=T(74) + .65, chips=[c for _, _, c in chips])
     bokeh = "".join(f'<i class="bk" style="left:{rnd.randint(-60, 1000)}px;top:{rnd.randint(-60, 1800)}px;width:{d}px;height:{d}px;'
                     f'opacity:{rnd.uniform(.25, .6):.2f}"></i>' for d in [rnd.randint(90, 260) for _ in range(14)])
-    # gold signals running along short neural paths inside the brain (x 167-821, y 457-1028)
-    paths = [[(230, 760), (330, 560), (520, 520), (640, 600)], [(260, 900), (380, 980), (560, 940), (700, 860)],
-             [(330, 640), (440, 720), (560, 640), (760, 700)], [(780, 560), (700, 480), (520, 470), (400, 520)],
-             [(210, 640), (280, 820), (420, 860), (520, 790)], [(600, 980), (700, 900), (790, 820), (800, 700)],
-             [(420, 600), (480, 680), (620, 760), (720, 780)]]
-    sp = ""
-    for k, q in enumerate(paths):
-        L = round(_bez_len(q))
-        sp += (f'<path class="bsp{k}" d="M{q[0][0]},{q[0][1]} C{q[1][0]},{q[1][1]} {q[2][0]},{q[2][1]} {q[3][0]},{q[3][1]}" '
-               f'style="stroke-dasharray:70 {L + 200};stroke-dashoffset:70"/>')
-    # cortisol: amber droplets burst out of the amygdala and fill the head
-    drops = []
-    for k in range(48):
-        ang = rnd.uniform(0, 2 * math.pi)
-        r = rnd.uniform(120, 430)
-        tx, ty = AMY[0] + r * math.cos(ang) * 1.05, AMY[1] + r * math.sin(ang) * .85 - 60
-        d = rnd.randint(14, 34)
-        drops.append((tx - AMY[0], ty - AMY[1], d, rnd.uniform(0, .7), rnd.uniform(1.0, 1.6)))
-    dr = "".join(f'<i class="cd" style="left:{AMY[0] - d / 2}px;top:{AMY[1] - d / 2}px;width:{d}px;height:{d}px"></i>' for _, _, d, _, _ in drops)
-    # both threats flow into the amygdala
-    chips = [("TIGER", 150), ("A PARENT'S DISAPPOINTMENT", 238)]
-    arrows = [f'M{x0},{y0} C{x0 + 40},{y0 + 260} {AMY[0] - 160},{AMY[1] - 260} {AMY[0]},{AMY[1] - 40}' for x0, y0 in ((180, 214), (300, 302))]
-    OVER.append(f'<div id="bstage"><div class="bsbg"></div>{bokeh}<div id="bbrain"><div class="bgl"></div>'
-                f'<img class="bhd" src="assets/img/brain_head.png" alt=""><img class="brs" src="assets/img/brain_rose.png" alt="">'
-                f'<svg class="bsps" viewBox="0 0 {FW} {FH}">{sp}</svg>'
-                f'<div class="cfl" style="left:{AMY[0] - 450}px;top:{AMY[1] - 450}px"></div><div class="cds">{dr}</div>'
-                f'<div class="pfd" style="left:{PFC[0] - 230}px;top:{PFC[1] - 230}px"></div></div>'
-                f'<svg class="bars" viewBox="0 0 {FW} {FH}">' + "".join(f'<path class="bar{k}" d="{d}" style="stroke-dasharray:900;stroke-dashoffset:900"/>' for k, d in enumerate(arrows)) + '</svg>'
-                + "".join(f'<div class="bchip bc{k}" style="top:{y}px">{t}</div>' for k, (t, y) in enumerate(chips)) + '</div>')
+    OVER.append(f'<div id="bstage"><div class="bsbg"></div>{bokeh}<canvas id="brain3d" width="{FW}" height="{FH}"></canvas>'
+                + "".join(f'<div class="bchip bc{k}" style="top:{y}px">{t}</div>' for k, (t, y, _) in enumerate(chips)) + '</div>')
     for t0, t1 in ((T1, E1), (T2, E2)):
         show("#bstage", t0, t1)
-        js(f'tl.fromTo("#bstage", {{scale: 1.14, filter: "blur(10px)"}}, {{scale: 1.0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false}}, {t0:.3f});')
-        CUES.append((t0 - .05, "whoosh"))
-        # the brain breathes; the bokeh drifts; gold signals run through it
-        js(f'tl.fromTo("#bbrain", {{scale: 1.0}}, {{scale: 1.04, duration: {(t1 - t0) / 2:.2f}, repeat: 1, yoyo: true, ease: "sine.inOut", immediateRender: false}}, {t0:.3f});')
+        js(f'tl.fromTo("#bstage", {{scale: 1.1, filter: "blur(8px)"}}, {{scale: 1.0, filter: "blur(0px)", duration: .5, ease: "expo.out", immediateRender: false}}, {t0:.3f});')
         js(f'tl.fromTo("#bstage .bk", {{y: 0}}, {{y: -90, duration: {t1 - t0:.2f}, ease: "sine.inOut", stagger: .05, immediateRender: false}}, {t0:.3f});')
-        for k, q in enumerate(paths):
-            L = round(_bez_len(q))
-            d0 = t0 + .7 + k * .23
-            n = max(1, int((t1 - d0) / 1.3))
-            js(f'tl.fromTo("#bstage .bsp{k}", {{strokeDashoffset: 70}}, {{strokeDashoffset: {-L - 20}, duration: 1.1, repeat: {n - 1}, repeatDelay: .2, ease: "power1.inOut", immediateRender: false}}, {d0:.3f});')
-    # first appearance: the head, then the brain, draw in from left to right
-    js(f'tl.fromTo("#bstage .bhd", {{clipPath: "inset(0% 100% 0% 0%)"}}, {{clipPath: "inset(0% 0% 0% 0%)", duration: .9, ease: "power2.inOut", immediateRender: false}}, {T1 + .05:.3f});')
-    js(f'tl.fromTo("#bstage .brs", {{clipPath: "inset(0% 100% 0% 0%)"}}, {{clipPath: "inset(0% 0% 0% 0%)", duration: .9, ease: "power2.inOut", immediateRender: false}}, {T1 + .3:.3f});')
-    js(f'tl.fromTo("#bstage .bgl", {{opacity: 0, scale: .6}}, {{opacity: 1, scale: 1, duration: 1.0, ease: "power2.out", immediateRender: false}}, {T1 + .5:.3f});')
-    CUES.append((T1 + .3, "shimmer"))
-    # both threats: two chips drop in, their arrows draw into the amygdala
+        CUES.append((t0 - .05, "whoosh"))
+    CUES.append((T1 + .4, "shimmer"))
     tb = T(55) - .05
     for k in range(2):
-        tk = tb + k * .45
-        js(f'tl.fromTo("#bstage .bc{k}", {{opacity: 0, x: -60}}, {{opacity: 1, x: 0, duration: .35, ease: "back.out(1.8)", immediateRender: false}}, {tk:.3f});')
-        js(f'tl.fromTo("#bstage .bar{k}", {{strokeDashoffset: 900}}, {{strokeDashoffset: 0, duration: .6, ease: "power2.inOut", immediateRender: false}}, {tk + .2:.3f});')
-        CUES.append((tk, "pop"))
-    js(f'tl.to("#bstage .bchip, #bstage .bars", {{opacity: 0, duration: .3}}, {CUT(62) - .3:.3f});')
-    # cortisol floods out of the amygdala
-    tc = T(64) - .1
-    js(f'tl.fromTo("#bstage .cfl", {{opacity: 0, scale: .15}}, {{opacity: .85, scale: 1, duration: 1.4, ease: "power2.out", immediateRender: false}}, {tc:.3f});')
-    for k, (dx, dy, d, dl, du) in enumerate(drops):
-        js(f'tl.fromTo("#bstage .cd:nth-child({k + 1})", {{x: 0, y: 0, scale: 0, opacity: 0}}, {{x: {dx:.0f}, y: {dy:.0f}, scale: 1, opacity: .95, duration: {du:.2f}, ease: "power2.out", immediateRender: false}}, {tc + dl:.3f});')
-    js(f'tl.to("#bstage .cds", {{y: -40, duration: {CUT(69) - tc - .2:.2f}, ease: "sine.inOut"}}, {tc + .2:.3f});')
-    js(f'tl.to("#bstage .cds, #bstage .cfl", {{opacity: 0, duration: .5, ease: "power2.in"}}, {CUT(69) + .1:.3f});')
-    CUES.append((tc + .1, "whoosh_big"))
-    # the prefrontal cortex dims (after the "off" tag flickers out)
-    th = T(74) + .25
-    js(f'tl.fromTo("#bstage .pfd", {{opacity: 0}}, {{opacity: 1, duration: .5, ease: "power2.in", immediateRender: false}}, {th + .4:.3f});')
-    js(f'tl.to("#bstage .bsps", {{opacity: .35, duration: .5}}, {th + .4:.3f});')
+        js(f'tl.fromTo("#bstage .bc{k}", {{opacity: 0, x: -60}}, {{opacity: 1, x: 0, duration: .35, ease: "back.out(1.8)", immediateRender: false}}, {tb + k * .45:.3f});')
+        CUES.append((tb + k * .45, "pop"))
+    js(f'tl.to("#bstage .bchip", {{opacity: 0, duration: .3}}, {CUT(62) - .3:.3f});')
+    CUES.append((T(64), "whoosh_big"))
+    js(f'tl.to({{}}, {{duration: {DUR:.3f}, onUpdate: function () {{ if (window.__brainRender) window.__brainRender(tl.time()); }}}}, 0);')
 
 
 def alarm_edge(t0, t1):
@@ -596,6 +551,8 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 .btlab span {{ display: block; margin-top: 6px; font: 800 26px/1 "Inter"; letter-spacing: .2em; color: #555; text-transform: uppercase; }}
 .alarm {{ inset: 0; z-index: 7; box-shadow: inset 0 0 170px 40px rgba(240,112,112,.6); }}
 #bstage {{ position: absolute; inset: 0; overflow: hidden; opacity: 0; }}
+#brain3d {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
+.bt.anch .btg, .bt.anch .btr {{ display: none; }}
 #bstage .bsbg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 40% at 45% 38%, #ffd9dc 0%, rgba(255,217,220,0) 70%), linear-gradient(180deg, #fff6ec 0%, #fde3d3 60%, #fbd2c0 100%); }}
 #bstage .bk {{ position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,236,226,.5) 45%, rgba(255,236,226,0) 70%); }}
 #bbrain {{ position: absolute; inset: 0; transform-origin: 45% 40%; }}
@@ -661,6 +618,12 @@ def main():
       {"".join(POST)}
       <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-duration="{VDUR}" data-track-index="10" data-volume="1"></audio>
     </div>
+    <script>
+      window.__BRAIN_CFG = {json.dumps(BRAIN_CFG)};
+      window.__hf = window.__hf || {{}}; window.__hf.buildReady = window.__hf.buildReady || {{}};
+      window.__hf.buildReady["brain3d"] = new Promise(function (res) {{ window.__brainReady = res; }});
+    </script>
+    <script type="module" src="assets/brain3d.js"></script>
     <script>
       window.__timelines = window.__timelines || {{}};
       const tl = gsap.timeline({{ paused: true }});
