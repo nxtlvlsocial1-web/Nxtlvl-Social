@@ -23,5 +23,7 @@ Which one do you skip when you edit?
 
 - No facts to verify: this is editing technique only, with no platform or algorithm claims.
 - On-screen example words ("So here's the tip") are illustrative clips, not a real recording.
-- The checklist promised in the CTA (4 steps: one take, cut every gap, tiny tail, start mid-sentence) is still to make as
-  the CUTS PDF, with the Creedom partner page, a "Use Creedom with this" page and a Creedom checklist step.
+- The checklist promised in the CTA is `brands/creators-100x/pdf/creators100x_cuts.pdf` (7 pages: why gaps cost you,
+  the four cuts, Creedom partner page, "Use Creedom with jump cuts", checklist). Creedom claims use only the verified
+  lines in `knowledge/creedom-creators100x/creedom-brief.md`. Built without Cree poses (lost in the container reset);
+  rebuild with `present.png` / `phone.png` once they're re-uploaded.
