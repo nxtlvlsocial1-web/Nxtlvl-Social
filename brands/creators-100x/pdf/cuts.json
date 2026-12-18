@@ -1,0 +1,117 @@
+{
+  "title": [
+    "CUT EVERY",
+    "*BREATH*"
+  ],
+  "kicker": "Free checklist",
+  "subtitle": "The jump cut checklist: four cuts that take the gaps out of your reel, plus how to check every second in Creedom before you post.",
+  "tagline": "From the reel: your reel isn't too long, it's full of gaps",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why gaps *cost you*",
+      "intro": "Your reel isn't too long. It's full of seconds with nothing to watch.",
+      "steps": [
+        [
+          "What a gap is",
+          "The [breath] before a sentence. The [um]. The [pause] while you remember your line. The [restart] after a stumble."
+        ],
+        [
+          "Why it matters",
+          "During a gap there is nothing new to see or hear. That is the moment a viewer's thumb starts to move."
+        ],
+        [
+          "The fix",
+          "Film in one take, then cut every gap so your words sit touching. Same script, same words, a tighter reel."
+        ]
+      ],
+      "note": "A tip: zoom into the audio waveform in your editor. The flat lines between words are your gaps."
+    },
+    {
+      "type": "cards",
+      "heading": "The *four cuts*",
+      "per_page": 2,
+      "items": [
+        {
+          "tag": "Cut 1 · One take",
+          "line": "Film your [whole script] in one take. Keep rolling through every [mistake].",
+          "example": "Stumbled on a line? Pause, then say the whole sentence again. You'll cut the bad one later.",
+          "why": "One long take keeps your energy and lighting the same, so the cuts don't jump."
+        },
+        {
+          "tag": "Cut 2 · Delete every gap",
+          "line": "Delete every [breath], every [um], every [restart]. Leave the words [touching].",
+          "example": "\"So... um... here's the tip\" becomes \"So here's the tip\".",
+          "why": "Every second left on screen should have a word or a new picture in it."
+        },
+        {
+          "tag": "Cut 3 · Cut on the sound",
+          "line": "Cut right [before the first sound] of a word. Leave a [tiny tail] after the last one.",
+          "example": "Start the clip on the \"h\" of \"here's\", and keep a few frames after the last word so it doesn't clip.",
+          "why": "This is what stops jump cuts sounding choppy. The words flow, the breaths are gone."
+        },
+        {
+          "tag": "Cut 4 · Start mid-sentence",
+          "line": "Make [frame one] your [first word]. Cut the breath before it.",
+          "example": "Not \"(breath) Okay, so, your reel...\" but \"Your reel isn't too long.\"",
+          "why": "The cut most people forget is the very first one, and it's the one every viewer sees."
+        }
+      ]
+    },
+    {
+      "type": "partner",
+      "kicker": "Partner pick",
+      "heading": "Find the gaps *you missed*",
+      "logo": "brands/creedom/logo.png",
+      "intro": "Creedom is an AI coach for Instagram creators, and Cree is the assistant inside it. Give it your edited reel and it checks every second before you post.",
+      "points": [
+        "It watches the whole reel, second by second, like a real viewer would.",
+        "Each flag comes with the timestamp and the fix, so you change the right second, not the whole video.",
+        "It scores your reel out of 5, with a Pacing score next to Hook, Ending, Visuals, Audio and CTA.",
+        "Tap \"Give me editing instructions for the first 5 seconds\" to check your very first cut."
+      ],
+      "cta": "Check your cuts in Creedom",
+      "url": "https://link.creedom.ai/creators100x"
+    },
+    {
+      "type": "text",
+      "heading": "Use *Creedom* with jump cuts",
+      "intro": "Four steps, from your edit to a reel with no gaps left.",
+      "steps": [
+        [
+          "Open Creedom",
+          "Tap the button below, sign up and add your Instagram account."
+        ],
+        [
+          "Add your edit",
+          "Choose [Upload from phone] or [Paste a link] and ask Cree to check the reel."
+        ],
+        [
+          "Read the flags",
+          "Go through the SECOND BY SECOND breakdown. Each flagged moment has a timestamp and a fix: cut there first."
+        ],
+        [
+          "Check your first cut",
+          "Tap [Give me editing instructions for the first 5 seconds]. Fix what it flags, then post."
+        ]
+      ],
+      "link": {
+        "label": "Open Creedom",
+        "url": "https://link.creedom.ai/creators100x"
+      }
+    },
+    {
+      "type": "checklist",
+      "heading": "Your *jump cut* checklist",
+      "items": [
+        "Filmed the whole script in one take",
+        "Deleted every breath, every um, every restart",
+        "Cut right before the first sound of each word",
+        "Left a tiny tail after the last word",
+        "Frame one is my first word, not a breath",
+        "Checked the reel second by second in Creedom and fixed the flags"
+      ],
+      "closing": "Follow *@creators.100x* for the next one."
+    }
+  ]
+}
