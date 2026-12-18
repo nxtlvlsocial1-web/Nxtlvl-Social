@@ -34,10 +34,34 @@ Everything here is upright or close to the floor, slow enough to read, with no f
 | **Pose freeze** | lands and holds a sharp pose: one knee down, arms crossed, chin up | S8, S13 |
 | **Point at the crowd** | ends a move and points straight at the camera / crowd | S8 |
 
+## Which images go into each shot (Flow allows up to 3 Ingredients)
+
+The six approved character images are in `refs/`.
+
+| Shot | Ingredients |
+|---|---|
+| S1, S13 | Frames to Video with `rooftop_start.png` (below) |
+| S2 | `father.png` |
+| S3 | `arjun_16.png` |
+| S4, S5, S6 | `arjun_18.png` |
+| S7 | `arjun_25_office.png` |
+| S8, S9 | `arjun_25_battle.png` |
+| S10, S11 | `mother.png` |
+| S12 | `arjun_16.png`, `mother.png`, `father.png` |
+
+**Make `rooftop_start.png` first** (Flow image generation, with `arjun_16.png` as the reference):
+```
+The same 16-year-old Indian boy from the reference, same face, hair and clothes (oversized faded grey t-shirt, black
+track pants with a thin side stripe, worn white sneakers), standing on a flattened brown cardboard sheet on a night
+rooftop of an Indian apartment building, water tanks and warm city lights behind him, knees slightly bent, ready to
+dance. Low camera angle, full body in frame with space above his head, vertical 9:16, cinematic, warm sodium light,
+soft film grain, realistic photo.
+```
+
 ## Shot prompts
 
 ### S1: the hook (jump, freeze-frame in the edit)
-Frames to Video, start frame from `arjun_16.png` on the rooftop.
+Frames to Video, start frame `rooftop_start.png`.
 ```
 Night rooftop of an Indian apartment building, water tanks and warm city lights behind, a flattened brown cardboard
 sheet on the floor. A lean 16-year-old Indian boy with short messy black hair, an oversized faded grey t-shirt, black
@@ -142,7 +166,7 @@ No text, no subtitles. Audio: wind and city, no music, no speech.
 ```
 
 ### S13: the ending (same jump, he lands it)
-Frames to Video, the same start frame as S1.
+Frames to Video, the same start frame as S1 (`rooftop_start.png`).
 ```
 Night rooftop of an Indian apartment building, water tanks and warm city lights behind, a flattened brown cardboard
 sheet on the floor. A lean 16-year-old Indian boy with short messy black hair, an oversized faded grey t-shirt, black
@@ -152,7 +176,7 @@ motion, cinematic, soft film grain, warm sodium light. No text, no subtitles. Au
 music, no speech.
 ```
 
-## Character images (make these first, then use them as Ingredients)
+## Character images (done: approved versions saved in `refs/`)
 
 - **arjun_16.png:** Full-body photo of a lean 16-year-old Indian boy, short messy black hair, slight moustache fuzz,
   oversized faded grey t-shirt, black track pants, worn white sneakers, standing relaxed, plain dark background, soft
