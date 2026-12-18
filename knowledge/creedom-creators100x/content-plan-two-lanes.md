@@ -68,3 +68,18 @@ a Creedom step.
 - December 2026 updates (AI labels, skip rate, content protection): https://socialbee.com/blog/instagram-updates-news-features/ ;
   https://postd.ai/blog/news/instagram-new-features-december-2026
 - Series ranking (Day 4): Meta Q3 2026 earnings call transcript, Oct 21, 2026
+
+## Lane A, no-AI ideas (Dec 18): owner picked #8 CUTS first
+
+The no-AI list: PFP, HIGHLIGHTS, LINK, LIGHT, AUDIO, ONE, SAFE, CUTS, FRAME1, QUESTIONS, MIX, REPLY, TIME, STORY,
+STICKERS. Lane A's first funnel stays free of AI prompts and AI tools.
+
+### Reel: "Cut every breath" (project `cuts-9x16`, keyword CUTS), script v1 sent Dec 18, about 108 words
+
+[confident] Your reel isn't too long. It's full of gaps.
+[curious] The breath before a sentence. The "um". The pause while you remember your line.
+[serious] Each one is a second with nothing to watch. So cut them. Film your script in one take. Delete every breath, every "um", every restart. Leave the words touching.
+[curious] But won't it sound choppy?
+[conspiratorial] Here's the trick. Cut right before the first sound of a word. Leave a tiny tail after the last word.
+[excited] And the cut most people forget? The very first one. Your reel should start mid-sentence, not on the breath before it.
+[warm] Comment CUTS and I'll send you my jump cut checklist.
