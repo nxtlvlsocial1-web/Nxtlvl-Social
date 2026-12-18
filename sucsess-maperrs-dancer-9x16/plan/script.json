@@ -1,0 +1,9 @@
+[
+  {"id": "v1", "hi": "इस फ़्रीज़ के बाद... उसकी ज़िंदगी भी रुक गई।", "en": "After this freeze... his life stopped too.", "ex": 0.6, "cfg": 0.4},
+  {"id": "v2", "hi": "पापा ने कहा, ये नाचना बंद करो। जे ई ई की तैयारी करो।", "en": "Dad said: stop all this dancing, prepare for JEE.", "ex": 0.55, "cfg": 0.45},
+  {"id": "v3", "hi": "एक ही लड़का। एक ही टैलेंट। बस, एक फ़ैसला अलग।", "en": "Same boy. Same talent. One different decision.", "ex": 0.55, "cfg": 0.4},
+  {"id": "v4", "hi": "दोनों ने मेहनत की। पर सिर्फ़ एक... अपनी पहचान के साथ जी रहा है।", "en": "Both worked hard. Only one is living as himself.", "ex": 0.6, "cfg": 0.4},
+  {"id": "v5", "hi": "फ़र्क सिर्फ़ एक सवाल का था। क्या हमने उसे समझा?", "en": "The only difference was one question: did we understand him?", "ex": 0.65, "cfg": 0.35},
+  {"id": "v6", "hi": "सक्सेस मैपर्स का फ़्री इंस्टेंट सक्सेस स्कैन, बस दो मिनट में, आपके बच्चे की ताक़त और इंटरेस्ट समझने में मदद करता है।", "en": "Sucsess Maperrs' free Instant Success Scan: 2 minutes to start understanding your child's strengths and interests.", "ex": 0.5, "cfg": 0.5},
+  {"id": "v7", "hi": "कमेंट करो, मैप। फ़्री स्कैन का लिंक, हम भेज देंगे।", "en": "Comment MAP and we'll send you the free scan link.", "ex": 0.55, "cfg": 0.45}
+]
