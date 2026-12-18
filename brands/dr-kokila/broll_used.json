@@ -53,6 +53,12 @@
    "slot": ""
   }
  ],
+ "pexels:15499822": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_sunrise"
+  }
+ ],
  "pexels:16072503": [
   {
    "project": "kokila-sixthings-9x16",
@@ -89,6 +95,18 @@
    "slot": "f_trained"
   }
  ],
+ "pexels:3130376": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_rain"
+  }
+ ],
+ "pexels:33489859": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_hug"
+  }
+ ],
  "pexels:35003022": [
   {
    "project": "kokila-wounds-9x16",
@@ -107,10 +125,28 @@
    "slot": "f_years"
   }
  ],
+ "pexels:35437372": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_tiger"
+  }
+ ],
  "pexels:3801360": [
   {
    "project": "kokila-sixthings-9x16",
    "slot": ""
+  }
+ ],
+ "pexels:38237960": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_road"
+  }
+ ],
+ "pexels:39692150": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_broken"
   }
  ],
  "pexels:4173998": [
@@ -245,6 +281,12 @@
    "slot": "b_krodh_b"
   }
  ],
+ "pexels:6772135": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_years"
+  }
+ ],
  "pexels:6808078": [
   {
    "project": "kokila-sixthings-9x16",
@@ -371,6 +413,12 @@
    "slot": "earlier version"
   }
  ],
+ "pexels:7794281": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "f_flood"
+  }
+ ],
  "pexels:8045183": [
   {
    "project": "kokila-sixthings-9x16",
@@ -481,6 +529,12 @@
   {
    "project": "kokila-peace-9x16",
    "slot": "earlier version"
+  }
+ ],
+ "pexels:9347899": [
+  {
+   "project": "kokila-wounds-9x16",
+   "slot": "t_hook/f_boy"
   }
  ],
  "pexels:9393429": [
