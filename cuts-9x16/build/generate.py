@@ -468,9 +468,10 @@ for n, ch in enumerate(chunks):
             punch(f"#{cid}w{a}", max(0, cw[i][1] - 0.02), 1.06)
         else:
             to(f"#{cid}w{a}", {"opacity": 0, "y": 30}, {"opacity": 1, "y": 0}, cw[i][1] - 0.03, 0.16, "power3.out")
-        st(f"#{cid}w{a}", {"color": LIME}, cw[i][1]); st(f"#{cid}w{a}", {"color": PAPER}, we)
-        if words[a][1] == "key":
-            to(f"#{cid}w{a}", {"backgroundSize": "0% 24%"}, {"backgroundSize": "100% 24%"}, cw[i][1] + 0.05, 0.25, "power2.out")
+        # owner, Dec 18: no pink bar under words; the spoken word is lime, key words stay lime
+        st(f"#{cid}w{a}", {"color": LIME}, cw[i][1])
+        if words[a][1] != "key":
+            st(f"#{cid}w{a}", {"color": PAPER}, we)
 for k, (cid, t0, t1) in enumerate(CAPT):
     if k + 1 < len(CAPT):
         t1 = min(t1, CAPT[k + 1][1] - 0.01)
@@ -526,9 +527,9 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .mo {{ position: absolute; font: 700 22px Mono; letter-spacing: 2px; color: {DIM}; }}
 .mo.r {{ right: 40px; top: 30px; }}
 .mt {{ font: 700 22px Mono; letter-spacing: 2px; }}
-.hl {{ position: absolute; left: 116px; width: 860px; top: 322px; text-align: left; font: 800 104px Inter; line-height: .95;
+.hl {{ position: absolute; left: 116px; width: 860px; top: 410px; text-align: left; font: 800 104px Inter; line-height: .95;
   letter-spacing: -4px; color: {PAPER}; opacity: 0; z-index: 15; }}
-.hl span {{ display: inline-block; padding: 0 4px; background: linear-gradient({FUCH}, {FUCH}) no-repeat 0 90% / 0% 24%; }}
+.hl span {{ display: inline-block; padding: 0 4px; }}
 #hlloop {{ opacity: 0; }}
 .spk {{ position: absolute; opacity: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); z-index: 25; }}
 .wp {{ position: absolute; left: -1500px; top: -100px; width: 1300px; height: 2200px; background: {LIME}; z-index: 28; display: block; }}
