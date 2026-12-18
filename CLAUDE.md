@@ -43,6 +43,7 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Campaign kits and paid-social variants                  | `marketing`                                   |
 | Multi-shot stories, storyboards, shot lists             | `storytelling`                                |
 | Shot language, camera, lighting, colour grade prompts   | `cinematography`                              |
+| Watch a reel or YouTube link, break it down, write AI video prompts for YouMind | `watch-reel`            |
 | Prompting a specific fal model / choosing a default one | `fal-prompting`, `model-routing`              |
 | Title and outro frames: glitch, light-leak, logo outro  | `frame-glitch-title`, `frame-light-leak-cinema`, `frame-logo-outro` |
 | Frame-sequence video (HyperFrames / Remotion style)     | `video-hyperframes`                           |
@@ -141,7 +142,7 @@ are third-party as well. Don't edit them by hand; update them with `npx skills u
 The `plugin87/ux-ui-agent-skills` set expects its shared kit (tokens/, workflows/) at the repo root, which `npx skills add` does
 not install; without it those skills only apply their SKILL.md rules.
 
-Our own skills (currently `nxtlvl-social-video`) are ours to edit.
+Our own skills (currently `nxtlvl-social-video` and `watch-reel`) are ours to edit.
 
 ## Setup
 
@@ -155,6 +156,9 @@ Our own skills (currently `nxtlvl-social-video`) are ours to edit.
 - Seeing a reel from its link: `python3 tools/see_link.py URL --ears` (yt-dlp; frames, transcript, sound timeline).
   Never use the owner's cookies or pose as a browser; for a refused link, ask for the file and run `--file VIDEO.mp4`.
   Downloaded reels are references only, never reused.
+  When Instagram refuses anonymous access, or a YouTube video needs frames, fall back to
+  `python3 .claude/skills/watch-reel/scripts/watch.py URL OUT_DIR` (YepAPI for the post and frames, ElevenLabs for the
+  transcript; both keys come from the cloud proxy, or `YEPAPI_KEY` / `ELEVENLABS_API_KEY` locally; cents per reel).
 - Pexels stock clips by id without an API key: `python3 tools/pexels_fetch.py` (prefer UHD sources).
 
 ## Repo layout
