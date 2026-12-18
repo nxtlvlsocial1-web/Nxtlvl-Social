@@ -1,5 +1,8 @@
 # "Freeze": Google Flow prompt sheet (Sucsess Maperrs b-boy reel)
 
+> **Now using the lean version:** only 3 Flow clips are needed (see `LEAN_PLAN.md`). The 13 shots below are kept for
+> reference and as spares.
+
 Made in Google Flow (Veo). Every prompt below is self-contained: Flow does not remember the last shot, so each one
 repeats the character and the look. Copy them as they are.
 

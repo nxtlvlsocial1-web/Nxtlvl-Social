@@ -7,7 +7,7 @@ aspect: 1080x1920
 length: ~40 s
 language: hi-en voiceover / English captions (client requirement)
 audience: parents of school and college students in India
-status: Flow prompt sheet ready (flow_prompts.md); waiting for the clips from Flow
+status: lean version in LEAN_PLAN.md (3 Flow clips + 8 ChatGPT stills) replaces the 13-clip list; waiting for assets
 ---
 
 ## Idea
