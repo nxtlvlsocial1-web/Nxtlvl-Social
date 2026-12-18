@@ -12,14 +12,22 @@ repeats the character and the look. Copy them as they are.
    - `arjun_16.png`, `arjun_18.png`, `arjun_25_office.png`, `arjun_25_battle.png`, `father.png`, `mother.png`
    - Character prompts are at the bottom of this sheet.
 3. **For the hook and ending (S1 and S13)** use **Frames to Video** with the same start frame, so the two match.
-4. **Model:** use the quality model for the dance shots and the faces, the fast model for tests.
-5. **Generate 2-4 takes per shot** and keep the one with clean hands and feet. Clips are 8 s; we trim them in the edit.
+4. **Models** (as listed in Flow's help page, Dec 2026; check the credit cost in the prompt box before each run):
+   - **Images** (`rooftop_start.png`, any character re-do): **Nano Banana 3**. It takes up to 14 reference images and
+     makes native 2K. Not Nano Banana Pro, which is retired on 22 Dec 2026.
+   - **Video, every shot: Omni Flash 1.2.** It has the best quality and face consistency and supports Ingredients,
+     Frames to Video and portrait. Its length is set per clip, so ask for 6 s (S3, S10, S11) or 8 s (the rest).
+     - **Test each dance shot at 360p first** (a third of the 720p credit cost) to check the moves, hands and feet.
+       Then generate the keeper at 720p.
+   - **Fallback: Veo 3.1 Lite** (720p, 8 s), if Omni Flash runs out of credits or won't hold a face. It does
+     Ingredients only on 8 s clips.
+5. **Generate 2-4 takes per shot** and keep the one with clean hands and feet. We trim the clips in the edit.
 6. **Sound:** we lay our own music, voice and effects, so Flow's audio is muted in the edit. Every prompt still asks
    for no music and no speech, so nothing odd gets baked in.
 7. **Download** each kept clip at the highest quality and name it by shot (`S01.mp4`, `S02.mp4` ...). Send them to me
    and I'll build the edit.
 
-## The dance moves (kept simple so Veo can do them)
+## The dance moves (kept simple so Flow can do them)
 
 Everything here is upright or close to the floor, slow enough to read, with no flips, spins on the head or hand-spins:
 
