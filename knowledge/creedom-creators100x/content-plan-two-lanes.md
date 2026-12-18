@@ -1,0 +1,70 @@
+# Creators 100X content plan: two lanes (from Dec 18, 2026)
+
+Client brief (owner, Dec 18): "Client requires two types of content, 1. Guidelines, tips and tricks or trending things
+beginner or new creators can do to increase their page and second type is displaying creedom's capabilities". The
+Creator Reset PDF scripts are skipped from here on.
+
+## The two lanes
+
+| | Lane A: Grow your page | Lane B: Creedom in action |
+|---|---|---|
+| Job | Reach and follows: useful, shareable tips for beginner creators | Conversion: show one real Creedom feature working |
+| Topics | Instagram updates, algorithm facts, tools, how-tos, mistakes to avoid | One feature per reel, shown on a real account |
+| Proof | A primary source for every claim (Instagram, Meta, Mosseri), checked on the day of writing | The owner's own Creedom screen recording of that exact feature |
+| Creedom | Not in the reel; in the PDF (partner page, "Use Creedom with this", checklist step) | The star of the reel; Cree on screen |
+| Look | Creators 100X: off-white, lime + pink glows, glass, 3D | Creedom: pink, Cree (13 approved poses), glass app UI |
+| CTA | Comment KEYWORD for a free guide PDF | Comment KEYWORD for the Creedom link (https://link.creedom.ai/creators100x) |
+| Script | Story loop (stakes, big question, head fake, re-hook), under 40 s | Story loop, under 40 s |
+
+Suggested rhythm: 5 reels a week, 3 from Lane A and 2 from Lane B (A, B, A, B, A). Reach first, then convert the
+people it brings in. Change the ratio once Insights show which lane brings follows and which brings DMs.
+
+## Lane A ideas (each fact re-checked against the primary source before scripting)
+
+1. **Trial Reels: test before your followers see it.** Post a reel to non-followers only; share it later, or let
+   Instagram share it automatically if it does well in the first 72 hours. Official since Dec 2024; scheduling added later.
+2. **Stop reading views. Read rates.** Mosseri's advice: sends per reach, likes per reach, average watch time.
+3. **Hashtags won't grow you.** Mosseri says they barely affect reach, and Instagram now caps posts at 5 (check the cap first).
+4. **Reposting other people's reels hides you.** Accounts that mostly post others' content aren't recommended to
+   non-followers; use the repost button or a collab post instead.
+5. **Edit a reel in 10 seconds, free.** Edits "First Draft" auto-assembles raw clips into a starting edit (iPhone rollout, Aug 2026).
+6. **Label your AI content or lose reach.** Reported: unlabelled realistic AI content isn't recommended to new people
+   (single source so far; verify before scripting).
+7. **Your Insights now show skip rate.** How to read it and what to fix (verify the rollout first).
+8. **Collab posts: borrow someone else's audience.** One post, both followings.
+9. **Post in series** (the Day 4 reel already built: "Instagram stopped judging reels one at a time").
+10. **Stories keep followers.** Reported Mosseri point: Stories reduce unfollows (verify the primary quote).
+
+## Lane B ideas (each needs the owner's screen recording of that exact flow)
+
+Features never shown in a reel yet come first.
+
+1. **"Why didn't my last reel work?"** Ask Cree, get the reason. (Recording: that chip on a real flop.)
+2. **Free page audit: a score out of 100 in about 20 seconds.** (Recording: "Audit my Instagram profile".)
+3. **Ideas tuned to your account.** Five reel ideas from your own page. (Recording: that card.)
+4. **Send a DM to your comments.** What it does is still UNKNOWN; record it first.
+5. **Compare this reel with my best reel.** (Recording: the follow-up chip after a reel check.)
+6. **Editing instructions for your first 5 seconds.** (Recording: the follow-up chip.)
+7. **Give me hook ideas** for a real topic. (Recording: the input suggestion.)
+8. **Your saved reels, organized.** (Recording: that card, if it is still in the app.)
+
+Already shown: check a reel before you post (CHECK), @write-script (SCRIPT), Instagram Wrapped (Day 2), the January
+plan (Day 3), the story loop rewrite (LOOP).
+
+## Rules carried over
+
+Honest claims only; no invented numbers; example numbers labelled as examples. Owner records every voiceover (Eryn);
+never generate a voice. No music; SFX low. Every reel ships with a cover and an SEO description that starts with the
+CTA, no emojis. Every PDF has the main guide, a Creedom partner page, a "Use Creedom with ..." page and a checklist with
+a Creedom step.
+
+## Sources (research, Dec 18, 2026; each claim is re-verified against Instagram's or Meta's own pages before use)
+
+- Trial Reels: https://techcrunch.com/2024/12/10/instagram-rolls-out-trial-reels-that-arent-shown-to-a-creators-followers ;
+  scheduling: https://www.emarketer.com/content/instagram-brings-scheduling-trial-reels-boost-campaign-performance
+- Mosseri on rates, originality, hashtags: https://buffer.com/resources/instagram-algorithms/ ;
+  https://blog.hootsuite.com/instagram-algorithm/
+- Edits First Draft: https://techcrunch.com/2026/08/25/instagrams-first-draft-feature-aims-to-make-editing-reels-less-tedious/
+- December 2026 updates (AI labels, skip rate, content protection): https://socialbee.com/blog/instagram-updates-news-features/ ;
+  https://postd.ai/blog/news/instagram-new-features-december-2026
+- Series ranking (Day 4): Meta Q3 2026 earnings call transcript, Oct 21, 2026
