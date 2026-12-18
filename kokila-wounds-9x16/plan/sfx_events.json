@@ -20,6 +20,10 @@
 "type": "whoosh"
 },
 {
+"t": 14.51,
+"type": "shimmer"
+},
+{
 "t": 15.31,
 "type": "pop"
 },
@@ -36,12 +40,28 @@
 "type": "shimmer"
 },
 {
+"t": 21.777,
+"type": "whoosh"
+},
+{
 "t": 21.95,
+"type": "pop"
+},
+{
+"t": 21.95,
+"type": "pop"
+},
+{
+"t": 22.4,
 "type": "pop"
 },
 {
 "t": 24.38,
 "type": "riser_hit"
+},
+{
+"t": 24.48,
+"type": "whoosh_big"
 },
 {
 "t": 27.06,
@@ -62,6 +82,10 @@
 {
 "t": 32.73,
 "type": "pop"
+},
+{
+"t": 33.462,
+"type": "whoosh"
 },
 {
 "t": 35.47,
