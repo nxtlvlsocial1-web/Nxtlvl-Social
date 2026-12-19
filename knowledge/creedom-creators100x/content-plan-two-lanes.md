@@ -83,3 +83,14 @@ STICKERS. Lane A's first funnel stays free of AI prompts and AI tools.
 [conspiratorial] Here's the trick. Cut right before the first sound of a word. Leave a tiny tail after the last word.
 [excited] And the cut most people forget? The very first one. Your reel should start mid-sentence, not on the breath before it.
 [warm] Comment CUTS and I'll send you my jump cut checklist.
+
+### Reel: "Your subtitles are hidden" (project `safe-9x16`, keyword SAFE), VO recorded Dec 19, 94 words, 31.2 s
+
+[confident] Your subtitles are hidden.
+[curious] Open any reel. Your username, your caption, the audio name? They all sit at the bottom of the screen. And the like, comment and share buttons run down the right side.
+[serious] Put text there, and Instagram covers it.
+[conspiratorial] So here's the safe zone. Keep your text in the middle. Stay above the bottom third. Stay off the right edge. And leave room at the top too.
+[excited] The easy check? Lay a safe zone template over your edit before you export.
+[warm] Comment SAFE and I'll send you my safe zone template.
+
+Gradient: Japanese Swiss. Freebie: a 1080x1920 safe zone template PNG plus the SAFE PDF (with Creedom pages).

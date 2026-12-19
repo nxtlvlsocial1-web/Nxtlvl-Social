@@ -1,0 +1,395 @@
+// SAFE reel: the 3D layer (three.js, local vendor copy). The hero is a glossy phone whose screen is a canvas redrawn
+// every frame: a reel with the Instagram-style overlay (username, caption, audio line, like / comment / share column),
+// a subtitle that gets covered, the danger zones (bottom third, right side, top) and the safe zone. A butter 3D frame
+// lands on the safe zone, a glass template sheet lays over the edit, and the SAFE keycaps close the reel.
+// Deterministic: every frame is drawn from the reel time only (hf-seek / the GSAP timeline), never from a clock.
+// Screen space: 1 world unit = 1 px on the 1080x1920 frame at z = 0; wx/wy map frame pixels to world space.
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
+import { SVGLoader } from "three/addons/SVGLoader.js";
+
+const T = window.__T, G = window.__G;
+const W = 1080, H = 1920, D = 2600;
+const RASP = "#D7265E", BUTTER = "#F6E7A1", EGG = "#1C0A1F", CREAM = "#FFF7E6", INK = "#14070F";
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, t0, d) => clamp((t - t0) / d);
+const oBack = (x, s = 1.7) => { x = clamp(x); return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2; };
+const oCub = (x) => 1 - (1 - clamp(x)) ** 3;
+const iCub = (x) => clamp(x) ** 3;
+const ioCub = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2; };
+const lerp = (a, b, x) => a + (b - a) * x;
+const bump = (t, t0, amp = 1, dec = 7) => { const x = t - t0; return x < 0 ? 0 : amp * Math.min(1, x / 0.05) * Math.exp(-dec * Math.max(0, x - 0.05)); };
+const win = (t, a, b, fi = 0.2, fo = 0.2) => oCub(pr(t, a, fi)) * (1 - oCub(pr(t, b - fo, fo)));
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const wx = (x) => x - 540, wy = (y) => 960 - y;
+
+function makeRenderer(canvas, w, h) {
+  const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+  r.setPixelRatio(1); r.setSize(w, h, false);
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.0;
+  r.setClearColor(0x000000, 0);
+  return r;
+}
+function lightUp(scene, renderer) {
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.9;
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-700, 1200, 1500); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff5a8c, 2.0); rim.position.set(900, -300, 200); scene.add(rim);
+  const warm = new THREE.DirectionalLight(0xffe9a8, 1.1); warm.position.set(-900, -600, 400); scene.add(warm);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a0f24, 0.6));
+}
+const cam = new THREE.PerspectiveCamera(2 * Math.atan(H / 2 / D) * 180 / Math.PI, W / H, 10, 9000); cam.position.set(0, 0, D);
+const gloss = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: new THREE.Color(c), roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, ...o });
+const M = {
+  body: gloss("#17101A", { roughness: 0.22, metalness: 0.35, clearcoat: 1 }),
+  rimM: gloss(RASP, { roughness: 0.3, metalness: 0.2 }),
+  frame: gloss(BUTTER, { roughness: 0.22, emissive: new THREE.Color(BUTTER), emissiveIntensity: 0.35 }),
+  key: gloss(CREAM, { roughness: 0.36, clearcoat: 0.8 }),
+  rasp: gloss(RASP, { roughness: 0.28 }),
+};
+
+const geoCache = {};
+function glyphGeo(font, ch, capPx, depth, bevel) {
+  const key = [font, ch, capPx, depth, bevel].join("|");
+  if (geoCache[key]) return geoCache[key];
+  const F = G[font], g = F.glyphs[ch], em = capPx / F.cap;
+  const sp = new THREE.ShapePath();
+  for (const c of g.cmds) {
+    if (c[0] === "M") sp.moveTo(c[1] * em, -c[2] * em);
+    else if (c[0] === "L") sp.lineTo(c[1] * em, -c[2] * em);
+    else if (c[0] === "Q") sp.quadraticCurveTo(c[1] * em, -c[2] * em, c[3] * em, -c[4] * em);
+    else if (c[0] === "C") sp.bezierCurveTo(c[1] * em, -c[2] * em, c[3] * em, -c[4] * em, c[5] * em, -c[6] * em);
+  }
+  sp.userData = { style: { fillRule: "nonzero" } };
+  const geo = new THREE.ExtrudeGeometry(SVGLoader.createShapes(sp), {
+    depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.6, bevelSegments: 4, curveSegments: 10 });
+  geo.center(); geo.computeVertexNormals();
+  return (geoCache[key] = geo);
+}
+const rbox = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 6, r);
+function canvasTex(w, h) {
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  return { cv, ctx: cv.getContext("2d"), tex };
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+const shadowTex = (() => {
+  const { ctx, tex } = canvasTex(256, 256);
+  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, "rgba(0,0,0,.6)"); g.addColorStop(0.55, "rgba(0,0,0,.2)"); g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256); return tex;
+})();
+
+const canvas = document.getElementById("gl3d");
+const R = makeRenderer(canvas, W, H);
+const scene = new THREE.Scene(); lightUp(scene, R);
+
+// ---------------------------------------------------------------- the phone
+const SW = T.SW, SH = T.SH, S = 2;          // screen size in px; canvas drawn at 2x
+const BW = SW + 30, BH = SH + 34, BD = 40;
+const phone = new THREE.Group(); scene.add(phone);
+const pg = new THREE.Group(); phone.add(pg);
+pg.add(new THREE.Mesh(rbox(BW, BH, BD, 62), M.body));
+const rimRing = new THREE.Mesh(rbox(BW + 6, BH + 6, BD - 14, 64), M.rimM); pg.add(rimRing);
+[[-1, 200], [-1, 290], [1, 250]].forEach(([s, y]) => {   // side buttons
+  const b = new THREE.Mesh(rbox(8, y === 250 ? 120 : 70, 18, 4), M.rimM); b.position.set(s * (BW / 2 + 4), BH / 2 - y, 0); pg.add(b);
+});
+const scr = canvasTex(SW * S, SH * S);
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: scr.tex, transparent: true, toneMapped: false }));
+screen.position.z = BD / 2 + 0.6; pg.add(screen);
+const glare = (() => {      // a soft diagonal reflection over the glass
+  const { ctx, tex } = canvasTex(256, 512);
+  const g = ctx.createLinearGradient(0, 0, 256, 512);
+  g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.42, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,.10)");
+  g.addColorStop(0.6, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 512);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
+  m.position.z = BD / 2 + 1.4; return m;
+})();
+pg.add(glare);
+const phShadow = new THREE.Mesh(new THREE.PlaneGeometry(760, 260), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }));
+phShadow.renderOrder = -2; scene.add(phShadow);
+
+// screen layout (px inside the screen): mirrors generate.py
+const L = T.L;   // {safe:[x,y,w,h], third:y, right:x, top:y, user:[x,y], cap:[x,y], aud:[x,y], icons:[[x,y],...]}
+
+// the 3D safe-zone frame: a butter ring that lands on the safe zone
+const [sx, sy, sw, sh] = L.safe;
+const frameShape = new THREE.Shape(); frameShape.moveTo(-sw / 2 - 12, -sh / 2 - 12);
+const fr = (s, x, y, w, h, r) => { s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+  s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); };
+const outer = new THREE.Shape(); fr(outer, -sw / 2 - 11, -sh / 2 - 11, sw + 22, sh + 22, 26);
+const hole = new THREE.Path(); fr(hole, -sw / 2 + 1, -sh / 2 + 1, sw - 2, sh - 2, 16); outer.holes.push(hole);
+const sFrame = new THREE.Mesh(new THREE.ExtrudeGeometry(outer, { depth: 10, bevelEnabled: true, bevelThickness: 3, bevelSize: 2, bevelSegments: 3, curveSegments: 8 }), M.frame);
+sFrame.geometry.translate(0, 0, -5);
+const sFrameRoot = new THREE.Group(); sFrameRoot.add(sFrame); pg.add(sFrameRoot);
+const SFX = sx + sw / 2 - SW / 2, SFY = SH / 2 - (sy + sh / 2);
+
+// the glass template sheet
+const tpl = canvasTex(SW * S, SH * S);
+function drawTemplate() {
+  const c = tpl.ctx; c.save(); c.scale(S, S); c.clearRect(0, 0, SW, SH);
+  rr(c, 0, 0, SW, SH, 44); c.clip();
+  c.fillStyle = "rgba(255,247,230,.07)"; c.fillRect(0, 0, SW, SH);
+  const hatch = (x, y, w, h) => {
+    c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+    c.fillStyle = "rgba(215,38,94,.30)"; c.fillRect(x, y, w, h);
+    c.strokeStyle = "rgba(215,38,94,.75)"; c.lineWidth = 3;
+    for (let k = -SH; k < SW + SH; k += 16) { c.beginPath(); c.moveTo(k, y + h); c.lineTo(k + h, y); c.stroke(); }
+    c.restore();
+  };
+  hatch(0, 0, SW, L.top); hatch(L.right, L.top, SW - L.right, L.third - L.top); hatch(0, L.third, SW, SH - L.third);
+  c.strokeStyle = BUTTER; c.lineWidth = 5; c.setLineDash([16, 10]); rr(c, sx, sy, sw, sh, 18); c.stroke(); c.setLineDash([]);
+  c.fillStyle = BUTTER; c.font = "700 17px Mono"; c.textBaseline = "top"; c.fillText("SAFE ZONE", sx + 14, sy + 14);
+  c.fillStyle = "rgba(255,247,230,.9)"; c.fillText("TEMPLATE 1080x1920", 18, SH - 34);
+  c.strokeStyle = "rgba(255,247,230,.9)"; c.lineWidth = 3; rr(c, 1.5, 1.5, SW - 3, SH - 3, 44); c.stroke();
+  c.restore(); tpl.tex.needsUpdate = true;
+}
+const sheet = new THREE.Group(); pg.add(sheet);
+const sheetFace = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: tpl.tex, transparent: true, depthWrite: false, toneMapped: false }));
+sheet.add(sheetFace);
+
+// ---------------------------------------------------------------- end card: SAFE keycaps
+const KX = 172;
+const keys = [..."SAFE"].map((ch, i) => {
+  const root = new THREE.Group(); root.position.set(wx(540 + (i - 1.5) * KX), wy(846), 0); scene.add(root);
+  const g = new THREE.Group(); root.add(g);
+  g.add(new THREE.Mesh(rbox(150, 150, 64, 28), M.key));
+  const l = new THREE.Mesh(glyphGeo("mono", ch, 74, 12, 2.5), M.rasp); l.position.z = 38; g.add(l);
+  return { root, g };
+});
+
+// ---------------------------------------------------------------- the screen, drawn from the reel time
+function icon(c, kind, x, y, s, col) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 2.6; c.lineJoin = "round"; c.lineCap = "round";
+  if (kind === "heart") {
+    c.beginPath(); c.moveTo(0, 9); c.bezierCurveTo(-16, -1, -14, -15, -6, -14); c.bezierCurveTo(-2, -14, 0, -10, 0, -8);
+    c.bezierCurveTo(0, -10, 2, -14, 6, -14); c.bezierCurveTo(14, -15, 16, -1, 0, 9); c.stroke();
+  } else if (kind === "bubble") {
+    c.beginPath(); c.arc(0, -2, 12, 0.9, Math.PI * 2 + 0.55); c.lineTo(12, 11); c.closePath(); c.stroke();
+  } else if (kind === "plane") {
+    c.beginPath(); c.moveTo(-13, -10); c.lineTo(13, -10); c.lineTo(-2, 13); c.lineTo(-3, -1); c.closePath(); c.moveTo(-3, -1); c.lineTo(13, -10); c.stroke();
+  } else if (kind === "dots") {
+    [-8, 0, 8].forEach((d) => { c.beginPath(); c.arc(d, 0, 2.4, 0, 7); c.fill(); });
+  } else if (kind === "cam") {
+    rr(c, -13, -9, 26, 19, 5); c.stroke(); c.beginPath(); c.arc(0, 0.5, 5, 0, 7); c.stroke();
+  }
+  c.restore();
+}
+function subtitle(c, cx, y, a, scale = 1, glow = 0) {
+  if (a <= 0) return;
+  c.save(); c.globalAlpha = a; c.translate(cx, y); c.scale(scale, scale);
+  c.font = "800 44px Inter"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+  if (glow) { c.shadowColor = `rgba(246,231,161,${0.9 * glow})`; c.shadowBlur = 26; }
+  [["THE BEST", -24], ["PART", 24]].forEach(([s, dy]) => { c.lineWidth = 9; c.strokeStyle = INK; c.strokeText(s, 0, dy); c.fillStyle = BUTTER; c.fillText(s, 0, dy); });
+  c.restore();
+}
+function ringAt(c, x, y, w, h, k, col = BUTTER) {
+  if (k <= 0) return;
+  c.save(); c.globalAlpha = k; c.strokeStyle = col; c.lineWidth = 3.5; rr(c, x, y, w, h, 12); c.stroke(); c.restore();
+}
+function zone(c, x, y, w, h, a, label, vertical = false) {
+  if (a <= 0) return;
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.fillStyle = `rgba(215,38,94,${0.42 * a})`; c.fillRect(x, y, w, h);
+  c.strokeStyle = `rgba(255,120,160,${0.55 * a})`; c.lineWidth = 3;
+  for (let k = -SH; k < SW + SH; k += 18) { c.beginPath(); c.moveTo(k, y + h); c.lineTo(k + h, y); c.stroke(); }
+  c.restore();
+  if (label) {
+    c.save(); c.globalAlpha = a; c.fillStyle = CREAM; c.font = "700 15px Mono"; c.textBaseline = "middle";
+    const tw = c.measureText(label).width + 18;
+    if (vertical) { c.translate(x + w / 2, y + h / 2 - 60); c.rotate(-Math.PI / 2); c.fillStyle = RASP; rr(c, -tw / 2, -13, tw, 26, 6); c.fill(); c.fillStyle = CREAM; c.textAlign = "center"; c.fillText(label, 0, 1); }
+    else { c.fillStyle = RASP; rr(c, x + 12, y + 10, tw, 26, 6); c.fill(); c.fillStyle = CREAM; c.fillText(label, x + 21, y + 24); }
+    c.restore();
+  }
+}
+function drawScreen(t, loop) {
+  const c = scr.ctx; c.save(); c.scale(S, S); c.clearRect(0, 0, SW, SH);
+  rr(c, 0, 0, SW, SH, 44); c.clip();
+  // the video: a creator in front of a warm backdrop
+  const bg = c.createLinearGradient(0, 0, SW * 0.3, SH);
+  bg.addColorStop(0, "#5A2350"); bg.addColorStop(0.55, "#3A1236"); bg.addColorStop(1, "#1A0818");
+  c.fillStyle = bg; c.fillRect(0, 0, SW, SH);
+  const glowG = c.createRadialGradient(250, 300, 10, 250, 300, 300); glowG.addColorStop(0, "rgba(246,231,161,.55)"); glowG.addColorStop(1, "rgba(246,231,161,0)");
+  c.fillStyle = glowG; c.fillRect(0, 0, SW, SH);
+  const sway = 4 * Math.sin(t * 1.6);
+  c.fillStyle = "rgba(20,6,18,.78)";
+  c.beginPath(); c.ellipse(200 + sway, 560, 165, 175, 0, Math.PI, 0); c.lineTo(365 + sway, SH); c.lineTo(35 + sway, SH); c.closePath(); c.fill();
+  c.beginPath(); c.arc(200 + sway * 1.3, 340, 78, 0, 7); c.fill();
+  c.fillRect(170 + sway, 400, 60, 90);
+  // the subtitle
+  const sub = T.SUB;   // times
+  let sA = 0, sX = 200, sY = L.subY, sS = 1, sG = 0;
+  if (loop || t < T.S2) sA = loop ? 1 : 1 - oCub(pr(t, T.S2 - 0.1, 0.2));
+  else if (t >= T.t_text - 0.08 && t < T.S9) {
+    sA = oCub(pr(t, T.t_text - 0.08, 0.15));
+    sY = lerp(L.subY - 260, L.subY, oBack(pr(t, T.t_text - 0.08, 0.35), 1.4));
+    const m = ioCub(pr(t, T.t_middle - 0.12, 0.45));
+    sX = lerp(200, sx + sw / 2, m); sY = lerp(sY, sy + sh / 2, m); sS = lerp(1, 0.92, m);
+    sG = m * (1 - pr(t, T.t_middle + 0.4, 0.8)) + bump(t, T.t_middle + 0.33, 0.6, 3);
+  }
+  subtitle(c, sX, sY, sA, sS, sG);
+  // danger zones and the safe zone (fade once the template carries them)
+  const tplOn = oCub(pr(t, T.t_template, 0.35));
+  const zFade = loop ? 0 : 1 - tplOn;
+  const solid = oCub(pr(t, T.t_safe - 0.05, 0.3));
+  const zb = (loop ? 0 : oCub(pr(t, T.t_bottom - 0.05, 0.25))) * zFade * (1 + 0.5 * solid + bump(t, T.t_third, 0.6, 3));
+  const zr = (loop ? 0 : oCub(pr(t, T.t_right - 0.05, 0.25))) * zFade * (1 + 0.5 * solid + bump(t, T.t_edge, 0.6, 3));
+  const zt = (loop ? 0 : Math.max(solid * 0.0, oCub(pr(t, T.t_top - 0.08, 0.25)))) * zFade * (1 + 0.5 * solid + bump(t, T.t_top, 0.6, 3));
+  zone(c, 0, L.third, SW, SH - L.third, Math.min(1.4, zb), "BOTTOM THIRD");
+  zone(c, L.right, L.top, SW - L.right, L.third - L.top, Math.min(1.4, zr), "RIGHT SIDE", true);
+  zone(c, 0, 0, SW, L.top, Math.min(1.4, zt), "TOP");
+  // the bottom-third line pushes up on "above the bottom third"
+  const ln = loop ? 0 : win(t, T.t_above - 0.05, T.S8, 0.2, 0.25) * zFade;
+  if (ln > 0) {
+    c.save(); c.globalAlpha = ln; c.strokeStyle = BUTTER; c.lineWidth = 4; c.setLineDash([12, 8]);
+    c.beginPath(); c.moveTo(10, L.third); c.lineTo(SW - 10, L.third); c.stroke(); c.setLineDash([]);
+    const up = 10 * Math.sin(Math.PI * 2 * pr(t, T.t_above, 0.6));
+    c.fillStyle = BUTTER; c.beginPath(); c.moveTo(60, L.third - 40 - up); c.lineTo(44, L.third - 16 - up); c.lineTo(76, L.third - 16 - up); c.fill();
+    c.restore();
+  }
+  // the safe zone fill
+  const sa = loop ? 0 : solid * (1 - oCub(pr(t, T.t_lay, 0.3)));
+  if (sa > 0) {
+    c.save(); c.globalAlpha = sa; c.fillStyle = "rgba(246,231,161,.13)"; rr(c, sx, sy, sw, sh, 18); c.fill();
+    c.fillStyle = BUTTER; c.font = "700 17px Mono"; c.textBaseline = "top"; c.fillText("SAFE ZONE", sx + 14, sy + 14); c.restore();
+  }
+  // the Instagram-style overlay: scrim, top bar, right column, username / caption / audio
+  const ui = loop ? 0 : oCub(pr(t, T.t_hidden - 0.06, 0.16));
+  if (ui > 0) {
+    c.save(); c.globalAlpha = ui; c.translate(0, (1 - ui) * 24);
+    const sc = c.createLinearGradient(0, SH * 0.55, 0, SH); sc.addColorStop(0, "rgba(0,0,0,0)"); sc.addColorStop(0.55, "rgba(0,0,0,.45)"); sc.addColorStop(1, "rgba(0,0,0,.75)");
+    c.fillStyle = sc; c.fillRect(0, SH * 0.55, SW, SH * 0.45);
+    const flash = bump(t, T.t_covers, 0.6, 4) + bump(t, T.t_hidden, 0.5, 5);
+    const wc = `rgba(255,255,255,${Math.min(1, 0.94 + flash)})`;
+    c.fillStyle = wc; c.font = "800 25px Inter"; c.textBaseline = "middle"; c.fillText("Reels", 22, 50);
+    icon(c, "cam", SW - 34, 50, 1, wc);
+    const IC = [["heart", "12.4K"], ["bubble", "318"], ["plane", "92"], ["dots", ""]];
+    const icT = [T.t_like, T.t_comm, T.t_share, 99];
+    L.icons.forEach(([x, y], k) => {
+      const b = bump(t, icT[k], 0.45, 5);
+      icon(c, IC[k][0], x, y, 1.18 + b, wc);
+      if (IC[k][1]) { c.fillStyle = wc; c.font = "600 13px Inter"; c.textAlign = "center"; c.fillText(IC[k][1], x, y + 27); c.textAlign = "left"; }
+      ringAt(c, x - 30, y - 26, 60, 66, win(t, icT[k] - 0.05, icT[k] + 0.75, 0.12, 0.25));
+      const tagA = win(t, icT[k] - 0.05, T.S5, 0.15, 0.2);
+      if (tagA > 0 && k < 3) {
+        const lab = ["LIKE", "COMMENT", "SHARE"][k];
+        c.save(); c.globalAlpha = tagA; c.font = "700 15px Mono"; const tw = c.measureText(lab).width + 16;
+        c.fillStyle = BUTTER; rr(c, x - 40 - tw, y - 13, tw, 26, 6); c.fill(); c.fillStyle = INK; c.textBaseline = "middle"; c.fillText(lab, x - 32 - tw, y + 1); c.restore();
+      }
+    });
+    // audio thumb
+    c.fillStyle = "#F6E7A1"; rr(c, L.icons[0][0] - 14, SH - 58, 28, 28, 7); c.fill();
+    const [ux, uy] = L.user, [cx_, cy_] = L.cap, [ax, ay] = L.aud;
+    c.fillStyle = "#E9B9C9"; c.beginPath(); c.arc(ux + 16, uy, 16, 0, 7); c.fill();
+    c.fillStyle = wc; c.font = "700 19px Inter"; c.fillText("yourname", ux + 42, uy + 1);
+    c.strokeStyle = wc; c.lineWidth = 1.6; rr(c, ux + 142, uy - 14, 64, 28, 8); c.stroke(); c.font = "600 14px Inter"; c.fillText("Follow", ux + 152, uy + 1);
+    c.font = "500 16px Inter"; c.fillText("This is the tip nobody tells you... more", cx_, cy_);
+    c.font = "500 15px Inter"; c.fillText("\u266B yourname \u00B7 Original audio", ax, ay);
+    ringAt(c, ux - 8, uy - 22, 222, 44, win(t, T.t_user - 0.05, T.t_capt - 0.06, 0.12, 0.15));
+    ringAt(c, cx_ - 8, cy_ - 18, 318, 36, win(t, T.t_capt - 0.05, T.t_audio - 0.06, 0.12, 0.15));
+    ringAt(c, ax - 8, ay - 17, 240, 34, win(t, T.t_audio - 0.05, T.S3 + 0.1, 0.12, 0.2));
+    c.restore();
+  }
+  // dynamic island
+  c.fillStyle = "#000"; rr(c, SW / 2 - 52, 12, 104, 30, 15); c.fill();
+  c.restore(); scr.tex.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------- per-frame state
+function phonePose(t, loop) {
+  const hook = { x: 540, y: T.PY + 40, ry: -0.34, rx: 0.13, rz: 0.03, s: 1 };
+  const side = { x: T.PX, y: T.PY, ry: 0.0, rx: 0.0, rz: 0, s: 1 };
+  const desk = { x: 540, y: T.PY + 10, ry: 0.0, rx: -0.42, rz: 0, s: 0.96 };
+  const front = { x: 540, y: T.PY, ry: 0.0, rx: 0.0, rz: 0, s: 1 };
+  const mix = (a, b, k) => Object.fromEntries(Object.keys(a).map((q) => [q, lerp(a[q], b[q], k)]));
+  if (loop) return mix({ ...hook, s: 0.8 }, { ...hook, s: 1.04, ry: -0.42 }, oBack(pr(t, T.tlp, 0.35), 2));
+  if (t < T.S2) {
+    const p = { ...hook, ry: lerp(-0.42, -0.30, pr(t, 0, T.S2)), s: lerp(1.04, 0.97, oCub(pr(t, 0, 0.5))) };
+    return p;
+  }
+  if (t < T.S8) {
+    let p = mix(hook, side, ioCub(pr(t, T.S2 - 0.02, 0.55)));
+    p.ry += 0.03 * Math.sin(t * 0.9); p.rx += 0.02 * Math.sin(t * 0.7);
+    return p;
+  }
+  if (t < T.S9) {
+    let p = mix(side, desk, ioCub(pr(t, T.S8 - 0.05, 0.6)));
+    p = mix(p, front, ioCub(pr(t, T.t_export - 0.25, 0.45)));
+    return p;
+  }
+  const k = iCub(pr(t, T.S9 - 0.08, 0.32));
+  return { ...front, y: T.PY + 500 * k, s: Math.max(0.001, 1 - k), rx: 0.5 * k };
+}
+
+let lastT = -1;
+const camEl = document.getElementById("cam");
+function render(t) {
+  if (t === lastT) return; lastT = t;
+  if (window.gsap && camEl) {
+    const gx = gsap.getProperty(camEl, "x"), gy = gsap.getProperty(camEl, "y");
+    canvas.style.transform = `translate(${gx}px, ${gy}px)`;
+  }
+  const loop = t >= T.tlp - 0.01;
+  const P = phonePose(t, loop);
+  const vPhone = P.s > 0.002;
+  phone.visible = vPhone; phShadow.visible = vPhone;
+  if (vPhone) {
+    const hit = loop ? 0 : bump(t, T.t_hidden, 1, 6) + bump(t, T.t_covers, 1.2, 6);
+    phone.position.set(wx(P.x) + 7 * Math.sin(hit * 9), wy(P.y) + 4 * Math.sin(t * 1.3), 0);
+    phone.scale.setScalar(P.s * (1 + 0.025 * hit));
+    phone.rotation.set(P.rx, P.ry, P.rz);
+    phShadow.position.set(wx(P.x), wy(P.y + SH / 2 + 30), -80); phShadow.scale.set(P.s, P.s, 1);
+    drawScreen(loop ? 0 : t, loop);
+    glare.position.x = lerp(-120, 120, (Math.sin(t * 0.5) + 1) / 2);
+    // the 3D safe frame: lands on "safe zone", lifts off when the template comes in
+    const fin = loop ? 0 : pr(t, T.t_safe - 0.12, 0.5), fout = loop ? 1 : pr(t, T.t_lay - 0.1, 0.4);
+    const fon = fin > 0 && fout < 1;
+    sFrameRoot.visible = fon;
+    if (fon) {
+      const e = oBack(fin, 1.5), mid = bump(t, T.t_middle + 0.3, 1, 4);
+      sFrameRoot.position.set(SFX, SFY + 260 * (1 - oCub(fin)) + 200 * iCub(fout), BD / 2 + 8 + 620 * (1 - oCub(fin)) + 500 * iCub(fout));
+      sFrameRoot.rotation.set(0.9 * (1 - oCub(fin)) - 0.5 * iCub(fout), -0.5 * (1 - oCub(fin)), 0.3 * (1 - oCub(fin)) + 0.2 * iCub(fout));
+      sFrameRoot.scale.setScalar(Math.max(0.001, (0.7 + 0.3 * e) * (1 + 0.05 * mid) * (1 - iCub(fout))));
+    }
+    // the template sheet lays over the edit
+    const ti = loop ? 0 : pr(t, T.t_lay - 0.05, 0.75), to_ = pr(t, T.S9 - 0.2, 0.2);
+    sheet.visible = ti > 0 && to_ < 1;
+    if (sheet.visible) {
+      const e = ioCub(ti);
+      sheet.position.set(lerp(-160, 0, e), lerp(620, 0, e), lerp(520, BD / 2 + 6, e) + 14 * bump(t, T.t_template + 0.2, 1, 5));
+      sheet.rotation.set(lerp(-0.7, 0, e), lerp(0.5, 0, e), lerp(-0.35, 0, e));
+      sheetFace.material.opacity = Math.min(1, ti * 3) * (1 - to_);
+    }
+  }
+  const vKeys = t >= T.S9 && !loop;
+  keys.forEach((k) => (k.root.visible = vKeys));
+  if (vKeys) {
+    keys.forEach((k, i) => {
+      const te = T.t_safeK - 0.14 + 0.07 * i, a = pr(t, te, 0.24), tw = T.t_safeK + 0.45 + 0.05 * i;
+      k.root.visible = t >= te;
+      k.g.position.set(0, 26 * Math.sin(Math.PI * pr(t, tw, 0.3)) + 5 * Math.sin(t * 2.2 + i), lerp(340, 0, oCub(a)) - 24 * Math.sin(Math.PI * pr(t, te + 0.22, 0.14)));
+      k.g.rotation.set(0.26 + 0.05 * Math.sin(t * 1.7 + i), 0.14 * Math.sin(t * 1.3 + i * 0.7), 0.03 * Math.sin(t * 1.1 + i));
+      k.g.scale.setScalar(Math.max(0.001, lerp(1.5, 1, oBack(a, 2))));
+    });
+  }
+  if (vPhone || vKeys) R.render(scene, cam); else R.clear();
+}
+
+async function build() {
+  await Promise.all([document.fonts.load("800 44px Inter"), document.fonts.load("700 19px Inter"), document.fonts.load("600 14px Inter"),
+    document.fonts.load("500 16px Inter"), document.fonts.load("700 17px Mono")]);
+  drawTemplate();
+  R.compile(scene, cam);
+  window.__render3d = (t) => { lastT = -1; render(t); };
+  window.addEventListener("hf-seek", (e) => render(e.detail.time));
+  const tl = window.__timelines && window.__timelines.main;
+  if (tl) tl.eventCallback("onUpdate", () => render(tl.time()));
+  lastT = -1; render(window.__hfThreeTime || (tl ? tl.time() : 0));
+}
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+window.__hf.buildReady["three3d"] = build();

@@ -1,0 +1,232 @@
+[
+{
+"kind": "boom",
+"t": 0,
+"gain": -8
+},
+{
+"kind": "pop",
+"t": 0.05,
+"gain": -10
+},
+{
+"kind": "stamp",
+"t": 0.94,
+"gain": -4
+},
+{
+"kind": "boom",
+"t": 0.98,
+"gain": -6
+},
+{
+"kind": "swish",
+"t": 1.87,
+"gain": -10
+},
+{
+"kind": "pop",
+"t": 3.56,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 4.62,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 5.7,
+"gain": -6
+},
+{
+"kind": "boom",
+"t": 7.68,
+"gain": -10
+},
+{
+"kind": "snap",
+"t": 7.7,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 9.32,
+"gain": -4
+},
+{
+"kind": "pop",
+"t": 9.86,
+"gain": -4
+},
+{
+"kind": "pop",
+"t": 10.24,
+"gain": -4
+},
+{
+"kind": "boom",
+"t": 11.44,
+"gain": -10
+},
+{
+"kind": "snap",
+"t": 11.46,
+"gain": -6
+},
+{
+"kind": "swish",
+"t": 12.14,
+"gain": -10
+},
+{
+"kind": "swish",
+"t": 12.5,
+"gain": -6
+},
+{
+"kind": "stamp",
+"t": 12.78,
+"gain": -6
+},
+{
+"kind": "stamp",
+"t": 14.1,
+"gain": -2
+},
+{
+"kind": "boom",
+"t": 14.12,
+"gain": -4
+},
+{
+"kind": "glitch",
+"t": 14.15,
+"gain": -6
+},
+{
+"kind": "swish",
+"t": 15.82,
+"gain": -4
+},
+{
+"kind": "boom",
+"t": 16.32,
+"gain": -6
+},
+{
+"kind": "chime",
+"t": 16.34,
+"gain": -10
+},
+{
+"kind": "swish",
+"t": 17.86,
+"gain": -8
+},
+{
+"kind": "pop",
+"t": 17.98,
+"gain": -6
+},
+{
+"kind": "chime",
+"t": 18.33,
+"gain": -12
+},
+{
+"kind": "snap",
+"t": 18.97,
+"gain": -8
+},
+{
+"kind": "pop",
+"t": 19.66,
+"gain": -6
+},
+{
+"kind": "snap",
+"t": 20.75,
+"gain": -8
+},
+{
+"kind": "pop",
+"t": 21.5,
+"gain": -6
+},
+{
+"kind": "pop",
+"t": 22.94,
+"gain": -6
+},
+{
+"kind": "swish",
+"t": 23.66,
+"gain": -10
+},
+{
+"kind": "swish",
+"t": 23.91,
+"gain": -8
+},
+{
+"kind": "slide",
+"t": 24.98,
+"gain": -2
+},
+{
+"kind": "snap",
+"t": 26.03,
+"gain": -4
+},
+{
+"kind": "key",
+"t": 27.59,
+"gain": -4
+},
+{
+"kind": "swish",
+"t": 27.62,
+"gain": -10
+},
+{
+"kind": "chime",
+"t": 27.74,
+"gain": -10
+},
+{
+"kind": "key",
+"t": 28.56,
+"gain": -10
+},
+{
+"kind": "key",
+"t": 28.63,
+"gain": -10
+},
+{
+"kind": "key",
+"t": 28.7,
+"gain": -10
+},
+{
+"kind": "key",
+"t": 28.77,
+"gain": -10
+},
+{
+"kind": "pop",
+"t": 30.46,
+"gain": -6
+},
+{
+"kind": "chime",
+"t": 30.76,
+"gain": -8
+},
+{
+"kind": "swish",
+"t": 31.74,
+"gain": -10
+}
+]
