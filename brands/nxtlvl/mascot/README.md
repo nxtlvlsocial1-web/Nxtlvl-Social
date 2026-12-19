@@ -8,7 +8,7 @@ The mascot used on the Nxtlvl Social website, at full size with transparent back
 | `nextyy-wave.png` | Home hero |
 | `nextyy-celebrate.png` | Closing "book a call" box |
 | `nextyy-laptop.png` | "How it works" heading |
-| `nextyy-phone.png` | Automation section |
+| `nextyy-phone.png` | "Send it a message" chat demo |
 | `nextyy-point.png` | Services heading |
 | `nextyy-think.png` | Questions (FAQ) |
 | `strategist.png` | Agents app, the strategist next to Nextyy |

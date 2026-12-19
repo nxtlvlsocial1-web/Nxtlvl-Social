@@ -94,7 +94,7 @@ p { margin: 0; }
 @media (max-width: 1180px) { .bar .in { gap: 20px; } .menu a { padding: 8px 9px; } }
 @media (max-width: 1040px) { .menu, .bar .hide-m { display: none; } .burger { display: inline-flex; } }
 
-/* hero: the claim on the left; on the right a WhatsApp chat the visitor can try, answered by the Reply Agent */
+/* hero: the claim on the left; on the right the stage, where Nextyy the mascot stands among three example agent cards */
 .hero { position: relative; padding-top: clamp(48px, 7vw, 96px); overflow-x: clip; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .hero-copy { display: grid; gap: 26px; justify-items: start; }
@@ -102,16 +102,41 @@ p { margin: 0; }
 @media (min-width: 901px) and (max-width: 1100px) { .hero-in h1 { font-size: 6.6vw; } }
 /* the two headline lines never wrap, so below 400px the size follows the screen width */
 @media (max-width: 400px) { .hero-in h1 { font-size: min(2.875rem, calc((100vw - 40px) / 7.1)); } }
-@media (max-width: 380px) { .hero-demo .phone { height: 322px; } }
 .hero-in .lead { max-width: 44ch; }
 .eyebrow { color: var(--text-2); font-size: var(--step-small); font-weight: 500; }
 .hero-note { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--text-2); font-size: var(--step-small); }
 .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
 .hero-note span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--pale); }
-.hero-demo { position: relative; isolation: isolate; display: grid; gap: 12px; width: 100%; max-width: 400px; justify-self: center; }
-.hero-demo-m { position: absolute; right: -62px; top: -92px; width: 138px; height: auto; z-index: -1; pointer-events: none; }
-@media (min-width: 901px) and (max-width: 1100px) { .hero-demo-m { right: -18px; } }
-.hero-demo-l { font-size: var(--step-small); color: var(--text-2); }
+/* the stage: a lit floor, a contact shadow and the mascot in front; three example cards sit in the free corners, clear of the mascot, and everything leans a little with the pointer */
+.stage { position: relative; isolation: isolate; container-type: inline-size; width: 100%; max-width: 560px; justify-self: center; display: grid; gap: 4px; --rx: 0px; --ry: 0px; --ax: 0deg; --ay: 0deg; }
+.stage::before { content: ""; position: absolute; left: 50%; top: 44%; width: 92%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(190, 60, 235, .30), rgba(125, 24, 252, .12) 55%, transparent); }
+.stage-in { position: relative; aspect-ratio: 1 / 1; perspective: 1400px; perspective-origin: 50% 40%; transform-style: preserve-3d; transform: rotateY(var(--ay)) rotateX(var(--ax)); transition: transform .6s var(--ease); }
+.stage-floor { position: absolute; left: 8%; right: 8%; bottom: 7%; height: 17%; border-radius: 50%; background: rgba(255, 255, 255, .05); }
+.stage-shadow { position: absolute; left: 50%; bottom: 13%; width: 42%; height: 5%; border-radius: 50%; background: rgba(0, 0, 0, .55); filter: blur(6px); transform: translateX(-50%); }
+.stage-mascot { position: absolute; z-index: 2; left: 50%; bottom: 15%; width: 62%; height: auto; transform-origin: 50% 100%; transform: translate3d(calc(-50% + var(--ry) * 1.2), calc(var(--rx) * -1.2), 0); transition: transform .5s var(--ease); }
+.card3d { position: absolute; z-index: 1; display: flex; align-items: center; gap: .74em; padding: .74em 1.04em .74em .74em; border-radius: 1.04em; border: 1px solid var(--line-2); background: #1B1233; color: var(--text); font-size: clamp(11.5px, 2.41cqw, 13.5px); line-height: 1.25; white-space: nowrap; transition: transform .5s var(--ease); }
+.card3d > svg { width: 2.5em; height: 2.5em; padding: .6em; border-radius: .74em; background: rgba(255, 255, 255, .07); flex: none; }
+.card3d b { display: block; font-weight: 600; } .card3d small { color: var(--text-2); font-size: .93em; }
+.card3d.k1 { top: 6%; left: 0; transform: translate3d(calc(var(--ry) * 3), calc(var(--rx) * -3), 0); }
+.card3d.k2 { top: 12%; right: 0; transform: translate3d(calc(var(--ry) * 2), calc(var(--rx) * -2), 0); }
+.card3d.k3 { bottom: 0; left: 4%; transform: translate3d(calc(var(--ry) * 4), calc(var(--rx) * -4), 0); }
+.js-motion .stage-mascot { animation: bob 6s ease-in-out infinite; }
+.js-motion .card3d { animation: drift 7s ease-in-out infinite; } .js-motion .card3d.k2 { animation-delay: -2.3s; } .js-motion .card3d.k3 { animation-delay: -4.6s; }
+@keyframes bob { 50% { translate: 0 -12px; } }
+@keyframes drift { 50% { translate: 0 -8px; } }
+.stage-l { text-align: center; font-size: 13px; color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .js-motion .stage-mascot, .js-motion .card3d { animation: none; } }
+
+/* "Send it a message": a WhatsApp chat the visitor can try, answered by the Reply Agent */
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.try-copy { display: grid; gap: 20px; align-content: center; }
+.try-copy p.soft { font-size: var(--step-lead); line-height: 1.5; max-width: 46ch; text-wrap: pretty; }
+/* the mascot stands beside the note, in full view */
+.try-host { display: flex; align-items: flex-end; gap: 14px; margin-top: 6px; }
+.try-host img { width: clamp(84px, 9vw, 128px); height: auto; flex: none; }
+.try-note { position: relative; padding: 12px 16px; border-radius: 16px 16px 16px 4px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); font-size: var(--step-small); line-height: 1.45; max-width: 34ch; margin-bottom: clamp(28px, 4vw, 56px); }
+.chat-demo { position: relative; isolation: isolate; display: grid; gap: 12px; width: 100%; max-width: 400px; justify-self: center; }
+.chat-demo-l { font-size: var(--step-small); color: var(--text-2); }
 .phone { display: flex; flex-direction: column; height: 340px; border-radius: 24px; border: 6px solid #050507; outline: 1px solid rgba(255, 255, 255, .12); background: #0B141A; overflow: hidden; }
 .ph-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #1F2C34; color: #E9EDEF; }
 .ph-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #6B4E3D; color: #fff; font: 700 13px var(--face); flex: none; }
@@ -134,17 +159,24 @@ p { margin: 0; }
 .try-q[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: #fff; }
 .try-q:focus-visible { outline: 2px solid var(--pale); outline-offset: 3px; }
 @media (max-width: 900px) {
-  /* phones: the copy, then the chat, then the three notes; the messages become one row that scrolls sideways */
+  /* phones: the copy, then the stage, then the three notes; in the chat demo the messages become one row that scrolls sideways */
   .hero { padding-top: 28px; }
   .hero-in { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hero-copy { display: contents; }
   .hero-in .lead { font-size: 1.0625rem; }
   .hero .btns { flex-wrap: nowrap; align-items: center; gap: 6px 18px; }
   .hero .btns .btn-ghost { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-3); }
-  .hero-demo { order: 1; max-width: none; margin-top: 4px; }
+  .stage { order: 1; max-width: 420px; }
+  .stage-in { aspect-ratio: 1 / 1.16; }
+  .stage-mascot { width: 54%; bottom: 17%; } .stage-shadow { width: 36%; bottom: 15.5%; } .stage-floor { bottom: 10%; height: 14%; }
+  @keyframes bob { 50% { translate: 0 -7px; } }
+  .card3d { font-size: clamp(11px, 3.7cqw, 13px); gap: .6em; padding: .6em .9em .6em .6em; } .card3d > svg { width: 2.15em; height: 2.15em; padding: .46em; }
+  /* two cards sit above the mascot and one below its feet, so none of them covers it */
+  .card3d.k1 { top: 0; left: 0; } .card3d.k2 { top: 12%; right: 0; } .card3d.k3 { bottom: 0; left: 0; }
   .hero-note { order: 2; }
-  .hero-demo-m { display: none; }
-  .hero-demo-l { order: 3; font-size: 13.5px; }
+  .try { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .chat-demo { max-width: none; }
+  .chat-demo-l { order: 3; font-size: 13.5px; }
   .phone { height: 276px; }
   .ph-day { display: none; }
   .try-qs { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--m)); padding-inline: var(--m); scroll-padding-inline: var(--m); }

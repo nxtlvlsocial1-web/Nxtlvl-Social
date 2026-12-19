@@ -351,7 +351,7 @@
   }
 })();
 
-// ---------- hero chat: the visitor picks a customer message, the Reply Agent types and answers ----------
+// ---------- chat demo: the visitor picks a customer message, the Reply Agent types and answers ----------
 (function () {
   var body = document.querySelector('[data-ph-body]'), qs = [].slice.call(document.querySelectorAll('.try-q'));
   if (!body || !qs.length) return;
@@ -401,10 +401,39 @@
   };
   qs.forEach(function (b, k) { b.addEventListener('click', function () { run(k); }); });
   // on arrival the first answer is typed once, so the chat reads as live; with reduced motion it stays as written
-  if (!reduce) {
-    [].slice.call(body.querySelectorAll('.ph-msg.out, .ph-chip')).forEach(function (n) { body.removeChild(n); });
-    answer(CHATS[0], '11:42 pm', 500);
+  if (!reduce && 'IntersectionObserver' in window) {
+    var kept = [].slice.call(body.querySelectorAll('.ph-msg.out, .ph-chip')), touched = false;
+    kept.forEach(function (n) { body.removeChild(n); });
+    qs.forEach(function (q) { q.addEventListener('click', function () { touched = true; }, true); });
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); if (!touched) answer(CHATS[0], '11:42 pm', 400);
+    }, { threshold: 0.5 });
+    io.observe(body);
   }
+})();
+
+// ---------- hero stage: the mascot and the example cards lean a little with the pointer ----------
+(function () {
+  var stage = document.querySelector('[data-stage]');
+  if (!stage) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (reduce || !fine) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+  var step = function () {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    stage.style.setProperty('--ry', cx.toFixed(2) + 'px'); stage.style.setProperty('--rx', cy.toFixed(2) + 'px');
+    stage.style.setProperty('--ay', (cx * 0.5).toFixed(2) + 'deg'); stage.style.setProperty('--ax', (-cy * 0.5).toFixed(2) + 'deg');
+    if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) raf = requestAnimationFrame(step); else raf = null;
+  };
+  var kick = function () { if (!raf) raf = requestAnimationFrame(step); };
+  window.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    tx = Math.max(-8, Math.min(8, ((e.clientX - (r.left + r.width / 2)) / r.width) * 8));
+    ty = Math.max(-8, Math.min(8, ((e.clientY - (r.top + r.height / 2)) / r.height) * 8)); kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
 })();
 
 // ---------- December 2026: reel sound, guide progress and contents, guide filter ----------
