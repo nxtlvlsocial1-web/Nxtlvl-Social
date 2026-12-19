@@ -216,7 +216,7 @@ s3 = (f'<div id="brk" style="left:{OX - 46}px;top:{OY + L["third"]}px;height:{SH
       '<div class="wr" id="wr0"><em>BOTTOM</em>Name, caption, audio</div>'
       '<div class="wr" id="wr1"><em>RIGHT</em>Like, comment, share</div></div>')
 scene("s3", s3, S3, S5, layer="over")
-enter("#wc", S3 + 0.1, 50, 0.4)
+enter("#wc", t_bottom - 0.3, 50, 0.35)
 to("#brk", {"opacity": 0, "scaleY": 0}, {"opacity": 1, "scaleY": 1}, t_bottom - 0.05, 0.35, "power3.out")
 to("#wr0", {"opacity": 0, "x": -40}, {"opacity": 1, "x": 0}, t_bottom, 0.3, "power3.out")
 sfx("boom", t_bottom - 0.02, -10); sfx("snap", t_bottom, -6)
@@ -260,7 +260,7 @@ RULES = [("ok", "IN THE MIDDLE", t_middle), ("no", "BOTTOM THIRD", t_third), ("n
 s7 = ('<div class="gl" id="rc"><small class="mo" style="left:34px;top:30px">SAFE ZONE RULES</small>'
       + "".join(f'<div class="rw" id="rw{k}"><i class="{c}"><u></u></i>{lab}</div>' for k, (c, lab, _) in enumerate(RULES)) + '</div>')
 scene("s7", s7, S7, S8, layer="over")
-enter("#rc", S7 + 0.08, 50, 0.4)
+enter("#rc", t_middle - 0.4, 50, 0.35)
 for k, (c, lab, t) in enumerate(RULES):
     to(f"#rw{k}", {"opacity": 0, "x": -40}, {"opacity": 1, "x": 0}, t - 0.1, 0.28, "power3.out")
     pop(f"#rw{k} u", t + 0.05, 0.25, 0.3)
