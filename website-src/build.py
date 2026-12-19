@@ -497,10 +497,9 @@ def home():
     <div class="try-copy">
       <h2 id="try-h" data-rise>Send it a message</h2>
       <p class="soft" data-rise>Pick something a customer might send at midnight. The Reply Agent answers the way it would on your WhatsApp: in seconds, in English or Hinglish, and it hands the conversation to a person when it should.</p>
-      <p class="try-note" data-rise>Your agent learns your own menu, prices, timings and tone before it goes live.</p>
+      <div class="try-host" data-rise><img src="/img/pose-phone.webp" width="360" height="456" alt="" loading="lazy" decoding="async"><p class="try-note">Your agent learns your own menu, prices, timings and tone before it goes live.</p></div>
     </div>
   <div class="chat-demo" data-nosnippet data-rise>
-   <img class="chat-demo-m" src="/img/pose-phone.webp" width="360" height="456" alt="" decoding="async">
    <div class="phone" data-ui data-phone>
      <div class="ph-head"><span class="ph-av" aria-hidden="true">CA</span><div><b>Café Aroma</b><small>Business account</small></div>{brand("whatsapp", cls="ph-wa")}</div>
      <div class="ph-body" data-ph-body>
