@@ -52,3 +52,10 @@ Caption line: "Send this to the friend who still thinks AI animation has to look
 
 - CTA keyword (STUDIO assumed) and the DM resource: the "Director" skill plus a one-page PDF (Creators 100X branding).
 - The receipts clip: a 10-15 s screen recording of the owner running the skill.
+
+## Production notes
+
+- VO: ElevenLabs v4, voice "Eryn - Informative, Neutral and Measured", 46.8 s (`assets/audio/vo.mp3`); word timings in
+  `plan/vo_words.json` (faster-whisper small.en). The cut follows the VO, so the reel runs ~48 s, not 40.
+- Laptop render test (LAPTOP-ECAQM8QM, RTX 3050 Laptop 4 GB, Blender 4.5.17, OptiX): 1080x1920, 256 samples + OptiX
+  denoise = 9 s per frame, ~1 GB VRAM. The whole reel at 24 fps (~1,150 frames) is about 3 hours.
