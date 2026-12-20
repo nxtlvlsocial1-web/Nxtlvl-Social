@@ -11,6 +11,7 @@ import { SVGLoader } from "three/addons/SVGLoader.js";
 
 const T = window.__T, G = window.__G;
 const W = 1080, H = 1920, D = 2600;
+const FRAME_DIM = new THREE.Color("#3A2A2C");
 const RASP = "#D7265E", BUTTER = "#F6E7A1", EGG = "#1C0A1F", CREAM = "#FFF7E6", INK = "#14070F";
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -187,12 +188,12 @@ function icon(c, kind, x, y, s, col) {
   }
   c.restore();
 }
-function subtitle(c, cx, y, a, scale = 1, glow = 0) {
+function subtitle(c, cx, y, a, scale = 1, glow = 0, fl = 0) {
   if (a <= 0) return;
   c.save(); c.globalAlpha = a; c.translate(cx, y); c.scale(scale, scale);
   c.font = "800 44px Inter"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
-  if (glow) { c.shadowColor = `rgba(246,231,161,${0.9 * glow})`; c.shadowBlur = 26; }
-  [["THE BEST", -24], ["PART", 24]].forEach(([s, dy]) => { c.lineWidth = 9; c.strokeStyle = INK; c.strokeText(s, 0, dy); c.fillStyle = BUTTER; c.fillText(s, 0, dy); });
+  if (glow) { c.shadowColor = fl > 0.5 ? `rgba(255,255,255,${Math.min(1, glow)})` : `rgba(246,231,161,${0.9 * Math.min(1.2, glow)})`; c.shadowBlur = fl > 0.5 ? 34 : 26; }
+  [["THE BEST", -24], ["PART", 24]].forEach(([s, dy]) => { c.lineWidth = 9; c.strokeStyle = INK; c.strokeText(s, 0, dy); c.fillStyle = fl > 0.5 ? "#FFFFFF" : BUTTER; c.fillText(s, 0, dy); });
   c.restore();
 }
 function ringAt(c, x, y, w, h, k, col = BUTTER) {
@@ -230,12 +231,21 @@ function drawScreen(t, loop) {
   c.fillRect(170 + sway, 400, 60, 90);
   // the subtitle
   const sub = T.SUB;   // times
-  let sA = 0, sX = 200, sY = L.subY, sS = 1, sG = 0;
+  let sA = 0, sX = 200, sY = L.subY, sS = 1, sG = 0, sF = 0;
+  // "outside it": the text that leaves the zone gets the focus: it blinks, a spotlight dims the rest, a ring follows it
+  const hl = loop ? 0 : win(t, T.t_outside - 0.05, T.S2 - 0.15, 0.12, 0.2);
+  const land = T.t_outside + 0.3;
   if (t < T.S2) {   // hook: inside the safe zone, glowing; "outside it": it slides out into the bottom
     sA = 1 - oCub(pr(t, T.S2 - 0.1, 0.2));
     const o = oBack(pr(t, T.t_outside - 0.05, 0.42), 1.3);
     sX = lerp(sx + sw / 2, 200, o); sY = lerp(sy + sh / 2, L.subY, o); sS = lerp(0.92, 1, o);
     sG = (0.55 + 0.45 * Math.sin(t * 6)) * (1 - o) + bump(t, T.t_sz, 0.8, 4);
+    if (hl > 0) {
+      const blinking = t >= T.t_outside - 0.05 && t < land + 0.75;
+      sF = blinking ? (Math.sin((t - T.t_outside) * Math.PI * 2 * 6) > 0 ? 1 : 0) : 0;
+      sG = Math.max(sG, hl * (0.85 + 0.35 * Math.sin(t * 9)) + bump(t, land, 0.5, 4));
+      sS *= 1 + 0.1 * bump(t, land, 0.45, 5);
+    }
   } else if (t >= T.t_text - 0.08 && t < T.S9) {
     sA = oCub(pr(t, T.t_text - 0.08, 0.15));
     sY = lerp(L.subY - 260, L.subY, oBack(pr(t, T.t_text - 0.08, 0.35), 1.4));
@@ -243,7 +253,7 @@ function drawScreen(t, loop) {
     sX = lerp(200, sx + sw / 2, m); sY = lerp(sY, sy + sh / 2, m); sS = lerp(1, 0.92, m);
     sG = m * (1 - pr(t, T.t_middle + 0.4, 0.8)) + bump(t, T.t_middle + 0.33, 0.6, 3);
   }
-  subtitle(c, sX, sY, sA, sS, sG);
+  if (!(hl > 0 && t < T.S2)) subtitle(c, sX, sY, sA, sS, sG);
   // danger zones and the safe zone (fade once the template carries them)
   const tplOn = oCub(pr(t, T.t_template, 0.35));
   const zFade = loop ? 0 : 1 - tplOn;
@@ -269,6 +279,12 @@ function drawScreen(t, loop) {
   if (sa > 0) {
     c.save(); c.globalAlpha = sa; c.fillStyle = "rgba(246,231,161,.13)"; rr(c, sx, sy, sw, sh, 18); c.fill();
     c.fillStyle = BUTTER; c.font = "700 17px Mono"; c.textBaseline = "top"; c.fillText("SAFE ZONE", sx + 14, sy + 14); c.restore();
+  }
+  // hook spotlight: dim everything but the escaping text, then draw the text on top of the zones
+  if (hl > 0 && t < T.S2) {
+    c.save(); c.globalAlpha = 0.55 * hl; c.fillStyle = "#0B030C";
+    c.beginPath(); c.rect(0, 0, SW, SH); rr(c, sX - 135, sY - 64, 270, 128, 22); c.fill("evenodd"); c.restore();
+    subtitle(c, sX, sY, sA, sS, sG, sF);
   }
   // the Instagram-style overlay: scrim, top bar, right column, username / caption / audio
   const ui = loop ? 0 : oCub(pr(t, T.t_insta - 0.06, 0.16));
@@ -305,6 +321,25 @@ function drawScreen(t, loop) {
     ringAt(c, ux - 8, uy - 22, 222, 44, win(t, T.t_user - 0.05, T.t_capt - 0.06, 0.12, 0.15));
     ringAt(c, cx_ - 8, cy_ - 18, 318, 36, win(t, T.t_capt - 0.05, T.t_audio - 0.06, 0.12, 0.15));
     ringAt(c, ax - 8, ay - 17, 240, 34, win(t, T.t_audio - 0.05, T.S3 + 0.1, 0.12, 0.2));
+    c.restore();
+  }
+  // focus ring on the escaping text (butter, turns raspberry on "hides it") with a shockwave as it lands
+  if (hl > 0 && t < T.S2) {
+    const hid = oCub(pr(t, T.t_hidden, 0.15));
+    const col = hid > 0.5 ? RASP : BUTTER;
+    const pulse = 1 + 0.04 * Math.sin(t * 10);
+    c.save(); c.translate(sX, sY); c.scale(pulse, pulse);
+    c.globalAlpha = hl; c.strokeStyle = col; c.lineWidth = 5; c.setLineDash([18, 10]); c.lineDashOffset = -t * 60;
+    rr(c, -130, -60, 260, 120, 20); c.stroke(); c.setLineDash([]);
+    const sw_ = pr(t, land, 0.55);
+    if (sw_ > 0 && sw_ < 1) { c.globalAlpha = hl * (1 - sw_); c.lineWidth = 4; const g = 1 + 0.45 * oCub(sw_); rr(c, -130 * g, -60 * g, 260 * g, 120 * g, 20 * g); c.stroke(); }
+    // tag above the ring
+    const lab = "YOUR TEXT";
+    c.globalAlpha = hl; c.font = "800 21px Mono"; c.textBaseline = "middle"; c.textAlign = "center";
+    const tw = c.measureText(lab).width + 24, ty = -90 - 4 * Math.abs(Math.sin(t * 7));
+    c.fillStyle = col; rr(c, -tw / 2, ty - 17, tw, 34, 8); c.fill();
+    c.beginPath(); c.moveTo(-9, ty + 17); c.lineTo(9, ty + 17); c.lineTo(0, ty + 28); c.fill();
+    c.fillStyle = hid > 0.5 ? CREAM : INK; c.fillText(lab, 0, ty + 1);
     c.restore();
   }
   // dynamic island
@@ -362,6 +397,8 @@ function render(t) {
     drawScreen(tt, false);
     glare.position.x = t < T.S2 ? lerp(-330, 330, ioCub(pr(t, 0.1, 0.9))) : lerp(-120, 120, (Math.sin(t * 0.5) + 1) / 2);
     M.frame.emissiveIntensity = 0.35 + 0.12 * Math.sin(t * 5) + 0.6 * bump(tt, T.t_sz, 1, 3);
+    { const hlF = loop ? 0 : win(t, T.t_outside - 0.05, T.S2 - 0.15, 0.12, 0.2);   // the frame steps back while the escaping text has the focus
+      M.frame.emissiveIntensity *= 1 - 0.95 * hlF; M.frame.color.set(BUTTER).lerp(FRAME_DIM, 0.85 * hlF); M.frame.envMapIntensity = 1 - 0.7 * hlF; }
     // hook: the check on "safe zone", the cross on "hides it"
     const ck = pr(tt, T.t_sz + 0.05, 0.4), ckOut = pr(tt, T.t_outside + 0.05, 0.25);
     check.visible = ck > 0 && ckOut < 1;

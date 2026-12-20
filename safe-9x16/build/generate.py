@@ -197,7 +197,7 @@ pop("#szc", t_sz - 0.02, 0.3, 0.4)
 to("#szc", {"opacity": 1}, {"opacity": 0}, t_outside - 0.1, 0.18, "power2.in", pre=False)
 sfx("boom", t_sz, -4); sfx("chime", t_sz + 0.05, -8); sfx("pop", t_sz + 0.1, -4)
 # "outside it": the subtitle slides out of the zone; "Instagram": the overlay slams; "hides it": HIDDEN
-sfx("swish", t_outside - 0.05, -2)
+sfx("swish", t_outside - 0.05, -2); sfx("pop", t_outside + 0.3, -6)
 sfx("snap", t_insta + 0.05, -4)
 stamp("#hid", t_hidden + 0.02, 1.9, -9)
 to("#hid", {"opacity": 1}, {"opacity": 0}, S2 - 0.2, 0.18, "power2.in", pre=False)
