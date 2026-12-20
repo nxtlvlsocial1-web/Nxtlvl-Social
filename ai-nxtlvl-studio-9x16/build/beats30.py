@@ -105,6 +105,7 @@ WIND, SETTLE = 17.08 - SHOT_D, 19.46 - SHOT_D
 KEY_ON, RIM_ON, GLINT = 0.55, 1.65, 2.8
 RACK0, RACK1, DOLLY = 0.75, 1.40, 1.55
 IMPACTS = [0.92, 1.522, 1.794, 1.916, 1.971]
+BASE_S0 = 0.45                     # the one-prompt star has appeared by here (its first 0.4 s is empty sky)
 LAND = 43.90                       # the star lands in the wordmark in the 48 s render
 
 
@@ -170,7 +171,7 @@ def clips():
     def add(name, src, t0, t1, s0, track=0):
         out.append({"name": name, "src": src, "t0": q(t0), "t1": q(t1), "s0": q(max(0.0, s0)), "track": track})
 
-    add("hook_basic", "baseline", 0.0, HOOK_SWEEP[1] + 0.05, 0.0, track=1)  # one prompt, unedited, until the slider clears it
+    add("hook_basic", "baseline", 0.0, HOOK_SWEEP[1] + 0.05, BASE_S0, track=1)  # one prompt, unedited, until the slider clears it
     add("hook_dir", "final", 0.0, CUT["mov"], 0.0)                      # the directed hero, on through "four decisions"
     add("mov_basic", "mov_basic", CUT["mov"], CUT["light"], 0.0, track=1)
     add("mov_dir", "mov_directed", CUT["mov"], CUT["light"], 0.0)
@@ -190,7 +191,8 @@ def clips():
     return out
 
 
-SRC_LEN = {"baseline": 3.0, "final": 48.0, "sound_directed": 2.4, "light_directed": LIGHT["length"],
+SRC_LEN = {"baseline": 2 * (3.0 - BASE_S0),  # played forward then backward (see prep_clips30.py)
+           "final": 48.0, "sound_directed": 2.4, "light_directed": LIGHT["length"],
            "light_basic": LIGHT["length"], "camera_directed": CAMERA["length"], "camera_basic": CAMERA["length"],
            "mov_directed": (CUT["light"] - CUT["mov"]) + 0.1 * FPS / MOV_FPS, "mov_basic": (CUT["light"] - CUT["mov"]) + 0.1 * FPS / MOV_FPS}
 CLIPS = clips()

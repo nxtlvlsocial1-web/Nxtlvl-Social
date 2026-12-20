@@ -52,9 +52,13 @@ def main():
             have = nums[-1] - first + 1
             cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-start_number", str(first),
                    "-i", str(STUDIO / SEQ[c["src"]] / f"{stem}%0{width}d.png")]
+        vf = "tpad=stop_mode=clone:stop_duration=3"
+        if c["src"] == "baseline":  # nearly still after it appears: forward then backward reads as one gentle bob
+            have *= 2
+            vf = "split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1," + vf
         if have < n:
             bad.append(f"{c['name']}: needs {n} frames, the source has {have} -- {n - have} would be held")
-        cmd += ["-vf", "tpad=stop_mode=clone:stop_duration=3", "-frames:v", str(n), *ENC, str(out)]
+        cmd += ["-vf", vf, "-frames:v", str(n), *ENC, str(out)]
         subprocess.run(cmd, check=True)
         print(f"{c['name']:12s} {n:4d} frames  {c['src']} from {c['s0']:.3f} s")
     print("\n".join(["", "PROBLEMS:", *bad]) if bad else "\nall clips cut from real frames, nothing held")
