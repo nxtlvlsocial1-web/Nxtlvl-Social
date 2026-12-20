@@ -384,12 +384,15 @@ def args():
     p.add_argument("--end", type=float, default=END)
     p.add_argument("--step", type=int, default=1)
     p.add_argument("--save", default="")
+    p.add_argument("--fps", type=int, default=24)
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return p.parse_args(argv)
 
 
 def main():
+    global FPS
     a = args()
+    FPS = a.fps  # all timing is in seconds, so any frame rate works
     rig = Rig(a)
     sc = rig.sc
     sc.render.fps = FPS
