@@ -44,7 +44,7 @@ LOOK = os.environ.get("LL_LOOK", "AgX - Medium High Contrast")
 QUALITY = {  # samples, adaptive threshold, resolution %
     "draft": (8, 0.1, 25),
     "preview": (20, 0.05, 50),
-    "final": (int(os.environ.get("LL_SAMPLES", "20")), 0.03, 100),
+    "final": (int(os.environ.get("LL_SAMPLES", "16")), 0.03, 100),
 }
 
 
@@ -1227,8 +1227,8 @@ def build_drone():
     # the body carries the ZUREL logo on both flanks and underneath (seen from below in shot A); the dark top cover
     # carries it in white, read from the right-hand side and from behind-right (shots C, E, G)
     body_m = plastic_mat("DroneBody", (0.72, 0.73, 0.74), 0.32, coat=0.35, decals=(
-        ("zurel_word_navy.png", "+y", (0.003, 0.0, 0.001), 0.096),
-        ("zurel_word_navy.png", "-y", (0.003, 0.0, 0.001), 0.096),
+        ("zurel_word_navy.png", "+y", (0.0, 0.0, 0.001), 0.12),
+        ("zurel_word_navy.png", "-y", (0.033, 0.0, 0.001), 0.09),
         ("zurel_navy.png", "bottom", (-0.012, 0.0, 0.0), 0.16)))
     grey = plastic_mat("DroneGrey", (0.05, 0.052, 0.056), 0.35, coat=0.4, grain=0.12)
     cover_m = plastic_mat("DroneCover", (0.05, 0.052, 0.056), 0.35, coat=0.4, grain=0.12, decals=(
@@ -1256,7 +1256,7 @@ def build_drone():
     motors = [(0.125, 0.165, 1), (0.125, -0.165, -1), (-0.125, 0.165, -1), (-0.125, -0.165, 1)]
     bm = bmesh.new()
     for x, y, _ in motors:
-        a = Vector((math.copysign(0.05, x), math.copysign(0.035, y), 0.0))
+        a = Vector((math.copysign(0.083, x), math.copysign(0.035, y), 0.0))  # roots at the corners: a clear logo panel
         b = Vector((x, y, 0.012))
         L_, mid, rot = beam_rot(a, b)
         box(bm, (0.024, 0.016, L_), mid, rot)
@@ -1668,8 +1668,12 @@ def render_frames(W, frames, out):
         print(f"frame {f} shot {name} {time.time() - t:.1f}s", flush=True)
 
 
-def render_shot(W, name, out):
+def render_shot(W, name, out, lim=None):
     _, f0, f1 = [s for s in shot_frames() if s[0] == name][0]
+    if lim:
+        f0, f1 = max(f0, lim[0]), min(f1, lim[1])
+        if f0 > f1:
+            return
     per_shot(W, name)
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = f0, f1
@@ -1720,8 +1724,9 @@ def main():
         sc = bpy.context.scene
         sc.render.use_overwrite = False  # a restarted run skips the frames already on disk
         sc.render.use_placeholder = True
+        lim = tuple(int(v) for v in a["frames"].split("-")) if a["frames"] else None
         for n in names:
-            render_shot(W, n, a["out"])
+            render_shot(W, n, a["out"], lim)
     else:
         frames = []
         for part in (a["frames"] or "30").split(","):
