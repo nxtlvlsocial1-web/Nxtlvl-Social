@@ -98,6 +98,9 @@ def logo_target():
 
 
 # ---------------------------------------------------------------- the shots
+BASIC = False
+
+
 def state(t):
     st = dict(x=0.0, y=0.0, z=0.15, s=1.0, sx=1.0, sz=1.0, turn=0.0, roll=-14.0,
               cam=[0.0, -7.4, 0.55], look=[0.0, 0.0, 0.25], fstop=2.0, focus=None,
@@ -151,6 +154,10 @@ def state(t):
             wob = 0.07 * math.exp(-4.0 * u) * math.sin(11.0 * u)
             sx, sz = 1 - 0.5 * wob, 1 + wob
             turn += 4.0 * u
+        if BASIC:  # the decision switched off: constant-speed spin, a straight slide, no wind-up or settle
+            turn = 15.0 + 70.0 * (t - 15.54)
+            z = lerp(z0, z1, seg(t, 17.08, 18.4))
+            roll, sx, sz = -10.0, 1.0, 1.0
         st.update(turn=turn, roll=roll, z=z, sx=sx, sz=sz)
         st["cam"] = [0.0, -7.6, 0.45]
         st["look"] = [0.0, 0.0, 0.25]
@@ -385,14 +392,16 @@ def args():
     p.add_argument("--step", type=int, default=1)
     p.add_argument("--save", default="")
     p.add_argument("--fps", type=int, default=24)
+    p.add_argument("--basic", action="store_true", help="shot D with the movement decision switched off")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return p.parse_args(argv)
 
 
 def main():
-    global FPS
+    global FPS, BASIC
     a = args()
-    FPS = a.fps  # all timing is in seconds, so any frame rate works
+    FPS = a.fps
+    BASIC = a.basic  # all timing is in seconds, so any frame rate works
     rig = Rig(a)
     sc = rig.sc
     sc.render.fps = FPS
