@@ -375,6 +375,47 @@ function phonePose(t, loop) {
   return { ...front, y: T.PY + 500 * k, s: Math.max(0.001, 1 - k), rx: 0.5 * k };
 }
 
+// ---------------------------------------------------------------- cinematic zoom: the camera pushes into each zone as it is named
+const FOC = { safe: [L.safe[0] + L.safe[2] / 2, L.safe[1] + L.safe[3] / 2], bottom: [SW / 2, (L.third + SH) / 2],
+  icons: [L.icons[0][0], (L.icons[0][1] + L.icons[3][1]) / 2], right: [(L.right + SW) / 2, (L.top + L.third) / 2], top: [SW / 2, L.top / 2 + 10] };
+// [start, focus | null, zoom, push duration, min left edge (clear of the side cards), min top edge (clear of the headline)]
+const SHOTS = [
+  [0, null, 1, 0.1],
+  [T.t_sz - 0.14, "safe", 1.3, 0.6, 0, 660],
+  [T.t_outside - 0.12, "bottom", 1.42, 0.5, 0, 540],
+  [T.t_hidden - 0.04, null, 1, 0.32],
+  [T.t_bottom - 0.22, "bottom", 1.38, 0.65, 480, 610],
+  [T.S4 - 0.08, "icons", 1.32, 0.6, 480, 610],
+  [T.t_right - 0.16, "right", 1.45, 0.5, 480, 610],
+  [T.S5 - 0.24, null, 1, 0.3],
+  [T.t_safe - 0.28, "safe", 1.27, 0.65, 0, 660],
+  [T.t_middle - 0.28, "safe", 1.27, 0.5, 480, 660],
+  [T.t_third - 0.46, "bottom", 1.38, 0.55, 480, 620],
+  [T.t_edge - 0.42, "right", 1.42, 0.55, 480, 620],
+  [T.t_top - 0.3, "top", 1.32, 0.55, 480, 620],
+  [T.S8 - 0.32, null, 1, 0.45],
+];
+const eCine = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function shotPose(P, sh, t) {
+  const [t0, f, k0, , minL = 0, minT = 0] = sh;
+  if (!f) return P;
+  const k = k0 * (1 + 0.03 * clamp((t - t0) / 2.5));   // keeps creeping in while it holds
+  const c = Math.cos(P.ry), [fx, fy] = FOC[f];
+  const Fx = P.x + (fx - SW / 2) * P.s * c, Fy = P.y + (fy - SH / 2) * P.s;
+  const s = P.s * k;
+  let x = Fx + k * (P.x - Fx), y = Fy + k * (P.y - Fy);
+  x = Math.max(x, minL + (SW / 2) * s * c); y = Math.max(y, minT + (SH / 2) * s);
+  return { ...P, x, y, s };
+}
+function zoomPose(P, t) {
+  let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1][0]) i++;
+  const cur = shotPose(P, SHOTS[i], t);
+  if (i === 0) return cur;
+  const prev = shotPose(P, SHOTS[i - 1], t), e = eCine(pr(t, SHOTS[i][0], SHOTS[i][3]));
+  return { ...P, x: lerp(prev.x, cur.x, e), y: lerp(prev.y, cur.y, e), s: lerp(prev.s, cur.s, e) };
+}
+const zfol = document.getElementById("zfol");   // DOM marks that sit on the phone (the BOTTOM 1/3 bracket) follow the zoom
+
 let lastT = -1;
 const camEl = document.getElementById("cam");
 function render(t) {
@@ -384,7 +425,9 @@ function render(t) {
     canvas.style.transform = `translate(${gx}px, ${gy}px)`;
   }
   const loop = t >= T.tlp - 0.01;
-  const P = phonePose(t, loop);
+  const P0 = phonePose(t, loop);
+  const P = loop ? P0 : zoomPose(P0, t);
+  if (zfol) { const k = P0.s > 0.002 ? P.s / P0.s : 1; zfol.style.transform = `translate(${P.x - k * P0.x}px, ${P.y - k * P0.y}px) scale(${k})`; }
   const vPhone = P.s > 0.002;
   phone.visible = vPhone; phShadow.visible = vPhone;
   if (vPhone) {

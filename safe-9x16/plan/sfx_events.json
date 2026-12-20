@@ -85,6 +85,11 @@
 "gain": -6
 },
 {
+"kind": "swish",
+"t": 10.4,
+"gain": -13
+},
+{
 "kind": "boom",
 "t": 10.6,
 "gain": -10
@@ -93,6 +98,11 @@
 "kind": "snap",
 "t": 10.62,
 "gain": -6
+},
+{
+"kind": "swish",
+"t": 11.84,
+"gain": -13
 },
 {
 "kind": "pop",
@@ -108,6 +118,11 @@
 "kind": "pop",
 "t": 13.22,
 "gain": -4
+},
+{
+"kind": "swish",
+"t": 14.28,
+"gain": -13
 },
 {
 "kind": "boom",
@@ -185,6 +200,11 @@
 "gain": -8
 },
 {
+"kind": "swish",
+"t": 22.66,
+"gain": -13
+},
+{
 "kind": "pop",
 "t": 23.12,
 "gain": -6
@@ -195,9 +215,19 @@
 "gain": -8
 },
 {
+"kind": "swish",
+"t": 24.56,
+"gain": -13
+},
+{
 "kind": "pop",
 "t": 24.98,
 "gain": -6
+},
+{
+"kind": "swish",
+"t": 26.24,
+"gain": -13
 },
 {
 "kind": "pop",

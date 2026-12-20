@@ -228,10 +228,11 @@ for k, t in enumerate((t_user, t_capt, t_audio)):
     sfx("pop", t, -6)
 sfx("swish", S2 + 0.05, -10)
 
+
 # ================================================================== S3 + S4 the bottom and the right side
 t_bottom, t_screen = W("bottom"), W("screen")
 t_like, t_comm, t_share, t_right = W("like"), W("comment"), W("share"), W("right")
-s3 = (f'<div id="brk" style="left:{OX - 46}px;top:{OY + L["third"]}px;height:{SH - L["third"]}px"><b>BOTTOM 1/3</b></div>'
+s3 = (f'<div id="zfol"><div id="brk" style="left:{OX - 46}px;top:{OY + L["third"]}px;height:{SH - L["third"]}px"><b>BOTTOM 1/3</b></div></div>'
       '<div class="gl" id="wc"><small class="mo" style="left:34px;top:30px">WHAT COVERS IT</small>'
       '<div class="wr" id="wr0"><em>BOTTOM</em>Name, caption, audio</div>'
       '<div class="wr" id="wr1"><em>RIGHT</em>Like, comment, share</div></div>')
@@ -270,8 +271,9 @@ t_safe = W("safe", 1)
 SCX, SCY = OX + L["safe"][0] + L["safe"][2] // 2, OY + L["safe"][1] + L["safe"][3] // 2
 scene("s6", "", S6, S7)
 sfx("swish", t_safe - 0.2, -4); sfx("boom", t_safe + 0.3, -6); sfx("chime", t_safe + 0.32, -10)
-ring("rg6", SCX, SCY, 520, t_safe + 0.34)
-sparkle(t_safe + 0.36, SCX, SCY, 10, 300)
+ZCY = SCY + 124                          # the safe zone's centre once the camera has pushed in (see SHOTS in three_layer.js)
+ring("rg6", SCX, ZCY, 600, t_safe + 0.34)
+sparkle(t_safe + 0.36, SCX, ZCY, 10, 330)
 
 # ================================================================== S7 the rules
 t_middle, t_above, t_third, t_off, t_edge = W("middle"), W("above"), W("third"), W("off"), W("edge")
@@ -286,8 +288,11 @@ for k, (c, lab, t) in enumerate(RULES):
     pop(f"#rw{k} u", t + 0.05, 0.25, 0.3)
     sfx("pop", t, -6)
 sfx("swish", t_middle - 0.12, -8); sfx("chime", t_middle + 0.35, -12)
+# cinematic zoom pushes into each zone (the camera moves live in three_layer.js): a soft whoosh under each one
+for tz in (t_bottom - 0.22, S4 - 0.08, t_right - 0.16, t_third - 0.46, t_edge - 0.42, t_top - 0.3):
+    sfx("swish", tz, -13)
 sfx("snap", t_above + 0.05, -8); sfx("snap", t_off + 0.05, -8)
-sparkle(t_middle + 0.38, SCX, SCY, 8, 200)
+sparkle(t_middle + 0.38, SCX + 26, ZCY, 8, 230)
 
 # ================================================================== S8 the easy check: template over the edit
 t_check, t_lay, t_template, t_export = W("check"), W("lay"), W("template"), W("export")
@@ -444,6 +449,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
   letter-spacing: -.5px; line-height: 62px; padding-left: 20px; opacity: 0; white-space: nowrap; }}
 .cpl small {{ font: 700 20px Mono; margin-right: 14px; color: {RASP}; }}
 /* S3 / S4 */
+#zfol {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; pointer-events: none; }}
 #brk {{ position: absolute; width: 26px; border: 5px solid {RASP}; border-right: 0; border-radius: 10px 0 0 10px; transform-origin: 50% 100%; opacity: 0; }}
 #brk b {{ position: absolute; left: -48px; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); font: 700 22px Mono; letter-spacing: 2px; color: {PAPER};
   background: {RASP}; padding: 6px 14px 4px; border-radius: 8px; white-space: nowrap; }}
