@@ -1,6 +1,6 @@
-[confident] Your subtitles are hidden.
+[confident] Every reel has a safe zone. Put text outside it, and Instagram hides it.
 [curious] Open any reel. Your username, your caption, the audio name? They all sit at the bottom of the screen. And the like, comment and share buttons run down the right side.
-[serious] Put text there, and Instagram covers it.
-[conspiratorial] So here's the safe zone. Keep your text in the middle. Stay above the bottom third. Stay off the right edge. And leave room at the top too.
+[serious] Put text there, and it's covered.
+[conspiratorial] So here's where the safe zone sits. Keep your text in the middle. Stay above the bottom third. Stay off the right edge. And leave room at the top too.
 [excited] The easy check? Lay a safe zone template over your edit before you export.
 [warm] Comment SAFE and I'll send you my safe zone template.

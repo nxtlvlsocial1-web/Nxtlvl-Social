@@ -94,3 +94,12 @@ STICKERS. Lane A's first funnel stays free of AI prompts and AI tools.
 [warm] Comment SAFE and I'll send you my safe zone template.
 
 Gradient: Japanese Swiss. Freebie: a 1080x1920 safe zone template PNG plus the SAFE PDF (with Creedom pages).
+
+SAFE script v2 (Dec 20, owner: "The hook is not good, start with telling them about the safe zone"; picked "Every reel has a safe zone"). Awaiting the new Eryn take:
+
+[confident] Every reel has a safe zone. Put text outside it, and Instagram hides it.
+[curious] Open any reel. Your username, your caption, the audio name? They all sit at the bottom of the screen. And the like, comment and share buttons run down the right side.
+[serious] Put text there, and it's covered.
+[conspiratorial] So here's where the safe zone sits. Keep your text in the middle. Stay above the bottom third. Stay off the right edge. And leave room at the top too.
+[excited] The easy check? Lay a safe zone template over your edit before you export.
+[warm] Comment SAFE and I'll send you my safe zone template.
