@@ -103,3 +103,20 @@ SAFE script v2 (Dec 20, owner: "The hook is not good, start with telling them ab
 [conspiratorial] So here's where the safe zone sits. Keep your text in the middle. Stay above the bottom third. Stay off the right edge. And leave room at the top too.
 [excited] The easy check? Lay a safe zone template over your edit before you export.
 [warm] Comment SAFE and I'll send you my safe zone template.
+
+## Lane B: "Beat the 20 seconds" (keyword AUDIT), script v1 sent Dec 20, about 95 words
+
+Owner picked the speed-challenge idea. Claims used (all from creedom-brief.md): free audit of the account; type your
+handle; about 20 seconds; score out of 100; the first thing to fix; public data only. No views or follower promises.
+The on-screen timer must show the real elapsed time from the owner's uncut recording; if the audit takes longer than
+20 s, the hook changes to the real number.
+
+[confident] Give me twenty seconds, and I'll show you what's holding your page back.
+[curious] Watch the timer. I type my handle into Creedom. It only reads public posts.
+[excited] It finds the page. It scans my latest posts. And there it is: a content score out of a hundred.
+[conspiratorial] But the score isn't the best part. Right under it, Creedom tells you the first thing to fix. Mine said: [the real "first thing to fix" line from the recording].
+[serious] It won't promise you views. It just shows you where to start.
+[warm] Comment AUDIT, and I'll send you the link to audit your page for free.
+
+Needs: the owner's uncut screen recording of "Audit my Instagram profile" from the tap to the result; Cree poses re-uploaded
+if Cree appears; confirm the audit is still free.
