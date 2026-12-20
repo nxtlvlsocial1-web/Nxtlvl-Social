@@ -147,7 +147,10 @@ def state(t):
             stretch = math.sin(math.pi * seg(t, 17.85, 18.25))
             z = lerp(z0 - 0.16, z1 + 0.32, p)
             sx, sz = 1 - 0.1 * stretch, 1 + 0.16 * stretch
-            turn += 385.0 * p
+            # the spin has its own, longer sine ease-out: full speed at the release, but the peak stays near 1050 deg/s
+            # (about 26 deg per frame once the edit plays it 1.38x at 40 fps). The old cubic ease over 0.55 s peaked
+            # near 2100 deg/s, ~72 deg per frame in the edit, which strobes on a four-pointed star.
+            turn += 385.0 * math.sin(0.5 * math.pi * seg(t, 17.85, 18.65))
         if t >= 18.4:
             u = t - 18.4
             z = z1 + 0.32 * ring(u, 3.2, 7.5) + 0.6 * bob * seg(t, 18.4, 20.0)
