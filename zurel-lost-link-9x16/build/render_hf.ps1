@@ -20,7 +20,7 @@ $cli = Join-Path (Split-Path $hf.FullName) "bin\hyperframes.mjs"
 $env:HYPERFRAMES_NO_TELEMETRY = "1"
 $env:HYPERFRAMES_RENDER_DETACHED = "1"
 $out = Join-Path $P "renders\$Name.mp4"
-$argv = @("`"$cli`"", "render", "`"$P`"", "--quality", $Quality, "--workers", "4", "--fps", "30", "-o", "`"$out`"")
+$argv = @("`"$cli`"", "render", "`"$P`"", "--quality", $Quality, "--workers", "4", "--fps", "35", "-o", "`"$out`"")
 $pr = Start-Process -FilePath "C:\Program Files\nodejs\node.exe" -ArgumentList $argv -NoNewWindow -Wait -PassThru `
   -RedirectStandardOutput $log -RedirectStandardError $err
 if ($pr.ExitCode -eq 0 -and (Test-Path $out)) {

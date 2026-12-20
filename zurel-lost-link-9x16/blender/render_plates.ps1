@@ -14,7 +14,7 @@ $log = Join-Path $proj "plates\$Quality.log"
     Out-File $log -Append -Encoding utf8
 $crf = 16
 if ($Quality -eq "final") { $crf = 12 }
-& ffmpeg -hide_banner -loglevel error -y -framerate 30 -start_number 0 -i (Join-Path $out "f_%04d.jpg") `
-    -c:v libx264 -preset slow -crf $crf -pix_fmt yuv420p -movflags +faststart (Join-Path $proj "plates\plate_$Quality.mp4")
+& ffmpeg -hide_banner -loglevel error -y -framerate 35 -start_number 0 -i (Join-Path $out "f_%04d.jpg") `
+    -vf "noise=c0s=4:c0f=t,vignette=angle=PI/6" -c:v libx264 -preset slow -crf $crf -pix_fmt yuv420p -movflags +faststart (Join-Path $proj "plates\plate_$Quality.mp4")
 "encoded $(Get-Date -Format s)" | Out-File $log -Append -Encoding utf8
 "DONE" | Out-File $log -Append -Encoding utf8

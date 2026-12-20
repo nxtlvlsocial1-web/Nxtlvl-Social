@@ -7,7 +7,7 @@ Run with Blender in the background:
   blender -b --factory-startup -P blender/lostlink.py -- --mode tracks --out build/tracks.json
   blender -b --factory-startup -P blender/lostlink.py -- --mode save --out scene.blend
 
-or with the bpy module (python3 blender/lostlink.py -- ...). Frame f is film time f/30 s. Shots are cut in SHOTS; the
+or with the bpy module (python3 blender/lostlink.py -- ...). Frame f is film time f/FPS s (35 fps). Shots are cut in SHOTS; the
 drone, its props and the camera are keyed on every frame from the shot functions, with an extra key just after each
 shot's last frame so motion blur never smears across a cut. `tracks` writes where the drone's antenna, the home pad and
 the controller's antenna sit on screen on every frame, for the HyperFrames overlays (link line, HOME pin, rings).
@@ -28,7 +28,7 @@ from mathutils import Matrix, Quaternion, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(HERE, "tex")
-FPS = 30
+FPS = int(os.environ.get("LL_FPS", "35"))
 END_T = 45.70  # the 3D film ends here; the end card follows in HyperFrames
 
 # shot name, start s, end s
@@ -44,7 +44,7 @@ LOOK = os.environ.get("LL_LOOK", "AgX - Medium High Contrast")
 QUALITY = {  # samples, adaptive threshold, resolution %
     "draft": (8, 0.1, 25),
     "preview": (20, 0.05, 50),
-    "final": (96, 0.015, 100),
+    "final": (int(os.environ.get("LL_SAMPLES", "28")), 0.02, 100),
 }
 
 
@@ -397,6 +397,27 @@ def terrain_mat():
     mud = math_node(nt, "SUBTRACT", 1.3, sp.outputs["Z"])
     mud = math_node(nt, "MULTIPLY", mud, 0.8, clamp=True)
     g = mixc(nt, mud, g, (0.07, 0.06, 0.045, 1))
+    # realism: field-sized patches of dry and lush grass, mown stripes of tone, clumps and bare soil specks
+    patch = N(nt, "ShaderNodeTexNoise", Scale=0.0045, Detail=3.0, Roughness=0.5)
+    L(nt, pos, patch.inputs["Vector"])
+    pf = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", patch.outputs["Fac"], 0.42), 3.2, clamp=True)
+    g = mixc(nt, math_node(nt, "MULTIPLY", pf, 0.6), g, (0.12, 0.115, 0.045, 1))
+    meadow = N(nt, "ShaderNodeTexNoise", Scale=0.011, Detail=2.0)
+    L(nt, pos, meadow.inputs["Vector"])
+    mf = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", meadow.outputs["Fac"], 0.55), 4.0, clamp=True)
+    g = mixc(nt, math_node(nt, "MULTIPLY", mf, 0.7), g, (0.035, 0.07, 0.018, 1))
+    clump = N(nt, "ShaderNodeTexVoronoi", Scale=1.3)
+    L(nt, pos, clump.inputs["Vector"])
+    cf = math_node(nt, "MULTIPLY", clump.outputs["Distance"], 0.9, clamp=True)
+    g = mixc(nt, math_node(nt, "MULTIPLY", cf, 0.45), g, (0.03, 0.05, 0.012, 1))
+    blade = N(nt, "ShaderNodeTexNoise", Scale=22.0, Detail=8.0, Roughness=0.75)
+    L(nt, pos, blade.inputs["Vector"])
+    bf = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", blade.outputs["Fac"], 0.35), 1.6, clamp=True)
+    g = mixc(nt, math_node(nt, "MULTIPLY", bf, 0.45), g, (0.10, 0.115, 0.04, 1))
+    soil = N(nt, "ShaderNodeTexNoise", Scale=5.0, Detail=4.0)
+    L(nt, pos, soil.inputs["Vector"])
+    sf = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", soil.outputs["Fac"], 0.66), 8.0, clamp=True)
+    g = mixc(nt, sf, g, (0.075, 0.06, 0.045, 1))
     b1 = N(nt, "ShaderNodeBump", Strength=0.35, Distance=0.2)
     L(nt, n3.outputs["Fac"], b1.inputs["Height"])
     nb = N(nt, "ShaderNodeTexNoise", Scale=38.0, Detail=2.0)
@@ -404,7 +425,15 @@ def terrain_mat():
     b2 = N(nt, "ShaderNodeBump", Strength=0.25, Distance=0.03)
     L(nt, nb.outputs["Fac"], b2.inputs["Height"])
     L(nt, b1.outputs["Normal"], b2.inputs["Normal"])
+    b3 = N(nt, "ShaderNodeBump", Strength=0.45, Distance=0.02)
+    L(nt, blade.outputs["Fac"], b3.inputs["Height"])
+    L(nt, b2.outputs["Normal"], b3.inputs["Normal"])
+    b4 = N(nt, "ShaderNodeBump", Strength=0.3, Distance=0.12)
+    L(nt, clump.outputs["Distance"], b4.inputs["Height"])
+    L(nt, b3.outputs["Normal"], b4.inputs["Normal"])
+    b2 = b4
     p = principled(nt, g, 0.85)
+    L(nt, math_node(nt, "ADD", math_node(nt, "MULTIPLY", blade.outputs["Fac"], 0.25), 0.72), p.inputs["Roughness"])
     p.inputs["Specular IOR Level"].default_value = 0.22  # no sheen off the grass when looking into the sun
     L(nt, b2.outputs["Normal"], p.inputs["Normal"])
     add_haze(m)
@@ -436,10 +465,24 @@ def foliage_mat(name="Foliage", haze=True):
     n = N(nt, "ShaderNodeTexNoise", Scale=1.6, Detail=4.0)
     L(nt, geo.outputs["Position"], n.inputs["Vector"])
     c = mixc(nt, math_node(nt, "MULTIPLY", n.outputs["Fac"], 0.5), at.outputs["Color"], (0.02, 0.03, 0.01, 1))
-    p = principled(nt, c, 0.72)
+    # leafy breakup: cell-shaped clusters, darker in the gaps between them, so far crowns read as foliage, not clay
+    vo = N(nt, "ShaderNodeTexVoronoi", Scale=2.4)
+    L(nt, geo.outputs["Position"], vo.inputs["Vector"])
+    vf = vo.outputs["Distance"]
+    gap = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", vf, 0.35), 1.8, clamp=True)
+    c = mixc(nt, math_node(nt, "MULTIPLY", gap, 0.7), c, (0.006, 0.01, 0.004, 1))
+    fine = N(nt, "ShaderNodeTexNoise", Scale=9.0, Detail=6.0, Roughness=0.7)
+    L(nt, geo.outputs["Position"], fine.inputs["Vector"])
+    p = principled(nt, c, 0.62)
     b = N(nt, "ShaderNodeBump", Strength=0.6, Distance=0.3)
     L(nt, n.outputs["Fac"], b.inputs["Height"])
-    L(nt, b.outputs["Normal"], p.inputs["Normal"])
+    b2 = N(nt, "ShaderNodeBump", Strength=0.9, Distance=0.25)
+    L(nt, math_node(nt, "MULTIPLY", vf, -1.0), b2.inputs["Height"])
+    L(nt, b.outputs["Normal"], b2.inputs["Normal"])
+    b3 = N(nt, "ShaderNodeBump", Strength=0.6, Distance=0.05)
+    L(nt, fine.outputs["Fac"], b3.inputs["Height"])
+    L(nt, b2.outputs["Normal"], b3.inputs["Normal"])
+    L(nt, b3.outputs["Normal"], p.inputs["Normal"])
     tr = N(nt, "ShaderNodeBsdfTranslucent")
     bright = nt.nodes.new("ShaderNodeMix")
     bright.data_type = "RGBA"
@@ -531,7 +574,77 @@ def build_terrain(mat):
     V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
     idx = np.arange(nx * ny).reshape(ny, nx)
     F = np.stack([idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()], 1)
-    return mesh_obj("Terrain", V, F, mat=mat)
+    o = mesh_obj("Terrain", V, F, mat=mat)
+    if LEAVES:
+        Xr, Yr = X.ravel(), Y.ravel()
+        a, b = np.array((P0.x, P0.y)), np.array((H.x, H.y))
+        ab = b - a
+        t = np.clip(((Xr - a[0]) * ab[0] + (Yr - a[1]) * ab[1]) / ab.dot(ab), 0, 1)
+        dl = np.hypot(Xr - (a[0] + t * ab[0]), Yr - (a[1] + t * ab[1]))
+        dr = np.abs(Yr - river_y(Xr))
+        patchy = fbm(Xr / 60.0, Yr / 60.0, 3, 91)
+        w = (1.0 - sstep(250.0, 900.0, dl)) * sstep(30.0, 45.0, dr) * sstep(0.45, 0.62, patchy)
+        w *= sstep(55.0, 75.0, np.hypot(Xr - H.x, Yr - H.y))  # the field round the pad stays open
+        rel_x, rel_y = Xr - H.x, Yr - H.y  # and so do the K pull-back corridor and the look toward the drone in J
+        aa = rel_x * DIRH.x + rel_y * DIRH.y
+        bb = rel_x * PERP.x + rel_y * PERP.y
+        w *= 1.0 - ((aa > -40) & (aa < 160) & (np.abs(bb + 0.33 * np.maximum(aa, 0)) < 45)).astype(float)
+        at = o.data.attributes.new("shrubd", "FLOAT", "POINT")
+        at.data.foreach_set("value", w.astype(np.float32))
+        col = np.stack([0.045 + 0.05 * patchy, 0.075 + 0.03 * patchy, 0.02 + 0.0 * patchy], 1)
+        ca = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        c4 = np.ones((len(V), 4), np.float32)
+        c4[:, :3] = col
+        ca.data.foreach_set("color", c4.ravel())
+        shrubs(o)
+    return o
+
+
+SHRUB_DENSITY = float(os.environ.get("LL_SHRUBS", "0.05"))  # shrubs per m2 where shrubd is 1
+
+
+def shrubs(terrain):
+    """Low scrub and bushes on the slopes: big leaf clumps scattered as instances, so the hills read as vegetation."""
+    clump = bpy.data.objects.get("LeafClump") or leaf_clump_mesh()
+    ng = bpy.data.node_groups.new("Shrubs", "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    nd, lk = ng.nodes, ng.links
+    gi, go = nd.new("NodeGroupInput"), nd.new("NodeGroupOutput")
+    att = nd.new("GeometryNodeInputNamedAttribute")
+    att.data_type = "FLOAT"
+    att.inputs["Name"].default_value = "shrubd"
+    mul = nd.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = SHRUB_DENSITY
+    lk.new(_sock(att, "Attribute", "VALUE", True), mul.inputs[0])
+    dist = nd.new("GeometryNodeDistributePointsOnFaces")
+    dist.distribute_method = "RANDOM"
+    dist.inputs["Seed"].default_value = 21
+    lk.new(gi.outputs[0], dist.inputs["Mesh"])
+    lk.new(mul.outputs[0], dist.inputs["Density"])
+    oi = nd.new("GeometryNodeObjectInfo")
+    oi.inputs["Object"].default_value = clump
+    rv = nd.new("FunctionNodeRandomValue")
+    rv.data_type = "FLOAT_VECTOR"
+    _sock(rv, "Min", "VECTOR").default_value = (-0.3, -0.3, 0.0)
+    _sock(rv, "Max", "VECTOR").default_value = (0.3, 0.3, 6.283)
+    rs = nd.new("FunctionNodeRandomValue")
+    rs.data_type = "FLOAT_VECTOR"
+    _sock(rs, "Min", "VECTOR").default_value = (3.5, 3.5, 2.2)
+    _sock(rs, "Max", "VECTOR").default_value = (8.0, 8.0, 4.5)
+    _sock(rs, "Seed", "INT").default_value = 5
+    iop = nd.new("GeometryNodeInstanceOnPoints")
+    lk.new(dist.outputs["Points"], iop.inputs["Points"])
+    lk.new(oi.outputs["Geometry"], iop.inputs["Instance"])
+    lk.new(_sock(rv, "Value", "VECTOR", True), iop.inputs["Rotation"])
+    lk.new(_sock(rs, "Value", "VECTOR", True), iop.inputs["Scale"])
+    join = nd.new("GeometryNodeJoinGeometry")
+    lk.new(iop.outputs["Instances"], join.inputs[0])
+    lk.new(gi.outputs[0], join.inputs[0])
+    lk.new(join.outputs[0], go.inputs[0])
+    mod = terrain.modifiers.new("Shrubs", "NODES")
+    mod.node_group = ng
 
 
 def build_water(mat):
@@ -571,12 +684,17 @@ def tree_templates():
             z = rnd.uniform(6.2, 9.0) if variant == 0 else rnd.uniform(6.0, 13.0)
             s = rnd.uniform(2.0, 3.0) if variant == 0 else rnd.uniform(1.3, 1.8)
             m = Matrix.Translation((rr * math.cos(a), rr * math.sin(a), z))
-            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=s, matrix=m)
+            bmesh.ops.create_icosphere(bm, subdivisions=3, radius=s, matrix=m)
         for v in bm.verts[ntr:]:
             n = math.sin(v.co.x * 2.1 + v.co.z * 1.3) * math.cos(v.co.y * 1.9 - v.co.z * 0.7)
             v.co.x *= 1.0 + 0.10 * n
             v.co.y *= 1.0 + 0.10 * n
             v.co.z += 0.35 * n
+            x, y, z = v.co  # small leafy knobs so the outline is ragged, not a smooth ball
+            k = 0.5 * math.sin(x * 4.7 + y * 3.1) * math.sin(y * 5.3 - z * 4.1) + 0.3 * math.sin(x * 9.1 - z * 7.7 + y * 2.3)
+            c = Vector((x, y, z - 7.5))
+            if c.length > 0:
+                v.co += c.normalized() * 0.32 * k
         V, F = bm_to_arrays(bm)
         bm.free()
         trunk = np.zeros(len(V), bool)
@@ -625,8 +743,8 @@ def place_trees(rng):
     ys = rng.uniform(-1500, 1500, 26000)
     d = np.abs(ys - river_y(xs))
     mask = fbm(xs / 240.0, ys / 240.0, 4, 77)
-    keep = ((d > 150) & (mask > 0.47 - 0.06 * sstep(250, 700, d))) | ((d > 26) & (d < 90) & (mask > 0.56))
-    keep &= rng.uniform(0, 1, len(xs)) < 0.55
+    keep = ((d > 150) & (mask > 0.44 - 0.06 * sstep(250, 700, d))) | ((d > 26) & (d < 90) & (mask > 0.56))
+    keep &= rng.uniform(0, 1, len(xs)) < float(os.environ.get("LL_TREES", "0.8"))
     for x, y in zip(xs[keep], ys[keep]):
         kind = 0 if rng.uniform() < 0.45 + 0.3 * sstep(300, 800, abs(y - river_y(x))) else (1 if rng.uniform() < 0.8 else 2)
         pts.append((x, y, kind, rng.uniform(10, 20), rng.integers(0, len(CANOPY))))
@@ -663,7 +781,7 @@ def place_trees(rng):
 def build_trees(mat, rng):
     temps = tree_templates()
     pts = place_trees(rng)
-    Vs, Fs, Cs = [], [], []
+    Vs, Fs, Cs, Ds = [], [], [], []
     off = 0
     for x, y, kind, hgt, ci in pts:
         V, F, trunk, th = temps[kind]
@@ -679,9 +797,150 @@ def build_trees(mat, rng):
         Vs.append(P)
         Fs.append(F + off)
         Cs.append(c)
+        Ds.append(np.where(trunk, 0.0, leaf_weight(x, y, kind)))
         off += len(V)
     o = mesh_obj("Trees", np.concatenate(Vs), np.concatenate(Fs), col=np.concatenate(Cs), mat=mat)
+    if LEAVES:
+        at = o.data.attributes.new("leafd", "FLOAT", "POINT")
+        at.data.foreach_set("value", np.concatenate(Ds).astype(np.float32))
+        leaf_clumps(o)
     return o, len(pts)
+
+
+LEAVES = os.environ.get("LL_LEAVES", "1") != "0"
+LEAF_DENSITY = float(os.environ.get("LL_LEAF_DENSITY", "2.2"))  # clumps per m2 of crown surface, near the action
+
+
+def leaf_weight(x, y, kind):
+    """How densely leaf clumps cover this tree's crown: full near the flight path, thinning out, none far away."""
+    a, b = Vector((P0.x, P0.y, 0)), Vector((H.x, H.y, 0))
+    v = Vector((x, y, 0))
+    t = max(0.0, min(1.0, (v - a).dot(b - a) / (b - a).length_squared))
+    d = (v - a.lerp(b, t)).length
+    if kind >= 3:
+        return 1.0
+    return float(1.0 - 0.85 * sstep(180.0, 650.0, d)) * float(d < 1400.0)
+
+
+def leaf_mat():
+    m, nt = new_mat("Leaves")
+    at = N(nt, "ShaderNodeAttribute")
+    at.attribute_type = "INSTANCER"
+    at.attribute_name = "Col"
+    oi = N(nt, "ShaderNodeObjectInfo")
+    geo = N(nt, "ShaderNodeNewGeometry")
+    jit = math_node(nt, "ADD", math_node(nt, "MULTIPLY", oi.outputs["Random"], 0.55), 0.75)
+    base = nt.nodes.new("ShaderNodeMix")
+    base.data_type = "RGBA"
+    base.blend_type = "MULTIPLY"
+    inp(base, "Factor", "VALUE").default_value = 1.0
+    L(nt, at.outputs["Color"], inp(base, "A", "RGBA"))
+    cj = N(nt, "ShaderNodeCombineXYZ")
+    for i in range(3):
+        L(nt, jit, cj.inputs[i])
+    L(nt, cj.outputs[0], inp(base, "B", "RGBA"))
+    col = [o for o in base.outputs if o.type == "RGBA"][0]
+    # a few leaves turn yellow-brown, as in a real hedgerow late in the season
+    dry = math_node(nt, "GREATER_THAN", oi.outputs["Random"], 0.93)
+    col = mixc(nt, math_node(nt, "MULTIPLY", dry, 0.6), col, (0.16, 0.12, 0.035, 1))
+    p = principled(nt, col, 0.5)
+    p.inputs["Specular IOR Level"].default_value = 0.35
+    vein = N(nt, "ShaderNodeTexNoise", Scale=60.0, Detail=2.0)
+    L(nt, geo.outputs["Position"], vein.inputs["Vector"])
+    bp = N(nt, "ShaderNodeBump", Strength=0.25, Distance=0.004)
+    L(nt, vein.outputs["Fac"], bp.inputs["Height"])
+    L(nt, bp.outputs["Normal"], p.inputs["Normal"])
+    tr = N(nt, "ShaderNodeBsdfTranslucent")
+    lit = nt.nodes.new("ShaderNodeMix")
+    lit.data_type = "RGBA"
+    lit.blend_type = "MULTIPLY"
+    inp(lit, "Factor", "VALUE").default_value = 1.0
+    L(nt, col, inp(lit, "A", "RGBA"))
+    inp(lit, "B", "RGBA").default_value = (2.2, 2.4, 1.0, 1)
+    L(nt, [o for o in lit.outputs if o.type == "RGBA"][0], tr.inputs["Color"])
+    mx = N(nt, "ShaderNodeMixShader")
+    mx.inputs[0].default_value = 0.35
+    out = [x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"][0]
+    L(nt, p.outputs[0], mx.inputs[1])
+    L(nt, tr.outputs[0], mx.inputs[2])
+    L(nt, mx.outputs[0], out.inputs["Surface"])
+    add_haze(m)
+    return m
+
+
+def leaf_clump_mesh():
+    """One clump of ~14 leaves (small diamond blades, slightly cupped), about 0.6 m across."""
+    r = random.Random(11)
+    V, F = [], []
+    for i in range(14):
+        c = Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-0.7, 0.7)))
+        c = c.normalized() * 0.28 * r.uniform(0.3, 1.0) if c.length > 0 else c
+        q = Quaternion(Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))).normalized(), r.uniform(0, 6.28))
+        ln, w = r.uniform(0.13, 0.2), r.uniform(0.06, 0.09)
+        k = len(V)
+        for p in ((0, -ln / 2, 0), (w / 2, 0, 0.012), (0, ln / 2, 0), (-w / 2, 0, 0.012), (0, 0, -0.006)):
+            V.append(c + q @ Vector(p))
+        F += [(k, k + 1, k + 4), (k + 1, k + 2, k + 4), (k + 2, k + 3, k + 4), (k + 3, k, k + 4)]
+    o = mesh_obj("LeafClump", V, F, mat=leaf_mat(), smooth=False)
+    o.hide_render = True
+    try:
+        o.hide_set(True)
+    except Exception:
+        pass
+    return o
+
+
+def _sock(node, name, kind, outputs=False):
+    for s_ in (node.outputs if outputs else node.inputs):
+        if s_.name == name and s_.type == kind and (outputs or s_.enabled):
+            return s_
+    for s_ in (node.outputs if outputs else node.inputs):
+        if s_.name == name and s_.type == kind:
+            return s_
+    raise KeyError(name)
+
+
+def leaf_clumps(trees):
+    """Geometry nodes: scatter leaf clumps over the crowns (density from the leafd attribute), kept as instances."""
+    clump = leaf_clump_mesh()
+    ng = bpy.data.node_groups.new("LeafClumps", "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    nd, lk = ng.nodes, ng.links
+    gi, go = nd.new("NodeGroupInput"), nd.new("NodeGroupOutput")
+    att = nd.new("GeometryNodeInputNamedAttribute")
+    att.data_type = "FLOAT"
+    att.inputs["Name"].default_value = "leafd"
+    mul = nd.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = LEAF_DENSITY
+    lk.new(_sock(att, "Attribute", "VALUE", True), mul.inputs[0])
+    dist = nd.new("GeometryNodeDistributePointsOnFaces")
+    dist.distribute_method = "RANDOM"
+    lk.new(gi.outputs[0], dist.inputs["Mesh"])
+    lk.new(mul.outputs[0], dist.inputs["Density"])
+    dist.inputs["Seed"].default_value = 3
+    oi = nd.new("GeometryNodeObjectInfo")
+    oi.inputs["Object"].default_value = clump
+    rv = nd.new("FunctionNodeRandomValue")
+    rv.data_type = "FLOAT_VECTOR"
+    _sock(rv, "Max", "VECTOR").default_value = (6.283, 6.283, 6.283)
+    rs = nd.new("FunctionNodeRandomValue")
+    rs.data_type = "FLOAT"
+    _sock(rs, "Min", "VALUE").default_value = 0.75
+    _sock(rs, "Max", "VALUE").default_value = 1.6
+    _sock(rs, "Seed", "INT").default_value = 9
+    iop = nd.new("GeometryNodeInstanceOnPoints")
+    lk.new(dist.outputs["Points"], iop.inputs["Points"])
+    lk.new(oi.outputs["Geometry"], iop.inputs["Instance"])
+    lk.new(_sock(rv, "Value", "VECTOR", True), iop.inputs["Rotation"])
+    lk.new(_sock(rs, "Value", "VALUE", True), iop.inputs["Scale"])
+    join = nd.new("GeometryNodeJoinGeometry")
+    lk.new(iop.outputs["Instances"], join.inputs[0])
+    lk.new(gi.outputs[0], join.inputs[0])
+    lk.new(join.outputs[0], go.inputs[0])
+    mod = trees.modifiers.new("Leaves", "NODES")
+    mod.node_group = ng
 
 
 def build_grass(mat, rng):
@@ -869,11 +1128,111 @@ def build_case_and_controller():
 
 
 # ----------------------------------------------------------------------------------------------- the drone
+LOGO_ASPECT = 2048 / 355  # tex/zurel_*.png, from assets/img/zurel-logo.svg (the client's own outlined logo)
+
+
+def plastic_mat(name, base, rough, coat=0.3, grain=0.06, decals=()):
+    """Moulded plastic: a faint orange-peel bump, a little roughness variation, and ZUREL decals projected in object space.
+
+    decals: (image file, face, centre (x, y, z), length) with face "+y", "-y", "top" or "bottom"; each reads the right way
+    round from outside the drone."""
+    m, nt = new_mat(name)
+    tc = N(nt, "ShaderNodeTexCoord")
+    sep = N(nt, "ShaderNodeSeparateXYZ")
+    L(nt, tc.outputs["Object"], sep.inputs[0])
+    nsep = N(nt, "ShaderNodeSeparateXYZ")
+    L(nt, tc.outputs["Normal"], nsep.inputs[0])
+    peel = N(nt, "ShaderNodeTexNoise", Scale=900.0, Detail=1.0)
+    L(nt, tc.outputs["Object"], peel.inputs["Vector"])
+    mot = N(nt, "ShaderNodeTexNoise", Scale=40.0, Detail=3.0)
+    L(nt, tc.outputs["Object"], mot.inputs["Vector"])
+    col = mixc(nt, math_node(nt, "MULTIPLY", mot.outputs["Fac"], grain), (*base, 1), (base[0] * 0.8, base[1] * 0.8,
+                                                                                     base[2] * 0.8, 1))
+    ink_mask = None
+    for img, face, c, ln in decals:
+        h = ln / LOGO_ASPECT
+        x = math_node(nt, "SUBTRACT", sep.outputs["X"], c[0])
+        y = math_node(nt, "SUBTRACT", sep.outputs["Y"], c[1])
+        z = math_node(nt, "SUBTRACT", sep.outputs["Z"], c[2])
+        if face == "+y":
+            u, v, nf = math_node(nt, "MULTIPLY", x, -1.0 / ln), math_node(nt, "MULTIPLY", z, 1.0 / h), nsep.outputs["Y"]
+        elif face == "-y":
+            u, v = math_node(nt, "MULTIPLY", x, 1.0 / ln), math_node(nt, "MULTIPLY", z, 1.0 / h)
+            nf = math_node(nt, "MULTIPLY", nsep.outputs["Y"], -1.0)
+        elif face == "top":
+            u, v, nf = math_node(nt, "MULTIPLY", x, 1.0 / ln), math_node(nt, "MULTIPLY", y, 1.0 / h), nsep.outputs["Z"]
+        else:  # bottom
+            u, v = math_node(nt, "MULTIPLY", x, -1.0 / ln), math_node(nt, "MULTIPLY", y, 1.0 / h)
+            nf = math_node(nt, "MULTIPLY", nsep.outputs["Z"], -1.0)
+        uv = N(nt, "ShaderNodeCombineXYZ")
+        L(nt, math_node(nt, "ADD", u, 0.5), uv.inputs[0])
+        L(nt, math_node(nt, "ADD", v, 0.5), uv.inputs[1])
+        tex = N(nt, "ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(os.path.join(TEX, img), check_existing=True)
+        tex.extension = "CLIP"
+        tex.interpolation = "Cubic"
+        L(nt, uv.outputs[0], tex.inputs["Vector"])
+        facing = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nf, 0.45), 4.0, clamp=True)
+        a = math_node(nt, "MULTIPLY", tex.outputs["Alpha"], facing)
+        col = mixc(nt, a, col, tex.outputs["Color"])
+        ink_mask = a if ink_mask is None else math_node(nt, "MAXIMUM", ink_mask, a)
+    p = principled(nt, col, rough, coat=coat)
+    rr = math_node(nt, "ADD", math_node(nt, "MULTIPLY", mot.outputs["Fac"], 0.16), rough - 0.08)
+    if ink_mask is not None:  # printed ink is a touch glossier than the moulding
+        rr = math_node(nt, "SUBTRACT", rr, math_node(nt, "MULTIPLY", ink_mask, 0.12))
+    L(nt, rr, p.inputs["Roughness"])
+    b = N(nt, "ShaderNodeBump", Strength=0.04, Distance=0.0004)
+    L(nt, peel.outputs["Fac"], b.inputs["Height"])
+    L(nt, b.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def carbon_mat(name):
+    """Woven carbon arms: a twill weave in the bump and in the sheen."""
+    m, nt = new_mat(name)
+    tc = N(nt, "ShaderNodeTexCoord")
+    ck = N(nt, "ShaderNodeTexChecker", Scale=420.0)
+    ck.inputs["Color1"].default_value = (1, 1, 1, 1)
+    ck.inputs["Color2"].default_value = (0, 0, 0, 1)
+    L(nt, tc.outputs["Object"], ck.inputs["Vector"])
+    col = mixc(nt, math_node(nt, "MULTIPLY", ck.outputs["Fac"], 0.6), (0.012, 0.012, 0.014, 1), (0.035, 0.036, 0.04, 1))
+    p = principled(nt, col, 0.3, coat=0.8)
+    L(nt, math_node(nt, "ADD", math_node(nt, "MULTIPLY", ck.outputs["Fac"], 0.14), 0.22), p.inputs["Roughness"])
+    b = N(nt, "ShaderNodeBump", Strength=0.12, Distance=0.0006)
+    L(nt, ck.outputs["Fac"], b.inputs["Height"])
+    L(nt, b.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def brushed_mat(name, base):
+    m, nt = new_mat(name)
+    tc = N(nt, "ShaderNodeTexCoord")
+    mp = N(nt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.0, 1.0, 260.0)
+    L(nt, tc.outputs["Object"], mp.inputs["Vector"])
+    n = N(nt, "ShaderNodeTexNoise", Scale=30.0, Detail=6.0)
+    L(nt, mp.outputs[0], n.inputs["Vector"])
+    p = principled(nt, base, 0.3, metal=1.0)
+    L(nt, math_node(nt, "ADD", math_node(nt, "MULTIPLY", n.outputs["Fac"], 0.2), 0.18), p.inputs["Roughness"])
+    try:
+        p.inputs["Anisotropic"].default_value = 0.6
+    except KeyError:
+        pass
+    return m
+
+
 def build_drone():
-    white = simple_mat("DroneWhite", (0.72, 0.73, 0.74), 0.32, coat=0.35)
-    grey = simple_mat("DroneGrey", (0.05, 0.052, 0.056), 0.35, coat=0.4)
-    carbon = simple_mat("DroneCarbon", (0.018, 0.018, 0.02), 0.28, coat=0.6)
-    metal = simple_mat("DroneMetal", (0.3, 0.31, 0.33), 0.28, metal=1.0)
+    white = plastic_mat("DroneWhite", (0.72, 0.73, 0.74), 0.32, coat=0.35)
+    # the body carries the ZUREL logo on both flanks and underneath (seen from below in shot A); the dark top cover
+    # carries it in white, read from the right-hand side and from behind-right (shots C, E, G)
+    body_m = plastic_mat("DroneBody", (0.72, 0.73, 0.74), 0.32, coat=0.35, decals=(
+        ("zurel_navy.png", "+y", (0.0, 0.0, 0.0), 0.15), ("zurel_navy.png", "-y", (0.0, 0.0, 0.0), 0.15),
+        ("zurel_navy.png", "bottom", (-0.012, 0.0, 0.0), 0.16)))
+    grey = plastic_mat("DroneGrey", (0.05, 0.052, 0.056), 0.35, coat=0.4, grain=0.12)
+    cover_m = plastic_mat("DroneCover", (0.05, 0.052, 0.056), 0.35, coat=0.4, grain=0.12, decals=(
+        ("zurel_white.png", "top", (-0.005, 0.0, 0.0), 0.125),))
+    carbon = carbon_mat("DroneCarbon")
+    metal = brushed_mat("DroneMetal", (0.3, 0.31, 0.33))
     glass = simple_mat("DroneGlass", (0.0, 0.0, 0.0), 0.04, coat=1.0)
     prop_m, prop_nt = new_mat("Prop")
     principled(prop_nt, (0.03, 0.03, 0.032), 0.35, coat=0.3)
@@ -883,10 +1242,10 @@ def build_drone():
     bm = bmesh.new()
     box(bm, (0.19, 0.11, 0.055), (0, 0, 0))
     sphere(bm, 0.05, (0.08, 0, -0.002), (0.9, 0.95, 0.5), 24)
-    bm_obj("Body", bm, white, parent=root, mods=[("BEVEL", {"width": 0.02, "segments": 5, "limit_method": "ANGLE"})])
+    bm_obj("Body", bm, body_m, parent=root, mods=[("BEVEL", {"width": 0.02, "segments": 5, "limit_method": "ANGLE"})])
     bm = bmesh.new()
     sphere(bm, 0.06, (-0.01, 0, 0.026), (1.25, 0.72, 0.22), 28)
-    bm_obj("TopCover", bm, grey, parent=root)
+    bm_obj("TopCover", bm, cover_m, parent=root)
     bm = bmesh.new()
     for i in range(5):  # side vents
         for s in (-1, 1):
@@ -1219,9 +1578,61 @@ def setup_render(q, res=None, device="auto"):
         pass
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
+    if os.environ.get("LL_COMP", "1") != "0":
+        setup_compositor(sc)
     sc.render.image_settings.file_format = "JPEG"
     sc.render.image_settings.quality = 93
     print("device:", cy.device, picked, "samples", samples, "res", sc.render.resolution_percentage)
+
+
+def _set(node, **kw):
+    for k, v in kw.items():
+        for name in (k, k.replace("_", " ").title()):
+            if name in node.inputs:
+                try:
+                    node.inputs[name].default_value = v
+                    break
+                except Exception:
+                    pass
+            if hasattr(node, name):
+                try:
+                    setattr(node, name, v)
+                    break
+                except Exception:
+                    pass
+
+
+def setup_compositor(sc):
+    """Lens realism: a faint glow around the bright sky and the LEDs, and a trace of chromatic dispersion at the edges."""
+    try:
+        sc.use_nodes = True
+        nt = sc.node_tree
+    except AttributeError:
+        nt = None
+    if nt is None:  # Blender 5: compositing is a node group
+        try:
+            nt = bpy.data.node_groups.new("Comp", "CompositorNodeTree")
+            sc.compositing_node_group = nt
+            nt.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+            out = nt.nodes.new("NodeGroupOutput")
+        except Exception as e:
+            print("compositor skipped:", e)
+            return
+    else:
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        out = nt.nodes.new("CompositorNodeComposite")
+    rl = nt.nodes.new("CompositorNodeRLayers")
+    gl = nt.nodes.new("CompositorNodeGlare")
+    _set(gl, glare_type="FOG_GLOW", quality="HIGH")
+    _set(gl, threshold=1.2, size=7, mix=-0.88, strength=0.12, saturation=1.0)
+    ld = nt.nodes.new("CompositorNodeLensdist")
+    _set(ld, use_fit=False, use_jitter=False)
+    _set(ld, distort=0.0, dispersion=0.006)
+    nt.links.new(rl.outputs["Image"], gl.inputs["Image"])
+    nt.links.new(gl.outputs["Image"], ld.inputs["Image"])
+    nt.links.new(ld.outputs["Image"], out.inputs[0])
+    print("compositor: glare + dispersion")
 
 
 def per_shot(W, name):

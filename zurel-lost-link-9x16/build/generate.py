@@ -1,4 +1,4 @@
-"""ZUREL reel 3, "Lost link": writes index.html. 1080x1920, 30 fps, about 50.5 s.
+"""ZUREL reel 3, "Lost link": writes index.html. 1080x1920, 35 fps, about 50.5 s.
 
 The picture is the Blender plate (plates/plate.mp4, rendered by blender/render_plates.ps1 on the laptop; a draft copy
 can be made in the container). Everything else is drawn here in HTML and SVG over it:
@@ -318,7 +318,7 @@ def main():
     <style>{CSS}</style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-fps="30" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-fps="{FPS}" data-width="1080" data-height="1920">
       <video id="plate" class="clip" src="plates/plate.mp4" data-start="0" data-duration="{END_T}" data-track-index="0" muted playsinline></video>
       <div id="fx" class="clip" data-start="0" data-duration="{DUR}" data-track-index="1"><div id="shade"></div>{fb.split('<div id="fbtag">')[0]}</div>
       <div id="pins" class="clip" data-start="0" data-duration="{DUR}" data-track-index="2" data-layout-allow-overflow>{SVG}{PIN}{labels()}</div>
