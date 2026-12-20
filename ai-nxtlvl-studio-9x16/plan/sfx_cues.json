@@ -231,11 +231,25 @@
   "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
  },
  {
-  "land": 34.95,
+  "land": 36.0,
+  "sound": "chime",
+  "gain_db": -18,
+  "starts": 35.98,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 10.62,
   "sound": "typing",
-  "gain_db": -16,
-  "starts": 31.206,
+  "gain_db": -19,
+  "starts": 10.62,
   "credit": "\"Keyboard Typing Tapping.wav\" by Psykophobia, CC0 1.0"
+ },
+ {
+  "land": 11.42,
+  "sound": "whoosh_a",
+  "gain_db": -16,
+  "starts": 11.361,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
  },
  {
   "land": 37.52,
@@ -280,11 +294,25 @@
   "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
  },
  {
-  "land": 41.4,
+  "land": 41.2,
   "sound": "whoosh_a",
   "gain_db": -15,
-  "starts": 41.341,
+  "starts": 41.141,
   "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 41.62,
+  "sound": "typing",
+  "gain_db": -19,
+  "starts": 41.62,
+  "credit": "\"Keyboard Typing Tapping.wav\" by Psykophobia, CC0 1.0"
+ },
+ {
+  "land": 42.42,
+  "sound": "click",
+  "gain_db": -14,
+  "starts": 42.411,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
  },
  {
   "land": 43.88,
@@ -334,5 +362,19 @@
   "gain_db": -19,
   "starts": 44.794,
   "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 44.8,
+  "sound": "typing",
+  "gain_db": -19,
+  "starts": 44.8,
+  "credit": "\"Keyboard Typing Tapping.wav\" by Psykophobia, CC0 1.0"
+ },
+ {
+  "land": 45.27,
+  "sound": "click",
+  "gain_db": -15,
+  "starts": 45.261,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
  }
 ]

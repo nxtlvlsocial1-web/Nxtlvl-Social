@@ -34,13 +34,16 @@ CUES = [
     (30.88, "impact", -19), (30.88, "bass", -20),                                    # impact
     (32.55, "riser", -21), (33.22, "whoosh_a", -9),                                # the lift, the slam
     (33.36, "impact", -15), (33.36, "bass", -17),
-    (34.42, "click", -12), (34.95, "typing", -16),                                 # receipts panel, the prompt types
+    (34.42, "click", -12), (36.00, "chime", -18),                                  # the skill card, its name
+    (10.62, "typing", -19, 0.70), (11.42, "whoosh_a", -16),                        # the long prompt types, struck out
     (37.52, "notify", -17), (38.26, "notify", -17), (38.94, "notify", -17), (39.80, "notify", -17),
     (41.05, "scan", -16), (40.58, "chime", -14),                                   # render log, the laptop
-    (41.40, "whoosh_a", -15),                                                      # panel out
+    (41.20, "whoosh_a", -15),                                                      # card out
+    (41.62, "typing", -19, 0.70), (42.42, "click", -14),                           # "one idea in": types, sends
     (43.88, "riser", -12), (42.90, "whoosh_deep", -13),                             # the flight
     (43.90, "impact", -14), (43.92, "shimmer", -12), (43.92, "chime", -12),           # lands in the wordmark
     (44.46, "click", -16), (44.80, "bass", -19),                                   # CTA
+    (44.80, "typing", -19, 0.38), (45.27, "click", -15),                           # STUDIO types into the pill
 ]
 
 CREDITS = {
@@ -71,7 +74,9 @@ def main():
     bus = np.zeros(n, dtype=np.float32)
     cache = {}
     log = []
-    for land, name, gain in CUES:
+    for cue in CUES:
+        land, name, gain = cue[:3]
+        maxlen = cue[3] if len(cue) > 3 else None
         if name not in cache:
             a = load(ROOT / f"assets/sfx/{name}.mp3")
             pk = int(np.abs(a).argmax())
@@ -80,6 +85,11 @@ def main():
         a, pk = cache[name]
         start = int(land * SR) - pk
         a = a * 10 ** (gain / 20)
+        if maxlen:  # a bed like typing: starts on the cue, cut to length with a short fade
+            start = int(land * SR)
+            a = a[: int(maxlen * SR)].copy()
+            fl = min(len(a), int(0.06 * SR))
+            a[-fl:] *= np.linspace(1, 0, fl)
         if start < 0:
             a, start = a[-start:], 0
         end = min(n, start + len(a))
