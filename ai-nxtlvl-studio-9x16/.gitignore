@@ -3,7 +3,6 @@ frames/
 cache/
 *.blend1
 *.blend
-assets/sfx/
 assets/video/
 *.mp4
 *.wav

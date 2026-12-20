@@ -308,7 +308,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07050
           <svg id="flatstar" viewBox="0 0 320 320"><path d="__STAR__" fill="#8b5cf6" /></svg></div>
         <div id="wipe"></div>
       </div>
-      <audio id="vo" src="assets/audio/vo.mp3" data-start="0" data-duration="46.8" data-track-index="10" data-volume="1"></audio>
+      <audio id="mix" src="assets/audio/mix.mp3" data-start="0" data-duration="__DUR__" data-track-index="10" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

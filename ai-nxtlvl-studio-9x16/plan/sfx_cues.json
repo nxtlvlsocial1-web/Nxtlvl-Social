@@ -1,0 +1,338 @@
+[
+ {
+  "land": 0.05,
+  "sound": "whoosh_deep",
+  "gain_db": -18,
+  "starts": 0.0,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 0.1,
+  "sound": "shimmer",
+  "gain_db": -20,
+  "starts": 0.0,
+  "credit": "\"Shimmer\" by adh.dreaming, CC0 1.0"
+ },
+ {
+  "land": 2.15,
+  "sound": "chime",
+  "gain_db": -16,
+  "starts": 2.13,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 3.4,
+  "sound": "click",
+  "gain_db": -12,
+  "starts": 3.391,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 5.1,
+  "sound": "whoosh_a",
+  "gain_db": -16,
+  "starts": 5.041,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 5.14,
+  "sound": "bass",
+  "gain_db": -17,
+  "starts": 5.134,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 9.55,
+  "sound": "whoosh_a",
+  "gain_db": -12,
+  "starts": 9.491,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 9.95,
+  "sound": "chime",
+  "gain_db": -15,
+  "starts": 9.93,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 10.46,
+  "sound": "bass",
+  "gain_db": -17,
+  "starts": 10.454,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 12.32,
+  "sound": "click",
+  "gain_db": -13,
+  "starts": 12.311,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 15.54,
+  "sound": "click",
+  "gain_db": -13,
+  "starts": 15.531,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 17.84,
+  "sound": "riser",
+  "gain_db": -19,
+  "starts": 17.017,
+  "credit": "\"Energy Riser\" by magnuswaker, CC0 1.0"
+ },
+ {
+  "land": 17.95,
+  "sound": "whoosh_deep",
+  "gain_db": -11,
+  "starts": 17.459,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 18.42,
+  "sound": "chime",
+  "gain_db": -12,
+  "starts": 18.4,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 19.72,
+  "sound": "click",
+  "gain_db": -17,
+  "starts": 19.711,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 20.88,
+  "sound": "click",
+  "gain_db": -13,
+  "starts": 20.871,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 22.32,
+  "sound": "click",
+  "gain_db": -16,
+  "starts": 22.311,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 22.33,
+  "sound": "bass",
+  "gain_db": -21,
+  "starts": 22.324,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 23.4,
+  "sound": "click",
+  "gain_db": -13,
+  "starts": 23.391,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 24.62,
+  "sound": "shimmer",
+  "gain_db": -12,
+  "starts": 24.321,
+  "credit": "\"Shimmer\" by adh.dreaming, CC0 1.0"
+ },
+ {
+  "land": 25.0,
+  "sound": "chime",
+  "gain_db": -14,
+  "starts": 24.98,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 26.06,
+  "sound": "click",
+  "gain_db": -13,
+  "starts": 26.051,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 27.2,
+  "sound": "shutter",
+  "gain_db": -11,
+  "starts": 27.09,
+  "credit": "\"Camera Shutter\" by roachpowder, CC0 1.0 (freesound.org/people/roachpowder/sounds/170229)"
+ },
+ {
+  "land": 29.4,
+  "sound": "whoosh_deep",
+  "gain_db": -15,
+  "starts": 28.909,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 30.38,
+  "sound": "click",
+  "gain_db": -13,
+  "starts": 30.371,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 30.7,
+  "sound": "whoosh_a",
+  "gain_db": -11,
+  "starts": 30.641,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 30.88,
+  "sound": "impact",
+  "gain_db": -19,
+  "starts": 30.5,
+  "credit": "\"Cinematic Impact\" by Rizzard, CC0 1.0"
+ },
+ {
+  "land": 30.88,
+  "sound": "bass",
+  "gain_db": -20,
+  "starts": 30.874,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 32.55,
+  "sound": "riser",
+  "gain_db": -21,
+  "starts": 31.727,
+  "credit": "\"Energy Riser\" by magnuswaker, CC0 1.0"
+ },
+ {
+  "land": 33.22,
+  "sound": "whoosh_a",
+  "gain_db": -9,
+  "starts": 33.161,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 33.36,
+  "sound": "impact",
+  "gain_db": -15,
+  "starts": 32.98,
+  "credit": "\"Cinematic Impact\" by Rizzard, CC0 1.0"
+ },
+ {
+  "land": 33.36,
+  "sound": "bass",
+  "gain_db": -17,
+  "starts": 33.354,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 34.42,
+  "sound": "click",
+  "gain_db": -12,
+  "starts": 34.411,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 34.95,
+  "sound": "typing",
+  "gain_db": -16,
+  "starts": 31.206,
+  "credit": "\"Keyboard Typing Tapping.wav\" by Psykophobia, CC0 1.0"
+ },
+ {
+  "land": 37.52,
+  "sound": "notify",
+  "gain_db": -17,
+  "starts": 37.408,
+  "credit": "\"Notification Sound\" by yfjesse, CC0 1.0"
+ },
+ {
+  "land": 38.26,
+  "sound": "notify",
+  "gain_db": -17,
+  "starts": 38.148,
+  "credit": "\"Notification Sound\" by yfjesse, CC0 1.0"
+ },
+ {
+  "land": 38.94,
+  "sound": "notify",
+  "gain_db": -17,
+  "starts": 38.828,
+  "credit": "\"Notification Sound\" by yfjesse, CC0 1.0"
+ },
+ {
+  "land": 39.8,
+  "sound": "notify",
+  "gain_db": -17,
+  "starts": 39.688,
+  "credit": "\"Notification Sound\" by yfjesse, CC0 1.0"
+ },
+ {
+  "land": 41.05,
+  "sound": "scan",
+  "gain_db": -16,
+  "starts": 39.758,
+  "credit": "\"Digitalize.flac\" by TreyVZ, CC0 1.0"
+ },
+ {
+  "land": 40.58,
+  "sound": "chime",
+  "gain_db": -14,
+  "starts": 40.56,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 41.4,
+  "sound": "whoosh_a",
+  "gain_db": -15,
+  "starts": 41.341,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 43.88,
+  "sound": "riser",
+  "gain_db": -12,
+  "starts": 43.057,
+  "credit": "\"Energy Riser\" by magnuswaker, CC0 1.0"
+ },
+ {
+  "land": 42.9,
+  "sound": "whoosh_deep",
+  "gain_db": -13,
+  "starts": 42.409,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 43.9,
+  "sound": "impact",
+  "gain_db": -14,
+  "starts": 43.52,
+  "credit": "\"Cinematic Impact\" by Rizzard, CC0 1.0"
+ },
+ {
+  "land": 43.92,
+  "sound": "shimmer",
+  "gain_db": -12,
+  "starts": 43.621,
+  "credit": "\"Shimmer\" by adh.dreaming, CC0 1.0"
+ },
+ {
+  "land": 43.92,
+  "sound": "chime",
+  "gain_db": -12,
+  "starts": 43.9,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 44.46,
+  "sound": "click",
+  "gain_db": -16,
+  "starts": 44.451,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 44.8,
+  "sound": "bass",
+  "gain_db": -19,
+  "starts": 44.794,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ }
+]
