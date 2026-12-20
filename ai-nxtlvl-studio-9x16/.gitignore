@@ -2,5 +2,9 @@ renders/
 frames/
 cache/
 *.blend1
-assets/sfx/
 *.blend
+assets/sfx/
+assets/video/
+*.mp4
+*.wav
+node_modules/
