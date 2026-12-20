@@ -44,7 +44,7 @@ LOOK = os.environ.get("LL_LOOK", "AgX - Medium High Contrast")
 QUALITY = {  # samples, adaptive threshold, resolution %
     "draft": (8, 0.1, 25),
     "preview": (20, 0.05, 50),
-    "final": (int(os.environ.get("LL_SAMPLES", "16")), 0.03, 100),
+    "final": (int(os.environ.get("LL_SAMPLES", "14")), 0.03, 100),
 }
 
 
@@ -808,7 +808,7 @@ def build_trees(mat, rng):
 
 
 LEAVES = os.environ.get("LL_LEAVES", "1") != "0"
-LEAF_DENSITY = float(os.environ.get("LL_LEAF_DENSITY", "2.2"))  # clumps per m2 of crown surface, near the action
+LEAF_DENSITY = float(os.environ.get("LL_LEAF_DENSITY", "0.8"))  # clumps per m2 of crown surface, near the action
 
 
 def leaf_weight(x, y, kind):
@@ -927,8 +927,8 @@ def leaf_clumps(trees):
     _sock(rv, "Max", "VECTOR").default_value = (6.283, 6.283, 6.283)
     rs = nd.new("FunctionNodeRandomValue")
     rs.data_type = "FLOAT"
-    _sock(rs, "Min", "VALUE").default_value = 0.75
-    _sock(rs, "Max", "VALUE").default_value = 1.6
+    _sock(rs, "Min", "VALUE").default_value = 1.2
+    _sock(rs, "Max", "VALUE").default_value = 2.1
     _sock(rs, "Seed", "INT").default_value = 9
     iop = nd.new("GeometryNodeInstanceOnPoints")
     lk.new(dist.outputs["Points"], iop.inputs["Points"])
@@ -1249,9 +1249,8 @@ def build_drone():
     sphere(bm, 0.06, (-0.01, 0, 0.026), (1.25, 0.72, 0.22), 28)
     bm_obj("TopCover", bm, cover_m, parent=root)
     bm = bmesh.new()
-    for i in range(5):  # side vents
-        for s in (-1, 1):
-            box(bm, (0.03, 0.004, 0.004), (-0.04 + i * 0.0, s * 0.056, -0.012 + i * 0.007))
+    for i in range(5):  # cooling vents on the rear face (the flanks carry the logo)
+        box(bm, (0.004, 0.05, 0.004), (-0.096, 0.0, -0.012 + i * 0.006))
     bm_obj("Vents", bm, grey, parent=root, smooth=False)
     motors = [(0.125, 0.165, 1), (0.125, -0.165, -1), (-0.125, 0.165, -1), (-0.125, -0.165, 1)]
     bm = bmesh.new()
