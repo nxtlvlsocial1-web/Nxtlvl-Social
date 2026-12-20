@@ -489,10 +489,10 @@ def foliage_mat(name="Foliage", haze=True):
     bright.blend_type = "MULTIPLY"
     inp(bright, "Factor", "VALUE").default_value = 1.0
     L(nt, at.outputs["Color"], inp(bright, "A", "RGBA"))
-    inp(bright, "B", "RGBA").default_value = (1.9, 2.1, 0.9, 1)
+    inp(bright, "B", "RGBA").default_value = (0.9, 1.05, 0.45, 1)
     L(nt, [o for o in bright.outputs if o.type == "RGBA"][0], tr.inputs["Color"])
     mx = N(nt, "ShaderNodeMixShader")
-    mx.inputs[0].default_value = 0.32
+    mx.inputs[0].default_value = 0.2
     out = [x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"][0]
     L(nt, p.outputs[0], mx.inputs[1])
     L(nt, tr.outputs[0], mx.inputs[2])
@@ -856,10 +856,10 @@ def leaf_mat():
     lit.blend_type = "MULTIPLY"
     inp(lit, "Factor", "VALUE").default_value = 1.0
     L(nt, col, inp(lit, "A", "RGBA"))
-    inp(lit, "B", "RGBA").default_value = (2.2, 2.4, 1.0, 1)
+    inp(lit, "B", "RGBA").default_value = (0.85, 1.0, 0.4, 1)
     L(nt, [o for o in lit.outputs if o.type == "RGBA"][0], tr.inputs["Color"])
     mx = N(nt, "ShaderNodeMixShader")
-    mx.inputs[0].default_value = 0.35
+    mx.inputs[0].default_value = 0.2
     out = [x for x in nt.nodes if x.type == "OUTPUT_MATERIAL"][0]
     L(nt, p.outputs[0], mx.inputs[1])
     L(nt, tr.outputs[0], mx.inputs[2])
@@ -1570,7 +1570,7 @@ def setup_render(q, res=None, device="auto"):
     cy.transmission_bounces, cy.transparent_max_bounces = 2, 4
     try:  # one real bounce, then an AO-style approximation: foliage-heavy frames render far faster, look the same
         cy.use_fast_gi = True
-        cy.fast_gi_method = "ADD"
+        cy.fast_gi_method = "REPLACE"
         sc.world.light_settings.distance = 12.0
         cy.ao_bounces_render = 1
     except Exception:
