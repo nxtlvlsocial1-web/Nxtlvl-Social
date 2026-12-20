@@ -1,0 +1,320 @@
+[
+ {
+  "land": 0.05,
+  "sound": "whoosh_deep",
+  "gain_db": -18,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 0.1,
+  "sound": "shimmer",
+  "gain_db": -20,
+  "credit": "\"Shimmer\" by adh.dreaming, CC0 1.0"
+ },
+ {
+  "land": 2.575,
+  "sound": "whoosh_a",
+  "gain_db": -15,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 3.025,
+  "sound": "chime",
+  "gain_db": -18,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 5.675,
+  "sound": "click",
+  "gain_db": -16,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 5.825,
+  "sound": "typing",
+  "gain_db": -19,
+  "credit": "\"Keyboard Typing Tapping.wav\" by Psykophobia, CC0 1.0"
+ },
+ {
+  "land": 7.41,
+  "sound": "whoosh_a",
+  "gain_db": -17,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 8.404,
+  "sound": "click",
+  "gain_db": -21,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 8.534,
+  "sound": "click",
+  "gain_db": -21,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 8.664,
+  "sound": "click",
+  "gain_db": -21,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 8.794,
+  "sound": "click",
+  "gain_db": -21,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 9.575,
+  "sound": "whoosh_a",
+  "gain_db": -17,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 9.595,
+  "sound": "click",
+  "gain_db": -14,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 12.275,
+  "sound": "whoosh_a",
+  "gain_db": -18,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 12.525,
+  "sound": "whoosh_a",
+  "gain_db": -17,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 12.545,
+  "sound": "click",
+  "gain_db": -14,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 15.025,
+  "sound": "whoosh_a",
+  "gain_db": -18,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 15.75,
+  "sound": "whoosh_a",
+  "gain_db": -17,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 15.77,
+  "sound": "click",
+  "gain_db": -14,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 18.175,
+  "sound": "whoosh_a",
+  "gain_db": -18,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 11.085,
+  "sound": "whoosh_deep",
+  "gain_db": -12,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 12.016,
+  "sound": "chime",
+  "gain_db": -15,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 13.548,
+  "sound": "click",
+  "gain_db": -15,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 13.558,
+  "sound": "bass",
+  "gain_db": -21,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 14.161,
+  "sound": "click",
+  "gain_db": -14,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 14.895,
+  "sound": "shimmer",
+  "gain_db": -12,
+  "credit": "\"Shimmer\" by adh.dreaming, CC0 1.0"
+ },
+ {
+  "land": 14.935,
+  "sound": "chime",
+  "gain_db": -15,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 17.003,
+  "sound": "shutter",
+  "gain_db": -12,
+  "credit": "\"Camera Shutter\" by roachpowder, CC0 1.0 (freesound.org/people/roachpowder/sounds/170229)"
+ },
+ {
+  "land": 18.279,
+  "sound": "whoosh_deep",
+  "gain_db": -16,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 18.475,
+  "sound": "click",
+  "gain_db": -15,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 19.9,
+  "sound": "click",
+  "gain_db": -13,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 20.755,
+  "sound": "whoosh_a",
+  "gain_db": -15,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 20.795,
+  "sound": "glass_tap",
+  "gain_db": -6,
+  "credit": "\"bfh1_glass_hit_01\" from \"75 CC0 breaking / falling / hit sfx\" by rubberduck, CC0 1.0 (opengameart.org/content/75-cc0-breaking-falling-hit-sfx)"
+ },
+ {
+  "land": 21.397,
+  "sound": "glass_tick",
+  "gain_db": -10,
+  "credit": "\"sfx100v2_glass_04\" from \"100 CC0 SFX #2\" by rubberduck, CC0 1.0 (opengameart.org/content/100-cc0-sfx-2)"
+ },
+ {
+  "land": 20.795,
+  "sound": "bass",
+  "gain_db": -16,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 20.8,
+  "sound": "impact",
+  "gain_db": -21,
+  "credit": "\"Cinematic Impact\" by Rizzard, CC0 1.0"
+ },
+ {
+  "land": 21.45,
+  "sound": "whoosh_a",
+  "gain_db": -15,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 21.5,
+  "sound": "click",
+  "gain_db": -13,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 23.264,
+  "sound": "chime",
+  "gain_db": -18,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 22.35,
+  "sound": "whoosh_a",
+  "gain_db": -19,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 23.25,
+  "sound": "whoosh_a",
+  "gain_db": -19,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
+  "land": 24.125,
+  "sound": "click",
+  "gain_db": -15,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 24.252,
+  "sound": "typing",
+  "gain_db": -19,
+  "credit": "\"Keyboard Typing Tapping.wav\" by Psykophobia, CC0 1.0"
+ },
+ {
+  "land": 25.506,
+  "sound": "click",
+  "gain_db": -14,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 25.025,
+  "sound": "whoosh_deep",
+  "gain_db": -13,
+  "credit": "\"Deep Whoosh #1\" by Kinoton, CC0 1.0"
+ },
+ {
+  "land": 25.915,
+  "sound": "riser",
+  "gain_db": -13,
+  "credit": "\"Energy Riser\" by magnuswaker, CC0 1.0"
+ },
+ {
+  "land": 25.925,
+  "sound": "impact",
+  "gain_db": -14,
+  "credit": "\"Cinematic Impact\" by Rizzard, CC0 1.0"
+ },
+ {
+  "land": 25.945,
+  "sound": "shimmer",
+  "gain_db": -12,
+  "credit": "\"Shimmer\" by adh.dreaming, CC0 1.0"
+ },
+ {
+  "land": 25.945,
+  "sound": "chime",
+  "gain_db": -12,
+  "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
+ },
+ {
+  "land": 26.363,
+  "sound": "click",
+  "gain_db": -16,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ },
+ {
+  "land": 26.413,
+  "sound": "bass",
+  "gain_db": -20,
+  "credit": "\"super low bass hit kick drum wAv\" by phluidbox, CC0 1.0"
+ },
+ {
+  "land": 26.919,
+  "sound": "typing",
+  "gain_db": -19,
+  "credit": "\"Keyboard Typing Tapping.wav\" by Psykophobia, CC0 1.0"
+ },
+ {
+  "land": 27.389,
+  "sound": "click",
+  "gain_db": -15,
+  "credit": "\"UI Button Click\" by benzix2, CC0 1.0"
+ }
+]

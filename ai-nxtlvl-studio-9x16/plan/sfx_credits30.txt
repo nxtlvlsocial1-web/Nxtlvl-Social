@@ -1,0 +1,13 @@
+Sound effects (all CC0 1.0: Openverse / Freesound, and OpenGameArt for the glass hits because Openverse search was rate-limited):
+"Camera Shutter" by roachpowder, CC0 1.0 (freesound.org/people/roachpowder/sounds/170229)
+"Chime Notification" by Jofae, CC0 1.0
+"Cinematic Impact" by Rizzard, CC0 1.0
+"Deep Whoosh #1" by Kinoton, CC0 1.0
+"Energy Riser" by magnuswaker, CC0 1.0
+"Keyboard Typing Tapping.wav" by Psykophobia, CC0 1.0
+"Shimmer" by adh.dreaming, CC0 1.0
+"Swipe Whoosh" by qubodup, CC0 1.0
+"UI Button Click" by benzix2, CC0 1.0
+"bfh1_glass_hit_01" from "75 CC0 breaking / falling / hit sfx" by rubberduck, CC0 1.0 (opengameart.org/content/75-cc0-breaking-falling-hit-sfx)
+"sfx100v2_glass_04" from "100 CC0 SFX #2" by rubberduck, CC0 1.0 (opengameart.org/content/100-cc0-sfx-2)
+"super low bass hit kick drum wAv" by phluidbox, CC0 1.0
