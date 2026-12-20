@@ -20,13 +20,13 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build"))
-from beats30 import (A, CLIPS, CUT, DUR, FPS, HOOK_SWEEP, IMPACTS, LAND, LIGHT, SWEEP, SOUND_CUT2,  # noqa: E402
+from beats30 import (A, CLIPS, CUT, DUR, END_T0, FPS, HOOK_SWEEP, IMPACTS, LAND, LIGHT, SWEEP, SOUND_CUT2,  # noqa: E402
                      clip_time, q)
 
 VIOLET = "#b59bff"
 TRACK_W = 730
 CUT2 = SOUND_CUT2()
-LAND_T = clip_time("finale", LAND)
+LAND_T = clip_time("finale", LAND - END_T0)
 SOUND_HITS = [clip_time("sound_on", t) for t in IMPACTS]
 
 # ---------------------------------------------------------------- headlines: (start, line 1, line 2)
@@ -62,7 +62,7 @@ SPECS = [
 ]
 TRACKS = ["movement", "light", "camera", "sound"]
 TRACK_ON = [CUT["mov"], CUT["light"], CUT["cam"], CUT["sound"]]
-FLASH_AT = [CUT["mov"], CUT["light"], CUT["cam"], CUT["sound"], CUT2, CUT["all"],
+FLASH_AT = [CUT["diff"], CUT["mov"], CUT["light"], CUT["cam"], CUT["sound"], CUT2, CUT["all"],
             *(c["t0"] for c in CLIPS if c["name"] in ("mont_sphere", "mont_marble")), CUT["idea"]]
 
 PILLS = [  # id, text, top, type from, type to, strike at, out at

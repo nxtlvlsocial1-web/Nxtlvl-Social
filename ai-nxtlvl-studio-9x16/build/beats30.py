@@ -107,6 +107,8 @@ RACK0, RACK1, DOLLY = 0.75, 1.40, 1.55
 IMPACTS = [0.92, 1.522, 1.794, 1.916, 1.971]
 BASE_S0 = 0.45                     # the one-prompt star has appeared by here (its first 0.4 s is empty sky)
 LAND = 43.90                       # the star lands in the wordmark in the 48 s render
+SHOT_B = 5.075                     # the 48 s render cuts from shot A to shot B here (found by build/qc_video30.py)
+END_T0 = 42.0                      # the finale (with the smoother flight spin) is re-rendered from here to 49 s
 
 
 def speed_for(src0, src1, dst0, dst1, lo=1.0, hi=1.9):
@@ -160,6 +162,8 @@ def render_jobs(out="c30v"):
                      "--length", f"{CAMERA['length']:.3f}", "--out", f"{out}/camera_{v}"]))
         jobs.append((f"mov_{v}", "anim.py", [*(["--basic"] if v == "basic" else []), *r, "--fps", str(MOV_FPS),
                      "--start", f"{t0:.4f}", "--end", f"{t1:.4f}", "--out", f"{out}/mov_{v}"]))
+    # the finale with the smoother flight spin (VO-independent, same for every take)
+    jobs.append(("final_end", "anim.py", [*r, "--fps", "40", "--start", f"{END_T0:.2f}", "--end", "49.0", "--out", f"{out}/final_end"]))
     return jobs
 
 
@@ -172,7 +176,9 @@ def clips():
         out.append({"name": name, "src": src, "t0": q(t0), "t1": q(t1), "s0": q(max(0.0, s0)), "track": track})
 
     add("hook_basic", "baseline", 0.0, HOOK_SWEEP[1] + 0.05, BASE_S0, track=1)  # one prompt, unedited, until the slider clears it
-    add("hook_dir", "final", 0.0, CUT["mov"], 0.0)                      # the directed hero, on through "four decisions"
+    # the directed hero: shot A until "the difference...", then shot B -- the render's own cut lands on that edit
+    add("hook_dir", "final", 0.0, CUT["diff"], max(0.0, CUT["diff"] - (SHOT_B - 0.05)))
+    add("diff_dir", "final", CUT["diff"], CUT["mov"], SHOT_B)
     add("mov_basic", "mov_basic", CUT["mov"], CUT["light"], 0.0, track=1)
     add("mov_dir", "mov_directed", CUT["mov"], CUT["light"], 0.0)
     add("light_basic", "light_basic", CUT["light"], CUT["cam"], 0.0, track=1)
@@ -187,12 +193,12 @@ def clips():
     add("mont_knight", "light_directed", b0, b0 + third, min(LIGHT["glint_at"] - 0.12, LIGHT["length"] - third - 0.03))
     add("mont_sphere", "camera_directed", b0 + third, b0 + 2 * third, min(CAMERA["dolly_at"] + 0.5, CAMERA["length"] - third - 0.03))
     add("mont_marble", "sound_directed", b0 + 2 * third, b1, 0.70)
-    add("finale", "final", CUT["idea"], DUR, LAND - (A["out"] + 0.06 - CUT["idea"]))
+    add("finale", "final_end", CUT["idea"], DUR, LAND - (A["out"] + 0.06 - CUT["idea"]) - END_T0)
     return out
 
 
 SRC_LEN = {"baseline": 2 * (3.0 - BASE_S0),  # played forward then backward (see prep_clips30.py)
-           "final": 48.0, "sound_directed": 2.4, "light_directed": LIGHT["length"],
+           "final": 48.0, "final_end": 49.0 - END_T0, "sound_directed": 2.4, "light_directed": LIGHT["length"],
            "light_basic": LIGHT["length"], "camera_directed": CAMERA["length"], "camera_basic": CAMERA["length"],
            "mov_directed": (CUT["light"] - CUT["mov"]) + 0.1 * FPS / MOV_FPS, "mov_basic": (CUT["light"] - CUT["mov"]) + 0.1 * FPS / MOV_FPS}
 CLIPS = clips()

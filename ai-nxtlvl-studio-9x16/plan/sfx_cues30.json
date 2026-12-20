@@ -24,6 +24,12 @@
   "credit": "\"Chime Notification\" by Jofae, CC0 1.0"
  },
  {
+  "land": 5.725,
+  "sound": "whoosh_a",
+  "gain_db": -19,
+  "credit": "\"Swipe Whoosh\" by qubodup, CC0 1.0"
+ },
+ {
   "land": 5.675,
   "sound": "click",
   "gain_db": -16,

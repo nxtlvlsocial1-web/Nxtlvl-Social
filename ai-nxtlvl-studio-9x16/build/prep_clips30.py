@@ -20,7 +20,7 @@ from beats30 import CLIPS, FPS  # noqa: E402
 STUDIO = Path(sys.argv[1])
 OUT = ROOT / "assets/video/c30"
 SEQ = {"baseline": "c30/baseline", "sound_directed": "c30/sound_directed",
-       **{n: f"c30v/{n}" for n in ("light_directed", "light_basic", "camera_directed", "camera_basic", "mov_directed", "mov_basic")}}
+       **{n: f"c30v/{n}" for n in ("final_end", "light_directed", "light_basic", "camera_directed", "camera_basic", "mov_directed", "mov_basic")}}
 FINAL = STUDIO / "ainxtlvl_studio_blender_1080x1920_40fps.mp4"
 ENC = ["-c:v", "libx264", "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", "-g", "20", "-movflags", "+faststart", "-an"]
 

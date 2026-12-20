@@ -27,6 +27,7 @@ EXTRA_CREDITS = json.loads((ROOT / "assets/sfx/credits_extra.json").read_text())
 def cues():
     c = [(0.05, "whoosh_deep", -18), (0.10, "shimmer", -20),                       # the hero turns, frame 1
          (HOOK_SWEEP[0] + 0.25, "whoosh_a", -15), (HOOK_SWEEP[1], "chime", -18)]   # the slider clears "one prompt"
+    c += [(CUT["diff"], "whoosh_a", -19)]                                          # shot A to shot B
     p1 = PILLS[0]
     c += [(p1[3] - 0.15, "click", -16), (p1[3], "typing", -19, p1[4] - p1[3]), (p1[5], "whoosh_a", -17)]
     c += [(A["four"] + 0.13 * i, "click", -21) for i in range(4)]                  # the four labels light up

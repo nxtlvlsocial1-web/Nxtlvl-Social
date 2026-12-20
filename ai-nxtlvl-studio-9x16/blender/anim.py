@@ -234,13 +234,15 @@ def state(t):
             t0 = 42.6
             turn0 = turn_h(t0) - 20.0
             roll0 = -12.0 + 4.0 * math.sin(t0 * 0.7)
-            target_turn = 360.0 * math.ceil(turn0 / 360.0) + 720.0
+            # one and a half turns on a sine ease: at most ~17 deg a frame at 40 fps, so the spin stays smooth (the
+            # four-point star repeats every 180 deg; the earlier two and a half turns strobed at ~52 deg a frame)
+            target_turn = 360.0 * math.ceil(turn0 / 360.0) + 360.0
             p = e_io(seg(t, t0, 43.9))
             arc = math.sin(math.pi * p)
             st["x"] = lerp(0.0, tx, p) - 0.5 * arc
             st["y"] = lerp(0.5, 0.0, p) - 3.5 * arc
             st["z"] = lerp(hold_z + 0.12 + math.sin(2 * math.pi * t0 / 3.6) * 0.025, tz, p) + 0.25 * arc
-            st["turn"] = lerp(turn0, target_turn, p)
+            st["turn"] = lerp(turn0, target_turn, 0.5 - 0.5 * math.cos(math.pi * seg(t, t0, 43.9)))
             st["roll"] = lerp(roll0, 0.0, p)
             s = lerp(0.94, ts, e_in(p))
             if t >= 43.9:
@@ -421,7 +423,7 @@ def main():
 
     f0 = int(round(a.start * FPS))
     f1 = int(round(a.end * FPS)) - 1
-    bake(rig, max(0, f0 - 1), min(int(END * FPS) - 1, f1 + 1))
+    bake(rig, max(0, f0 - 1), max(int(END * FPS) - 1, f1 + 1))  # keyed through the last frame asked for, even past 48 s
     sc.render.use_motion_blur = True
     sc.render.motion_blur_shutter = 0.5
     if hasattr(sc.render, "motion_blur_position"):
