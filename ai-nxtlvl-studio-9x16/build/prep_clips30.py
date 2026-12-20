@@ -4,7 +4,8 @@ Each clip is cut at 40 fps from its first source frame, exactly as many frames a
 frame-accurate seeking (H.264, CRF 12, keyframe every 20 frames). A clip whose source runs out is reported; the edit
 must not show a held frame, so fix the timing or the render rather than shipping it.
 
-  python build/prep_clips30.py STUDIO_DIR     (STUDIO_DIR holds c30/, c30v/ and the 48 s render)
+  python build/prep_clips30.py STUDIO_DIR [CLIP ...]   (STUDIO_DIR holds c30/, c30v/ and the 48 s render;
+                                                         name clips to cut only those, or "-mov_dir" to skip one)
 """
 import glob
 import os
@@ -37,7 +38,11 @@ def frames_of(d):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     bad = []
+    pick = [a for a in sys.argv[2:] if not a.startswith("-")]
+    skip = {a[1:] for a in sys.argv[2:] if a.startswith("-")}
     for c in CLIPS:
+        if (pick and c["name"] not in pick) or c["name"] in skip:
+            continue
         n = round((c["t1"] - c["t0"]) * FPS)
         out = OUT / f"{c['name']}.mp4"
         if c["src"] == "final":
