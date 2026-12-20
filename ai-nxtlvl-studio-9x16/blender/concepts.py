@@ -183,7 +183,7 @@ class Clip:
         base.parent = head.parent = self.knight
         eye_m = S.emit_mat("EyeGlow", "#dceeff", 0.0)
         self.eye_em = eye_m.node_tree.nodes["Emission"].inputs["Strength"]
-        eye = sphere("Eye", 0.032, (0.21, -0.172, 1.62), eye_m)
+        eye = sphere("Eye", 0.042, (0.21, -0.168, 1.62), eye_m)
         eye.parent = self.knight
         plinth = lathe("Plinth", [(0.0, -0.5), (0.95, -0.5), (0.95, -0.03), (0.92, 0.0), (0.0, 0.0)], 96)
         plinth.data.materials.append(principled("PlinthInk", "#120b24", 0.35, coat=0.5))
@@ -196,7 +196,7 @@ class Clip:
         self.rim.data.color = S.lin("#a98bff")[:3]
         self.fill.location = (0.4, -6.0, 1.4)
         aim(self.fill, (0, 0, 1.0))
-        self.look((0, -9.0, 1.15), (0, 0, 0.98), 9.0, 2.8)
+        self.look((0, -11.0, 1.15), (0, 0, 0.98), 11.0, 2.8)
         self.keys += [(self.knight, "rotation_euler"), (self.key.data, "energy"), (self.rim.data, "energy"),
                       (self.fill.data, "energy"), (self.fill.data, "size"), (self.eye_em, "default_value"),
                       (self.bd, "default_value"), (self.wbg, "default_value")]
@@ -216,12 +216,15 @@ class Clip:
         self.key.data.energy = 2600.0 * k
         self.rim.data.energy = 3200.0 * r
         self.fill.data.energy, self.fill.data.size = 18.0, 4.0
-        self.eye_em.default_value = 14.0 * g + 4.0 * g * math.exp(-6 * max(0.0, t - a.glint_at - 0.35))
+        self.eye_em.default_value = 30.0 * g + 12.0 * g * math.exp(-6 * max(0.0, t - a.glint_at - 0.35))
         self.bd.default_value = lerp(0.35, 1.0, max(0.55 * k, r))
         self.wbg.default_value = 0.2
 
     # ------------------------------------------------------------ camera: the chrome sphere
     def build_camera(self):
+        bdp = bpy.data.objects["Backdrop"]
+        bdp.scale = (12.0, 20.0, 1)
+        self.fill.visible_glossy = False
         chrome = principled("Chrome", "#e4dcff", 0.05, metal=1.0)
         self.ball = sphere("Sphere", 0.55, (0, 0, 0.6), chrome)
         strip = S.emit_mat("Softbox", "#efe8ff", 6.0)
@@ -253,7 +256,7 @@ class Clip:
         a = self.a
         self.ball.location = (0, 0, 0.6 + 0.03 * math.sin(2 * math.pi * t / 3.2))
         if a.variant == "basic":  # wide, locked off, f/16: everything sharp
-            self.look((0, -13.5, 0.7), (0, 0, 0.62), 13.5, 16.0, lens=50.0)
+            self.look((0, -9.5, 0.7), (0, 0, 0.62), 9.5, 16.0, lens=50.0)
             return
         y = lerp(-9.0, -7.5, e_io(seg(t, 1.55, LENGTH["camera"])))
         cam = (0.0, y, 0.72)
@@ -278,7 +281,7 @@ class Clip:
         self.rim.location = (2.4, 2.6, 1.0)
         aim(self.rim, (0, 0, 0.2))
         self.fill.data.energy = 60.0
-        self.look((0, -5.2, 0.42), (0, 0, 0.42), 5.2, 2.2)
+        self.look((0, -3.6, 0.42), (0, 0, 0.30), 3.6, 2.2)
         self.keys += [(self.marble, "location"), (self.marble, "rotation_euler")]
 
     def drop(self, t):
