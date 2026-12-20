@@ -1286,6 +1286,7 @@ def tracks(W, out):
 
 def main():
     a = get_args()
+    a["out"] = os.path.abspath(a["out"])  # Blender resolves relative output paths against its own folder
     W = build()
     if a["mode"] == "tracks":
         tracks(W, a["out"])
@@ -1296,8 +1297,11 @@ def main():
     setup_render(a["quality"], a["res"], a["device"])
     if a["mode"] == "render":
         names = [s[0] for s in SHOTS] if a["shot"] in (None, "all") else a["shot"].split(",")
+        sc = bpy.context.scene
+        sc.render.use_overwrite = False  # a restarted run skips the frames already on disk
+        sc.render.use_placeholder = True
         for n in names:
-            render_shot(W, n, os.path.join(a["out"], n))
+            render_shot(W, n, a["out"])
     else:
         frames = []
         for part in (a["frames"] or "30").split(","):
