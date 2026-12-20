@@ -338,6 +338,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07050
 .pill .send { width: 56px; height: 56px; border-radius: 50%; background: #7a2ffb; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 0 30px rgba(122,47,251,.6); flex: none; }
 /* impact rings on the floor */
+#rings { position: absolute; left: 0; top: 926px; width: 1080px; height: 500px; transform: scaleY(0.28); }
 .ring { position: absolute; left: 290px; top: 0; width: 500px; height: 500px; border-radius: 50%; border: 3px solid rgba(201,168,255,.9); opacity: 0; }
 /* bottom timeline */
 #hud { position: absolute; left: 100px; top: 1336px; width: 880px; height: 116px; }
@@ -387,7 +388,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07050
         <div class="chip" id="soff"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 10h5l6-5v16l-6-5H4z" fill="#e2dfe9"/><path d="M18 9l6 8M24 9l-6 8" stroke="#e2dfe9" stroke-width="2.4" stroke-linecap="round"/></svg>sound off</div>
         <div class="chip" id="son"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 10h5l6-5v16l-6-5H4z" fill="#fff"/><path d="M18.5 9.5a5 5 0 0 1 0 7M21.5 6.5a9 9 0 0 1 0 13" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>sound on</div>
         __SPECS__
-        <div class="ring" id="ring0"></div><div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
+        <div id="rings"><div class="ring" id="ring0"></div><div class="ring" id="ring1"></div><div class="ring" id="ring2"></div></div>
         __CARD__
         __PILLS__
         <div id="flash"></div>

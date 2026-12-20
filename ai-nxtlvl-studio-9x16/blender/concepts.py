@@ -281,7 +281,7 @@ class Clip:
         self.rim.location = (2.4, 2.6, 1.0)
         aim(self.rim, (0, 0, 0.2))
         self.fill.data.energy = 60.0
-        self.look((0, -4.5, 0.50), (0, 0, 0.36), 4.5, 2.2)
+        self.look((0, -4.5, 0.50), (0, 0, 0.22), 4.5, 2.2)
         self.keys += [(self.marble, "location"), (self.marble, "rotation_euler")]
 
     def drop(self, t):
