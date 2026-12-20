@@ -503,6 +503,7 @@ T3 = {"S2": S2, "S3": S3, "S4": S4, "S5": S5, "S6": S6, "S7": S7, "S8": S8, "S9"
 T3 = {k: round(v, 3) for k, v in T3.items()}
 T3["L"] = L
 T3["SUB"] = {}
+T3["WORDS"] = [[round(w["s"], 2), round(w["e"], 2)] for w in json.loads((P / "plan/words.json").read_text())]
 GLYPHS = (P / "plan/glyphs.json").read_text()
 
 html = f"""<!doctype html>

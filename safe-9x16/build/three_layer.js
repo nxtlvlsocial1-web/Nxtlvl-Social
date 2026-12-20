@@ -193,7 +193,10 @@ function subtitle(c, cx, y, a, scale = 1, glow = 0, fl = 0) {
   c.save(); c.globalAlpha = a; c.translate(cx, y); c.scale(scale, scale);
   c.font = "800 44px Inter"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
   if (glow) { c.shadowColor = fl > 0.5 ? `rgba(255,255,255,${Math.min(1, glow)})` : `rgba(246,231,161,${0.9 * Math.min(1.2, glow)})`; c.shadowBlur = fl > 0.5 ? 34 : 26; }
-  [["THE BEST", -24], ["PART", 24]].forEach(([s, dy]) => { c.lineWidth = 9; c.strokeStyle = INK; c.strokeText(s, 0, dy); c.fillStyle = fl > 0.5 ? "#FFFFFF" : BUTTER; c.fillText(s, 0, dy); });
+  // glow pass first, then a crisp ink outline and the fill on top, so the halo never muddies the outline
+  [["THE BEST", -24], ["PART", 24]].forEach(([s, dy]) => { c.lineWidth = 13; c.strokeStyle = INK; c.strokeText(s, 0, dy); });
+  c.shadowColor = "rgba(0,0,0,0)"; c.shadowBlur = 0;
+  [["THE BEST", -24], ["PART", 24]].forEach(([s, dy]) => { c.lineWidth = 13; c.strokeStyle = INK; c.strokeText(s, 0, dy); c.fillStyle = fl > 0.5 ? "#FFFFFF" : BUTTER; c.fillText(s, 0, dy); });
   c.restore();
 }
 function ringAt(c, x, y, w, h, k, col = BUTTER) {
@@ -215,6 +218,72 @@ function zone(c, x, y, w, h, a, label, vertical = false) {
     c.restore();
   }
 }
+// the creator in the reel: an original cartoon avatar who talks with the voice, reacts to the hits and waves hello
+const speaking = (t) => (T.WORDS || []).some(([a, b]) => t >= a - 0.02 && t <= b + 0.02);
+function avatar(c, t, loop) {
+  const sway = 5 * Math.sin(t * 1.6), bob = 3 * Math.sin(t * 3.2);
+  const cx = 200 + sway, hy = 214 + bob;
+  const surp = loop ? 0 : Math.max(win(t, T.t_hidden, T.t_hidden + 1.1, 0.06, 0.25), win(t, T.t_covers - 0.05, T.t_covers + 1.0, 0.06, 0.25));
+  const happy = loop ? 0 : Math.max(win(t, T.t_sz, T.t_sz + 0.9, 0.08, 0.2), win(t, T.t_safe, T.t_safe + 1.0, 0.08, 0.2), win(t, T.t_middle, T.t_middle + 0.8, 0.08, 0.2), win(t, T.t_safeK, T.t_safeK + 1.2, 0.08, 0.2));
+  const talk = speaking(t) && surp < 0.5 ? 0.45 + 0.55 * Math.abs(Math.sin(t * 19)) * Math.abs(Math.sin(t * 7.3 + 1)) : 0;
+  const blink = ((t % 3.1) > 2.98) ? 0.1 : 1;
+  const SKIN = "#E9A982", SKIN_D = "#C9805F", HAIR = "#2A0F24", HOOD = "#FFF1D6", HOOD_D = "#E2C9A6";
+  c.save();
+  // hoodie
+  const hg = c.createLinearGradient(0, 290, 0, SH); hg.addColorStop(0, HOOD); hg.addColorStop(1, HOOD_D);
+  c.fillStyle = hg;
+  c.beginPath(); c.moveTo(cx - 168, SH); c.lineTo(cx - 158, 380); c.quadraticCurveTo(cx - 146, 304 + bob, cx - 70, 292 + bob);
+  c.lineTo(cx + 70, 292 + bob); c.quadraticCurveTo(cx + 146, 304 + bob, cx + 158, 380); c.lineTo(cx + 168, SH); c.closePath(); c.fill();
+  // hood collar and neck
+  c.fillStyle = HOOD_D; c.beginPath(); c.ellipse(cx, 300 + bob, 76, 26, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = SKIN_D; c.beginPath(); c.ellipse(cx, 292 + bob, 30, 18, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = SKIN; c.fillRect(cx - 24, 262 + bob, 48, 30);
+  // drawstrings and a butter star on the chest
+  c.strokeStyle = RASP; c.lineWidth = 5; c.lineCap = "round";
+  c.beginPath(); c.moveTo(cx - 22, 312 + bob); c.lineTo(cx - 26, 384 + bob); c.moveTo(cx + 22, 312 + bob); c.lineTo(cx + 26, 384 + bob); c.stroke();
+  c.fillStyle = RASP; [[-26, 388], [26, 388]].forEach(([dx, dy]) => { c.beginPath(); c.arc(cx + dx, dy + bob, 6, 0, 7); c.fill(); });
+  // ears, head
+  c.fillStyle = SKIN; [-66, 66].forEach((dx) => { c.beginPath(); c.arc(cx + dx, hy + 10, 14, 0, 7); c.fill(); });
+  c.beginPath(); c.ellipse(cx, hy, 68, 72, 0, 0, Math.PI * 2); c.fill();
+  // hair: a rounded cap with a swept fringe
+  c.fillStyle = HAIR;
+  c.beginPath(); c.moveTo(cx - 72, hy + 4); c.bezierCurveTo(cx - 80, hy - 86, cx + 80, hy - 92, cx + 72, hy + 2);
+  c.quadraticCurveTo(cx + 64, hy - 34, cx + 22, hy - 30); c.quadraticCurveTo(cx - 6, hy - 52, cx - 36, hy - 26); c.quadraticCurveTo(cx - 58, hy - 22, cx - 72, hy + 4); c.fill();
+  // brows
+  const by = hy - 14 - 10 * surp;
+  c.strokeStyle = HAIR; c.lineWidth = 5;
+  [-1, 1].forEach((sd) => { c.beginPath(); c.moveTo(cx + sd * 12, by + 2 - 3 * happy); c.quadraticCurveTo(cx + sd * 24, by - 4, cx + sd * 36, by + 1); c.stroke(); });
+  // eyes: open (blinking), happy arcs, or wide when surprised
+  [-1, 1].forEach((sd) => {
+    const ex = cx + sd * 24, ey = hy + 8;
+    if (happy > 0.5 && surp < 0.5) { c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.arc(ex, ey + 4, 10, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); return; }
+    const rx = 10 + 3 * surp, ry = (12 + 5 * surp) * blink;
+    c.fillStyle = "#FFFFFF"; c.beginPath(); c.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2); c.fill();
+    if (blink > 0.5) { c.fillStyle = INK; c.beginPath(); c.arc(ex + 1, ey + 1, 6 - 1.5 * surp, 0, 7); c.fill();
+      c.fillStyle = "#FFFFFF"; c.beginPath(); c.arc(ex + 3, ey - 2, 2, 0, 7); c.fill(); }
+  });
+  // blush
+  c.fillStyle = "rgba(215,38,94,.35)"; [-1, 1].forEach((sd) => { c.beginPath(); c.ellipse(cx + sd * 44, hy + 30, 12, 7, 0, 0, Math.PI * 2); c.fill(); });
+  // mouth: talks with the voice, "O" when surprised, big grin when happy
+  const my = hy + 40;
+  c.fillStyle = "#5A1030";
+  if (surp > 0.5) { c.beginPath(); c.ellipse(cx, my + 2, 9, 12, 0, 0, Math.PI * 2); c.fill(); }
+  else if (talk > 0) { const h = 3 + 11 * talk; c.beginPath(); c.ellipse(cx, my, 15 + 3 * happy, h, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#E86A8C"; c.beginPath(); c.ellipse(cx, my + h * 0.45, 8, h * 0.4, 0, 0, Math.PI * 2); c.fill(); }
+  else { c.beginPath(); c.moveTo(cx - 17 - 4 * happy, my - 3); c.quadraticCurveTo(cx, my + 14 + 8 * happy, cx + 17 + 4 * happy, my - 3); c.closePath(); c.fill(); }
+  // waving hand (hello at the start, and on the CTA)
+  const wv = loop ? 0 : Math.max(win(t, 0, 1.15, 0.12, 0.25), win(t, T.S9 - 0.4, T.S9 + 0.2, 0.12, 0.2));
+  if (wv > 0) {
+    const ang = -0.35 + 0.35 * Math.sin(t * 13);
+    c.save(); c.globalAlpha = Math.min(1, wv * 1.4); c.translate(cx + 118, 360 + bob + 80 * (1 - wv)); c.rotate(ang);
+    c.strokeStyle = HOOD; c.lineWidth = 34; c.lineCap = "round"; c.beginPath(); c.moveTo(0, 60); c.lineTo(0, -40); c.stroke();
+    c.fillStyle = SKIN; c.beginPath(); c.ellipse(0, -62, 22, 25, 0, 0, Math.PI * 2); c.fill();
+    [-14, -5, 4, 13].forEach((fx, k) => { c.beginPath(); c.ellipse(fx, -86 + (k === 0 || k === 3 ? 5 : 0), 5.5, 12, 0, 0, Math.PI * 2); c.fill(); });
+    c.beginPath(); c.ellipse(-24, -58, 6, 11, -0.7, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  c.restore();
+}
 function drawScreen(t, loop) {
   const c = scr.ctx; c.save(); c.scale(S, S); c.clearRect(0, 0, SW, SH);
   rr(c, 0, 0, SW, SH, 44); c.clip();
@@ -224,11 +293,7 @@ function drawScreen(t, loop) {
   c.fillStyle = bg; c.fillRect(0, 0, SW, SH);
   const glowG = c.createRadialGradient(250, 300, 10, 250, 300, 300); glowG.addColorStop(0, "rgba(246,231,161,.55)"); glowG.addColorStop(1, "rgba(246,231,161,0)");
   c.fillStyle = glowG; c.fillRect(0, 0, SW, SH);
-  const sway = 4 * Math.sin(t * 1.6);
-  c.fillStyle = "rgba(20,6,18,.78)";
-  c.beginPath(); c.ellipse(200 + sway, 560, 165, 175, 0, Math.PI, 0); c.lineTo(365 + sway, SH); c.lineTo(35 + sway, SH); c.closePath(); c.fill();
-  c.beginPath(); c.arc(200 + sway * 1.3, 340, 78, 0, 7); c.fill();
-  c.fillRect(170 + sway, 400, 60, 90);
+  avatar(c, t, loop);
   // the subtitle
   const sub = T.SUB;   // times
   let sA = 0, sX = 200, sY = L.subY, sS = 1, sG = 0, sF = 0;
