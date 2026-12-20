@@ -124,8 +124,9 @@ def SOUND_CUT2():
 
 # ---------------------------------------------------------------- renders timed to this VO (all play at 40 fps, speed 1)
 MOV_SPEED = speed_for(WIND, SETTLE, A["wind"], A["settle"] + 0.15)
+MOV_FPS = max(20, round(FPS / MOV_SPEED))      # render shot D this many frames per animation second, play them at 40 fps
+MOV_SPEED = FPS / MOV_FPS                      # the speed that rounding actually gives
 MOV_S0 = max(0.0, WIND - MOV_SPEED * (A["wind"] - CUT["mov"]))     # shot-D seconds at the movement cut
-MOV_FPS = round(FPS * MOV_SPEED)                                    # render shot D at this rate, play it at 40 fps
 LIGHT = {"key_at": A["key"] - CUT["light"] - 0.02, "rim_at": A["rim"] - CUT["light"] - 0.02,
          "glint_at": A["bright"] - CUT["light"] + 0.10, "length": CUT["cam"] - CUT["light"] + 0.60}
 CAMERA = {"rack_at": max(0.2, A["lens"] - CUT["cam"] - 0.30), "dolly_at": A["move"] - CUT["cam"] - 0.05,
@@ -147,7 +148,7 @@ def render_jobs(out="c30v"):
     """Blender jobs for the clips that follow the VO's timing (run on the laptop by build/vo30_queue.py)."""
     r = ["--gpu", "--w", "1080", "--h", "1920", "--samples", "128"]
     t0 = SHOT_D + MOV_S0
-    t1 = SHOT_D + MOV_S0 + (CUT["light"] - CUT["mov"]) * MOV_FPS / FPS + 0.1
+    t1 = SHOT_D + MOV_S0 + (CUT["light"] - CUT["mov"]) * MOV_SPEED + 0.1
     jobs = []
     for v in ("directed", "basic"):
         jobs.append((f"light_{v}", "concepts.py", ["--concept", "light", "--variant", v, *r,
