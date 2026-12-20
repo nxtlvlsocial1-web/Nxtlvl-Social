@@ -3,3 +3,5 @@ plates/
 renders/
 *.blend
 *.blend1
+.hyperframes/
+assets/audio/vo.wav
