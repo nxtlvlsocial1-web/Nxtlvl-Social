@@ -20,6 +20,7 @@ from make_index30 import CUT2, LAND_T, PILLS, SOUND_HITS  # noqa: E402
 from mix_sfx import CREDITS, SR, load  # noqa: E402
 
 GLASS = "glass_tap" if (ROOT / "assets/sfx/glass_tap.mp3").exists() else "click"
+TICK = "glass_tick" if (ROOT / "assets/sfx/glass_tick.mp3").exists() else GLASS
 EXTRA_CREDITS = json.loads((ROOT / "assets/sfx/credits_extra.json").read_text()) if (ROOT / "assets/sfx/credits_extra.json").exists() else {}
 
 
@@ -39,7 +40,7 @@ def cues():
     c += [(CUT2, "click", -13), (SOUND_HITS[0] - 0.04, "whoosh_a", -15)]          # ...then again, with sound
     for i, s in enumerate(SOUND_HITS):
         if s < CUT["all"] - 0.05:
-            c.append((s, GLASS, -6 - 4 * i))
+            c.append((s, GLASS if i == 0 else TICK, -6 - 4 * i))
     c += [(SOUND_HITS[0], "bass", -16), (SOUND_HITS[0] + 0.005, "impact", -21)]
     c += [(CUT["all"], "whoosh_a", -15), (CUT["all"] + 0.05, "click", -13), (A["skill"], "chime", -18)]
     c += [(x["t0"], "whoosh_a", -19) for x in CLIPS if x["name"] in ("mont_sphere", "mont_marble")]
@@ -101,7 +102,7 @@ def main():
     tmp.unlink()
     (ROOT / "plan/sfx_cues30.json").write_text(json.dumps(log, indent=1))
     lines = sorted({c["credit"] for c in log})
-    (ROOT / "plan/sfx_credits30.txt").write_text("Sound effects (via Openverse):\n" + "\n".join(lines) + "\n")
+    (ROOT / "plan/sfx_credits30.txt").write_text("Sound effects (all CC0 1.0: Openverse / Freesound, and OpenGameArt for the glass hits because Openverse search was rate-limited):\n" + "\n".join(lines) + "\n")
     print("wrote", out, len(log), "cues", "" if REAL_VO else "(ESTIMATED VO timing, no voice yet)")
 
 
