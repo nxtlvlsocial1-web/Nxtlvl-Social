@@ -1,0 +1,5 @@
+blender/out/
+plates/
+renders/
+*.blend
+*.blend1
