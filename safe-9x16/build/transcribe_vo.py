@@ -8,7 +8,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(P / "assets/vo/safe_vo.
                      capture_output=True, check=True).stdout
 m = WhisperModel("small", device="cpu", compute_type="int8")
 segs, _ = m.transcribe(np.frombuffer(raw, np.float32).copy(), language="en", word_timestamps=True,
-                       initial_prompt="Your subtitles are hidden. Open any reel. Your username, your caption, the audio name. Comment SAFE.")
+                       initial_prompt="Every reel has a safe zone. Put text outside it, and Instagram hides it. Open any reel. Comment SAFE.")
 words = []
 for s in segs:
     for w in s.words:

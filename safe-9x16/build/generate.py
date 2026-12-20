@@ -32,9 +32,9 @@ WORDS = json.loads((P / "plan/words.json").read_text())
 BG, PAPER, BUTTER, RASP, PLUM = "#1C0A1F", "#FFF7E6", "#F6E7A1", "#D7265E", "#5A2350"
 DIM = "rgba(255,247,230,.62)"
 
-SCRIPT_RAW = ("Your subtitles are hidden. | Open any reel. | Your username, | your caption, | the audio name. | "
+SCRIPT_RAW = ("Every reel has a safe zone. | Put text | outside it, | and Instagram | hides it. | Open any reel. | Your username, | your caption, | the audio name. | "
               "They all sit | at the bottom | of the screen. | And the like, | comment, and share | buttons run down | the right side. | "
-              "Put text there, | and Instagram | covers it. | So here's | the safe zone. | Keep your text | in the middle. | "
+              "Put text there, | and it's covered. | So here's where | the safe zone sits. | Keep your text | in the middle. | "
               "Stay above | the bottom third. | Stay off | the right edge. | And leave room | at the top, too. | The easy check? | "
               "Lay a safe zone template | over your edit | before you export. | Comment SAFE, | "
               "and I'll send you my safe zone template.").split()
@@ -46,7 +46,7 @@ for tok in SCRIPT_RAW:
         SCRIPT.append(tok)
 assert len(SCRIPT) == len(WORDS), (len(SCRIPT), len(WORDS))
 DUR = round(WORDS[-1]["e"] + 1.5, 2)
-KEY = {"subtitles", "hidden", "username", "caption", "audio", "bottom", "like", "comment", "share", "right", "covers",
+KEY = {"outside", "hides", "covered", "username", "caption", "audio", "bottom", "like", "comment", "share", "right", "covers",
        "safe", "zone", "middle", "third", "edge", "top", "check", "template", "export"}
 
 
@@ -62,7 +62,7 @@ def WE(word, nth=0):
     return [WORDS[i]["e"] for i, w in enumerate(SCRIPT) if norm(w) == word][nth]
 
 
-S2, S3, S4, S5 = W("open") - 0.08, W("they") - 0.08, W("and") - 0.08, W("put") - 0.08
+S2, S3, S4, S5 = W("open") - 0.08, W("they") - 0.08, W("and", 1) - 0.08, W("put", 1) - 0.08
 S6, S7, S8, S9 = W("so") - 0.08, W("keep") - 0.08, W("easy") - 0.22, W("comment", 1) - 0.08
 tlp = DUR - 0.42
 
@@ -170,8 +170,8 @@ GLASS = ("background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,25
          "box-shadow: 0 30px 80px rgba(0,0,0,.30), inset 0 1.5px 0 rgba(255,255,255,.35);")
 
 # ================================================================== frame furniture: labels, grid, vertical type
-LABELS = [("01", "HIDDEN", 0), ("02", "THE OVERLAY", S2), ("03", "BOTTOM", S3), ("04", "RIGHT SIDE", S4), ("05", "COVERED", S5),
-          ("06", "SAFE ZONE", S6), ("07", "THE RULES", S7), ("08", "THE CHECK", S8), ("09", "TEMPLATE", S9)]
+LABELS = [("01", "SAFE ZONE", 0), ("02", "THE OVERLAY", S2), ("03", "BOTTOM", S3), ("04", "RIGHT SIDE", S4), ("05", "COVERED", S5),
+          ("06", "WHERE IT SITS", S6), ("07", "THE RULES", S7), ("08", "THE CHECK", S8), ("09", "TEMPLATE", S9)]
 OVER.append('<div id="tL">SUBTITLE SAFE ZONE.</div><div id="tR">' +
             "".join(f'<span id="ix{k}"{" style=\"opacity:1\"" if k == 0 else ""}><b>{n}</b> / {lab}</span>' for k, (n, lab, _) in enumerate(LABELS)) + "</div>")
 for k, (_, _, t) in enumerate(LABELS):
@@ -184,11 +184,31 @@ H.insert(0, '<div id="gridl"><i style="left:120px"></i><i style="left:959px"></i
             '<div id="vtype">KEEP TEXT IN THE MIDDLE &#8212; 1080 &#215; 1920</div>'
             '<i class="xh" style="left:106px;top:1506px"></i><i class="xh" style="left:946px;top:1506px"></i>')
 
-# ================================================================== S1 hook: the overlay covers the subtitle
-t_hidden = W("hidden")
+# ================================================================== S1 hook: every reel has a safe zone; outside it, Instagram hides it
+t_sz, t_outside, t_insta, t_hidden = W("safe"), W("outside"), W("instagram"), W("hides")
+HX, HY = 512, 1020                      # the safe zone's centre on the frame in the hook pose (approx.)
+OVER.append('<div id="hid">HIDDEN</div><div id="szc">SAFE ZONE</div>')
 scene("s1", "", 0, S2, first=True)
-sfx("boom", 0, -8); sfx("pop", 0.05, -10)
-sfx("stamp", t_hidden - 0.04, -4); sfx("boom", t_hidden, -6); shake(t_hidden + 0.02, 6)
+sfx("boom", 0, -6); sfx("swish", 0.02, -6); sfx("pop", 0.3, -10)
+# "safe zone": the frame punches, a ring burst and sparkles, the SAFE ZONE chip
+ring("rg1", HX, HY, 560, t_sz + 0.05); ring("rg1b", HX, HY, 760, t_sz + 0.18, RASP, 0.7)
+sparkle(t_sz + 0.08, HX, HY, 12, 320)
+pop("#szc", t_sz - 0.02, 0.3, 0.4)
+to("#szc", {"opacity": 1}, {"opacity": 0}, t_outside - 0.1, 0.18, "power2.in", pre=False)
+sfx("boom", t_sz, -4); sfx("chime", t_sz + 0.05, -8); sfx("pop", t_sz + 0.1, -4)
+# "outside it": the subtitle slides out of the zone; "Instagram": the overlay slams; "hides it": HIDDEN
+sfx("swish", t_outside - 0.05, -2)
+sfx("snap", t_insta + 0.05, -4)
+stamp("#hid", t_hidden + 0.02, 1.9, -9)
+to("#hid", {"opacity": 1}, {"opacity": 0}, S2 - 0.2, 0.18, "power2.in", pre=False)
+sfx("stamp", t_hidden, -2); sfx("boom", t_hidden + 0.02, -2); shake(t_hidden + 0.06, 8)
+for k in range(int(0.45 * 15)):
+    tt = t_hidden + 0.05 + k / 15
+    dx = random.Random(int(tt * 1000)).choice((-12, -7, 7, 12))
+    st("#gl3d", {"filter": f"drop-shadow({dx}px 0 0 rgba(215,38,94,.9)) drop-shadow({-dx}px 0 0 rgba(246,231,161,.7))"}, tt)
+st("#gl3d", {"filter": "none"}, t_hidden + 0.5)
+sfx("glitch", t_hidden + 0.05, -6)
+sfx("swish", S2 - 0.1, -6)
 
 # ================================================================== S2 callouts: username, caption, audio name
 t_user, t_capt, t_audio = W("username"), W("caption"), W("audio")
@@ -227,7 +247,7 @@ sfx("boom", t_right - 0.02, -10); sfx("snap", t_right, -6)
 out("#brk", S4 + 0.3)
 
 # ================================================================== S5 put text there, Instagram covers it
-t_text, t_insta, t_covers = W("text"), W("instagram"), W("covers")
+t_text, t_covers = W("text", 1), W("covered")
 OVER.append('<div id="scan"></div>')
 s5 = '<div id="cov">COVERED</div>'
 scene("s5", s5, S5, S6, layer="over")
@@ -246,7 +266,7 @@ for (a, b) in ((t_covers + 0.05, t_covers + 0.5),):
 sfx("glitch", t_covers + 0.05, -6)
 
 # ================================================================== S6 the safe zone
-t_safe = W("safe")
+t_safe = W("safe", 1)
 SCX, SCY = OX + L["safe"][0] + L["safe"][2] // 2, OY + L["safe"][1] + L["safe"][3] // 2
 scene("s6", "", S6, S7)
 sfx("swish", t_safe - 0.2, -4); sfx("boom", t_safe + 0.3, -6); sfx("chime", t_safe + 0.32, -10)
@@ -283,7 +303,7 @@ sfx("swish", S8 + 0.05, -8); sfx("slide", t_lay - 0.02, -2); sfx("snap", t_templ
 sfx("key", t_export + 0.05, -4); sfx("chime", t_export + 0.2, -10)
 
 # ================================================================== S9 CTA: COMMENT SAFE, the template card
-t_cm, t_safeK, t_tpl2 = W("comment", 1), W("safe", 2), W("template", 1)
+t_cm, t_safeK, t_tpl2 = W("comment", 1), W("safe", 3), W("template", 1)
 mini = ('<div id="mini"><i class="mz t"></i><i class="mz r"></i><i class="mz b"></i><i class="ms"></i></div>')
 s9 = ('<div id="cm9">COMMENT</div><i id="box9"></i>'
       f'<div class="gl" id="tc9">{mini}<div id="tct"><small class="mo" style="position:static;color:{BUTTER}">FREE TEMPLATE</small>'
@@ -312,8 +332,8 @@ for k, t in enumerate(WIPES):
     to(f"#wpa{k}", {"x": 0}, {"x": 3200}, t - 0.22, 0.42, "power2.inOut")
     to(f"#wpb{k}", {"x": 0}, {"x": 3200}, t - 0.16, 0.42, "power2.inOut")
     sfx("swish", t - 0.2, -10)
-H.append('<div class="hl" id="hlloop">' + " ".join(f'<span{" style=\"color:" + BUTTER + "\"" if w in ("YOUR", "HIDDEN.") else ""}>{w}</span>'
-                                                  for w in ("YOUR", "SUBTITLES", "ARE", "HIDDEN.")) + '</div>')
+H.append('<div class="hl" id="hlloop">' + " ".join(f'<span{" style=\"color:" + BUTTER + "\"" if w in ("EVERY", "SAFE", "ZONE.") else ""}>{w}</span>'
+                                                  for w in ("EVERY", "REEL", "HAS", "A", "SAFE", "ZONE.")) + '</div>')
 hide("#s9", tlp); show("#hlloop", tlp)
 
 # ================================================================== the one text: spoken words as the headline
@@ -412,6 +432,11 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 .wp {{ position: absolute; left: -1500px; top: -100px; width: 1300px; height: 2200px; background: {BUTTER}; z-index: 28; display: block; }}
 .wp.ra {{ width: 240px; left: -440px; background: {RASP}; }}
 .rng {{ position: absolute; border: 6px solid {BUTTER}; border-radius: 50%; opacity: 0; z-index: 16; display: block; }}
+/* S1 */
+#hid {{ position: absolute; left: 330px; top: 1300px; width: 380px; text-align: center; font: 800 74px Inter; letter-spacing: -2px; color: {PAPER};
+  background: {RASP}; padding: 6px 0 12px; border-radius: 16px; border: 5px solid {PAPER}; opacity: 0; z-index: 19; box-shadow: 0 24px 60px rgba(0,0,0,.4); }}
+#szc {{ position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; top: 668px; font: 700 30px Mono; letter-spacing: 4px; color: {BG};
+  background: {BUTTER}; padding: 10px 22px 8px; border-radius: 12px; opacity: 0; z-index: 19; box-shadow: 0 16px 40px rgba(0,0,0,.35); }}
 /* S2 */
 #ldsv {{ position: absolute; left: 0; top: 0; }}
 #ldsv circle {{ opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }}
@@ -465,7 +490,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: {BG};
 BGH = ('<div id="bgall"><i id="band"></i><i id="plum"></i><i id="haze"></i><i id="shade"></i></div>')
 
 T3 = {"S2": S2, "S3": S3, "S4": S4, "S5": S5, "S6": S6, "S7": S7, "S8": S8, "S9": S9, "DUR": DUR, "tlp": tlp,
-      "t_hidden": t_hidden, "t_user": t_user, "t_capt": t_capt, "t_audio": t_audio, "t_bottom": t_bottom,
+      "t_hidden": t_hidden, "t_sz": t_sz, "t_outside": t_outside, "t_insta": t_insta, "t_user": t_user, "t_capt": t_capt, "t_audio": t_audio, "t_bottom": t_bottom,
       "t_like": t_like, "t_comm": t_comm, "t_share": t_share, "t_right": t_right, "t_text": t_text, "t_covers": t_covers,
       "t_safe": t_safe, "t_middle": t_middle, "t_above": t_above, "t_third": t_third, "t_edge": t_edge, "t_top": t_top,
       "t_lay": t_lay, "t_template": t_template, "t_export": t_export, "t_safeK": t_safeK, "PX": PX, "PY": PY, "SW": SW, "SH": SH}

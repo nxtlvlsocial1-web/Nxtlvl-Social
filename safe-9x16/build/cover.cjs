@@ -8,14 +8,14 @@ const { chromium } = require('playwright');
   await p.goto(url); await p.waitForFunction(() => window.__render3d, null, { timeout: 60000 });
   await p.evaluate(() => window.__hf.buildReady.three3d);
   await p.evaluate(() => {
-    const t = 23.6; window.__timelines.main.seek(t, false); window.__render3d(t);
+    const t = 27.0; window.__timelines.main.seek(t, false); window.__render3d(t);
     document.querySelectorAll('.hl').forEach((e) => (e.style.visibility = 'hidden'));
     ['tR'].forEach((id) => (document.getElementById(id).style.visibility = 'hidden'));
     document.getElementById('gl3d').style.transform = 'translateY(110px)';
     document.getElementById('s7').style.transform = 'translateY(110px)';
     const h = document.createElement('div');
     h.className = 'hl'; h.style.cssText = 'opacity:1;visibility:visible;top:330px;font-size:118px;letter-spacing:-5px;line-height:.9';
-    h.innerHTML = '<span>YOUR</span> <span>SUBTITLES</span> <span>ARE</span> <span style="color:#F6E7A1">HIDDEN.</span>';
+    h.innerHTML = '<span>EVERY</span> <span>REEL</span> <span>HAS</span> <span>A</span> <span style="color:#F6E7A1">SAFE</span> <span style="color:#F6E7A1">ZONE.</span>';
     document.getElementById('root').appendChild(h);
   });
   await p.waitForTimeout(300);

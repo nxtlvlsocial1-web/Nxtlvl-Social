@@ -129,6 +129,13 @@ sFrame.geometry.translate(0, 0, -5);
 const sFrameRoot = new THREE.Group(); sFrameRoot.add(sFrame); pg.add(sFrameRoot);
 const SFX = sx + sw / 2 - SW / 2, SFY = SH / 2 - (sy + sh / 2);
 
+// the 3D check (safe) and cross (hidden) of the hook
+const bar = (w, h, mat) => new THREE.Mesh(rbox(w, h, 24, w / 2 - 1), mat);
+const check = new THREE.Group(); pg.add(check);
+{ const a = bar(28, 66, M.frame); a.position.set(-26, -6, 0); a.rotation.z = 0.72; const b = bar(28, 110, M.frame); b.position.set(14, 9, 0); b.rotation.z = -0.70; check.add(a, b); }
+const cross = new THREE.Group(); pg.add(cross);
+{ const a = bar(30, 124, M.rasp); a.rotation.z = 0.785; const b = bar(30, 124, M.rasp); b.rotation.z = -0.785; cross.add(a, b); }
+
 // the glass template sheet
 const tpl = canvasTex(SW * S, SH * S);
 function drawTemplate() {
@@ -224,8 +231,12 @@ function drawScreen(t, loop) {
   // the subtitle
   const sub = T.SUB;   // times
   let sA = 0, sX = 200, sY = L.subY, sS = 1, sG = 0;
-  if (loop || t < T.S2) sA = loop ? 1 : 1 - oCub(pr(t, T.S2 - 0.1, 0.2));
-  else if (t >= T.t_text - 0.08 && t < T.S9) {
+  if (t < T.S2) {   // hook: inside the safe zone, glowing; "outside it": it slides out into the bottom
+    sA = 1 - oCub(pr(t, T.S2 - 0.1, 0.2));
+    const o = oBack(pr(t, T.t_outside - 0.05, 0.42), 1.3);
+    sX = lerp(sx + sw / 2, 200, o); sY = lerp(sy + sh / 2, L.subY, o); sS = lerp(0.92, 1, o);
+    sG = (0.55 + 0.45 * Math.sin(t * 6)) * (1 - o) + bump(t, T.t_sz, 0.8, 4);
+  } else if (t >= T.t_text - 0.08 && t < T.S9) {
     sA = oCub(pr(t, T.t_text - 0.08, 0.15));
     sY = lerp(L.subY - 260, L.subY, oBack(pr(t, T.t_text - 0.08, 0.35), 1.4));
     const m = ioCub(pr(t, T.t_middle - 0.12, 0.45));
@@ -237,9 +248,10 @@ function drawScreen(t, loop) {
   const tplOn = oCub(pr(t, T.t_template, 0.35));
   const zFade = loop ? 0 : 1 - tplOn;
   const solid = oCub(pr(t, T.t_safe - 0.05, 0.3));
-  const zb = (loop ? 0 : oCub(pr(t, T.t_bottom - 0.05, 0.25))) * zFade * (1 + 0.5 * solid + bump(t, T.t_third, 0.6, 3));
-  const zr = (loop ? 0 : oCub(pr(t, T.t_right - 0.05, 0.25))) * zFade * (1 + 0.5 * solid + bump(t, T.t_edge, 0.6, 3));
-  const zt = (loop ? 0 : Math.max(solid * 0.0, oCub(pr(t, T.t_top - 0.08, 0.25)))) * zFade * (1 + 0.5 * solid + bump(t, T.t_top, 0.6, 3));
+  const hz = t < T.S2 ? (0.55 + bump(t, T.t_sz, 0.8, 3) + 0.5 * oCub(pr(t, T.t_hidden, 0.2))) * (1 - oCub(pr(t, T.S2 - 0.15, 0.25))) : 0;
+  const zb = Math.max(hz, (loop ? 0 : oCub(pr(t, T.t_bottom - 0.05, 0.25))) * zFade * (1 + 0.5 * solid + bump(t, T.t_third, 0.6, 3)));
+  const zr = Math.max(hz, (loop ? 0 : oCub(pr(t, T.t_right - 0.05, 0.25))) * zFade * (1 + 0.5 * solid + bump(t, T.t_edge, 0.6, 3)));
+  const zt = Math.max(hz, (loop ? 0 : Math.max(solid * 0.0, oCub(pr(t, T.t_top - 0.08, 0.25)))) * zFade * (1 + 0.5 * solid + bump(t, T.t_top, 0.6, 3)));
   zone(c, 0, L.third, SW, SH - L.third, Math.min(1.4, zb), "BOTTOM THIRD");
   zone(c, L.right, L.top, SW - L.right, L.third - L.top, Math.min(1.4, zr), "RIGHT SIDE", true);
   zone(c, 0, 0, SW, L.top, Math.min(1.4, zt), "TOP");
@@ -253,13 +265,13 @@ function drawScreen(t, loop) {
     c.restore();
   }
   // the safe zone fill
-  const sa = loop ? 0 : solid * (1 - oCub(pr(t, T.t_lay, 0.3)));
+  const sa = Math.max(t < T.S2 ? 1 - oCub(pr(t, T.S2 - 0.15, 0.25)) : 0, loop ? 0 : solid * (1 - oCub(pr(t, T.t_lay, 0.3))));
   if (sa > 0) {
     c.save(); c.globalAlpha = sa; c.fillStyle = "rgba(246,231,161,.13)"; rr(c, sx, sy, sw, sh, 18); c.fill();
     c.fillStyle = BUTTER; c.font = "700 17px Mono"; c.textBaseline = "top"; c.fillText("SAFE ZONE", sx + 14, sy + 14); c.restore();
   }
   // the Instagram-style overlay: scrim, top bar, right column, username / caption / audio
-  const ui = loop ? 0 : oCub(pr(t, T.t_hidden - 0.06, 0.16));
+  const ui = loop ? 0 : oCub(pr(t, T.t_insta - 0.06, 0.16));
   if (ui > 0) {
     c.save(); c.globalAlpha = ui; c.translate(0, (1 - ui) * 24);
     const sc = c.createLinearGradient(0, SH * 0.55, 0, SH); sc.addColorStop(0, "rgba(0,0,0,0)"); sc.addColorStop(0.55, "rgba(0,0,0,.45)"); sc.addColorStop(1, "rgba(0,0,0,.75)");
@@ -302,16 +314,18 @@ function drawScreen(t, loop) {
 
 // ---------------------------------------------------------------- per-frame state
 function phonePose(t, loop) {
-  const hook = { x: 540, y: T.PY + 40, ry: -0.34, rx: 0.13, rz: 0.03, s: 1 };
+  const hook = { x: 540, y: T.PY + 60, ry: -0.34, rx: 0.13, rz: 0.03, s: 1 };
   const side = { x: T.PX, y: T.PY, ry: 0.0, rx: 0.0, rz: 0, s: 1 };
   const desk = { x: 540, y: T.PY + 10, ry: 0.0, rx: -0.42, rz: 0, s: 0.96 };
   const front = { x: 540, y: T.PY, ry: 0.0, rx: 0.0, rz: 0, s: 1 };
   const mix = (a, b, k) => Object.fromEntries(Object.keys(a).map((q) => [q, lerp(a[q], b[q], k)]));
-  if (loop) return mix({ ...hook, s: 0.8 }, { ...hook, s: 1.04, ry: -0.42 }, oBack(pr(t, T.tlp, 0.35), 2));
-  if (t < T.S2) {
-    const p = { ...hook, ry: lerp(-0.42, -0.30, pr(t, 0, T.S2)), s: lerp(1.04, 0.97, oCub(pr(t, 0, 0.5))) };
-    return p;
-  }
+  const hookAt = (t) => {   // lively: springs in from a turn, keeps drifting, punches on "safe zone" and "hides"
+    const sp = oBack(pr(t, 0, 0.8), 1.5);
+    return { ...hook, ry: lerp(-0.62, -0.34, sp) + 0.12 * pr(t, 0.8, T.S2), rx: hook.rx + 0.05 * Math.sin(t * 2.2), rz: hook.rz - 0.04 * Math.sin(t * 1.7),
+      s: lerp(1.0, 0.97, oCub(pr(t, 0, 0.6))) + 0.035 * bump(t, T.t_sz, 1, 4) };
+  };
+  if (loop) return mix({ ...hookAt(0), s: 0.8 }, hookAt(0), oBack(pr(t, T.tlp, 0.35), 2));
+  if (t < T.S2) return hookAt(t);
   if (t < T.S8) {
     let p = mix(hook, side, ioCub(pr(t, T.S2 - 0.02, 0.55)));
     p.ry += 0.03 * Math.sin(t * 0.9); p.rx += 0.02 * Math.sin(t * 0.7);
@@ -344,14 +358,33 @@ function render(t) {
     phone.scale.setScalar(P.s * (1 + 0.025 * hit));
     phone.rotation.set(P.rx, P.ry, P.rz);
     phShadow.position.set(wx(P.x), wy(P.y + SH / 2 + 30), -80); phShadow.scale.set(P.s, P.s, 1);
-    drawScreen(loop ? 0 : t, loop);
-    glare.position.x = lerp(-120, 120, (Math.sin(t * 0.5) + 1) / 2);
+    const tt = loop ? 0 : t;
+    drawScreen(tt, false);
+    glare.position.x = t < T.S2 ? lerp(-330, 330, ioCub(pr(t, 0.1, 0.9))) : lerp(-120, 120, (Math.sin(t * 0.5) + 1) / 2);
+    M.frame.emissiveIntensity = 0.35 + 0.12 * Math.sin(t * 5) + 0.6 * bump(tt, T.t_sz, 1, 3);
+    // hook: the check on "safe zone", the cross on "hides it"
+    const ck = pr(tt, T.t_sz + 0.05, 0.4), ckOut = pr(tt, T.t_outside + 0.05, 0.25);
+    check.visible = ck > 0 && ckOut < 1;
+    if (check.visible) {
+      check.position.set(sx + sw - SW / 2 - 8, SH / 2 - sy + 6, BD / 2 + 80 + 10 * Math.sin(t * 4));
+      check.rotation.set(0.2 * Math.sin(t * 3), lerp(Math.PI, 0, oCub(ck)), 0.1 * Math.sin(t * 2.4));
+      check.scale.setScalar(Math.max(0.001, oBack(ck, 2.2) * (1 - iCub(ckOut)) * 0.9));
+    }
+    const cx = pr(tt, T.t_hidden + 0.04, 0.35), cxOut = pr(tt, T.S2 - 0.2, 0.2);
+    cross.visible = cx > 0 && cxOut < 1;
+    if (cross.visible) {
+      cross.position.set(110, SH / 2 - L.subY + 10, BD / 2 + 90 + 8 * Math.sin(t * 5));
+      cross.rotation.set(0.25 * Math.sin(t * 3.2), lerp(-Math.PI, 0, oCub(cx)), 0);
+      cross.scale.setScalar(Math.max(0.001, oBack(cx, 2.4) * (1 - iCub(cxOut)) * 0.85));
+    }
     // the 3D safe frame: lands on "safe zone", lifts off when the template comes in
-    const fin = loop ? 0 : pr(t, T.t_safe - 0.12, 0.5), fout = loop ? 1 : pr(t, T.t_lay - 0.1, 0.4);
+    let fin, fout;   // hook: on from frame 0 (settling in), lifts off when the reel opens; later: lands on "safe zone"
+    if (tt < T.S2 + 0.5) { fin = 0.7 + 0.3 * pr(tt, 0, 0.4); fout = pr(tt, T.S2 - 0.15, 0.45); }
+    else { fin = pr(tt, T.t_safe - 0.12, 0.5); fout = pr(tt, T.t_lay - 0.1, 0.4); }
     const fon = fin > 0 && fout < 1;
     sFrameRoot.visible = fon;
     if (fon) {
-      const e = oBack(fin, 1.5), mid = bump(t, T.t_middle + 0.3, 1, 4);
+      const e = oBack(fin, 1.5), mid = bump(tt, T.t_middle + 0.3, 1, 4) + bump(tt, T.t_sz, 1.6, 4);
       sFrameRoot.position.set(SFX, SFY + 260 * (1 - oCub(fin)) + 200 * iCub(fout), BD / 2 + 8 + 620 * (1 - oCub(fin)) + 500 * iCub(fout));
       sFrameRoot.rotation.set(0.9 * (1 - oCub(fin)) - 0.5 * iCub(fout), -0.5 * (1 - oCub(fin)), 0.3 * (1 - oCub(fin)) + 0.2 * iCub(fout));
       sFrameRoot.scale.setScalar(Math.max(0.001, (0.7 + 0.3 * e) * (1 + 0.05 * mid) * (1 - iCub(fout))));

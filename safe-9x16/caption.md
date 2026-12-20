@@ -6,8 +6,8 @@ Keyword: SAFE. Lane A (growth tips, no AI, no Creedom in the reel; Creedom goes 
 
 Comment SAFE and I'll send you my safe zone template.
 
-Your subtitles are hidden. Your username, caption and audio name sit at the bottom of every reel, and the like,
-comment and share buttons run down the right side. Put text there and Instagram covers it.
+Every reel has a safe zone. Put text outside it and Instagram hides it: your username, caption and audio name sit at
+the bottom of every reel, and the like, comment and share buttons run down the right side.
 
 Where to put text on Instagram Reels:
 1. Keep your text in the middle of the frame.
