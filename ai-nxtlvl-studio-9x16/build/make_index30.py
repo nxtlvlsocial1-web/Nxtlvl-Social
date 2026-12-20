@@ -21,7 +21,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build"))
 from beats30 import (A, CLIPS, CUT, DUR, END_T0, FPS, HOOK_SWEEP, IMPACTS, LAND, LIGHT, SWEEP, SOUND_CUT2,  # noqa: E402
-                     clip_time, q)
+                     at, clip_time, q)
 
 VIOLET = "#b59bff"
 TRACK_W = 730
@@ -39,8 +39,8 @@ CARDS = [
     (CUT["cam"], "<em>Camera.</em>", [("sm:A real lens. ", A["lens"]), ("One move.", A["move"])]),
     (CUT["sound"], "<em>Sound.</em>", [("sm:Without it,", A["without"])]),
     (q(A["weight"] - 0.62), "nothing has", [("<em>weight.</em>", SOUND_HITS[0] - 0.04)]),
-    (CUT["all"], "All four, in one", [("<em>Claude skill.</em>", A["skill"])]),
-    (CUT["idea"], "One idea in.", [("<em>A directed shot out.</em>", A["out"])]),
+    (CUT["all"], "All four, in one", [("<em>Claude skill.</em>", at("claude", 2) - 0.05)]),
+    (CUT["idea"], "One idea in.", [("<em>A directed shot out.</em>", at("directed") - 0.12)]),
     (q(A["comment"] - 0.05), "Comment <em>STUDIO</em>", [("and I&rsquo;ll send it to you.", A["send"] - 0.25)]),
 ]
 
@@ -113,10 +113,14 @@ def cards():
             t0 = line[0][1]
             if t0 > 0:
                 dur = 0.45 if nxt is None else max(0.12, min(0.45, nxt - 0.28 - t0))
-                t.append(f'tl.fromTo("#{lid}", {{yPercent: 115}}, {{yPercent: 0, duration: {dur:.3f}, ease: "power3.out"}}, {t0:.3f});')
+                # a waiting line is also transparent: glyphs taller than the line box would otherwise peek into the mask
+                t.append(f'tl.fromTo("#{lid}", {{yPercent: 115, opacity: 0}}, {{yPercent: 0, opacity: 1, duration: {dur:.3f}, ease: "power3.out"}}, {t0:.3f});')
             if nxt is not None:
-                t.append(f'tl.fromTo("#{lid}", {{yPercent: 0}}, {{yPercent: -115, duration: 0.24, ease: "power2.in", immediateRender: false}}, {nxt - 0.25:.3f});')
+                # lift out AND fade: descenders that hang below the line box must not stay behind in the mask
+                t.append(f'tl.fromTo("#{lid}", {{yPercent: 0, opacity: 1}}, {{yPercent: -115, opacity: 0, duration: 0.24, ease: "power2.in", immediateRender: false}}, {nxt - 0.25:.3f});')
             lines.append(f'<div class="ln"><span class="in{" sm" if small else ""}" id="{lid}">{"".join(segs)}</span></div>')
+        if nxt is not None:  # and the whole card is switched off once the next one is in
+            t.append(f'tl.set("#k{ci}", {{autoAlpha: 0}}, {nxt + 0.02:.3f});')
         out_html.append(f'<div class="card" id="k{ci}">{"".join(lines)}</div>')
     return "\n        ".join(out_html), t
 
