@@ -200,11 +200,15 @@ def pills():
                    f'<span class="send"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 20V6M7 12l6-6 6 6" '
                    f'stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>')
         t.append(f'tl.fromTo("#{pid}", {{opacity: 0, y: 24, scale: 0.97}}, {{opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out"}}, {a - 0.18:.3f});')
-        t.append(f'tl.fromTo("#{pid}t", {{width: "0ch"}}, {{width: "{n}ch", duration: {b - a:.3f}, ease: "steps({n})"}}, {a:.3f});')
+        # type one character per step; the line scrolls left on the same step once it is longer than the pill
         fit = int(PILL_VIS // CH)
-        if n > fit:
-            k0 = a + (b - a) * fit / n
-            t.append(f'tl.fromTo("#{pid} .pt", {{x: 0}}, {{x: {-(n - fit) * CH:.1f}, duration: {b - k0:.3f}, ease: "steps({n - fit})"}}, {k0:.3f});')
+        t.append(f'tl.set("#{pid}t", {{width: "0ch"}}, {a - 0.2:.3f});')
+        t.append(f'tl.set("#{pid} .pt", {{x: 0}}, {a - 0.2:.3f});')
+        for k in range(1, n + 1):
+            tk = a + (b - a) * (k - 1) / max(1, n - 1)
+            t.append(f'tl.set("#{pid}t", {{width: "{k}ch"}}, {tk:.4f});')
+            if k > fit:
+                t.append(f'tl.set("#{pid} .pt", {{x: {-(k - fit) * CH:.1f}}}, {tk:.4f});')
         t.append(f'tl.fromTo("#{pid} .send", {{scale: 1}}, {{scale: 1.18, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false}}, {b + 0.1:.3f});')
         if strike:
             t.append(f'tl.fromTo("#{pid} .strike", {{scaleX: 0}}, {{scaleX: 1, duration: 0.25, ease: "power2.inOut"}}, {strike:.3f});')
