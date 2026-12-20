@@ -274,6 +274,12 @@ def build():
     tl += k_tl + h_tl + c_tl + p_tl
     tl.append(f'tl.fromTo("#wm", {{opacity: 0, clipPath: "inset(0 100% 0 0)"}}, {{opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out"}}, {LAND_T - 0.05:.3f});')
     tl.append(f'tl.fromTo("#flash", {{opacity: 0.55, scale: 0.3}}, {{opacity: 0, scale: 1.4, duration: 0.55, ease: "power2.out", immediateRender: false}}, {LAND_T:.3f});')
+    # after the landing the render holds still: a slow push-in keeps the end card alive (no frozen frame under the CTA).
+    # Both layers scale by the same amount about the landed star (645, 739 in the frame), so the star and the wordmark
+    # stay locked together.
+    push = f'{{scale: 1.06, duration: {DUR - LAND_T - 0.3:.3f}, ease: "sine.inOut", immediateRender: false}}, {LAND_T + 0.3:.3f}'
+    tl.append(f'tl.fromTo("#w_finale", {{scale: 1, transformOrigin: "645px 739px"}}, {push});')
+    tl.append(f'tl.fromTo("#wm", {{scale: 1, transformOrigin: "405px -48px"}}, {push});')
     tl.append(f"tl.set({{}}, {{}}, {DUR});")
 
     specs = "".join(f'<div class="chip spec" id="sp{i}">{s}</div>' for i, (_, _, s) in enumerate(SPECS))
