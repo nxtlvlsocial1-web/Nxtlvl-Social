@@ -23,18 +23,18 @@ Paste as is. The bracket tags set the delivery.
 [beat] So who's flying it now?
 [certain] The drone. It was told what to do before it ever took off.
 
-[clear] Step one: wait. Links blink out all the time.
-It holds still and listens for a few seconds.
+[clear] Step one: wait. Links blink out all the time,
+so it hovers and listens.
 
-[building] Step two: climb. The way home might cross trees or wires,
-so it rises to a safe height first.
+[building] Step two: climb. Trees and wires might be in the way,
+so it rises above them first.
 
-[steady] Step three: turn for home. It saved that spot the moment it lifted off,
-and it flies straight back to it.
+[steady] Step three: turn for home. It saved that spot at takeoff,
+and flies straight back.
 
 [slower] Step four: land. Slowly, right where it started.
 
-[lift] And if the signal comes back on the way, the pilot simply takes over again.
+[lift] If the signal comes back, the pilot takes over again.
 
 [measured] A good system isn't judged by what it does when things go right.
 It's judged by what it does when they go wrong.
@@ -47,11 +47,11 @@ It's judged by what it does when they go wrong.
 |---|---|---|---|
 | Hook (0-5 s) | The signal just dropped... So who's flying it now? | Low close-up of the drone over a golden river valley. A thin glowing link line runs from it back to the pilot's controller far below. The line flickers and snaps into fragments. Cut to the controller screen: picture freezes, `LINK LOST` | `LINK LOST` in red, topic tag `FAILSAFE` |
 | Answer | The drone. It was told... before it ever took off. | Quick flashback: the drone lifting off a launch pad, a pin `HOME` dropping onto the pad and a plan card folding into the drone: `1 WAIT, 2 CLIMB, 3 RETURN, 4 LAND` | `PLAN // SET BEFORE TAKEOFF`, `ILLUSTRATIVE SCENARIO` |
-| 01 Wait | Step one: wait... listens for a few seconds. | Back to the drone hovering still, props spinning, slow push-in. Ripples of a "listening" ring pulse outward from its antenna. A short countdown runs | `01 WAIT`, ring `LISTENING FOR LINK`, HUD timer (ILLUSTRATIVE) |
-| 02 Climb | Step two: climb... safe height first. | Wide side view: tree line and power lines between the drone and home. The drone rises straight up past them; a dashed "safe height" line it stops at | `02 CLIMB`, `SAFE HEIGHT` line, HUD height bar rising (ILLUSTRATIVE) |
-| 03 Return | Step three: turn for home... flies straight back to it. | The drone yaws toward the home pin, then flies a straight line over the valley. Chase cam, sun flaring behind it. A dotted path draws ahead to `HOME` | `03 RETURN`, path line, `HOME` pin, HUD distance-to-home counting down (ILLUSTRATIVE) |
+| 01 Wait | Step one: wait... hovers and listens. | Back to the drone hovering still, props spinning, slow push-in. Ripples of a "listening" ring pulse outward from its antenna. A short countdown runs | `01 WAIT`, ring `LISTENING FOR LINK`, HUD timer (ILLUSTRATIVE) |
+| 02 Climb | Step two: climb... rises above them first. | Wide side view: tree line and power lines between the drone and home. The drone rises straight up past them; a dashed "safe height" line it stops at | `02 CLIMB`, `SAFE HEIGHT` line, HUD height bar rising (ILLUSTRATIVE) |
+| 03 Return | Step three: turn for home... flies straight back. | The drone yaws toward the home pin, then flies a straight line over the valley. Chase cam, sun flaring behind it. A dotted path draws ahead to `HOME` | `03 RETURN`, path line, `HOME` pin, HUD distance-to-home counting down (ILLUSTRATIVE) |
 | 04 Land | Step four: land... right where it started. | Top-down over the launch pad: the drone descends onto the H, props slow, dust puff | `04 LAND`, pad marks, `LANDED` |
-| Link back | And if the signal comes back... takes over again. | Split moment: same return flight, but the link line reconnects halfway; the controller lights up and the pilot's input takes over | `LINK RESTORED // PILOT IN CONTROL` |
+| Link back | If the signal comes back... takes over again. | Split moment: same return flight, but the link line reconnects halfway; the controller lights up and the pilot's input takes over | `LINK RESTORED // PILOT IN CONTROL` |
 | Landing line | A good system isn't judged... when they go wrong. | Slow wide pull-back at dusk: valley, the drone on its pad, the pilot walking to it | Captions word by word, hold on the line |
 | End card | ZUREL. Engineered for the mission. | Logo card | `ENGINEERED FOR THE MISSION.` / zurelcontracting.com / `FOLLOW FOR MORE SYSTEMS BREAKDOWNS` |
 
