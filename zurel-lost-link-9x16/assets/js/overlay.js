@@ -75,7 +75,7 @@
     const w = o.l.offsetWidth, h = o.l.offsetHeight;
     let lx = align === "c" ? x - w / 2 : align === "r" ? x - w : x;
     lx = clamp(lx, 66, W - 66 - w);
-    const ly = clamp(y - h / 2, 262, 1500 - h);
+    const ly = clamp(y - h / 2, 400, 1500 - h);
     o.a.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
     o.l.style.opacity = op.toFixed(3);
     o.l.style.transform = `scale(${sc.toFixed(3)})`;
@@ -108,6 +108,7 @@
   }
 
   // ---------------------------------------------------------------- the HUD readout
+  const caps = $("caps");
   const hv = { link: $("v_link"), mode: $("v_mode"), lstep: $("l_step"), step: $("v_step"), mlab: $("m_lab"), fill: $("m_fill"), meter: $("meter") };
   function seg(t, rows) { let r = rows[0]; for (const x of rows) if (t >= x[0]) r = x; return r; }
   function setv(el, r, t) {
@@ -135,6 +136,8 @@
 
   // ---------------------------------------------------------------- one frame
   function renderAt(t) {
+    // captions move up out of the way while the chase shot holds the drone low in frame
+    caps.style.transform = inS(t, "H") ? "translateY(-560px)" : "none";
     // HUD
     setv(hv.link, seg(t, LINK), t); setv(hv.mode, seg(t, MODE), t);
     const st = seg(t, STEP); setv(hv.step, st, t); if (hv.lstep.textContent !== st[3]) hv.lstep.textContent = st[3];
@@ -190,7 +193,8 @@
       const reach = t >= T.climb1;
       sf.g.style.opacity = win(t, T.trees, SH.F[1], 0.05, 0.2);
       sf.l.setAttribute("stroke", reach ? "#9CCBFF" : "#FFFFFF");
-      labs.safe = [860, y0 + (860 - 0) * k - 44, win(t, T.trees + 0.4, T.climb1 + 0.1, 0.2, 0.15), pop(t, T.trees + 0.4), "c"];
+      const ys = y0 + 860 * k - 44;
+      labs.safe = [860, ys, win(t, T.trees + 0.4, T.climb1 + 0.1, 0.2, 0.15) * (ys > 420 && ys < 1120 ? 1 : 0), pop(t, T.trees + 0.4), "c"];
       labs.clear = [d.x + 70, d.y - 140, win(t, T.climb1, SH.F[1], 0.15, 0.15), pop(t, T.climb1)];
       // chevrons under the drone while it climbs
       const c = win(t, T.climb0, T.climb1, 0.2, 0.3);
@@ -201,15 +205,15 @@
       const ang = Math.atan2(h.y - d.y, h.x - d.x);
       const on = win(t, SH.G[0] + 0.15, SH.G[1], 0.25, 0.15);
       hd.g.style.opacity = on;
-      hd.ring.setAttribute("cx", d.x); hd.ring.setAttribute("cy", d.y);
+      hd.ring.setAttribute("cx", d.x); hd.ring.setAttribute("cy", d.y); hd.ring.setAttribute("r", 150);
       // the arc sweeps from straight ahead (up) to the bearing of home as the drone yaws
-      const a0 = -Math.PI / 2, k = e5((t - T.yaw0) / (T.yaw1 - T.yaw0)), a1 = lerp(a0, ang, k), R = 96;
+      const a0 = -Math.PI / 2, k = e5((t - T.yaw0) / (T.yaw1 - T.yaw0)), a1 = lerp(a0, ang, k), R = 150;
       const big = Math.abs(a1 - a0) > Math.PI ? 1 : 0, sw = a1 > a0 ? 1 : 0;
       hd.arc.setAttribute("d", `M${d.x + R * Math.cos(a0)} ${d.y + R * Math.sin(a0)} A${R} ${R} 0 ${big} ${sw} ${d.x + R * Math.cos(a1)} ${d.y + R * Math.sin(a1)}`);
       hd.arc.style.opacity = t >= T.yaw0 ? 1 : 0;
       hd.arr.setAttribute("transform", `translate(${(d.x + (R + 22) * Math.cos(a1)).toFixed(1)} ${(d.y + (R + 22) * Math.sin(a1)).toFixed(1)}) rotate(${(a1 * 180 / Math.PI).toFixed(1)})`);
       if (h.v && h.x > 40 && h.x < W - 40) pn = [h.x, h.y, on, 1];
-      labs.head = [d.x + 130, d.y - 200, win(t, T.yaw1 - 0.25, SH.G[1] + 0.2, 0.15, 0.05), pop(t, T.yaw1 - 0.25)];
+      labs.head = [d.x + 150, d.y - 230, win(t, T.yaw1 - 0.25, SH.G[1] + 0.2, 0.15, 0.05), pop(t, T.yaw1 - 0.25)];
     } else if (inS(t, "H")) {
       const d = P("drone", t), h = P("home", t);
       pn = [h.x, h.y, win(t, SH.H[0], SH.H[1], 0.1, 0.15), 1];
@@ -225,7 +229,7 @@
       labs.path = [d.x, d.y + 90, win(t, T.flies, SH.H[1], 0.2, 0.15), pop(t, T.flies), "c"];
     } else if (inS(t, "I")) {
       const h = P("home", t), done = t >= T.touch;
-      bk = [h.x, h.y, done ? lerp(230, 200, e5((t - T.touch) / 0.3)) : 230, win(t, SH.I[0] + 0.25, SH.I[1], 0.25, 0.15), done ? "#73B7FF" : "#F5F7FA"];
+      bk = [h.x, h.y, done ? lerp(195, 170, e5((t - T.touch) / 0.3)) : 195, win(t, SH.I[0] + 0.25, SH.I[1], 0.25, 0.15), done ? "#73B7FF" : "#F5F7FA"];
       labs.landed = [h.x, h.y - 290, win(t, T.touch + 0.05, SH.I[1], 0.12, 0.15), pop(t, T.touch + 0.05), "c"];
     } else if (inS(t, "J")) {
       const a = P("ctrl", t), b = P("ant", t), q = bow(a, b);
