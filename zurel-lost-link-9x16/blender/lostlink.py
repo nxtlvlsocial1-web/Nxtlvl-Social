@@ -44,7 +44,7 @@ LOOK = os.environ.get("LL_LOOK", "AgX - Medium High Contrast")
 QUALITY = {  # samples, adaptive threshold, resolution %
     "draft": (8, 0.1, 25),
     "preview": (20, 0.05, 50),
-    "final": (int(os.environ.get("LL_SAMPLES", "28")), 0.02, 100),
+    "final": (int(os.environ.get("LL_SAMPLES", "20")), 0.03, 100),
 }
 
 
@@ -819,7 +819,7 @@ def leaf_weight(x, y, kind):
     d = (v - a.lerp(b, t)).length
     if kind >= 3:
         return 1.0
-    return float(1.0 - 0.85 * sstep(180.0, 650.0, d)) * float(d < 1400.0)
+    return float(1.0 - 0.9 * sstep(150.0, 500.0, d)) * float(d < 1000.0)
 
 
 def leaf_mat():
@@ -1150,7 +1150,8 @@ def plastic_mat(name, base, rough, coat=0.3, grain=0.06, decals=()):
                                                                                      base[2] * 0.8, 1))
     ink_mask = None
     for img, face, c, ln in decals:
-        h = ln / LOGO_ASPECT
+        image = bpy.data.images.load(os.path.join(TEX, img), check_existing=True)
+        h = ln * image.size[1] / max(1, image.size[0]) if image.size[0] else ln / LOGO_ASPECT
         x = math_node(nt, "SUBTRACT", sep.outputs["X"], c[0])
         y = math_node(nt, "SUBTRACT", sep.outputs["Y"], c[1])
         z = math_node(nt, "SUBTRACT", sep.outputs["Z"], c[2])
@@ -1168,7 +1169,7 @@ def plastic_mat(name, base, rough, coat=0.3, grain=0.06, decals=()):
         L(nt, math_node(nt, "ADD", u, 0.5), uv.inputs[0])
         L(nt, math_node(nt, "ADD", v, 0.5), uv.inputs[1])
         tex = N(nt, "ShaderNodeTexImage")
-        tex.image = bpy.data.images.load(os.path.join(TEX, img), check_existing=True)
+        tex.image = image
         tex.extension = "CLIP"
         tex.interpolation = "Cubic"
         L(nt, uv.outputs[0], tex.inputs["Vector"])
@@ -1226,7 +1227,8 @@ def build_drone():
     # the body carries the ZUREL logo on both flanks and underneath (seen from below in shot A); the dark top cover
     # carries it in white, read from the right-hand side and from behind-right (shots C, E, G)
     body_m = plastic_mat("DroneBody", (0.72, 0.73, 0.74), 0.32, coat=0.35, decals=(
-        ("zurel_navy.png", "+y", (0.0, 0.0, 0.0), 0.15), ("zurel_navy.png", "-y", (0.0, 0.0, 0.0), 0.15),
+        ("zurel_word_navy.png", "+y", (0.003, 0.0, 0.001), 0.096),
+        ("zurel_word_navy.png", "-y", (0.003, 0.0, 0.001), 0.096),
         ("zurel_navy.png", "bottom", (-0.012, 0.0, 0.0), 0.16)))
     grey = plastic_mat("DroneGrey", (0.05, 0.052, 0.056), 0.35, coat=0.4, grain=0.12)
     cover_m = plastic_mat("DroneCover", (0.05, 0.052, 0.056), 0.35, coat=0.4, grain=0.12, decals=(
@@ -1565,8 +1567,15 @@ def setup_render(q, res=None, device="auto"):
         cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     except Exception:
         pass
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 6, 2, 3
-    cy.transmission_bounces, cy.transparent_max_bounces = 4, 8
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 4, 1, 2
+    cy.transmission_bounces, cy.transparent_max_bounces = 2, 4
+    try:  # one real bounce, then an AO-style approximation: foliage-heavy frames render far faster, look the same
+        cy.use_fast_gi = True
+        cy.fast_gi_method = "ADD"
+        sc.world.light_settings.distance = 12.0
+        cy.ao_bounces_render = 1
+    except Exception:
+        pass
     cy.caustics_reflective = cy.caustics_refractive = False
     cy.blur_glossy = 1.0
     sc.render.use_persistent_data = True
