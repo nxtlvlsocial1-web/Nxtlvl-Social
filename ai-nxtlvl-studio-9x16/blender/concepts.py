@@ -315,7 +315,7 @@ class Clip:
 
     def apply_sound(self, t):
         z, since = self.drop(t)
-        roll = 0.22 * (1 - math.exp(-1.6 * since)) if since > 0 else 0.0
+        roll = 0.06 * (1 - math.exp(-1.6 * since)) if since > 0 else 0.0
         self.marble.location = (roll, 0, z)
         self.marble.rotation_euler = (0, roll / 0.18, 0)
 
