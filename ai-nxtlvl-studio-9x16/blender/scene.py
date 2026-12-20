@@ -21,7 +21,8 @@ MIDNIGHT = "#07050f"
 DEEP = "#10022c"
 VIOLET = "#7f1bf8"
 LAVENDER = "#b687f9"
-ICE = "#cfe6ff"
+ICE = "#b4cfe2"  # the highlight ice blue sampled from the reference
+GLOW_SX, GLOW_SY, GLOW_CY, GLOW_STRENGTH = 1.2, 2.7, 0.47, 1.0
 STAR = "#7a2ffb"
 
 
@@ -40,6 +41,8 @@ def args():
     p.add_argument("--samples", type=int, default=96)
     p.add_argument("--gpu", action="store_true")
     p.add_argument("--save", default="")
+    p.add_argument("--view", default="Standard")
+    p.add_argument("--haze", action="store_true")
     p.add_argument("--rot", type=float, default=-24.0, help="star turn in degrees for the still")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     return p.parse_args(argv)
@@ -86,14 +89,14 @@ def glass_mat():
     m = bpy.data.materials.new("StarGlass")
     m.use_nodes = True
     bsdf = m.node_tree.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = lin("#d6c2ff")
+    bsdf.inputs["Base Color"].default_value = lin("#dcd6ff")
     bsdf.inputs["Transmission Weight"].default_value = 1.0
     bsdf.inputs["Roughness"].default_value = 0.04
     bsdf.inputs["IOR"].default_value = 1.52
     if "Dispersion" in bsdf.inputs:  # Cycles 4.2+: a touch of rainbow on the edges
         bsdf.inputs["Dispersion"].default_value = 0.06
     if "Thin Film Thickness" in bsdf.inputs:  # faint iridescent sheen, ethereal
-        bsdf.inputs["Thin Film Thickness"].default_value = 380.0
+        bsdf.inputs["Thin Film Thickness"].default_value = 0.0
     return m
 
 
@@ -111,8 +114,9 @@ def emit_mat(name, hexc, strength):
 
 
 def gradient_backdrop(cam_dist):
-    """A large emissive card behind the star: midnight anchors the bottom, violet in the middle, ice blue fading
-    softly at the top, with a slow noise warp so it reads as light in air, not a flat ramp."""
+    """The ethereal backdrop (sampled from the owner's reference): a vivid violet ellipse of light in the middle of the
+    frame, falling off to midnight at every edge. A slow, low-contrast noise warp keeps it soft and airy; grain goes on
+    in the edit. Ice blue is kept for the brightest highlights only (key light, the core)."""
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 9.0, 0), rotation=(math.radians(90), 0, 0))
     bd = bpy.context.object
     bd.name = "Backdrop"
@@ -124,50 +128,41 @@ def gradient_backdrop(cam_dist):
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     em = nt.nodes.new("ShaderNodeEmission")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    sx, sy = GLOW_SX, GLOW_SY
+    mp.inputs["Scale"].default_value = (sx, sy, 0)
+    mp.inputs["Location"].default_value = (-0.5 * sx, -GLOW_CY * sy, 0)
     noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 0.9
-    noise.inputs["Distortion"].default_value = 0.6
-    noise.inputs["Detail"].default_value = 3.0
-    noise.inputs["Roughness"].default_value = 0.45
-    mix = nt.nodes.new("ShaderNodeMath")
-    mix.operation = "MULTIPLY_ADD"
-    mix.inputs[1].default_value = 0.30
+    noise.inputs["Scale"].default_value = 1.2
+    noise.inputs["Distortion"].default_value = 0.8
+    noise.inputs["Detail"].default_value = 2.0
+    warp = nt.nodes.new("ShaderNodeVectorMath")
+    warp.operation = "MULTIPLY_ADD"
+    warp.inputs[1].default_value = (0.18, 0.18, 0)
+    centre = nt.nodes.new("ShaderNodeVectorMath")
+    centre.operation = "ADD"
+    centre.inputs[1].default_value = (-0.09, -0.09, 0)
+    sph = nt.nodes.new("ShaderNodeTexGradient")
+    sph.gradient_type = "SPHERICAL"
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     cr = ramp.color_ramp
     cr.interpolation = "B_SPLINE"
     cr.elements[0].position = 0.0
-    cr.elements[0].color = lin(MIDNIGHT)
+    cr.elements[0].color = lin("#14102b")
     cr.elements[1].position = 1.0
-    cr.elements[1].color = lin(ICE)
-    for pos, col in ((0.38, DEEP), (0.62, VIOLET), (0.82, LAVENDER)):
+    cr.elements[1].color = lin("#7048c4")
+    for pos, col in ((0.08, "#191334"), (0.18, "#281d52"), (0.3, "#40298a"), (0.45, "#5836a2"), (0.62, "#643db7")):
         e = cr.elements.new(pos)
         e.color = lin(col)
-    # generated coords: y runs 0 (bottom) -> 1 (top) on the card
-    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
     nt.links.new(tc.outputs["Generated"], noise.inputs["Vector"])
-    nt.links.new(noise.outputs["Fac"], mix.inputs[0])
-    nt.links.new(sep.outputs["Y"], mix.inputs[2])
-    nt.links.new(mix.outputs[0], ramp.inputs["Fac"])
-    glow_map = nt.nodes.new("ShaderNodeMapping")
-    glow_map.inputs["Location"].default_value = (-0.5, -0.52, 0)
-    glow_map.inputs["Scale"].default_value = (1.9, 1.1, 1)
-    glow = nt.nodes.new("ShaderNodeTexGradient")
-    glow.gradient_type = "SPHERICAL"
-    glow_pow = nt.nodes.new("ShaderNodeMath")
-    glow_pow.operation = "POWER"
-    glow_pow.inputs[1].default_value = 2.2
-    add = nt.nodes.new("ShaderNodeMix")
-    add.data_type = "RGBA"
-    add.blend_type = "ADD"
-    add.inputs["B"].default_value = lin(VIOLET)
-    nt.links.new(tc.outputs["Generated"], glow_map.inputs["Vector"])
-    nt.links.new(glow_map.outputs[0], glow.inputs["Vector"])
-    nt.links.new(glow.outputs["Fac"], glow_pow.inputs[0])
-    nt.links.new(glow_pow.outputs[0], add.inputs["Factor"])
-    nt.links.new(ramp.outputs["Color"], add.inputs["A"])
-    nt.links.new(add.outputs["Result"], em.inputs["Color"])
-    em.inputs["Strength"].default_value = 1.0
+    nt.links.new(noise.outputs["Color"], warp.inputs[0])
+    nt.links.new(mp.outputs[0], warp.inputs[2])
+    nt.links.new(warp.outputs[0], centre.inputs[0])
+    nt.links.new(centre.outputs[0], sph.inputs["Vector"])
+    nt.links.new(sph.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+    em.inputs["Strength"].default_value = GLOW_STRENGTH
     nt.links.new(em.outputs[0], out.inputs[0])
     bd.data.materials.append(m)
     bd.visible_shadow = False
@@ -199,7 +194,7 @@ def dust(seed=7, count=70):
     """Out-of-focus motes: tiny emissive spheres scattered in front of and behind the focus plane (bokeh)."""
     import random
     rnd = random.Random(seed)
-    mats = [emit_mat("DustIce", ICE, 6.0), emit_mat("DustViolet", LAVENDER, 5.0)]
+    mats = [emit_mat("DustIce", ICE, 4.0), emit_mat("DustViolet", "#cbb8ff", 3.0)]
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1)
     proto = bpy.context.object
     proto.name = "DustProto"
@@ -230,8 +225,9 @@ def build(a):
     sc.render.resolution_x = a.w
     sc.render.resolution_y = a.h
     sc.render.film_transparent = False
-    sc.view_settings.view_transform = "AgX"
-    sc.view_settings.look = "AgX - Medium High Contrast"
+    sc.view_settings.view_transform = a.view
+    if a.view == "AgX":
+        sc.view_settings.look = "AgX - Medium High Contrast"
     if a.gpu:
         prefs = bpy.context.preferences.addons["cycles"].preferences
         prefs.compute_device_type = "OPTIX"
@@ -253,17 +249,18 @@ def build(a):
     star.scale = (0.62, 0.62, 0.62)
     # the one bright spot: a small hot core inside the glass
     core = star_mesh("Core", r=0.16, depth=0.05)
-    core.data.materials.append(emit_mat("CoreGlow", "#efe6ff", 14.0))
+    core.data.materials.append(emit_mat("CoreGlow", "#dceeff", 7.0))
     core.parent = star
 
     gradient_backdrop(8)
-    haze()
+    if a.haze:
+        haze()
     dust()
 
     # key: soft cool light high left, cutting through the haze
     bpy.ops.object.light_add(type="SPOT", location=(-3.2, -2.2, 5.2))
     key = bpy.context.object
-    key.data.energy = 2600
+    key.data.energy = 3400
     key.data.color = lin(ICE)[:3]
     key.data.spot_size = math.radians(32)
     key.data.spot_blend = 0.6
@@ -274,7 +271,7 @@ def build(a):
     rim = bpy.context.object
     rim.data.energy = 2600
     rim.data.size = 2.5
-    rim.data.color = lin(VIOLET)[:3]
+    rim.data.color = lin("#9a7cff")[:3]
     rim.rotation_euler = (Vector((0, 0, 0.15)) - rim.location).to_track_quat("-Z", "Y").to_euler()
     # fill: very low, from the front, so the dark side never goes dead black
     bpy.ops.object.light_add(type="AREA", location=(0.5, -5, -1.0))

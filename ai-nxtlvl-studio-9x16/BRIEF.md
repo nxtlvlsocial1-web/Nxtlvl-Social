@@ -17,8 +17,9 @@ every frame is a real 3D film shot that Claude built in code (Blender, path-trac
 receipts. No AI video generator anywhere in it. We never name or show anyone else's reel.
 
 - Hero: the AI.NXTLVL four-point star as a faceted glass gem with a small hot core (the one bright spot).
-- World: the "ethereal" gradient: ice blue fading softly at the top, violet through the middle, midnight anchoring the
-  bottom, wispy light like noctilucent cloud, film grain on top so it never bands.
+- World: the "ethereal" look from the owner's reference (sampled colour by colour): a soft violet ellipse of light in the
+  middle of the frame (#643db7 to #7048c4) falling off to midnight (#14102b) at every edge, coarse film grain on top.
+  Ice blue (#b4cfe2) only in the brightest highlights. Rendered with the Standard view so the colours land exactly.
 - Camera: 85 mm, f/2, shallow focus, one move per shot.
 
 ## Script (story arc: hook mid-story with proof on frame 1, contrast peak by ~8 s, product ~60 %, CTA)
