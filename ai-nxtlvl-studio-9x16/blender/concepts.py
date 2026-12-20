@@ -203,7 +203,7 @@ class Clip:
 
     def apply_light(self, t):
         a = self.a
-        self.knight.rotation_euler = (0, 0, math.radians(lerp(-34.0, -14.0, t / LENGTH["light"])))
+        self.knight.rotation_euler = (0, 0, math.radians(lerp(-34.0, -14.0, t / 4.0)))
         if a.variant == "basic":  # flat, frontal, everything evenly lit
             self.key.data.energy, self.rim.data.energy = 0.0, 0.0
             self.fill.data.energy, self.fill.data.size = 900.0, 7.0
@@ -258,13 +258,13 @@ class Clip:
         if a.variant == "basic":  # wide, locked off, f/16: everything sharp
             self.look((0, -9.5, 0.7), (0, 0, 0.62), 9.5, 16.0, lens=50.0)
             return
-        y = lerp(-9.0, -7.5, e_io(seg(t, 1.55, LENGTH["camera"])))
+        y = lerp(-9.0, -7.5, e_io(seg(t, a.dolly_at, a.dolly_at + 2.05)))
         cam = (0.0, y, 0.72)
         look = (0.0, 0.0, 0.6)
         fwd = (Vector(look) - Vector(cam)).normalized()
         d_speck = (self.speck.location - Vector(cam)).dot(fwd)
         d_ball = (Vector((0, 0, 0.6)) - Vector(cam)).dot(fwd)
-        self.look(cam, look, lerp(d_speck, d_ball, e_io(seg(t, 0.75, 1.4))), 1.4)
+        self.look(cam, look, lerp(d_speck, d_ball, e_io(seg(t, a.rack_at, a.rack_at + 0.65))), 1.4)
 
     # ------------------------------------------------------------ sound: the marble
     def build_sound(self):
@@ -281,7 +281,7 @@ class Clip:
         self.rim.location = (2.4, 2.6, 1.0)
         aim(self.rim, (0, 0, 0.2))
         self.fill.data.energy = 60.0
-        self.look((0, -3.6, 0.42), (0, 0, 0.30), 3.6, 2.2)
+        self.look((0, -4.5, 0.50), (0, 0, 0.36), 4.5, 2.2)
         self.keys += [(self.marble, "location"), (self.marble, "rotation_euler")]
 
     def drop(self, t):
@@ -315,7 +315,7 @@ class Clip:
 
     def apply_sound(self, t):
         z, since = self.drop(t)
-        roll = 0.06 * (1 - math.exp(-1.6 * since)) if since > 0 else 0.0
+        roll = 0.03 * (1 - math.exp(-1.6 * since)) if since > 0 else 0.0
         self.marble.location = (roll, 0, z)
         self.marble.rotation_euler = (0, roll / 0.18, 0)
 
@@ -338,8 +338,13 @@ def args():
     p.add_argument("--key-at", dest="key_at", type=float, default=0.55)
     p.add_argument("--rim-at", dest="rim_at", type=float, default=1.65)
     p.add_argument("--glint-at", dest="glint_at", type=float, default=2.8)
+    p.add_argument("--rack-at", dest="rack_at", type=float, default=0.75)
+    p.add_argument("--dolly-at", dest="dolly_at", type=float, default=1.55)
+    p.add_argument("--length", type=float, default=0.0, help="seconds; defaults to the concept's LENGTH")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    return p.parse_args(argv)
+    a = p.parse_args(argv)
+    a.length = a.length or LENGTH[a.concept]
+    return a
 
 
 def main():
@@ -362,7 +367,7 @@ def main():
             print("wrote", sc.render.filepath, flush=True)
         return
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
-    n = int(round(LENGTH[a.concept] * FPS))
+    n = int(round(a.length * FPS))
     for f in range(n):
         clip.apply(f / FPS, f)
     sc.render.use_motion_blur = True
