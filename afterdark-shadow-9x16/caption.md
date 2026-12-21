@@ -1,7 +1,9 @@
 # The Shadow (AFTERDARK FILES No. 01): caption, hashtags, alt text
 
-Files: `renders/nxtlvl-afterdark_the-shadow_reels_9x16_v1.mp4` (the Reel, 1080x1920, 30 fps, 53.6 s). Posted to
-@nxtlvlafterdark on Instagram and to the nxtlvlafterdark YouTube channel as a Short.
+Files: `renders/nxtlvl-afterdark_the-shadow_reels_9x16_v1_upload.mp4` (the Reel, 1080x1920, 30 fps, 53.6 s, 67 MB,
+-14.7 LUFS; made from the delivery render) and `..._v1_cover.png` (the cover, the frame at 2.9 s). Scheduled through
+Motion Reel for 21 Dec 2026, 13:00 UTC, to @nxtlvlafterdark on Instagram and to the nxtlvlafterdark YouTube channel as a
+Short (post_9fguz68lazpujplrtw9w).
 
 No keyword CTA: there is nothing to DM, so the description opens with the hook and ends on the question and the follow
 prompt (house rule for story reels with nothing to send).
