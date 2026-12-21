@@ -286,7 +286,7 @@ const GLN = 240, GLASS = new THREE.InstancedMesh(BOXG, new THREE.MeshStandardMat
 const DASH = grp(WORLD);                                 // a car's dashboard and windscreen frame, carried with the camera
 { rb(3.4, .3, 1.0, .12, 0x26262c, 0, -.72, -1.25, DASH); bx(3.4, .04, .06, 0x3a3a42, 0, -.56, -1.72, DASH);
   for (const s of [-1, 1]) bx(.16, 1.7, .16, 0x1e1e22, s * 1.3, .1, -1.5, DASH).rotation.z = -s * .28; bx(3.0, .16, .2, 0x1e1e22, 0, F2(.9, 1.4), -1.5, DASH);
-  plane(.5, .16, lateE("rec", 1.2), F2(-.62, -.22), F2(.62, .78), -1.38, 0, 0, DASH); }
+  plane(.5, .16, lateE("rec", 1.2), F2(-.62, -.2), F2(.62, .40), -1.38, 0, 0, DASH); }
 DASH.traverse((o) => { o.castShadow = false; });
 
 // ================================================================ THE INDOOR SETS (z -3000): the desk, Kulik's office
@@ -572,7 +572,7 @@ const SHOTS = {
     NEWS.visible = u > 9.4; standB(EUW, EX - 1.2, 2.6, Math.PI + .5, t, { hp: -.5, a: [[.1, .06], [2.4, .2]] }); faceB(EUW, { e: "wide", m: "O" });
     if (u < 5.6) { const k = sm(clamp(u / 5.6)); setCam(mix3([EX - 16, 3, 18], [EX - 10, 2.6, 13], k), [EX + 4, 6, -6], F2(48, 62), t, .004); }
     else if (u < 9.4) { const k = sm(clamp((u - 5.6) / 3.8)); setCam(mix3([EX - 1.5 + F2(0, .2), 1.2 + F2(0, .3), F2(-4.6, -7.4)], [EX - 1.0 + F2(0, .1), 1.3 + F2(0, .2), F2(-3.6, -6.4)], k), [EX + F2(.6, .4), F2(3.2, 2.4), F2(3, 2)], F2(50, 62), t, .004); keyOn(EUW, 1.2, 0xffd8c0, 1.8, .4); keyOn(EUM, 1.2, 0xffd8c0, 1.8, .4, 0, PL[1]); }
-    else { const k = sm(clamp((u - 9.4) / (d - 9.4))), f = at(EUM); frame(mix3([f[0] - .5, f[1] - .3, f[2] + 2.9], [f[0] - .4, f[1] - .35, f[2] + 2.3], k), [f[0], f[1] - .65, f[2]], F2(44, 58), t, .003, F2(-.3, 0), 0); keyOn(EUM, 1.6, 0xffe8d0, 1.6, .2); }
+    else { const k = sm(clamp((u - 9.4) / (d - 9.4))), f = at(EUM); frame(mix3([f[0] - .5, f[1] - .3, f[2] + F2(2.9, 4.4)], [f[0] - .4, f[1] - .35, f[2] + F2(2.3, 3.9)], k), [f[0], f[1] - .65, f[2]], F2(44, 58), t, .003, F2(-.3, 0), F2(0, -.2)); keyOn(EUM, 1.6, 0xffe8d0, 1.6, .2); }
     pl(PL[0], EX + 1, 8, -30, 2.5, 0xffc8a0, 60);
   },
   barograph(u, d, t) {
