@@ -111,12 +111,30 @@ own rules (one paused timeline, no `left`/`top` motion) when they differ.
 | Client brand systems: palette, logo, social templates   | `higgsfield-brandkit`                         |
 | YouTube thumbnails, Reel / Shorts covers                | `higgsfield-youtube-thumbnail`                |
 
+**Documents, web pages and other tools (from `anthropics/skills`):**
+
+| Need                                                    | Skill                                         |
+| ------------------------------------------------------- | --------------------------------------------- |
+| Word, PDF, PowerPoint and Excel files                   | `docx`, `pdf`, `pptx`, `xlsx`                 |
+| Generative art in code (p5.js, flow fields, particles)  | `algorithmic-art`                             |
+| Small animated GIFs (built for Slack; fine for loops)   | `slack-gif-creator`                           |
+| A ready colour and font theme for slides, docs, pages   | `theme-factory`                               |
+| A distinctive look for a new landing page or web UI     | `frontend-design`                             |
+| Multi-part React artifacts (Tailwind, shadcn/ui)        | `web-artifacts-builder`                       |
+| Test a local web app with Playwright                    | `webapp-testing`                              |
+| Co-write proposals, specs and decision docs             | `doc-coauthoring`                             |
+| Status reports, updates, newsletters, FAQs              | `internal-comms`                              |
+| Build an MCP server; create or improve a skill          | `mcp-builder`, `skill-creator`                |
+| Claude API and SDK reference                            | `claude-api`                                  |
+| Claude Academy courses; follow-up questions to check an answer | `academy-guide`, `discernment-nudge`   |
+| Anthropic's own brand look (only when that is asked for) | `brand-guidelines`                           |
+
 All skills except our own are third-party, and their versions are pinned in `skills-lock.json`:
 
 - HyperFrames skills: `heygen-com/hyperframes`
 - `image`, `social`, `ad-creative`, `copywriting`, `content-strategy`: `coreyhaines31/marketingskills`
 - `higgsfield-*`: `higgsfield-ai/skills`
-- `canvas-design`: `anthropics/skills`
+- `canvas-design` and the document, web and tool skills above: `anthropics/skills`
 - `dbs-*`: `dontbesilent2025/dbskill`
 - `transitions-polish`: `jakubantalik/transitions.dev`
 - `taste`: `affaan-m/ecc`
