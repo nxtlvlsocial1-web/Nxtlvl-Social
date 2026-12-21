@@ -332,6 +332,52 @@ def roanoke(C, add, reel):
         add("paper", at("r_empty", C["r_empty"]["d"] * .5 + .8), .8)
 
 
+def earhart(C, add, reel):
+    def at(k, u=0.0):
+        return C[k]["s"] + u if k in C else None
+    MORSE = {"K": "-.-", "H": "....", "A": ".-", "Q": "--.-"}
+    def morse(t0, word="KHAQQ", unit=.075, g=.55, stop=1e9):   # Earhart's call sign keyed on the radio room's set
+        t = t0
+        for ch in word:
+            for el in MORSE[ch]:
+                if t < stop:
+                    add("click", t, g)
+                t += unit * (1 if el == "." else 3) + unit
+            t += unit * 2
+        return t
+    for k in ("title", "fame", "desk_dead", "map_howland", "map_sink", "map_line", "map_japan", "globe_route", "end", "r_end"):
+        if k in C:
+            add("paper", at(k, .15), 1.0)
+    for k in ("takeoff", "r_takeoff"):
+        if k in C:
+            add("roar", (C[k]["s"], C[k]["e"] + .6), .8)
+    if "vega" in C:
+        add("roar", (C["vega"]["s"], C["vega"]["s"] + C["vega"]["d"] * .74), .55)
+    if "miami" in C:
+        add("roar", (at("miami", .4), C["miami"]["e"] + .4), .5)
+    if "crash" in C:
+        add("metal", at("crash", .12), 1.0); add("metal", at("crash", .55), .6)
+    if "pasture" in C:
+        for t0 in np.arange(at("pasture", .7), at("pasture", C["pasture"]["d"] * .5), .5):
+            add("stepT", t0, .55)
+    for k in ("o_radio", "r_radio", "ckpt_radio"):          # the microphone keyed before she speaks
+        if k in C:
+            add("click", at(k, .2 if k != "ckpt_radio" else C[k]["d"] * .3), .7)
+    for k, u in (("radio_room", .8), ("last_call", .4)):
+        if k in C:
+            t = morse(at(k, u), stop=C[k]["e"] - .3)
+            if t + 1.2 < C[k]["e"] - 1.5:
+                morse(t + 1.2, "KHAQQ", .075, .4, C[k]["e"] - .3)
+    if "r_line" in C:
+        morse(at("r_line", C["r_line"]["d"] * .4 + .3), "KHAQQ", .07, .5, C["r_line"]["e"] - .2)
+    if "o_away" in C:
+        add("rush", at("o_away", 3.2), .6)
+    for k in ("sonar",):
+        if k in C:
+            for j in range(3):
+                add("beep", at(k, .6 + j * 2.2), .55)
+
+
 STORY = {
     "roanoke": {"fn": roanoke, "root": 38,
                 "beds": {"ship": ["o_row", "ships", "depart", "pirates", "return_ship", "night_boat"],
@@ -361,6 +407,23 @@ STORY = {
                           ("r_hook", 0, False, False), ("r_compass", 2, True, False), ("r_night", 3, False, True), ("r_search", 2, False, False),
                           ("r_wreck", 0, True, False)],
                  "whoosh": ["title", "map_plan", "map_keys", "map_wander", "report", "magazine", "wreck", "file_closed", "r_keys", "r_search", "r_wreck", "r_end"]},
+    "earhart": {"fn": earhart, "root": 40,
+                "beds": {"flight": ["o_away", "title", "night_flight", "dawn_flight", "search_sea", "vega", "r_search"],
+                         "cockpit": ["o_cockpit", "o_radio", "ckpt_radio", "stars", "r_hook", "r_radio"],
+                         "ship": ["o_itasca", "itasca_wait", "smoke", "silence", "search_ships", "carrier", "r_itasca", "r_smoke"],
+                         "base": ["electra", "noonan", "crash", "miami", "lae", "takeoff", "pasture", "r_takeoff"],
+                         "shore": ["howland", "niku", "niku_bones", "reef", "dusk_sea", "r_niku"],
+                         "above": ["end", "r_end"], "underwater": ["sonar"],
+                         "desk": ["fame", "globe_spin", "globe_route", "map_howland", "desk_dead", "map_sink", "map_line", "map_japan"],
+                         "office": ["radio_room", "last_call", "r_line"]},
+                "acts": [("o_cockpit", 0, True, False), ("title", 1, False, False), ("vega", 2, False, False), ("electra", 1, False, False),
+                         ("crash", 3, False, True), ("miami", 2, False, False), ("map_howland", 0, True, False), ("night_flight", 3, True, False),
+                         ("radio_room", 0, True, True), ("silence", 1, False, False), ("search_ships", 2, False, False), ("map_sink", 0, False, False),
+                         ("niku", 3, False, False), ("sonar", 0, False, True), ("dusk_sea", 1, False, False),
+                         ("r_hook", 0, True, False), ("r_takeoff", 2, False, False), ("r_radio", 0, True, True), ("r_line", 3, True, True),
+                         ("r_search", 1, False, False), ("r_niku", 3, False, False), ("r_end", 1, False, False)],
+                "whoosh": ["title", "fame", "globe_spin", "globe_route", "map_howland", "desk_dead", "map_sink", "map_line", "map_japan", "sonar", "end",
+                           "r_line", "r_search", "r_niku", "r_end"]},
     "dbcooper": {"fn": dbcooper, "root": 38,
                  "beds": {"storm": ["o_tail", "o_fall", "o_away", "jolt", "stairs_pov", "r_hook", "r_slow", "r_jolt"],
                           "desk": ["title", "ticket", "demands", "map_circle", "specs", "paper", "map_zone", "file_closed", "end", "r_ticket", "r_demands", "r_end"],
@@ -629,7 +692,7 @@ def write_ass_wide(tl, path):
         if k == "label":
             E(a, b, "Label", r"{\an7\pos(60,48)\fad(150,150)}" + o["text"], 3)
         elif k == "stamp":
-            stamp(E, a, b, o["text"], 960, 470, 1400, 130)
+            stamp(E, a, b, o["text"], 960, o.get("wy", 470), 1400, 130)
         elif k == "title":
             box(E, a, b, 0, 330, 1920, 420, "&H50&", 3, (250, 300))
             E(a, b, "Title", r"{\an5\pos(960,500)\fscx130\fscy130\alpha&HFF&\t(0,260,\fscx100\fscy100\alpha&H00&)\fad(0,300)}" + o["text"], 4)
@@ -640,10 +703,10 @@ def write_ass_wide(tl, path):
             E(a, b, "ChN", r"{\an5\pos(960,455)\fad(180,250)}" + f"CHAPTER {o['n']}", 4)
             E(a, b, "ChT", r"{\an5\pos(960,560)\fscx118\fscy118\alpha&HFF&\t(0,200,\fscx100\fscy100\alpha&H00&)\fad(0,250)}" + o["text"], 4)
         elif k == "fact":
-            x = o.get("x", 1380)
-            E(a, b, "Big", r"{\an5\pos(" + str(x) + r",430)\fs" + str(o.get("fs", 120)) + r"\fscx140\fscy140\alpha&HFF&\t(0,140,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + o["text"], 3)
+            x, wy = o.get("x", 1380), o.get("wy", 430)
+            E(a, b, "Big", r"{\an5\pos(" + str(x) + "," + str(wy) + r")\fs" + str(o.get("fs", 120)) + r"\fscx140\fscy140\alpha&HFF&\t(0,140,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + o["text"], 3)
             if o.get("sub"):
-                E(a + .1, b, "Sub", r"{\an5\pos(" + str(x) + r",520)\fad(150,150)}" + o["sub"], 3)
+                E(a + .1, b, "Sub", r"{\an5\pos(" + str(x) + "," + str(wy + 90) + r")\fad(150,150)}" + o["sub"], 3)
         elif k == "list":
             items, mt = o["items"], o.get("mt") or [a + i * .8 for i in range(len(o["items"]))]
             x0, y0, lh = 1150, 150 if len(items) > 3 else 260, 74

@@ -1,0 +1,520 @@
+{
+ "key": "earhart",
+ "file": "TRUE FILE 04",
+ "title": "The Last Flight",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "semi": -0.8,
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1932\\b",
+   "nineteen thirty-two"
+  ],
+  [
+   "\\b1937\\b",
+   "nineteen thirty-seven"
+  ],
+  [
+   "\\b1939\\b",
+   "nineteen thirty-nine"
+  ],
+  [
+   "\\b1940\\b",
+   "nineteen forty"
+  ],
+  [
+   "\\b2024\\b",
+   "twenty twenty-four"
+  ],
+  [
+   "\\b2nd\\b",
+   "second"
+  ],
+  [
+   "\\b1st\\b",
+   "first"
+  ],
+  [
+   "\\b7:40\\b",
+   "seven forty"
+  ],
+  [
+   "\\b8:43\\b",
+   "eight forty-three"
+  ],
+  [
+   "\\b1,000\\b",
+   "one thousand"
+  ],
+  [
+   "\\b2,556\\b",
+   "twenty-five hundred and fifty-six"
+  ],
+  [
+   "\\b22,000\\b",
+   "twenty-two thousand"
+  ],
+  [
+   "\\b7,000\\b",
+   "seven thousand"
+  ],
+  [
+   "157 337",
+   "one five seven, three three seven"
+  ],
+  [
+   "\\$4 million",
+   "four million dollars"
+  ],
+  [
+   "Nikumaroro",
+   "Nee-koo-ma-ro-ro"
+  ],
+  [
+   "Lae\\b",
+   "Lah-ay"
+  ],
+  [
+   "Itasca",
+   "Eye-tass-ka"
+  ],
+  [
+   "Derry",
+   "Derry"
+  ],
+  [
+   "\\b19th\\b",
+   "nineteenth"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "July 2nd, 1937. Somewhere over the Pacific Ocean, the most famous pilot in the world picks up her radio microphone.",
+   "shots": [
+    "o_cockpit"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "OVER THE PACIFIC  ·  JULY 2, 1937",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "We must be on you, but cannot see you, she says. Gas is running low.",
+   "shots": [
+    "o_radio"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "\"WE MUST BE ON YOU\"",
+     "sub": "\"but cannot see you\"",
+     "at": 1,
+     "x": 1310,
+     "fs": 76
+    }
+   ]
+  },
+  {
+   "text": "On a ship waiting beside a tiny island, the radio men can hear her loud and clear. But they cannot see her plane. And she cannot hear them.",
+   "shots": [
+    "o_itasca"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "About an hour later, her radio goes silent. She is never seen again.",
+   "shots": [
+    "o_away"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "VANISHED",
+     "at": 10,
+     "wy": 330
+    }
+   ]
+  },
+  {
+   "text": "This is the story of Amelia Earhart's last flight.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE LAST FLIGHT",
+     "sub": "The disappearance of Amelia Earhart",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "May 1932. A red plane drops out of the sky over Northern Ireland, and bumps down in a farmer's field.",
+   "shots": [
+    "vega"
+   ],
+   "chapter": "THE FLYER",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NEAR DERRY, NORTHERN IRELAND  ·  MAY 1932",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The pilot climbs out. Her name is Amelia Earhart. She has just flown alone across the Atlantic, in almost 15 hours.",
+   "shots": [
+    "pasture"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "FIRST WOMAN",
+     "sub": "to fly solo across the Atlantic",
+     "at": 9,
+     "x": 1380,
+     "wy": 230
+    }
+   ]
+  },
+  {
+   "text": "She becomes a star. She sets record after record. And by 1937, she wants the biggest one of all.",
+   "shots": [
+    "fame"
+   ]
+  },
+  {
+   "text": "To fly all the way around the world, the long way, close to the equator.",
+   "shots": [
+    "globe_spin"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Her plane is a Lockheed Electra. Shiny, fast, and packed with extra fuel tanks.",
+   "shots": [
+    "electra"
+   ],
+   "chapter": "AROUND THE WORLD",
+   "n": "02"
+  },
+  {
+   "text": "Her navigator is Fred Noonan, an expert who helped chart the first airline routes across the Pacific.",
+   "shots": [
+    "noonan"
+   ]
+  },
+  {
+   "text": "A first try in March ends in a crash on takeoff in Hawaii. So in June, they start again, this time heading east.",
+   "shots": [
+    "crash",
+    [
+     "miami",
+     13
+    ]
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "MIAMI  ·  JUNE 1, 1937",
+     "at": 15
+    }
+   ]
+  },
+  {
+   "text": "South America. Across the Atlantic to Africa. Then India. Southeast Asia. Australia.",
+   "shots": [
+    "globe_route"
+   ],
+   "ov": [
+    {
+     "kind": "list",
+     "head": "THE ROUTE",
+     "items": [
+      "SOUTH AMERICA",
+      "AFRICA",
+      "INDIA",
+      "SOUTHEAST ASIA",
+      "AUSTRALIA"
+     ],
+     "marks": [
+      0,
+      6,
+      8,
+      9,
+      11
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "At the end of June, they land at Lae, in New Guinea. They have flown about 22,000 miles. Only 7,000 are left.",
+   "shots": [
+    "lae"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "LAE, NEW GUINEA  ·  JUNE 29, 1937",
+     "at": 0
+    },
+    {
+     "kind": "fact",
+     "text": "7,000 MILES",
+     "sub": "left to fly, all over the Pacific",
+     "at": 18,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "But the next leg is the hardest. 2,556 miles of open ocean, to a tiny island called Howland.",
+   "shots": [
+    "map_howland"
+   ],
+   "chapter": "HOWLAND",
+   "n": "03"
+  },
+  {
+   "text": "Howland is flat, and less than a mile and a half long. From the air, it is a speck. To find it, Noonan has to use the stars, and a clock.",
+   "shots": [
+    "howland",
+    [
+     "stars",
+     19
+    ]
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Waiting off the island is the Itasca, a Coast Guard ship. Its job is to talk to her by radio, and guide her in.",
+   "shots": [
+    "itasca_wait"
+   ]
+  },
+  {
+   "text": "On the morning of July 2nd, the Electra, heavy with fuel, rolls down the grass runway at Lae, and lifts off over the sea.",
+   "shots": [
+    "takeoff"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "LAE  ·  JULY 2, 1937  ·  10:00 AM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "They fly all day, and all night. Her radio calls are short, and full of static.",
+   "shots": [
+    "night_flight"
+   ],
+   "chapter": "THE RADIO",
+   "n": "04"
+  },
+  {
+   "text": "As the sun comes up, they should be close.",
+   "shots": [
+    "dawn_flight"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "On the Itasca, the radio men hear her voice getting louder. She must be near. But she does not seem to hear them.",
+   "shots": [
+    "radio_room"
+   ]
+  },
+  {
+   "text": "At about 7:40, she calls again. We must be on you, but cannot see you. But gas is running low. We are flying at 1,000 feet.",
+   "shots": [
+    "ckpt_radio"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "\"GAS IS RUNNING LOW\"",
+     "sub": "Amelia Earhart, about 7:40 AM",
+     "at": 16,
+     "x": 1320,
+     "fs": 76
+    }
+   ]
+  },
+  {
+   "text": "The Itasca burns its boilers to make thick, dark smoke, so she can see it from far away. The sky stays empty.",
+   "shots": [
+    "smoke"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "At 8:43, the ship logs one last message. She says they are on the line 157 337, running north and south.",
+   "shots": [
+    "last_call"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "8:43 AM",
+     "at": 0
+    },
+    {
+     "kind": "fact",
+     "text": "\"157  337\"",
+     "sub": "her last logged message",
+     "at": 15,
+     "x": 960,
+     "fs": 90,
+     "wy": 170
+    }
+   ]
+  },
+  {
+   "text": "Then, nothing. Amelia Earhart and Fred Noonan are never heard from again.",
+   "shots": [
+    "silence"
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "Within hours, the Navy and the Coast Guard begin the biggest sea search America had ever seen.",
+   "shots": [
+    "search_ships"
+   ],
+   "chapter": "THE SEARCH",
+   "n": "05"
+  },
+  {
+   "text": "An aircraft carrier sends out its planes. Ships sweep the ocean, day after day.",
+   "shots": [
+    "carrier"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "$4 MILLION",
+     "sub": "spent on the search",
+     "at": 7,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "On July 19th, the search is called off. They found nothing. No plane. No wreckage.",
+   "shots": [
+    "search_sea"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOTHING FOUND",
+     "at": 8,
+     "wy": 790
+    }
+   ]
+  },
+  {
+   "text": "In January 1939, Amelia Earhart is declared legally dead.",
+   "shots": [
+    "desk_dead"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "So what happened? The official answer is that they ran out of fuel near Howland, and went down into the deep ocean.",
+   "shots": [
+    "map_sink"
+   ],
+   "chapter": "THE THEORIES",
+   "n": "06"
+  },
+  {
+   "text": "But follow her line, 157 337, to the south, and you reach a lonely island called Nikumaroro.",
+   "shots": [
+    "map_line"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "In 1940, a British officer found human bones there, near an old campfire, with part of a shoe and a box made for a sextant.",
+   "shots": [
+    "niku"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NIKUMARORO  ·  1940",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The bones were sent to Fiji. And then, they were lost. Some researchers believe she landed on the reef, and lived there as a castaway.",
+   "shots": [
+    "niku_bones",
+    [
+     "reef",
+     11
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Others say she was captured by Japan, but no proof has ever been found. And in 2024, a sonar image that looked like her plane turned out to be a pile of rocks.",
+   "shots": [
+    "map_japan",
+    [
+     "sonar",
+     14
+    ]
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "JUST ROCKS",
+     "at": 29,
+     "wy": 880
+    }
+   ]
+  },
+  {
+   "text": "Nearly ninety years later, the Electra has never been found.",
+   "shots": [
+    "dusk_sea"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "What do you think happened to Amelia Earhart?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}
