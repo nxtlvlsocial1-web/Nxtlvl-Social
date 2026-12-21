@@ -1,0 +1,28 @@
+{
+  "key": "roanoke_reel",
+  "file": "TRUE FILE 03",
+  "title": "Roanoke",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "semi": -0.8,
+  "size": [1080, 1920],
+  "say": [["\\b1590\\b", "fifteen ninety"], ["CROATOAN", "Crow-uh-tone"], ["Croatoan", "Crow-uh-tone"]],
+  "lines": [
+    {"text": "In 1590, a man came back to his colony in America. Every single person he had left there was gone.",
+     "shots": ["r_hook"], "ov": [{"kind": "hook", "text": "THEY ALL VANISHED", "at": 0, "to": 15, "y": 520}]},
+    {"text": "Three years earlier, he had left more than a hundred people on Roanoke Island, including his baby granddaughter.",
+     "shots": ["r_baby"]},
+    {"text": "They had a deal. If they were ever in danger, they would carve a cross.",
+     "shots": ["r_sign"]},
+    {"text": "He found the houses torn down, and his buried chests dug up.",
+     "shots": ["r_empty"]},
+    {"text": "There was no cross. Just one word, carved into a post.",
+     "shots": ["r_post"], "pause": 0.3, "ov": [{"kind": "stamp", "text": "CROATOAN", "at": 10, "y": 640}]},
+    {"text": "Croatoan was an island to the south. But a storm drove his ship away before he could get there.",
+     "shots": ["r_storm"]},
+    {"text": "He never saw them again. And no one has found them since.",
+     "shots": ["r_away"], "ov": [{"kind": "fact", "text": "OVER 100", "sub": "colonists never seen again", "at": 5, "y": 560}]},
+    {"text": "What do you think happened at Roanoke?",
+     "shots": ["r_end"], "end": true}
+  ]
+}

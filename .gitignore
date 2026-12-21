@@ -201,3 +201,6 @@ afterdark-truestories-9x16/engine/assets/*.js
 afterdark-blocky-9x16/out/
 afterdark-blocky-9x16/engine/assets/vendor/
 afterdark-blocky-9x16/engine/assets/*.js
+afterdark-truefiles-16x9/out/
+afterdark-truefiles-16x9/engine/assets/vendor/
+afterdark-truefiles-16x9/engine/assets/*.js

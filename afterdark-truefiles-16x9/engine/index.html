@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AFTERDARK true files</title>
+    <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+    <style>
+@font-face { font-family: "Manrope"; font-weight: 200 800; src: url("assets/fonts/manrope.ttf"); }
+@font-face { font-family: "JBMono"; font-weight: 700; src: url("assets/fonts/jbmono-bold.ttf"); }
+@font-face { font-family: "ISerif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); }
+html, body { margin: 0; overflow: hidden; background: #000; }
+#gl { display: block; }
+    </style>
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+    <script>const QQ = new URLSearchParams(location.search), KEY = QQ.get("story") || "dbcooper";
+      const cv = document.getElementById("gl"); cv.style.width = (QQ.get("w") || 1920) + "px"; cv.style.height = (QQ.get("h") || 1080) + "px"; const s = document.createElement("script"); s.type = "module"; s.src = `assets/${KEY}.js`; document.body.appendChild(s);</script>
+  </body>
+</html>

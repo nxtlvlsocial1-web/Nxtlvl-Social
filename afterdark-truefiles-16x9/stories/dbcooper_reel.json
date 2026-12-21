@@ -1,0 +1,217 @@
+{
+ "key": "dbcooper_reel",
+ "file": "TRUE FILE 01",
+ "title": "D.B. Cooper",
+ "voice": "am_michael",
+ "speed": 1.02,
+ "semi": -0.8,
+ "size": [
+  1080,
+  1920
+ ],
+ "say": [
+  [
+   "\\b1971\\b",
+   "nineteen seventy-one"
+  ],
+  [
+   "\\b1980\\b",
+   "nineteen eighty"
+  ],
+  [
+   "\\b2016\\b",
+   "twenty sixteen"
+  ],
+  [
+   "\\b2:50\\b",
+   "two fifty"
+  ],
+  [
+   "\\b5:39 PM\\b",
+   "five thirty-nine P.M."
+  ],
+  [
+   "\\b7:40 PM\\b",
+   "seven forty P.M."
+  ],
+  [
+   "\\b8 PM\\b",
+   "eight P.M."
+  ],
+  [
+   "\\b8:13 PM\\b",
+   "eight thirteen P.M."
+  ],
+  [
+   "\\b8:13\\b",
+   "eight thirteen"
+  ],
+  [
+   "\\b10:15\\b",
+   "ten fifteen"
+  ],
+  [
+   "\\b18C\\b",
+   "eighteen C"
+  ],
+  [
+   "\\b727s\\b",
+   "seven twenty-sevens"
+  ],
+  [
+   "\\b727\\b",
+   "seven twenty-seven"
+  ],
+  [
+   "\\b24th\\b",
+   "twenty-fourth"
+  ],
+  [
+   "\\b45 years\\b",
+   "forty-five years"
+  ],
+  [
+   "\\b22-year-old\\b",
+   "twenty-two-year-old"
+  ],
+  [
+   "\\b305\\b",
+   "three oh five"
+  ],
+  [
+   "Mucklow",
+   "Muck-low"
+  ],
+  [
+   "Schaffner",
+   "Shaff-ner"
+  ],
+  [
+   "\\bTena\\b",
+   "Teena"
+  ],
+  [
+   "D\\.B\\.",
+   "D. B."
+  ],
+  [
+   "\\$200,000",
+   "two hundred thousand dollars"
+  ],
+  [
+   "\\$5,800",
+   "five thousand eight hundred dollars"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "In 1971, a man hijacked a passenger jet, took $200,000, and jumped out the back into a storm.",
+   "shots": [
+    "r_hook"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "HE WAS NEVER FOUND",
+     "at": 0,
+     "to": 9,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "text": "He paid cash for his ticket, under the name Dan Cooper.",
+   "shots": [
+    "r_ticket"
+   ]
+  },
+  {
+   "text": "Soon after takeoff, he handed the flight attendant a note.",
+   "shots": [
+    "r_note"
+   ],
+   "pause": 0.1,
+   "fx": [
+    {
+     "voice": "am_onyx",
+     "text": "I have a bomb.",
+     "after": true,
+     "speed": 0.9,
+     "semi": -1.5,
+     "gain": 0.9,
+     "proc": "near"
+    }
+   ]
+  },
+  {
+   "text": "He wanted $200,000, four parachutes, and a fuel truck in Seattle.",
+   "shots": [
+    "r_demands"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "$200,000",
+     "at": 2,
+     "y": 560
+    }
+   ]
+  },
+  {
+   "text": "He got it all. He let the passengers go, then told the pilots to fly low and slow.",
+   "shots": [
+    "r_slow"
+   ]
+  },
+  {
+   "text": "At 8:13 PM, over the forests of Washington, the tail of the plane jolted.",
+   "shots": [
+    "r_jolt"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "When it landed, he was gone. All he left behind was his black tie.",
+   "shots": [
+    "r_tie"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Nine years later, a boy by the Columbia River dug up $5,800 of the ransom.",
+   "shots": [
+    "r_dig"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "$5,800",
+     "at": 11,
+     "y": 560
+    }
+   ]
+  },
+  {
+   "text": "The rest was never found. Neither was he.",
+   "shots": [
+    "r_forest"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "UNSOLVED",
+     "at": 5,
+     "y": 640
+    }
+   ]
+  },
+  {
+   "text": "What do you think happened to him?",
+   "shots": [
+    "r_end"
+   ],
+   "end": true
+  }
+ ]
+}
