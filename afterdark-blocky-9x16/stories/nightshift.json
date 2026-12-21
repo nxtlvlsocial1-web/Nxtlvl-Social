@@ -1,0 +1,169 @@
+{
+ "key": "nightshift",
+ "file": "STORY 02",
+ "title": "The Night Shift Rules",
+ "voice": "am_michael",
+ "speed": 1.04,
+ "semi": -0.4,
+ "lines": [
+  {
+   "text": "I got a night shift at a 24-hour store. It came with three rules.",
+   "shots": [
+    [
+     "store",
+     0
+    ],
+    [
+     "list",
+     9
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "THREE RULES",
+     "at": 0,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "text": "Rule one: there are eight aisles. Never go into aisle nine.",
+   "shots": [
+    "aisles"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "RULE 1",
+     "sub": "NEVER GO INTO AISLE 9",
+     "at": 0,
+     "y": 1050
+    }
+   ]
+  },
+  {
+   "text": "At 2 AM, a man in a long coat asked me for aisle nine.",
+   "shots": [
+    "coat"
+   ],
+   "pause": 0.2,
+   "fx": [
+    {
+     "voice": "am_onyx",
+     "text": "Aisle nine?",
+     "after": true,
+     "speed": 0.82,
+     "semi": -3,
+     "gain": 0.9,
+     "proc": "deep"
+    }
+   ]
+  },
+  {
+   "text": "I said we don't have one. He pointed behind me.",
+   "shots": [
+    "point"
+   ]
+  },
+  {
+   "text": "Over the back wall, a new sign. Aisle nine.",
+   "shots": [
+    "sign"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "AISLE 9",
+     "at": 6,
+     "y": 1080
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Rule two: camera four shows an empty store. If it doesn't, don't turn around.",
+   "shots": [
+    "monitor"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "RULE 2",
+     "sub": "IF CAM 4 ISN'T EMPTY,\\NDON'T TURN AROUND",
+     "at": 0,
+     "y": 440
+    }
+   ]
+  },
+  {
+   "text": "At 3:30, camera four showed someone standing right behind me.",
+   "shots": [
+    "cam4"
+   ],
+   "ov": []
+  },
+  {
+   "text": "I didn't turn around.",
+   "shots": [
+    "freeze"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Rule three: at 4:44, kill the lights and hide until the bell rings twice.",
+   "shots": [
+    [
+     "clock",
+     0
+    ],
+    [
+     "hide",
+     7
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "RULE 3",
+     "sub": "4:44 \u00b7 LIGHTS OFF \u00b7 HIDE",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "It rang once. Then footsteps, all the way to the back.",
+   "shots": [
+    "once"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "At six, the manager walked in and asked who I was.",
+   "shots": [
+    "morning"
+   ]
+  },
+  {
+   "text": "This store has never had a night shift.",
+   "shots": [
+    "never"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO NIGHT SHIFT",
+     "at": 5,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "So who wrote the rules?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

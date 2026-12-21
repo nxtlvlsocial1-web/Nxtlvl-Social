@@ -1,0 +1,226 @@
+{
+ "title": "The Shadow",
+ "account": "@nxtlvlafterdark",
+ "voice": "am_puck",
+ "note": "One narrator, first person. Each line: [take, gap after the line in seconds, [[phrase, emotion, pause after the phrase], ...]].",
+ "lines": [
+  [
+   "hook",
+   0.3,
+   [
+    [
+     "Everyone in this town has a shadow.",
+     "plain",
+     0.34
+    ],
+    [
+     "Except me.",
+     "sad",
+     0
+    ]
+   ]
+  ],
+  [
+   "checked",
+   0.3,
+   [
+    [
+     "Sunlight.",
+     "list",
+     0.16
+    ],
+    [
+     "Streetlights.",
+     "list",
+     0.16
+    ],
+    [
+     "Mom's flashlight.",
+     "list",
+     0.26
+    ],
+    [
+     "Nothing.",
+     "sad",
+     0
+    ]
+   ]
+  ],
+  [
+   "night",
+   0.4,
+   [
+    [
+     "One night, I found out where shadows go.",
+     "wonder",
+     0
+    ]
+   ]
+  ],
+  [
+   "getup",
+   0.3,
+   [
+    [
+     "They get up.",
+     "wonder",
+     0.6
+    ],
+    [
+     "They play in the streets.",
+     "bright",
+     0.2
+    ],
+    [
+     "They dance on the rooftops.",
+     "bright",
+     0
+    ]
+   ]
+  ],
+  [
+   "wave",
+   0.3,
+   [
+    [
+     "And they could see me.",
+     "wonder",
+     0.45
+    ],
+    [
+     "Nobody had ever waved at me before.",
+     "soft",
+     0
+    ]
+   ]
+  ],
+  [
+   "years",
+   0.32,
+   [
+    [
+     "So I played with them.",
+     "bright",
+     0.18
+    ],
+    [
+     "Every night.",
+     "bright",
+     0.22
+    ],
+    [
+     "For four years.",
+     "warm",
+     0
+    ]
+   ]
+  ],
+  [
+   "ask",
+   0.3,
+   [
+    [
+     "Then I asked,",
+     "plain",
+     0.2
+    ],
+    [
+     "why don't I have one?",
+     "ask",
+     0
+    ]
+   ]
+  ],
+  [
+   "quiet",
+   0.42,
+   [
+    [
+     "They went quiet.",
+     "soft",
+     0.32
+    ],
+    [
+     "The smallest one pointed at the ground.",
+     "soft",
+     0
+    ]
+   ]
+  ],
+  [
+   "rule",
+   0.5,
+   [
+    [
+     "Shadows don't cast shadows.",
+     "low",
+     0
+    ]
+   ]
+  ],
+  [
+   "twist",
+   0.6,
+   [
+    [
+     "I'm not a boy who lost his shadow.",
+     "low",
+     0.44
+    ],
+    [
+     "I'm a shadow who lost his boy.",
+     "sad",
+     0
+    ]
+   ]
+  ],
+  [
+   "moved",
+   0.36,
+   [
+    [
+     "He moved away four years ago.",
+     "soft",
+     0
+    ]
+   ]
+  ],
+  [
+   "truck",
+   4.3,
+   [
+    [
+     "Tonight, a truck stopped on Maple Street.",
+     "plain",
+     0.36
+    ],
+    [
+     "And the boy who stepped out",
+     "wonder",
+     0.3
+    ],
+    [
+     "had no shadow.",
+     "soft",
+     0
+    ]
+   ]
+  ],
+  [
+   "outro",
+   0,
+   [
+    [
+     "What does your shadow do while you sleep?",
+     "ask",
+     0.45
+    ],
+    [
+     "Follow for the next file.",
+     "warm",
+     0
+    ]
+   ]
+  ]
+ ]
+}

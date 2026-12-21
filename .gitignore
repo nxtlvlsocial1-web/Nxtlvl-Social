@@ -189,3 +189,15 @@ zurel-quadcopter-9x16/build/_premix.wav
 # zurel-last-seen-9x16: rebuilt by build/audio.py and build/generate.py
 zurel-last-seen-9x16/assets/audio/*.wav
 zurel-last-seen-9x16/build/_premix.wav
+afterdark-shadow-9x16/assets/audio/*.wav
+afterdark-shadow-9x16/voice/phr/
+afterdark-shadow-9x16/.hyperframes/
+afterdark-longform/out/
+afterdark-longform/engine/assets/vendor/
+afterdark-longform/engine/assets/town.js
+afterdark-truestories-9x16/out/
+afterdark-truestories-9x16/engine/assets/vendor/
+afterdark-truestories-9x16/engine/assets/*.js
+afterdark-blocky-9x16/out/
+afterdark-blocky-9x16/engine/assets/vendor/
+afterdark-blocky-9x16/engine/assets/*.js

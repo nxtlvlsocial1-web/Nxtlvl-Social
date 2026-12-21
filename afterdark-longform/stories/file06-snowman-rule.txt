@@ -1,0 +1,97 @@
+file: 06
+title: The Snowman Rule
+yt_title: If a Snowman Appears in Your Yard Overnight, Don't Touch It | AFTERDARK FILES 06
+---
+[scene snowman_yard_night]
+On Maple Street, there is a rule for winter. If you wake up and there is a snowman in your yard that nobody built, you don't knock it down. You don't touch it. And you never, ever look at it after midnight.
+
+[scene snow_street_wide]
+I was nine the first time I broke that rule. I am thirty one now. And last night, it came back.
+
+[title]
+
+[scene snow_street_day]
+I want to start with how normal it was. Maple Street in December is the nicest place I have ever lived. Everybody hangs lights. There is a sledding hill behind the Pattersons' house. My dad used to say that our street looked like the inside of a snow globe, and he was right.
+
+The snowmen started showing up the winter I turned nine.
+
+[card THE FIRST ONE]
+[scene snowman_yard_day]
+It was the morning after the first big storm. I came downstairs, and there it was, in the middle of our front yard. A perfect snowman. Three round balls of snow, stacked exactly. Two pieces of coal for eyes, a row of little stones for a smile, a carrot nose, stick arms, and an old gray scarf that none of us owned.
+
+There were no footprints around it. Not one. Just smooth, untouched snow, all the way to the sidewalk.
+
+My mom stood at the window with her coffee for a long time. Then she said, quietly, don't go near it, okay? And she called Mrs. Alvarez.
+
+[card THE RULE]
+[scene porch_neighbors]
+Within an hour, half the street was standing on our porch in their coats. Nobody went down onto the lawn. The older neighbors looked at it the way you look at a wasp's nest. Mrs. Alvarez explained the rule to my parents like she was reading it off a card.
+
+You don't knock it down. You don't touch it. You don't look at it after midnight. It will be gone by the next snowfall. Everybody gets one, eventually. Just leave it alone, and it leaves you alone.
+
+My dad laughed. He was from out of state. He said, it's a snowman, Rosa. Some teenager's idea of a prank. Mrs. Alvarez didn't laugh. She just said, then it's a prank. Leave it alone anyway.
+
+[card MIDNIGHT]
+[scene bedroom_view_snow]
+I was nine. Of course I looked.
+
+That night, I set my alarm for twelve o'clock and hid it under my pillow. When it buzzed, I crept to my bedroom window, pulled back the curtain, and looked down at the front yard.
+
+The snowman was still there. Lit up orange by the streetlight. Exactly the same. I remember feeling almost cheated. I watched it for a full minute, and nothing happened.
+
+Then I noticed the scarf. When I went to bed, the scarf had been hanging down the front. Now it was hanging down the back.
+
+The snowman was facing the house.
+
+[card THE NEXT NIGHT]
+[scene snowman_closer]
+In the morning, my dad noticed it too. He said the wind must have turned it. He said it in his loud, cheerful voice, the one he used when he was nervous. But it wasn't just facing the house. It was closer. Not by a lot. Maybe three feet. But there was a circle of flattened grass where it used to stand, and no tracks between that circle and where it was now.
+
+Mrs. Alvarez came over that afternoon. She looked at the snowman, and then she looked at me. And she said, somebody looked at it.
+
+I didn't say anything. I didn't have to. I think she could tell.
+
+[card EVERY NIGHT]
+[scene snowman_closer]
+Every night after that, it moved. Never when anybody was watching. Always a few feet. Always toward the house. And always toward the corner of the house, under my bedroom window.
+
+My parents stopped pretending it was the wind. My dad tried to knock it down on the fourth day. He walked out with a shovel, and my mom screamed at him from the porch, actually screamed, and he stopped with the shovel raised over his head. He stood there for a long time. Then he came back inside. His hands were shaking. He said, its eyes moved. He never talked about it again.
+
+[card THE WINDOW]
+[scene snowman_window]
+On the seventh night, it was right under my window. Close enough that its carrot nose almost touched the siding. I could have opened my window and dropped a pencil on its head.
+
+My parents moved me into their room. I slept on the floor between their bed and the wall, in a sleeping bag, with the light on. And I lay there all night listening to the house. And around three in the morning, I heard it.
+
+Tap. Tap. Tap. Against my bedroom window. Upstairs. Above a snowman that had no way to reach it.
+
+[card THE THAW]
+[scene snow_street_day]
+It snowed the next afternoon. Big, soft, heavy flakes, all day. And when the snow stopped, the snowman was gone. Just gone. A smooth patch of fresh snow under my window, no footprints, no gray scarf. Mrs. Alvarez had been right. It was gone by the next snowfall.
+
+Life went back to normal. I grew up. I left for college, and then for a job in another state, and every December I would think about it for a day or two, and then I would stop thinking about it, and that was that.
+
+[card LAST NIGHT]
+[scene my_house_snow]
+My dad passed away this summer. I moved back into the house on Maple Street to help my mom. My old room. My old window.
+
+The first real snow of the year came two days ago.
+
+[scene snowman_yard_day]
+Yesterday morning, I came downstairs, and my mom was standing at the window with her coffee, the way she was twenty two years ago. And there it was. In the middle of the yard. Three perfect balls of snow. Coal eyes. A carrot nose. No footprints anywhere.
+
+And around its neck, a gray scarf. My dad's gray scarf. The one we buried him with.
+
+[scene bedroom_view_snow]
+I didn't look last night. I want you to know that. I learned. I was in bed by ten, with my back to the window and the curtains shut, and my phone face down, and I did not look.
+
+[scene snowman_window]
+But this morning, when I opened the curtains, the snowman was right under my window. Facing the house. Closer than it got in seven nights, twenty two years ago, after just one.
+
+I think I understand now. The rule was never about whether you look at it.
+
+It was about whether it was still looking for you.
+
+[outro]
+[scene snow_street_wide]
+That was file zero six, from AFTERDARK FILES. If you see a snowman nobody built, leave it alone. And tell me in the comments: would you have looked?

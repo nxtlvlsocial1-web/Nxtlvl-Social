@@ -1,0 +1,6 @@
+#!/bin/bash
+# join.sh <story>: engine/core.js + sea.js + stories/<story>.js + run.js -> engine/assets/<story>.js (what the page loads)
+set -e
+cd "$(dirname "$0")/../engine"
+cat core.js sea.js "stories/$1.js" run.js > "assets/$1.js"
+echo "assets/$1.js: $(wc -l < "assets/$1.js") lines"

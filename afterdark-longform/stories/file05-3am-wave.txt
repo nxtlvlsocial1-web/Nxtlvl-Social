@@ -1,0 +1,97 @@
+file: 05
+title: The 3 AM Wave
+yt_title: My Neighbor Waves at Me at 3 AM. He's Been in the Hospital for a Month. | AFTERDARK FILES 05
+---
+[scene window_wave_far]
+Every night, at exactly three in the morning, my neighbor stands in his upstairs window and waves at me. Mr. Okafor is eighty one. He goes to bed at nine.
+
+[scene okafor_house_dark]
+Last Tuesday, I found out he's been in the hospital for a month.
+
+[title]
+
+[scene my_window_inside]
+I don't sleep much. I'm a freelance illustrator, and for about three years now, my brain has decided that the best time to draw is between midnight and five. My desk faces the window. My window faces Maple Street. And directly across the street, there is a little blue house with a big upstairs window, where Mr. Okafor lives.
+
+[card THE FIRST WAVE]
+[scene window_wave_far]
+The first time it happened, I was stuck on a drawing, staring out at nothing. I looked at the clock. Three exactly. And I looked across the street, and Mr. Okafor's upstairs light was on, and he was standing in the window. A tall shape in a bathrobe. And he lifted one hand, and waved. Slowly. Side to side.
+
+I waved back. I don't know why. It just felt rude not to.
+
+He stood there a moment longer. Then the light went off.
+
+[scene street_morning_okafor]
+The next day, I saw him getting his mail, and I said, hey, you're up late too, huh? And he gave me this long look and said, I'm in bed by nine, young lady, every night of my life. Then he went back inside.
+
+I figured he was a sleepwalker. Or embarrassed. Or both.
+
+[card EVERY NIGHT]
+[scene window_wave_far]
+But it kept happening. Every night. Three o'clock. Light on. The tall shape in the window. The slow wave. I'd wave back. Light off.
+
+It became a thing. Honestly, it became my favorite thing. When you're awake when the whole world is asleep, it gets lonely in a way that's hard to explain. And there was someone across the street who was awake too. Who saw me. Who waved.
+
+I started looking forward to it. I'd stop drawing at two fifty nine, just to be ready.
+
+[card TUESDAY]
+[scene okafor_daughter]
+Last Tuesday, a car I didn't recognize was in Mr. Okafor's driveway. A woman about my age was carrying out a box of mail. I walked over to say hi, and to ask if he was okay, because I hadn't seen him at his mailbox in a while.
+
+She said, you must be the neighbor across the street. Dad talks about you. Then she said he'd had a stroke. Four weeks ago. He'd been at St. Mary's the whole time. The house had been empty for a month.
+
+[scene my_window_inside]
+I said that's impossible. I said, I see him every night. At three. In the window.
+
+She stopped smiling. She looked up at that upstairs window for a long time. And then she said, that's not his room. That's my mom's sewing room. Mom died in two thousand nine.
+
+[card ST. MARY'S]
+[scene hospital_card]
+I went to see him the next morning. I don't know why. I brought grapes, like an idiot. He was sitting up in bed, by the window, and when I walked in, he didn't look surprised at all. He looked relieved.
+
+He said, it's still waving, isn't it.
+
+I said, someone is. And he nodded, like I had told him the weather.
+
+Then he told me the truth. He said, I don't wave at you to say hello. I've never waved to say hello. I wave, because every night at three, something stands behind you. In your window. Right behind your chair. And it doesn't like to be watched. So I watch it. I wave, so it knows someone sees it. As long as someone is watching, it stays where it is.
+
+[scene my_window_inside]
+I asked him how long. He said, since the week you moved in. I asked what it was. He said he didn't know, and he didn't want to. And I asked him the only question that mattered. If you've been here for a month, who has been waving?
+
+He smiled, for the first time. And he said, my wife always did keep an eye on the neighbors.
+
+[card IF NOBODY WAVES]
+[scene hospital_card]
+As I was leaving, he grabbed my hand. His grip was much stronger than I expected. And he said, I come home on Sunday. Until then, she'll keep waving. But listen to me. If you ever look across that street at three o'clock and nobody is waving, don't turn around. Don't look behind you. Just wave. Wave at the empty window. Make it think you're the one watching.
+
+[card SUNDAY]
+[scene okafor_house_lit]
+Mr. Okafor came home on Sunday. His daughter brought him back in the afternoon, and I watched her help him up the porch steps, and he looked up at my window and gave me a little nod.
+
+[scene window_wave_two]
+That night, at three exactly, his upstairs light came on. And there were two shapes in the window. A tall one in a bathrobe. And a smaller one beside him, in what looked like a long cardigan. Both of them raised one hand. And they waved. Slowly. Side to side. Together.
+
+I waved back. I was crying a little. It was the nicest thing I had ever seen.
+
+And then they stopped waving.
+
+[scene window_point]
+Both of them lowered their hands at the same time. And both of them, very slowly, lifted one arm, and pointed. Not at me. Past me. Over my shoulder. At the dark room behind my chair.
+
+[card I DIDN'T TURN AROUND]
+[scene my_window_inside]
+I didn't turn around. I want to be clear about that. Everything in my body wanted to, and I didn't. I kept my eyes on that window, and I lifted my hand, and I waved. Slowly. Side to side. I waved at nothing, at the room behind me, at the reflection in the glass I would not let myself look at. I waved until the sun came up.
+
+At sunrise, Mr. Okafor's light went off.
+
+[card NOW]
+[scene window_wave_far]
+That was eleven days ago. I haven't turned around since. I moved my desk so it faces the window, and I moved my bed so it faces the window, and I don't use the mirror in the hallway anymore. I eat my breakfast looking at the street.
+
+And every night, at three o'clock, Mr. Okafor's light comes on. Two shapes in the window. They wave. I wave back. Then they point. And I keep waving.
+
+I just keep waving.
+
+[outro]
+[scene okafor_house_dark]
+That was file zero five, from AFTERDARK FILES. Tonight at three, look out your window. And tell me in the comments: would you have turned around?

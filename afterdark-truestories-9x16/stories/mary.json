@@ -1,0 +1,256 @@
+{
+ "key": "mary",
+ "file": "TRUE FILE 02",
+ "title": "The Mary Celeste",
+ "voice": "bm_george",
+ "speed": 1.16,
+ "semi": -0.6,
+ "lines": [
+  {
+   "text": "In 1872, a ship was found adrift. Ten people, gone.",
+   "shots": [
+    "drift"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "10 PEOPLE GONE",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "And the version you've heard? Fiction.",
+   "shots": [
+    "ghost"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "FICTION",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "text": "December 4th. The Dei Gratia spots her off the Azores.",
+   "shots": [
+    "deigratia"
+   ],
+   "ov": [
+    {
+     "kind": "date",
+     "text": "4 DEC 1872",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The Mary Celeste. Seaworthy, full of food and water.",
+   "shots": [
+    [
+     "stern",
+     0
+    ],
+    [
+     "stores",
+     3
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "name",
+     "text": "MARY CELESTE\nNew York to Genoa",
+     "at": 0,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "text": "But no one on board.",
+   "shots": [
+    "empty"
+   ]
+  },
+  {
+   "text": "Captain Briggs. His wife, Sarah. Their two-year-old, Sophia. Seven crew.",
+   "shots": [
+    "family"
+   ],
+   "marks": {
+    "n2": 2,
+    "n3": 5,
+    "n4": 8
+   },
+   "ov": [
+    {
+     "kind": "keeper",
+     "text": "CAPT. BENJAMIN BRIGGS",
+     "at": 0,
+     "to": 2
+    },
+    {
+     "kind": "keeper",
+     "text": "SARAH BRIGGS",
+     "at": 2,
+     "to": 5
+    },
+    {
+     "kind": "keeper",
+     "text": "SOPHIA, AGE 2",
+     "at": 5,
+     "to": 8
+    },
+    {
+     "kind": "keeper",
+     "text": "+ 7 CREW",
+     "at": 8
+    }
+   ]
+  },
+  {
+   "text": "In the famous version, the lifeboats are still there.",
+   "shots": [
+    "storyship"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "THE LEGEND",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "That's from an 1884 story by Arthur Conan Doyle.",
+   "shots": [
+    "doyle"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "MYTH",
+     "at": 5,
+     "y": 1010
+    },
+    {
+     "kind": "note",
+     "text": "\"J. Habakuk Jephson's Statement\", 1884",
+     "at": 5,
+     "y": 1010
+    }
+   ]
+  },
+  {
+   "text": "On the real ship, her only lifeboat was gone.",
+   "shots": [
+    "chocks"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "FACT",
+     "at": 6,
+     "green": true
+    }
+   ]
+  },
+  {
+   "text": "So they chose to leave.",
+   "shots": [
+    "leave"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "RECONSTRUCTION",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Her cargo: 1,701 barrels of alcohol. Nine arrived empty.",
+   "shots": [
+    [
+     "hold",
+     0
+    ],
+    [
+     "nine",
+     6
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1,701",
+     "sub": "BARRELS OF ALCOHOL",
+     "at": 2,
+     "to": 6
+    },
+    {
+     "kind": "fact",
+     "text": "9 EMPTY",
+     "sub": "FOUND AT GENOA",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "Those nine were red oak, which leaks.",
+   "shots": [
+    "redoak"
+   ]
+  },
+  {
+   "text": "In 2006, a chemist built a model hold and lit gas inside.",
+   "shots": [
+    "lab"
+   ],
+   "ov": [
+    {
+     "kind": "date",
+     "text": "2006",
+     "at": 0
+    },
+    {
+     "kind": "name",
+     "text": "ANDREA SELLA\nUCL chemist",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "text": "A wave of flame. No soot. No scorch marks.",
+   "shots": [
+    "flame"
+   ]
+  },
+  {
+   "text": "Enough to send ten people into one small boat?",
+   "shots": [
+    "theory"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "THEORY",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "They were never seen again.",
+   "shots": [
+    "gone"
+   ]
+  },
+  {
+   "text": "What would make you leave a safe ship?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "key": "plague",
+ "file": "TRUE FILE 03",
+ "title": "The Dancing Plague",
+ "voice": "bm_george",
+ "speed": 1.16,
+ "semi": -0.6,
+ "lines": [
+  {
+   "text": "In 1518, a woman started dancing. She couldn't stop.",
+   "shots": [
+    "troffea"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "SHE COULDN'T STOP",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Strasbourg. Most accounts name her Frau Troffea.",
+   "shots": [
+    "street"
+   ],
+   "ov": [
+    {
+     "kind": "date",
+     "text": "JULY 1518",
+     "at": 0
+    },
+    {
+     "kind": "name",
+     "text": "FRAU TROFFEA\nthe first dancer",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "text": "She danced for a week, stopping only to sleep.",
+   "shots": [
+    "week"
+   ]
+  },
+  {
+   "text": "Soon, three dozen others had joined her.",
+   "shots": [
+    "join"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "3 DOZEN",
+     "sub": "JOINED HER",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "text": "By August, between 50 and 400 people were dancing.",
+   "shots": [
+    "crowd"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "50–400",
+     "sub": "DANCERS BY AUGUST",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "text": "The city's answer? Reportedly, more music.",
+   "shots": [
+    "musicians"
+   ]
+  },
+  {
+   "text": "Musicians played. Strong men held dancers up.",
+   "shots": [
+    "hall"
+   ]
+  },
+  {
+   "text": "It backfired. Public dancing was banned.",
+   "shots": [
+    "ban"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "BANNED",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "text": "The legend: they danced to death. Fifteen a day.",
+   "shots": [
+    "legend"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "THE LEGEND",
+     "at": 0
+    },
+    {
+     "kind": "fact",
+     "text": "15 A DAY",
+     "sub": "THE STORY GOES",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "But the records from 1518 don't mention a single death.",
+   "shots": [
+    "chronicle"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "UNPROVEN",
+     "at": 6
+    },
+    {
+     "kind": "note",
+     "text": "Death claims come from later accounts",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "People blamed Saint Vitus, said to curse sinners with dance.",
+   "shots": [
+    "vitus"
+   ]
+  },
+  {
+   "text": "So dancers were sent to his shrine, in red shoes painted with crosses.",
+   "shots": [
+    [
+     "shrine",
+     0
+    ],
+    [
+     "shoes",
+     7
+    ]
+   ]
+  },
+  {
+   "text": "By September, it began to fade.",
+   "shots": [
+    "over"
+   ]
+  },
+  {
+   "text": "Historian John Waller blames mass hysteria, driven by famine and disease.",
+   "shots": [
+    "theory"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "THEORY",
+     "at": 0
+    },
+    {
+     "kind": "name",
+     "text": "JOHN WALLER\nhistorian",
+     "at": 0,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "text": "Poisoned rye? He argues its victims couldn't dance for days.",
+   "shots": [
+    "ergot"
+   ]
+  },
+  {
+   "text": "Could fear alone make your body do this?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}
