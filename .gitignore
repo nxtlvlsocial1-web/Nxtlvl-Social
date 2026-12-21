@@ -195,3 +195,6 @@ afterdark-shadow-9x16/.hyperframes/
 afterdark-longform/out/
 afterdark-longform/engine/assets/vendor/
 afterdark-longform/engine/assets/town.js
+afterdark-truestories-9x16/out/
+afterdark-truestories-9x16/engine/assets/vendor/
+afterdark-truestories-9x16/engine/assets/*.js
