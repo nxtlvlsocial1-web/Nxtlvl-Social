@@ -740,6 +740,6 @@ const SHOTS = {
     van("dawn"); FIREM.opacity = .9; fireSky(.75); sunGlow([0, .25, -1], 0xff9040, 1.8); grade.uniforms.uWarm.value = .18; showB(SEM, true); SPOON.visible = false;
     standB(SEM, VX, -.9, -.3, 3, { hp: -.1, hy: -.08, a: [[.45, .28], [.45, .28]] }); faceB(SEM, { e: "wide", b: "worry", m: "O", noBlink: true });
     const f = at(SEM); frame([f[0] - .75, f[1] - .1, f[2] + 2.0], f, 46, 3, 0, -.48, -.08);
-    skyAt(VFB, -.02, .6, 300, 10); keyOn(SEM, 2.0, 0xffa860, 1.6, .2, -.3, PL[1]);
+    CL_DAY.visible = false; skyAt(VFB, -.16, .56, 300, 10); keyOn(SEM, 2.0, 0xffa860, 1.6, .2, -.3, PL[1]);
   },
 };
