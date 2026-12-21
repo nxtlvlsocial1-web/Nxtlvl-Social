@@ -198,38 +198,39 @@ def floor13(C, M, tl, add):
 
 
 def nightshift(C, M, tl, add):
-    add("hit", C["store"]["s"] + .02, .5); add("bell", C["store"]["s"] + .4, .6)
+    add("hit", C["store"]["s"] + .02, .5); add("bell", C["store"]["s"] + .4, .45)
     add("paper", C["list"]["s"] + .1, .7)
-    for k in ("aisles", "monitor"):
-        add("tick", C[k]["s"] + .2, .2)
-    add("bell", C["coat"]["s"] + .1, .8)
-    for t0 in np.arange(C["coat"]["s"] + .4, C["coat"]["s"] + 2.2, .55):
+    for t0 in np.arange(C["coat"]["s"] + .15, C["coat"]["s"] + 3.9, .52):
         add("stepT", t0, .8)
-    add("swell", C["sign"]["s"] + .1, 1.0); add("glitch", C["sign"]["s"] + 1.2, .4); add("buzzon", C["sign"]["s"] + 1.2, 1.0)
+    add("swell", C["sign"]["s"] - .35, 1.0); add("glitch", C["sign"]["s"] + 1.2, .4); add("buzzon", C["sign"]["s"] + 1.2, 1.0)
     add("glitch", C["cam4"]["s"] + .05, .35)
     add("heart", (C["cam4"]["s"] + 1.0, C["freeze"]["e"]), 1.0)
-    add("tick", C["clock"]["s"] + .4, .6); add("switch", C["hide"]["s"] + .1, 1.0)
-    add("bell1", C["once"]["s"] + .2, 1.0)
-    for i, t0 in enumerate(np.arange(C["once"]["s"] + 1.4, C["once"]["e"] - .1, .6)):
-        add("stepT", t0, .7 * (1 - i * .08))
+    add("beep", C["clock"]["s"] + 1.0, 1.0); add("switch", C["hide"]["s"] + .28, 1.0)
+    add("bell1", C["once"]["s"] + .15, 1.0)
+    for i, t0 in enumerate(np.arange(C["once"]["s"] + .7, C["once"]["e"] - .1, .56)):
+        add("stepT", t0, .45 + .1 * i)
     add("bell", C["morning"]["s"] + .2, .7)
+    add("scribble", (C["end"]["s"] + .7, C["end"]["s"] + 2.0), 1.0)
 
 
 def downstairs(C, M, tl, add):
-    add("hit", C["text1"]["s"] + .02, .5); add("buzz", C["text1"]["s"] + .2, 1.0)
+    add("hit", C["text1"]["s"] + .02, .5); add("buzz", C["text1"]["s"] + 1.3, 1.0)
     add("hum", (C["landing"]["s"] + .3, C["stop"]["s"] + .25), 1.0)
     for t0 in np.arange(C["stairs"]["s"] + .1, C["stairs"]["s"] + 1.6, .55):
         add("stepW", t0, .8)
     add("buzz", C["stairs"]["e"] - 1.3, 1.0)
+    add("buzz", C["text2"]["s"] + .2, .7); add("buzz", C["text2"]["s"] + 1.55, .8)
     add("swell", C["shadow"]["s"] + .1, 1.0)
     for t0 in np.arange(C["runup"]["s"], C["runup"]["e"] + .2, .26):
         add("stepW", t0, 1.1)
     add("thud", C["hide"]["s"] + .4, 1.0)
     for i, t0 in enumerate(np.arange(C["slippers"]["s"] + .2, C["slippers"]["e"] - 1.2, .85)):
         add("stepW", t0, .5 + i * .1)
+    add("creak", C["slippers"]["s"] + 1.2, .8)
     add("heart", (C["slippers"]["s"] + 1.0, C["text3"]["e"]), 1.0)
-    add("buzz", C["text3"]["s"] + .1, .8)
+    add("buzz", C["text3"]["s"] + .1, .8); add("buzz", C["text3"]["s"] + 1.45, .6); add("buzz", C["text3"]["s"] + 2.05, .6)
     add("door", C["front"]["s"] + .3, 1.0)
+    add("heart", (C["both"]["s"] + .3, C["end"]["s"] + 1.0), .9)
 
 
 STORY = {
@@ -237,11 +238,11 @@ STORY = {
                 "beds": {"lift": "lift", "panel": "lift", "doors": "fluor", "hall": "fluor", "door": "fluor", "key": "fluor", "run": "fluor", "real": "fluor",
                          "door2": "fluor", "phone": "fluor", "under": "fluor", "end": "fluor", "inside": "room", "dinner": "room", "tv": "tv", "feed": "tv"},
                 "whoosh": ["inside", "feed", "real", "end"]},
-    "nightshift": {"fn": nightshift, "root": 38, "pulse": [("sign", "sign")],
-                   "beds": {"store": "outside", "morning": "outside", "never": "store", "hide": "night", "once": "night", "end": "night"}, "bed0": "store",
+    "nightshift": {"fn": nightshift, "root": 38, "brand_off": ["freeze", "hide"], "pulse": [("sign", "sign")],
+                   "beds": {"store": "outside", "never": "outside", "hide": "night", "once": "night", "monitor": "tv", "cam4": "tv"}, "bed0": "store",
                    "whoosh": ["list", "monitor", "clock", "morning", "end"]},
-    "downstairs": {"fn": downstairs, "root": 39, "pulse": [("stop", "shadow")],
-                   "beds": {}, "bed0": "night", "whoosh": ["text2", "runup", "front", "end"]},
+    "downstairs": {"fn": downstairs, "root": 39, "brand_off": [("text1", 3.0), "text2", "shadow", ("text3", 1.15)], "pulse": [("stop", "shadow")],
+                   "beds": {"landing": "night", "hide": "room", "front": "night", "both": "room"}, "bed0": "room", "whoosh": ["text2", "runup", "front", "end"]},
 }
 
 
@@ -294,7 +295,7 @@ def score(tl, D):
         elif kind == "slide": put(sfx, slide(), at, g)
         elif kind == "step": put(sfx, step(.55 * g), at + RNG.uniform(-.02, .02), 1, RNG.uniform(-.15, .15))
         elif kind == "stepT": put(sfx, step(.5 * g, .8), at, 1, RNG.uniform(-.2, .2))
-        elif kind == "stepW": put(sfx, step(.7 * g, .35) + creak(.18, 400) * .6 * g, at, 1, RNG.uniform(-.2, .2))
+        elif kind == "stepW": put(sfx, step(.7 * g, .35) + creak(.2, 400) * .6 * g, at, 1, RNG.uniform(-.2, .2))
         elif kind == "tick": n = int(.06 * SR); put(sfx, hp(noise(n), 2500) * env(n, .001, .012) * .5 * g, at, 1, .2)
         elif kind == "keys": put(sfx, S["keys"][: int(.6 * SR)], at, .5 * g); put(sfx, S["click"], at + .45, .5 * g)
         elif kind == "creak": put(sfx, creak(1.2), at, g)
@@ -326,6 +327,13 @@ def score(tl, D):
         elif kind == "heart": heart(at[0], at[1], g)
         elif kind == "thud": n = int(.5 * SR); put(sfx, lp(noise(n), 150, 4) * env(n, .005, .09) * 2.0 * g, at)
         elif kind == "door": put(sfx, creak(1.4, 170), at, g); put(sfx, thump(.8), at + 1.3)
+        elif kind == "beep":
+            for k in range(2):
+                n = int(.07 * SR); ts = np.arange(n) / SR; put(sfx, np.sin(2 * np.pi * 2093 * ts) * np.clip(np.minimum(ts / .004, (.07 - ts) / .004), 0, 1) * .09 * g, at + k * .13)
+        elif kind == "scribble":
+            a, b = at; n = int((b - a) * SR); ts = np.arange(n) / SR
+            env_s = (np.sin(2 * np.pi * 7 * ts + 3 * np.sin(2 * np.pi * 1.3 * ts)) > -.2).astype(float); env_s = lp(env_s, 40)
+            put(sfx, bp(noise(n), 2500, 7000) * env_s * .05 * g, a, 1, -.1)
     D["fn"](C, {}, tl, add)
     for o in tl["ov"]:
         if o["kind"] == "stamp":
@@ -427,8 +435,9 @@ def write_ass(tl, D, path):
     dur, end_at = tl["duration"], tl["end_at"]
     CS = {c["id"]: c for c in tl["cues"]}
     segs = [[CS[D["brand_from"]]["s"] if D.get("brand_from") else 0, end_at - .1]]   # off while a shot needs the top of frame
-    for k in D.get("brand_off", []):
-        a, b = CS[k]["s"], CS[k]["e"]; seg = segs[-1]
+    for k in D.get("brand_off", []):               # a cue id, or (cue id, seconds in) to go off partway through the shot
+        k, off = (k, 0) if isinstance(k, str) else k
+        a, b = CS[k]["s"] + off, CS[k]["e"]; seg = segs[-1]
         if seg[0] < a < seg[1]:
             segs[-1] = [seg[0], a]; segs.append([b, seg[1]])
     for a, b in segs:
@@ -452,13 +461,14 @@ def write_ass(tl, D, path):
         a, b, k, tx = o["s"], o["e"], o["kind"], o["text"]
         if k == "hook":
             y = o.get("y", 820)
-            E(a, b - .05, "Hook", r"{\pos(540," + str(y) + r")\fscx150\fscy150\alpha&HFF&\t(0,160,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + r"\N".join(tx.rsplit(" ", 1)) if len(tx) > 9 else
+            E(a, b - .05, "Hook", r"{\pos(540," + str(y) + r")\fscx150\fscy150\alpha&HFF&\t(0,160,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + r"\N".join(tx.rsplit(" ", 1)) if len(tx) > 12 else
               r"{\pos(540," + str(y) + r")\fscx150\fscy150\alpha&HFF&\t(0,160,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + tx, 3)
         elif k == "stamp":
-            w = int(len(tx) * 100 + 70); h = 180; sy = o.get("y", 760)
+            sc = min(1.0, 880 / (len(tx) * 100 + 70))          # long stamps shrink to fit inside the side margins
+            w = int((len(tx) * 100 + 70) * sc); h = int(180 * sc); sy = o.get("y", 760)
             box = rf"{{\an5\pos(540,{sy})\frz-8\p1\bord8\3c{RED}\1c&H0A0A0A&\1a&H5A&\shad0\fscx165\fscy165\t(0,130,\fscx100\fscy100)\fad(110,160)}}m 0 0 l {w} 0 l {w} {h} l 0 {h}{{\p0}}"
             E(a, b, "Stamp", box, 4)
-            E(a, b, "Stamp", rf"{{\an5\pos(540,{sy + 4})\frz-8\c{RED}\fscx165\fscy165\alpha&HFF&\t(0,130,\fscx100\fscy100\alpha&H00&)\fad(0,160)}}" + tx, 4)
+            E(a, b, "Stamp", rf"{{\an5\pos(540,{sy + 4})\frz-8\fs{round(140 * sc)}\c{RED}\fscx165\fscy165\alpha&HFF&\t(0,130,\fscx100\fscy100\alpha&H00&)\fad(0,160)}}" + tx, 4)
         elif k == "label":
             E(a, b, "Label", r"{\pos(80,380)\fad(150,150)}" + tx, 3)
         elif k == "fact":

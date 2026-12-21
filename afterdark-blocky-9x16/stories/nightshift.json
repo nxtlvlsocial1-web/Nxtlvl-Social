@@ -37,7 +37,8 @@
      "kind": "fact",
      "text": "RULE 1",
      "sub": "NEVER GO INTO AISLE 9",
-     "at": 0
+     "at": 0,
+     "y": 1050
     }
    ]
   },
@@ -89,8 +90,9 @@
     {
      "kind": "fact",
      "text": "RULE 2",
-     "sub": "IF CAM 4 ISN'T EMPTY, DON'T TURN AROUND",
-     "at": 0
+     "sub": "IF CAM 4 ISN'T EMPTY,\\NDON'T TURN AROUND",
+     "at": 0,
+     "y": 440
     }
    ]
   },
@@ -99,13 +101,7 @@
    "shots": [
     "cam4"
    ],
-   "ov": [
-    {
-     "kind": "label",
-     "text": "CAM 4 \u00b7 03:30",
-     "at": 0
-    }
-   ]
+   "ov": []
   },
   {
    "text": "I didn't turn around.",
