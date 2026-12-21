@@ -1,0 +1,98 @@
+file: 04
+title: The October Truck
+yt_title: Every October a Moving Truck Comes to My Street. Nobody Ever Moves Out. | AFTERDARK FILES 04
+---
+[scene truck_dawn_22]
+Every October first, a moving truck parks in front of twenty two Maple Street. Someone always moves in. In thirty years, nobody on my street has ever seen anyone move out.
+
+[scene house22_dark]
+I was fifteen when I decided to watch, to see how they leave. I saw. And now I'm the one who has to stay up every September.
+
+[title]
+
+[scene street_autumn]
+Twenty two Maple Street is a nice house. That's the thing nobody understands when I tell this story. It isn't a creepy house. It's yellow. It has a porch swing, and a big maple tree out front that turns bright red every fall. It looks like the house on a cereal box.
+
+And every single year, a different family lives in it.
+
+[card OCTOBER FIRST]
+[scene truck_dawn_22]
+It always goes the same way. At sunrise on October first, a blue moving truck pulls up. White box on the back. The word moving, painted on the side. Two movers in caps get out. They never take their caps off. They never say a word. They carry in boxes, and a couch, and beds, and a family walks in behind them. A mom, a dad, usually a kid. By lunchtime, the truck is gone, and the new family is waving at everyone like they've lived there forever.
+
+My mom said it was a rental. Corporate housing. People move for work. But my mom also crossed the street when she walked past twenty two. Every time.
+
+[card THE COUNT]
+[scene notebook_card]
+When I was fifteen, my best friend Priya and I started a notebook. We called it the October file. We went back through old yearbooks and church directories and the little neighborhood newsletter, and we made a list of every family that had ever lived at twenty two. We found twenty eight of them. Twenty eight families. Twenty eight years.
+
+Every family arrived on October first. And every family was gone by October first the next year. Nobody remembered a goodbye party. Nobody remembered a for sale sign. Nobody remembered a truck taking anything away.
+
+[card OWEN]
+[scene kids_walkie]
+That year, the family at twenty two had a little boy named Owen. He was ten. He had a red bike and a pair of walkie talkies, and since Priya and I were the only kids on the street, he gave us one. Every night, around nine, he would click on and say, Owen to Maple Street, Owen to Maple Street, anything weird out there? And we would say, negative, Owen. All quiet.
+
+He was a sweet kid. He told terrible jokes. And he had no idea where he lived before twenty two Maple Street.
+
+I asked him once. Just casually. Where did you guys move from? And he got this look, like I had asked him what color Tuesday was. Then he said, we didn't move from anywhere. We were always here.
+
+[card SEPTEMBER THIRTIETH]
+[scene house22_dark]
+On the last night of September, Owen clicked on at nine, like always. But he didn't make a joke. He said, my mom says we're moving tomorrow. I said, where? He said, she won't tell me. She's not packing anything. She's just sitting in the kitchen with her coat on.
+
+Then he said, can you watch? Please. Can you watch, so somebody knows?
+
+[scene bedroom_view_22]
+So I watched. Priya slept over, and we sat on my bedroom floor with the lights off and the walkie talkie between us, looking across the street at twenty two.
+
+At eleven, every light in that house went off at once. Not one by one. All at once. Like somebody pulled a plug.
+
+At midnight, the truck came.
+
+[card MIDNIGHT]
+[scene truck_midnight]
+It was the same truck. Blue cab. White box. Moving on the side. But it didn't come from the end of the street. It was just there. I blinked, and it was parked in front of twenty two, with its headlights off and its back door already open, and the ramp down on the grass.
+
+The movers got out. They stood on either side of the ramp. And the front door of twenty two opened.
+
+[scene family_ramp]
+Owen's family walked out. The mom in her coat. The dad holding a coffee mug. Owen in his pajamas, holding his walkie talkie. They walked across the lawn, calm, like people walking to a bus, and they walked up the ramp. Into the truck. There was furniture in there. I could see it in the dark. A couch. Beds. A kitchen table with cereal bowls still on it. Their furniture. Already packed. Like it had never been unpacked at all.
+
+Priya grabbed my arm so hard she left a bruise. The walkie talkie crackled. And Owen's voice, really quiet, said, Lily? Are you watching?
+
+I said yes. I said, Owen, get out of the truck.
+
+He said, it's okay. It's like this every year. I just wanted somebody to see.
+
+[scene truck_fog]
+The movers closed the doors. The truck drove to the end of Maple Street, where the road curves into the trees. Its taillights went into the fog. And they didn't come out the other side.
+
+[card OCTOBER FIRST, AGAIN]
+[scene truck_dawn_22]
+I didn't sleep. At sunrise, I was at my window, and the truck was back. Parked in front of twenty two, like it had been there all along. The movers got out. They carried in boxes. A couch. Beds. A kitchen table. And then a family walked in behind them. A mom. A dad. And a little boy, with a red bike.
+
+[scene kids_walkie]
+It was Owen. Same face. Same pajamas under his jacket. He looked right at me on my porch, and he waved, the polite way you wave at a stranger. He didn't know me. He had never met me in his life.
+
+That night at nine, the walkie talkie clicked on. And Owen's voice said, Owen to Maple Street. Anything weird out there?
+
+I couldn't answer. Priya had to do it. Negative, Owen. All quiet.
+
+[card THE PHOTOS]
+[scene photo_album_card]
+But that isn't the part that keeps me up. The part that keeps me up happened a week later, when I went looking for a baby picture for a school project. I went through every photo album in our house. My mom's albums. The shoebox in the hall closet. And there are pictures of me as a kid. Lots of them. Birthday parties, Halloween, the beach.
+
+But every single one of them was taken on Maple Street. There is not one picture of us anywhere else. Not one picture of me younger than four. And the oldest photo in the whole house, the very first page of the very first album, is a picture of my parents, holding me, standing in front of a blue moving truck. On the back, in my mom's handwriting, it just says, October first.
+
+[card NOW]
+[scene kitchen_boxes]
+That was eleven years ago. I still live on Maple Street. So do my parents. Every year, at the end of September, I stay up all night by my window. Owen's family has been at twenty two for eleven years now, every single one of them starting on October first. He's still ten.
+
+And every year, I check the walkie talkie, and I watch the truck. So somebody knows.
+
+But this year, something changed. Tomorrow is October first. And tonight, my mom is sitting in our kitchen. She isn't packing anything.
+
+She's just sitting there. With her coat on.
+
+[outro]
+[scene street_autumn]
+That was file zero four, from AFTERDARK FILES. Watch your street this October. And tell me in the comments: what is the oldest photo in your house?

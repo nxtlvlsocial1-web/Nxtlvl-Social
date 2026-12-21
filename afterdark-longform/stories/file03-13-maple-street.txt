@@ -1,0 +1,106 @@
+file: 03
+title: 13 Maple Street
+yt_title: I Delivered Pizza to 13 Maple Street. There Is No 13 Maple Street. | AFTERDARK FILES 03
+---
+[scene mailboxes_11_15]
+Maple Street goes eleven, fifteen, seventeen. There is no thirteen. I know, because I delivered pizza on that street every weekend for two years.
+
+[scene house13_night]
+So the night I got an order for thirteen Maple Street, I almost cancelled it. I really wish I had.
+
+[title]
+
+[scene pizza_car_street]
+My name is Marcus. When I was nineteen, I drove nights for Gino's Pizza, out by the highway. Fridays were the worst. Drunk college kids, wrong addresses, a guy who once paid me in quarters out of a fish tank. You stop being surprised by anything.
+
+[card 11:52 PM]
+[scene phone_order]
+The order came in at eleven fifty two. One large cheese. Pay at the door. Thirteen Maple Street. And in the delivery notes, one line. Please knock three times. Do not ring the bell. The bell is for him.
+
+I showed it to my manager, Ray. He laughed and said, maybe it's a new build. Just go.
+
+[scene pizza_car_street]
+So I went.
+
+[card THIRTEEN]
+[scene house13_night]
+I drove past number eleven. And then, where there should have been the empty strip of lawn before number fifteen, there was a house. Tall. Narrow. Squeezed in so tight between the other two that its gutters almost touched theirs. The porch light was on. And on the mailbox, in old brass numbers, it said thirteen.
+
+I sat in the car for a full minute. I had driven that street a hundred times. That house had never been there. I would have noticed a house.
+
+But the porch light was on. And the pizza was getting cold. So I got out.
+
+[scene house13_door]
+The doorbell was right there. A little glowing button. I remember my finger actually moving toward it, out of pure habit. Then I remembered the note.
+
+I knocked. Three times.
+
+The door opened about four inches. A woman's hand came through the gap. An older woman, with a gold ring and a sleeve of pale blue cardigan. She took the pizza, and she put an envelope in my hand. Then, through the gap, very quietly, she said, you knocked.
+
+I said, yeah, the note said to.
+
+She said, nobody reads the note. The others always ring. Then the door closed.
+
+[scene empty_lot_night]
+I got back in my car. I opened the envelope. Exact change, and a fifty dollar tip, in old bills. Really old. When I looked up again, to wave, the house was gone. Number eleven. A strip of dark lawn. Number fifteen. That was it.
+
+[card THE LIBRARY]
+[scene newspaper_card]
+I didn't sleep that night. The next morning, I went to the county library and asked about Maple Street. The librarian was an old guy who had lived in town forever, and when I said thirteen, he stopped smiling.
+
+He found it on the microfilm. A tiny article from nineteen eighty seven. Thirteen Maple Street, demolished after the family who lived there moved out, quote, overnight, unquote. No forwarding address. The house had been empty for a year. The city tore it down. Nothing was ever built on the lot.
+
+I asked if it said anything else. He scrolled down. Underneath, in a little sidebar, there was a list of local missing persons for that year. Three names. All three of them, it said, had last been seen on the job. A mailman. A newspaper boy. A pizza driver.
+
+[card EVERY FRIDAY]
+[scene phone_order]
+The next Friday, at eleven fifty two, the order came in again. One large cheese. Thirteen Maple Street. Knock three times. Do not ring the bell.
+
+I should have said no. I know. But I kept thinking about the woman's hand. About how she said nobody reads the note. It didn't sound like a threat. It sounded like she was relieved.
+
+So I went. And I knocked. And she took the pizza. And the house was gone when I looked back.
+
+[scene house13_night]
+That became my Friday. Eleven fifty two, every week, for two months. She always said something small through the gap. Thank you, Marcus. Drive safe. It's cold tonight. I never told her my name. It was never on the receipts.
+
+One night she said something different. She said, he's getting closer to the bell.
+
+I asked who. She didn't answer. She just closed the door a little faster than usual.
+
+[card THE LAST ORDER]
+[scene phone_order_last]
+The last order came on a Friday in December. Same time. Same pizza. But the note was different. It said, last order. Please ring the bell this time, Marcus.
+
+[scene house13_door]
+I stood on that porch for a long time. My finger was an inch from the button. Then the door opened by itself. All the way. And for the first time, I could see inside.
+
+[scene hallway_photos]
+It was a hallway. Long. Much longer than that narrow house could possibly be. And the walls were covered in framed photos. Hundreds of them. Every single one was a person holding something. A mailbag. A stack of newspapers. A pizza box. All of them smiling. Every photo looked a little older than the one before it, all the way down, until the photos were black and white.
+
+The frame closest to the door was empty. Just a white card behind the glass. And on the little brass plate underneath, it said Marcus.
+
+[scene house13_door]
+From somewhere deep in the house, I heard the woman's voice. Not through the gap. From far, far away. And she said, he's at the door now. Don't ring. Run.
+
+[card I RAN]
+[scene pizza_car_street]
+I left the pizza on the porch and I ran. I don't remember starting the car. I remember being on the highway, and the radio playing, and my hands shaking so hard I had to pull over. When I finally drove back past Maple Street in the morning, there was nothing between eleven and fifteen. Just lawn. Just frost.
+
+I quit Gino's that week. I never told Ray why.
+
+[card NOW]
+[scene mailboxes_11_15]
+That was six years ago. I don't deliver anything anymore. I don't even order delivery.
+
+But a few weeks ago, I drove past Gino's, and there was a new kid in the window. Nineteen, maybe. Big smile. Gino's shirt. And last Friday, at eleven fifty two, I got a text. From a number I didn't know. It was a photo of a delivery receipt. Thirteen Maple Street. And underneath, someone had typed, he's ringing it tonight. Tell the new one to knock.
+
+[scene house13_night]
+I drove to Gino's as fast as I could. The kid's car was already gone.
+
+I've been texting him all week. Knock, don't ring. Knock, don't ring.
+
+He hasn't texted back.
+
+[outro]
+[scene mailboxes_11_15]
+That was file zero three, from AFTERDARK FILES. If a house you've never seen ever has its porch light on for you, knock. Three times. And tell me in the comments: would you have rung the bell?

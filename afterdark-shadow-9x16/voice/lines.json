@@ -1,0 +1,262 @@
+{
+ "duration": 52.0,
+ "lines": [
+  {
+   "line": 1,
+   "take": "hook",
+   "text": "Everyone in this town has a shadow. Except me.",
+   "start": 0.1,
+   "end": 3.295,
+   "phrases": [
+    {
+     "text": "Everyone in this town has a shadow.",
+     "s": 0.1,
+     "e": 1.95
+    },
+    {
+     "text": "Except me.",
+     "s": 2.29,
+     "e": 3.295
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "take": "checked",
+   "text": "Sunlight. Streetlights. Mom's flashlight. Nothing.",
+   "start": 3.595,
+   "end": 7.68,
+   "phrases": [
+    {
+     "text": "Sunlight.",
+     "s": 3.595,
+     "e": 4.37
+    },
+    {
+     "text": "Streetlights.",
+     "s": 4.53,
+     "e": 5.385
+    },
+    {
+     "text": "Mom's flashlight.",
+     "s": 5.545,
+     "e": 6.605
+    },
+    {
+     "text": "Nothing.",
+     "s": 6.865,
+     "e": 7.68
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "take": "night",
+   "text": "One night, I found out where shadows go.",
+   "start": 7.98,
+   "end": 10.16,
+   "phrases": [
+    {
+     "text": "One night, I found out where shadows go.",
+     "s": 7.98,
+     "e": 10.16
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "take": "getup",
+   "text": "They get up. They play in the streets. They dance on the rooftops.",
+   "start": 10.56,
+   "end": 14.685,
+   "phrases": [
+    {
+     "text": "They get up.",
+     "s": 10.56,
+     "e": 11.39
+    },
+    {
+     "text": "They play in the streets.",
+     "s": 11.99,
+     "e": 13.145
+    },
+    {
+     "text": "They dance on the rooftops.",
+     "s": 13.345,
+     "e": 14.685
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "take": "wave",
+   "text": "And they could see me. Nobody had ever waved at me before.",
+   "start": 14.985,
+   "end": 18.765,
+   "phrases": [
+    {
+     "text": "And they could see me.",
+     "s": 14.985,
+     "e": 16.16
+    },
+    {
+     "text": "Nobody had ever waved at me before.",
+     "s": 16.61,
+     "e": 18.765
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "take": "years",
+   "text": "So I played with them. Every night. For four years.",
+   "start": 19.065,
+   "end": 22.54,
+   "phrases": [
+    {
+     "text": "So I played with them.",
+     "s": 19.065,
+     "e": 20.25
+    },
+    {
+     "text": "Every night.",
+     "s": 20.43,
+     "e": 21.28
+    },
+    {
+     "text": "For four years.",
+     "s": 21.5,
+     "e": 22.54
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "take": "ask",
+   "text": "Then I asked, why don't I have one?",
+   "start": 22.86,
+   "end": 25.215,
+   "phrases": [
+    {
+     "text": "Then I asked,",
+     "s": 22.86,
+     "e": 23.81
+    },
+    {
+     "text": "why don't I have one?",
+     "s": 24.01,
+     "e": 25.215
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "take": "quiet",
+   "text": "They went quiet. The smallest one pointed at the ground.",
+   "start": 25.515,
+   "end": 28.98,
+   "phrases": [
+    {
+     "text": "They went quiet.",
+     "s": 25.515,
+     "e": 26.595
+    },
+    {
+     "text": "The smallest one pointed at the ground.",
+     "s": 26.915,
+     "e": 28.98
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "take": "rule",
+   "text": "Shadows don't cast shadows.",
+   "start": 29.4,
+   "end": 31.06,
+   "phrases": [
+    {
+     "text": "Shadows don't cast shadows.",
+     "s": 29.4,
+     "e": 31.06
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "take": "twist",
+   "text": "I'm not a boy who lost his shadow. I'm a shadow who lost his boy.",
+   "start": 31.56,
+   "end": 35.885,
+   "phrases": [
+    {
+     "text": "I'm not a boy who lost his shadow.",
+     "s": 31.56,
+     "e": 33.64
+    },
+    {
+     "text": "I'm a shadow who lost his boy.",
+     "s": 34.08,
+     "e": 35.885
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "take": "moved",
+   "text": "He moved away four years ago.",
+   "start": 36.485,
+   "end": 38.185,
+   "phrases": [
+    {
+     "text": "He moved away four years ago.",
+     "s": 36.485,
+     "e": 38.185
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "take": "truck",
+   "text": "Tonight, a truck stopped on Maple Street. And the boy who stepped out had no shadow.",
+   "start": 38.545,
+   "end": 43.865,
+   "phrases": [
+    {
+     "text": "Tonight, a truck stopped on Maple Street.",
+     "s": 38.545,
+     "e": 40.7
+    },
+    {
+     "text": "And the boy who stepped out",
+     "s": 41.06,
+     "e": 42.465
+    },
+    {
+     "text": "had no shadow.",
+     "s": 42.765,
+     "e": 43.865
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "take": "outro",
+   "text": "What does your shadow do while you sleep? Follow for the next file.",
+   "start": 48.165,
+   "end": 51.85,
+   "phrases": [
+    {
+     "text": "What does your shadow do while you sleep?",
+     "s": 48.165,
+     "e": 50.025
+    },
+    {
+     "text": "Follow for the next file.",
+     "s": 50.475,
+     "e": 51.85
+    }
+   ]
+  }
+ ]
+}
