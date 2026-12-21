@@ -17,6 +17,6 @@ the card's message, "Ask Ely", end card with elytarot.com.
 | pressure | "log kya kahenge": marks, job, marriage opinions | Strength |
 
 Build: build/scripts.py (copy) -> build/voice.py (Kokoro VO + whisper words) -> build/make.py <ep> (all six pages) ->
-build/mix_audio.py -> build/snap.sh <ep> "t1,t2" -> build/render_final.sh (detached; VER=draft1 by default).
+build/mix_audio.py -> build/snap.sh <ep> "t1,t2" -> build/render_final.sh (detached; VER=v1 by default; v1 finals delivered 21 Dec 2026, Drive folder "Ely Tarot - 2027 reels").
 Tamil and Telugu: same scenes and timings plan; need translated scripts checked by a native speaker and a voice that
 speaks them (Kokoro has none; ElevenLabs eleven_v4 does, once credits reset or are topped up).

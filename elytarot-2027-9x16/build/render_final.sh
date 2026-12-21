@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Ely Tarot 2027 x6 (problem -> Ely Tarot): renders at delivery quality, 1080x1920, one after another.
-# VER names the output version (default draft1); render finals only after the preview is approved.
+# VER names the output version (default v1, the approved finals).
 # e.g. VERSIONS="job house" VER=v1
 # Each pass regenerates index.html via build/make.py. Run detached, on its own line:
 #   setsid nohup bash build/render_final.sh > /dev/null 2>&1 < /dev/null &
@@ -10,7 +10,7 @@ mkdir -p renders
 LOG=renders/final.log; : > "$LOG"
 for V in ${VERSIONS:-preg job house marry reunion pressure}; do
   python3 build/make.py "$V" >> "$LOG" 2>&1 || exit 1
-  OUT=renders/elytarot_2027-${V}_reels_9x16_${VER:-draft1}.mp4
+  OUT=renders/elytarot_2027-${V}_reels_9x16_${VER:-v1}.mp4
   echo "== $V $(date +%T)" >> "$LOG"
   npx --yes hyperframes@0.9.93 render --quality delivery -w 3 -o "$OUT" >> "$LOG" 2>&1
   RC=$?
