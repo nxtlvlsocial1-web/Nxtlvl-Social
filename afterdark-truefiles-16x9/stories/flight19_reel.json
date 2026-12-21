@@ -1,0 +1,21 @@
+{
+ "key": "flight19_reel",
+ "file": "TRUE FILE 02",
+ "title": "Flight 19",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "semi": -0.8,
+ "size": [1080, 1920],
+ "say": [["\\b1945\\b", "nineteen forty-five"], ["\\b1991\\b", "nineteen ninety-one"], ["Flight 19", "Flight Nineteen"]],
+ "lines": [
+  {"text": "In 1945, five Navy bombers took off from Florida on a training flight. None of them ever came back.", "shots": ["r_hook"], "ov": [{"kind": "hook", "text": "THEY NEVER CAME BACK", "at": 0, "to": 9, "y": 520}]},
+  {"text": "Ninety minutes in, the leader radioed that both of his compasses were out.", "shots": ["r_compass"]},
+  {"text": "He was sure he was over the Florida Keys. He was actually near the Bahamas.", "shots": ["r_keys"]},
+  {"text": "Someone in the flight was heard saying, if we could just fly west, we would get home.", "shots": ["r_west"]},
+  {"text": "Night fell. Fuel ran low. Then the radio went quiet.", "shots": ["r_night"]},
+  {"text": "A rescue plane with thirteen men took off to find them. It vanished too.", "shots": ["r_mariner"], "ov": [{"kind": "fact", "text": "27 MEN", "sub": "lost in one night", "at": 9, "y": 560}]},
+  {"text": "Hundreds of ships and planes searched for days. They found nothing.", "shots": ["r_search"]},
+  {"text": "In 1991, five Avengers were found on the sea floor. Their numbers did not match.", "shots": ["r_wreck"], "ov": [{"kind": "stamp", "text": "NO MATCH", "at": 11, "y": 640}]},
+  {"text": "What do you think happened to Flight 19?", "shots": ["r_end"], "end": true}
+ ]
+}

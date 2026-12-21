@@ -1,0 +1,443 @@
+{
+ "key": "flight19",
+ "file": "TRUE FILE 02",
+ "title": "The Lost Patrol",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "semi": -0.8,
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1945\\b",
+   "nineteen forty-five"
+  ],
+  [
+   "\\b1991\\b",
+   "nineteen ninety-one"
+  ],
+  [
+   "\\b2:10 PM\\b",
+   "two ten P.M."
+  ],
+  [
+   "\\b3:40\\b",
+   "three forty"
+  ],
+  [
+   "\\b7:27 PM\\b",
+   "seven twenty-seven P.M."
+  ],
+  [
+   "\\bTBM\\b",
+   "T.B.M."
+  ],
+  [
+   "\\bPBM\\b",
+   "P.B.M."
+  ],
+  [
+   "\\b5th\\b",
+   "fifth"
+  ],
+  [
+   "Flight 19",
+   "Flight Nineteen"
+  ],
+  [
+   "\\b2,500\\b",
+   "twenty-five hundred"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "At 3:40 in the afternoon, a Navy flight instructor over the Atlantic pressed his radio button and said something no pilot ever wants to say.",
+   "shots": [
+    "o_sea",
+    [
+     "o_compass",
+     24
+    ]
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "DEC 5, 1945  ·  3:40 PM",
+     "at": 0
+    }
+   ],
+   "fx": [
+    {
+     "text": "Both of my compasses are out.",
+     "voice": "am_onyx",
+     "speed": 0.95,
+     "semi": -1,
+     "proc": "radio",
+     "gain": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Five planes. Fourteen men. Within hours, every one of them would vanish, and so would the plane sent to find them.",
+   "shots": [
+    "o_dusk"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "VANISHED",
+     "at": 14
+    }
+   ]
+  },
+  {
+   "text": "This is the story of Flight 19.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE LOST PATROL",
+     "sub": "The disappearance of Flight 19",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "December 5th, 1945. Naval Air Station Fort Lauderdale, Florida. The war has been over for three months.",
+   "shots": [
+    "base"
+   ],
+   "chapter": "THE TRAINING FLIGHT",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NAS FORT LAUDERDALE  ·  DEC 5, 1945",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "On the flight line sit five TBM Avengers. Big, tough torpedo bombers, each built for a crew of three.",
+   "shots": [
+    "avengers"
+   ]
+  },
+  {
+   "text": "Their mission is a routine training flight, called Navigation Problem Number One.",
+   "shots": [
+    "brief"
+   ]
+  },
+  {
+   "text": "Fly east to a reef called Hens and Chickens Shoals and practice bombing. Keep going east. Turn north over Grand Bahama. Then turn southwest, and come home.",
+   "shots": [
+    "map_plan"
+   ],
+   "ov": [
+    {
+     "kind": "list",
+     "items": [
+      "EAST TO HENS AND CHICKENS SHOALS",
+      "PRACTICE BOMBING RUNS",
+      "NORTH OVER GRAND BAHAMA",
+      "SOUTHWEST, BACK TO BASE"
+     ],
+     "marks": [
+      0,
+      11,
+      18,
+      22
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The flight leader is Lieutenant Charles Taylor, an instructor with about 2,500 hours in the air. His students are in the last stage of their training.",
+   "shots": [
+    "taylor"
+   ]
+  },
+  {
+   "text": "At 2:10 PM, Flight 19 takes off into a clear sky.",
+   "shots": [
+    "takeoff"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "TAKEOFF  ·  2:10 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The bombing runs go fine. The planes turn and keep heading east, out over the open sea.",
+   "shots": [
+    "bombing"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Then, at about 3:40, a pilot flying near Fort Lauderdale hears Taylor on the radio.",
+   "shots": [
+    "cox"
+   ],
+   "chapter": "THE COMPASSES",
+   "n": "02"
+  },
+  {
+   "text": "Taylor says both of his compasses are out. And he says he is sure he is over the Florida Keys.",
+   "shots": [
+    "taylor_ckp"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "\"I'M SURE I'M IN THE KEYS\"",
+     "sub": "Lt. Charles Taylor, about 3:40 PM",
+     "at": 3,
+     "x": 960,
+     "fs": 76
+    }
+   ]
+  },
+  {
+   "text": "But the Keys are far to the southwest. By the flight plan, Taylor should have been over the Bahamas.",
+   "shots": [
+    "map_keys"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "The other pilot, Lieutenant Robert Cox, gives him simple advice. Put the sun on your port wing, and fly north up the coast to Fort Lauderdale.",
+   "shots": [
+    "cox_cu"
+   ]
+  },
+  {
+   "text": "If they really were over the Keys, that would bring them home. But they were not over the Keys.",
+   "shots": [
+    "islands"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Flying north and east from the Bahamas, there is no coast. Only open ocean.",
+   "shots": [
+    "open_sea"
+   ],
+   "chapter": "LOST",
+   "n": "03"
+  },
+  {
+   "text": "On the radio, the flight turns one way, then another. East. West. Northeast again.",
+   "shots": [
+    "map_wander"
+   ]
+  },
+  {
+   "text": "Then, a few minutes before five, someone in the flight is heard on the radio, saying what the students may have been thinking all along.",
+   "shots": [
+    "student"
+   ],
+   "fx": [
+    {
+     "text": "If we could just fly west, we would get home.",
+     "voice": "am_liam",
+     "speed": 1.0,
+     "semi": 0,
+     "proc": "radio",
+     "gain": 0.95
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "But the sun is going down. The weather is getting worse. The sea below is rough.",
+   "shots": [
+    "dusk_sea"
+   ]
+  },
+  {
+   "text": "Fuel is running low. Taylor tells the others that when the first plane drops below ten gallons, they will all go down together.",
+   "shots": [
+    "night_form"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "10 GALLONS",
+     "sub": "\"we all go down together\"",
+     "at": 6,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Not long after, the radio goes quiet. Flight 19 is never heard from again.",
+   "shots": [
+    "night_ditch"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "On the ground, the Navy is already sending help. At 7:27 PM, a PBM Mariner flying boat takes off with thirteen men aboard.",
+   "shots": [
+    "mariner"
+   ],
+   "chapter": "THE RESCUE",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "BANANA RIVER  ·  7:27 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Mariners were big, slow planes, and crews said their fuel fumes made them flying gas tanks.",
+   "shots": [
+    "mariner_fly"
+   ]
+  },
+  {
+   "text": "That night, a tanker called the Gaines Mills reports flames on the water, and later, a slick of fuel where they had burned.",
+   "shots": [
+    "tanker"
+   ]
+  },
+  {
+   "text": "The Mariner never comes back. Not one of its thirteen men is ever found.",
+   "shots": [
+    "flames"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "27 MEN",
+     "sub": "lost in one night",
+     "at": 6,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "At first light, a huge search begins. Hundreds of planes and ships comb the ocean for days.",
+   "shots": [
+    "search"
+   ],
+   "chapter": "THE SEARCH",
+   "n": "05"
+  },
+  {
+   "text": "They find nothing. No wreckage. No life rafts. Not one trace of the five Avengers.",
+   "shots": [
+    "search_sea"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOTHING FOUND",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "text": "A Navy board looks into what happened, and it blames Charles Taylor. It says he mistook the islands for the Keys.",
+   "shots": [
+    "report"
+   ]
+  },
+  {
+   "text": "Taylor's mother refuses to accept it. She fights for her son. And in the end, the Navy changes its finding to cause unknown.",
+   "shots": [
+    "mother"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "CAUSE UNKNOWN",
+     "at": 13
+    }
+   ]
+  },
+  {
+   "text": "Years later, writers made Flight 19 the most famous story of a stretch of sea they called the Bermuda Triangle.",
+   "shots": [
+    "magazine"
+   ],
+   "chapter": "THE LEGEND",
+   "n": "06"
+  },
+  {
+   "text": "Then, in 1991, a team hunting for shipwrecks off the Florida coast found five Avengers on the sea floor.",
+   "shots": [
+    "wreck"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "OFF FORT LAUDERDALE  ·  1991",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Five planes. The same type. Not far from where Flight 19 began. It looked like the mystery was over.",
+   "shots": [
+    "wreck_cu"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "It was not. Their numbers did not match. They were not Flight 19.",
+   "shots": [
+    "wreck_num"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO MATCH",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "text": "To this day, the five Avengers and the fourteen men of Flight 19 have never been found.",
+   "shots": [
+    "file_closed"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Were they lost to a broken compass and a wrong guess? Or did the ocean keep a secret it has never given back?",
+   "shots": [
+    "dawn_sea"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "What do you think happened to Flight 19?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

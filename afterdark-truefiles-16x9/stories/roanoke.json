@@ -1,0 +1,403 @@
+{
+ "key": "roanoke",
+ "file": "TRUE FILE 03",
+ "title": "The Lost Colony",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "semi": -0.8,
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1587\\b",
+   "fifteen eighty-seven"
+  ],
+  [
+   "\\b1588\\b",
+   "fifteen eighty-eight"
+  ],
+  [
+   "\\b1590\\b",
+   "fifteen ninety"
+  ],
+  [
+   "\\b2012\\b",
+   "twenty twelve"
+  ],
+  [
+   "\\b117\\b",
+   "a hundred and seventeen"
+  ],
+  [
+   "\\b18th\\b",
+   "eighteenth"
+  ],
+  [
+   "C R O",
+   "C. R. O."
+  ],
+  [
+   "CROATOAN",
+   "Crow-uh-tone"
+  ],
+  [
+   "Croatoan",
+   "Crow-uh-tone"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "August 18th, 1590. An Englishman named John White rows ashore on a small island off the coast of America. Today is his granddaughter's third birthday.",
+   "shots": [
+    "o_row"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "ROANOKE ISLAND  \u00b7  AUG 18, 1590",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Three years ago, he left more than a hundred people here. His daughter. Her baby. His friends. He promised he would come back.",
+   "shots": [
+    "o_walk"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Now the houses are gone. The people are gone. And carved into a wooden post, there is just one word.",
+   "shots": [
+    "o_post"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "VANISHED",
+     "at": 8
+    }
+   ]
+  },
+  {
+   "text": "This is the story of the Lost Colony of Roanoke.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE LOST COLONY",
+     "sub": "The mystery of Roanoke Island",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "In the spring of 1587, three small ships sail from England for the New World. On board are 117 men, women and children.",
+   "shots": [
+    "ships"
+   ],
+   "chapter": "THE COLONY",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "117 COLONISTS",
+     "sub": "men, women and children",
+     "at": 18,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Their leader is John White. He has been to this coast before, as the artist of an earlier voyage, painting the people, the plants and the animals he found.",
+   "shots": [
+    "white"
+   ]
+  },
+  {
+   "text": "They are meant to settle farther north, on Chesapeake Bay. But at Roanoke Island, the ship's pilot refuses to take them any farther.",
+   "shots": [
+    "map_plan"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "So they stay. They repair the cottages left by an earlier English camp, and start to build a town.",
+   "shots": [
+    "settle"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "On August 18th, John White's daughter, Eleanor Dare, gives birth to a baby girl. They name her Virginia.",
+   "shots": [
+    "birth"
+   ],
+   "chapter": "VIRGINIA",
+   "n": "02",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "ROANOKE  \u00b7  AUG 18, 1587",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Virginia Dare is the first English child born in the Americas.",
+   "shots": [
+    "baby_cu"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "VIRGINIA DARE",
+     "sub": "the first English child born in the Americas",
+     "at": 0,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "But the colony is short of food and supplies, and winter is coming. Someone has to sail back to England for help.",
+   "shots": [
+    "council"
+   ]
+  },
+  {
+   "text": "The colonists ask John White to go. He does not want to leave his family. But in the end, he agrees.",
+   "shots": [
+    "white_sad"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Before he leaves, they agree on a sign. If they move, they will carve the name of the place they have gone. If they are in danger, they will carve a cross above it.",
+   "shots": [
+    "sign"
+   ],
+   "ov": [
+    {
+     "kind": "list",
+     "items": [
+      "IF THEY MOVE: CARVE THE PLACE",
+      "IF IN DANGER: CARVE A CROSS"
+     ],
+     "marks": [
+      8,
+      22
+     ],
+     "at": 0,
+     "head": "THE SIGN"
+    }
+   ]
+  },
+  {
+   "text": "Nine days after Virginia is born, White sails for England. He expects to be back within a year.",
+   "shots": [
+    "depart"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "He reaches England, and walks straight into a war.",
+   "shots": [
+    "england"
+   ],
+   "chapter": "THE WAIT",
+   "n": "03",
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "ENGLAND  \u00b7  1588",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Spain is sending a huge fleet, the Armada, to invade. England orders every good ship to stay home and fight.",
+   "shots": [
+    "armada"
+   ]
+  },
+  {
+   "text": "White does get two small ships out. But French pirates attack them at sea and rob them, and they have to turn back.",
+   "shots": [
+    "pirates"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "One year becomes two. Two become three.",
+   "shots": [
+    "calendar"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "In August 1590, White finally sails back. As they near the island, they see smoke rising from the trees. To White, it is a sign of life.",
+   "shots": [
+    "return_ship"
+   ],
+   "chapter": "THE RETURN",
+   "n": "04"
+  },
+  {
+   "text": "That night they see a fire glowing through the woods. His men row toward it, blowing a trumpet and singing old English songs, so the colonists will know they are friends.",
+   "shots": [
+    "night_boat"
+   ]
+  },
+  {
+   "text": "No one answers.",
+   "shots": [
+    "night_shore"
+   ],
+   "pause": 1.0,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO ANSWER",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "text": "In the morning, they find the settlement. The houses have been taken down. A tall wall of logs stands around an empty space.",
+   "shots": [
+    "empty"
+   ]
+  },
+  {
+   "text": "White's own chests, buried for safety, have been dug up. His books are torn. His maps and paintings are rotting in the rain.",
+   "shots": [
+    "chests"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "But there is no cross. On a tree, someone has carved three letters. C R O. And on a post at the entrance, one full word.",
+   "shots": [
+    "carving"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO CROSS",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "text": "Croatoan.",
+   "shots": [
+    "post_cu"
+   ],
+   "pause": 1.2,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "CROATOAN",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Croatoan was an island about fifty miles to the south, home to a people who were friendly to the English. White believes that is where his family has gone.",
+   "shots": [
+    "map_croatoan"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "But a storm is coming in. The ship loses an anchor. The weather gets worse, and the captain will not stay.",
+   "shots": [
+    "storm_ship"
+   ],
+   "chapter": "THE STORM",
+   "n": "05"
+  },
+  {
+   "text": "They sail away. John White never sees Roanoke again. He never finds his daughter, or his granddaughter.",
+   "shots": [
+    "white_rail"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "More than a hundred men, women and children have simply vanished.",
+   "shots": [
+    "ship_away"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "OVER 100",
+     "sub": "colonists never seen again",
+     "at": 2,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "More than four hundred years later, people are still searching. Some think the colonists joined the people of Croatoan. Others think they moved inland.",
+   "shots": [
+    "theories"
+   ],
+   "chapter": "THE CLUES",
+   "n": "06"
+  },
+  {
+   "text": "In 2012, researchers studying one of John White's own maps found a small patch. Under it was a hidden symbol that may mark a fort, about fifty miles inland.",
+   "shots": [
+    "map_patch"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "2012  \u00b7  JOHN WHITE'S MAP",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Digs there, and on the old island of Croatoan, have turned up English objects from that time. But nothing yet that proves where the colonists went.",
+   "shots": [
+    "digs"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "The word on the post is still the only answer they left behind.",
+   "shots": [
+    "post_end"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Did they go to Croatoan? Or did something happen that they never had time to carve?",
+   "shots": [
+    "dusk_island"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "What do you think happened to the Lost Colony?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

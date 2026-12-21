@@ -1,0 +1,598 @@
+{
+ "key": "dbcooper",
+ "file": "TRUE FILE 01",
+ "title": "The Man Who Jumped",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "semi": -0.8,
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1971\\b",
+   "nineteen seventy-one"
+  ],
+  [
+   "\\b1980\\b",
+   "nineteen eighty"
+  ],
+  [
+   "\\b2016\\b",
+   "twenty sixteen"
+  ],
+  [
+   "\\b2:50\\b",
+   "two fifty"
+  ],
+  [
+   "\\b5:39 PM\\b",
+   "five thirty-nine P.M."
+  ],
+  [
+   "\\b7:40 PM\\b",
+   "seven forty P.M."
+  ],
+  [
+   "\\b8 PM\\b",
+   "eight P.M."
+  ],
+  [
+   "\\b8:13 PM\\b",
+   "eight thirteen P.M."
+  ],
+  [
+   "\\b8:13\\b",
+   "eight thirteen"
+  ],
+  [
+   "\\b10:15\\b",
+   "ten fifteen"
+  ],
+  [
+   "\\b18C\\b",
+   "eighteen C"
+  ],
+  [
+   "\\b727s\\b",
+   "seven twenty-sevens"
+  ],
+  [
+   "\\b727\\b",
+   "seven twenty-seven"
+  ],
+  [
+   "\\b24th\\b",
+   "twenty-fourth"
+  ],
+  [
+   "\\b45 years\\b",
+   "forty-five years"
+  ],
+  [
+   "\\b22-year-old\\b",
+   "twenty-two-year-old"
+  ],
+  [
+   "\\b305\\b",
+   "three oh five"
+  ],
+  [
+   "Mucklow",
+   "Muck-low"
+  ],
+  [
+   "Schaffner",
+   "Shaff-ner"
+  ],
+  [
+   "\\bTena\\b",
+   "Teena"
+  ],
+  [
+   "D\\.B\\.",
+   "D. B."
+  ],
+  [
+   "\\$200,000",
+   "two hundred thousand dollars"
+  ],
+  [
+   "\\$5,800",
+   "five thousand eight hundred dollars"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "At 8:13 PM on a stormy November night in 1971, the tail of a passenger jet jolted upward.",
+   "shots": [
+    "o_tail"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NOV 24, 1971  \u00b7  8:13 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Somewhere below, over the forests of Washington, a man in a business suit was falling into the dark, with $200,000 tied to his waist.",
+   "shots": [
+    "o_fall"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "He was never seen again. To this day, it is the only unsolved airline hijacking in American history.",
+   "shots": [
+    "o_away"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "UNSOLVED",
+     "at": 12
+    }
+   ]
+  },
+  {
+   "text": "This is the story of D.B. Cooper.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE MAN WHO JUMPED",
+     "sub": "The D.B. Cooper hijacking",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "November 24th, 1971. The day before Thanksgiving, at Portland International Airport.",
+   "shots": [
+    "port_ext"
+   ],
+   "chapter": "THE PASSENGER",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "PORTLAND, OREGON  \u00b7  NOV 24, 1971",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "A quiet man in a dark suit, a white shirt and a thin black tie walks up to the Northwest Orient counter.",
+   "shots": [
+    "counter"
+   ]
+  },
+  {
+   "text": "He pays twenty dollars in cash for a one-way ticket to Seattle. He gives his name as Dan Cooper.",
+   "shots": [
+    "ticket"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "He carries a black briefcase, takes seat 18C near the back of the plane, and orders a bourbon and soda.",
+   "shots": [
+    "cabin_sit"
+   ]
+  },
+  {
+   "text": "At 2:50 in the afternoon, Flight 305, a Boeing 727 with thirty-six other passengers on board, takes off into the rain.",
+   "shots": [
+    "takeoff"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "FLIGHT 305  \u00b7  PORTLAND TO SEATTLE",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "text": "Soon after takeoff, he passes a note to the flight attendant sitting nearest him, Florence Schaffner.",
+   "shots": [
+    "note_pass"
+   ],
+   "chapter": "THE NOTE",
+   "n": "02"
+  },
+  {
+   "text": "She thinks it's just a lonely businessman's phone number. Without reading it, she slips it into her pocket.",
+   "shots": [
+    "note_pocket"
+   ]
+  },
+  {
+   "text": "He leans over and quietly tells her.",
+   "shots": [
+    "lean"
+   ],
+   "pause": 0.1,
+   "fx": [
+    {
+     "voice": "am_onyx",
+     "text": "Miss, you'd better look at that note. I have a bomb.",
+     "after": true,
+     "speed": 0.9,
+     "semi": -1.5,
+     "gain": 0.9,
+     "proc": "near"
+    }
+   ]
+  },
+  {
+   "text": "She sits down beside him. He opens his briefcase just enough for her to see red cylinders, wires and a battery.",
+   "shots": [
+    "case"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Then he dictates his demands, calmly, like a shopping list.",
+   "shots": [
+    "write"
+   ]
+  },
+  {
+   "text": "$200,000, in twenty-dollar bills. Four parachutes. And a fuel truck waiting in Seattle.",
+   "shots": [
+    "demands"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "list",
+     "items": [
+      "$200,000 IN $20 BILLS",
+      "4 PARACHUTES",
+      "A FUEL TRUCK IN SEATTLE"
+     ],
+     "marks": [
+      0,
+      4,
+      6
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "No funny stuff, he warns, or I'll do the job.",
+   "shots": [
+    "cockpit_note"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "The captain tells the passengers there's a small mechanical problem, and that the plane will circle for a while before landing.",
+   "shots": [
+    "circle_ext"
+   ],
+   "chapter": "THE DEAL",
+   "n": "03"
+  },
+  {
+   "text": "For about two hours, Flight 305 circles over Puget Sound, while on the ground, the FBI races to gather the money.",
+   "shots": [
+    "map_circle"
+   ]
+  },
+  {
+   "text": "Ten thousand twenty-dollar bills. Before handing them over, agents photograph every single serial number.",
+   "shots": [
+    "money"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "10,000 BILLS",
+     "sub": "every serial number photographed",
+     "at": 0,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Cooper turns down military parachutes. He wants civilian ones, with ripcords he can pull himself.",
+   "shots": [
+    "chutes"
+   ]
+  },
+  {
+   "text": "Looking out the window, he picks out Tacoma below, and the air force base nearby. He seems to know this area well.",
+   "shots": [
+    "window"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "At 5:39 PM, the jet lands in Seattle. Cooper has it parked in a lit, remote corner of the airfield.",
+   "shots": [
+    "land_sea"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "SEATTLE-TACOMA AIRPORT  \u00b7  5:39 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "A Northwest employee walks out alone, carrying a heavy canvas bag full of money.",
+   "shots": [
+    "bag_walk"
+   ]
+  },
+  {
+   "text": "Cooper lets all thirty-six passengers go, and two of the flight attendants.",
+   "shots": [
+    "release"
+   ]
+  },
+  {
+   "text": "Four people stay with him: the captain, the first officer, the flight engineer, and a 22-year-old flight attendant named Tina Mucklow.",
+   "shots": [
+    "crew4"
+   ]
+  },
+  {
+   "text": "Then he tells them exactly how to fly.",
+   "shots": [
+    "cooper_cu"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Toward Mexico City, with a fuel stop in Reno. Below ten thousand feet. As slow as the plane can go without stalling. Landing gear down. Wing flaps at fifteen degrees. And the cabin unpressurized.",
+   "shots": [
+    "specs"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "list",
+     "items": [
+      "MEXICO CITY, VIA RENO",
+      "UNDER 10,000 FEET",
+      "SLOWEST SAFE SPEED",
+      "LANDING GEAR DOWN",
+      "FLAPS AT 15 DEGREES",
+      "CABIN UNPRESSURIZED"
+     ],
+     "marks": [
+      0,
+      9,
+      13,
+      22,
+      25,
+      30
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Very few people would ask for that. It meant he knew a secret about the 727: its rear stairs could be lowered in flight.",
+   "shots": [
+    "airstair"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "At 7:40 PM, Flight 305 takes off again, into the night and the storm.",
+   "shots": [
+    "takeoff2"
+   ],
+   "chapter": "THE JUMP",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "SEATTLE  \u00b7  7:40 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "He sends Tina Mucklow to the cockpit and tells her to stay there. The last time she sees him, he's tying something around his waist.",
+   "shots": [
+    "tie_waist"
+   ]
+  },
+  {
+   "text": "At about 8 PM, a warning light flashes in the cockpit. The rear stairs are open.",
+   "shots": [
+    "warn"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Over the intercom, the crew asks if everything is okay back there. He answers with one word.",
+   "shots": [
+    "intercom"
+   ],
+   "pause": 0.15,
+   "fx": [
+    {
+     "voice": "am_onyx",
+     "text": "No.",
+     "after": true,
+     "speed": 0.9,
+     "semi": -1.5,
+     "gain": 0.95,
+     "proc": "deep"
+    }
+   ]
+  },
+  {
+   "text": "At 8:13 PM, the tail jolts upward, as if a weight has just left the end of the stairs.",
+   "shots": [
+    "jolt"
+   ],
+   "pause": 0.6,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "8:13 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Outside, it's freezing rain, wind, and pitch-black forest. He's wearing a suit and loafers.",
+   "shots": [
+    "stairs_pov"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "At 10:15, the plane lands in Reno, with its rear stairs still hanging open. Agents rush aboard.",
+   "shots": [
+    "reno"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "RENO, NEVADA  \u00b7  10:15 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The cabin is empty. Cooper, the money and two of the parachutes are gone. All that's left is his black clip-on tie.",
+   "shots": [
+    "tie"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "A reporter's mix-up turns Dan Cooper into D.B. Cooper. The name sticks forever.",
+   "shots": [
+    "paper"
+   ],
+   "chapter": "THE SEARCH",
+   "n": "05"
+  },
+  {
+   "text": "Investigators work out the likely landing zone, near the small town of Ariel, Washington, by Lake Merwin.",
+   "shots": [
+    "map_zone"
+   ]
+  },
+  {
+   "text": "Soldiers, agents and volunteers comb the woods for weeks. They find no parachute, no money, and no body.",
+   "shots": [
+    "search"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOTHING FOUND",
+     "at": 10
+    }
+   ]
+  },
+  {
+   "text": "Over the years, the FBI looks at hundreds of suspects. None is ever charged.",
+   "shots": [
+    "suspects"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Then, in February 1980, more than eight years later, an eight-year-old boy named Brian Ingram is on a family trip to the Columbia River.",
+   "shots": [
+    "river"
+   ],
+   "chapter": "THE MONEY",
+   "n": "06",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "TENA BAR, COLUMBIA RIVER  \u00b7  FEB 1980",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Raking the sand to build a campfire, he uncovers three bundles of rotting twenty-dollar bills.",
+   "shots": [
+    "dig"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "$5,800. The serial numbers match the ransom.",
+   "shots": [
+    "match"
+   ],
+   "pause": 0.5,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "$5,800",
+     "at": 0,
+     "x": 1380
+    },
+    {
+     "kind": "stamp",
+     "text": "MATCH",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "text": "Somehow, part of the money reached the river. Nobody has ever been able to explain how. The rest of it has never been found.",
+   "shots": [
+    "river_wide"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "In 2016, after 45 years, the FBI stopped actively investigating the case.",
+   "shots": [
+    "file_closed"
+   ],
+   "chapter": "STILL MISSING",
+   "n": "07"
+  },
+  {
+   "text": "But he changed flying forever. Boeing 727s were fitted with a small device, nicknamed the Cooper vane, that stops the rear stairs from opening in flight.",
+   "shots": [
+    "vane"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "So did he die in the storm that night? Or did he walk out of those woods with a fortune, and live the rest of his life in plain sight?",
+   "shots": [
+    "dawn"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "What do you think happened to D.B. Cooper?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}
