@@ -372,7 +372,7 @@ function TEXTURES(T) {
   };
   T.croatoan = txt("croatoan", 1024, 320, (g, w, h) => { g.fillStyle = "#cdb48c"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) { g.fillStyle = `rgba(120,90,50,${.06 + .1 * Math.sin(y * .21 + hash(y) * 2) ** 2})`; g.fillRect(0, y, w, 2); } carve(g, "CROATOAN", w, h, 190); });
   T.cro = txt("cro", 512, 256, (g, w, h) => { g.fillStyle = "#4a3424"; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 6) { g.fillStyle = `rgba(20,12,6,${.2 + hash(x) * .3})`; g.fillRect(x, 0, 3, h); }
-    g.fillStyle = "#c8ae86"; g.beginPath(); g.ellipse(w / 2, h / 2, 190, 100, 0, 0, 7); g.fill(); g.fillStyle = "rgba(120,90,50,.25)"; for (let y = 30; y < h - 30; y += 4) g.fillRect(90, y, w - 180, 1); carve(g, "CRO", 300, h, 150); });
+    g.fillStyle = "#c8ae86"; g.beginPath(); g.ellipse(w / 2, h / 2, 190, 100, 0, 0, 7); g.fill(); g.fillStyle = "rgba(120,90,50,.25)"; for (let y = 30; y < h - 30; y += 4) g.fillRect(90, y, w - 180, 1); g.save(); g.translate((w - 300) / 2, 0); carve(g, "CRO", 300, h, 150); g.restore(); });
   T.crossmark = txt("crossmark", 256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.lineCap = "round"; g.strokeStyle = "rgba(255,236,190,.95)"; g.lineWidth = 26; g.beginPath(); g.moveTo(128, 34); g.lineTo(128, 222); g.moveTo(58, 96); g.lineTo(198, 96); g.stroke(); });
   T.stgeorge = txt("stgeorge", 256, 160, (g, w, h) => { g.fillStyle = "#f4f2ea"; g.fillRect(0, 0, w, h); g.fillStyle = "#c8282a"; g.fillRect(w / 2 - 18, 0, 36, h); g.fillRect(0, h / 2 - 18, w, 36); });
   T.sailx = txt("sailx", 512, 512, (g, w, h) => { g.drawImage(SAIL_TEX.image, 0, 0, w, h); g.fillStyle = "#b8282a"; g.fillRect(w / 2 - 46, 30, 92, h - 60); g.fillRect(40, h / 2 - 70, w - 80, 92); });
@@ -672,7 +672,7 @@ const SHOTS = {
     if (u < d * .7) {
       showB(WHITE, !PORT); standB(WHITE, -10.0, 65.5, face(-10.0, 65.5, CROW[0], CROW[2]), t, { hp: -.12, hy: .25 }); faceB(WHITE, { e: "wide", b: "worry", m: "o" });
       const k = sm(clamp(u / (d * .7)));
-      if (PORT) setCam(mix3([-2.6, 3.0, 70.6], [CROW[0] + CRON[0] * 1.5, CROW[1] + .05, CROW[2] + CRON[2] * 1.5], k), mix3([-7.0, 2.6, 64.6], CROW, k), lerp(52, 40, k), t, .008);
+      if (PORT) setCam(mix3([-2.6, 3.0, 70.6], [CROW[0] + CRON[0] * 2.5, CROW[1] + .05, CROW[2] + CRON[2] * 2.5], k), mix3([-7.0, 2.6, 64.6], CROW, k), lerp(52, 40, k), t, .008);
       else setCam(mix3([-2.6, 3.0, 70.6], [CROW[0] + CRON[0] * 2.6, CROW[1] + .2, CROW[2] + CRON[2] * 2.6], k), mix3([-7.0, 2.6, 64.6], [CROW[0] - .35, CROW[1] + .1, CROW[2] + .25], k), lerp(38, 32, k), t, .008);
       pl(PL[0], CROW[0] + 1.6, CROW[1] + .8, CROW[2] + .3, 3, 0xfff0d8, 6); keyOn(WHITE, 1.2, 0xfff0dc, 1.8, .3, 0, PL[1]);
     } else {
