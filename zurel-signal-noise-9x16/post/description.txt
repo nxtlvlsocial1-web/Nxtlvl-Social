@@ -1,0 +1,17 @@
+Follow ZUREL for more systems breakdowns.
+
+How does a radar find one aircraft in a sky full of junk? It fires a pulse, and everything it hits sends an echo back: rain, birds, hills, waves. Thousands of echoes at once. So it starts throwing them away.
+
+1. Hills don't move, so their echoes are filtered out first.
+2. Rain and birds are slow, and their echoes barely shift between sweeps. Gone.
+3. Anything that isn't there on the next sweep is noise. Gone.
+
+What's left is fast, solid and there every time. That's your target.
+
+The hard part was never seeing. It's knowing what to ignore.
+
+Educational explainer. Generic radar and aircraft in a miniature scene; the echo counts on screen are illustrative.
+
+#radar #signalprocessing #systemsengineering #defensetech #federalcontracting
+
+how radar works, radar clutter filtering explained, how radar finds aircraft, moving target indication basics, radar echoes explained, systems engineering explained
