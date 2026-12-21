@@ -14,6 +14,7 @@
 //     { "type": "cards", "heading": "...", "per_page": 4,
 //       "items": [{ "tag": "Result first", "line": "I got [result] in [time]...", "example": "...", "why": "..." }] },
 //     { "type": "checklist", "heading": "...", "items": ["...", ...], "closing": "..." },
+//     { "type": "image", "heading": "...", "intro": "...", "images": [{ "src": "path.png", "label": "..." }], "note": "..." },
 //     { "type": "partner", "heading": "...", "intro": "...", "points": ["...", ...], "pose": "brands/creedom/cree/mag.png",
 //       "logo": "brands/creedom/logo.png", "cta": "Get your free account audit", "url": "https://..." } ] }
 // Text blocks also take "pose" (a Cree image, top right) and "link": { "label": "...", "url": "..." } (a button).
@@ -60,6 +61,11 @@ for (const b of C.blocks || []) {
     const steps = (b.steps || []).map(([t, body], i) => `<div class="st"><b>${i + 1}</b><div><h3>${esc(t)}</h3><p>${blanks(body)}</p></div></div>`).join("");
     pages.push(`<section class="pg"><div class="body">${b.pose ? `<img class="tpose" src="${img(b.pose)}">` : ""}<h2${b.pose ? ' class="wp"' : ""}>${pink(b.heading)}</h2>${b.intro ? `<p class="lead${b.pose ? " wp" : ""}">${esc(b.intro)}</p>` : ""}
       <div class="steps">${steps}</div>${b.note ? `<div class="note">${blanks(b.note)}</div>` : ""}${b.link ? `<div class="lk">${button(b.link)}</div>` : ""}</div>${foot()}</section>`);
+  } else if (b.type === "image") {
+    // a figure page: images side by side, each with a small label under it
+    const figs = (b.images || []).map((f) => `<figure><img src="${img(f.src)}"><figcaption>${esc(f.label || "")}</figcaption></figure>`).join("");
+    pages.push(`<section class="pg"><div class="body"><h2>${pink(b.heading)}</h2>${b.intro ? `<p class="lead">${esc(b.intro)}</p>` : ""}
+      <div class="figs">${figs}</div>${b.note ? `<div class="note">${blanks(b.note)}</div>` : ""}</div>${foot()}</section>`);
   } else if (b.type === "cards") {
     const per = b.per_page || 4;
     for (let i = 0; i < b.items.length; i += per) {
@@ -125,6 +131,10 @@ h2.sm { font-size: 54px; }
 .st > b { flex: none; width: 74px; height: 74px; border-radius: 22px; background: #101111; color: #ccfb79; display: grid; place-items: center; font-size: 40px; font-weight: 800; }
 .st h3 { font-size: 36px; font-weight: 800; letter-spacing: -.02em; }
 .st p { margin-top: 8px; font-size: 28px; font-weight: 600; line-height: 1.45; color: #3a3a3a; }
+.figs { display: flex; gap: 36px; justify-content: center; margin-top: 30px; }
+.figs figure { margin: 0; text-align: center; }
+.figs img { display: block; height: 640px; border-radius: 36px; box-shadow: 0 18px 50px rgba(16,17,17,.22); }
+.figs figcaption { margin-top: 16px; font-size: 26px; font-weight: 700; color: #101111; }
 .note { margin-top: 28px; padding: 26px 34px; border-radius: 30px; background: #101111; color: #fff; font-size: 28px; font-weight: 600; line-height: 1.45; }
 .note .bl { color: #101111; }
 .cards { margin-top: 36px; display: flex; flex-direction: column; gap: 28px; }

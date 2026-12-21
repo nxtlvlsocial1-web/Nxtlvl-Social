@@ -1,5 +1,8 @@
 {
-  "title": ["EVERY REEL HAS A", "*SAFE ZONE*"],
+  "title": [
+    "EVERY REEL HAS A",
+    "*SAFE ZONE*"
+  ],
   "kicker": "Free template",
   "subtitle": "The safe zone template: where Instagram covers your text, four rules to keep it visible, and how to check your reel in Creedom before you post.",
   "tagline": "From the reel: text outside the safe zone gets hidden",
@@ -9,9 +12,18 @@
       "heading": "Why your text *gets covered*",
       "intro": "Instagram draws its own buttons and text on top of every reel. Anything you put under them is hidden.",
       "steps": [
-        ["The bottom", "Your [username], your [caption] and the [audio name] all sit at the bottom of the screen."],
-        ["The right side", "The [like], [comment] and [share] buttons, and the menu, run down the right edge."],
-        ["The top", "The Reels title and the camera button sit across the top."]
+        [
+          "The bottom",
+          "Your [username], your [caption] and the [audio name] all sit at the bottom of the screen."
+        ],
+        [
+          "The right side",
+          "The [like], [comment] and [share] buttons, and the menu, run down the right edge."
+        ],
+        [
+          "The top",
+          "The Reels title and the camera button sit across the top."
+        ]
       ],
       "note": "Layouts shift a little between phones and app versions, so leave a margin instead of going right up to the edge."
     },
@@ -47,14 +59,42 @@
       ]
     },
     {
+      "type": "image",
+      "heading": "Your *safe zone* template",
+      "intro": "Red is where Instagram covers your text. Keep every word inside the yellow box.",
+      "images": [
+        {
+          "src": "brands/creators-100x/pdf/safe_fig_template.png",
+          "label": "The template"
+        },
+        {
+          "src": "brands/creators-100x/pdf/safe_fig_over.png",
+          "label": "Over your edit"
+        }
+      ],
+      "note": "The full-size 1080 × 1920 see-through PNG is attached to this PDF. Save it, then add it to your editor as the top layer."
+    },
+    {
       "type": "text",
       "heading": "Use the *template*",
       "intro": "The template is a 1080 × 1920 see-through overlay. Lay it over your edit and you can see what Instagram will cover.",
       "steps": [
-        ["Add it as the top layer", "Import the template PNG into your editor and put it above everything else, stretched to the full frame."],
-        ["Line up your text", "Keep every word inside the [SAFE ZONE] box. Nothing in the red zones."],
-        ["Check every scene", "Scrub through the whole reel. Text that moves can drift into a red zone."],
-        ["Hide it before you export", "Turn the template layer off, or delete it, so it isn't in your final video."]
+        [
+          "Add it as the top layer",
+          "Import the template PNG into your editor and put it above everything else, stretched to the full frame."
+        ],
+        [
+          "Line up your text",
+          "Keep every word inside the [SAFE ZONE] box. Nothing in the red zones."
+        ],
+        [
+          "Check every scene",
+          "Scrub through the whole reel. Text that moves can drift into a red zone."
+        ],
+        [
+          "Hide it before you export",
+          "Turn the template layer off, or delete it, so it isn't in your final video."
+        ]
       ],
       "note": "The template is a guide, not Instagram's official overlay. When in doubt, move text further in."
     },
@@ -78,12 +118,27 @@
       "heading": "Use *Creedom* with your template",
       "intro": "Four steps, from a safe edit to a checked reel.",
       "steps": [
-        ["Open Creedom", "Tap the button below, sign up and add your Instagram account."],
-        ["Add your edit", "Export without the template layer, then choose [Upload from phone] or [Paste a link] and ask Cree to check the reel."],
-        ["Read the flags", "Go through the SECOND BY SECOND breakdown. Each flagged moment has a timestamp and a fix."],
-        ["Check your opening", "Tap [Give me editing instructions for the first 5 seconds]. Fix what it flags, then post."]
+        [
+          "Open Creedom",
+          "Tap the button below, sign up and add your Instagram account."
+        ],
+        [
+          "Add your edit",
+          "Export without the template layer, then choose [Upload from phone] or [Paste a link] and ask Cree to check the reel."
+        ],
+        [
+          "Read the flags",
+          "Go through the SECOND BY SECOND breakdown. Each flagged moment has a timestamp and a fix."
+        ],
+        [
+          "Check your opening",
+          "Tap [Give me editing instructions for the first 5 seconds]. Fix what it flags, then post."
+        ]
       ],
-      "link": {"label": "Open Creedom", "url": "https://link.creedom.ai/creators100x"}
+      "link": {
+        "label": "Open Creedom",
+        "url": "https://link.creedom.ai/creators100x"
+      }
     },
     {
       "type": "checklist",
