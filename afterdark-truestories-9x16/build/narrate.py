@@ -23,7 +23,8 @@ CACHE = os.path.expanduser("~/.cache/hyperframes/tts")
 SR = 48000
 GAP, LEAD, CUT_EARLY, END_HOLD = .22, .3, .18, 2.4
 SAY = [(r"\b1900\b", "nineteen hundred"), (r"\b1872\b", "eighteen seventy-two"), (r"\b1518\b", "fifteen eighteen"), (r"\b15th\b", "fifteenth"), (r"\b26th\b", "twenty-sixth"),
-       (r"MacArthur", "Mac Arthur")]
+       (r"MacArthur", "Mac Arthur"), (r"\b4th\b", "fourth"), (r"\b1,701\b", "seventeen hundred and one"), (r"\b1884\b", "eighteen eighty-four"),
+       (r"\b2006\b", "two thousand and six"), (r"\b50 and 400\b", "fifty and four hundred"), (r"Troffea", "Troff-ay-ah"), (r"Vitus", "Vy-tus")]
 
 
 def syl(w):

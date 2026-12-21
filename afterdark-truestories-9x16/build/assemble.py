@@ -80,6 +80,28 @@ STORY = {
         "flashes": lambda C: [C["hook"]["s"] + .35, C["hook"]["e"] - .9, C["archtor"]["s"] + .45 * C["archtor"]["d"], C["coat"]["s"] + .55 * C["coat"]["d"],
                               C["keepers"]["marks"]["gone"] - .05, C["shirt"]["s"] + .5 * C["shirt"]["d"]],
         "crash": lambda C: C["wave"]["s"] + .55 * C["wave"]["d"],
+        "gone": lambda C: C["keepers"]["marks"]["gone"], "glitch": ["mythflash"],
+        "root": 38,
+    },
+    "mary": {
+        "storm": set(), "room": {"doyle", "hold", "nine", "redoak", "lab", "flame"}, "quiet": {"doyle", "lab"},
+        "pulse": [("family", "family"), ("theory", "gone")], "whoosh": ["deigratia", "storyship", "hold", "lab", "end"],
+        "flashes": lambda C: [],
+        "boom": lambda C: C["flame"]["s"] + .3,
+        "gone": lambda C: C["family"]["e"] - .42, "glitch": ["ghost", "storyship"],
+        "creak": True,
+        "root": 40,
+    },
+    "plague": {
+        "storm": set(), "room": {"hall", "chronicle", "vitus", "shoes"}, "quiet": {"chronicle"},
+        "pulse": [("legend", "chronicle")], "whoosh": ["crowd", "hall", "chronicle", "shrine", "end"],
+        "flashes": lambda C: [], "glitch": ["legend"],
+        "bed": "town", "crowdy": {"troffea": .25, "street": .25, "week": .3, "join": .6, "crowd": 1.0, "musicians": .8, "ban": .2, "legend": .45, "over": .15, "theory": .2},
+        # feet on cobbles (one dancer, then dozens), the city's band (stopped dead by the ban), a lone drum at the end
+        "dance": lambda C, O: {"stomp": [(C["troffea"]["s"] + .2, C["join"]["s"], 1), (C["join"]["s"], C["crowd"]["s"], 6), (C["crowd"]["s"], O["BANNED"]["s"], 16),
+                                          (C["shoes"]["s"], C["shoes"]["e"], 1), (C["end"]["s"], C["end"]["e"] - 1.2, 1)],
+                               "band": (C["musicians"]["s"] - .1, O["BANNED"]["s"]), "lone": (C["end"]["s"] + .3, C["end"]["e"])},
+        "risers": ("MYTH", "FACT", "UNPROVEN"),
         "root": 38,
     },
 }
@@ -122,6 +144,15 @@ def score(tl, D, rng):
         n = int(3.2 * SR)
         put(amb, bp(rng.standard_normal(n), 180, 2600) * env(n, .35, .9) * .16, t0 + rng.uniform(-.6, .6), 1, rng.uniform(-.4, .4))
     room = lp(rng.standard_normal(N), 260) * (.6 + .4 * np.sin(2 * np.pi * t / 5.3) ** 2) * .12
+    if D.get("bed") == "town":           # a town in summer: a crowd's murmur (louder where the crowd is) and a little wind, no sea
+        am = lp(np.abs(rng.standard_normal(N)), 4) * 4
+        mur = (bp(rng.standard_normal(N), 260, 1700) * am + .5 * bp(rng.standard_normal(N), 500, 3000) * lp(np.abs(rng.standard_normal(N)), 7) * 4) * .09
+        cm = np.zeros(N)
+        for c in tl["cues"]:
+            cm[int(c["s"] * SR): int(c["e"] * SR)] = D["crowdy"].get(c["id"], 0)
+        cm = np.convolve(cm, np.ones(int(.25 * SR)) / int(.25 * SR), mode="same")
+        sea = mur * cm * 1.4
+        wind = wind * .5
     def mask(ids):
         m = np.zeros(N)
         for c in tl["cues"]:
@@ -144,24 +175,82 @@ def score(tl, D, rng):
         n = int(4.5 * SR); rum = lp(rng.standard_normal(n), 120, 4) * env(n, .25, 1.3) * 2.6
         put(sfx, rum, tf + .25 + .2 * i % 3, 1)
     # the wave: a rising roar, the crash, the boom
-    tc = D["crash"](C)
-    n = int(2.6 * SR); tt = np.arange(n) / SR
-    put(sfx, bp(rng.standard_normal(n), 120, 1800) * (tt / 2.6) ** 2.5 * .5, tc - 2.6)
-    n = int(3.5 * SR); put(sfx, bp(rng.standard_normal(n), 90, 5000) * env(n, .02, .9) * .9, tc)
-    put(sfx, smp("impact-bass-2"), tc, .9)
+    if "crash" in D:
+        tc = D["crash"](C)
+        n = int(2.6 * SR); tt = np.arange(n) / SR
+        put(sfx, bp(rng.standard_normal(n), 120, 1800) * (tt / 2.6) ** 2.5 * .5, tc - 2.6)
+        n = int(3.5 * SR); put(sfx, bp(rng.standard_normal(n), 90, 5000) * env(n, .02, .9) * .9, tc)
+        put(sfx, smp("impact-bass-2"), tc, .9)
+    # a gas flash: a short suck of air, then a soft low whump and a hiss of flame
+    if "boom" in D:
+        tb = D["boom"](C)
+        n = int(.5 * SR); tt = np.arange(n) / SR
+        put(sfx, bp(rng.standard_normal(n), 300, 3000) * (tt / .5) ** 3 * .12, tb - .5)
+        n = int(2.2 * SR); put(sfx, lp(rng.standard_normal(n), 220, 4) * env(n, .015, .45) * 2.2, tb)
+        put(sfx, bp(rng.standard_normal(n), 900, 7000) * env(n, .03, .35) * .22, tb + .02)
+        put(sfx, smp("impact-bass-2"), tb, .55)
+    if "dance" in D:
+        O = {o["text"]: o for o in tl["ov"]}
+        Z = D["dance"](C, O)
+        beat = 60 / 132
+        def stomp(g):
+            n = int(.25 * SR); tt = np.arange(n) / SR
+            return (lp(rng.standard_normal(n), 260, 4) * np.exp(-tt * 38) * 2.6 + bp(rng.standard_normal(n), 900, 4000) * np.exp(-tt * 60) * .35) * g
+        for a, b, k in Z["stomp"]:
+            for i in range(k):
+                ph = rng.uniform(0, beat); jit = .03 if k > 1 else 0
+                for t0 in np.arange(a + ph, b, beat):
+                    put(sfx, stomp(.72 / max(1, k) ** .45 * rng.uniform(.7, 1.1)), t0 + rng.uniform(-jit, jit), 1, rng.uniform(-.5, .5) if k > 1 else 0)
+        def tabor(g):
+            n = int(.45 * SR); tt = np.arange(n) / SR
+            f = 92 * (1 + .55 * np.exp(-tt * 28))
+            x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 8) + bp(rng.standard_normal(n), 900, 5200) * np.exp(-tt * 13) * .55 + bp(rng.standard_normal(n), 220, 1400) * np.exp(-tt * 45) * .5
+            return x * g
+        def pipe(m, d, g):
+            f = mtof(m); n = int(d * SR); tt = np.arange(n) / SR
+            vib = 1 + .006 * np.sin(2 * np.pi * 5.6 * tt) * np.clip(tt / .12, 0, 1)
+            ph = 2 * np.pi * f * np.cumsum(vib) / SR
+            x = lp(sum(np.sin(h * ph) / h ** 1.15 for h in (1, 3, 5, 7)) + .22 * np.sin(2 * ph), 3800)
+            x += bp(rng.standard_normal(n), 1800, 6500) * .05
+            return x * np.clip(tt / .02, 0, 1) * np.clip((d - tt) / .035, 0, 1) * g
+        TUNE = [(74, 1), (76, 1), (77, 1), (79, 1), (81, 2), (79, 1), (77, 1), (76, 1), (74, 1), (72, 1), (74, 1), (76, 2), (74, 2),
+                (74, 1), (76, 1), (77, 1), (79, 1), (81, 1), (84, 1), (81, 1), (79, 1), (77, 1), (76, 1), (74, 1), (72, 1), (74, 4)]
+        PAT = [(0, 1), (1, .6), (1.5, .45), (2, .85), (3, .6), (3.5, .45)]
+        a, b = Z["band"]; band = np.zeros((N, 2))
+        for bar in range(int((b - a) / (4 * beat)) + 1):
+            for off, acc in PAT:
+                t0 = a + (bar * 4 + off) * beat
+                if t0 < b - .02:
+                    put(band, tabor(.45 * acc), t0, 1, -.25)
+        t0, i = a + 2 * 4 * beat, 0                       # the pipe comes in on the third bar
+        while t0 < b:
+            m, u = TUNE[i % len(TUNE)]; d = u * beat / 2
+            put(band, pipe(m, d * .96, .078), t0, 1, .25); t0 += d; i += 1
+        cut = int(b * SR); band[cut:] = 0; band[max(0, cut - int(.03 * SR)):cut] *= np.linspace(1, 0, min(cut, int(.03 * SR)))[:, None]
+        mus += band
+        a, b = Z["lone"]
+        for k, t0 in enumerate(np.arange(a, b, beat * 2)):
+            put(mus, tabor(.22 * (1 - (t0 - a) / (b - a)) ** 1.5), t0, 1, -.15)
+    # timber creaks: a wooden ship at sea (pitched, filtered noise bursts)
+    if D.get("creak"):
+        for k, t0 in enumerate(np.arange(1.0, dur, 3.1)):
+            n = int(.7 * SR); tt = np.arange(n) / SR; f0 = 180 + 90 * rng.random()
+            x = np.sin(2 * np.pi * f0 * tt + 4 * np.sin(2 * np.pi * 7 * tt)) * bp(rng.standard_normal(n), 300, 1600) * env(n, .12, .25)
+            put(amb, x * .05, t0 + rng.uniform(-.4, .4), 1, rng.uniform(-.5, .5))
     # cues: stamps, the moment they are gone, dates, the cut into the myth
     for o in tl["ov"]:
         if o["kind"] == "stamp":
             put(sfx, smp("impact-bass-1"), o["s"] + .02, .75)
         if o["kind"] == "date":
             ty = smp("typing"); put(sfx, ty[: int(1.0 * SR)] * np.linspace(1, 0, int(1.0 * SR)) ** .5, o["s"], .45)
-    if "keepers" in C:
-        put(sfx, smp("impact-bass-1"), C["keepers"]["marks"]["gone"], .6)
-    if "mythflash" in C:
-        put(sfx, smp("glitch-1"), C["mythflash"]["s"], .5)
+    if "gone" in D:
+        put(sfx, smp("impact-bass-1"), D["gone"](C), .6)
+    for k in D.get("glitch", []):
+        if k in C:
+            put(sfx, smp("glitch-1"), C[k]["s"], .5)
     ri = smp("riser")
     for o in tl["ov"]:
-        if o["kind"] == "stamp" and o["text"] in ("MYTH", "FACT"):
+        if o["kind"] == "stamp" and o["text"] in D.get("risers", ("MYTH", "FACT")):
             put(sfx, ri, o["s"] - len(ri) / SR, .35)
     for k in D["whoosh"]:
         if k in C:
@@ -265,13 +354,13 @@ def write_ass(tl, path):
                 E(a + (i - 1) * .045, a + i * .045 if i < n else b - .05, "Date", r"{\pos(540,470)" + (r"\fad(0,150)" if i == n else "") + "}" + tx[:i], 3)
         elif k == "stamp":
             col = GREEN if o.get("green") else RED
-            w = int(len(tx) * 112 + 70); h = 196
+            w = int(len(tx) * 112 + 70); h = 196; sy = o.get("y", 760)
             # a dark see-through plate with a coloured rim (\alpha would override \1a and fill the plate with the text colour)
-            box = rf"{{\an5\pos(540,760)\frz-10\p1\bord8\3c{col}\1c&H0A0A0A&\1a&H5A&\shad0\fscx165\fscy165\t(0,130,\fscx100\fscy100)\fad(110,160)}}m 0 0 l {w} 0 l {w} {h} l 0 {h}{{\p0}}"
+            box = rf"{{\an5\pos(540,{sy})\frz-10\p1\bord8\3c{col}\1c&H0A0A0A&\1a&H5A&\shad0\fscx165\fscy165\t(0,130,\fscx100\fscy100)\fad(110,160)}}m 0 0 l {w} 0 l {w} {h} l 0 {h}{{\p0}}"
             E(a, b, "Stamp", box, 4)
-            E(a, b, "Stamp", rf"{{\an5\pos(540,764)\frz-10\c{col}\fscx165\fscy165\alpha&HFF&\t(0,130,\fscx100\fscy100\alpha&H00&)\fad(0,160)}}" + tx, 4)
+            E(a, b, "Stamp", rf"{{\an5\pos(540,{sy + 4})\frz-10\c{col}\fscx165\fscy165\alpha&HFF&\t(0,130,\fscx100\fscy100\alpha&H00&)\fad(0,160)}}" + tx, 4)
         elif k == "note":
-            E(a + .25, b, "Note", r"{\pos(540,935)\fad(200,150)}" + tx, 3)
+            E(a + .25, b, "Note", rf"{{\pos(540,{o.get('y', 760) + 175})\fad(200,150)}}" + tx, 3)
         elif k == "name":
             nm, sub = (tx.split("\n") + [""])[:2]
             E(a, b, "Name", r"{\pos(540,1120)\fad(150,150)}" + nm, 3)
@@ -283,7 +372,8 @@ def write_ass(tl, path):
             E(a, b, "Label", r"{\pos(80,380)\fad(150,150)}" + tx, 3)
         elif k == "fact":
             E(a, b, "Big", r"{\pos(540,560)\fscx140\fscy140\alpha&HFF&\t(0,140,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + tx, 3)
-            E(a + .1, b, "Brand", r"{\pos(540,660)\fad(150,150)}ABOVE THE SEA", 3)
+            if o.get("sub"):
+                E(a + .1, b, "Brand", r"{\pos(540,660)\fad(150,150)}" + o["sub"], 3)
     # the end card: the question, then the follow
     q = tl["lines"][-1]["text"]
     E(end_at - .05, dur, "EndQ", r"{\pos(540,820)\fscx110\fscy110\alpha&HFF&\t(0,220,\fscx100\fscy100\alpha&H00&)}" + q, 4)

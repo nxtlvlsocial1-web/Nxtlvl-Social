@@ -253,6 +253,7 @@ function makeKid(sp) {
   if (sp.long) { const back = P(new THREE.IcosahedronGeometry(.22, 1), hair, fc, 0, -.32, -.13); back.scale.set(1.25, 1.35, .55); }
   if (sp.bun) P(new THREE.IcosahedronGeometry(.1, 1), hair, fc, 0, .3, -.12);
   if (sp.pig) for (const s of [-1, 1]) P(new THREE.IcosahedronGeometry(.09, 1), hair, fc, s * .3, .12, -.08);
+  if (sp.skirt) { const sk = P(new THREE.CylinderGeometry(.17, sp.adult ? .36 : .23, sp.adult ? .66 : .27, 10), M(sp.skirtC ?? sp.top), hips, 0, sp.adult ? -.31 : -.12, 0); sk.scale.z = .9; }   // a long dress (adult) or a short frock (child)
   if (sp.cap) { P(new THREE.SphereGeometry(R + .045, 12, 6, 0, Math.PI * 2, 0, .82), M(sp.capC ?? sp.hair), fc, 0, .05, 0); const br = P(new THREE.CylinderGeometry(.2, .2, .025, 12, 1, false, -Math.PI / 2, Math.PI), M(sp.capC ?? sp.hair), fc, 0, .1, .16); br.rotation.x = -.15; }
   // limbs
   const sh = [], el = [], hand = [], hp = [], kn = [];

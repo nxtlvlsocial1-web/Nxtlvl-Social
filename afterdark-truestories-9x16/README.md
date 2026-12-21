@@ -15,3 +15,12 @@ local Kokoro TTS; the score and weather are synthesized; overlays are ASS subtit
 into `engine/assets/<story>.js` (generated, not committed). `engine/assets/vendor/` holds three.js (not committed:
 copy it from `afterdark-longform/engine/assets/vendor/`). Sound hits come from the HyperFrames SFX library
 (Pixabay Content License). Every claim in a script is checked against sources before voicing.
+
+| Story | File | Case |
+| --- | --- | --- |
+| 01 | `flannan` | Flannan Isles lighthouse, 1900: three keepers vanish; the wave theory vs the invented log |
+| 02 | `mary` | Mary Celeste, 1872: ten people vanish from a sound ship; the Conan Doyle fiction vs the alcohol-fume theory |
+| 03 | `plague` | Strasbourg's dancing plague, 1518: hundreds dance for weeks; the "fifteen deaths a day" legend vs the records |
+
+Story files only use the shared rigs and helpers in `engine/core.js` and `engine/sea.js`; a story with no sea must hide
+the sea module's rain, spray, smoke and beam in its `RESET`, or they show as a white dome at the origin.

@@ -25,7 +25,7 @@
     {"text": "The spooky log entries? Made up later.", "shots": ["logbook"],
      "ov": [{"kind": "stamp", "text": "MADE UP", "at": 4}]},
     {"text": "The real clue was at the west landing, thirty-three metres above the sea.", "shots": ["westledge"],
-     "ov": [{"kind": "fact", "text": "33 m", "at": 8}]},
+     "ov": [{"kind": "fact", "text": "33 m", "sub": "ABOVE THE SEA", "at": 8}]},
     {"text": "Railings bent over. A rock of over a ton, moved.", "shots": [["rail", 0], ["rock", 3]],
      "ov": [{"kind": "stamp", "text": "FACT", "at": 0, "green": true}]},
     {"text": "The investigator believed a huge wave swept them off the cliff.", "shots": [["wavemen", 0], ["wave", 4]],

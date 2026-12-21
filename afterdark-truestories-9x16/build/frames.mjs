@@ -22,6 +22,8 @@ const grab = async (file) => {
 };
 if (mode === "still") {
   const [out, list] = rest; fs.mkdirSync(out, { recursive: true });
+  const tlF = path.join(dir, "..", "out", story, "timeline.json");   // real cue lengths and marks, when the story is voiced
+  if (fs.existsSync(tlF)) await page.evaluate((c) => window.STORY.setCues(c), JSON.parse(fs.readFileSync(tlF, "utf8")).cues);
   for (const it of list.split(",")) {
     const [id, u = "1"] = it.split("@"); const t0 = Date.now();
     await page.evaluate(([id, u]) => window.STORY.FRAME(+u, id), [id, u]);
