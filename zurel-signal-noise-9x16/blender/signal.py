@@ -1309,6 +1309,8 @@ def build_birds():
         box(bm, (0.004, 0.0034, 0.0004), (-0.0075, 0, 0.0002))
         o = bm_obj(f"GullBody{i}", bm, m, parent=par)
         o.data.materials.append(beak_m)
+        sub = o.modifiers.new("S", "SUBSURF")
+        sub.levels = sub.render_levels = 2
         eb = bmesh.new()
         for ey in (0.00105, -0.00105):
             sphere(eb, 0.00030, (0.0060, ey * 1.24, 0.0013), seg=8)
