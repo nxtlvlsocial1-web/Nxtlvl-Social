@@ -1,0 +1,18 @@
+Follow ZUREL for more systems breakdowns.
+
+The signal drops and the pilot can't fly the drone anymore. So who's flying it now? The drone, running a plan it was given before it ever took off.
+
+1. Wait: radio links blink out all the time, so it hovers in place and listens for the pilot.
+2. Climb: trees and power lines might sit between it and home, so it rises above them first.
+3. Return: it saved its takeoff spot as home, turns toward it and flies straight back.
+4. Land: it comes down slowly, right where it started.
+
+If the signal comes back on the way, the pilot takes over again.
+
+A good system isn't judged by what it does when things go right. It's judged by what it does when they go wrong.
+
+Educational explainer. Generic quadcopter, illustrative scenario; numbers on screen are illustrative.
+
+#drones #failsafe #systemsengineering #uas #federalcontracting
+
+what happens when a drone loses signal, drone lost link explained, return to home explained, how drone failsafes work, lost link procedure basics, systems engineering explained
