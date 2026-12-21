@@ -1914,11 +1914,19 @@ def tracks(W, out):
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
     total = shot_frames()[-1][2] + 1
     pts = {"plane": [], "ant": []}
+    psz = []
     for f in range(total):
         sc.frame_set(f)
         for k, v in (("plane", plane_pos(f / FPS)), ("ant", R)):
             c = world_to_camera_view(sc, W["cam"], v)
             pts[k].append([round(c.x, 4), round(1.0 - c.y, 4), 1 if c.z > 0 else 0])
+        # the aircraft's on-screen size in px (nose to tail and wingtip to wingtip), for the lock brackets
+        pp, pd = plane_pos(f / FPS), plane_dir(f / FPS)
+        sd = Vector((-pd.y, pd.x, 0.0))
+        q = [world_to_camera_view(sc, W["cam"], pp + v) for v in (pd * 0.045, -pd * 0.045, sd * 0.04, -sd * 0.04)]
+        psz.append(round(max(math.hypot((q[0].x - q[1].x) * 1080, (q[0].y - q[1].y) * 1920),
+                             math.hypot((q[2].x - q[3].x) * 1080, (q[2].y - q[3].y) * 1920)), 1))
+    pts["psz"] = psz
     data = {"fps": FPS, "frames": total, "shots": {n: [a, b] for n, a, b in shot_frames()}, "pts": pts,
             "pulses": PULSES, "kill": KILL, "lock": LOCK_T}
     with open(out, "w") as fh:
