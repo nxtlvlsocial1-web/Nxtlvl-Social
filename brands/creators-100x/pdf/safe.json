@@ -1,0 +1,103 @@
+{
+  "title": ["EVERY REEL HAS A", "*SAFE ZONE*"],
+  "kicker": "Free template",
+  "subtitle": "The safe zone template: where Instagram covers your text, four rules to keep it visible, and how to check your reel in Creedom before you post.",
+  "tagline": "From the reel: text outside the safe zone gets hidden",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "Why your text *gets covered*",
+      "intro": "Instagram draws its own buttons and text on top of every reel. Anything you put under them is hidden.",
+      "steps": [
+        ["The bottom", "Your [username], your [caption] and the [audio name] all sit at the bottom of the screen."],
+        ["The right side", "The [like], [comment] and [share] buttons, and the menu, run down the right edge."],
+        ["The top", "The Reels title and the camera button sit across the top."]
+      ],
+      "note": "Layouts shift a little between phones and app versions, so leave a margin instead of going right up to the edge."
+    },
+    {
+      "type": "cards",
+      "heading": "The *four rules*",
+      "per_page": 2,
+      "items": [
+        {
+          "tag": "Rule 1 · The middle",
+          "line": "Keep your [text], [subtitles] and [logos] in the [middle] of the frame.",
+          "example": "Subtitles sit a little above the centre, not at the very bottom like on TV.",
+          "why": "The middle is the only part of the screen Instagram never covers."
+        },
+        {
+          "tag": "Rule 2 · Above the bottom third",
+          "line": "Nothing you need people to read goes in the [bottom third].",
+          "example": "Move your subtitles up until they clear the caption and the audio line.",
+          "why": "That's where your username, caption and audio name sit on every reel."
+        },
+        {
+          "tag": "Rule 3 · Off the right edge",
+          "line": "Keep text away from the [right edge] of the frame.",
+          "example": "Long titles wrap before they reach the button column.",
+          "why": "The like, comment and share buttons run down the right side."
+        },
+        {
+          "tag": "Rule 4 · Room at the top",
+          "line": "Leave [room at the top] for Instagram's own bar.",
+          "example": "Start your headline a little lower than feels natural.",
+          "why": "The Reels title and camera button cover the top strip."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Use the *template*",
+      "intro": "The template is a 1080 × 1920 see-through overlay. Lay it over your edit and you can see what Instagram will cover.",
+      "steps": [
+        ["Add it as the top layer", "Import the template PNG into your editor and put it above everything else, stretched to the full frame."],
+        ["Line up your text", "Keep every word inside the [SAFE ZONE] box. Nothing in the red zones."],
+        ["Check every scene", "Scrub through the whole reel. Text that moves can drift into a red zone."],
+        ["Hide it before you export", "Turn the template layer off, or delete it, so it isn't in your final video."]
+      ],
+      "note": "The template is a guide, not Instagram's official overlay. When in doubt, move text further in."
+    },
+    {
+      "type": "partner",
+      "kicker": "Partner pick",
+      "heading": "Check the rest *before you post*",
+      "logo": "brands/creedom/logo.png",
+      "intro": "The template shows where text gets covered. Creedom checks everything else a viewer sees. It's an AI coach for Instagram creators, and Cree is the assistant inside it.",
+      "points": [
+        "It watches the whole reel, second by second, like a real viewer would.",
+        "Each flag comes with the timestamp and the fix, so you change the right second, not the whole video.",
+        "It scores your reel out of 5, with a Visuals score next to Hook, Pacing, Ending, Audio and CTA.",
+        "Tap \"Give me editing instructions for the first 5 seconds\" to check your opening."
+      ],
+      "cta": "Check your reel in Creedom",
+      "url": "https://link.creedom.ai/creators100x"
+    },
+    {
+      "type": "text",
+      "heading": "Use *Creedom* with your template",
+      "intro": "Four steps, from a safe edit to a checked reel.",
+      "steps": [
+        ["Open Creedom", "Tap the button below, sign up and add your Instagram account."],
+        ["Add your edit", "Export without the template layer, then choose [Upload from phone] or [Paste a link] and ask Cree to check the reel."],
+        ["Read the flags", "Go through the SECOND BY SECOND breakdown. Each flagged moment has a timestamp and a fix."],
+        ["Check your opening", "Tap [Give me editing instructions for the first 5 seconds]. Fix what it flags, then post."]
+      ],
+      "link": {"label": "Open Creedom", "url": "https://link.creedom.ai/creators100x"}
+    },
+    {
+      "type": "checklist",
+      "heading": "Your *safe zone* checklist",
+      "items": [
+        "Laid the safe zone template over my edit",
+        "Every word sits inside the safe zone box",
+        "Nothing I need read is in the bottom third",
+        "Nothing on the right edge or across the top",
+        "Scrubbed every scene, including moving text",
+        "Hid the template layer before export",
+        "Checked the reel in Creedom and fixed the flags"
+      ],
+      "closing": "Follow *@creators.100x* for the next one."
+    }
+  ]
+}
