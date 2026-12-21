@@ -1661,7 +1661,7 @@ def shot_state(name, T, lt, dur):
         return cp, P_HILL + Vector((0, 0, 0.010)), 50, 4.0, None
     if name == "G2":
         cp = P_WAVE + lerpv((0.055, -0.125, 0.012), (0.042, -0.104, 0.007), u)
-        return cp, P_WAVE + Vector((0, 0.01, -0.006)), 60, 4.0, None
+        return cp, P_WAVE + Vector((0, 0.01, -0.006)), 60, 22.0, None
     if name == "H":
         c = Vector((R.x + 0.10, R.y - 0.14, 0.0))
         cp = c + lerpv((0.02, -0.06, 1.65), (0.015, -0.045, 1.25), u)
@@ -1678,10 +1678,10 @@ def shot_state(name, T, lt, dur):
         return cp, P_RAIN + Vector((0, 0, 0.05)), 35, 5.6, None
     if name == "K2":
         cp = BIRD_C + lerpv((-0.19, -0.17, 0.025), (-0.165, -0.15, 0.02), u)
-        return cp, BIRD_C + Vector((0, 0, 0.004)), 50, 5.6, None
+        return cp, BIRD_C + Vector((0, 0, 0.004)), 50, 64.0, None
     if name == "L1":
         cp = lerpv((0.27, -0.86, 0.052), (0.15, -0.86, 0.048), v)
-        return cp, Vector((-0.05, -0.45, 0.0)), 35, 8.0, None
+        return cp, Vector((-0.05, -0.45, 0.0)), 35, 14.0, None
     if name == "L2":
         cp = lerpv((-0.88, -1.38, 0.88), (-0.96, -1.50, 0.95), u)
         return cp, Vector((0.0, 0.0, 0.10)), 32, 11.0, None
@@ -1690,22 +1690,22 @@ def shot_state(name, T, lt, dur):
     up = Vector((0, 0, 1))
     if name == "M1":
         cp = pp + side * (0.24 - 0.04 * u) + up * 0.015 - pd * 0.06
-        return cp, pp + pd * 0.025, 50, 4.0, None
+        return cp, pp + pd * 0.025, 50, 22.0, None
     if name == "M2":
         cp = pp + pd * 0.10 + side * (-0.085 + 0.010 * u) + up * (-0.026)
         return cp, pp + pd * 0.022 - side * 0.024 + up * (-0.010), 85, 32.0, None
     if name == "M3":
         cp = pp - pd * (0.36 - 0.06 * u) + up * 0.12 + side * 0.04
-        return cp, pp, 50, 5.6, None
+        return cp, pp, 50, 16.0, None
     if name == "N":
         cp = pp + pd * (0.30 - 0.05 * u) + side * 0.11 + up * 0.028
-        return cp, pp + pd * 0.01, 50, 4.0, None
+        return cp, pp + pd * 0.01, 50, 22.0, None
     if name == "O":
         a = pp - pd * 0.30 + up * 0.13
         cp = lerpv(a, (0.25, -2.7, 1.45), ease(v * 1.05) ** 1.4)
         ct = lerpv(pp, (0.0, 0.0, 0.16), ease(v) ** 1.6)
         lens = 45 - 12 * ease(v)
-        return cp, ct, lens, 8.0, (pp - cp).length
+        return cp, ct, lens, 11.0, (pp - cp).length
     raise KeyError(name)
 
 
