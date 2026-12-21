@@ -1,0 +1,492 @@
+{
+ "key": "dyatlov",
+ "file": "TRUE FILE 05",
+ "title": "Dead Mountain",
+ "voice": "am_michael",
+ "semi": -0.8,
+ "say": [
+  [
+   "\\b1959\\b",
+   "nineteen fifty-nine"
+  ],
+  [
+   "\\b2020\\b",
+   "twenty twenty"
+  ],
+  [
+   "\\b2021\\b",
+   "twenty twenty-one"
+  ],
+  [
+   "\\b1st\\b",
+   "first"
+  ],
+  [
+   "\\b12th\\b",
+   "twelfth"
+  ],
+  [
+   "\\b26th\\b",
+   "twenty-sixth"
+  ],
+  [
+   "Dyatlov",
+   "Dyat-loff"
+  ],
+  [
+   "Sverdlovsk",
+   "Sverd-lofsk"
+  ],
+  [
+   "Kholat Syakhl",
+   "Holat See-ahkl"
+  ],
+  [
+   "Otorten",
+   "Oh-tor-ten"
+  ],
+  [
+   "Yudin",
+   "Yoo-deen"
+  ],
+  [
+   "Mansi",
+   "Mahn-see"
+  ],
+  [
+   "Gaume",
+   "Gohm"
+  ],
+  [
+   "Puzrin",
+   "Poo-zrin"
+  ]
+ ],
+ "speed": 0.95,
+ "lines": [
+  {
+   "text": "February 26th, 1959. High in the Ural Mountains, a search team climbs toward a dark shape in the snow.",
+   "shots": [
+    "o_climb"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NORTHERN URALS, USSR  ·  FEBRUARY 26, 1959",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "It is a tent, half buried. And it has been cut open, from the inside.",
+   "shots": [
+    "o_tent"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "CUT FROM INSIDE",
+     "at": 10,
+     "wy": 830
+    }
+   ]
+  },
+  {
+   "text": "Inside are their boots, their coats, their food. Everything nine people need to survive. But the nine people are gone.",
+   "shots": [
+    "o_inside"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "9 HIKERS",
+     "sub": "all missing",
+     "at": 14
+    }
+   ]
+  },
+  {
+   "text": "Their footprints lead away, down the mountain. In socks. In one boot. In bare feet. Into a night of thirty degrees below zero.",
+   "shots": [
+    "o_prints"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "-30°C",
+     "sub": "that night",
+     "at": 19
+    }
+   ]
+  },
+  {
+   "text": "This is the story of the Dyatlov Pass.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "DEAD MOUNTAIN",
+     "sub": "The Dyatlov Pass incident",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "January 1959. Ten hikers, most of them students from a university in Sverdlovsk, set off on skis to climb a mountain called Otorten.",
+   "shots": [
+    "ski_line"
+   ],
+   "chapter": "THE HIKE",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NORTHERN URALS  ·  JANUARY 1959",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Their leader is Igor Dyatlov, twenty-three years old. All of them are experienced skiers and hikers.",
+   "shots": [
+    "group"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "On the second day, one of them, Yuri Yudin, gets sick, and has to turn back.",
+   "shots": [
+    "yudin"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "YURI YUDIN",
+     "sub": "turned back on day two",
+     "at": 7
+    }
+   ]
+  },
+  {
+   "text": "He says goodbye to his friends. He is the last person to see them alive.",
+   "shots": [
+    "goodbye"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "The other nine ski on, for days, through the frozen forest. They take photos, write in their diaries, and joke around the fire.",
+   "shots": [
+    "ski_forest",
+    [
+     "campfire",
+     11
+    ]
+   ]
+  },
+  {
+   "text": "They even make a joke newspaper about their trip.",
+   "shots": [
+    "newspaper"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "February 1st. In a snowstorm, they lose their way, and climb onto the bare slope of a mountain the local Mansi people call Kholat Syakhl.",
+   "shots": [
+    "storm_climb"
+   ],
+   "chapter": "THE LAST CAMP",
+   "n": "02"
+  },
+  {
+   "text": "In their language, it means Dead Mountain.",
+   "shots": [
+    "dead_mtn"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "KHOLAT SYAKHL",
+     "sub": "\"Dead Mountain\"",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "text": "Instead of going back down to the trees, they dig a flat spot in the snow, and pitch their tent on the open slope.",
+   "shots": [
+    "pitch"
+   ]
+  },
+  {
+   "text": "Their last photos show them digging out the camp. Nothing looks wrong.",
+   "shots": [
+    "last_photo"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "That evening, they eat, write in their diaries, and settle in for the night.",
+   "shots": [
+    "tent_in"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Sometime that night, something makes all nine of them leave that tent. So fast, they cut their way out with a knife.",
+   "shots": [
+    "tent_cut"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "They were due back by February 12th. When no word came, their families begged for a search.",
+   "shots": [
+    "telegram"
+   ],
+   "chapter": "THE SEARCH",
+   "n": "03"
+  },
+  {
+   "text": "Students, soldiers and local hunters spread out across the mountains.",
+   "shots": [
+    "search_line"
+   ]
+  },
+  {
+   "text": "On February 26th, they find the tent.",
+   "shots": [
+    "found_tent"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Eight or nine sets of footprints lead down the slope, side by side, toward the forest, a mile away.",
+   "shots": [
+    "prints_line"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1.5 KM",
+     "sub": "to the tree line",
+     "at": 16
+    }
+   ]
+  },
+  {
+   "text": "They were walking. Not running.",
+   "shots": [
+    "prints_cu"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "At the edge of the trees, under a tall cedar, the searchers find the ashes of a small fire.",
+   "shots": [
+    "cedar"
+   ],
+   "chapter": "THE CEDAR",
+   "n": "04"
+  },
+  {
+   "text": "The cedar's branches are snapped off, five meters up, as if someone climbed it, to look back toward the tent.",
+   "shots": [
+    "cedar_up"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "5 METERS UP",
+     "sub": "branches snapped off",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "Here they find the first two hikers, dressed only in their underwear.",
+   "shots": [
+    "cedar_found"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Between the cedar and the tent, three more lie in the snow, Igor Dyatlov among them. They seem to have died trying to get back to the tent.",
+   "shots": [
+    "flags"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Four are still missing.",
+   "shots": [
+    "flags_wide"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "4 STILL MISSING",
+     "at": 0,
+     "wy": 820
+    }
+   ]
+  },
+  {
+   "text": "In May, as the snow melts, the last four are found in a ravine near the cedar, under four meters of snow.",
+   "shots": [
+    "ravine"
+   ],
+   "chapter": "THE RAVINE",
+   "n": "05",
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "4 METERS",
+     "sub": "of snow",
+     "at": 17
+    }
+   ]
+  },
+  {
+   "text": "They had built a floor of branches in the snow, to keep off the ice.",
+   "shots": [
+    "den"
+   ]
+  },
+  {
+   "text": "Three of them have terrible injuries. Broken ribs. A fractured skull. A doctor says it is like the force of a car crash. Yet there are almost no wounds on the skin.",
+   "shots": [
+    "doctor"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "LIKE A CAR CRASH",
+     "sub": "almost no wounds",
+     "at": 18
+    }
+   ]
+  },
+  {
+   "text": "And some of their clothes are slightly radioactive.",
+   "shots": [
+    "geiger"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "In May 1959, the case is closed. The official cause of death: a compelling natural force.",
+   "shots": [
+    "file_closed"
+   ],
+   "pause": 0.5,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "CASE CLOSED",
+     "at": 6,
+     "wy": 860
+    }
+   ]
+  },
+  {
+   "text": "For sixty years, people blamed everything. A secret weapons test. Strange orange lights seen in the sky. Even a yeti.",
+   "shots": [
+    "orange_lights"
+   ],
+   "chapter": "THE ANSWER",
+   "n": "06",
+   "ov": [
+    {
+     "kind": "list",
+     "head": "THE THEORIES",
+     "items": [
+      "WEAPONS TEST",
+      "ORANGE LIGHTS",
+      "A YETI"
+     ],
+     "marks": [
+      6,
+      10,
+      17
+     ],
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "But in 2020, Russian prosecutors said it was an avalanche.",
+   "shots": [
+    "slope_day"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "A year later, two scientists in Switzerland showed how a small slab of snow could break loose above the tent, hours after they cut into the slope, and crash down on them in the dark.",
+   "shots": [
+    "slab"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "SLAB AVALANCHE",
+     "sub": "Gaume and Puzrin, 2021",
+     "at": 10
+    }
+   ]
+  },
+  {
+   "text": "To model the injuries, they used snow simulation code built for the animated movie Frozen.",
+   "shots": [
+    "sim"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "It could explain the cut tent, and the walk to the trees, away from more snow.",
+   "shots": [
+    "slab_after"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "But not everyone is convinced. The slope is gentle, and the searchers saw no clear signs of an avalanche.",
+   "shots": [
+    "doubt"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Yuri Yudin, the one who turned back, once said that if he could ask God one question, it would be what really happened to his friends that night.",
+   "shots": [
+    "yudin_old"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Today, the pass where they died carries his name: the Dyatlov Pass.",
+   "shots": [
+    "memorial"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "What do you think happened on Dead Mountain?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

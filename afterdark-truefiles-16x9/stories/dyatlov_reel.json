@@ -1,0 +1,156 @@
+{
+ "key": "dyatlov_reel",
+ "file": "TRUE FILE 05",
+ "title": "Dyatlov Pass",
+ "voice": "am_michael",
+ "semi": -0.8,
+ "say": [
+  [
+   "\\b1959\\b",
+   "nineteen fifty-nine"
+  ],
+  [
+   "\\b2020\\b",
+   "twenty twenty"
+  ],
+  [
+   "\\b2021\\b",
+   "twenty twenty-one"
+  ],
+  [
+   "\\b1st\\b",
+   "first"
+  ],
+  [
+   "\\b12th\\b",
+   "twelfth"
+  ],
+  [
+   "\\b26th\\b",
+   "twenty-sixth"
+  ],
+  [
+   "Dyatlov",
+   "Dyat-loff"
+  ],
+  [
+   "Sverdlovsk",
+   "Sverd-lofsk"
+  ],
+  [
+   "Kholat Syakhl",
+   "Holat See-ahkl"
+  ],
+  [
+   "Otorten",
+   "Oh-tor-ten"
+  ],
+  [
+   "Yudin",
+   "Yoo-deen"
+  ],
+  [
+   "Mansi",
+   "Mahn-see"
+  ],
+  [
+   "Gaume",
+   "Gohm"
+  ],
+  [
+   "Puzrin",
+   "Poo-zrin"
+  ]
+ ],
+ "speed": 1.0,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  {
+   "text": "In 1959, nine hikers vanished from their tent in the Ural Mountains. The tent was cut open, from the inside.",
+   "shots": [
+    "r_hook"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "CUT FROM INSIDE",
+     "at": 0,
+     "to": 19,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "text": "Their boots and coats were still inside. It was thirty below zero.",
+   "shots": [
+    "r_inside"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "-30°C",
+     "sub": "that night",
+     "at": 7,
+     "y": 560
+    }
+   ]
+  },
+  {
+   "text": "Their footprints led a mile down the mountain, in socks and bare feet.",
+   "shots": [
+    "r_prints"
+   ]
+  },
+  {
+   "text": "Under a cedar, searchers found a small fire, and the first two hikers, in their underwear.",
+   "shots": [
+    "r_cedar"
+   ]
+  },
+  {
+   "text": "Three more died trying to get back to the tent.",
+   "shots": [
+    "r_flags"
+   ]
+  },
+  {
+   "text": "The last four were found in May, under four meters of snow. Three had injuries like a car crash, with almost no wounds on the skin.",
+   "shots": [
+    "r_ravine"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "The official cause: a compelling natural force.",
+   "shots": [
+    "r_file"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "CASE CLOSED",
+     "at": 1,
+     "y": 1010
+    }
+   ]
+  },
+  {
+   "text": "In 2021, scientists said a small slab avalanche could explain it. Not everyone agrees.",
+   "shots": [
+    "r_slab"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "What do you think happened on Dead Mountain?",
+   "shots": [
+    "r_end"
+   ],
+   "end": true
+  }
+ ]
+}

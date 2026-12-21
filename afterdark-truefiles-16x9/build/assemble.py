@@ -167,6 +167,40 @@ def trumpet(g=1.0):                        # a natural trumpet call, far off acr
     return (lp(hp(out, 300), 2600) * .35 + wet) * .02 * g
 
 
+def tear(d=3.0, g=1.0):                    # a knife drawn slowly through frozen canvas: a rough, jittering rip
+    t = tt(d); n = len(t)
+    jit = np.clip(.45 + .55 * np.sin(2 * np.pi * np.cumsum(9 + 14 * RNG.random(n)) / SR) + .4 * (RNG.random(n) - .5), 0, 1.2)
+    x = bp(noise(n), 700, 4200) * jit * .22 + lp(noise(n), 300) * jit * .12
+    return x * np.clip(np.minimum(t / .15, (d - t) / .25), 0, 1) * g
+
+
+def crunch(g=1.0):                         # a boot or a ski pole in crusted snow
+    n = int(.22 * SR); t = np.arange(n) / SR
+    return (bp(noise(n), 1400, 6500) * np.exp(-t * 26) * .45 * (RNG.random(n) > .35) + lp(noise(n), 260) * np.exp(-t * 35) * .9) * g
+
+
+def swish(d=.9, g=1.0):                    # a ski sliding forward on snow
+    t = tt(d); return bp(noise(len(t)), 1200, 5200) * np.sin(np.pi * t / d) ** 2 * .07 * g
+
+
+def crack(g=1.0):                          # a snow slab cracking: a sharp report and a short low tail
+    t = tt(1.0); n = len(t)
+    x = hp(noise(n), 1800) * np.exp(-t / .012) * .9 + lp(noise(n), 160, 3) * np.exp(-t / .2) * 1.2
+    return x * g
+
+
+def rumble(d=4.0, g=1.0):                  # snow sliding down a slope: a low, growing roar that settles
+    t = tt(d); r = np.clip(t / (d * .25), 0, 1)
+    x = lp(noise(len(t)), 220, 3) * (.4 + .6 * r) * 1.3 + bp(noise(len(t)), 400, 1800) * r * .1
+    return x * np.clip(np.minimum(t / .3, (d - t) / (d * .45)), 0, 1) * g
+
+
+def hum(d=3.0, g=1.0):                     # an eerie, wavering tone for the lights in the sky
+    t = tt(d); w = 1 + .006 * np.sin(2 * np.pi * 4.3 * t)
+    x = sum(np.sin(2 * np.pi * f * w * t + i) / (i + 1) for i, f in enumerate((220, 331, 442.5)))
+    return x * np.clip(np.minimum(t / (d * .4), (d - t) / (d * .3)), 0, 1) * .012 * g
+
+
 def bed(N, kind):
     t = np.arange(N) / SR
     if kind == "storm":
@@ -214,6 +248,13 @@ def bed(N, kind):
     if kind == "hearth":                   # a fire in a small room: a soft roar and a crackle
         crk = hp(noise(N), 1800) * (RNG.random(N) > .998) * .8
         return lp(noise(N), 180) * .12 + lp(crk, 5000) * .35 + bp(noise(N), 150, 700) * .012
+    if kind == "snow":                     # an open snow slope: a thin, cold wind that gusts and whistles
+        gust = .45 + .55 * np.sin(2 * np.pi * t / 7.7) ** 2 * (.7 + .3 * np.sin(2 * np.pi * t / 2.9))
+        whistle = bp(noise(N), 850, 1150, 2) * (.5 + .5 * np.sin(2 * np.pi * t / 5.1)) * .012
+        return bp(noise(N), 350, 2600) * gust * .05 + lp(noise(N), 110) * .14 + whistle
+    if kind == "tent":                     # the storm heard through canvas: muffled wind and the cloth flapping
+        flap = np.clip(np.sin(2 * np.pi * t * 2.1 + np.sin(2 * np.pi * t * .37) * 3), 0, 1) ** 6
+        return lp(noise(N), 260, 3) * .34 + bp(noise(N), 150, 600) * flap * .05
     if kind == "fire":                     # a fire on the water, far off: a low roar and a crackle
         crk = hp(noise(N), 1500) * (RNG.random(N) > .9985) * .9
         return lp(noise(N), 150) * .22 + lp(crk, 4000) * .3 + bp(noise(N), 200, 1500) * .02
@@ -378,7 +419,70 @@ def earhart(C, add, reel):
                 add("beep", at(k, .6 + j * 2.2), .55)
 
 
+def dyatlov(C, add, reel):
+    def at(k, u=0.0):
+        return C[k]["s"] + u if k in C else None
+    for k in ("newspaper", "telegram", "file_closed", "r_file"):
+        if k in C:
+            add("paper", at(k, .15), 1.0)
+    if "file_closed" in C:
+        add("thud", at("file_closed", 3.2), 1.0)
+    if "r_file" in C:
+        add("thud", at("r_file", .45), 1.0)
+    if "tent_cut" in C:                    # the knife drawn down through the canvas, from the inside
+        add("tear", (at("tent_cut", 4.7), at("tent_cut", 7.6)), 1.0)
+    if "r_hook" in C:
+        add("tear", (at("r_hook", .25), at("r_hook", 3.0)), 1.0)
+    if "last_photo" in C:                  # the camera's shutter on the last two frames
+        add("flash", at("last_photo", .05), 1.0); add("flash", at("last_photo", C["last_photo"]["d"] * .5 + .05), 1.0)
+    for k in ("last_photo", "pitch"):
+        if k in C:
+            for t0 in np.arange(C[k]["s"] + .4, C[k]["e"] - .4, .95):
+                add("dig", t0, .7)
+    for k, g in (("ski_line", .9), ("ski_forest", .8), ("storm_climb", .7), ("o_climb", .6), ("search_line", .7)):
+        if k in C:                         # skis sliding, one after another
+            for t0 in np.arange(C[k]["s"] + .2, C[k]["e"] - .5, .55):
+                add("swish", t0, g)
+    for k in ("goodbye", "found_tent", "prints_line", "cedar", "flags"):
+        if k in C:
+            a = C[k]["s"] + (C[k]["d"] * .45 if k == "goodbye" else .3)
+            for t0 in np.arange(a, C[k]["e"] - .3, .5):
+                add("crunch", t0, .55)
+    if "geiger" in C:                      # the counter clicking, faster when the probe swings close
+        t0 = C["geiger"]["s"] + .2
+        while t0 < C["geiger"]["e"] - .1:
+            add("click", t0, .45); t0 += RNG.exponential(.09)
+    if "orange_lights" in C:
+        add("rush", at("orange_lights", 4.5), .8)
+        add("hum", (at("orange_lights", 6.4), at("orange_lights", 9.1)), 1.0)
+    for k, tc, ts in (("slab", 5.6, 10.0), ("r_slab", 1.4, 3.3)):
+        if k in C:                         # the crack, then the slab sliding onto the tent
+            add("crack", at(k, tc), 1.0)
+            add("rumble", (at(k, ts - .1), min(C[k]["e"] + .6, at(k, ts + 4.5))), 1.0)
+            add("metal", at(k, ts + .35), .45)
+    if "sim" in C:
+        add("rumble", (at("sim", .8), C["sim"]["e"]), .5)
+
+
 STORY = {
+    "dyatlov": {"fn": dyatlov, "root": 37,
+                "beds": {"snow": ["o_climb", "o_tent", "o_inside", "o_prints", "title", "search_line", "found_tent", "prints_line", "prints_cu",
+                                  "dead_mtn", "flags", "flags_wide", "slope_day", "doubt", "memorial", "end", "orange_lights", "slab", "slab_after",
+                                  "r_inside", "r_prints", "r_flags", "r_slab", "r_end", "r_ravine"],
+                         "storm": ["storm_climb", "pitch", "last_photo", "tent_cut", "r_hook"], "tent": ["tent_in"],
+                         "forest": ["ski_line", "group", "ski_forest", "cedar", "cedar_up", "cedar_found", "r_cedar"],
+                         "base": ["yudin", "goodbye"], "hearth": ["campfire"], "river": ["ravine", "den"],
+                         "desk": ["newspaper", "telegram", "file_closed", "yudin_old", "r_file"], "office": ["doctor", "geiger", "sim"]},
+                "acts": [("o_climb", 0, False, False), ("title", 1, False, False), ("ski_line", 2, False, False), ("newspaper", 1, True, False),
+                         ("storm_climb", 3, False, True), ("tent_in", 0, False, False), ("tent_cut", 3, False, True), ("telegram", 0, True, False),
+                         ("search_line", 1, False, False), ("cedar", 2, False, False), ("cedar_found", 3, False, True), ("flags", 0, False, False),
+                         ("ravine", 3, False, True), ("doctor", 0, True, False), ("file_closed", 1, False, False), ("orange_lights", 2, False, True),
+                         ("slope_day", 1, False, False), ("slab", 3, False, True), ("sim", 0, True, False), ("doubt", 1, False, False),
+                         ("yudin_old", 2, False, False), ("memorial", 1, False, False),
+                         ("r_hook", 3, False, True), ("r_inside", 0, False, False), ("r_cedar", 2, False, False), ("r_ravine", 3, False, True),
+                         ("r_file", 1, True, False), ("r_slab", 3, False, True), ("r_end", 1, False, False)],
+                "whoosh": ["title", "newspaper", "telegram", "doctor", "file_closed", "orange_lights", "sim", "yudin_old", "memorial", "end",
+                           "r_inside", "r_prints", "r_cedar", "r_flags", "r_ravine", "r_file", "r_slab", "r_end"]},
     "roanoke": {"fn": roanoke, "root": 38,
                 "beds": {"ship": ["o_row", "ships", "depart", "pirates", "return_ship", "night_boat"],
                          "shore": ["white"],
@@ -519,6 +623,13 @@ def score(tl, D, reel):
         elif kind == "beep": put(sfx, beep(g), at)
         elif kind == "cannon": put(sfx, cannon(g), at, 1, RNG.uniform(.1, .4))
         elif kind == "trumpet": put(sfx, trumpet(g), at, 1, -.2)
+        elif kind == "tear": a, b = at; put(sfx, tear(b - a, g), a, 1, -.1)
+        elif kind == "crunch": put(sfx, crunch(g), at, 1, RNG.uniform(-.25, .25))
+        elif kind == "swish": put(sfx, swish(.9, g), at, 1, RNG.uniform(-.3, .3))
+        elif kind == "crack": put(sfx, crack(g), at); put(sfx, S["hit2"], at, .35 * g)
+        elif kind == "rumble": a, b = at; put(sfx, rumble(b - a, g), a)
+        elif kind == "hum": a, b = at; put(sfx, hum(b - a, g), a, 1, .2)
+        elif kind == "thud": put(sfx, S["hit"], at, .45 * g); put(sfx, dig(.6 * g), at)
     D["fn"](C, add, reel)
     for o in tl["ov"]:
         if o["kind"] == "stamp":
