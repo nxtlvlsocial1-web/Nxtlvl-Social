@@ -1639,7 +1639,7 @@ def shot_state(name, T, lt, dur):
         return cp, lerpv((0.0, 0.0, 0.17), (0.0, 0.03, 0.19), u), 32, 11.0, None
     if name == "C":
         cp = R + lerpv((-0.072, -0.104, -0.052), (-0.056, -0.082, -0.040), u)
-        return cp, R + Vector((0, 0, 0.006)), 40, 4.0, (R - cp).length
+        return cp, R + Vector((0, 0, 0.006)), 40, 16.0, (R - cp).length
     if name == "D":
         cp = R + lerpv((0.58, -0.78, 0.56), (0.46, -0.84, 0.46), u)
         return cp, lerpv((0.08, -0.12, 0.03), (0.10, -0.16, 0.03), u), 28, 8.0, None
