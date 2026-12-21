@@ -198,3 +198,6 @@ afterdark-longform/engine/assets/town.js
 afterdark-truestories-9x16/out/
 afterdark-truestories-9x16/engine/assets/vendor/
 afterdark-truestories-9x16/engine/assets/*.js
+afterdark-blocky-9x16/out/
+afterdark-blocky-9x16/engine/assets/vendor/
+afterdark-blocky-9x16/engine/assets/*.js

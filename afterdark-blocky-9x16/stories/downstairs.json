@@ -1,0 +1,155 @@
+{
+ "key": "downstairs",
+ "file": "STORY 03",
+ "title": "Don't Go Downstairs",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "semi": -0.2,
+ "lines": [
+  {
+   "text": "3:12 AM. My mom texted me: come downstairs, I made pancakes.",
+   "shots": [
+    "text1"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "DON'T GO DOWNSTAIRS",
+     "at": 0,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "text": "The kitchen light was on. I could hear her humming.",
+   "shots": [
+    "landing"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Halfway down, my phone buzzed again.",
+   "shots": [
+    "stairs"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Mom: I'm still at work. Whoever is in the kitchen, don't answer.",
+   "shots": [
+    "text2"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOT MOM",
+     "at": 9,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "The humming stopped.",
+   "shots": [
+    "stop"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "Then it called my name. In her voice.",
+   "shots": [
+    "shadow"
+   ],
+   "pause": 0.15,
+   "fx": [
+    {
+     "voice": "af_heart",
+     "text": "Sweetie? Come downstairs.",
+     "after": true,
+     "speed": 0.86,
+     "semi": -1,
+     "gain": 0.75,
+     "proc": "far"
+    }
+   ]
+  },
+  {
+   "text": "I ran back up and hid under my bed.",
+   "shots": [
+    [
+     "runup",
+     0
+    ],
+    [
+     "hide",
+     5
+    ]
+   ]
+  },
+  {
+   "text": "Slow footsteps on the stairs. Then her pink slippers stopped right by my bed.",
+   "shots": [
+    "slippers"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "My phone lit up. Mom: I'm home. Where are you?",
+   "shots": [
+    "text3"
+   ]
+  },
+  {
+   "text": "Downstairs, the front door opened.",
+   "shots": [
+    "front"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "And both of them called my name.",
+   "shots": [
+    "both"
+   ],
+   "pause": 0.15,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "BOTH OF THEM",
+     "at": 1,
+     "y": 620
+    }
+   ],
+   "fx": [
+    {
+     "voice": "af_heart",
+     "text": "Sweetie?",
+     "after": true,
+     "speed": 0.9,
+     "semi": -1,
+     "gain": 0.8,
+     "proc": "near",
+     "pan": -0.35
+    },
+    {
+     "voice": "af_heart",
+     "text": "Sweetie?",
+     "after": true,
+     "overlap": 0.35,
+     "speed": 0.9,
+     "semi": -1.2,
+     "gain": 0.7,
+     "proc": "far",
+     "pan": 0.35
+    }
+   ]
+  },
+  {
+   "text": "Which one would you answer?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

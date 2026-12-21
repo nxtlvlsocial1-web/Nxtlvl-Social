@@ -1,0 +1,153 @@
+{
+ "key": "floor13",
+ "file": "STORY 01",
+ "title": "Floor 13",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "semi": -0.4,
+ "lines": [
+  {
+   "text": "My building has twelve floors. Last night, the elevator stopped at thirteen.",
+   "shots": [
+    "lift",
+    [
+     "doors",
+     6
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "FLOOR 13",
+     "at": 0,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "text": "The doors opened on my hallway. Same carpet. Same flickering light.",
+   "shots": [
+    "hall"
+   ]
+  },
+  {
+   "text": "At the end, my door. 1307. My key fit.",
+   "shots": [
+    [
+     "door",
+     0
+    ],
+    [
+     "key",
+     6
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1307",
+     "sub": "ON THE 13TH FLOOR",
+     "at": 4,
+     "to": 6,
+     "y": 980
+    }
+   ]
+  },
+  {
+   "text": "Inside, everything was mine. My couch. My shoes. My dinner, still warm.",
+   "shots": [
+    [
+     "inside",
+     0
+    ],
+    [
+     "dinner",
+     7
+    ]
+   ]
+  },
+  {
+   "text": "Then the TV turned on by itself.",
+   "shots": [
+    "tv"
+   ],
+   "pause": 0.45
+  },
+  {
+   "text": "It was the elevator camera. Someone in my hoodie was riding it down. To twelve. My floor.",
+   "shots": [
+    "feed"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "CAM 02 \u00b7 ELEVATOR",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "I ran back. The panel only went to twelve.",
+   "shots": [
+    [
+     "run",
+     0
+    ],
+    [
+     "panel",
+     3
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO 13",
+     "at": 7,
+     "y": 640
+    }
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "I pressed twelve, and the doors opened on my real floor.",
+   "shots": [
+    "real"
+   ]
+  },
+  {
+   "text": "My apartment. 1207. The lights were already on.",
+   "shots": [
+    "door2"
+   ]
+  },
+  {
+   "text": "Then my phone buzzed. A text, from my own number.",
+   "shots": [
+    "phone"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "MY NUMBER",
+     "at": 6,
+     "y": 1000
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Don't come in. I'm already home.",
+   "shots": [
+    "under"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Would you open the door?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}
