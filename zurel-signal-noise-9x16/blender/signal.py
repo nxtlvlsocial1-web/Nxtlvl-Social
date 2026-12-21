@@ -1520,6 +1520,11 @@ def build_echoes(G, T, rain, rng):
     L(ng, sc.outputs[0], ip.inputs["Scale"])
     L(ng, ip.outputs[0], go.inputs[0])
     o.modifiers.new("GN", "NODES").node_group = ng
+    # sparks appear and vanish, so their instance order changes between sub-frames: no motion blur, or
+    # Cycles joins unrelated sparks into long stray lines
+    for holder in (o, getattr(o, "cycles", None)):
+        if holder is not None and hasattr(holder, "use_motion_blur"):
+            holder.use_motion_blur = False
     print("echoes:", len(P))
     return o
 
