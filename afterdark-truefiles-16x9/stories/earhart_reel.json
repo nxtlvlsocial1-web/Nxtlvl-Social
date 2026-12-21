@@ -1,31 +1,125 @@
 {
-  "key": "earhart_reel",
-  "file": "TRUE FILE 04",
-  "title": "Amelia Earhart",
-  "voice": "am_michael",
-  "speed": 1.0,
-  "semi": -0.8,
-  "size": [1080, 1920],
-  "say": [["\\b1937\\b", "nineteen thirty-seven"], ["\\b1940\\b", "nineteen forty"], ["\\b7,000\\b", "seven thousand"], ["157 337", "one five seven, three three seven"],
-          ["Lae\\b", "Lah-ay"], ["Itasca", "Eye-tass-ka"]],
-  "lines": [
-    {"text": "In 1937, the most famous pilot in the world was 7,000 miles from finishing a flight around the world. Then she vanished.",
-     "shots": ["r_hook"], "ov": [{"kind": "hook", "text": "SHE VANISHED", "at": 0, "to": 17, "y": 520}]},
-    {"text": "Amelia Earhart and her navigator took off from New Guinea, for a tiny island in the middle of the Pacific.",
-     "shots": ["r_takeoff"]},
-    {"text": "A Coast Guard ship waited there, to guide her in by radio.",
-     "shots": ["r_itasca"]},
-    {"text": "We must be on you, but cannot see you, she said. Gas is running low.",
-     "shots": ["r_radio"], "pause": 0.2, "ov": [{"kind": "fact", "text": "\"WE MUST BE ON YOU\"", "sub": "\"but cannot see you\"", "at": 0, "y": 560}]},
-    {"text": "The ship made smoke, and called, and called. She never heard them.",
-     "shots": ["r_smoke"]},
-    {"text": "Her last logged message: We are on the line 157 337.",
-     "shots": ["r_line"], "pause": 0.3},
-    {"text": "The biggest sea search America had ever seen found nothing.",
-     "shots": ["r_search"], "ov": [{"kind": "stamp", "text": "NOTHING FOUND", "at": 8, "y": 640}]},
-    {"text": "Some think she reached an island to the south, where bones were found in 1940. Then the bones were lost.",
-     "shots": ["r_niku"], "pause": 0.3},
-    {"text": "What do you think happened to Amelia Earhart?",
-     "shots": ["r_end"], "end": true}
+ "key": "earhart_reel",
+ "file": "TRUE FILE 04",
+ "title": "Amelia Earhart",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "semi": -0.8,
+ "size": [
+  1080,
+  1920
+ ],
+ "say": [
+  [
+   "\\b1937\\b",
+   "nineteen thirty-seven"
+  ],
+  [
+   "\\b1940\\b",
+   "nineteen forty"
+  ],
+  [
+   "\\b7,000\\b",
+   "seven thousand"
+  ],
+  [
+   "157 337",
+   "one five seven, three three seven"
+  ],
+  [
+   "Lae\\b",
+   "Lah-ay"
+  ],
+  [
+   "Itasca",
+   "Eye-tass-ka"
   ]
+ ],
+ "lines": [
+  {
+   "text": "In 1937, the most famous pilot in the world was 7,000 miles from finishing a flight around the world. Then she vanished.",
+   "shots": [
+    "r_hook"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "SHE VANISHED",
+     "at": 0,
+     "to": 17,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "text": "Amelia Earhart and her navigator took off from New Guinea, for a tiny island in the middle of the Pacific.",
+   "shots": [
+    "r_takeoff"
+   ]
+  },
+  {
+   "text": "A Coast Guard ship waited there, to guide her in by radio.",
+   "shots": [
+    "r_itasca"
+   ]
+  },
+  {
+   "text": "We must be on you, but cannot see you, she said. Gas is running low.",
+   "shots": [
+    "r_radio"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "\"WE MUST BE ON YOU\"",
+     "sub": "\"but cannot see you\"",
+     "at": 0,
+     "y": 540,
+     "rfs": 88
+    }
+   ]
+  },
+  {
+   "text": "The ship made smoke, and called, and called. She never heard them.",
+   "shots": [
+    "r_smoke"
+   ]
+  },
+  {
+   "text": "Her last logged message: We are on the line 157 337.",
+   "shots": [
+    "r_line"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "The biggest sea search America had ever seen found nothing.",
+   "shots": [
+    "r_search"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOTHING FOUND",
+     "at": 8,
+     "y": 1010
+    }
+   ]
+  },
+  {
+   "text": "Some think she reached an island to the south, where bones were found in 1940. Then the bones were lost.",
+   "shots": [
+    "r_niku"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "What do you think happened to Amelia Earhart?",
+   "shots": [
+    "r_end"
+   ],
+   "end": true
+  }
+ ]
 }

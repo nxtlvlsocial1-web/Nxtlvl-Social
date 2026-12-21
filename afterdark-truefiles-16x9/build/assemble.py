@@ -747,7 +747,7 @@ def write_ass_reel(tl, path):
             stamp(E, a, b, tx, 540, o.get("y", 760), 880, 140)
         elif k == "fact":
             y = o.get("y", 520)
-            E(a, b, "Big", r"{\pos(540," + str(y) + r")\fscx140\fscy140\alpha&HFF&\t(0,140,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + tx, 3)
+            E(a, b, "Big", r"{\pos(540," + str(y) + r")" + (r"\fs" + str(o["rfs"]) if o.get("rfs") else "") + r"\fscx140\fscy140\alpha&HFF&\t(0,140,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + tx, 3)
             if o.get("sub"):
                 E(a + .1, b, "Sub", r"{\pos(540," + str(y + 105) + r")\fad(150,150)}" + o["sub"], 3)
     q = tl["lines"][-1]["text"]
