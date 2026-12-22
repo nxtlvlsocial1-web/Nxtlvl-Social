@@ -116,7 +116,8 @@ function plate(w, h, d, r, b = 5) { const s = new THREE.Shape(), x = w / 2 - b, 
   const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 5, curveSegments: 20 }); g.translate(0, 0, -d / 2 + b); return g; }
 function canvasTex(w, h) { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; return { cv, ctx: cv.getContext("2d"), tex }; }
 const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
-const FR = [];            // the reel's 23 seconds
+const FR = [], FP = [];   // the reel Creedom checked: one still per second, and 10 fps playback
+const play = (sec) => FP[Math.floor(clamp(sec, 0, 22.05) * 10 + 1e-6)];
 const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 // ---------------------------------------------------------------- the phone and its talking reel
@@ -150,7 +151,7 @@ function callState(t) {      // on: 0 ringing .. 1 connected; t0: when this call
 const ringing = (t) => (t >= T.tlp ? 0 : Math.max(win(t, .04, .46, .05, .08), win(t, .54, T.t_talk - .1, .05, .08), win(t, T.S4 + .16, T.t_ans - .06, .08, .06)));
 function reelThumb(c, x, y, w, k, prog) {
   const h = w * 16 / 9, r0 = w * .12; c.save(); c.shadowColor = "rgba(11,10,50,.55)"; c.shadowBlur = 60; c.shadowOffsetY = 24; c.fillStyle = "#fff"; rr(c, x - w / 2 - 5, y - h / 2 - 5, w + 10, h + 10, r0 + 5); c.fill(); c.restore();
-  c.save(); rr(c, x - w / 2, y - h / 2, w, h, r0); c.clip(); c.drawImage(FR[k], x - w / 2, y - h / 2, w, h); c.fillStyle = "rgba(43,27,99,.28)"; c.fillRect(x - w / 2, y + h / 2 - 9, w, 9); c.fillStyle = VIO; c.fillRect(x - w / 2, y + h / 2 - 9, w * prog, 9); c.restore();
+  c.save(); rr(c, x - w / 2, y - h / 2, w, h, r0); c.clip(); c.drawImage(play(k), x - w / 2, y - h / 2, w, h); c.fillStyle = "rgba(43,27,99,.28)"; c.fillRect(x - w / 2, y + h / 2 - 9, w, 9); c.fillStyle = VIO; c.fillRect(x - w / 2, y + h / 2 - 9, w * prog, 9); c.restore();
 }
 function callScreen(c, t) {
   const { tt, second, t0, on, press } = callState(t), X = 200;
@@ -161,7 +162,7 @@ function callScreen(c, t) {
   if (on > 0) { c.globalAlpha = on; c.font = "700 31px Mono"; c.fillText(`00:${String(s2).padStart(2, "0")}`, X, 158); } c.globalAlpha = 1;
   const w = lerp(212, 156, on), y = lerp(404, 334, on);
   for (let i = 0; i < 3; i++) { const q = (tt * .95 + i / 3 + .12) % 1, e = 8 + 30 * q; c.strokeStyle = `rgba(255,255,255,${(.62 * (1 - q) ** 1.4 * (1 - on)).toFixed(3)})`; c.lineWidth = 5 * (1 - q) + 1; rr(c, X - w / 2 - e, y - w * 8 / 9 - e, w + 2 * e, w * 16 / 9 + 2 * e, w * .12 + e); c.stroke(); }
-  const f = (tt * 1.9) % 23; reelThumb(c, X, y, w, Math.floor(f), f / 23);
+  const f = (tt + .3) % 22; reelThumb(c, X, y, w, f, f / 22.5);
   if (on < 1) { c.globalAlpha = 1 - on; const pu = (tt * 1.5 + .2) % 1, sc = 1 - .14 * Math.sin(Math.PI * press) + .05 * Math.sin(tt * 9);
     if (!second) { button(c, 104, 700, 45, RED, "call", "#fff", Math.PI * .75); c.strokeStyle = hexA(MINT, .8 * (1 - pu)); c.lineWidth = 5; c.beginPath(); c.arc(296, 700, 45 + 30 * pu, 0, 7); c.stroke(); button(c, 296, 700, 45, MINT, "call", "#fff", 0, sc);
       c.fillStyle = "#fff"; c.font = "500 24px Inter"; c.fillText("Decline", 104, 782); c.fillText("Answer", 296, 782); }
@@ -174,8 +175,8 @@ function drawScreen(t, mode, k = 0, blur = 0, fk = 0) {       // mode "call" | "
   if (mode === "call") callScreen(c, t);
   else {
     if (blur > .3) c.filter = `blur(${(blur * S).toFixed(1)}px)`;
-    const i = Math.floor(clamp(k, 0, 22)); c.drawImage(FR[i], 0, 0, SW, SH * 1.0); c.filter = "none";
-    const p = (k + fk) / 23; c.fillStyle = "rgba(255,255,255,.4)"; rr(c, 24, 826, 352, 6, 3); c.fill(); c.fillStyle = VIO; rr(c, 24, 826, Math.max(6, 352 * p), 6, 3); c.fill(); c.beginPath(); c.arc(24 + 352 * p, 829, 8, 0, 7); c.fill();      // the reel's progress line
+    const im = play(k), cw = im.height * SW / SH; c.drawImage(im, (im.width - cw) / 2, 0, cw, im.height, 0, 0, SW, SH); c.filter = "none";
+    const p = (k + fk) / 23; c.fillStyle = "rgba(255,255,255,.4)"; rr(c, 24, 826, 352, 6, 3); c.fill(); c.fillStyle = "#fff"; rr(c, 24, 826, Math.max(6, 352 * p), 6, 3); c.fill(); c.beginPath(); c.arc(24 + 352 * p, 829, 8, 0, 7); c.fill();      // the reel's progress line
   }
   c.fillStyle = "#0B0B16"; rr(c, 142, 16, 116, 30, 15); c.fill(); c.restore(); scr.tex.needsUpdate = true;
 }
@@ -213,7 +214,7 @@ function buildObjects() {
   for (let i = 0; i < 23; i++) { const g = frameCard(58, 103, i, 8); iris.push(g); }
   { const g = new THREE.Group(), c = canvasTex(512, 512); const m = new THREE.Mesh(new THREE.CircleGeometry(150, 64), new THREE.MeshBasicMaterial({ map: c.tex, transparent: true, toneMapped: false })); m.position.z = 30; g.add(m); g.add(new THREE.Mesh(new THREE.TorusGeometry(154, 9, 16, 72), M.glyph)); g.visible = false; scene.add(g); pupil = { g, c }; }
   for (let i = 11; i < 23; i++) { const g = frameCard(150, 267, i, 12); g.userData.i = i; strip.push(g); }
-  two = [frameCard(200, 355, 21), frameCard(200, 355, 18)]; fan = [frameCard(196, 348, 12), frameCard(196, 348, 14)];
+  two = [frameCard(200, 355, 21), frameCard(200, 355, 18)]; fan = [frameCard(196, 348, 12), frameCard(196, 348, 13)];
   const sh = new THREE.Shape(); sh.moveTo(0, 92); sh.lineTo(-98, -72); sh.lineTo(98, -72); sh.closePath();
   prism = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 90, bevelEnabled: true, bevelSize: 6, bevelThickness: 6, bevelSegments: 3 }), M.prism); prism.geometry.translate(0, 0, -45); prism.add(new THREE.LineSegments(new THREE.EdgesGeometry(prism.geometry, 25), new THREE.LineBasicMaterial({ color: "#FFFFFF", transparent: true, opacity: .95 }))); prism.visible = false; scene.add(prism);
   ts0 = word3d("rg", "0:00", 150, M.glyph); ts1 = word3d("rg", "0:11", 150, M.glyph); ts2 = word3d("rg", "0:16", 150, M.glyphR); score = word3d("rg", "4.4", 270, M.glyph, 40);
@@ -291,11 +292,11 @@ function render(t) {
     const bz = ringing(t), hit = bump(t, T.t_talk, 1, 6) + bump(t, T.t_ans, 1, 6) + bump(t, T.t_sharp + .1, .8, 6);
     phone.position.set(wx(P.x) + 7 * bz * Math.sin(t * 71), wy(P.y) + 4 * bz * Math.sin(t * 83), 0); phone.rotation.set(P.rx, P.ry, P.rz + .034 * bz * Math.sin(t * 64)); drawWave(t, P); phone.scale.setScalar(P.s * (1 + .03 * hit)); glare.material.map.offset.x = -.38 * Math.sin(t * .7);
     if (loop || t < T.t_gave + .15 || (t > T.S4 - .2 && t < T.t_z0 + .02) || t >= T.S8 + .1) drawScreen(t, "call");
-    else if (t < T.S3 + .1) drawScreen(t, "frame", Math.min(2.9, (t - T.t_gave - .15) * 2.2));      // it turns round: this is the reel I gave it
-    else if (t < T.t_z1 + .02) { const q = Math.min(3.9, (t - T.t_z0) * 1.7); drawScreen(t, "frame", q, 0, 0); }
-    else if (t < T.S5 + .05) drawScreen(t, "frame", 11 + Math.min(3.9, (t - T.t_z1) * 1.6));
-    else if (t < T.S6) drawScreen(t, "frame", 16 + Math.min(1.9, (t - T.S5) * 1.1));
-    else drawScreen(t, "frame", 12 + (t > T.t_sharp ? Math.min(2.9, (t - T.t_sharp) * 2) : 0), 15 * (1 - ioCub(pr(t, T.t_sharp - .15, .32))));
+    else if (t < T.S3 + .1) drawScreen(t, "frame", (t - T.t_gave - .15) * 1.6);      // it turns round: this is the reel I gave it
+    else if (t < T.t_z1 + .02) { const q = Math.min(2.9, .2 + (t - T.t_z0) * 1.05); drawScreen(t, "frame", q, 0, 0); }
+    else if (t < T.S5 + .05) drawScreen(t, "frame", 11 + Math.min(4.6, (t - T.t_z1) * 1.25));
+    else if (t < T.S6) drawScreen(t, "frame", 16.1 + Math.min(2.2, (t - T.S5) * 1.1));
+    else drawScreen(t, "frame", 12.4 + (t > T.t_sharp ? (t - T.t_sharp) * 1.5 : 0), 15 * (1 - ioCub(pr(t, T.t_sharp - .15, .32))));
   }
   // the iris of seconds
   const ei = pr(t, T.S3 - .05, .6), eo = iCub(pr(t, T.S4 - .26, .24)), onI = ei > 0 && eo < 1, bl = win(t, T.t_viewer, T.t_viewer + .34, .12, .16);
@@ -318,13 +319,15 @@ function render(t) {
     let x = (i - 16.5) * PIT + 900 * (1 - oCub(f1)); if (!bad) x += (i < 15 ? 1 : -1) * 2 * PIT * join; x += -foc * 1.5 * PIT; const isAsk = i === 20;
     const wob = 6 * Math.sin(t * 2 + n), z = -Math.abs(x) * .22 + (isAsk ? 120 * foc : 0);
     g.position.set(x + (bad ? 40 * (i - 16.5) * drop : 0), wy(930) + wob + (bad ? 34 * lift - 900 * drop : 0), z + (bad ? 40 * lift : 0)); g.rotation.set(bad ? -1.2 * drop : 0, -x * .0007, bad ? (i - 16.5) * .35 * drop : 0);
-    g.scale.setScalar(Math.max(.001, (1 - f2) * (isAsk ? 1 + .42 * foc : 1 - .1 * foc))); const c = g.userData.face.material.color; if (bad) c.set("#ffffff").lerp(new THREE.Color("#FF9CCB"), .75 * lift); else c.setScalar(isAsk ? 1 : 1 - .45 * foc); });
+    g.scale.setScalar(Math.max(.001, (1 - f2) * (isAsk ? 1 + .42 * foc : 1 - .1 * foc))); const c = g.userData.face.material.color; if (bad) { c.set("#ffffff"); const u = g.userData; if (!u.hot) { u.hot = g.children[0].material = M.card.clone(); u.base = u.hot.color.clone(); u.veil = new THREE.Mesh(g.children[1].geometry, new THREE.MeshBasicMaterial({ color: "#FF5FA8", transparent: true, depthWrite: false, toneMapped: false })); u.veil.position.z = g.children[1].position.z + .8; g.add(u.veil); }
+      u.hot.color.copy(u.base).lerp(new THREE.Color("#FF5FA8"), lift); u.hot.emissive.set("#FF4F9E"); u.hot.emissiveIntensity = .9 * lift; u.veil.material.opacity = .34 * lift; g.scale.multiplyScalar(1 + .05 * lift); } else c.setScalar(isAsk ? 1 : 1 - .45 * foc); });
   keys.forEach((g, i) => { const a = T.t_listen - .16 + i * .065, q = pr(t, a, .32); g.visible = q > 0 && !loop; if (!g.visible) return; const e = oBack(q, 2.2), wv = Math.sin(Math.PI * pr(t, T.t_listen + .75 + i * .06, .35)); g.position.set((i - 2.5) * 144, wy(640) + 300 * (1 - oCub(q)) * -1 + 26 * wv + 5 * Math.sin(t * 2.2 + i), 300 * (1 - oCub(q)) + 30); g.rotation.set(-.12 + .06 * Math.sin(t * 1.7 + i) - 1.4 * (1 - oCub(q)), .14 * Math.sin(t * 1.3 + i * .8), .03 * Math.sin(t + i)); g.scale.setScalar(Math.max(.001, e * .98)); });
   R.render(scene, cam);
 }
 async function build() {
   await Promise.all(["700 20px Inter", "500 16px Inter", "700 32px Mono"].map((f) => document.fonts.load(f)));
   FR.push(...(await Promise.all(Array.from({ length: 23 }, (_, i) => loadImg(`assets/img/fr${String(i).padStart(2, "0")}.jpg`)))));
+  FP.push(...(await Promise.all(Array.from({ length: 225 }, (_, i) => loadImg(`assets/reel/p${String(i).padStart(3, "0")}.jpg`)))));
   { blurBg = document.createElement("canvas"); blurBg.width = 200; blurBg.height = 433; const c = blurBg.getContext("2d"); c.filter = "blur(16px)"; c.drawImage(FR[9], -30, -40, 260, 513); }
   buildObjects(); [...scene.children].forEach((o) => { o.userData.v = o.visible; o.visible = true; }); R.compile(scene, cam); R.render(scene, cam); [...scene.children].forEach((o) => (o.visible = o.userData.v));
   window.__render3d = (t) => { lastT = -1; render(t); };

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # LISTEN reel render: HyperFrames (silent) -> mux build/mix.py output.
 #   bash build/render.sh preview   -> renders/nxtlvl_listen_reels_9x16_preview.mp4 (draft quality, for approval)
-#   bash build/render.sh final     -> renders/nxtlvl_listen_reels_9x16_v1.mp4 (1080x1920, 30 fps, H.264 ~12 Mbps; audio = mix.m4a copied as-is,
+#   bash build/render.sh final     -> renders/nxtlvl_listen_reels_9x16_v2.mp4 (1080x1920, 30 fps, H.264 ~12 Mbps; audio = mix.m4a copied as-is,
 #   AAC 48k 192k: re-encoding it a second time put a +1.4 dBFS click at 0.08 s)
 cd "$(dirname "$0")/.." || exit 1
 export HYPERFRAMES_NO_TELEMETRY=1
@@ -13,7 +13,7 @@ Q=draft; [ "$MODE" = final ] && Q=delivery
 EXTRA=""; [ "$MODE" = final ] && EXTRA="--resolution portrait-4k --crf 10"
 npx --yes hyperframes@0.8.203 render --quality $Q $EXTRA --fps 30 -w 3 -o renders/master.mp4 > renders/render.log 2>&1 || { echo "RENDER FAILED"; tail -20 renders/render.log; exit 1; }
 if [ "$MODE" = final ]; then
-  OUT=renders/nxtlvl_listen_reels_9x16_v1.mp4
+  OUT=renders/nxtlvl_listen_reels_9x16_v2.mp4
   ffmpeg -y -v error -i renders/master.mp4 -i assets/music/mix.m4a -map 0:v -map 1:a -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -crf 15 -maxrate 22M -bufsize 44M \
     -profile:v high -pix_fmt yuv420p -r 30 -c:a copy -t $(python3 -c "import json;print(round(json.load(open('plan/heard.json'))[-1]['e']+1.45,2))") -movflags +faststart $OUT
 else
