@@ -7,3 +7,7 @@ assets/ph/tex/
 assets/ph/thumbs/
 assets/ph/models/
 build/vo16k.wav
+.hyperframes/
+renders/
+build/tracks.log
+build/tracks.status

@@ -363,7 +363,7 @@ def export_tracks(U, cam, out):
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
     feats = track_points(U)
-    wrong = {"street": Vector((-100.0, 0.0, 0.0)), "turn": Vector((30.0, 300.0, 0.0))}
+    wrong = {"street": Vector((-38.0, 300.0, 0.0)), "turn": Vector((34.0, 200.0, 0.0))}   # a side street ahead, one behind
     data = {"fps": FPS, "frames": total_frames(), "shots": {n: [a, b] for n, a, b in shot_frames()},
             "car": [], "fin": [], "wheel": [], "ground": [], "wrong_street": [], "wrong_turn": [], "feat": [],
             "px_per_m": [], "beam_hits": [[round(a, 3), round(b, 3)] for a, b in BEAM_T]}
@@ -379,9 +379,7 @@ def export_tracks(U, cam, out):
         data["fin"].append(scr(on_car(T, U.GPS_LOCAL[0])))
         data["wheel"].append(scr(on_car(T, (0.98, 1.55, 0.40))))
         data["ground"].append(scr(on_car(T, (0, 0, 0.0))))
-        ws = wrong["street"].copy()
-        ws.y = p.y + 24.0
-        data["wrong_street"].append(scr(ws))
+        data["wrong_street"].append(scr(wrong["street"]))
         data["wrong_turn"].append(scr(wrong["turn"]))
         a, b = world_to_camera_view(sc, cam, p), world_to_camera_view(sc, cam, p + Vector((10.0, 0, 0)))
         data["px_per_m"].append(round(abs(b.x - a.x) * 108.0, 3))
