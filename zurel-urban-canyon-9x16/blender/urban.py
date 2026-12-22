@@ -1346,6 +1346,8 @@ def views():
         "wide": ((-2.0, -300.0, 135.0), (8.0, 1100.0, 175.0), 24.0, 11.0, None),
         "chase": ((vx - 1.4, vy - 7.8, 1.45), (vx + 0.4, vy + 14.0, 1.75), 26.0, 5.6, 7.9),
         "front3q": ((vx + 4.6, vy + 6.8, 0.75), (vx - 0.2, vy, 1.0), 32.0, 5.6, None),
+        "ped": ((vx + 7.75, vy - 6.0, 1.55), (vx + 9.7, vy + 22.0, 1.05), 40.0, 4.0, None),
+        "pedc": ((vx + 7.9, vy + 1.0, 1.45), (vx + 9.8, vy + 6.5, 1.0), 55.0, 3.2, None),
         "walk": ((vx + 8.6, vy - 4.0, 1.65), (vx + 10.6, vy + 40.0, 3.2), 26.0, 5.6, None),
         "side": ((vx + 7.5, vy + 0.3, 0.9), (vx, vy + 0.1, 0.8), 40.0, 4.0, None),
         "studio": ((vx + 6.2, vy + 5.4, 1.6), (vx, vy - 0.1, 0.75), 35.0, 5.6, None),
@@ -1461,7 +1463,7 @@ def setup_compositor(sc):
     nt.links.new(ld.outputs["Image"], out.inputs[0])
 
 
-def build():
+def build(anim=False):
     t0 = time.time()
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
@@ -1474,30 +1476,54 @@ def build():
     sys.path.insert(0, HERE)
     import city_props
     city_props.build(new_coll("Props"), globals())
-    traffic(new_coll("Traffic"))
+    if os.environ.get("UC_PEOPLE", "1") == "1":
+        import people
+        people.build(new_coll("Crowd"), globals())
+    cars = traffic(new_coll("Traffic"))
     sys.path.insert(0, HERE)
     import lux_vehicle
     veh, wheels, gps = lux_vehicle.build(new_coll("Vehicle"), globals())
     GPS_LOCAL[0] = gps
     veh.location = (VEH["x"], VEH["y"], 0.0)
-    if os.environ.get("UC_BEAM", "1") == "1":
+    if os.environ.get("UC_BEAM", "1") == "1" and not anim:
         build_beam(new_coll("Beam"))
     sc.frame_set(1)
     print(f"built in {time.time() - t0:.1f}s")
-    return {"veh": veh, "wheels": wheels}
+    return {"veh": veh, "wheels": wheels, "traffic": cars}
 
 
 def main():
     a = get_args()
     a["out"] = os.path.abspath(a["out"])
-    build()
-    if a["mode"] == "save":
-        bpy.ops.wm.save_as_mainfile(filepath=a["out"])
+    anim_mode = a["mode"] in ("render", "frames", "tracks", "save")
+    W = build(anim=anim_mode)
+    if anim_mode:
+        import anim
+        U, cam = anim.setup(globals(), W)
+        if a["mode"] == "tracks":
+            anim.export_tracks(U, cam, a["out"])
+            return
+        if a["mode"] == "save":
+            bpy.ops.wm.save_as_mainfile(filepath=a["out"])
+            return
+        setup_render(a["quality"], a["res"])
+        if a["mode"] == "frames":
+            anim.render_frames([int(v) for v in a["frames"].split(",")], a["out"])
+            return
+        sc = bpy.context.scene
+        sc.render.use_overwrite = False
+        sc.render.use_placeholder = True
+        names = [n for n, _, _ in anim.SHOTS] if a.get("shot") in (None, "all") else a["shot"].split(",")
+        lim = tuple(int(v) for v in a["frames"].split("-")) if a["frames"] else None
+        for n in names:
+            anim.render_shot(n, a["out"], lim)
         return
     setup_render(a["quality"], a["res"])
     os.makedirs(a["out"], exist_ok=True)
     V = views()
     sc = bpy.context.scene
+    if os.environ.get("UC_FRAME"):
+        sc.frame_set(int(os.environ["UC_FRAME"]))
     for name in a["view"].split(","):
         loc, tgt, lens, fs, fd = V[name]
         sc.camera = camera("Cam_" + name, loc, tgt, lens, fs, fd)

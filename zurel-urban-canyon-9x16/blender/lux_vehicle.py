@@ -392,9 +392,18 @@ def build(coll, G, P=HERO):
     ext = bmesh.ops.extrude_face_region(bm, geom=[f])
     bmesh.ops.translate(bm, vec=(0.064, 0, 0), verts=[v for v in ext["geom"] if isinstance(v, bmesh.types.BMVert)])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    fin = U.bm_obj("GPSFin", bm, [M["piano"]], coll, root, smooth=True)
+    fin = U.bm_obj("GPSFin", bm, [M["paint"]], coll, root, smooth=True)
     fs = fin.modifiers.new("ss", "SUBSURF")
     fs.levels = fs.render_levels = 2
+    # a thin ZUREL-blue light line along the fin's spine, so the receiver reads on camera
+    led = U.emit("FinLed", (0.17, 0.47, 1.0, 1.0), 30.0)
+    bl = bmesh.new()
+    spine = [(0.075, 0.022), (0.03, 0.043), (-0.02, 0.064), (-0.07, 0.074), (-0.095, 0.068)]
+    for (y0, z0), (y1, z1) in zip(spine[:-1], spine[1:]):
+        a_, b_ = Vector((0, yfin + y0, zf + z0 + 0.002)), Vector((0, yfin + y1, zf + z1 + 0.002))
+        d = b_ - a_
+        U.cyl(bl, 0.0045, d.length, (a_ + b_) / 2, d.normalized().to_track_quat("Z", "Y").to_matrix().to_4x4(), seg=8)
+    U.bm_obj("GPSFinLed", bl, [led], coll, root)
     gps_local = Vector((0.0, yfin - 0.03, zf + 0.06))
     # headlight beams
     for sx in (-1, 1):
@@ -465,9 +474,10 @@ def traffic_paint(U):
     cr = nt.nodes.new("ShaderNodeValToRGB")
     cr.color_ramp.interpolation = "CONSTANT"
     els = cr.color_ramp.elements
-    for i, c in enumerate(PALETTE):
-        e = els[i] if i < 2 else els.new(0.0)
-        e.position = i / len(PALETTE)
+    els[0].position, els[1].position = 0.0, 1.0 / len(PALETTE)
+    for i in range(2, len(PALETTE)):
+        els.new(i / len(PALETTE))
+    for e, c in zip(sorted(els, key=lambda e: e.position), PALETTE):
         e.color = (*c, 1.0)
     nt.links.new(oi.outputs["Random"], cr.inputs["Fac"])
     tc = nt.nodes.new("ShaderNodeTexCoord")
