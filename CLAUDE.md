@@ -218,3 +218,6 @@ Media (footage, music, renders) is not in git; ask for the raw camera files agai
   (`spin-bout-u-drake/build/oga_sfx.py`) and say so.
 - No emojis in post descriptions, captions or hashtag blocks we write for clients. Plain text, lists numbered "1.".
 - Every post description or caption ends with exactly 5 relevant hashtags, all lowercase (e.g. `#theburgerclub`).
+- Every reel's final edit is exactly 30.0 s, never longer. AI clips are at most 5 s each (YouMind, HappyWan Prime, 9:16,
+  silent, about 700 credits per clip), so plan the fewest clips that add up to 30.0 s (6 x 5 s, or more clips with
+  trims), and list each clip's generated length, trim and running total.
