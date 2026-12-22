@@ -51,7 +51,7 @@ LABELS = {
     1: [lab("drop", 2.70, 4.88, "w", "About 500 points", 270, 56, -248, 1),
         lab("slab", 8.72, 11.24, "y", "About ₹2,000, for 1 lot", 380, 0, 4),
         lab("start", 13.95, 17.24, "w", "Start of the month", 300, 0, -76),
-        lab("up", 15.40, 17.24, "g", "Up?", 96, -20, 78, 1), lab("dn", 17.02, 17.25, "r", "Down?", 124, -50, 0, 1),
+        lab("up", 15.40, 17.24, "g", "Up?", 96, -20, 78, 1), lab("dn", 16.66, 17.25, "r", "Down?", 124, -50, 0, 1),
         lab("price", 18.55, 19.66, "r", "No limit", 160, 50, -30, 0),
         lab("left", 23.55, 27.38, "r", "<small>Lower zone</small>Max loss ₹2,138", 300, -20, 62),
         lab("mid", 28.95, 31.88, "g", "<small>Middle zone</small>Max profit ₹17,000", 330, 70, 0, 0),
@@ -138,7 +138,7 @@ def captions(r, A, hide):
     if i != len(W):
         raise SystemExit(f"reel {r}: captions cover {i} of {len(W)} spoken words; at {W[min(i, len(W) - 1)]}")
     for c, (ln, t0, wi) in enumerate(ph):
-        t1 = ph[c + 1][1] - .03 if c + 1 < len(ph) else END[r] - .12
+        t1 = ph[c + 1][1] - .05 if c + 1 < len(ph) else END[r] - .12
         gap = {1: [(36.04, 35.98)], 2: []}[r]
         for _, g in gap:
             if t0 < g < t1 and t1 - g < .3:
