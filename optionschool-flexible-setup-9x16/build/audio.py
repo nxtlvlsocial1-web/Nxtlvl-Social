@@ -30,7 +30,8 @@ FX = {
         (44.82, "whoosh13", -17, 0, .5), (45.30, "impact", -10, 0, 2.2), (47.04, "whoosh13", -18, 0, .5)]
        + [(t + .08, "click", -16, 0, .25) for t in (47.35, 48.1, 49.05, 50.5, 51.3, 52.2, 52.85)] + [(53.6, "whooshair", -18, 0, .5), (54.45, "cricket", -14, 0, .5), (55.02, "whooshair", -15, 0, .5), (55.25, "ping", -21, 0, 2.4)],
 }
-MUSIC = {1: ("night_voyage", 8.0, -25), 2: ("t_susp5", 1.5, -23)}
+MUSIC = {1: ("night_voyage", 8.0, -25), 2: ("inspiring_technology", 0.0, -24)}
+OPTION_B = ("gritty_noir", 0.0, -23)      # darker music for reel 2, written to mix_b.m4a
 DUR = {1: 52.4, 2: 57.8}
 
 
@@ -84,3 +85,5 @@ def mix(r, out):
 
 mix(1, os.path.join(HERE, "assets", "audio", "mix.m4a"))
 mix(2, os.path.join(OTHER, "assets", "audio", "mix.m4a"))
+MUSIC[2] = OPTION_B
+mix(2, os.path.join(OTHER, "assets", "audio", "mix_b.m4a"))
