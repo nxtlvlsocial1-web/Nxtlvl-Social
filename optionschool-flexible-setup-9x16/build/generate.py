@@ -29,7 +29,7 @@ CAPS = {
         "*22,261*|2 and / *23,039,*", "which is this / green zone, / green triangle,", "in that case there / will be a profit.",
         "Whenever +the market / has gone *down,*", "it makes a lot of / sense to reduce the", "*upside loss,*", "because that will be / much *cheaper* / to do that.",
         "So, definitely, / downside loss has", "slightly *increased.*", "But whenever / +the market goes *up,*", "we will do the same / thing on the *put side.*",
-        "Now the max loss is / *₹46,000.*|3", "Do not *overdo*|2 the / adjustment part.", "If I know / the adjustment,", "that doesn't mean / I need to keep on / doing",
+        "Now the max loss is / *₹46,000.*|3", "Do not *overdo*|2 the / adjustment part.", "If I know / the adjustment,", "that doesn't mean I / need to keep on doing",
         "*unnecessary* / adjustments."],
 }
 NOTE = {1: "Past example, 1 lot. Graph not to scale.", 2: "Past example, October 2026: 8 lots, about ₹8.6 lakh margin."}
@@ -85,12 +85,12 @@ video.clip { width: 1080px; height: 1920px; object-fit: cover; }
 .lb.r { background: #FF4A4F; color: #1C0204; } .lb.g { background: #38D978; color: #03180B; } .lb.y { background: #FFCF1F; color: #1B1400; }
 .lb.w { background: #EAF1F9; color: #07101F; } .lb.o { background: rgba(9,14,28,.86); color: #FF9A9D; border: 2px dashed #FF6A6E; }
 .lb.k { background: rgba(9,14,28,.92); color: #F4F7FB; border: 2px solid #FF4A4F; font-size: 35px; }
-.lb .old.cut { color: #9AA6B6; text-decoration: line-through; text-decoration-color: #FF4A4F; text-decoration-thickness: 4px; } .lb .new { color: #FFCF1F; margin-left: 10px; }
+.lb .old.cut { color: #9AA6B6; text-decoration: line-through; text-decoration-color: #FF4A4F; text-decoration-thickness: 4px; } .lb .new { display: none; color: #FFCF1F; margin-left: 10px; }
 #dis { position: absolute; left: 60px; right: 60px; top: 1428px; text-align: center; font: 500 28px/38px "TOS B"; color: #D3DCE7; text-shadow: 0 2px 12px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.8); }
 #dis > div { display: inline-block; padding: 7px 20px 9px; border-radius: 12px; background: rgba(4,8,20,.66); }
 #dis b { font-weight: 600; color: #F4F7FB; }
 #flash { position: absolute; inset: 0; background: #FFF1EE; opacity: 0; }
-#cntb { position: absolute; left: 340px; width: 400px; top: 1330px; padding: 12px 0 14px; text-align: center; border-radius: 10px; background: rgba(9,14,28,.9); border: 2px solid #FF4A4F; font: 600 34px/1.1 "TOS B"; }
+#cntb { position: absolute; left: 340px; width: 400px; top: 590px; padding: 12px 0 14px; text-align: center; border-radius: 10px; background: rgba(9,14,28,.9); border: 2px solid #FF4A4F; font: 600 34px/1.1 "TOS B"; }
 #cntb span { color: #FFCF1F; font: 800 44px/1 "TOS C"; margin-left: 8px; }
 #warn { position: absolute; inset: 0; background: radial-gradient(900px 900px at 540px 1040px, #4A0710 0, #22040C 46%, #09040D 100%); overflow: hidden; }
 #warn svg { position: absolute; left: 0; top: 0; }

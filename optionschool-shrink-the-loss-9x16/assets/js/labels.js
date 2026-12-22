@@ -23,7 +23,7 @@
       e.style.width = w + "px";
       e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(.8 + .2 * u).toFixed(3)})`;
       e.style.opacity = (ss((t - l.a) / .14) * ss((l.b - t) / .12)).toFixed(3);
-      if (l.sw) { const on = t >= l.sw; e.querySelector(".old").classList.toggle("cut", on); e.querySelector(".new").style.opacity = on ? 1 : 0; }
+      if (l.sw) { const on = t >= l.sw; e.querySelector(".old").classList.toggle("cut", on); e.querySelector(".new").style.display = on ? "inline" : "none"; }
     });
     const n = document.getElementById("cnt");
     if (n) { let k = 0; window.TURNS.forEach((q) => { if (t >= q) k++; }); n.textContent = k; }
