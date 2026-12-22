@@ -12,8 +12,6 @@ That is the idea behind defined risk. You know the worst case on day one, whethe
 
 Educational only. Not investment advice and not a recommendation to buy or sell. Past example for 1 lot, graph not to scale, charges not included. Options trading carries a high risk of loss.
 
-Music: "Night Voyage (Chill Mix)" by Screw-Jay, CC BY 3.0 (creativecommons.org/licenses/by/3.0), edited.
-
 #optionstrading #nifty #riskmanagement #optionstrategy #stockmarketindia
 
 defined risk options strategy, nifty payoff diagram explained, how to limit loss in options, max loss and max profit in options, options risk management for beginners, paper trading options india

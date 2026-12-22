@@ -2,11 +2,7 @@
 
 Voice: Pradeep Singla's own videos (supplied by the client). Not generated.
 
-Music, CC BY 3.0, credit in the post description:
-- Reel 1: "Night Voyage (Chill Mix)" by Screw-Jay, https://www.jamendo.com/track/1306035
-- Reel 2: "Inspiring Technology" by Soundrider/Dope, https://www.jamendo.com/track/1670593
-- Reel 2, option B: "Gritty Noir" by Lilith Nyx, https://www.jamendo.com/track/2326991
-Licence: https://creativecommons.org/licenses/by/3.0/ (both are trimmed and mixed under speech)
+Music: none.
 
 Effects, all CC0 1.0 from Freesound (no credit needed):
 - confirm.mp3 : Button Spacey Confirm by GameAudio ,  https://freesound.org/people/GameAudio/sounds/220168 

@@ -1,4 +1,4 @@
-"""Sound for both reels: his voice (already cut), quiet licensed music ducked under it, CC0 effects on the picture's events.
+"""Sound for both reels: his voice (already cut) and CC0 effects (no music, by request) on the picture's events.
 python build/audio.py  ->  assets/audio/mix.m4a here and in ../optionschool-shrink-the-loss-9x16"""
 import os
 import subprocess
@@ -30,8 +30,6 @@ FX = {
         (44.82, "whoosh13", -17, 0, .5), (45.30, "impact", -10, 0, 2.2), (47.04, "whoosh13", -18, 0, .5)]
        + [(t + .08, "click", -16, 0, .25) for t in (47.35, 48.1, 49.05, 50.5, 51.3, 52.2, 52.85)] + [(53.6, "whooshair", -18, 0, .5), (54.45, "cricket", -14, 0, .5), (55.02, "whooshair", -15, 0, .5), (55.25, "ping", -21, 0, 2.4)],
 }
-MUSIC = {1: ("night_voyage", 8.0, -25), 2: ("inspiring_technology", 0.0, -24)}
-OPTION_B = ("gritty_noir", 0.0, -23)      # darker music for reel 2, written to mix_b.m4a
 DUR = {1: 52.4, 2: 57.8}
 
 
@@ -40,22 +38,6 @@ def mix(r, out):
     vo = np.zeros((n, 2))
     v = load(f"assets/audio/vo{r}.wav")
     vo[:len(v)] = v[:n]
-    env = np.abs(vo).max(1)
-    k = int(.05 * SR)
-    e = np.array([env[i:i + k].max() for i in range(0, n, k)])
-    on = (e > .035).astype(float)
-    for i in range(1, len(on)):                                     # fast attack, slow release
-        on[i] = max(on[i], on[i - 1] - .05 / .45)
-    duck = np.interp(np.arange(n), np.arange(len(on)) * k, on)
-    m = load(f"assets/music/{MUSIC[r][0]}.mp3", ("-ss", str(MUSIC[r][1])))[:n]
-    m = np.vstack([m, np.zeros((max(0, n - len(m)), 2))])
-    w = SR * 3                                                       # even out the track's own level swings
-    rms = np.sqrt(np.convolve((m ** 2).mean(1)[::480], np.ones(w // 480) / (w // 480), "same") + 1e-7)
-    m *= (10 ** (MUSIC[r][2] / 20) / np.maximum(np.interp(np.arange(n), np.arange(len(rms)) * 480, rms), 10 ** (-32 / 20)))[:, None]
-    m *= (10 ** (-3.5 * duck / 20) * 10 ** (3.0 * (1 - duck) / 20))[:, None]
-    fi, fo = int(.25 * SR), int(1.2 * SR)
-    m[:fi] *= np.linspace(0, 1, fi)[:, None]
-    m[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
     fx = np.zeros((n, 2))
     for t, f, g, pan, mx in FX[r]:
         s = load(f"assets/sfx/{f}.mp3")
@@ -72,18 +54,14 @@ def mix(r, out):
             s, i = s[-i:], 0
         s = s[:n - i] * 10 ** (g / 20) * np.array([min(1, 1 - pan), min(1, 1 + pan)])
         fx[i:i + len(s)] += s
-    y = vo + m + fx
+    y = vo + fx
     tmp = os.path.join(HERE, "assets", "audio", f"mix{r}.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "volume=2.2dB,alimiter=limit=0.84:attack=3:release=60:level=0", "-ar", str(SR), "-c:a", "pcm_s16le", tmp],
                    input=y.astype(np.float32).tobytes(), check=True)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-c:a", "aac", "-b:a", "256k", out], check=True)
-    db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
-    sp = duck > .9
-    print(f"reel {r}: voice {db(vo[sp]):.1f} dB, music under voice {db(m[sp]):.1f} dB, music in gaps {db(m[duck < .1]) if (duck < .1).any() else 0:.1f} dB")
+    print(f"reel {r}: done")
 
 
 mix(1, os.path.join(HERE, "assets", "audio", "mix.m4a"))
 mix(2, os.path.join(OTHER, "assets", "audio", "mix.m4a"))
-MUSIC[2] = OPTION_B
-mix(2, os.path.join(OTHER, "assets", "audio", "mix_b.m4a"))
