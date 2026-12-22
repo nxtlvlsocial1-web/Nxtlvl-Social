@@ -19,7 +19,7 @@ CAPS = {
     1: ["+Nifty~fell almost|6 / *500|1 points|1*", "But are we / *worried?*", "We are *not* / worried.",
         "Now, biggest / thing is", "my risk is very, / very *defined.*", "Only *₹2,000*|2", "whatever happens / to the market.",
         "Because we do not / know at the start / of the month", "whether the market / will go *up*", "or whether the market / will go *down.*",
-        "I do not want any / kind of *unlimited / loss.*", "There are *three / zones* in this / payoff diagram.", "The lower zone, / the *red* area here:",
+        "I do not want any kind / of *unlimited loss.*", "There are *three / zones* in this / payoff diagram.", "The lower zone, / the *red* area here:",
         "I can lose maximum / *₹2,138.*", "There is a middle / area in which", "I can make / maximum *₹17,000.*|3", "And there is an / upper area",
         "in which again I can / lose maximum / *₹2,000.*|2", "You can definitely do / +a lot of / *wrong things*", "also, to / *attract losses.*", "So we should be / very *careful.*",
         "But before committing / any money", "in any of the / strategies,", "please do / +a lot of / *back testing,*", "+a lot of / *paper trading.*"],
@@ -36,7 +36,7 @@ NOTE = {1: "Past example, 1 lot. Graph not to scale.", 2: "Past example, October
 VO = {1: 49.31, 2: 54.96}
 END = {1: 49.60, 2: 55.00}
 DUR = {1: 52.4, 2: 57.8}
-FL = {1: [(1.66, .1), (7.80, .35), (9.45, .2), (10.02, .2), (19.72, .3), (37.94, .14), (39.62, .14)], 2: [(.27, .45), (45.30, .3)]}
+FL = {1: [(1.66, .1), (7.80, .35), (9.45, .2), (10.02, .2), (19.72, .16), (37.94, .14), (39.62, .14)], 2: [(.27, .45), (45.30, .3)]}
 TURNS = [47.45, 48.2, 49.15, 50.6, 51.35, 52.25, 52.9]
 
 
@@ -51,7 +51,7 @@ LABELS = {
     1: [lab("drop", 2.70, 4.88, "w", "About 500 points", 270, 56, -248, 1),
         lab("slab", 8.72, 11.24, "y", "About ₹2,000, for 1 lot", 380, 0, 4),
         lab("start", 13.95, 17.24, "w", "Start of the month", 300, 0, -76),
-        lab("up", 15.40, 17.24, "g", "Up?", 96, -60, 40, 1), lab("dn", 17.02, 17.25, "r", "Down?", 124, -60, -110, 1),
+        lab("up", 15.40, 17.24, "g", "Up?", 96, -20, 78, 1), lab("dn", 17.02, 17.25, "r", "Down?", 124, -50, 0, 1),
         lab("price", 18.55, 19.66, "r", "No limit", 160, 50, -30, 0),
         lab("left", 23.55, 27.38, "r", "<small>Lower zone</small>Max loss ₹2,138", 300, -20, 62),
         lab("mid", 28.95, 31.88, "g", "<small>Middle zone</small>Max profit ₹17,000", 330, 70, 0, 0),
@@ -86,7 +86,8 @@ video.clip { width: 1080px; height: 1920px; object-fit: cover; }
 .lb.w { background: #EAF1F9; color: #07101F; } .lb.o { background: rgba(9,14,28,.86); color: #FF9A9D; border: 2px dashed #FF6A6E; }
 .lb.k { background: rgba(9,14,28,.92); color: #F4F7FB; border: 2px solid #FF4A4F; font-size: 35px; }
 .lb .old.cut { color: #9AA6B6; text-decoration: line-through; text-decoration-color: #FF4A4F; text-decoration-thickness: 4px; } .lb .new { color: #FFCF1F; margin-left: 10px; }
-#dis { position: absolute; left: 60px; right: 60px; top: 1436px; text-align: center; font: 500 28px/38px "TOS B"; color: #D3DCE7; text-shadow: 0 2px 12px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.8); }
+#dis { position: absolute; left: 60px; right: 60px; top: 1428px; text-align: center; font: 500 28px/38px "TOS B"; color: #D3DCE7; text-shadow: 0 2px 12px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.8); }
+#dis > div { display: inline-block; padding: 7px 20px 9px; border-radius: 12px; background: rgba(4,8,20,.66); }
 #dis b { font-weight: 600; color: #F4F7FB; }
 #flash { position: absolute; inset: 0; background: #FFF1EE; opacity: 0; }
 #cntb { position: absolute; left: 340px; width: 400px; top: 1330px; padding: 12px 0 14px; text-align: center; border-radius: 10px; background: rgba(9,14,28,.9); border: 2px solid #FF4A4F; font: 600 34px/1.1 "TOS B"; }
@@ -226,7 +227,7 @@ def build(r, root):
     A.append(f'tl.fromTo("#endc .card",{{scale:.82,opacity:0}},{{scale:1,opacity:1,duration:.42,ease:"back.out(1.5)"}},{e:.2f});')
     A.append(f'tl.fromTo("#endc .t1",{{y:36,opacity:0}},{{y:0,opacity:1,duration:.32,ease:"power3.out"}},{e + .22:.2f});')
     A.append(f'tl.fromTo("#endc .t2",{{y:26,opacity:0}},{{y:0,opacity:1,duration:.32,ease:"power3.out"}},{e + .36:.2f});')
-    A.append(f'tl.to("#note",{{opacity:0,duration:.15}},{e - .05:.2f});')
+    A.append(f'tl.set("#note",{{display:"none"}},{e:.2f});')
     A.append(f'tl.to("#brand",{{opacity:0,duration:.15}},{e - .05:.2f});')
     hide += ["#endc", "#endc .card", "#endc .t1", "#endc .t2", "#flash"]
     A.insert(0, "gsap.set(" + json.dumps(list(dict.fromkeys(hide))) + ",{opacity:0});")
@@ -253,7 +254,7 @@ def build(r, root):
       <div id="fx" class="clip" data-start="0" data-duration="{d}" data-track-index="3" data-layout-allow-overflow><div id="shade"></div><div id="labels"></div>{cnt}</div>
       <div id="caps" class="clip" data-start="0" data-duration="{d}" data-track-index="4"><div id="brand">THE OPTION SCHOOL</div>{caps}<div id="flash"></div></div>
       <div id="outro" class="clip" data-start="0" data-duration="{d}" data-track-index="5">{endc}</div>
-      <div id="legal" class="clip" data-start="0" data-duration="{d}" data-track-index="6"><div id="dis"><b>Educational only. Not investment advice.</b><br/><span id="note">{NOTE[r]}</span></div></div>
+      <div id="legal" class="clip" data-start="0" data-duration="{d}" data-track-index="6"><div id="dis"><div><b>Educational only. Not investment advice.</b><br/><span id="note">{NOTE[r]}</span></div></div></div>
       <audio id="mix" src="assets/audio/mix.m4a" data-start="0" data-duration="{d}" data-track-index="10" data-volume="1"></audio>
     </div>
     <script>

@@ -1,7 +1,7 @@
 # HyperFrames final render of one Option School reel on the Windows laptop, over the encoded Blender plates.
 # Runs the CLI through node; makes an upload copy under 100 MB.
 # Writes renders\<Name>.log and renders\<Name>.status (DONE or FAILED).
-param([string]$Project, [string]$Quality = "high", [string]$Name)
+param([string]$Project, [string]$Quality = "high", [string]$Name, [int]$Workers = 4)
 $ErrorActionPreference = "Continue"
 $P = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) $Project
 Set-Location $P
@@ -16,7 +16,7 @@ $cli = Join-Path (Split-Path $hf.FullName) "bin\hyperframes.mjs"
 $env:HYPERFRAMES_NO_TELEMETRY = "1"
 $env:HYPERFRAMES_RENDER_DETACHED = "1"
 $out = Join-Path $P "renders\$Name.mp4"
-$argv = @("`"$cli`"", "render", "`"$P`"", "--quality", $Quality, "--workers", "4", "--fps", "30", "-o", "`"$out`"")
+$argv = @("`"$cli`"", "render", "`"$P`"", "--quality", $Quality, "--workers", "$Workers", "--fps", "30", "-o", "`"$out`"")
 $pr = Start-Process -FilePath "C:\Program Files\nodejs\node.exe" -ArgumentList $argv -NoNewWindow -Wait -PassThru `
   -RedirectStandardOutput $log -RedirectStandardError $err
 if ($pr.ExitCode -eq 0 -and (Test-Path $out)) {
