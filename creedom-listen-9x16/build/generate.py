@@ -43,7 +43,7 @@ def W(word, nth=0): return [w["s"] for w in HW if norm(w["w"]) == word][nth]
 S2, S3, S4 = W("so") - .1, W("it", 2) - .1, W("then") - .1
 t_z0, t_z1, t_z2 = W("zero", 0), W("zero", 2), W("zero", 3); S5 = W("and", 0) - .08
 S6, S7, S8 = W("the", 3 if False else [i for i, w in enumerate([w for w in HW if norm(w["w"]) == "the"]) if w["s"] > S5 + 4][0]) - .1, [w["s"] for w in HW if norm(w["w"]) == "it" and w["s"] > 27][0] - .08, W("comment") - .1
-t = {"talk": W("talk"), "exactly": W("exactly"), "second": W("second"), "let": W("let"), "gave": W("gave"), "creedom": W("creedom"), "viewer": W("viewer"), "cards": W("animations"), "split": W("split"),
+t = {"talk": W("talk"), "exactly": W("exactly"), "second": W("second"), "ans": W("answered"), "let": W("let"), "gave": W("gave"), "creedom": W("creedom"), "viewer": W("viewer"), "cards": W("animations"), "split": W("split"),
      "finish": W("finish"), "cut": W("cut"), "seconds": W("seconds"), "keep": W("keep"), "says": [w["s"] for w in HW if norm(w["w"]) == "says"][0] - .3, "not": W("not"), "sharp": W("sharp"), "listen": W("listen"), "send": W("send"), "link": W("link")}
 TL, SFX, EARLY, H, OVER = [], [], {}, [], []
 js = lambda d: "{" + ", ".join(f"{k}: {json.dumps(v) if isinstance(v, str) else v}" for k, v in d.items()) + "}"
@@ -117,8 +117,8 @@ to("#dm", {"opacity": 0, "y": 170, "rotationX": 40, "scale": .8}, {"opacity": 1,
 to("#dm u", {"scale": 1}, {"scale": 1.18}, t["link"] + .1, .16, pre=False); to("#dm u", {"scale": 1.18}, {"scale": 1}, t["link"] + .26, .3, pre=False)
 
 # ---------------------------------------------------------------- sound: soft, under the voice
-sfx("boom", 0, -8); sfx("shimmer", 0.02, -10); sfx("glint", t["talk"], -2); sfx("ff", t["exactly"] - .15, -20); sfx("drop", t["second"] + .1, 4)
-sfx("tap", t["let"], 6); sfx("ff", S3 + .3, -18); sfx("drop", t["viewer"], 2); sfx("boom", S4 + .3, -8); sfx("shimmer", W("answered"), -8)
+sfx("boom", 0, -8); sfx("shimmer", 0.02, -10); sfx("ring", 0, 6); sfx("buzz", .04, 4); sfx("buzz", .52, 3); sfx("tap", t["talk"] - .12, 8); sfx("connect", t["talk"] - .02, 6); sfx("ff", t["exactly"] - .15, -20); sfx("drop", t["second"] + .1, 4)
+sfx("tap", t["let"], 6); sfx("ff", S3 + .3, -18); sfx("drop", t["viewer"], 2); sfx("boom", S4 + .3, -8); sfx("buzz", S4 + .16, 3); sfx("connect", t["ans"] - .02, 6); sfx("shimmer", t["ans"], -8)
 for tz in (t_z0, t_z1, t_z2): sfx("glint", tz - .05, 0); sfx("drop", tz, 2)
 for i in range(2): sfx("pop", t["cards"] - .05 + .1 * i, 3)
 sfx("air", t["finish"] - .6, -6); sfx("drop", S6 + .15, 3); sfx("snip", t["cut"] - .2, 4); sfx("snip", t["cut"] + .04, 4); sfx("air", t["seconds"] - .3, -3); sfx("tap", t["seconds"] + .35, 8); sfx("shimmer", t["keep"], -5)

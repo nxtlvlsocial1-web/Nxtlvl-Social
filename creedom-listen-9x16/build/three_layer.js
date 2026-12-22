@@ -1,7 +1,7 @@
 // LISTEN reel: the picture layer. Four canvases, all drawn from the reel time only (deterministic):
 //   #fog  low-res shader: the Ethereal gradient (midnight -> violet -> ice blue) as drifting mist with soft light rays
 //   #fxa  2D light behind the 3D: voice ribbons, the eye, beams
-//   #gl3d three.js: a pearl phone whose reel has a face and lip-syncs to the voice, the iris made of the reel's 23 seconds,
+//   #gl3d three.js: a pearl phone that rings ("Your last reel is calling"), the voice as 23 glass bars, the iris made of the reel's 23 seconds,
 //         glass serif timestamps, the prism, the film strip, the LISTEN keycaps
 //   #fxb  2D light in front: dust, the seconds ruler, blades, focus brackets
 // Screen space: 1 world unit = 1 px on the 1080x1920 frame at z = 0.
@@ -132,67 +132,66 @@ const glare = (() => { const { ctx, tex } = canvasTex(256, 512), g = ctx.createL
   g.addColorStop(0.4, "rgba(255,255,255,0)"); g.addColorStop(0.5, "rgba(255,255,255,.22)"); g.addColorStop(0.6, "rgba(255,255,255,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 512);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.position.z = BD / 2 + 1.4; phone.add(m); return m; })();
 
-function eye(c, x, y, s, open, look) {
-  c.save(); c.translate(x, y); c.lineCap = "round"; c.lineJoin = "round";
-  const oh = 40 * open, INK = "#2B1B63";
-  if (open > 0.12) {
-    c.beginPath(); c.moveTo(-46, 6); c.quadraticCurveTo(0, -oh * 1.55, 46, 2); c.quadraticCurveTo(4, oh * 1.25, -46, 6); c.closePath();
-    c.save(); c.clip(); c.fillStyle = "#FBFCFF"; c.fillRect(-60, -70, 120, 140);
-    const ix = look * 9, g = c.createRadialGradient(ix, 2, 3, ix, 0, 32); g.addColorStop(0, "#1A0F45"); g.addColorStop(0.42, "#2B1B63"); g.addColorStop(0.62, "#6B4BC8"); g.addColorStop(0.95, "#A9C9FF"); g.addColorStop(1, "#4A34A0");
-    c.fillStyle = g; c.beginPath(); c.arc(ix, -1, 31, 0, 7); c.fill();
-    c.fillStyle = "#fff"; c.beginPath(); c.arc(ix - 10, -13, 8.5, 0, 7); c.fill(); c.globalAlpha = .8; c.beginPath(); c.arc(ix + 12, 9, 4.5, 0, 7); c.fill(); c.globalAlpha = 1;
-    c.fillStyle = "rgba(43,27,99,.20)"; c.fillRect(-60, -oh * 1.6, 120, 18); c.restore();
-  }
-  c.strokeStyle = INK; c.lineWidth = 8.5; c.beginPath();
-  if (open > 0.12) { c.moveTo(-46, 6); c.quadraticCurveTo(0, -oh * 1.55, 46, 2); } else { c.moveTo(-44, 0); c.quadraticCurveTo(0, 26, 44, 0); } c.stroke();
-  c.lineWidth = 5.5; const up = open > 0.12;      // lashes on the outer corner
-  [[1, 0], [.8, 1], [.56, 2]].forEach(([k, i]) => { const lx = s * 46 * k, ly = up ? lerp(2, -oh * .78, 1 - k * k) : lerp(0, 13, 1 - k * k); c.beginPath(); c.moveTo(lx, ly); c.quadraticCurveTo(lx + s * 9, ly + (up ? -6 : 8), lx + s * (19 - i * 3), ly + (up ? -17 - i * 3 : 17)); c.stroke(); });
-  c.lineWidth = 6; c.globalAlpha = .55; c.beginPath(); c.moveTo(-32, -74 - 5 * open); c.quadraticCurveTo(0, -92 - 8 * open, 34, -76 - 5 * open); c.stroke(); c.globalAlpha = 1; c.restore();
+// the call: your last reel rings (S1), gets answered on "talk", rings again on "Then it", and stays on the line for the CTA
+const ICO = { call: "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
+  mic: "M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z",
+  spk: "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" };
+Object.keys(ICO).forEach((k) => (ICO[k] = new Path2D(ICO[k])));      // Material Icons (Apache 2.0)
+const MINT = "#3FD398", RED = "#FF5788";
+let blurBg = null;
+function button(c, x, y, r, col, ico, inkCol, rot = 0, sc = 1) {
+  c.save(); c.translate(x, y); c.scale(sc, sc); c.fillStyle = col; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); const g = c.createLinearGradient(0, -r, 0, r); g.addColorStop(0, "rgba(255,255,255,.38)"); g.addColorStop(.5, "rgba(255,255,255,0)"); c.fillStyle = g; c.fill();
+  c.rotate(rot); const k = r * .046; c.scale(k, k); c.translate(-12, -12); c.fillStyle = inkCol; c.fill(ICO[ico]); c.restore();
 }
-function lips(c, x, y, o, w, smile) {      // o: open 0..1, w: half width
-  c.save(); c.translate(x, y); const op = 44 * o, uh = 17 - 3 * o, lh = 20, cy = -smile * 12;
-  const g = c.createLinearGradient(0, -uh - op * .4, 0, op + lh); g.addColorStop(0, "#C978D8"); g.addColorStop(0.5, "#EC8CC6"); g.addColorStop(1, "#F9B4D9");
-  c.fillStyle = g; c.beginPath(); c.moveTo(-w, cy); c.bezierCurveTo(-w * .62, -uh * .6 - op * .35, -w * .4, -uh - op * .42, -w * .2, -uh - op * .42); c.quadraticCurveTo(0, -uh * .58 - op * .42, w * .2, -uh - op * .42);
-  c.bezierCurveTo(w * .4, -uh - op * .42, w * .62, -uh * .6 - op * .35, w, cy); c.bezierCurveTo(w * .66, lh * .85 + op, w * .3, lh + op, 0, lh + op); c.bezierCurveTo(-w * .3, lh + op, -w * .66, lh * .85 + op, -w, cy); c.fill();
-  c.beginPath(); c.moveTo(-w * .84, cy + 1); c.bezierCurveTo(-w * .4, -4 - op * .5, w * .4, -4 - op * .5, w * .84, cy + 1); c.bezierCurveTo(w * .5, 5 + op * 1.02, -w * .5, 5 + op * 1.02, -w * .84, cy + 1); c.closePath();
-  c.save(); c.clip(); c.fillStyle = "#3A1250"; c.fillRect(-w, -60, 2 * w, 160);
-  if (op > 7) { c.fillStyle = "#fff"; rr(c, -w * .52, -op * .55, w * 1.04, 8 + op * .22, 8); c.fill(); c.fillStyle = "#F0679F"; c.beginPath(); c.ellipse(0, op * .92 + 8, w * .46, op * .42, 0, 0, 7); c.fill(); } c.restore();
-  c.fillStyle = "rgba(255,255,255,.75)"; c.beginPath(); c.ellipse(-w * .2, op + lh * .52, w * .2, 4.5, -.08, 0, 7); c.fill(); c.globalAlpha = .7; c.beginPath(); c.ellipse(-w * .22, -uh * .72 - op * .42, w * .1, 3, -.25, 0, 7); c.fill(); c.restore();
+function callState(t) {      // on: 0 ringing .. 1 connected; t0: when this call was answered
+  const tt = t >= T.tlp ? 0 : t, second = tt > T.S4 - .3 , t0 = second ? T.t_ans : T.t_talk;
+  return { tt, second, t0, on: ioCub(pr(tt, t0 - .06, .34)), press: pr(tt, t0 - .2, .16) };
 }
-function chrome(c, t, frame) {       // the reel's own interface
-  const ink = frame ? "#1B1440" : "#fff";
-  c.fillStyle = ink; c.strokeStyle = ink; c.lineWidth = 3.4; c.lineCap = c.lineJoin = "round";
-  c.save(); c.translate(362, 560); c.beginPath(); c.moveTo(0, 11); c.bezierCurveTo(-22, -4, -13, -20, 0, -8); c.bezierCurveTo(13, -20, 22, -4, 0, 11); c.stroke(); c.translate(0, 58); c.beginPath(); c.arc(0, 0, 13, .7, 6.6); c.lineTo(13, 14); c.closePath(); c.stroke();
-  c.translate(0, 58); c.beginPath(); c.moveTo(-14, -9); c.lineTo(14, -12); c.lineTo(1, 14); c.lineTo(-3, 1); c.closePath(); c.moveTo(14, -12); c.lineTo(-3, 1); c.stroke(); c.restore();
-  c.beginPath(); c.arc(38, 752, 16, 0, 7); c.globalAlpha = .9; c.fill(); c.globalAlpha = 1; c.font = "700 20px Inter"; c.textAlign = "left"; c.fillText("your last reel", 64, 759); c.globalAlpha = .75; c.font = "500 16px Inter"; c.fillText("0:23", 24, 798); c.globalAlpha = 1;
+const ringing = (t) => (t >= T.tlp ? 0 : Math.max(win(t, .04, .46, .05, .08), win(t, .54, T.t_talk - .1, .05, .08), win(t, T.S4 + .16, T.t_ans - .06, .08, .06)));
+function reelThumb(c, x, y, w, k, prog) {
+  const h = w * 16 / 9, r0 = w * .12; c.save(); c.shadowColor = "rgba(11,10,50,.55)"; c.shadowBlur = 60; c.shadowOffsetY = 24; c.fillStyle = "#fff"; rr(c, x - w / 2 - 5, y - h / 2 - 5, w + 10, h + 10, r0 + 5); c.fill(); c.restore();
+  c.save(); rr(c, x - w / 2, y - h / 2, w, h, r0); c.clip(); c.drawImage(FR[k], x - w / 2, y - h / 2, w, h); c.fillStyle = "rgba(43,27,99,.28)"; c.fillRect(x - w / 2, y + h / 2 - 9, w, 9); c.fillStyle = VIO; c.fillRect(x - w / 2, y + h / 2 - 9, w * prog, 9); c.restore();
 }
-function faceState(t) {
-  const loop = t >= T.tlp, tt = loop ? 0 : t;
-  let open = 1, look = 0.35 * Math.sin(tt * 1.7), smile = 0.5;
-  [0.95, 2.05, 5.2, 11.0, 34.9, 36.2].forEach((b) => (open *= 1 - win(tt, b, b + 0.2, 0.08, 0.1)));
-  if (tt > T.S2 + .1 && tt < T.S3) { smile = 1.1; }
-  const wink = tt > T.t_let && tt < T.t_let + .5 ? win(tt, T.t_let, T.t_let + .5, .1, .15) : 0;
-  if (tt > T.S8) open *= lerp(1, .55, win(tt, T.S8 + .1, T.tlp, .3, .2));
-  return { open, look, smile, wink, o: loop ? 0.42 : Math.max(amp(tt), .42 * (1 - pr(tt, .05, .15))), w: lerp(48, 66, loop ? .6 : wide(tt)) };
+function callScreen(c, t) {
+  const { tt, second, t0, on, press } = callState(t), X = 200;
+  c.drawImage(blurBg, 0, 0, SW, SH); const g = c.createLinearGradient(0, 0, 60, SH); g.addColorStop(0, "rgba(58,40,150,.80)"); g.addColorStop(.5, "rgba(116,88,214,.62)"); g.addColorStop(1, "rgba(30,20,92,.88)"); c.fillStyle = g; c.fillRect(0, 0, SW, SH);
+  c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "700 50px Inter"; c.letterSpacing = "-1.6px"; c.fillText("Your last reel", X, 114); c.letterSpacing = "0px";
+  const sub = second ? "Calling back" : "is calling", s2 = Math.max(0, Math.floor(tt - t0));
+  if (on < 1) { c.globalAlpha = .92 * (1 - on); c.font = "500 33px Inter"; c.fillText(sub, X - 18, 158); const wd = c.measureText(sub).width / 2; for (let i = 0; i < 3; i++) { c.globalAlpha = (1 - on) * (.35 + .6 * (.5 + .5 * Math.sin(tt * 9 - i * 1.1 + 1.5))); c.beginPath(); c.arc(X - 18 + wd + 11 + i * 12, 153, 3.6, 0, 7); c.fill(); } }
+  if (on > 0) { c.globalAlpha = on; c.font = "700 31px Mono"; c.fillText(`00:${String(s2).padStart(2, "0")}`, X, 158); } c.globalAlpha = 1;
+  const w = lerp(212, 156, on), y = lerp(404, 334, on);
+  for (let i = 0; i < 3; i++) { const q = (tt * .95 + i / 3 + .12) % 1, e = 8 + 30 * q; c.strokeStyle = `rgba(255,255,255,${(.62 * (1 - q) ** 1.4 * (1 - on)).toFixed(3)})`; c.lineWidth = 5 * (1 - q) + 1; rr(c, X - w / 2 - e, y - w * 8 / 9 - e, w + 2 * e, w * 16 / 9 + 2 * e, w * .12 + e); c.stroke(); }
+  const f = (tt * 1.9) % 23; reelThumb(c, X, y, w, Math.floor(f), f / 23);
+  if (on < 1) { c.globalAlpha = 1 - on; const pu = (tt * 1.5 + .2) % 1, sc = 1 - .14 * Math.sin(Math.PI * press) + .05 * Math.sin(tt * 9);
+    if (!second) { button(c, 104, 700, 45, RED, "call", "#fff", Math.PI * .75); c.strokeStyle = hexA(MINT, .8 * (1 - pu)); c.lineWidth = 5; c.beginPath(); c.arc(296, 700, 45 + 30 * pu, 0, 7); c.stroke(); button(c, 296, 700, 45, MINT, "call", "#fff", 0, sc);
+      c.fillStyle = "#fff"; c.font = "500 24px Inter"; c.fillText("Decline", 104, 782); c.fillText("Answer", 296, 782); }
+    c.globalAlpha = 1; }
+  const k = (second ? 1 : oBack(on, 1.4)) * (1 - win(tt, T.t_exactly - .15, T.S2 + .1, .25, .3)); if (k > .02) { const hot = second || tt > T.t_let; button(c, 86, 716, 40 * k, "rgba(255,255,255,.24)", "mic", "#fff"); button(c, 200, 716, 45 * k, RED, "call", "#fff", Math.PI * .75); button(c, 314, 716, 40 * k, hot ? "#fff" : "rgba(255,255,255,.24)", "spk", hot ? VIO : "#fff", 0, 1 + .16 * bump(tt, T.t_let, 1, 7)); }
+  if (press > 0 && on < 1 && !second) { c.fillStyle = hexA("#DFFFF2", .5 * (1 - on)); c.beginPath(); c.arc(296, 700, 45 + 900 * iCub(pr(tt, t0 - .08, .3)), 0, 7); c.fill(); }
 }
-let scrKey = "";
-function drawScreen(t, mode, k = 0, blur = 0, fk = 0) {       // mode "face" | "frame"
+function drawScreen(t, mode, k = 0, blur = 0, fk = 0) {       // mode "call" | "frame"
   const c = scr.ctx; c.setTransform(S, 0, 0, S, 0, 0); c.clearRect(0, 0, SW, SH); c.save(); rr(c, 0, 0, SW, SH, 48); c.clip();
-  if (mode === "face") {
-    const g = c.createLinearGradient(0, 0, 120, SH); g.addColorStop(0, "#EAF4FF"); g.addColorStop(.34, "#CFE0FF"); g.addColorStop(.62, "#B9A6F2"); g.addColorStop(1, "#5B3FBE"); c.fillStyle = g; c.fillRect(0, 0, SW, SH);
-    for (let i = 0; i < 5; i++) { const x = 200 + 170 * Math.sin(t * .5 + i * 2.1), y = 120 + i * 170 + 40 * Math.cos(t * .4 + i), q = c.createRadialGradient(x, y, 0, x, y, 190); q.addColorStop(0, i % 2 ? "rgba(255,255,255,.55)" : "rgba(255,190,226,.42)"); q.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = q; c.fillRect(0, 0, SW, SH); }
-    const f = faceState(t), bob = 5 * Math.sin(t * 2.6) - 7 * f.o, X = 196;
-    [[-108, 1], [108, 1]].forEach(([dx]) => { const q = c.createRadialGradient(X + dx, 436 + bob, 0, X + dx, 436 + bob, 52); q.addColorStop(0, "rgba(255,120,185,.55)"); q.addColorStop(1, "rgba(255,120,185,0)"); c.fillStyle = q; c.fillRect(0, 300, SW, 260); });
-    eye(c, X - 80, 356 + bob, -1, f.open, f.look); eye(c, X + 80, 356 + bob, 1, f.open * (1 - f.wink), f.look);
-    c.strokeStyle = "rgba(75,45,150,.45)"; c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(X - 9, 446 + bob); c.quadraticCurveTo(X, 453 + bob, X + 9, 446 + bob); c.stroke();
-    lips(c, X, 512 + bob * .6, f.o, f.w, f.smile); chrome(c, t, false);
-  } else {
+  if (mode === "call") callScreen(c, t);
+  else {
     if (blur > .3) c.filter = `blur(${(blur * S).toFixed(1)}px)`;
     const i = Math.floor(clamp(k, 0, 22)); c.drawImage(FR[i], 0, 0, SW, SH * 1.0); c.filter = "none";
+    const p = (k + fk) / 23; c.fillStyle = "rgba(255,255,255,.4)"; rr(c, 24, 826, 352, 6, 3); c.fill(); c.fillStyle = VIO; rr(c, 24, 826, Math.max(6, 352 * p), 6, 3); c.fill(); c.beginPath(); c.arc(24 + 352 * p, 829, 8, 0, 7); c.fill();      // the reel's progress line
   }
-  const p = mode === "face" ? (t % 23) / 23 : (k + fk) / 23;      // the reel's progress line
-  c.fillStyle = "rgba(255,255,255,.4)"; rr(c, 24, 826, 352, 6, 3); c.fill(); c.fillStyle = mode === "face" ? "#fff" : VIO; rr(c, 24, 826, Math.max(6, 352 * p), 6, 3); c.fill(); c.beginPath(); c.arc(24 + 352 * p, 829, 8, 0, 7); c.fill();
   c.fillStyle = "#0B0B16"; rr(c, 142, 16, 116, 30, 15); c.fill(); c.restore(); scr.tex.needsUpdate = true;
+}
+// ---------------------------------------------------------------- the voice: 23 glass bars, one per second of the reel, lifted off its progress line
+const wave = new THREE.Group(); scene.add(wave); const BARS = [];
+{ const cy = new THREE.CylinderGeometry(1, 1, 1, 24, 1, true), sp = new THREE.SphereGeometry(1, 24, 16);
+  for (let i = 0; i < 23; i++) { const c = new THREE.Color(PEARL).lerp(new THREE.Color(i % 2 ? "#BBD6FF" : "#D6C6FF"), .42), m = pearlM("#FFFFFF", { roughness: .1 }); m.color.copy(c); m.emissive = c.clone(); m.emissiveIntensity = .5; const g = new THREE.Group(), a = new THREE.Mesh(cy, m), b = new THREE.Mesh(sp, m), d = new THREE.Mesh(sp, m); g.add(a, b, d); g.userData = { a, b, d, m, c }; wave.add(g); BARS.push(g); } }
+const waveY = (P) => P.y + 127 * P.s;
+function waveOn(t) { if (t >= T.tlp) return 1 - oCub(pr(t, T.tlp, .16)); return Math.max(win(t, T.t_talk - .04, T.t_gave - .02, .42, .2), win(t, T.t_ans - .04, T.t_z0 - .08, .36, .18), win(t, T.S8 + .12, T.tlp + 1, .4, .1)); }
+function drawWave(t, P) {
+  const on = waveOn(t); wave.visible = on > .07; if (!wave.visible) return; const n = clamp(P.s, .6, 1), hot = oBack(pr(t, T.t_second + .16, .3)) * (t < T.S2 ? 1 : 1 - pr(t, T.S2, .3)) * (t < T.S3 ? 1 : 0);
+  wave.position.set(0, wy(waveY(P)), 96); wave.rotation.set(.05 * Math.sin(t * 1.2), .07 * Math.sin(t * .9), 0);
+  BARS.forEach((g, i) => { const d = Math.abs(i - 11), live = Math.max(0, amp(Math.max(0, t - d * .026))), env = .30 + .70 * Math.cos(d / 11 * 1.25), v = live * env * (.62 + .38 * Math.sin(t * 13 + i * 2.3) * Math.cos(t * 7.1 - i * 1.1)), is16 = i === 16 ? hot : 0;
+    const h = (14 + 270 * Math.pow(v, 1.15)) * on + 120 * is16, rad = 12.5 * (.35 + .65 * on) * (1 + .28 * is16), { a, b, d: e, m, c } = g.userData;
+    g.position.set((110 + i * 39.1 - 540) * on * lerp(.88, 1, (n - .6) / .4), 5 * Math.sin(t * 2.4 + i * .5), 10 * Math.sin(t * 1.6 + i * .4)); a.scale.set(rad, Math.max(1, h), rad); b.scale.setScalar(rad); e.scale.setScalar(rad); b.position.y = h / 2; e.position.y = -h / 2;
+    m.color.copy(c).lerp(new THREE.Color(ROSE), clamp(is16)); m.emissive.copy(m.color); m.emissiveIntensity = .6 + .4 * v + .5 * clamp(is16); });
 }
 // pose keyframes: [time, duration, x, y, scale, rx, ry, rz]
 const POSE = [[0, .1, 540, 1062, 1.0, .02, -.26, .03], [T.t_exactly - .1, .7, 540, 1010, .9, .05, .22, -.03], [T.S2 - .05, .45, 540, 1062, 1.02, 0, -.2, .05], [T.t_gave - .1, .5, 540, 792, .43, .12, -.3 + 6.283, -.05],
@@ -244,8 +243,9 @@ function drawA(t) {
   const face = loop ? 1 : Math.max(win(t, -1, T.t_gave, .1, .3), win(t, T.S4 - .05, T.t_z0 - .05, .25, .25), win(t, T.S8 + .1, T.tlp + 1, .4, .2)), P = phonePose(t);
   A.globalCompositeOperation = "lighter";
   if (P.s > .05) blob(A, P.x, P.y, 760 * Math.max(.6, P.s), LAV, .30 + .16 * amp(t));
-  ribbons(loop ? 0 : t, P.s > .5 ? P.y + 60 * P.s : 1040, face * .95 + .0); ribbons(t, 1010, .42 * (win(t, T.t_z0, T.S5, .3, .3)));
-  voiceArcs(loop ? 0 : t, P.x, P.y + 80 * P.s, face * .9);
+  const wv = waveOn(t); ribbons(loop ? 0 : t, P.s > .5 ? waveY(P) : 1040, wv * .62); ribbons(t, 1010, .42 * (win(t, T.t_z0, T.S5, .3, .3)));
+  voiceArcs(loop ? 0 : t, P.x, waveY(P), face * .8 * wv);
+  const rg = ringing(t); if (rg > .01) for (let i = 0; i < 3; i++) { const q = (t * 2.1 + i / 3) % 1; [-1, 1].forEach((d) => glowPath(A, PEARL, rg * .8 * (1 - q), 5, (c) => c.arc(P.x, P.y, (300 + 230 * q) * P.s, d > 0 ? -.5 : Math.PI - .5, d > 0 ? .5 : Math.PI + .5))); }
   // S3: the eye
   const e = win(t, T.S3 - .12, T.S4 - .02, .35, .22);
   if (e > .01) { const bl = win(t, T.t_viewer, T.t_viewer + .34, .12, .16), hgt = 268 * oCub(pr(t, T.S3 - .1, .5)) * (1 - .97 * bl) + 3, y = 905; blob(A, 540, y, 640, ICE, .5 * e);
@@ -286,11 +286,12 @@ let lastT = -1;
 function render(t) {
   if (t === lastT) return; lastT = t; const loop = t >= T.tlp;
   drawFog(t); drawA(t); drawB(t);
-  const P = phonePose(t); phone.visible = P.s > .02;
+  const P = phonePose(t); phone.visible = P.s > .02; if (!phone.visible) wave.visible = false;
   if (phone.visible) {
-    const hit = bump(t, T.t_talk, .7, 6) + bump(t, T.S4 + .35, 1, 6) + bump(t, T.t_sharp + .1, .8, 6);
-    phone.position.set(wx(P.x), wy(P.y), 0); phone.rotation.set(P.rx, P.ry, P.rz); phone.scale.setScalar(P.s * (1 + .03 * hit)); glare.material.map.offset.x = -.38 * Math.sin(t * .7);
-    if (loop || t < T.S3 + .1 || (t > T.S4 - .2 && t < T.t_z0 + .02) || t >= T.S8 + .1) drawScreen(t, "face");
+    const bz = ringing(t), hit = bump(t, T.t_talk, 1, 6) + bump(t, T.t_ans, 1, 6) + bump(t, T.t_sharp + .1, .8, 6);
+    phone.position.set(wx(P.x) + 7 * bz * Math.sin(t * 71), wy(P.y) + 4 * bz * Math.sin(t * 83), 0); phone.rotation.set(P.rx, P.ry, P.rz + .034 * bz * Math.sin(t * 64)); drawWave(t, P); phone.scale.setScalar(P.s * (1 + .03 * hit)); glare.material.map.offset.x = -.38 * Math.sin(t * .7);
+    if (loop || t < T.t_gave + .15 || (t > T.S4 - .2 && t < T.t_z0 + .02) || t >= T.S8 + .1) drawScreen(t, "call");
+    else if (t < T.S3 + .1) drawScreen(t, "frame", Math.min(2.9, (t - T.t_gave - .15) * 2.2));      // it turns round: this is the reel I gave it
     else if (t < T.t_z1 + .02) { const q = Math.min(3.9, (t - T.t_z0) * 1.7); drawScreen(t, "frame", q, 0, 0); }
     else if (t < T.S5 + .05) drawScreen(t, "frame", 11 + Math.min(3.9, (t - T.t_z1) * 1.6));
     else if (t < T.S6) drawScreen(t, "frame", 16 + Math.min(1.9, (t - T.S5) * 1.1));
@@ -324,6 +325,7 @@ function render(t) {
 async function build() {
   await Promise.all(["700 20px Inter", "500 16px Inter", "700 32px Mono"].map((f) => document.fonts.load(f)));
   FR.push(...(await Promise.all(Array.from({ length: 23 }, (_, i) => loadImg(`assets/img/fr${String(i).padStart(2, "0")}.jpg`)))));
+  { blurBg = document.createElement("canvas"); blurBg.width = 200; blurBg.height = 433; const c = blurBg.getContext("2d"); c.filter = "blur(16px)"; c.drawImage(FR[9], -30, -40, 260, 513); }
   buildObjects(); [...scene.children].forEach((o) => { o.userData.v = o.visible; o.visible = true; }); R.compile(scene, cam); R.render(scene, cam); [...scene.children].forEach((o) => (o.visible = o.userData.v));
   window.__render3d = (t) => { lastT = -1; render(t); };
   window.addEventListener("hf-seek", (e) => render(e.detail.time));

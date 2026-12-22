@@ -5,14 +5,34 @@
 "gain": -8
 },
 {
+"kind": "ring",
+"t": 0,
+"gain": 6
+},
+{
 "kind": "shimmer",
 "t": 0.02,
 "gain": -10
 },
 {
-"kind": "glint",
-"t": 0.96,
-"gain": -2
+"kind": "buzz",
+"t": 0.04,
+"gain": 4
+},
+{
+"kind": "buzz",
+"t": 0.52,
+"gain": 3
+},
+{
+"kind": "tap",
+"t": 0.84,
+"gain": 8
+},
+{
+"kind": "connect",
+"t": 0.94,
+"gain": 6
 },
 {
 "kind": "ff",
@@ -75,9 +95,19 @@
 "gain": -3
 },
 {
+"kind": "buzz",
+"t": 10.74,
+"gain": 3
+},
+{
 "kind": "boom",
 "t": 10.88,
 "gain": -8
+},
+{
+"kind": "connect",
+"t": 11.08,
+"gain": 6
 },
 {
 "kind": "shimmer",

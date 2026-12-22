@@ -5,7 +5,7 @@ import json, os, pathlib, subprocess
 import numpy as np
 P = pathlib.Path(__file__).resolve().parent.parent
 DUR = round(json.loads((P / "plan/heard.json").read_text())[-1]["e"] + 1.45, 2); SFX_DB = float(os.environ.get("SFX_DB", "-29"))
-SRC = {"air": (1.95, .75), "swell": (1.16, .95), "ff": (.15, 1.3), "shimmer": (.62, 1.9), "glint": (.08, 1.1), "boom": (0, 1.6), "pop": (0, .4), "tap": (0, .2), "snip": (.2, .4), "drop": (0, .5)}
+SRC = {"air": (1.95, .75), "swell": (1.16, .95), "ff": (.15, 1.3), "shimmer": (.62, 1.9), "glint": (.08, 1.1), "boom": (0, 1.6), "pop": (0, .4), "tap": (0, .2), "snip": (.2, .4), "drop": (0, .5), "buzz": (.34, .42), "ring": (.17, .85), "connect": (.05, .9)}
 def level(f, ss, ln):
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", str(ln), "-i", str(P / f"assets/sfx/{f}.mp3"), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
     return 20 * np.log10(np.sqrt(np.convolve(a ** 2, np.ones(400) / 400, "same")).max() + 1e-9)
