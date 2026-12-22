@@ -93,7 +93,7 @@ air *= db(env([(0, -20), (a("S2"), -24), (a("S4"), -20), (a("S6"), -16), (a("S7"
                 (END_T + 1.5, -34), (DUR + 1, -34)]))
 city = np.zeros(N)
 if has("city"):
-    city = loop("city", "highpass=f=70,lowpass=f=9000", xf=1.5) * .06
+    city = loop("city", "highpass=f=70,lowpass=f=9000", xf=1.5) * .19
     # close on the street for the car shots, distant from the air
     city *= db(env([(0, -26), (a("S2"), -20), (a("S3"), -22), (a("S4"), -21), (a("S6"), -28), (a("S7"), -19),
                     (a("S11"), -21), (a("S12"), -28), (a("S13"), -24), (END_T, -30), (END_T + 1, -40), (DUR + 1, -40)]))
