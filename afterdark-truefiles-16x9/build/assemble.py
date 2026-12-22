@@ -201,6 +201,24 @@ def hum(d=3.0, g=1.0):                     # an eerie, wavering tone for the lig
     return x * np.clip(np.minimum(t / (d * .4), (d - t) / (d * .3)), 0, 1) * .012 * g
 
 
+def blast(g=1.0, d=6.0):                   # an airburst heard on the ground: a crack, a deep thump and a long rolling tail
+    t = tt(d); n = len(t)
+    crack_ = hp(noise(n), 1200) * np.exp(-t / .03) * .7
+    sub = np.sin(2 * np.pi * np.cumsum(58 - 30 * np.clip(t / 1.2, 0, 1)) / SR) * np.exp(-t / .9) * .7
+    roll = lp(noise(n), 160, 3) * np.exp(-t / 1.9) * (1 + .7 * np.sin(2 * np.pi * .7 * t) ** 2) * 1.6
+    mid = bp(noise(n), 200, 1500) * np.exp(-t / .6) * .35
+    return (crack_ + sub + roll + mid) * np.clip(t / .004, 0, 1) * g * .55
+
+
+def glass(g=1.0):                          # windows bursting: a crash and a shower of small tinkling pieces
+    t = tt(2.4); n = len(t)
+    x = hp(noise(n), 2500) * np.exp(-t / .08) * .45 + bp(noise(n), 1500, 7000) * np.exp(-t / .5) * .12
+    for k in range(70):
+        a = RNG.uniform(0, 1.8) ** 1.6; f = RNG.uniform(2400, 7800); i = int(a * SR); m = min(n - i, int(.25 * SR)); ts = np.arange(m) / SR
+        x[i:i + m] += np.sin(2 * np.pi * f * ts) * np.exp(-ts * RNG.uniform(18, 40)) * .05 * np.exp(-a)
+    return x * g
+
+
 def bed(N, kind):
     t = np.arange(N) / SR
     if kind == "storm":
@@ -255,6 +273,14 @@ def bed(N, kind):
     if kind == "tent":                     # the storm heard through canvas: muffled wind and the cloth flapping
         flap = np.clip(np.sin(2 * np.pi * t * 2.1 + np.sin(2 * np.pi * t * .37) * 3), 0, 1) ** 6
         return lp(noise(N), 260, 3) * .34 + bp(noise(N), 150, 600) * flap * .05
+    if kind == "space":                    # space: a slow, low drone that swells
+        sw = .6 + .4 * np.sin(2 * np.pi * t / 9.0) ** 2
+        return (np.sin(2 * np.pi * 55 * t) * .01 + np.sin(2 * np.pi * 82.4 * t + 1) * .006 + np.sin(2 * np.pi * 110.3 * t + 2) * .003) * sw + lp(noise(N), 90) * .04
+    if kind == "road":                     # inside a car on a winter road: the engine, the tyres on wet snow
+        return lp(noise(N), 140, 3) * .3 + bp(noise(N), 900, 4000) * .012 + np.sin(2 * np.pi * 38 * t) * .006
+    if kind == "night":                    # a still summer night in the forest: a faint breeze and crickets
+        chirp = (np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 28 * t) > .2) * (np.sin(2 * np.pi * t / 1.4) > .4)) * .004
+        return lp(noise(N), 150) * .07 + chirp
     if kind == "fire":                     # a fire on the water, far off: a low roar and a crackle
         crk = hp(noise(N), 1500) * (RNG.random(N) > .9985) * .9
         return lp(noise(N), 150) * .22 + lp(crk, 4000) * .3 + bp(noise(N), 200, 1500) * .02
@@ -464,7 +490,98 @@ def dyatlov(C, add, reel):
         add("rumble", (at("sim", .8), C["sim"]["e"]), .5)
 
 
+def tunguska(C, add, reel):
+    def at(k, u=0.0):
+        return C[k]["s"] + u if k in C else None
+    def span(k, a, b, g):
+        if k in C:
+            add("rumble", (at(k, a), min(C[k]["e"] + .4, at(k, b) if b is not None else C[k]["e"] + .4)), g)
+    span("o_split", .9, None, .7); span("o_fire", 0, None, .8); span("o_heat", 0, None, .9); span("o_flat", 0, None, .35)
+    if "o_split" in C:
+        add("rush", at("o_split", .8), .8)
+    if "o_throw" in C:
+        add("blast", at("o_throw", .95), 1.0); add("snap", at("o_throw", 1.1), 1.0); add("thud", at("o_throw", 2.0), .9)
+    if "streak" in C:
+        add("rush", at("streak", 2.9), .9); span("streak", 3.1, None, .7)
+    if "airburst" in C:
+        span("airburst", 0, 4.9, .9); add("blast", at("airburst", 4.8), 1.25)
+    span("dome", 0, None, 1.0); span("fall_wave", 0, None, 1.0); span("whatif", 0, None, .55)
+    for k, a in (("fall_wave", 3.2), ("r_wave", 2.6)):
+        if k in C:                         # trees snapping as the wave goes through them
+            t0 = C[k]["s"] + a
+            while t0 < C[k]["e"] - .1:
+                add("snap", t0, RNG.uniform(.5, 1.0)); t0 += RNG.exponential(.14)
+    if "camp_blast" in C:
+        add("blast", at("camp_blast", 2.0), 1.0); span("camp_blast", 1.9, None, .9)
+        for t0 in np.arange(at("camp_blast", 2.3), C["camp_blast"]["e"] - .1, .11):
+            add("hoof", t0, .8)
+        for t0 in np.arange(at("camp_blast", 2.2), C["camp_blast"]["e"] - .2, .3):
+            add("snap", t0 + RNG.uniform(0, .2), .6)
+    if "boom_far" in C:
+        add("blast", at("boom_far", .45), .6)
+    for k, u in (("europe", 11.4), ("r_europe", 5.8)):
+        if k in C and at(k, u) < C[k]["e"]:
+            add("chime", at(k, u), .7)
+    for k in ("barograph", "map_trace", "butterfly", "map_remote"):
+        if k in C:
+            add("paper", at(k, .15), .8)
+    if "calendar" in C:                    # a page torn off for every year, 1908 to 1921
+        d = C["calendar"]["d"]; us = np.linspace(.2, d - .5, 400); n = 13 * np.array([min(1, max(0, (u - .2) / (d - .7))) for u in us])
+        n = 13 * (lambda x: x * x * (3 - 2 * x))(n / 13)
+        for j in range(1, 14):
+            i = int(np.argmax(n >= j)); add("paper", C["calendar"]["s"] + us[i], .5)
+    for k, a in (("trek", .2), ("follow", .1), ("center", .1), ("r_center", .1)):
+        if k in C:
+            e = C[k]["e"] - .3 if k != "r_center" else C[k]["s"] + 4.3
+            for t0 in np.arange(C[k]["s"] + a, e, .5):
+                add("stepT", t0, .6)
+    if "dig" in C:
+        for t0 in np.arange(C["dig"]["s"] + .3, C["dig"]["e"] - .3, .98):
+            add("dig", t0, .7)
+    if "comet" in C:
+        add("rush", at("comet", .8), .5); span("comet", 3.6, 5.8, .5); add("blast", at("comet", 4.8), .55)
+    if "asteroid" in C:
+        span("asteroid", 3.0, 6.5, .6); add("blast", at("asteroid", 6.35), .9)
+    if "ufo" in C:
+        add("beep", at("ufo", .4), .5); add("beep", at("ufo", .75), .5); add("hum", (at("ufo", 0), at("ufo", 4.5)), 1.3)
+        t0 = at("ufo", 2.4)
+        while t0 < at("ufo", 4.3):
+            add("click", t0, .6); t0 += RNG.exponential(.12)
+        add("blast", at("ufo", 4.4), .45)
+    if "skim" in C:
+        add("rush", at("skim", 2.9), .8); span("skim", 3.0, 6.2, .45)
+    for k, a in (("chel", 0), ("r_chel", -.2)):
+        if k in C:
+            add("rush", at(k, 1.0 + a), .6); span(k, 2.0 + a, None, .5)
+    if "chel_glass" in C:
+        add("blast", at("chel_glass", 1.5), .9); add("glass", at("chel_glass", 1.65), 1.0); add("glass", at("chel_glass", 2.0), .6)
+    if "watch" in C:
+        add("rush", at("watch", 1.5), .35)
+    if "r_hook" in C:
+        add("rush", at("r_hook", .5), .9); span("r_hook", .7, 4.9, .8); add("blast", at("r_hook", 4.8), 1.25); span("r_hook", 6.6, None, 1.0)
+    if "r_heat" in C:
+        span("r_heat", 0, 4.4, .85); add("blast", at("r_heat", 4.65), 1.0); add("thud", at("r_heat", 5.7), .9)
+    span("r_wave", 0, None, 1.0)
+
+
 STORY = {
+    "tunguska": {"fn": tunguska, "root": 36,
+                 "beds": {"forest": ["o_porch", "taiga", "camp", "camp_after", "boom_far", "cheko", "today", "end", "trek", "ridge", "follow", "center",
+                                     "center_up", "dig", "o_nocrater", "r_center", "r_up", "r_end", "ufo"],
+                          "storm": ["o_split", "o_fire", "o_heat", "o_throw", "streak", "airburst", "dome", "fall_wave", "camp_blast", "o_flat",
+                                    "r_hook", "r_heat", "r_wave"],
+                          "above": ["title", "radial", "europe", "whatif", "r_europe"], "night": ["watch"],
+                          "desk": ["barograph", "map_trace", "map_remote", "calendar", "butterfly"], "office": ["kulik"],
+                          "space": ["theories", "comet", "asteroid", "skim"], "road": ["chel", "r_chel"], "snow": ["chel_glass"]},
+                 "acts": [("o_porch", 0, False, False), ("o_throw", 3, False, True), ("title", 1, False, False), ("taiga", 2, False, False),
+                          ("streak", 3, False, True), ("camp_after", 0, False, False), ("europe", 1, False, False), ("barograph", 0, True, False),
+                          ("kulik", 2, False, False), ("trek", 1, False, False), ("center", 3, False, True), ("dig", 0, True, False),
+                          ("theories", 0, True, False), ("comet", 1, False, False), ("ufo", 2, False, False), ("skim", 3, False, False),
+                          ("chel", 3, False, True), ("today", 1, False, False), ("whatif", 2, False, True), ("end", 1, False, False),
+                          ("r_hook", 3, False, True), ("r_heat", 3, False, True), ("r_europe", 1, False, False), ("r_center", 2, False, False),
+                          ("r_up", 3, False, False), ("r_chel", 3, False, True), ("r_end", 1, False, False)],
+                 "whoosh": ["title", "europe", "barograph", "map_trace", "calendar", "kulik", "butterfly", "theories", "comet", "asteroid", "cheko",
+                            "ufo", "skim", "chel", "today", "end", "r_heat", "r_wave", "r_europe", "r_center", "r_up", "r_chel", "r_end"]},
     "dyatlov": {"fn": dyatlov, "root": 37,
                 "beds": {"snow": ["o_climb", "o_tent", "o_inside", "o_prints", "title", "search_line", "found_tent", "prints_line", "prints_cu",
                                   "dead_mtn", "flags", "flags_wide", "slope_day", "doubt", "memorial", "end", "orange_lights", "slab", "slab_after",
@@ -630,6 +747,10 @@ def score(tl, D, reel):
         elif kind == "rumble": a, b = at; put(sfx, rumble(b - a, g), a)
         elif kind == "hum": a, b = at; put(sfx, hum(b - a, g), a, 1, .2)
         elif kind == "thud": put(sfx, S["hit"], at, .45 * g); put(sfx, dig(.6 * g), at)
+        elif kind == "blast": put(sfx, blast(g), at); put(sfx, S["hit2"], at, .6 * g)
+        elif kind == "glass": put(sfx, glass(g), at, 1, RNG.uniform(-.2, .2))
+        elif kind == "snap": put(sfx, crack(.35 * g), at, 1, RNG.uniform(-.5, .5))
+        elif kind == "hoof": put(sfx, step(.55 * g, .3), at, 1, RNG.uniform(-.4, .4))
     D["fn"](C, add, reel)
     for o in tl["ov"]:
         if o["kind"] == "stamp":

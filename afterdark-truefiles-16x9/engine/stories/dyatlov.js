@@ -721,7 +721,7 @@ const SHOTS = {
   thumb(u, d, t) {
     mtnSet("night", { ts: "cut", shadow: 14 }); slitM.emissiveIntensity = 2.4; canvasM.emissiveIntensity = .3;
     showB(IGOR, true); gearOn(IGOR, {}); FLASH.visible = true; standB(IGOR, 1.4, 4.2, face(1.4, 4.2, -2, 12) + .4, 3, { a: [[.2, .1], [.95, .05]], hy: -.35, hp: -.05 }); faceB(IGOR, { e: "wide", b: "worry", m: "o", noBlink: true });
-    const f = at(IGOR); setCam([f[0] - .8, f[1] + .1, f[2] + 2.8], [f[0] + .9, f[1] - .15, f[2] - 1.0], 42, 3, 0);
+    const f = at(IGOR); setCam([f[0] - .8, f[1] + .1, f[2] + 2.8], [f[0] + 1.35, f[1] - .15, f[2] - 1.0], 42, 3, 0);
     keyOn(IGOR, 1.6, 0xfff0d8, 1.4, -.2, .3, PL[1]); pl(PL[0], -.3, TY + 1.0, 1.9, 2.4, 0xffc070, 5); moonAt([-.3, .5, -1], 9); snowfall(.3, { size: 5 });
   },
 };

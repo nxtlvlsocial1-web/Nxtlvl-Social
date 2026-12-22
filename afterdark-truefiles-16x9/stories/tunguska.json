@@ -1,0 +1,515 @@
+{
+ "key": "tunguska",
+ "file": "TRUE FILE 06",
+ "title": "The Tunguska Blast",
+ "voice": "am_michael",
+ "semi": -0.8,
+ "say": [
+  [
+   "\\b1908\\b",
+   "nineteen oh eight"
+  ],
+  [
+   "\\b1921\\b",
+   "nineteen twenty-one"
+  ],
+  [
+   "\\b1927\\b",
+   "nineteen twenty-seven"
+  ],
+  [
+   "\\b2013\\b",
+   "twenty thirteen"
+  ],
+  [
+   "\\b2020\\b",
+   "twenty twenty"
+  ],
+  [
+   "\\b30th\\b",
+   "thirtieth"
+  ],
+  [
+   "Tunguska",
+   "Toon-goos-ka"
+  ],
+  [
+   "Semyonov",
+   "Sem-yo-noff"
+  ],
+  [
+   "Semyon",
+   "Sem-yon"
+  ],
+  [
+   "Evenki",
+   "Eh-ven-kee"
+  ],
+  [
+   "Kulik",
+   "Koo-leek"
+  ],
+  [
+   "Cheko",
+   "Cheh-ko"
+  ],
+  [
+   "Chelyabinsk",
+   "Chel-yah-binsk"
+  ],
+  [
+   "taiga",
+   "tie-ga"
+  ],
+  [
+   "Vanavara",
+   "Va-na-va-ra"
+  ]
+ ],
+ "speed": 0.95,
+ "lines": [
+  {
+   "text": "June 30th, 1908. Seven fourteen in the morning. At a remote trading post in Siberia, a man named Semyon Semyonov sits on his porch, eating breakfast.",
+   "shots": [
+    "o_porch"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "VANAVARA, SIBERIA  ·  JUNE 30, 1908",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Then the sky splits in two.",
+   "shots": [
+    "o_split"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "7:14 AM",
+     "sub": "June 30, 1908",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Fire appears, high and wide, over the forest to the north.",
+   "shots": [
+    "o_fire"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "The heat is so strong, he later said, it felt as if his shirt was on fire.",
+   "shots": [
+    "o_heat"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "65 KM",
+     "sub": "from the blast",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Then a blast throws him off his porch.",
+   "shots": [
+    "o_throw"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Out in the forest, something has just flattened more than two thousand square kilometers of trees.",
+   "shots": [
+    "o_flat"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "2,150 KM²",
+     "sub": "of forest flattened",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "And it left no crater.",
+   "shots": [
+    "o_nocrater"
+   ],
+   "pause": 0.5,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO CRATER",
+     "at": 3,
+     "wy": 830
+    }
+   ]
+  },
+  {
+   "text": "This is the story of the Tunguska event.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE TUNGUSKA BLAST",
+     "sub": "Siberia, 1908",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Central Siberia, 1908. Endless forest, wide rivers, and almost no people.",
+   "shots": [
+    "taiga"
+   ],
+   "chapter": "THE MORNING",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "PODKAMENNAYA TUNGUSKA RIVER  ·  1908",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The few who live here are Evenki reindeer herders, who move their tents through the forest with the seasons.",
+   "shots": [
+    "camp"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "That morning, people across the region see a light moving across the sky, as bright as the sun.",
+   "shots": [
+    "streak"
+   ]
+  },
+  {
+   "text": "Then, somewhere between five and ten kilometers above the forest, it explodes.",
+   "shots": [
+    "airburst"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "5-10 KM",
+     "sub": "above the ground",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "text": "The blast is around ten to fifteen megatons. Hundreds of times more powerful than the bomb dropped on Hiroshima.",
+   "shots": [
+    "dome"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "10-15 MEGATONS",
+     "sub": "of energy",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "text": "The shock wave races out across the taiga, and knocks down the trees like matchsticks.",
+   "shots": [
+    "fall_wave"
+   ]
+  },
+  {
+   "text": "At the herders' camp, the wind tears their tents down. Many of their reindeer are killed.",
+   "shots": [
+    "camp_blast"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "At least three people are believed to have died.",
+   "shots": [
+    "camp_after"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "The boom is heard up to a thousand kilometers away.",
+   "shots": [
+    "boom_far"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1,000 KM",
+     "sub": "the sound carried",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "text": "Then something even stranger happens. For several nights, the sky over Europe glows so brightly that people can read a newspaper outside at midnight.",
+   "shots": [
+    "europe"
+   ],
+   "chapter": "THE GLOWING NIGHTS",
+   "n": "02",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "EUROPE  ·  JULY 1908",
+     "at": 0
+    },
+    {
+     "kind": "fact",
+     "text": "MIDNIGHT",
+     "sub": "bright enough to read",
+     "at": 18
+    }
+   ]
+  },
+  {
+   "text": "In Britain, weather instruments record a strange wave of air pressure. Nobody knows where it came from.",
+   "shots": [
+    "barograph"
+   ]
+  },
+  {
+   "text": "Only decades later will scientists connect that wave to Siberia.",
+   "shots": [
+    "map_trace"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Because Tunguska is so remote, no scientist goes to look. Not that year, and not for the next thirteen.",
+   "shots": [
+    "map_remote"
+   ]
+  },
+  {
+   "text": "A world war comes, and a revolution.",
+   "shots": [
+    "calendar"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "In 1921, a Russian scientist named Leonid Kulik begins searching for the fallen meteorite. He hopes it is full of valuable iron.",
+   "shots": [
+    "kulik"
+   ],
+   "chapter": "THE EXPEDITION",
+   "n": "03",
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "LEONID KULIK",
+     "sub": "meteorite hunter",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "It takes him until 1927 to reach the blast site, through swamps and fallen trees.",
+   "shots": [
+    "trek"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "TUNGUSKA  ·  1927",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "What he finds there is unlike anything anyone has ever seen.",
+   "shots": [
+    "ridge"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Mile after mile of trees, knocked flat. And every one of them points the same way: away from a single spot.",
+   "shots": [
+    "radial"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "MILLIONS",
+     "sub": "of trees, all pointing out",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "Kulik follows them to the center, expecting a giant crater.",
+   "shots": [
+    "follow"
+   ]
+  },
+  {
+   "text": "There is none. At the very center, the trees are still standing. But their branches have been torn off.",
+   "shots": [
+    "center"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO CRATER",
+     "at": 1,
+     "wy": 830
+    }
+   ]
+  },
+  {
+   "text": "Whatever it was had exploded in the air, almost directly above them.",
+   "shots": [
+    "center_up"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Kulik returns on more expeditions. He digs in the swamps for the meteorite, but he never finds a single piece of it.",
+   "shots": [
+    "dig"
+   ]
+  },
+  {
+   "text": "From the air, the fallen forest has a strange shape, like the wings of a butterfly.",
+   "shots": [
+    "butterfly"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "So what exploded over Tunguska?",
+   "shots": [
+    "theories"
+   ],
+   "chapter": "THE THEORIES",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "list",
+     "head": "THE THEORIES",
+     "items": [
+      "A COMET",
+      "AN ASTEROID",
+      "SOMETHING ELSE"
+     ],
+     "marks": [
+      0,
+      2,
+      4
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "One idea is a comet, a ball of ice and dust, that would have vaporized completely and left nothing behind.",
+   "shots": [
+    "comet"
+   ]
+  },
+  {
+   "text": "Many scientists think it was a stony asteroid, about fifty to sixty meters wide, that burst apart in the air.",
+   "shots": [
+    "asteroid"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "50-60 M",
+     "sub": "wide",
+     "at": 8
+    }
+   ]
+  },
+  {
+   "text": "A nearby lake, Lake Cheko, might be a crater left by one piece of it. Other studies say the lake is older than the blast.",
+   "shots": [
+    "cheko"
+   ]
+  },
+  {
+   "text": "Science fiction writers even imagined an alien spaceship exploding over Siberia.",
+   "shots": [
+    "ufo"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "In 2020, one study suggested an iron asteroid skimmed the top of the atmosphere, and then flew back out into space.",
+   "shots": [
+    "skim"
+   ]
+  },
+  {
+   "text": "Then, in 2013, a meteor exploded over the Russian city of Chelyabinsk, and cameras caught it all.",
+   "shots": [
+    "chel"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "CHELYABINSK",
+     "sub": "February 15, 2013",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "text": "Its shock wave blew out windows across the city. It worked the same way as Tunguska: a blast in the air, not on the ground.",
+   "shots": [
+    "chel_glass"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Today, the forest at Tunguska has grown back. But some of the old fallen trees still lie under the moss.",
+   "shots": [
+    "today"
+   ],
+   "chapter": "TODAY",
+   "n": "05"
+  },
+  {
+   "text": "Some estimates say an explosion this big can happen about once a century.",
+   "shots": [
+    "watch"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "This one fell on one of the emptiest places on Earth. Over a city, it could have been one of the worst disasters in history.",
+   "shots": [
+    "whatif"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "What do you think exploded over Tunguska?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

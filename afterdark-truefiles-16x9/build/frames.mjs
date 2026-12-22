@@ -38,9 +38,12 @@ if (mode === "still") {
   const cues = tlData;
   await page.evaluate((c) => window.STORY.setCues(c.cues), cues);
   const N = Math.round(cues.duration * +fps); let done = 0; const t0 = Date.now();
-  for (let i = +shard; i < N; i += +shards) {
+  // REV=1: a helper worker that renders from the last frame backwards and stops at the first frame already done, so an
+  // extra CPU can join shards that are already running without rendering the same frames.
+  const REV = !!process.env.REV, idx = REV ? [...Array(N).keys()].reverse() : [...Array(N).keys()].filter((i) => i % +shards === +shard);
+  for (const i of idx) {
     const f = path.join(out, `f${String(i).padStart(5, "0")}.jpg`);
-    if (fs.existsSync(f)) continue;
+    if (fs.existsSync(f)) { if (REV) break; continue; }
     await page.evaluate((t) => window.STORY.FRAME(t), i / +fps);
     await grab(f + ".tmp.jpg"); fs.renameSync(f + ".tmp.jpg", f);
     if (++done % 24 === 0) console.log(`shard ${shard}: frame ${i}/${N}  ${((Date.now() - t0) / done / 1000).toFixed(2)} s/frame`);

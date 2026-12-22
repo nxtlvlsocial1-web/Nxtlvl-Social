@@ -1,0 +1,145 @@
+{
+ "key": "tunguska_reel",
+ "file": "TRUE FILE 06",
+ "title": "Tunguska",
+ "voice": "am_michael",
+ "semi": -0.8,
+ "say": [
+  [
+   "\\b1908\\b",
+   "nineteen oh eight"
+  ],
+  [
+   "\\b1921\\b",
+   "nineteen twenty-one"
+  ],
+  [
+   "\\b1927\\b",
+   "nineteen twenty-seven"
+  ],
+  [
+   "\\b2013\\b",
+   "twenty thirteen"
+  ],
+  [
+   "\\b2020\\b",
+   "twenty twenty"
+  ],
+  [
+   "\\b30th\\b",
+   "thirtieth"
+  ],
+  [
+   "Tunguska",
+   "Toon-goos-ka"
+  ],
+  [
+   "Semyonov",
+   "Sem-yo-noff"
+  ],
+  [
+   "Semyon",
+   "Sem-yon"
+  ],
+  [
+   "Evenki",
+   "Eh-ven-kee"
+  ],
+  [
+   "Kulik",
+   "Koo-leek"
+  ],
+  [
+   "Cheko",
+   "Cheh-ko"
+  ],
+  [
+   "Chelyabinsk",
+   "Chel-yah-binsk"
+  ],
+  [
+   "taiga",
+   "tie-ga"
+  ],
+  [
+   "Vanavara",
+   "Va-na-va-ra"
+  ]
+ ],
+ "speed": 1.0,
+ "size": [
+  1080,
+  1920
+ ],
+ "lines": [
+  {
+   "text": "In 1908, something exploded over Siberia with the power of hundreds of atomic bombs. It flattened a forest bigger than London. And it left no crater.",
+   "shots": [
+    "r_hook"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "NO CRATER",
+     "at": 0,
+     "to": 25,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "text": "A man sixty-five kilometers away felt like his shirt was on fire. Then the blast threw him off his porch.",
+   "shots": [
+    "r_heat"
+   ]
+  },
+  {
+   "text": "The shock wave knocked down millions of trees, all pointing away from one spot.",
+   "shots": [
+    "r_wave"
+   ]
+  },
+  {
+   "text": "For nights afterwards, the sky over Europe glowed so bright, people read newspapers at midnight.",
+   "shots": [
+    "r_europe"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "MIDNIGHT",
+     "sub": "bright enough to read",
+     "at": 9,
+     "y": 450
+    }
+   ]
+  },
+  {
+   "text": "In 1927, a scientist finally reached the site, expecting a giant crater. Instead, the trees at the center were still standing, stripped bare.",
+   "shots": [
+    "r_center"
+   ]
+  },
+  {
+   "text": "It had exploded in the air. And no one has ever found a piece of it.",
+   "shots": [
+    "r_up"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Asteroid or comet? In 2013, a smaller one exploded over Chelyabinsk the same way.",
+   "shots": [
+    "r_chel"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "What do you think exploded over Tunguska?",
+   "shots": [
+    "r_end"
+   ],
+   "end": true
+  }
+ ]
+}
