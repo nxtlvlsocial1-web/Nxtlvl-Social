@@ -36,7 +36,7 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Visual style for music videos and moody edits (angelcore / hyperpop) | `taste`                    |
 | iOS apps: control motorized camera docks / subject tracking (Swift) | `dockkit`                 |
 | Talking-head / lip-sync videos via fal.ai (stub, see note) | `fal-lip-sync`                       |
-| Remotion (React) video, only when explicitly asked (stub, see note) | `remotion`                   |
+| Remotion (React) video, only when explicitly asked     | `remotion-best-practices` (router to `remotion-create`, `-markup`, `-captions`, `-render`, …); `remotion` is the old stub |
 | Animation-principles guidance for After Effects / Premiere motion | `video-motion-graphics`      |
 | Ad / product / e-commerce video production via fal.ai   | `commercial`                                  |
 | UGC-style creator ads, testimonials, founder clips      | `ugc`                                         |
@@ -107,6 +107,8 @@ All skills except our own are third-party, and their versions are pinned in `ski
 - `taste`: `affaan-m/ecc`
 - `dockkit`: `dpearson2699/swift-ios-skills`
 - `fal-lip-sync`, `remotion`, `frame-*`, `video-hyperframes`: `nexu-io/open-design`
+- `remotion-*` (14 skills, the official set): `remotion-dev/skills`. Remotion is free for companies of up to three people;
+  above that it needs a paid Company Licence (`remotion-license`)
 - `video-motion-graphics`: `dylantarre/animation-principles`
 - `zero-slop`: `manavmishra/ZeroSlop`, the portable skill only. Install or update it with
   `npx skills add https://github.com/manavmishra/ZeroSlop/tree/main/skills/zero-slop --agent claude-code -y`; the repo root brings
@@ -183,6 +185,8 @@ nxtlvl-social-audit/  SEO audit of website/index.html: FULL-AUDIT-REPORT.md, ACT
 knowledge/            Client context exported from earlier sessions (briefs, scripts, brand rules, open items); index in
                       knowledge/README.md. Read the client's files before starting work for them
 motion-canvas/        Motion Canvas project (code-driven animation in TypeScript): npm install, npm start
+motion-lab/           Pinned motion, 3D and sound libraries (Anime.js, Motion, Lottie, Lenis, Theatre.js, Rapier, Three.js,
+                      Tone.js, Remotion, Manim, CadQuery, …): npm ci, npm run check; what each is for is in its README.md
 tools/               see_link.py (see a reel from its link), pexels_fetch.py (stock clips by id)
 <project>/            One HyperFrames project per video and aspect ratio, e.g. spring-drop-9x16/
 ```

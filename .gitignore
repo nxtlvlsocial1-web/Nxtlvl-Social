@@ -39,3 +39,4 @@ website-src/preview-v1/
 
 # Web-compressed clips the site serves (deployed from git, so they must be committed; keep each under ~8 MB)
 !website/video/*.mp4
+motion-lab/.venv/
