@@ -162,7 +162,8 @@ def animate_camera(U, cam):
     prevq = None
     for (name, a, b), (_, f0, f1) in zip(SHOTS, shot_frames()):
         dur = b - a
-        for f in list(range(f0, f1 + 1)) + [f1 + 0.46]:
+        # the extra key holds the shot past the end of the shutter (0.5), or the last frame smears toward the next camera
+        for f in list(range(f0, f1 + 1)) + [f1 + 0.6]:
             T = f / FPS
             cp, ct, lens, fstop, fd = shot_state(U, name, T, T - a, dur)
             q = look_quat(ct - cp)
