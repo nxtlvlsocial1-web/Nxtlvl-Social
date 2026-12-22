@@ -1376,7 +1376,7 @@ def setup_render(q, res=None):
             devs = [d for d in prefs.devices if d.type == backend]
             if devs:
                 for d in prefs.devices:
-                    d.use = d.type == backend or (d.type == "CPU" and bool(os.environ.get("UC_HYBRID")))
+                    d.use = d.type == backend or (d.type == "CPU" and os.environ.get("UC_HYBRID", "0") == "1")
                 picked = backend
                 break
         except Exception:

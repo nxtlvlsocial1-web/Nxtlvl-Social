@@ -5,7 +5,7 @@
 param([string]$Blender = "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe", [int]$Total = 1155)
 $ErrorActionPreference = "Continue"
 $env:UC_SAMPLES = "36"
-$env:UC_HYBRID = "1"
+$env:UC_HYBRID = "0"
 $P = Split-Path -Parent $PSScriptRoot
 Set-Location $P
 $out = Join-Path $P "plates\final"
