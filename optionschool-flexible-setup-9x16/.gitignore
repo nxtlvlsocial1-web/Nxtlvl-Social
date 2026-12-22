@@ -2,5 +2,5 @@ renders/
 plates/
 source/
 .hyperframes/
-assets/audio/vo.wav
+assets/audio/*.wav
 __pycache__/
