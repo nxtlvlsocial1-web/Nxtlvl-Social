@@ -217,3 +217,4 @@ Media (footage, music, renders) is not in git; ask for the raw camera files agai
   download from cloud sessions; never fake a browser. Only when downloads are refused, use the CC0 OpenGameArt packs
   (`spin-bout-u-drake/build/oga_sfx.py`) and say so.
 - No emojis in post descriptions, captions or hashtag blocks we write for clients. Plain text, lists numbered "1.".
+- Every post description or caption ends with exactly 5 relevant hashtags, all lowercase (e.g. `#theburgerclub`).
