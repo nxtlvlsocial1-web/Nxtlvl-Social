@@ -51,7 +51,7 @@ def _rec(sel, props, tt, kind):
     for k, v in props.items():
         if (sel, k) not in EARLY or tt < EARLY[(sel, k)][0]: EARLY[(sel, k)] = (tt, kind, v)
 def to(sel, a, b, tt, d, ease="power3.out", pre=True):
-    TL.append(f'tl.fromTo("{sel}", {js(a)}, {{...{js(b)}, duration: {d:.3f}, ease: "{ease}", immediateRender: false}}, {max(0, tt):.3f});')
+    TL.append(f'tl.fromTo("{sel}", {js(a)}, {js({**b, "duration": round(d, 3), "ease": ease})[:-1]}, immediateRender: false}}, {max(0, tt):.3f});')
     if pre: _rec(sel, a, tt, "from")
 def st(sel, p, tt): TL.append(f'tl.set("{sel}", {js(p)}, {max(0, tt):.3f});'); _rec(sel, p, tt, "set")
 def sfx(kind, tt, g=0.0): SFX.append({"kind": kind, "t": round(max(0, tt), 3), "gain": g})
@@ -92,7 +92,7 @@ def card(id_, html, top, w, t0, t1, rx=38, cls=""):
     d = max(.5, t1 - t0 - .7); to(f"#{id_}", {"y": 0}, {"y": -10}, t0 + .5, d, "sine.inOut", pre=False)
     to(f"#{id_}", {"opacity": 1, "y": -10, "filter": "blur(0px)"}, {"opacity": 0, "y": -70, "filter": "blur(12px)"}, t1 - .2, .2, "power2.in", pre=False); sfx("pop", t0 + .05, 0)
 def light(id_, tt, d=.6):      # a slow glint across the card
-    to(f"#{id_} .gl", {"x": -500}, {"x": 1100}, tt, d, "power1.inOut")
+    to(f"#{id_} .gl", {"x": -500, "skewX": -18}, {"x": 1100, "skewX": -18}, tt, d, "power1.inOut")
 GL = '<i class="gl"></i>'
 card("cup", f'<img src="assets/img/app_up0.png"><img id="up1" src="assets/img/app_up1.png">{GL}', 1060, 880, t["gave"] - .02, S3 + .02)
 to("#up1", {"clipPath": "inset(0 100% 0 0)"}, {"clipPath": "inset(0 0% 0 0)"}, t["creedom"] - .15, .5, "power2.inOut"); sfx("tap", t["gave"] + .02, 6); sfx("shimmer", t["creedom"], -6)
@@ -148,15 +148,15 @@ canvas {{ position: absolute; left: 0; top: 0; width: 1080px !important; height:
 .ap {{ position: absolute; opacity: 0; z-index: 19; border-radius: 46px; overflow: hidden; background: #fff; transform-origin: 50% 100%; transform-perspective: 1200px;
   box-shadow: 0 0 0 9px rgba(244,247,255,.22), 0 0 90px rgba(207,232,255,.55), 0 40px 90px rgba(11,16,38,.5); }}
 .ap > img {{ width: 100%; display: block; }} #up1 {{ position: absolute; left: 0; top: 0; }}
-.ap .gl {{ position: absolute; top: -20%; left: 0; width: 220px; height: 140%; background: linear-gradient(90deg, rgba(185,166,242,0), rgba(185,166,242,.38), rgba(207,232,255,0)); transform: translateX(-500px) skewX(-18deg); display: block; }}
+.ap .gl {{ position: absolute; top: -20%; left: 0; width: 220px; height: 140%; background: linear-gradient(90deg, rgba(185,166,242,0), rgba(185,166,242,.38), rgba(207,232,255,0)); display: block; }}
 .dk {{ background: #0B0B0C; border-radius: 52px 52px 18px 52px; }} .row {{ padding: 26px 26px 14px; }} .fx {{ background: #FFF4F6; }}
-.lb {{ position: absolute; top: 1205px; width: 300px; height: 56px; line-height: 58px; border-radius: 28px; text-align: center; font: 700 25px/58px Mono; letter-spacing: 2px; background: {PEARL}; color: #2B1B63; opacity: 0; z-index: 17; box-shadow: 0 12px 40px rgba(11,16,38,.45); }}
+.lb {{ position: absolute; top: 1205px; width: 300px; height: 56px; line-height: 58px; border-radius: 28px; text-align: center; font: 700 28px/58px Mono; letter-spacing: 1px; background: {PEARL}; color: #2B1B63; opacity: 0; z-index: 17; box-shadow: 0 12px 40px rgba(11,16,38,.45); }}
 #lb1 {{ background: {ROSE}; color: #3A0F2C; }}
 .qt {{ background: linear-gradient(150deg, rgba(255,255,255,.26), rgba(207,232,255,.10)); backdrop-filter: blur(24px) saturate(1.3); padding: 44px 52px 50px; border: 1.5px solid rgba(255,255,255,.45); box-shadow: 0 30px 90px rgba(11,16,38,.4), inset 0 2px 0 rgba(255,255,255,.4); }}
-.qt small, .dm small {{ display: block; font: 700 22px Mono; letter-spacing: 3px; color: #fff; }}
+.qt small, .dm small {{ display: block; font: 700 28px Mono; letter-spacing: 1px; color: #fff; }}
 .qt p {{ margin-top: 22px; font-weight: 600; font-size: 60px; line-height: 1.1; letter-spacing: -.035em; }} .qt .it {{ font-family: ISerif; font-style: italic; font-weight: 400; font-size: 1.32em; line-height: .78; color: {ICE}; letter-spacing: -.01em; }}
 .dm {{ display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 60px; }} .dm b {{ width: 190px; height: 104px; border-radius: 40px; background: #F6F2FF; display: flex; align-items: center; justify-content: center; }} .dm b img {{ width: 156px; }}
-.dm small {{ color: #7A68B8; font-size: 20px; }} .dm p {{ font-weight: 700; font-size: 42px; letter-spacing: -.03em; color: #1B1440; margin-top: 4px; white-space: nowrap; }} .dm u {{ margin-left: auto; width: 84px; height: 84px; border-radius: 50%; background: {VIO}; color: #fff; font: 700 44px/84px Inter; text-align: center; text-decoration: none; }}
+.dm small {{ color: #6A56AE; font-size: 28px; }} .dm p {{ font-weight: 700; font-size: 42px; letter-spacing: -.03em; color: #1B1440; margin-top: 4px; white-space: nowrap; }} .dm u {{ margin-left: auto; width: 84px; height: 84px; border-radius: 50%; background: {VIO}; color: #fff; font: 700 44px/84px Inter; text-align: center; text-decoration: none; }}
 #grain {{ position: absolute; inset: -100px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); opacity: .15; mix-blend-mode: overlay; pointer-events: none; z-index: 30; }}
 """
 T3 = {"S2": S2, "S3": S3, "S4": S4, "S5": S5, "S6": S6, "S7": S7, "S8": S8, "DUR": DUR, "tlp": tlp, "t_z0": t_z0, "t_z1": t_z1, "t_z2": t_z2, **{f"t_{k}": v for k, v in t.items()}}
