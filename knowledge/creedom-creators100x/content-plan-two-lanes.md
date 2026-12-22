@@ -150,3 +150,5 @@ Dec 22, later: owner asked for an open-source voice with a good rhythm for this 
 (build/vo_kokoro.py: own speed and breath per phrase, no time-stretch, 36.8 s) instead of an Eryn take. Script change: "a
 second feature may split attention" (the app says "may"). Built in creedom-listen-9x16; preview sent, final after approval.
 The iPhone recording is HDR (PQ): tone-map it with zscale npl=101 (build/prep.py) or the app looks grey.
+Owner's feedback on the preview: everything perfect except the talking face. Replaced with "Your last reel is calling" (a phone
+call) and a glass sound wave of 23 bars; owner asked for the final directly. PDF: brands/creators-100x/pdf/creators100x_listen.pdf.

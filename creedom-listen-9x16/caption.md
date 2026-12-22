@@ -21,10 +21,20 @@ Which second of your last reel would you fix first?
 
 #instagramreels #reelstips #contentcreator #aitools #videoediting
 
+## LISTEN DM (send with creators100x_listen.pdf)
+
+Here's your guide: how to find the exact second to fix in your last reel.
+
+Open Creedom: https://link.creedom.ai/creators100x
+
+Add your reel, then paste this:
+Watch this reel second by second, like a real viewer would. Tell me exactly which moments I should fix, with the timestamp and the fix for each one.
+
 ## Notes
 
 - Voice: Kokoro-82M af_heart (hexgrad, Apache 2.0, free for commercial use), directed phrase by phrase in
   build/vo_kokoro.py; the closing line blends in 30 % af_nicole for the whisper. No music. Voice is AI-generated.
+- The hook and the closing scene are a phone call from the reel; the 23 glass bars of the sound wave are its 23 seconds.
 - App cards are crops of the owner's own recording (Dec 22). The reel frames come from our Day 2 "Instagram Wrapped with
   Creedom" project, one per second of the 0:23 upload.
 - Left out on purpose: the locked "Alternate hooks & CTAs", the 90-day money-back banner, and the app line "Score well

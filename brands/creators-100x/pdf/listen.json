@@ -1,0 +1,166 @@
+{
+  "title": [
+    "IF YOUR REEL",
+    "COULD *TALK*"
+  ],
+  "kicker": "Free guide",
+  "subtitle": "How to find the exact second to fix in your last reel: the prompt, how to read the answer, and what to change.",
+  "tagline": "From the reel: my reel told me which second to cut",
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "What my reel *told me*",
+      "intro": "I gave Creedom a 23-second reel and asked which moments to fix. This is what came back.",
+      "steps": [
+        [
+          "0:00 · Keep it",
+          "The contrast at the start sets up a clear problem and solution in four seconds."
+        ],
+        [
+          "0:11 · Keep it",
+          "The quick card animations show exactly what people get."
+        ],
+        [
+          "0:16 · Fix it",
+          "A second feature may split attention right before the finish."
+        ],
+        [
+          "The fix",
+          "Cut [0:15 to 0:19] and keep one focus."
+        ]
+      ],
+      "note": "The reel scored 4.4 out of 5. The app says the score isn't a virality prediction. It shows how sharp your reel is."
+    },
+    {
+      "type": "text",
+      "heading": "The *prompt*",
+      "intro": "This is what I sent Creedom, word for word.",
+      "steps": [
+        [
+          "Add your reel first",
+          "Creedom needs the video before it can answer, so attach it or paste the link."
+        ],
+        [
+          "Send this with it",
+          "“Watch this reel second by second, like a real viewer would. Tell me exactly which moments I should fix, with the timestamp and the fix for each one.”"
+        ],
+        [
+          "Why it works",
+          "Asking for a timestamp and a fix gets you something to edit, not just an opinion."
+        ]
+      ],
+      "note": "The same prompt is in the DM this guide came with, so you can copy and paste it from there."
+    },
+    {
+      "type": "cards",
+      "heading": "How to read *the answer*",
+      "per_page": 2,
+      "items": [
+        {
+          "tag": "The first seconds",
+          "line": "Is the [problem or result] clear before [0:04]?",
+          "example": "Note on the hook: put the clearest line or picture first and cut the warm-up.",
+          "why": "People decide early whether to keep watching."
+        },
+        {
+          "tag": "The middle",
+          "line": "Does every scene show [something new]?",
+          "example": "Note on the middle: shorten the scene, or show the thing instead of describing it.",
+          "why": "A scene that repeats the last one gives people a reason to leave."
+        },
+        {
+          "tag": "Before the finish",
+          "line": "Is there a [second idea] right before your ask?",
+          "example": "That was my note at 0:16. Save the second idea for its own reel.",
+          "why": "One reel, one focus. The ask lands better when nothing competes with it."
+        },
+        {
+          "tag": "The ending",
+          "line": "Do people know the [one thing] to do next?",
+          "example": "Show the exact word to comment, on screen, while you say it.",
+          "why": "Two asks at once usually means neither gets done."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Fix *one second* at a time",
+      "intro": "You don't need to remake the reel. Change the flagged part and leave the rest.",
+      "steps": [
+        [
+          "Start with the lowest score",
+          "Go to the part of the timeline with the lowest number first."
+        ],
+        [
+          "Try cutting before adding",
+          "Remove the flagged seconds and watch it again. Many notes are solved by a cut."
+        ],
+        [
+          "Watch it once with no sound",
+          "If it still makes sense on mute, your visuals are doing their job."
+        ],
+        [
+          "You have the last word",
+          "It's feedback, not a rule. Skip a note if you have a good reason to."
+        ]
+      ]
+    },
+    {
+      "type": "partner",
+      "kicker": "Partner pick",
+      "heading": "Let your reel *talk to you*",
+      "logo": "brands/creedom/logo.png",
+      "intro": "Creedom is the app from the video. It's an AI coach for Instagram creators, and Cree is the assistant inside it.",
+      "points": [
+        "It watches the whole reel, second by second, like a real viewer would.",
+        "Each flag comes with the timestamp and the fix, so you change the right second, not the whole video.",
+        "It scores your reel out of 5, with separate scores for Hook, Pacing, Ending, Visuals, Audio and CTA.",
+        "You can check a reel before you post it, while you can still change it."
+      ],
+      "cta": "Check your reel in Creedom",
+      "url": "https://link.creedom.ai/creators100x"
+    },
+    {
+      "type": "text",
+      "heading": "Use *Creedom* on your last reel",
+      "intro": "Four steps, from your reel to the second you should fix.",
+      "steps": [
+        [
+          "Open Creedom",
+          "Tap the button below, sign up and add your Instagram account."
+        ],
+        [
+          "Add your reel",
+          "Choose [Upload from phone] or [Paste a link]."
+        ],
+        [
+          "Send the prompt",
+          "Copy it from the DM. Mine took about four minutes, so give it time."
+        ],
+        [
+          "Read SECOND BY SECOND",
+          "Find the flagged moment, make the fix, then check the new version."
+        ]
+      ],
+      "note": "Some extras, like alternate hooks and CTA scripts, were locked behind the Pro plan when I made this.",
+      "link": {
+        "label": "Open Creedom",
+        "url": "https://link.creedom.ai/creators100x"
+      }
+    },
+    {
+      "type": "checklist",
+      "heading": "Your *which second* checklist",
+      "items": [
+        "Picked my last reel, or the next one",
+        "Checked it in Creedom with the prompt",
+        "Found the part with the lowest score",
+        "Fixed that second and left the rest alone",
+        "One idea in the reel, one ask at the end",
+        "Watched it once with no sound",
+        "Checked the new version before posting"
+      ],
+      "closing": "Follow *@creators.100x* for the next one."
+    }
+  ]
+}
