@@ -1,0 +1,287 @@
+[
+{
+"kind": "boom",
+"t": 0,
+"gain": -8
+},
+{
+"kind": "shimmer",
+"t": 0.02,
+"gain": -10
+},
+{
+"kind": "glint",
+"t": 0.96,
+"gain": -2
+},
+{
+"kind": "ff",
+"t": 1.97,
+"gain": -20
+},
+{
+"kind": "drop",
+"t": 2.94,
+"gain": 4
+},
+{
+"kind": "air",
+"t": 3.72,
+"gain": -3
+},
+{
+"kind": "tap",
+"t": 4.7,
+"gain": 6
+},
+{
+"kind": "tap",
+"t": 5.6,
+"gain": 6
+},
+{
+"kind": "pop",
+"t": 5.61,
+"gain": 0
+},
+{
+"kind": "shimmer",
+"t": 6.24,
+"gain": -6
+},
+{
+"kind": "swell",
+"t": 6.58,
+"gain": -7
+},
+{
+"kind": "ff",
+"t": 7.22,
+"gain": -18
+},
+{
+"kind": "pop",
+"t": 7.85,
+"gain": 0
+},
+{
+"kind": "drop",
+"t": 9.64,
+"gain": 2
+},
+{
+"kind": "air",
+"t": 10.24,
+"gain": -3
+},
+{
+"kind": "boom",
+"t": 10.88,
+"gain": -8
+},
+{
+"kind": "shimmer",
+"t": 11.1,
+"gain": -8
+},
+{
+"kind": "glint",
+"t": 12.09,
+"gain": 0
+},
+{
+"kind": "drop",
+"t": 12.14,
+"gain": 2
+},
+{
+"kind": "pop",
+"t": 12.69,
+"gain": 0
+},
+{
+"kind": "glint",
+"t": 14.81,
+"gain": 0
+},
+{
+"kind": "drop",
+"t": 14.86,
+"gain": 2
+},
+{
+"kind": "pop",
+"t": 15.41,
+"gain": 0
+},
+{
+"kind": "pop",
+"t": 16.19,
+"gain": 3
+},
+{
+"kind": "pop",
+"t": 16.29,
+"gain": 3
+},
+{
+"kind": "swell",
+"t": 18.4,
+"gain": -7
+},
+{
+"kind": "glint",
+"t": 18.91,
+"gain": 0
+},
+{
+"kind": "boom",
+"t": 18.96,
+"gain": -6
+},
+{
+"kind": "drop",
+"t": 18.96,
+"gain": 2
+},
+{
+"kind": "pop",
+"t": 19.46,
+"gain": 0
+},
+{
+"kind": "glint",
+"t": 21.18,
+"gain": 2
+},
+{
+"kind": "air",
+"t": 22.22,
+"gain": -6
+},
+{
+"kind": "air",
+"t": 23.3,
+"gain": -3
+},
+{
+"kind": "drop",
+"t": 23.79,
+"gain": 3
+},
+{
+"kind": "snip",
+"t": 24.42,
+"gain": 4
+},
+{
+"kind": "snip",
+"t": 24.66,
+"gain": 4
+},
+{
+"kind": "air",
+"t": 24.98,
+"gain": -3
+},
+{
+"kind": "pop",
+"t": 25.22,
+"gain": 0
+},
+{
+"kind": "tap",
+"t": 25.63,
+"gain": 8
+},
+{
+"kind": "shimmer",
+"t": 26.06,
+"gain": -5
+},
+{
+"kind": "swell",
+"t": 27.14,
+"gain": -7
+},
+{
+"kind": "boom",
+"t": 27.58,
+"gain": -8
+},
+{
+"kind": "pop",
+"t": 27.98,
+"gain": 0
+},
+{
+"kind": "glint",
+"t": 28.53,
+"gain": 0
+},
+{
+"kind": "air",
+"t": 32.26,
+"gain": -3
+},
+{
+"kind": "glint",
+"t": 33.1,
+"gain": 1
+},
+{
+"kind": "tap",
+"t": 33.12,
+"gain": 9
+},
+{
+"kind": "air",
+"t": 33.9,
+"gain": -3
+},
+{
+"kind": "tap",
+"t": 34.9,
+"gain": 7
+},
+{
+"kind": "tap",
+"t": 34.965,
+"gain": 7
+},
+{
+"kind": "tap",
+"t": 35.03,
+"gain": 7
+},
+{
+"kind": "tap",
+"t": 35.095,
+"gain": 7
+},
+{
+"kind": "tap",
+"t": 35.16,
+"gain": 7
+},
+{
+"kind": "tap",
+"t": 35.225,
+"gain": 7
+},
+{
+"kind": "shimmer",
+"t": 35.25,
+"gain": -7
+},
+{
+"kind": "glint",
+"t": 36.4,
+"gain": 0
+},
+{
+"kind": "air",
+"t": 37.26,
+"gain": -5
+}
+]

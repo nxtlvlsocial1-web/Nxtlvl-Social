@@ -145,3 +145,8 @@ paywall (Rs 99 for 7 days, then Rs 1,999 a month): don't show that part or claim
 [warm] The fix? Cut those four seconds. Keep one focus.
 [gentle] It scored it four point four out of five. And it says so itself: that's not a virality prediction. It's how sharp your reel is.
 [whispering] Comment LISTEN, and I'll send you the link.
+
+Dec 22, later: owner asked for an open-source voice with a good rhythm for this reel, so the voiceover is Kokoro-82M af_heart
+(build/vo_kokoro.py: own speed and breath per phrase, no time-stretch, 36.8 s) instead of an Eryn take. Script change: "a
+second feature may split attention" (the app says "may"). Built in creedom-listen-9x16; preview sent, final after approval.
+The iPhone recording is HDR (PQ): tone-map it with zscale npl=101 (build/prep.py) or the app looks grey.

@@ -1,0 +1,10 @@
+[
+ {"id":"l1","mood":"softly","text":"If your last reel could talk, it would tell you exactly which second to fix.","ex":0.55,"k":[["If your last reel could talk,",0.98,0.16],["it would tell you exactly which second to fix.",1.12,0.42]]},
+ {"id":"l2","mood":"curious","text":"So I let it. I gave mine to Creedom.","ex":0.6,"k":[["So I let it.",0.95,0.34],["I gave mine to Creedom.",1.06,0.36]]},
+ {"id":"l3","mood":"calm","text":"It watched the whole reel, second by second, like a real viewer would.","ex":0.5,"k":[["It watched the whole reel, second by second, like a real viewer would.",1.1,0.38]]},
+ {"id":"l4","mood":"intrigued","text":"Then it answered. Zero, zero: your contrast grabs attention. Zero, eleven: the card animations show exactly what people get.","ex":0.65,"k":[["Then, it answered.",0.95,0.4],["Zero, zero:",1.0,0.14],["your contrast grabs attention.",1.12,0.28],["Zero, eleven:",1.0,0.14],["the card animations show exactly what people get.",1.16,0.32]]},
+ {"id":"l5","mood":"serious","text":"And zero, sixteen: a second feature may split attention, right before the finish.","ex":0.6,"k":[["And zero, sixteen:",0.94,0.2],["a second feature may split attention, right before the finish.",1.08,0.42]]},
+ {"id":"l6","mood":"warm","text":"The fix? Cut those four seconds. Keep one focus.","ex":0.65,"k":[["The fix?",0.98,0.3],["Cut those four seconds.",1.0,0.24],["Keep one focus.",0.94,0.42]]},
+ {"id":"l7","mood":"gentle","text":"It scored it four point four out of five. And it says so itself: that's not a virality prediction. It's how sharp your reel is.","ex":0.5,"k":[["It scored it four point four out of five.",1.12,0.3],["And it says so itself:",1.08,0.12],["that's not a virality prediction.",1.08,0.24],["It's how sharp your reel is.",1.0,0.42]]},
+ {"id":"l8","mood":"whispering","text":"Comment LISTEN, and I'll send you the link.","ex":0.45,"k":[["Comment, listen, and I'll send you the link.",1.0,0.0]]}
+]
