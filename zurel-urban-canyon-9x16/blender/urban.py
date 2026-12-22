@@ -53,6 +53,7 @@ GY = np.arange(-700, 2801, PITCH)
 NEAR_Y = (-200.0, 1100.0)   # the stretch of avenue the camera works in: full detail here
 LANDMARK = (22.0, 74.0, 1108.0, 1162.0, 470.0)
 VEH = {"x": 3.35, "y": 240.0, "heading": 0.0}
+GPS_LOCAL = [Vector((0.0, -1.65, 1.68))]   # set by the vehicle build
 
 
 def get_args():
@@ -335,22 +336,70 @@ def facade_mat(name, kind, wmod, fh, tint, metal=0.75, dens=0.45, warm=0.6, es=4
     grad = mth(nt, "MULTIPLY_ADD", fz, 0.6, 0.4)
     soft = mth(nt, "POWER", mth(nt, "MULTIPLY", mth(nt, "SINE", mth(nt, "MULTIPLY", fx, math.pi)),
                                 mth(nt, "SINE", mth(nt, "MULTIPLY", fz, math.pi))), 0.7)
-    blinds = mth(nt, "MAXIMUM", mth(nt, "GREATER_THAN", r2, 0.3),
-                 mth(nt, "MULTIPLY_ADD", mth(nt, "GREATER_THAN", mth(nt, "FRACT", mth(nt, "MULTIPLY", fz, 16.0)), 0.45), 0.7, 0.3))
+    # blinds on a few windows only; never on shopfronts
+    stripes = mth(nt, "MULTIPLY_ADD", mth(nt, "GREATER_THAN", mth(nt, "FRACT", mth(nt, "MULTIPLY", fz, 16.0)), 0.45), 0.7, 0.3)
+    blinds = mth(nt, "MAXIMUM", mth(nt, "GREATER_THAN", r2, 0.12 if kind != "store" else -1.0), stripes)
     inten = mth(nt, "MULTIPLY_ADD", mth(nt, "POWER", r3, 2.0), 1.1, 0.12)
-    # a room behind the glass: a bright ceiling band, a dimmer back wall, dark furniture shapes low down
-    wz = mth(nt, "DIVIDE", mth(nt, "SUBTRACT", fz, 0.2), 0.8)
-    ceil = mth(nt, "MULTIPLY", mth(nt, "GREATER_THAN", wz, 0.82), 1.6)
-    furn = noise(nt, comb(nt, mth(nt, "MULTIPLY", cx, 3.0), mth(nt, "MULTIPLY", iz, 1.7), mth(nt, "MULTIPLY", rnd, 5.0)), 1.0, 2.0)["Fac"]
-    furn = mth(nt, "MULTIPLY", mth(nt, "GREATER_THAN", furn, 0.55), mth(nt, "LESS_THAN", wz, 0.38))
-    room = mth(nt, "MULTIPLY", mth(nt, "ADD", mth(nt, "MULTIPLY", grad, 0.55), ceil), mth(nt, "SUBTRACT", 1.0, mth(nt, "MULTIPLY", furn, 0.85)))
-    shape = mth(nt, "MULTIPLY", mth(nt, "MULTIPLY", room, mth(nt, "MULTIPLY_ADD", soft, 0.6, 0.4)), blinds)
-    glow = mth(nt, "MULTIPLY", mth(nt, "MULTIPLY", lit, shape), mth(nt, "MULTIPLY", inten, es * (WIN if kind != "store" else 0.9)))
+    # a real room behind each window (interior mapping): the view ray is traced through a box room in the window's
+    # own UV space, so ceilings, side walls, back walls and furniture move in true parallax
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    tg = nt.nodes.new("ShaderNodeTangent")
+    tg.direction_type = "UV_MAP"
+
+    def vdot(a, b):
+        n = nt.nodes.new("ShaderNodeVectorMath")
+        n.operation = "DOT_PRODUCT"
+        nt.links.new(a, n.inputs[0])
+        nt.links.new(b, n.inputs[1])
+        return n.outputs["Value"]
+    inc = geo.outputs["Incoming"]
+    rdepth = 1.5 if kind == "store" else 1.15
+    ra = mth(nt, "ADD", mth(nt, "DIVIDE", mth(nt, "MULTIPLY", vdot(inc, tg.outputs["Tangent"]), -1.0), wm), 1e-5)
+    rb = mth(nt, "ADD", mth(nt, "DIVIDE", mth(nt, "MULTIPLY", sep(nt, inc)[2], -1.0), fh), 1e-5)
+    rc_ = mth(nt, "MAXIMUM", mth(nt, "DIVIDE", mth(nt, "ABSOLUTE", vdot(inc, geo.outputs["True Normal"])),
+                                 mth(nt, "MULTIPLY", wm, rdepth)), 1e-4)
+    tu = mth(nt, "DIVIDE", mth(nt, "SUBTRACT", mth(nt, "GREATER_THAN", ra, 0.0), fx), ra)
+    tv = mth(nt, "DIVIDE", mth(nt, "SUBTRACT", mth(nt, "GREATER_THAN", rb, 0.0), fz), rb)
+    tn = mth(nt, "DIVIDE", 1.0, rc_)
+    tuv = mth(nt, "MINIMUM", tu, tv)
+    t_ = mth(nt, "MINIMUM", tuv, tn)
+    hu = mth(nt, "MULTIPLY_ADD", ra, t_, fx)
+    hv = mth(nt, "MULTIPLY_ADD", rb, t_, fz)
+    hd = mth(nt, "MULTIPLY", rc_, t_)
+    is_back = mth(nt, "LESS_THAN", tn, mth(nt, "ADD", tuv, 1e-4))
+    not_back = mth(nt, "SUBTRACT", 1.0, is_back)
+    is_side = mth(nt, "MULTIPLY", not_back, mth(nt, "LESS_THAN", tu, tv))
+    is_fc = mth(nt, "MULTIPLY", not_back, mth(nt, "SUBTRACT", 1.0, mth(nt, "LESS_THAN", tu, tv)))
+    is_ceil = mth(nt, "MULTIPLY", is_fc, mth(nt, "GREATER_THAN", rb, 0.0))
+    is_floor = mth(nt, "SUBTRACT", is_fc, is_ceil)
+    panel = mth(nt, "MULTIPLY", mth(nt, "LESS_THAN", mth(nt, "ABSOLUTE", mth(nt, "SUBTRACT", hu, 0.5)), 0.3),
+                mth(nt, "MULTIPLY", mth(nt, "GREATER_THAN", hd, 0.15), mth(nt, "LESS_THAN", hd, 0.8)))
+    ceil_b = mth(nt, "MULTIPLY_ADD", panel, 2.2, 0.7)
+    furn = noise(nt, comb(nt, mth(nt, "MULTIPLY_ADD", hu, 2.5, mth(nt, "MULTIPLY", ix, 3.1)), mth(nt, "MULTIPLY", iz, 1.7),
+                          mth(nt, "MULTIPLY", rnd, 5.0)), 1.0, 2.0)["Fac"]
+    furn = mth(nt, "MULTIPLY", mth(nt, "GREATER_THAN", furn, 0.52), mth(nt, "LESS_THAN", hv, 0.45))
+    back_b = mth(nt, "MULTIPLY", mth(nt, "SUBTRACT", 1.0, mth(nt, "MULTIPLY", furn, 0.85)),
+                 mth(nt, "MULTIPLY_ADD", hv, 0.35, 0.35))
+    if kind == "store":   # shelving and goods on the back wall, display tables low down
+        shelf = mth(nt, "GREATER_THAN", mth(nt, "FRACT", mth(nt, "MULTIPLY", hv, 7.0)), 0.18)
+        goods = noise(nt, comb(nt, mth(nt, "MULTIPLY", hu, 9.0), mth(nt, "FLOOR", mth(nt, "MULTIPLY", hv, 7.0)),
+                               mth(nt, "MULTIPLY", ix, 7.3)), 1.0, 1.0)["Fac"]
+        back_b = mth(nt, "MULTIPLY", mth(nt, "MULTIPLY", shelf, mth(nt, "MULTIPLY_ADD", goods, 1.2, 0.15)), 0.75)
+    side_b = mth(nt, "MULTIPLY_ADD", hv, 0.25, 0.3)
+    room = mth(nt, "ADD", mth(nt, "ADD", mth(nt, "MULTIPLY", is_back, back_b), mth(nt, "MULTIPLY", is_side, side_b)),
+               mth(nt, "ADD", mth(nt, "MULTIPLY", is_ceil, ceil_b), mth(nt, "MULTIPLY", is_floor, 0.2)))
+    room = mth(nt, "MULTIPLY", room, mth(nt, "MULTIPLY_ADD", hd, -0.35, 1.0))
+    if os.environ.get("UC_NOROOM"):
+        room = 0.55
+    shape = mth(nt, "MULTIPLY", mth(nt, "MULTIPLY", room, mth(nt, "MULTIPLY_ADD", soft, 0.3, 0.7)), blinds)
+    glow = mth(nt, "MULTIPLY", mth(nt, "MULTIPLY", mth(nt, "MULTIPLY_ADD", lit, 0.94, 0.06), shape), mth(nt, "MULTIPLY", inten, es * (WIN if kind != "store" else 0.75)))
     glow = mth(nt, "MULTIPLY", glow, win)
     warmcol = mixc(nt, r3, (1.0, 0.58, 0.28, 1), (1.0, 0.76, 0.5, 1))
     coolcol = mixc(nt, r3, (0.6, 0.76, 1.0, 1), (0.88, 0.94, 1.0, 1))
     emc = mixc(nt, mth(nt, "LESS_THAN", r2, warm), coolcol, warmcol)
     emc = mixc(nt, mth(nt, "GREATER_THAN", r1, 0.985), emc, (0.9, 0.25, 1.0, 1))
+    if kind == "store":   # some shops lit in their own colour
+        emc = mixc(nt, mth(nt, "GREATER_THAN", r2, 0.8), emc, mixc(nt, r3, (1.0, 0.3, 0.6, 1), (0.3, 0.8, 1.0, 1)))
     # glass: reflective, every pane slightly different (no perfect mirror)
     pane_r = mth(nt, "MULTIPLY_ADD", r2, gloss * 1.4, gloss)
     pillow = mth(nt, "MULTIPLY", mth(nt, "SINE", mth(nt, "MULTIPLY", fx, math.pi)),
@@ -445,10 +494,18 @@ def pavers_mat():
     nt.links.new(pos, br.inputs["Vector"])
     br.inputs["Scale"].default_value = 1.0
     br.inputs["Mortar Size"].default_value = 0.012
-    br.inputs["Brick Width"].default_value = 0.6
-    br.inputs["Row Height"].default_value = 0.6
+    br.inputs["Mortar Smooth"].default_value = 0.3
+    br.inputs["Brick Width"].default_value = 1.5
+    br.inputs["Row Height"].default_value = 1.5
+    br.inputs["Color1"].default_value = (0.95, 0.95, 0.95, 1)
+    br.inputs["Color2"].default_value = (0.72, 0.71, 0.7, 1)
+    br.inputs["Mortar"].default_value = (0.12, 0.12, 0.12, 1)
     br.offset = 0.0
     grout = br.outputs["Fac"]
+    b = mixc(nt, 1.0, b, br.outputs["Color"])
+    b.node.blend_type = "MULTIPLY"
+    grime = noise(nt, scaled(nt, pos, 0.6), 1.0, 6.0, 0.65)["Fac"]
+    b = mixc(nt, mth(nt, "MULTIPLY_ADD", grime, 1.2, -0.45, clamp=True), b, (0.1, 0.095, 0.09, 1))
     wetn = noise(nt, scaled(nt, pos, 0.08), 1.0, 4.0, 0.6)["Fac"]
     wet = mth(nt, "MULTIPLY_ADD", wetn, 7.0, -3.4, clamp=True)
     base = mixc(nt, mth(nt, "MULTIPLY", wet, 0.5), b, (0.02, 0.02, 0.022, 1))
@@ -560,6 +617,7 @@ def height_at(xc, yc):
 FACADES = [("Glass_teal", "curtain"), ("Glass_blue", "curtain"), ("Glass_bronze", "curtain"),
            ("Glass_dark", "curtain"), ("Concrete_win", "punched"), ("Metal_strip", "strip")]
 FRONT = []   # avenue-facing building boxes: (side, x_face, y0, y1, z0, z1)
+STORES = []  # avenue shopfronts near the camera: (side, x_face, y0, y1, podium top)
 
 
 def build_city(coll):
@@ -569,7 +627,7 @@ def build_city(coll):
             facade_mat("Glass_dark", "curtain", 1.2, 3.5, (0.025, 0.028, 0.032, 1), 0.8, dens=0.32, warm=0.5),
             facade_mat("Concrete_win", "punched", 2.4, 3.4, (0.03, 0.035, 0.04, 1), 0.5, dens=0.5, warm=0.7),
             facade_mat("Metal_strip", "strip", 1.5, 3.6, (0.03, 0.04, 0.05, 1), 0.6, dens=0.42, warm=0.5),
-            facade_mat("Store", "store", 3.0, 5.2, (0.02, 0.02, 0.022, 1), 0.5, dens=1.3, warm=0.8, es=14.0),
+            facade_mat("Store", "store", 3.0, 5.2, (0.02, 0.02, 0.022, 1), 0.5, dens=0.95, warm=0.7, es=3.6),
             roof_mat(), pavers_mat(),
             simple("Curb", (0.3, 0.3, 0.3, 1), 0.7, nscale=40.0, nbump=0.3),
             simple("Fin", (0.06, 0.063, 0.068, 1), 0.35, metal=0.9),
@@ -628,6 +686,8 @@ def building(acc, x0, x1, y0, y1, H, rnd, detail, side=0):
         hp = 5.2 * round(hp / 5.2)
         acc.box(x0, x1, y0, y1, 0.15, 5.35, "Store", None, rnd)
         acc.box(x0, x1, y0, y1, 5.35, hp, "Concrete_win", "Roof", rnd)
+        if side and detail:
+            STORES.append((side, x0 if side > 0 else x1, y0, y1, hp))
     z = max(hp, 0.15)
     ins = float(rng.uniform(0.5, 4.0)) if hp else 0.0
     tiers = int(rng.choice([1, 2, 2, 3])) if H > 60 else 1
@@ -736,7 +796,7 @@ def city_dressing(coll):
         cyl(bm, 0.35, h, (x, y, z + h / 2), seg=8, mat=0)
         cyl(bm, 0.6, 0.6, (x, y, z + h + 0.3), seg=8, mat=4)
     o = bm_obj("Street", bm, [mats["pole"], mats["lamp"], mats["red"], mats["green"], mats["mastlight"]], coll)
-    for (x, y, z) in lights:
+    for (x, y, z) in ([] if os.environ.get("UC_NOSL") else lights):
         lt = bpy.data.lights.new("SL", "SPOT")
         lt.energy = 900.0
         lt.spot_size = math.radians(120)
@@ -895,6 +955,9 @@ def car(coll, x, y, heading, col_i):
 
 
 def traffic(coll):
+    sys.path.insert(0, HERE)
+    import lux_vehicle
+    MODELS = lux_vehicle.traffic_models(globals())
     cars = []
     for k in range(70):
         lane = int(rng.choice([-3, -2, -1, 1, 2, 3]))
@@ -902,7 +965,13 @@ def traffic(coll):
         y = float(rng.uniform(NEAR_Y[0], NEAR_Y[1] + 300))
         if abs(y - VEH["y"]) < 14 and lane > 0:
             continue
-        cars.append(car(coll, x, y, 0.0 if lane > 0 else math.pi, int(rng.integers(len(CAR_COLS)))))
+        e = bpy.data.objects.new("Car", None)
+        e.instance_type = "COLLECTION"
+        e.instance_collection = MODELS[int(rng.integers(len(MODELS)))]
+        e.location = (x + float(rng.uniform(-0.25, 0.25)), y, 0.0)
+        e.rotation_euler = (0, 0, 0.0 if lane > 0 else math.pi)
+        coll.objects.link(e)
+        cars.append(e)
     return cars
 
 
@@ -1222,7 +1291,7 @@ def beam_path():
     for (s, y, z) in ((-1, 830.0, 175.0), (1, 600.0, 105.0), (-1, 420.0, 48.0)):
         xf = front_box(s, y, z)
         pts.append(Vector((xf if xf is not None else s * 16.0, y, z)))
-    pts.append(Vector((VEH["x"], VEH["y"] - 1.62, 2.05)))
+    pts.append(Vector((VEH["x"], VEH["y"], 0.0)) + GPS_LOCAL[0])
     return pts
 
 
@@ -1277,6 +1346,12 @@ def views():
         "wide": ((-2.0, -300.0, 135.0), (8.0, 1100.0, 175.0), 24.0, 11.0, None),
         "chase": ((vx - 1.4, vy - 7.8, 1.45), (vx + 0.4, vy + 14.0, 1.75), 26.0, 5.6, 7.9),
         "front3q": ((vx + 4.6, vy + 6.8, 0.75), (vx - 0.2, vy, 1.0), 32.0, 5.6, None),
+        "walk": ((vx + 8.6, vy - 4.0, 1.65), (vx + 10.6, vy + 40.0, 3.2), 26.0, 5.6, None),
+        "side": ((vx + 7.5, vy + 0.3, 0.9), (vx, vy + 0.1, 0.8), 40.0, 4.0, None),
+        "studio": ((vx + 6.2, vy + 5.4, 1.6), (vx, vy - 0.1, 0.75), 35.0, 5.6, None),
+        "profile": ((vx + 10.0, vy + 0.0, 0.85), (vx, vy, 0.8), 35.0, 5.6, None),
+        "back": ((vx - 5.0, vy - 6.0, 1.7), (vx, vy - 0.6, 0.8), 35.0, 5.6, None),
+        "rear3q": ((vx - 3.8, vy - 5.6, 1.3), (vx, vy - 0.4, 0.9), 35.0, 4.0, None),
         "detail": ((vx + 3.3, vy + 1.3, 0.72), (vx + 1.0, vy - 0.15, 0.72), 50.0, 4.0, None),
         "canyon": ((vx - 6.0, vy + 60.0, 2.2), (-4.0, 640.0, 150.0), 16.0, 16.0, None),
     }
@@ -1286,7 +1361,7 @@ def setup_render(q, res=None):
     sc = bpy.context.scene
     samples, thr, pct = QUALITY[q]
     sc.render.engine = "CYCLES"
-    sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+    sc.render.resolution_x, sc.render.resolution_y = (1920, 1080) if os.environ.get("UC_LAND") else (1080, 1920)
     sc.render.resolution_percentage = int(res) if res else pct
     sc.render.fps = FPS
     cy = sc.cycles
@@ -1299,7 +1374,7 @@ def setup_render(q, res=None):
             devs = [d for d in prefs.devices if d.type == backend]
             if devs:
                 for d in prefs.devices:
-                    d.use = d.type == backend
+                    d.use = d.type == backend or (d.type == "CPU" and bool(os.environ.get("UC_HYBRID")))
                 picked = backend
                 break
         except Exception:
@@ -1314,7 +1389,7 @@ def setup_render(q, res=None):
         cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     except Exception:
         pass
-    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 8, 2, 4
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 8, int(os.environ.get("UC_DB", "2")), int(os.environ.get("UC_GB", "4"))
     cy.transmission_bounces, cy.transparent_max_bounces = 4, 8
     cy.caustics_reflective = cy.caustics_refractive = False
     cy.blur_glossy = 0.6
@@ -1396,8 +1471,14 @@ def build():
     build_city(city)
     ground(city)
     city_dressing(city)
+    sys.path.insert(0, HERE)
+    import city_props
+    city_props.build(new_coll("Props"), globals())
     traffic(new_coll("Traffic"))
-    veh, wheels = build_vehicle(new_coll("Vehicle"))
+    sys.path.insert(0, HERE)
+    import lux_vehicle
+    veh, wheels, gps = lux_vehicle.build(new_coll("Vehicle"), globals())
+    GPS_LOCAL[0] = gps
     veh.location = (VEH["x"], VEH["y"], 0.0)
     if os.environ.get("UC_BEAM", "1") == "1":
         build_beam(new_coll("Beam"))
