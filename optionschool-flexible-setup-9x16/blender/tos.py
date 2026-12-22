@@ -673,7 +673,7 @@ def paths():
         return np.stack([np.interp(j, np.arange(N), p[:, q]) for q in range(3)], 1)
 
     def up(t):
-        um, uu, ud = ez(t, 10.0, 14.05), ez(t, 14.35, 15.45), ez(t, 16.0, 17.05)
+        um, uu, ud = mix(.34, 1, ez(t, 11.0, 14.05)), ez(t, 14.35, 15.45), ez(t, 16.0, 17.05)
         for k, u in (("main", um), ("up", uu), ("dn", ud)):
             tb, p = T[k]
             g = grow(p, max(u, .002))

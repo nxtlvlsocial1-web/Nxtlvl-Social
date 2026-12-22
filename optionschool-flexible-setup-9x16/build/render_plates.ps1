@@ -9,7 +9,7 @@ New-Item -ItemType Directory -Force "plates\r1", "plates\r2" | Out-Null
 $st = Join-Path $P "plates\status.txt"
 Add-Type -Namespace Sn -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
 [void][Sn.Power]::SetThreadExecutionState([uint32]"0x80000001")
-$want = @{ 1 = 1296; 2 = 1650 }
+$want = @{ 1 = 1294; 2 = 1650 }
 foreach ($r in 1, 2) {
   for ($try = 1; $try -le 5; $try++) {
     Get-ChildItem "plates\r$r" -Filter "f_*.jpg" | Where-Object { $_.Length -eq 0 } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
