@@ -1,0 +1,19 @@
+Watch the full video on The Option School YouTube channel.
+
+Nifty fell almost 500 points. The question is not where the market goes next. The question is what you can lose if you are wrong.
+
+In this example the risk was defined before the trade started:
+
+1. Lower zone: maximum loss about ₹2,138.
+2. Middle zone: maximum profit about ₹17,000.
+3. Upper zone: maximum loss about ₹2,000.
+
+That is the idea behind defined risk. You know the worst case on day one, whether the market goes up or down. Before you put any money in any strategy, do a lot of back testing and a lot of paper trading.
+
+Educational only. Not investment advice and not a recommendation to buy or sell. Past example for 1 lot, graph not to scale, charges not included. Options trading carries a high risk of loss.
+
+Music: "Night Voyage (Chill Mix)" by Screw-Jay, CC BY 3.0 (creativecommons.org/licenses/by/3.0), edited.
+
+#optionstrading #nifty #riskmanagement #optionstrategy #stockmarketindia
+
+defined risk options strategy, nifty payoff diagram explained, how to limit loss in options, max loss and max profit in options, options risk management for beginners, paper trading options india
