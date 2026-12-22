@@ -31,6 +31,8 @@ FIN_LIGHT_T = 10.28
 # beam segments: (start s, arrive s) for sky->landmark, then the three bounces, then -> the car
 BEAM_T = [(3.80, 5.74), (6.62, 6.98), (7.78, 8.10), (8.22, 8.48), (9.55, 10.28)]
 BEAM_OFF = (15.6, 16.9)
+BEAM_CLOSE = ("S5", "S7")   # shots beside the car: the last segment is slimmer and dimmer there, so it reads as a signal
+BEAM_CLOSE_W, BEAM_CLOSE_E = 0.30, 0.35   # (radius and light, against the aerial shots)
 
 
 def frame_of(t):
@@ -275,13 +277,18 @@ def sphere(name, r, mat, coll):
 def animate_beam(U, coll):
     beam = U.emit("BeamA", (0.55, 0.85, 1.0, 1), 70.0)
     core = U.emit("BeamCore", (0.9, 0.97, 1.0, 1), 160.0)
+    beam_c = U.emit("BeamCar", (0.55, 0.85, 1.0, 1), 70.0)
+    core_c = U.emit("BeamCarCore", (0.9, 0.97, 1.0, 1), 160.0)
+    car_mats = [(n.inputs["Strength"], n.inputs["Strength"].default_value) for m in (beam_c, core_c)
+                for n in m.node_tree.nodes if n.type == "EMISSION"]
+    assert len(car_mats) == 2, "one emission node in each of the car segment's materials"
     flare = U.emit("FlareA", (0.7, 0.9, 1.0, 1), 160.0)
     P = U.BEAM_PTS
     segs = []
     for i in range(5):
         r = 1.2 if i == 0 else (0.22 if i == 4 else 0.38)
-        o = unit_cyl(f"BeamSeg{i}", r, beam, coll)
-        c = unit_cyl(f"BeamCore{i}", r * 0.35, core, coll)
+        o = unit_cyl(f"BeamSeg{i}", r, beam_c if i == 4 else beam, coll)
+        c = unit_cyl(f"BeamCore{i}", r * 0.35, core_c if i == 4 else core, coll)
         segs.append((o, c))
     head = sphere("BeamHead", 1.0, core, coll)
     flares = [sphere(f"Flare{i}", 1.0, flare, coll) for i in range(5)]
@@ -298,6 +305,10 @@ def animate_beam(U, coll):
         gps = on_car(T, U.GPS_LOCAL[0])
         ends = P[1:] + [gps]
         fade = 1.0 - ss(BEAM_OFF[0], BEAM_OFF[1], T)
+        close = shot_of(min(f, total_frames() - 1))[0] in BEAM_CLOSE
+        for sock, e in car_mats:
+            sock.default_value = e * (BEAM_CLOSE_E if close else 1.0)
+            sock.keyframe_insert("default_value", frame=f)
         tip = None
         for i, ((o, c), (t0, t1)) in enumerate(zip(segs, BEAM_T)):
             a, b = P[i], ends[i]
@@ -308,7 +319,8 @@ def animate_beam(U, coll):
             L = d.length * k
             vis = k > 0.002 and fade > 0.01
             rot = d.normalized().to_track_quat("Z", "Y").to_euler()
-            for ob, w in ((o, 1.0), (c, 1.0)):
+            slim = BEAM_CLOSE_W if close and i == 4 else 1.0
+            for ob, w in ((o, slim), (c, slim)):
                 ob.location = a
                 ob.rotation_euler = rot
                 ob.scale = (fade * w, fade * w, max(L, 0.001))
@@ -341,7 +353,7 @@ def animate_beam(U, coll):
         else:
             head.hide_render = False
             head.location = tip[0]
-            hs = 2.4 if tip[1] == 0 else (0.25 if tip[1] == 4 else 0.9)
+            hs = 2.4 if tip[1] == 0 else ((0.10 if close else 0.25) if tip[1] == 4 else 0.9)
         head.scale = (hs, hs, hs)
         for key in ("location", "scale", "hide_render"):
             head.keyframe_insert(key, frame=f)
