@@ -120,3 +120,28 @@ The on-screen timer must show the real elapsed time from the owner's uncut recor
 
 Needs: the owner's uncut screen recording of "Audit my Instagram profile" from the tap to the result; Cree poses re-uploaded
 if Cree appears; confirm the audit is still free.
+
+## Lane B: "If your reel could talk" (keyword LISTEN, Ethereal gradient), script v2 sent Dec 22
+
+Owner's recording (Drive, 4:32, 1320 x 2868, kept in creedom-listen-9x16/assets/rec/, gitignored), on creators.100x:
+prompt "Watch this reel second by second, like a real viewer would. Tell me exactly which moments I should fix, with
+the timestamp and the fix for each one." Upload about 0:06, result about 4:06 (the wait gets sped up in the edit).
+Result: "Instagram Wrapped with Creedom", 4.4 / 5, "Very good"; app note "This score isn't a virality prediction. It
+shows how sharp your reel is."; summary "Your contrast at 0:00 grabs attention quickly. The question at 0:16 can
+distract viewers. Cut straight to your ask." SECOND BY SECOND (1 change): Hook 0:00-0:04 (5) "Your contrast at 0:00
+sets up a clear problem and solution in four seconds."; Wrapped Feature Preview 0:04-0:15 (5) "The rapid card
+animations at 0:11 show exactly what the user receives."; Secondary Question Feature 0:15-0:19 (3) "Introducing a
+second feature at 0:16 may split attention right before the finish." -> "Cut the second feature at 0:15-0:19 to keep
+one focus."; Close 0:19-0:22 (5) "You show the exact comment keyword and DM preview at 0:20." SCORES: Pacing 4, Hook 5,
+Ending 5, Visuals 5, Audio 5, CTA 5. "Alternate hooks & CTAs" are locked (Unlock 3 hooks / 2 CTA scripts) behind a Pro
+paywall (Rs 99 for 7 days, then Rs 1,999 a month): don't show that part or claim hooks are free. The home screen's
+"Grow in 90 days, or get 100% money back" banner is unverified: keep it out of the reel.
+
+[softly] If your last reel could talk, it would tell you exactly which second to fix.
+[curious] So I let it. I gave mine to Creedom.
+[calm] It watched the whole reel, second by second, like a real viewer would.
+[intrigued] Then it answered. Zero, zero: your contrast grabs attention. Zero, eleven: the card animations show exactly what people get.
+[serious] And zero, sixteen: a second feature splits attention, right before the finish.
+[warm] The fix? Cut those four seconds. Keep one focus.
+[gentle] It scored it four point four out of five. And it says so itself: that's not a virality prediction. It's how sharp your reel is.
+[whispering] Comment LISTEN, and I'll send you the link.
