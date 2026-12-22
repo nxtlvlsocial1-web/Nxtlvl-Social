@@ -248,7 +248,7 @@ def text(body, size, m, loc, rot=(math.pi / 2, 0, 0), extrude=0.02, font="tos-co
 
 def area(loc, target, size, power, col, spec=0.0):
     L = bpy.data.lights.new("area", "AREA")
-    L.size, L.energy, L.color, L.specular_factor = size, power, col, spec
+    L.shape, L.size, L.energy, L.color, L.specular_factor = "DISK", size, power, col, spec
     o = link(bpy.data.objects.new("area", L))
     o.location = loc
     o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
@@ -516,9 +516,10 @@ def candles():
     """Price falls candle by candle; at 'are we worried' everything stops in the air and the light turns calm."""
     fl, bd = grid_floor(-1.6), backdrop()
     std_lights()
-    key = area((5, -8, 7), (1, 0, 1), 3, 700, (1, .75, .7), 1.0)
+    key = area((-4, -7, 7), (1, 0, 1), 2.5, 900, (1, .75, .7), .8)
+    area((6, 3, 3), (1, 0, 1), 3, 700, (.35, .5, 1), .8)
     lv = [2.75, 3.0, 2.85, 3.15, 2.95, 2.45, 2.55, 1.75, 1.0, 1.15, 0.25, -0.6]
-    mr, mg = mat("CRed", (0.95, 0.03, 0.045), 1.4, .18, coat=.6), mat("CGreen", (0.03, 0.75, 0.25), .9, .18, coat=.6)
+    mr, mg = mat("CRed", (0.80, 0.012, 0.022), .55, .20, coat=.8), mat("CGreen", (0.015, 0.50, 0.14), .40, .20, coat=.8)
     N, C = len(lv) - 1, []
     for i in range(N):
         o, c = lv[i], lv[i + 1]
@@ -535,8 +536,8 @@ def candles():
             q = mesh("dash", boxv(-3.3 + k * .33, .0, z - .011, z + .011, .19, .022), BOXF, dm)
             (hi if z > 1 else lo).append((q, k))
     arr = Tube("arrow", [(3.62, 0, 3.1), (3.62, 0, 3.0)], .02, dm)
-    segs = [[(0, (-1.6, -7.2, 2.9), (.1, 0, 2.55), 42), (1.3, (.9, -7.4, 1.5), (1.2, 0, 1.75), 42), (2.5, (3.1, -9.2, .7), (1.6, 0, 1.35), 42),
-             (3.3, (4.4, -11.6, 1.6), (.35, 0, 1.75), 44), (4.9, (2.6, -12.4, 2.5), (.35, 0, 1.75), 44)]]
+    segs = [[(0, (-1.5, -4.3, 2.5), (-.35, 0, 2.95), 40), (.9, (1.0, -4.6, 1.5), (.55, 0, 2.45), 40), (1.75, (3.2, -5.2, .35), (1.55, 0, 1.45), 40),
+             (2.5, (4.8, -6.4, -.35), (2.0, 0, .75), 40), (3.3, (3.8, -10.2, 1.2), (.40, 0, 1.75), 42), (4.9, (2.2, -11.0, 2.3), (.40, 0, 1.75), 42)]]
 
     def up(t):
         ft = min(t, 3.06) + max(t - 3.06, 0) * .04                    # time stops
@@ -554,7 +555,7 @@ def candles():
             zz = (z - v * ft) % 9.0 - 1.6
             o.location, o.rotation_euler = (x, y, zz), (w * ft, w * ft * .7, 0)
         k = ez(t, 4.05, 4.7)
-        setm(mr, mix(1.4, .45, k))
+        setm(mr, mix(.55, .22, k))
         setm(chips, mix(2.2, .5, k))
         bd.set(mix3(DANGER, CALM, k))
         key.data.color = mix3((1, .55, .5), (.6, .8, 1), k)
@@ -574,7 +575,8 @@ def floor():
     bd.set((.012, .006, .05))
     deep = grid_floor(-6.5, (.9, .03, .05), 1.6, .3)
     std_lights()
-    area((-4, -7, 6), (0, 0, 1), 3, 800, (1, .9, .85), 1.0)
+    area((-4, -7, 6), (0, 0, 1), 2.5, 800, (1, .9, .85), .7)
+    area((6, 2, 3), (0, 0, 1), 3, 700, (.35, .5, 1), .8)
     glass = mat("Glass", (.10, .55, 1.0), .22, .08, alpha=.34)
     rim = mat("Rim", CYAN, 6.0)
     W, D = 5.4, 3.0
@@ -586,8 +588,8 @@ def floor():
             v = Vector(q) - Vector(p)
             n = (0, 0, 1)
             edge.append(Tube("rim", [p, tuple(Vector(p) + v * .5), q], .016, rim, n))
-    tx = text("MAX LOSS", .62, mat("SlabText", (1, .80, .10), 2.6), (0, -D / 2 - .06, -.52), extrude=.03)
-    mr = mat("CRed", (0.95, 0.03, 0.045), 1.3, .16, coat=.8)
+    tx = text("MAX LOSS", 1.0, mat("SlabText", (1, .72, .06), 1.3), (0, -D / 2 - .06, -.66), extrude=.05)
+    mr = mat("CRed", (0.80, 0.012, 0.022), .50, .18, coat=.8)
     hits = [(7.80, 0.0, 0.0, 2.5, 1.05), (9.45, -1.65, .25, 1.7, .75), (10.02, 1.65, .15, 2.0, .75)]
     B, R, CH = [], [], []
     for i, (h, x, y, L, w) in enumerate(hits):
@@ -596,8 +598,8 @@ def floor():
         R.append((ring(f"r{i}", 1, .012, rm, (x, y, .02)), rm, ring(f"rr{i}", 1, .008, rm, (x, y, .02))))
         CH.append(Chips(26, mr, (x, y, .05), h, 0, seed=11 + i, speed=3.4 if i == 0 else 2.6, spread=w * .6))
     du = dust(60, 9)
-    segs = [[(4.9, (-2.8, -8.0, 4.6), (0, 0, 3.7), 44), (6.6, (-1.6, -8.4, 3.6), (0, 0, 3.0), 44), (7.8, (-.6, -9.6, 2.0), (0, 0, 1.0), 44),
-             (9.0, (1.3, -10.0, 2.6), (0, 0, .85), 44), (11.26, (2.7, -9.6, 3.6), (0, 0, .75), 46)]]
+    segs = [[(4.9, (-2.6, -6.4, 3.3), (0, 0, 4.3), 42), (6.6, (-1.5, -7.0, 2.9), (0, 0, 3.2), 42), (7.8, (-.6, -8.3, 1.7), (0, 0, 1.15), 43),
+             (9.0, (1.3, -8.8, 2.2), (0, 0, 1.05), 43), (11.26, (2.7, -8.6, 3.0), (0, 0, 1.0), 44)]]
 
     def up(t):
         for i, (h, x, y, L, w) in enumerate(hits):
@@ -629,7 +631,7 @@ def floor():
         slab.location.z = -.05 * sum(math.exp(-(t - h[0]) * 6) * math.cos((t - h[0]) * 22) for h in hits if t >= h[0])
         du(t)
         return cam_path(t, segs), shake(t, [(7.8, .10), (9.45, .05), (10.02, .05)]), (0, 0, 1), 2.8
-    return up, lambda t: {"slab": (0, -D / 2, -.9), "cap": (2.7, -1.5, 0)}
+    return up, lambda t: {"slab": (0, -D / 2, -1.2), "cap": (2.7, -1.5, 0)}
 
 
 def paths():
@@ -662,8 +664,8 @@ def paths():
     bu, bd2 = ball("bu", .13, mg), ball("bd", .13, mr)
     post = Tube("post", [(0, 0, -1.9), (0, 0, 2.6)], .008, mat("Post", (.8, .9, 1), 1.0))
     du = dust(80, 5)
-    segs = [[(11.26, (-6.2, -7.0, 1.6), (-3.0, 0, .3), 42), (13.0, (-3.6, -8.4, 1.4), (-1.0, 0, .45), 42), (14.6, (.2, -10.6, 1.3), (-.2, 0, .55), 42),
-             (17.26, (2.4, -11.0, 1.8), (.15, 0, .55), 42)]]
+    segs = [[(11.26, (-5.4, -5.0, 1.1), (-3.2, 0, .25), 40), (13.0, (-3.0, -7.0, 1.1), (-.9, 0, .45), 42), (14.6, (.4, -9.6, 1.2), (-.05, 0, .60), 42),
+             (17.26, (2.4, -10.0, 1.7), (.10, 0, .60), 42)]]
 
     def grow(p, u):
         i = np.arange(N) / (N - 1)
@@ -747,7 +749,7 @@ def pit():
         setv(fill, np.stack([g, np.c_[q, 0 * q, np.full(N, 1.2)]], 1).reshape(-1, 3))
         sx = mix(13, 0, out(t, 19.2, 19.66))
         for o in grp:
-            o.location.x = sx + (1.0 if o is slab else 1.0)
+            o.location.x = sx + 1.0
             o.hide_render = t < 19.15
         e = out(t, 19.72, 20.5)
         rg.hide_render = d < 0
@@ -758,7 +760,7 @@ def pit():
         du(t)
         cz = mix(1.0, z + 1.6, ez(t, 17.9, 18.7)) if d < 0 else mix(z + 1.6, z + 1.9, ez(t, 19.72, 20.1))
         cx = mix(-.4, x * .55, ez(t, 17.9, 18.8))
-        c = np.array([cx - .6 + .5 * (t - 17.26), -9.2, cz + .9, cx, 0, cz - .35, 42])
+        c = np.array([cx - .6 + .5 * (t - 17.26), mix(-6.6, -9.2, ez(t, 18.0, 19.0)), cz + .9, cx, 0, cz - .35, 42])
         return c, shake(t, [(19.72, .10)]), (x, 0, z), 2.8
     return up, lambda t: {"price": (pos(t)[0], 0, pos(t)[1]), "slab": (1.0, -1.3, zf - .55)}
 
@@ -809,8 +811,6 @@ def reveal_mat(name, col, rough=.6):
 
 def notebook():
     """Practice first: a trade sketched on paper, then two boxes ticked."""
-    bd = backdrop()
-    bd.set((.004, .010, .03))
     wood = mat("Desk", (.05, .022, .012), 0, .42, coat=.25)
     nt = wood.node_tree
     nz, cr, tc, mp = nd(nt, "ShaderNodeTexNoise"), nd(nt, "ShaderNodeValToRGB"), nd(nt, "ShaderNodeTexCoord"), nd(nt, "ShaderNodeMapping")
@@ -821,7 +821,7 @@ def notebook():
     for p, q in ((tc.outputs["Object"], mp.inputs[0]), (mp.outputs[0], nz.inputs["Vector"]), (nz.outputs["Fac"], cr.inputs[0]),
                  (cr.outputs[0], nt.nodes["Principled BSDF"].inputs["Base Color"])):
         nt.links.new(p, q)
-    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=160, location=(0, 0, 0))
     bpy.context.object.data.materials.append(wood)
     root = link(bpy.data.objects.new("book", None))
     root.rotation_euler = (0, 0, math.radians(-5))
@@ -895,12 +895,12 @@ def notebook():
     bpy.context.object.data.materials.append(mat("Coffee", (.012, .005, .002), 0, .08))
     h = ring("handle", .5, .11, mug, (4.35, 3.6, .85))
     h.rotation_euler = (math.pi / 2, 0, 0)
-    key = area((-4.5, 4.0, 6.5), (0, 0, 0), 1.6, 520, (1, .80, .56), 1.0)
+    key = area((-4.5, 4.0, 6.5), (0, 0, 0), 1.6, 640, (1, .80, .56), .25)
     key.data.use_shadow = True
-    area((5, -3, 6), (0, 0, 0), 5, 130, (.45, .62, 1), .4)
+    area((5, -3, 6), (0, 0, 0), 5, 190, (.45, .62, 1), .15)
     bpy.context.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (.010, .013, .022, 1)
-    segs = [[(42.52, (1.6, -6.4, 6.6), (.05, .75, 0), 42), (45.6, (.4, -5.9, 7.4), (0, .55, 0), 42), (47.4, (-.5, -6.1, 7.4), (-.05, .15, 0), 42),
-             (49.6, (-.9, -6.6, 7.9), (0, .30, 0), 42)]]
+    segs = [[(42.52, (1.5, -4.6, 5.6), (.05, 1.15, 0), 42), (45.6, (.4, -4.8, 6.8), (0, .85, 0), 42), (47.4, (-.5, -5.0, 6.9), (-.05, .50, 0), 42),
+             (49.6, (-.9, -5.4, 7.3), (0, .65, 0), 42)]]
 
     def tip(t):
         k = [(42.4, -1.9, .4, .5), (42.95, *sk[0][:2], 0)]
@@ -912,7 +912,7 @@ def notebook():
             k.append((t0, -1.0, y - .1, 0))
             k.append((t1, -1.0 + wd, y - .1, 0))
             k += [(tk, *tkp[0][:2], .03), (tk + .08, *tkp[13][:2], 0), (tk + .24, *tkp[-1][:2], 0)]
-        k.append((49.45, .9, -2.3, .5))
+        k.append((49.42, 2.7, -1.9, .7))
         for p, q in zip(k, k[1:]):
             if t <= q[0]:
                 u = cl((t - p[0]) / (q[0] - p[0]))
@@ -946,36 +946,47 @@ def notebook():
 def heavy(label, w, d, h, size, sub=None):
     """A heavy red block with its amount standing on the front; returns the parent empty."""
     root = link(bpy.data.objects.new("heavy", None))
-    m = mat("Block", (.42, .008, .014), .10, .26, .35, coat=.7)
+    m = mat("Block", (.40, .006, .012), .06, .28, .35, coat=.6)
     b = box("body", 0, 0, 0, h, w, d, m, .07)
-    rim = mat("BRim", (1, .10, .10), 2.4)
+    rim = mat("BRim", (1, .10, .10), 1.5)
     c = [(-w / 2, -d / 2 - .004), (w / 2, -d / 2 - .004)]
     parts = [b]
     for z in (.09, h - .09):
         parts.append(Tube("br", [(c[0][0] + .09, c[0][1], z), (0, c[0][1], z), (c[1][0] - .09, c[1][1], z)], .014, rim).o)
     for x in (c[0][0] + .09, c[1][0] - .09):
         parts.append(Tube("br", [(x, c[0][1], .09), (x, c[0][1], h / 2), (x, c[0][1], h - .09)], .014, rim).o)
-    tm = mat("BText", (1, .93, .90), 1.5, .3)
+    tm = mat("BText", (1, .93, .90), .80, .35)
     parts.append(text(label, size, tm, (0, -d / 2 - .03, h * (.42 if sub else .5)), extrude=.05, bevel=.006))
     if sub:
-        parts.append(text(sub, size * .36, mat("BSub", (1, .74, .10), 1.8), (0, -d / 2 - .03, h * .80), extrude=.03))
+        parts.append(text(sub, size * .36, mat("BSub", (1, .70, .06), 1.0), (0, -d / 2 - .03, h * .80), extrude=.03))
     for p in parts:
         p.parent = root
     return root, m, rim
 
 
-def cracks(z, m, seed=2, n=15, r0=1.2, r1=5.2):
+def cracks(z, m, seed=2, n=17, r0=1.1, r1=5.0):
+    """Jagged, straight-edged fractures that run out from the block and fork once."""
     rnd = random.Random(seed)
     res = []
+
+    def run(x, y, an, L, w, name):
+        k = 6
+        c = [(x, y)]
+        for q in range(k):
+            s = L / k * rnd.uniform(.6, 1.4)
+            a2 = an + rnd.choice((-1, 1)) * rnd.uniform(.15, .75)
+            x, y = x + math.cos(a2) * s, y + math.sin(a2) * s
+            c.append((x, y))
+        c = np.array(c)
+        u = np.linspace(0, k, 31)
+        pts = np.stack([np.interp(u, np.arange(k + 1), c[:, 0]), np.interp(u, np.arange(k + 1), c[:, 1]), np.full(31, z)], 1)
+        res.append((Tube(name, pts, w, m, (0, 0, 1)), pts))
+        return c
     for i in range(n):
-        an = 6.283 * i / n + rnd.uniform(-.15, .15)
-        L = rnd.uniform(.45, 1) * r1
-        pts, x, y = [], math.cos(an) * r0, math.sin(an) * r0 * .7
-        for k in range(12):
-            pts.append((x, y, z))
-            an += rnd.uniform(-.42, .42)
-            x, y = x + math.cos(an) * L / 12, y + math.sin(an) * L / 12
-        res.append((Tube(f"ck{i}", pts, rnd.uniform(.012, .026), m, (0, 0, 1)), np.array(pts)))
+        an = 6.283 * i / n + rnd.uniform(-.12, .12)
+        c = run(math.cos(an) * r0 * 1.9, math.sin(an) * r0, an, rnd.uniform(.35, 1) * r1, rnd.uniform(.010, .020), f"ck{i}")
+        if i % 2 == 0:
+            run(*c[2], an + rnd.choice((-1, 1)) * .7, r1 * .35, .009, f"cf{i}")
     return res
 
 
@@ -998,8 +1009,8 @@ def block():
     prim = mat("PRim", CYAN, 9)
     prs = [Tube("pr", [(-2.5, y, 0), (0, y, 0), (2.5, y, 0)], .03, prim).o for y in (-1.15, 1.15)]
     du = dust(70, 12, col=(1, .45, .35))
-    segs = [[(0, (-2.6, -11.0, 2.2), (0, 0, 1.75), 40), (.8, (-2.2, -10.6, 1.7), (0, 0, 1.65), 40), (4.4, (2.2, -9.7, 1.2), (0, 0, 1.75), 40),
-             (6.6, (.7, -8.9, .8), (0, 0, 1.95), 40), (7.8, (0, -10.4, 1.3), (0, 0, 2.5), 40)]]
+    segs = [[(0, (-2.4, -7.9, 1.5), (0, 0, 2.0), 38), (.8, (-2.0, -7.7, 1.3), (0, 0, 1.75), 38), (4.4, (2.0, -7.5, 1.0), (0, 0, 1.80), 39),
+             (6.6, (.6, -7.0, .7), (0, 0, 1.95), 39), (7.8, (0, -8.2, 1.2), (0, 0, 2.6), 39)]]
 
     def up(t):
         d = t - H
@@ -1009,17 +1020,17 @@ def block():
         root.rotation_euler = (0, math.radians(3.0) * (1 - inn(t, -.25, H)) if d < 0 else math.radians(1.2) * math.sin(d * 24) * math.exp(-d * 8), math.radians(-7))
         g = out(t, H, H + .5)
         for tb, p in ck:
-            j = np.minimum(np.arange(12), g * 11)
-            tb.set(np.stack([np.interp(j, np.arange(12), p[:, q]) for q in range(3)], 1))
+            j = np.minimum(np.arange(31), max(g, .01) * 30)
+            tb.set(np.stack([np.interp(j, np.arange(31), p[:, q]) for q in range(3)], 1))
             tb.o.hide_render = d < 0
-        setm(cm, 2.2 + 12 * math.exp(-max(d, 0) * 1.6) + 1.2 * math.sin(t * 5))
+        setm(cm, 1.6 + 11 * math.exp(-max(d, 0) * 1.8) + .6 * math.sin(t * 5))
         ch.set(t)
         sp.set(t)
         e = out(t, H, H + .9)
         rg.hide_render = d < 0 or e > .995
         rg.scale = (1.5 + 6 * e, 1.5 + 6 * e, 1)
         setm(sh, 6 * (1 - e), alpha=1 - e)
-        setm(rim, 2.2 + 1.2 * math.sin(t * 4) ** 2 + 2 * ez(t, 4.6, 6.0))
+        setm(rim, 1.3 + .6 * math.sin(t * 4) ** 2 + 1.4 * ez(t, 4.6, 6.0))
         rl.data.energy = 120 + 700 * math.exp(-max(d, 0) * 5) * (d > 0)
         ps = ez(t, 6.7, 7.0) > 0
         for o in [plate] + prs:
@@ -1063,7 +1074,7 @@ def small():
     rgm = mat("Shock", CYAN, 5, alpha=.8)
     rg = ring("shock", 1, .016, rgm, (0, 0, .03))
     du = dust(70, 12)
-    segs = [[(44.82, (2.8, -10.4, 2.6), (0, 0, 1.55), 42), (47.04, (-1.2, -10.0, 1.8), (0, 0, 1.45), 42)]]
+    segs = [[(44.82, (2.4, -8.6, 2.2), (0, 0, 1.60), 41), (47.04, (-1.1, -8.2, 1.5), (0, 0, 1.55), 41)]]
 
     def up(t):
         dd = t - H
@@ -1154,10 +1165,8 @@ def payoff2():
 
 def knob():
     """The adjustment knob, turned again and again: every extra turn pushes it further into the red."""
-    bd = backdrop()
-    bd.set((.004, .012, .045))
     pan = mat("Panel", (.010, .016, .034), 0, .38, .6)
-    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=160, location=(0, 0, 0))
     bpy.context.object.data.materials.append(pan)
     R = 1.45
     n = 200
@@ -1188,8 +1197,8 @@ def knob():
         ticks.append((m, u, mix3(GREEN, GOLD, cl(u / .5)) if u < .5 else mix3(GOLD, RED, cl((u - .5) / .25))))
     text("ADJUST", .46, mat("Lab", (.85, .92, 1), 1.1), (0, -1.95, .02), (0, 0, 0), .01)
     glow = area((0, 0, 3.2), (0, 0, 0), 3, 0, (1, .1, .1), .3)
-    area((-4, 3, 6), (0, 0, 0), 2.5, 480, (.75, .86, 1), 1.0)
-    area((4, 4, 3.5), (0, 0, 0), 2.0, 260, (.35, .55, 1), 1.0)
+    area((-4, 3, 6), (0, 0, 0), 2.5, 620, (.75, .86, 1), .45)
+    area((4, 4, 3.5), (0, 0, 0), 2.0, 330, (.35, .55, 1), .35)
     area((0, -6, 5), (0, 0, 0), 4, 120, (1, .9, .8), .6)
     # value 0..1 around the ring; one turn per emphasis, each a bit further
     kv = [(46.9, .16), (47.35, .16), (47.75, .34), (48.1, .34), (48.5, .50), (49.05, .50), (49.45, .64), (50.5, .64), (50.9, .72), (51.3, .72), (51.6, .80),
@@ -1207,7 +1216,6 @@ def knob():
             setm(m, .10 + 6 * on, col=mix3((.05, .08, .14), c, max(on, .15)))
         hot = ez(val, .55, .95)
         glow.data.energy = 420 * hot
-        bd.set(mix3((.004, .012, .045), DANGER, hot))
         return cam_path(t, segs), shake(t, [(49.4, .012), (51.55, .018), (52.5, .025), (53.05, .03)]), (0, -.6, .8), 3.2
     return up, lambda t: {"knob": (0, -1.95, 0)}
 
