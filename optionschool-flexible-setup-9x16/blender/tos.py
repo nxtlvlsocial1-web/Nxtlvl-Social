@@ -516,15 +516,15 @@ def candles():
     """Price falls candle by candle; at 'are we worried' everything stops in the air and the light turns calm."""
     fl, bd = grid_floor(-1.6), backdrop()
     std_lights()
-    key = area((-4, -7, 7), (1, 0, 1), 2.5, 900, (1, .75, .7), .8)
-    area((6, 3, 3), (1, 0, 1), 3, 700, (.35, .5, 1), .8)
+    key = area((-4, -7, 7), (1, 0, 1), 2.5, 1100, (1, .75, .7), .06)
+    area((6, 3, 3), (1, 0, 1), 3, 900, (.35, .5, 1), .0)
     lv = [2.75, 3.0, 2.85, 3.15, 2.95, 2.45, 2.55, 1.75, 1.0, 1.15, 0.25, -0.6]
     mr, mg = mat("CRed", (0.80, 0.012, 0.022), .55, .20, coat=.8), mat("CGreen", (0.015, 0.50, 0.14), .40, .20, coat=.8)
     N, C = len(lv) - 1, []
     for i in range(N):
         o, c = lv[i], lv[i + 1]
         m = mg if c > o else mr
-        C.append((box(f"c{i}", 0, 0, 0, 1, .38, .38, m, .035), box(f"w{i}", 0, 0, 0, 1, .045, .045, m, 0), -3.0 + i * .6, o, c))
+        C.append((box(f"c{i}", 0, 0, 0, 1, .45, .45, m, .04), box(f"w{i}", 0, 0, 0, 1, .045, .045, m, 0), -3.0 + i * .6, o, c))
     chips = mat("Chips", (1, .05, .05), 2.2)
     rnd = random.Random(5)
     bits = [(mesh(f"bit{i}", boxv(0, 0, -s / 2, s / 2, s, s * .7), BOXF, chips), rnd.uniform(-4, 4.4), rnd.uniform(-3, 3.5), rnd.uniform(0, 9),
@@ -536,19 +536,19 @@ def candles():
             q = mesh("dash", boxv(-3.3 + k * .33, .0, z - .011, z + .011, .19, .022), BOXF, dm)
             (hi if z > 1 else lo).append((q, k))
     arr = Tube("arrow", [(3.62, 0, 3.1), (3.62, 0, 3.0)], .02, dm)
-    segs = [[(0, (-1.5, -4.3, 2.5), (-.35, 0, 2.95), 40), (.9, (1.0, -4.6, 1.5), (.55, 0, 2.45), 40), (1.75, (3.2, -5.2, .35), (1.55, 0, 1.45), 40),
-             (2.5, (4.8, -6.4, -.35), (2.0, 0, .75), 40), (3.3, (3.8, -10.2, 1.2), (.40, 0, 1.75), 42), (4.9, (2.2, -11.0, 2.3), (.40, 0, 1.75), 42)]]
+    segs = [[(0, (-1.3, -4.7, 2.2), (.25, 0, 2.55), 40), (.8, (1.7, -4.9, 1.3), (1.0, 0, 2.0), 40), (1.6, (3.9, -5.3, .1), (1.9, 0, .95), 40),
+             (2.3, (5.0, -6.8, 0), (1.8, 0, .95), 40), (3.3, (3.8, -9.6, 1.2), (.35, 0, 1.75), 42), (4.9, (2.2, -10.2, 2.2), (.35, 0, 1.75), 42)]]
 
     def up(t):
         ft = min(t, 3.06) + max(t - 3.06, 0) * .04                    # time stops
         for i, (b, w, x, o, c) in enumerate(C):
-            s = (i - 4.35) * .42
-            u = 1.0 if i < 4 else (out(ft, s, s + .40) if i < N else 0)
+            s = (i - 6.6) * .46
+            u = 1.0 if i < 6 else (out(ft, s, s + .42) if i < N else 0)
             e = mix(o, c, u)
             if u <= 0:
                 e = o
             top, bot = max(o, e), min(o, e)
-            setv(b, boxv(x, 0, bot, max(top, bot + .004), .38, .38))
+            setv(b, boxv(x, 0, bot, max(top, bot + .004), .45, .45))
             setv(w, boxv(x, 0, bot - .16 * u, top + .14 * u, .045, .045))
             b.hide_render = w.hide_render = u <= 0
         for o, x, y, z, v, w in bits:
@@ -564,7 +564,7 @@ def candles():
         d = ez(t, 2.0, 2.75)
         arr.o.hide_render = d <= 0
         arr.set([(3.62, 0, 3.1), (3.62, 0, mix(3.05, -.52, d))])
-        return cam_path(t, segs), shake(t, [(1.65, .035), (2.1, .05), (2.5, .06)]), (1.6, 0, 1.2), 2.8
+        return cam_path(t, segs), shake(t, [(.25, .03), (1.18, .05), (1.66, .07)]), (1.6, 0, 1.2), 2.8
     pts = lambda t: {"drop": (3.62, 0, 1.6), "top": (-3.2, 0, 3.15)}
     return up, pts
 
@@ -575,8 +575,8 @@ def floor():
     bd.set((.012, .006, .05))
     deep = grid_floor(-6.5, (.9, .03, .05), 1.6, .3)
     std_lights()
-    area((-4, -7, 6), (0, 0, 1), 2.5, 800, (1, .9, .85), .7)
-    area((6, 2, 3), (0, 0, 1), 3, 700, (.35, .5, 1), .8)
+    area((-4, -7, 6), (0, 0, 1), 2.5, 950, (1, .9, .85), .04)
+    area((6, 2, 3), (0, 0, 1), 3, 900, (.35, .5, 1), .0)
     glass = mat("Glass", (.10, .55, 1.0), .22, .08, alpha=.34)
     rim = mat("Rim", CYAN, 6.0)
     W, D = 5.4, 3.0
@@ -664,7 +664,7 @@ def paths():
     bu, bd2 = ball("bu", .13, mg), ball("bd", .13, mr)
     post = Tube("post", [(0, 0, -1.9), (0, 0, 2.6)], .008, mat("Post", (.8, .9, 1), 1.0))
     du = dust(80, 5)
-    segs = [[(11.26, (-5.4, -5.0, 1.1), (-3.2, 0, .25), 40), (13.0, (-3.0, -7.0, 1.1), (-.9, 0, .45), 42), (14.6, (.4, -9.6, 1.2), (-.05, 0, .60), 42),
+    segs = [[(11.26, (-4.9, -5.8, 1.1), (-2.7, 0, .25), 40), (13.0, (-3.0, -7.0, 1.1), (-.9, 0, .45), 42), (14.6, (.4, -9.6, 1.2), (-.05, 0, .60), 42),
              (17.26, (2.4, -10.0, 1.7), (.10, 0, .60), 42)]]
 
     def grow(p, u):
@@ -673,7 +673,7 @@ def paths():
         return np.stack([np.interp(j, np.arange(N), p[:, q]) for q in range(3)], 1)
 
     def up(t):
-        um, uu, ud = ez(t, 10.9, 14.05), ez(t, 14.35, 15.45), ez(t, 16.0, 17.05)
+        um, uu, ud = ez(t, 10.0, 14.05), ez(t, 14.35, 15.45), ez(t, 16.0, 17.05)
         for k, u in (("main", um), ("up", uu), ("dn", ud)):
             tb, p = T[k]
             g = grow(p, max(u, .002))
@@ -710,7 +710,7 @@ def pit():
     area((5, -6, -8), (0, 0, -9), 4, 700, (.4, .6, 1), .6)
     N = 220
     s = np.linspace(0, 1, N)
-    px = -2.6 + 5.4 * s ** .9
+    px = -5.5 + 8.3 * s ** .8
     pz = np.where(px < -.6, 1.2, 1.2 - 3.6 * (px + .6) ** 1.35)
     P = np.stack([px, 0 * px, pz], 1)
     line = Tube("loss", P, .05, mat("Loss", RED, 6.5))
@@ -895,7 +895,7 @@ def notebook():
     bpy.context.object.data.materials.append(mat("Coffee", (.012, .005, .002), 0, .08))
     h = ring("handle", .5, .11, mug, (4.35, 3.6, .85))
     h.rotation_euler = (math.pi / 2, 0, 0)
-    key = area((-4.5, 4.0, 6.5), (0, 0, 0), 1.6, 640, (1, .80, .56), .25)
+    key = area((-4.5, 4.0, 6.5), (0, 0, 0), 1.6, 680, (1, .80, .56), .0)
     key.data.use_shadow = True
     area((5, -3, 6), (0, 0, 0), 5, 190, (.45, .62, 1), .15)
     bpy.context.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (.010, .013, .022, 1)
@@ -955,7 +955,7 @@ def heavy(label, w, d, h, size, sub=None):
         parts.append(Tube("br", [(c[0][0] + .09, c[0][1], z), (0, c[0][1], z), (c[1][0] - .09, c[1][1], z)], .014, rim).o)
     for x in (c[0][0] + .09, c[1][0] - .09):
         parts.append(Tube("br", [(x, c[0][1], .09), (x, c[0][1], h / 2), (x, c[0][1], h - .09)], .014, rim).o)
-    tm = mat("BText", (1, .93, .90), .80, .35)
+    tm = mat("BText", (1, .93, .90), .55, .35)
     parts.append(text(label, size, tm, (0, -d / 2 - .03, h * (.42 if sub else .5)), extrude=.05, bevel=.006))
     if sub:
         parts.append(text(sub, size * .36, mat("BSub", (1, .70, .06), 1.0), (0, -d / 2 - .03, h * .80), extrude=.03))
@@ -995,8 +995,8 @@ def block():
     bd = backdrop(3)
     bd.set(DANGER)
     std_lights()
-    area((-4, -8, 7), (0, 0, 1), 3, 1500, (1, .86, .80), 1.0)
-    rl = area((0, -5, 1.0), (0, 0, 1), 2, 120, (1, .2, .2), .3)
+    area((-4, -8, 7), (0, 0, 1), 3, 1700, (1, .86, .80), .0)
+    rl = area((0, -4, 5.5), (0, 0, 0), 3, 120, (1, .2, .2), .0)
     root, m, rim = heavy("\u20b983,000", 4.5, 1.9, 2.5, 1.42, "MAX LOSS")
     cm = mat("Crack", (1, .10, .06), 9)
     ck = cracks(.012, cm)
@@ -1048,7 +1048,7 @@ def small():
     grid_floor(0)
     backdrop(3).set(CALM)
     std_lights()
-    area((-4, -8, 7), (0, 0, 1), 3, 1300, (1, .9, .86), 1.0)
+    area((-4, -8, 7), (0, 0, 1), 3, 1500, (1, .9, .86), .0)
     k = 46332 / 83720
     root, m, rim = heavy("\u20b946,000", 4.5 * k ** .5, 1.9 * k ** .5, 2.5 * k ** .5 * k ** .5, 1.02)
     gm = mat("Ghost", (1, .20, .22), 1.5)
