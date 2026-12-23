@@ -1,2 +1,6 @@
 stills/
 preview/
+frames*/
+renders/
+build/
+*.log

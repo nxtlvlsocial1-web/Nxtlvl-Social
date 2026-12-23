@@ -1,7 +1,12 @@
 #!/bin/bash
-# assemble.sh FRAMES_DIR FPS OUT.mp4 [WIDTHxHEIGHT]: frames plus the names and the logo, looping cleanly
-set -e; D=$(cd "$(dirname "$0")" && pwd); O=$D/assets/overlays; SZ=${4:-1080x1920}; W=${SZ%x*}; H=${SZ#*x}
-f() { echo "[$1:v]scale=$W:$H,format=rgba,fade=in:st=$2:d=0$4:alpha=1,fade=out:st=$3:d=0$5:alpha=1[o$1]"; }
-ffmpeg -v error -y -framerate "$2" -pattern_type glob -i "$1/*.png" -loop 1 -t 9 -i "$O/muse.png" -loop 1 -t 9 -i "$O/duo.png" -loop 1 -t 9 -i "$O/logo.png" -filter_complex \
-"[0:v]scale=$W:$H:flags=lanczos,fps=30[b];$(f 1 2.7 3.85 .5 .3);$(f 2 5.45 6.3 .35 .28);$(f 3 7.65 8.72 .4 .26);[b][o1]overlay=shortest=1[x];[x][o2]overlay=shortest=1[y];[y][o3]overlay=shortest=1,format=yuv420p[v]" \
--map "[v]" -t 9 -r 30 -c:v libx264 -crf 15 -preset slow -movflags +faststart "$3"
+# assemble.sh FILM FRAMES_DIR FPS OUT.mp4 [WIDTHxHEIGHT]: frames plus the names and the logo, looping cleanly. FILM: liquid-gold or in-bloom
+set -e; D=$(cd "$(dirname "$0")" && pwd); O=$D/assets/overlays; SZ=${5:-1080x1920}; W=${SZ%x*}; H=${SZ#*x}
+f() { echo "[$1:v]scale=$W:$H,format=rgba,fade=in:st=$2:d=$4:alpha=1,fade=out:st=$3:d=$5:alpha=1[o$1]"; }
+case $1 in
+  liquid-gold) A=muse; B=duo; L=logo; T="$(f 1 2.7 3.85 0.5 0.3);$(f 2 5.45 6.3 0.35 0.28);$(f 3 7.65 8.72 0.4 0.26)";;
+  in-bloom) A=fleur; B=papillon; L=logo_wine; T="$(f 1 2.1 3.38 0.5 0.3);$(f 2 5.5 6.3 0.35 0.28);$(f 3 7.65 8.72 0.4 0.26)";;
+esac
+if [ -f "$2/0001.png" ]; then IN=(-i "$2/%04d.png"); else IN=(-pattern_type glob -i "$2/*.png"); fi
+ffmpeg -v error -y -framerate "$3" "${IN[@]}" -loop 1 -t 9 -i "$O/$A.png" -loop 1 -t 9 -i "$O/$B.png" -loop 1 -t 9 -i "$O/$L.png" -f lavfi -t 9 -i anullsrc=r=48000:cl=stereo -filter_complex \
+"[0:v]scale=$W:$H:flags=lanczos,fps=30[b];$T;[b][o1]overlay=shortest=1[x];[x][o2]overlay=shortest=1[y];[y][o3]overlay=shortest=1,format=yuv420p[v]" \
+-map "[v]" -map 4:a -t 9 -r 30 -c:v libx264 -crf 15 -preset slow -c:a aac -b:a 128k -movflags +faststart "$4"
