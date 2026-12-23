@@ -123,7 +123,7 @@ def impacts():
     h.append('<div id="rej"><div class="gps">GPS<i></i></div><small>SKY SIGNAL // REJECTED</small></div>')
     HIDE.extend(["#rej", "#rej i"])
     add(f'tl.fromTo("#rej",{{opacity:0,scale:1.2}},{{opacity:1,scale:1,duration:.2,ease:"power4.out"}},{T["sky"] - .05:.3f});')
-    add(f'tl.fromTo("#rej i",{{opacity:1,scaleX:0}},{{scaleX:1,duration:.22,ease:"power3.inOut"}},{T["sky"] + .2:.3f});')
+    add(f'tl.fromTo("#rej i",{{opacity:1,scaleX:0}},{{opacity:1,scaleX:1,duration:.22,ease:"power3.inOut"}},{T["sky"] + .2:.3f});')
     add(f'tl.to("#rej",{{opacity:0,duration:.18}},{SH["S7"][1] - .18:.3f});')
     return "".join(h)
 
