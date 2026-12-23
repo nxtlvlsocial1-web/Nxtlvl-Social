@@ -30,9 +30,9 @@ def load(name, mat, scale=1.0):
     o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); me.materials.append(mat); return o
 
 
-def gold(rough=.07):
+def gold(rough=.07, tone=(1.0, .65, .20)):
     m = bpy.data.materials.new("gold"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (1.0, .65, .20, 1); b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = rough
+    b.inputs["Base Color"].default_value = (*tone, 1); b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = rough
     return m
 
 
@@ -53,3 +53,10 @@ def area(loc, to, size, power, color=(1, 1, 1), sy=None, spread=None):
         l.spread = spread
     o = bpy.data.objects.new("a", l); bpy.context.collection.objects.link(o); o.location = loc
     o.rotation_euler = (Vector(to) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); return o
+
+
+def crystal(ior=2.0):
+    """Clear cubic crystal."""
+    m = bpy.data.materials.new("crystal"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (1, 1, 1, 1); b.inputs["Roughness"].default_value = 0; b.inputs["IOR"].default_value = ior; b.inputs["Transmission Weight"].default_value = 1
+    return m
