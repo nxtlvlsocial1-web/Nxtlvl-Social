@@ -1,0 +1,74 @@
+{
+ "key": "lastbus",
+ "file": "STORY 05",
+ "title": "The Last Bus",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "semi": -0.2,
+ "lines": [
+  {
+   "text": "1:47 AM. I took the last bus home.",
+   "shots": ["ride"],
+   "ov": [{"kind": "hook", "text": "THE LAST BUS", "at": 0, "to": 4}]
+  },
+  {
+   "text": "Five other passengers. None of them moved. None of them blinked.",
+   "shots": ["stare"],
+   "pause": 0.2
+  },
+  {
+   "text": "The sign said: Next stop, Willow Lane.",
+   "shots": ["sign"],
+   "pause": 0.2
+  },
+  {
+   "text": "This bus doesn't go to Willow Lane.",
+   "shots": ["me"],
+   "pause": 0.3,
+   "ov": [{"kind": "stamp", "text": "WILLOW LANE?", "at": 4, "y": 620}]
+  },
+  {
+   "text": "I pressed the stop button.",
+   "shots": ["button"],
+   "pause": 0.4
+  },
+  {
+   "text": "Every passenger turned and looked at me. At the same time.",
+   "shots": ["turn"],
+   "pause": 0.4,
+   "ov": [{"kind": "stamp", "text": "AT THE SAME TIME", "at": 6, "y": 620}]
+  },
+  {
+   "text": "The driver looked at me in his mirror.",
+   "shots": ["driver"],
+   "pause": 0.1,
+   "fx": [{"voice": "bm_lewis", "text": "Sit down. You already got off.", "after": true, "speed": 0.88, "semi": -1.2, "gain": 0.85, "proc": "near"}]
+  },
+  {
+   "text": "The doors opened anyway. Outside was my street. My house.",
+   "shots": ["doors"],
+   "pause": 0.2
+  },
+  {
+   "text": "My bedroom light was on. Someone was standing in my window, wearing my jacket.",
+   "shots": ["window"],
+   "pause": 0.2
+  },
+  {
+   "text": "Waving goodbye.",
+   "shots": ["wave"],
+   "pause": 0.8,
+   "ov": [{"kind": "stamp", "text": "WAVING GOODBYE", "at": 0, "y": 620}]
+  },
+  {
+   "text": "Then the doors closed, and the bus kept going.",
+   "shots": ["away"],
+   "pause": 0.3
+  },
+  {
+   "text": "Where do you think it was taking me?",
+   "shots": ["end"],
+   "end": true
+  }
+ ]
+}

@@ -153,6 +153,15 @@ def hum_room(N, kind):
         return b + fr
     if kind == "night":
         return lp(noise(N), 240) * .1 + bp(noise(N), 2000, 6000) * (.5 + .5 * np.sin(2 * np.pi * t / 1.7) ** 8) * .006
+    if kind == "bus":                      # a city bus on the move: engine drone, road rumble, a rattle
+        eng = sum(np.sin(2 * np.pi * 46 * h * t + h) / h ** 1.2 for h in range(1, 6)) * .018 * (1 + .15 * np.sin(2 * np.pi * t / 3.1))
+        return lp(noise(N), 140) * .3 + eng + bp(noise(N), 1500, 4000) * (RNG.random(N) < .004) * .05
+    if kind == "idle":
+        return sum(np.sin(2 * np.pi * 31 * h * t + h) / h ** 1.3 for h in range(1, 5)) * .012 + lp(noise(N), 200) * .08
+    if kind == "fire":                     # a fire in the grate: a low roar and random pops
+        pops = (RNG.random(N) < .0009) * RNG.uniform(.2, 1.0, N)
+        cr = fftconvolve(pops, np.exp(-np.arange(int(.012 * SR)) / SR / .002))[:N]
+        return lp(noise(N), 180) * .12 + hp(noise(N), 1800) * cr * .5
     if kind == "tv":
         return lp(noise(N), 200) * .1 + np.sin(2 * np.pi * 7800 * t) * .0015
     if kind == "outside":
@@ -233,6 +242,35 @@ def downstairs(C, M, tl, add):
     add("heart", (C["both"]["s"] + .3, C["end"]["s"] + 1.0), .9)
 
 
+def lastbus(C, M, tl, add):
+    add("beep", C["sign"]["s"] + .15, 1.0)
+    add("bell1", C["button"]["s"] + 1.75, 1.0); add("beep", C["button"]["s"] + 1.8, .8)
+    add("creak", C["turn"]["s"] + .5, .6); add("glitch", C["turn"]["s"] + 1.0, .5); add("click", C["turn"]["s"] + 1.25, .6)
+    add("slide", C["doors"]["s"] + .2, 1.1)
+    add("slide", C["away"]["s"], .9); add("rev", C["away"]["s"] + .5, 1.0)
+
+
+def present(C, M, tl, add):
+    for t0 in np.arange(C["sneak"]["s"] + .35, C["sneak"]["e"] - 1.0, .62):
+        add("stepW", t0, .5)
+    for t0 in np.arange(C["sneak"]["s"] + .1, C["sneak"]["e"], 1.0):
+        add("tick", t0, .7)
+    for n in range(4):
+        add("tick", C["count"]["s"] + .05 + n * .6, 1.2)
+    add("paper", C["tagcu"]["s"] + .15, 1.0)
+    add("breath", C["breathe"]["s"] + .35, 1.0)
+    for t0 in np.arange(C["run"]["s"] + .05, C["run"]["e"], .24):
+        add("stepW", t0, 1.15)
+    add("door", C["run"]["e"] - .4, .7)
+    for t0 in np.arange(C["twelve"]["s"] + .1, C["twelve"]["s"] + 1.7, .42):
+        add("stepW", t0, .7); add("step", t0 + .2, .8)
+    add("paper", C["paper"]["s"] + 1.55, 1.3); add("paper", C["paper"]["s"] + 1.85, 1.0)
+    add("swell", C["paper"]["s"] + 1.2, 1.0)
+    for i, t0 in enumerate((.3, 1.4, 2.6)):
+        add("drip", C["prints"]["s"] + t0, .9 - i * .15)
+    add("creak", C["room"]["s"] + .5, 1.0)
+
+
 STORY = {
     "floor13": {"fn": floor13, "root": 40, "brand_from": "doors", "brand_off": ["panel", "phone"], "pulse": [("feed", "feed"), ("under", "under")],
                 "beds": {"lift": "lift", "panel": "lift", "doors": "fluor", "hall": "fluor", "door": "fluor", "key": "fluor", "run": "fluor", "real": "fluor",
@@ -243,6 +281,10 @@ STORY = {
                    "whoosh": ["list", "monitor", "clock", "morning", "end"]},
     "downstairs": {"fn": downstairs, "root": 39, "brand_off": [("text1", 3.0), "text2", "shadow", ("text3", 1.15)], "pulse": [("stop", "shadow")],
                    "beds": {"landing": "night", "hide": "room", "front": "night", "both": "room"}, "bed0": "room", "whoosh": ["text2", "runup", "front", "end"]},
+    "lastbus": {"fn": lastbus, "root": 37, "brand_from": "stare", "brand_off": [], "pulse": [("turn", "driver"), ("window", "wave")],
+                "beds": {"doors": "idle", "window": "night", "wave": "night", "away": "night"}, "bed0": "bus", "whoosh": ["stare", "turn", "doors", "away", "end"]},
+    "present": {"fn": present, "root": 38, "brand_from": "count", "brand_off": [], "pulse": [("breathe", "run"), ("paper", "room")],
+                "beds": {"run": "night", "room": "night", "end": "night"}, "bed0": "fire", "whoosh": ["count", "run", "twelve", "paper", "end"]},
 }
 
 
@@ -325,6 +367,20 @@ def score(tl, D):
             x = fftconvolve(x, noise(int(.6 * SR)) * np.exp(-np.arange(int(.6 * SR)) / SR / .18) * .05)[:n]
             put(sfx, x * .05 * g, a, 1, .25)
         elif kind == "heart": heart(at[0], at[1], g)
+        elif kind == "breath":                 # something breathing inside a box: a slow, low in-and-out, twice
+            for k, t1 in enumerate((0, 1.25)):
+                n = int(1.1 * SR); ts = np.arange(n) / SR
+                x = bp(noise(n), 180, 900, 3) * np.sin(np.pi * ts / 1.1) ** 2 * (.9 if k == 0 else .7)
+                put(sfx, x * .55 * g, at + t1, 1, .1)
+        elif kind == "rev":                    # the engine pulling away: a rising growl
+            n = int(3.0 * SR); ts = np.arange(n) / SR
+            f = 38 + 50 * (ts / 3.0) ** .7; ph = 2 * np.pi * np.cumsum(f) / SR
+            x = lp(sum(np.sin(h * ph) / h for h in range(1, 7)), 600) * np.clip(np.minimum(ts / .2, (3.0 - ts) / .6), 0, 1) * .12
+            put(sfx, x * g, at)
+        elif kind == "drip":
+            n = int(.25 * SR); ts = np.arange(n) / SR
+            f = 900 * np.exp(-ts * 9) + 500; x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-ts * 22) * .18
+            put(sfx, x * g, at, 1, RNG.uniform(-.3, .3))
         elif kind == "thud": n = int(.5 * SR); put(sfx, lp(noise(n), 150, 4) * env(n, .005, .09) * 2.0 * g, at)
         elif kind == "door": put(sfx, creak(1.4, 170), at, g); put(sfx, thump(.8), at + 1.3)
         elif kind == "beep":
