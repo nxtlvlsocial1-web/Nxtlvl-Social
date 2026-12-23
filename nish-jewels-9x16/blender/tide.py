@@ -101,10 +101,10 @@ def main():
         haze(m, m.node_tree.nodes["Principled BSDF"].outputs[0])
     for x, y, k, j in ((-3.4, 6.2, 1.3, 0), (-2.5, 7.6, 1.05, 1), (3.7, 6.4, 1.22, 1), (3.0, 8.4, 1.0, 2), (-4.6, 9.5, 2.2, 2), (5.6, 10, 2.0, 0)):
         coral(rng, (x, y, float(bed(x, y)) - .05), k, cm[j])
-    bub, gr, spk = Swarm(46, bubble_mat(), 20), Swarm(260, flat((.86, .77, .62), .9), 6), Swarm(90, flat((.75, .95, .95), .5), 6)
+    bub, gr, spk = Swarm(46, bubble_mat(), 20), Swarm(900, flat((.50, .42, .315), .95), 10), Swarm(90, flat((.75, .95, .95), .5), 6)
     for o in bub.o + spk.o + gr.o:
         o.visible_glossy = o.visible_shadow = False  # mirrored in the gold they look like scratches
-    U = rng.uniform(0, 1, (46, 6)); V = rng.uniform(0, 1, (260, 5)); Q = rng.uniform(0, 1, (90, 5)); mix = lambda a, b, u: Vector(a).lerp(Vector(b), u)  # noqa: E731
+    U = rng.uniform(0, 1, (46, 6)); rng.uniform(0, 1, (260, 5)); V = np.random.default_rng(21).uniform(0, 1, (900, 5)); Q = rng.uniform(0, 1, (90, 5)); mix = lambda a, b, u: Vector(a).lerp(Vector(b), u)  # noqa: E731
     seat = lambda R, v: -min((R.to_3x3() @ Vector(a)).z for a in v)  # noqa: E731
     zc = np.load(os.path.join(HERE, "meshes", "conch_gold.npz"))["v"][::11]; zs = np.load(os.path.join(HERE, "meshes", "ocean_gold.npz"))["v"][::11]; lie = rz(-10) @ rx(71) @ Matrix.Scale(.92, 4); zr = seat(lie, zc) - .10; pose = {}
     for nm, L_ in (("studs", ((-.52, -.45, 12, 4), (.62, .20, -15, -8))), ("end", ((-.88, -1.0, 16, 4), (.88, -.95, -16, -8)))):
@@ -132,7 +132,7 @@ def main():
             T, c, k = hits[j % len(hits)]; q = t - T
             if q <= 0 or q > 2.6:
                 P.append((0, 0, -9)); R.append(0); continue
-            an = u0 * 2 * math.pi; sp_ = k * (.35 + .95 * u1); d = .12 * k + sp_ * .42 * (1 - math.exp(-2.4 * q)); z = k * (.75 + .9 * u2) * .55 * q * math.exp(-1.7 * q) * (1.35 - u1); x, y = c[0] + d * math.cos(an), c[1] + d * math.sin(an); P.append((x, y, float(bed(x, y)) + z)); R.append((.0045 + .0085 * u3) * min(1, q / .08) * (1 - soft(q, 1.5, 2.6)))
+            an = u0 * 2 * math.pi; sp_ = k * (.12 + 1.15 * u1 ** 1.3); d = .12 * k + sp_ * .42 * (1 - math.exp(-2.4 * q)); z = k * (.75 + .9 * u2) * .55 * q * math.exp(-1.7 * q) * (1.35 - u1); x, y = c[0] + d * math.cos(an), c[1] + d * math.sin(an); P.append((x, y, float(bed(x, y)) + z)); R.append((.0022 + .0050 * u3 ** 2.2) * min(1, q / .08) * (1 - soft(q, 1.5, 2.6)))
         gr.put(P, R); P, R = [], []
         for u0, u1, u2, u3, u4, u5 in U:  # bubbles: a trail from the ring as it falls, then a few loose ones
             if name == "open" and u5 < .72:
