@@ -105,7 +105,7 @@ def main():
     U = rng.uniform(0, 1, (46, 6)); V = rng.uniform(0, 1, (260, 5)); Q = rng.uniform(0, 1, (90, 5)); mix = lambda a, b, u: Vector(a).lerp(Vector(b), u)  # noqa: E731
     seat = lambda R, v: -min((R.to_3x3() @ Vector(a)).z for a in v)  # noqa: E731
     zc = np.load(os.path.join(HERE, "meshes", "conch_gold.npz"))["v"][::11]; zs = np.load(os.path.join(HERE, "meshes", "ocean_gold.npz"))["v"][::11]; lie = rz(-10) @ rx(71) @ Matrix.Scale(.92, 4); zr = seat(lie, zc) - .10; pose = {}
-    for nm, L_ in (("studs", ((-.52, -.45, 12, 4), (.62, .20, -15, -8))), ("end", ((-.92, -1.0, 16, 4), (.98, -.95, -16, -8)))):
+    for nm, L_ in (("studs", ((-.52, -.45, 12, 4), (.62, .20, -15, -8))), ("end", ((-.88, -1.0, 16, 4), (.88, -.95, -16, -8)))):
         k = .36 if nm == "studs" else .27
         pose[nm] = [(x, y, float(bed(x, y)) + seat(rz(yaw) @ rx(60) @ rz(roll) @ Matrix.Scale(k, 4), zs) - .05, yaw, roll, k) for x, y, yaw, roll in L_]
     for i in frames(sys.argv[5:]):
