@@ -1,0 +1,176 @@
+{
+ "key": "snowman",
+ "file": "STORY 06",
+ "title": "The Snowman",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "semi": -0.2,
+ "lines": [
+  {
+   "text": "Every morning, our snowman was a little closer to the house.",
+   "shots": [
+    "yard"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "THE SNOWMAN",
+     "at": 0,
+     "to": 9,
+     "y": 330
+    }
+   ]
+  },
+  {
+   "text": "We built him on Monday. Way out by the road.",
+   "shots": [
+    "build"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "MONDAY",
+     "at": 3,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "Tuesday, he was in the middle of the yard.",
+   "shots": [
+    "tue"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "TUESDAY",
+     "at": 0,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "Wednesday, he was right under my window.",
+   "shots": [
+    "wed"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "WEDNESDAY",
+     "at": 0,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "And there were no tracks in the snow. Not one.",
+   "shots": [
+    "tracks"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO TRACKS",
+     "at": 6,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "Dad said it was the kids next door.",
+   "shots": [
+    "dad"
+   ],
+   "pause": 0.1,
+   "fx": [
+    {
+     "voice": "am_onyx",
+     "text": "It's just the neighbors' kids, buddy.",
+     "after": true,
+     "speed": 0.92,
+     "semi": -0.5,
+     "gain": 0.8,
+     "proc": "near"
+    }
+   ]
+  },
+  {
+   "text": "So that night, I left my phone recording in the window.",
+   "shots": [
+    "phone"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "At 3:12 AM, the video glitched.",
+   "shots": [
+    "glitch"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "3:12 AM",
+     "at": 1,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "When it came back, he was gone.",
+   "shots": [
+    "gone"
+   ],
+   "pause": 0.6,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "GONE",
+     "at": 5,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "Then I heard dripping. Inside my room.",
+   "shots": [
+    "drip"
+   ],
+   "pause": 0.5,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "INSIDE",
+     "at": 4,
+     "y": 620
+    }
+   ]
+  },
+  {
+   "text": "Next to my bed was a puddle. A carrot. Two pieces of coal.",
+   "shots": [
+    "puddle"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "And a trail of water, leading into my closet.",
+   "shots": [
+    "closet"
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "Would you open the closet?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}
