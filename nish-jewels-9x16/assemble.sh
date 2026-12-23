@@ -1,11 +1,12 @@
 #!/bin/bash
-# assemble.sh FILM FRAMES_DIR FPS OUT.mp4 [WIDTHxHEIGHT]: frames plus the names and the logo, looping cleanly. FILM: liquid-gold, in-bloom or tide
+# assemble.sh FILM FRAMES_DIR FPS OUT.mp4 [WIDTHxHEIGHT]: frames plus the names and the logo, looping cleanly. FILM: liquid-gold, in-bloom, tide or celestial
 set -e; D=$(cd "$(dirname "$0")" && pwd); O=$D/assets/overlays; SZ=${5:-1080x1920}; W=${SZ%x*}; H=${SZ#*x}
 f() { echo "[$1:v]scale=$W:$H,format=rgba,fade=in:st=$2:d=$4:alpha=1,fade=out:st=$3:d=$5:alpha=1[o$1]"; }
 case $1 in
   liquid-gold) A=muse; B=duo; L=logo; T="$(f 1 2.7 3.85 0.5 0.3);$(f 2 5.45 6.3 0.35 0.28);$(f 3 7.65 8.68 0.4 0.26)";;
   in-bloom) A=fleur; B=papillon; L=logo_wine; T="$(f 1 2.1 3.38 0.5 0.3);$(f 2 5.5 6.3 0.35 0.28);$(f 3 7.65 8.68 0.4 0.26)";;
   tide) A=conch; B=ocean; L=logo; T="$(f 1 1.9 3.28 0.5 0.3);$(f 2 5.6 6.3 0.35 0.28);$(f 3 7.65 8.68 0.4 0.26)";;
+  celestial) A=soleil; B=astra; L=logo; T="$(f 1 2.0 3.28 0.5 0.3);$(f 2 5.4 6.3 0.35 0.28);$(f 3 7.65 8.68 0.4 0.26)";;
 esac
 if [ -f "$2/0001.png" ]; then IN=(-i "$2/%04d.png"); else IN=(-pattern_type glob -i "$2/*.png"); fi
 ffmpeg -v error -y -framerate "$3" "${IN[@]}" -loop 1 -framerate 30 -t 9 -i "$O/$A.png" -loop 1 -framerate 30 -t 9 -i "$O/$B.png" -loop 1 -framerate 30 -t 9 -i "$O/$L.png" -f lavfi -t 9 -i anullsrc=r=48000:cl=stereo -filter_complex \
