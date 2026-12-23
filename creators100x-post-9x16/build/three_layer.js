@@ -191,7 +191,7 @@ const lowres = document.createElement("canvas"); lowres.width = 30; lowres.heigh
 function drawScreen(t) {
   const c = scr.ctx; c.setTransform(S, 0, 0, S, 0, 0); c.clearRect(0, 0, SW, SH); c.save(); rr(c, 0, 0, SW, SH, 48); c.clip(); c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, SW, SH); c.textAlign = "center"; c.fillStyle = "#0C1230";
   const pic = PIC[0], cw = pic.height * SW / SH, sx = (pic.width - cw) / 2;
-  if (t < T.S5) {
+  if (t < T.S5 + .28) {
     const p2 = ioCub(pr(t, T.t_quality + .22, .3));
     if (p2 < 1) { c.save(); c.translate(-120 * p2, 0); c.font = "700 32px Inter"; c.fillText("Settings", 200, 104); const hl = oCub(pr(t, T.t_media - .02, .2)); [["Account", I.user], ["Notifications", I.bell], ["Privacy", I.lock], ["Saved", I.star], ["Media quality", I.q], ["Language", I.globe], ["Help", I.bell]].forEach(([tx, ic], i) => { const y = 176 + i * 88, q = oCub(pr(t, T.t_settings - .05 + i * .05, .3)); c.globalAlpha = q; c.save(); c.translate(60 * (1 - q), 0); row(c, y, ic, tx, "", i === 4 ? hl : 0); c.restore(); }); c.globalAlpha = 1; c.restore(); }
     if (p2 > 0) { c.save(); c.translate(400 * (1 - p2), 0); c.fillStyle = "#fff"; c.fillRect(0, 0, SW, SH); c.fillStyle = "#0C1230"; c.textAlign = "center"; c.font = "700 32px Inter"; c.fillText("Media quality", 200, 104); const on = oBack(pr(t, T.tog, .2), 1.2), q = clamp(on); c.fillStyle = "#F1F4FF"; rr(c, 14, 196, 372, 262, 34); c.fill(); c.strokeStyle = `rgba(20,190,175,${q})`; c.lineWidth = 5; c.stroke(); c.textAlign = "left"; c.fillStyle = "#0C1230"; c.font = "700 33px Inter"; c.fillText("Upload at", 40, 254); c.fillText("highest quality", 40, 296);
