@@ -51,6 +51,8 @@ Build the **master** at the first row the request needs, then make the other for
 - **Safe zones for 9:16:** keep text, faces and logos out of the top 250 px and the bottom 400 px
   (platform UI: username, caption, buttons), and 60 px from each side. Follow `/hyperframes-studio`
   § 4 for how to lay this out on the timeline.
+- **No shadows on text, ever.** No `text-shadow`, drop shadow or dark glow on or behind words. Get contrast from
+  placement, colour, size, or darkening the footage itself.
 - **One message per video.** End on a clear CTA card (follow, link in bio, shop now) held ≥ 1.5 s.
 - **Loopable** when it's a Reel/TikTok under 15 s: the last frame should cut cleanly back to the first.
 - Music: only licensed or generated tracks (`/media-use`). Never pull audio from a random URL.

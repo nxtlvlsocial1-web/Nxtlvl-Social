@@ -156,4 +156,7 @@ Media (footage, music, renders) is not in git; ask for the raw camera files agai
   CC BY in the post), mixed with the `real-sfx` skill. Freesound preview files (`cdn.freesound.org/previews/...`)
   download from cloud sessions; never fake a browser. Only when downloads are refused, use the CC0 OpenGameArt packs
   (`spin-bout-u-drake/build/oga_sfx.py`) and say so.
+- Never put a shadow or dark glow on or behind text (no `text-shadow`, no drop shadow) in any video or graphic. If text is
+  hard to read, move it to a calmer spot, change its colour or size, or darken the picture itself; and keep text clear of
+  shadows already in the picture.
 - No emojis in post descriptions, captions or hashtag blocks we write for clients. Plain text, lists numbered "1.".
