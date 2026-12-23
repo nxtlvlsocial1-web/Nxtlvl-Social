@@ -192,9 +192,10 @@ def write_ass(tl, meta, parts, p, path):
     else:
         e0 = ve + .05
         nt = titles[n] if n < len(titles) else ""
+        dy = int(tl.get("teaser_dy", {}).get(str(n), 0))   # per part: push the "next part" teaser down, clear of something in the shot
         E(e0, b0, "Sub", r"{\an7\pos(0,0)\p1\bord0\shad0\1c&H000000&\1a&H70&\fad(250,0)}m 0 0 l 1080 0 l 1080 1920 l 0 1920{\p0}", 3)
-        E(e0, b0, "PartN", r"{\pos(540,640)\fad(200,0)}NEXT  ·  PART " + str(n + 1), 4)
-        E(e0, b0, "PartT", r"{\pos(540,760)\fscx110\fscy110\t(0,200,\fscx100\fscy100)\fad(200,0)}" + nt, 4)
+        E(e0, b0, "PartN", r"{\pos(540," + str(640 + dy) + r")\fad(200,0)}NEXT  ·  PART " + str(n + 1), 4)
+        E(e0, b0, "PartT", r"{\pos(540," + str(760 + dy) + r")\fscx110\fscy110\t(0,200,\fscx100\fscy100)\fad(200,0)}" + nt, 4)
         E(e0 + .5, b0, "EndF", r"{\pos(540,1180)\fad(250,0)}Follow @nxtlvlafterdark", 4)
         E(e0 + .7, b0, "Brand", r"{\pos(540,1245)\fad(250,0)}SO YOU DON'T MISS IT", 4)
     open(path, "w").write(A.head(1080, 1920, A.STY_P + STY_X) + "\n".join(ev) + "\n")
