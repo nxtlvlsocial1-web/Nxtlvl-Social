@@ -153,7 +153,7 @@ The iPhone recording is HDR (PQ): tone-map it with zscale npl=101 (build/prep.py
 Owner's feedback on the preview: everything perfect except the talking face. Replaced with "Your last reel is calling" (a phone
 call) and a glass sound wave of 23 bars; owner asked for the final directly. PDF: brands/creators-100x/pdf/creators100x_listen.pdf.
 
-## Lane A: "Three settings, not hashtags" (keyword SETTINGS, Space age gradient), plan sent Dec 23, 2026
+## Lane A: "Three things before you post" (keyword POST, Space age gradient), plan sent Dec 23, 2026
 
 Reference (owner): https://www.instagram.com/reel/DBe3QaNyQEi/ (@creatorhacks, Oct 23, 2024, 45.7 s, about 239K likes). It says: stop
 using hashtags; 1 add two topics, 2 stuff keywords in alt text, 3 add a caption poll; "skyrocket your views". Idea only: no
@@ -162,25 +162,28 @@ footage, wording or branding reused.
 Fact check (Dec 23):
 - Hashtags: capped at five; Mosseri is reported saying they don't increase reach
   (https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/).
-- Topics: pick up to three before posting. Only old third-party sources (2023); CONFIRM on the owner's phone.
+- Topics: DROPPED. The owner can't find Add topics on any account (Dec 23), and creators reported it vanishing in 2024.
+- Caption keywords (replaces topics): Mosseri, 2021, says keywords belong in the caption, not the comments, to be found in Search
+  (https://about.instagram.com/blog/announcements/break-down-how-instagram-search-works/).
 - Alt text: Meta's API docs say reels aren't supported, and it exists for screen readers. DROPPED; keyword stuffing it is bad advice.
 - Caption poll: works on reels, 2 to 4 options of 1 to 25 characters, can't be changed after posting
   (https://developers.facebook.com/documentation/instagram-platform/content-publishing/caption-add-ons.md).
-- "Upload at highest quality" (replaces alt text): from general knowledge; CONFIRM name and path on the owner's phone.
+- "Upload at highest quality" (replaces alt text): Profile > menu > Your app and media > Media quality
+  (https://help.instagram.com/1038071743007909/).
 - Never say these settings raise views.
 
-Script v1 (needs the phone check before it is recorded):
+Script v2 (v1 used Add topics; confirm the caption poll shows on the owner's phone before recording):
 
-[confident] Stop counting on hashtags. Use these three settings instead.
+[confident] Stop counting on hashtags. Do these three things before you post.
 [curious] The head of Instagram says hashtags don't get you more reach. And now you only get five.
-[excited] So, setting one. Before you post, tap Add topics. Pick up to three that match your reel.
-[conspiratorial] Setting two. In your settings, open media quality, and turn on highest quality uploads.
-[excited] Setting three. Tap your caption and add a poll. Now people can answer with one tap.
-[serious] They won't save a weak reel. But they take a minute, so do them every time.
-[warm] Comment SETTINGS and I'll send you my posting checklist.
+[excited] So, number one. Write your caption the way people search. Not "new vlog". Write "easy pasta for students".
+[conspiratorial] Number two. In your settings, open media quality, and turn on upload at highest quality.
+[excited] Number three. Tap your caption and add a poll. Now people can answer with one tap.
+[serious] They won't save a weak reel. But they're quick, so do them every time.
+[warm] Comment POST and I'll send you my posting checklist.
 
 ## Posting settings for our own reels (owner, Dec 23: "implement the things mentioned for ourselves")
 
-On every reel: up to three topics; highest quality uploads on; a caption poll with 2 to 4 options (25 characters each at most);
-five specific hashtags at most. Write the topics and poll in each project's caption.md. Alt text: photos and carousels only,
+On every reel: a caption written in words people search; highest quality uploads on; a caption poll with 2 to 4 options (25 characters each at most);
+five specific hashtags at most. Write the poll in each project's caption.md. Alt text: photos and carousels only,
 one plain sentence describing the picture.
