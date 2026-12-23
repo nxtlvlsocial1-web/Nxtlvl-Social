@@ -1,0 +1,18 @@
+{
+ "titles": [
+  "Five Planes\\NVanished",
+  "A Routine\\NFlight",
+  "Both Compasses\\NFailed",
+  "Lost Over\\Nthe Ocean",
+  "Flames on\\Nthe Water",
+  "The Bermuda\\NTriangle"
+ ],
+ "hooks": [
+  "top",
+  "top",
+  "top",
+  "top",
+  "top",
+  "top"
+ ]
+}

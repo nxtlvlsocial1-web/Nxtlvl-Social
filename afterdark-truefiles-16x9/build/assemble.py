@@ -564,7 +564,63 @@ def tunguska(C, add, reel):
     span("r_wave", 0, None, 1.0)
 
 
+def mary(C, add, reel):
+    def at(k, u=0.0):
+        return C[k]["s"] + u if k in C else None
+    for k in ("title", "map_route", "map_drift", "theories", "log", "end"):
+        if k in C:
+            add("paper", at(k, .15), .9)
+    if "doyle" in C:
+        add("paper", at("doyle", .5), .7); add("paper", at("doyle", C["doyle"]["d"] * .6), .6)
+    for k, g in (("o_board", .5), ("search", .55)):            # boots on the deck
+        if k in C:
+            for t0 in np.arange(at(k, .6), C[k]["e"] - .4, .55):
+                add("stepT", t0, g)
+    if "row" in C:                                             # oars dipping
+        for t0 in np.arange(at("row", .4), C["row"]["e"] - .3, 1.45):
+            add("swish", t0, .45)
+    if "scope" in C:
+        add("click", at("scope", .2), .5)
+    if "barrels" in C:
+        add("rumble", (at("barrels", .2), C["barrels"]["e"] - .2), .35)
+    if "empty9" in C:
+        add("thud", at("empty9", .4), .7)
+    for k, u in (("court", .5), ("verdict", .3)):              # the gavel
+        if k in C:
+            add("thud", at(k, u), .9); add("thud", at(k, u + .28), .7)
+    if "verdict" in C:
+        add("chime", at("verdict", C["verdict"]["d"] * .55), .5)
+    if "sword" in C:
+        add("metal", at("sword", .3), .45)
+    if "haiti" in C:
+        add("crunch", at("haiti", C["haiti"]["d"] * .35), .9); add("crack", at("haiti", C["haiti"]["d"] * .38), .6)
+    if "pump" in C:
+        d = C["pump"]["d"]
+        for u in (d * .45, d * .78):
+            add("thunder", at("pump", u), .8)
+    if "lab" in C:
+        add("rush", at("lab", C["lab"]["d"] * .42 - .1), .9)
+    if "flee" in C:
+        d = C["flee"]["d"]; add("rush", at("flee", d * .12 - .1), 1.0); add("rush", at("flee", d * .3 - .1), .6)
+    if "rope" in C:
+        d = C["rope"]["d"]; add("thunder", at("rope", .4), .6); add("crack", at("rope", d * .58), .9); add("snap", at("rope", d * .58 + .05), .8)
+    if "end" in C:
+        add("chime", at("end", .6), .45)
+
+
 STORY = {
+    "mary": {"fn": mary, "root": 37,
+             "beds": {"ship": ["o_spot", "o_wheel", "o_board", "o_cabin", "family", "depart", "spot", "scope", "drift", "row", "search", "hold",
+                               "cabin", "missing", "log", "gib", "legend", "alone"],
+                      "storm": ["pump", "flee", "rope"], "above": ["title", "end"], "desk": ["map_route", "map_drift", "theories"],
+                      "office": ["court", "court_dg", "sword", "verdict", "lab"], "hearth": ["doyle"], "shore": ["quay", "barrels", "briggs", "empty9", "haiti"]},
+             "acts": [("o_spot", 0, False, False), ("o_cabin", 3, False, True), ("title", 1, False, False), ("quay", 0, False, False),
+                      ("map_route", 1, True, False), ("spot", 2, False, False), ("hold", 3, False, True), ("missing", 2, False, False),
+                      ("log", 0, True, False), ("map_drift", 1, False, False), ("gib", 1, False, False), ("court", 2, True, False),
+                      ("sword", 3, False, True), ("verdict", 1, False, False), ("doyle", 0, False, False), ("legend", 2, False, False),
+                      ("haiti", 1, False, False), ("theories", 0, True, False), ("pump", 3, False, True), ("empty9", 2, False, False),
+                      ("lab", 1, True, False), ("flee", 3, False, True), ("alone", 2, False, False), ("end", 1, False, False)],
+             "whoosh": ["title", "map_route", "map_drift", "gib", "court", "doyle", "legend", "haiti", "theories", "lab", "end"]},
     "tunguska": {"fn": tunguska, "root": 36,
                  "beds": {"forest": ["o_porch", "taiga", "camp", "camp_after", "boom_far", "cheko", "today", "end", "trek", "ridge", "follow", "center",
                                      "center_up", "dig", "o_nocrater", "r_center", "r_up", "r_end", "ufo"],
