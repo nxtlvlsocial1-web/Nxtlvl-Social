@@ -12,8 +12,9 @@ Online jewellery shop, https://nishjewels.com. Tagline: "Hand Picked with Love!"
 
 ## Logo
 
-"NISH" in elegant flared serif capitals with a large calligraphic script "Jewels" across it. We only have a small
-picture of it: ask the client for the SVG or PDF before a final. Redraw it only if they don't have one.
+"NISH" in elegant flared serif capitals with a large calligraphic script "Jewels" across it. `logo-light.png` (blush, for
+dark backgrounds) and `logo-dark.png` are lifted from the client's picture (`logo-source.jpg`): sharp up to about 980 px wide.
+Ask for an SVG only for anything bigger. Small text beside it: Cormorant Garamond SemiBold.
 
 ## What the pieces are
 
