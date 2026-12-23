@@ -84,4 +84,6 @@ Nxtlvl Social's own kit is `brands/nxtlvl/` — fill it in before using it as th
   `nxtlvl_spring-drop_reels_9x16_v1.mp4`.
 - MP4, H.264, AAC audio, under 100 MB per file.
 - Deliver every requested format plus a 1-frame cover image (`.png`, same size) per format.
+- Post description: written for search, with the main keywords (product, brand, area, city) in the first line and used
+  naturally after that. Exactly 5 relevant hashtags, all in small letters. No emojis. Send alt text with it.
 - In the final reply, list each file with its platform, size, duration and path.

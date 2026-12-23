@@ -159,4 +159,6 @@ Media (footage, music, renders) is not in git; ask for the raw camera files agai
 - Never put a shadow or dark glow on or behind text (no `text-shadow`, no drop shadow) in any video or graphic. If text is
   hard to read, move it to a calmer spot, change its colour or size, or darken the picture itself; and keep text clear of
   shadows already in the picture.
+- Every post description is written for search: the main keywords (what it is, the brand, the area and city) in the first
+  line, then used naturally in the text. End with exactly 5 relevant hashtags, all in small letters.
 - No emojis in post descriptions, captions or hashtag blocks we write for clients. Plain text, lists numbered "1.".
