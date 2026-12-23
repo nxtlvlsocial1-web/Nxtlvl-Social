@@ -114,7 +114,8 @@
      "kind": "fact",
      "text": "65 KM",
      "sub": "from the blast",
-     "at": 0
+     "at": 0,
+     "ty": 400
     }
    ]
   },
@@ -319,7 +320,8 @@
      "kind": "fact",
      "text": "LEONID KULIK",
      "sub": "meteorite hunter",
-     "at": 6
+     "at": 6,
+     "ty": 900
     }
    ]
   },

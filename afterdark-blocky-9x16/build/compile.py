@@ -107,7 +107,7 @@ def main(name, l1, l2, specs, *keys):
         if os.path.exists(seg):
             continue
         fc = ("[0:v]split=2[a][b];[a]scale=480:-2,crop=480:270,boxblur=12:2,scale=1920:1080,eq=brightness=-0.16:saturation=0.85[bg];"
-              "[b]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0[v0];[v0][1:v]overlay=0:0,format=yuv420p[v]")
+              "[b]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0[v0];[v0][1:v]overlay=0:0,setsar=1,format=yuv420p[v]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-loop", "1", "-i", png, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
                         "-shortest", "-r", "24", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", seg + ".tmp.mp4"], check=True)
