@@ -30,6 +30,12 @@ Open Creedom: https://link.creedom.ai/creators100x
 Add your reel, then paste this:
 Watch this reel second by second, like a real viewer would. Tell me exactly which moments I should fix, with the timestamp and the fix for each one.
 
+## Posting settings (can't be changed later: the poll)
+
+- Poll in the caption: "What does your last reel need most?" Options: A better hook / Faster cuts / A clearer ending / No idea yet
+- Topics (up to three, closest match in the app): Entrepreneurship, Small Businesses, Technology
+- Upload at highest quality: on
+
 ## Notes
 
 - Voice: Kokoro-82M af_heart (hexgrad, Apache 2.0, free for commercial use), directed phrase by phrase in
