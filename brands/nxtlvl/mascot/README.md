@@ -33,3 +33,12 @@ Nextyy as a logo, built from `png/nextyy-wave.png` and the brand kit's wordmark 
 
 The mascot artwork is 699 by 842 pixels, so these are sharp up to about 1024 pixels. For print or a large banner the
 mascot needs a larger render or a vector redraw first.
+
+## New poses from YouMind (`youmind/`)
+
+Four poses the owner generated in his own YouMind account from the existing Nextyy artwork, in December 2026:
+`nextyy-wave.png`, `nextyy-phone.png`, `nextyy-laptop.png` and `nextyy-celebrate.png`. They arrived as 1024 px JPGs
+on white; the white background was cut out here (the area connected to the picture's edge, with soft edges kept),
+and nothing else was changed. Each was checked beside `png/nextyy-wave.png` and is on-model: same body, star, eyes
+and cheeks. Two things to know: the new wave raises the other hand, and the phone's screen shows a generated night
+sky. They are larger than the first set (about 900 px tall), so prefer them where a pose exists in both.
