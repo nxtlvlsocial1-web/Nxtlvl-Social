@@ -473,7 +473,8 @@
      "kind": "fact",
      "text": "CHELYABINSK",
      "sub": "February 15, 2013",
-     "at": 5
+     "at": 5,
+     "ty": 880
     }
    ]
   },
@@ -513,5 +514,8 @@
    ],
    "end": true
   }
- ]
+ ],
+ "teaser_dy": {
+  "5": 200
+ }
 }
