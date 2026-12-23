@@ -8,5 +8,5 @@ case $1 in
 esac
 if [ -f "$2/0001.png" ]; then IN=(-i "$2/%04d.png"); else IN=(-pattern_type glob -i "$2/*.png"); fi
 ffmpeg -v error -y -framerate "$3" "${IN[@]}" -loop 1 -framerate 30 -t 9 -i "$O/$A.png" -loop 1 -framerate 30 -t 9 -i "$O/$B.png" -loop 1 -framerate 30 -t 9 -i "$O/$L.png" -f lavfi -t 9 -i anullsrc=r=48000:cl=stereo -filter_complex \
-"[0:v]scale=$W:$H:flags=lanczos,fps=30,noise=alls=5:allf=t[b];$T;[b][o1]overlay=shortest=1[x];[x][o2]overlay=shortest=1[y];[y][o3]overlay=shortest=1,format=yuv420p[v]" \
--map "[v]" -map 4:a -t 9 -r 30 -c:v libx264 -crf 15 -preset slow -c:a aac -b:a 128k -movflags +faststart "$4"
+"[0:v]scale=$W:$H:flags=lanczos,fps=30,noise=alls=3:allf=t[b];$T;[b][o1]overlay=shortest=1[x];[x][o2]overlay=shortest=1[y];[y][o3]overlay=shortest=1,format=yuv420p[v]" \
+-map "[v]" -map 4:a -t 9 -r 30 -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 128k -movflags +faststart "$4"
