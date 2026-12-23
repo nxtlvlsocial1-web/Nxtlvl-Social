@@ -506,7 +506,8 @@
     {
      "kind": "stamp",
      "text": "NOTHING FOUND",
-     "at": 10
+     "at": 10,
+     "ty": 1110
     }
    ]
   },
