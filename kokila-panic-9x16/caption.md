@@ -1,4 +1,4 @@
-# Post description: Dr S Kokila, "Stop a panic attack in under 60 seconds" (the 5-4-3-2-1 method, Reels, 9:16)
+# Post description: Dr S Kokila, "5-4-3-2-1 Technique for anxiety" (Reels, 9:16)
 
 Her CTA is spoken ("Save this for your next spiral"), so the description opens on it. No comment keyword was given.
 No music in the file. Sound effects CC0, stock clips Pexels (no credit needed). No emojis.
