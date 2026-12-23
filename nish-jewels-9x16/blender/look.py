@@ -4,7 +4,9 @@ import numpy as np
 from common import *
 from mathutils import Matrix
 from PIL import Image
-P = dict(ocean=dict(photo="ocean-muse-studs.jpg", size=(1254, 1254), px=150, c=(330, 600), el=90, parts=dict(ocean_gold="gold", ocean_stones="crystal")),
+P = dict(soleil=dict(photo="soleil-radiance-hoops.jpg", size=(1254, 1254), px=150, c=(383, 762), el=96, parts=dict(soleil_sun="gold", soleil_hoop="gold", soleil_ring="gold", soleil_stones="crystal")),
+         astra=dict(photo="the-astra-hoops.jpg", size=(1254, 1254), px=150, c=(342, 638), el=90, parts=dict(astra_gold="gold", astra_stones="crystal")),
+         ocean=dict(photo="ocean-muse-studs.jpg", size=(1254, 1254), px=150, c=(330, 600), el=90, parts=dict(ocean_gold="gold", ocean_stones="crystal")),
          conch=dict(photo="gold-conch-shell-ring.jpg", size=(1448, 1086), px=300, c=(794, 498), el=99, parts=dict(conch_gold="gold")),
          papillon=dict(photo="papillon-studs.jpg", size=(1536, 1024), px=150, c=(461, 505), el=90, parts=dict(papillon_gold="gold", papillon_stones="crystal")),
          fleur=dict(photo="fleur-doree-ring.jpg", size=(1254, 1254), px=300, c=(645, 508), el=55, parts=dict(fleur_gold="gold", fleur_field_top="vein", fleur_field_right="vein", fleur_field_bottom="vein", fleur_field_left="vein", fleur_rim_top="gold", fleur_rim_right="gold", fleur_rim_bottom="gold", fleur_rim_left="gold", fleur_stone="crystal")))
