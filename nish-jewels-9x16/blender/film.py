@@ -1,5 +1,8 @@
 """Liquid Gold, 9 seconds at 30 fps. python film.py outdir w h samples frames...   (frames: 0 45 90, or 0-269:2)"""
-import sys, os, math, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, math; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, os.path.join(H_, "_lib")]
+if "--" in sys.argv:  # run by Blender itself: blender -b --python film.py -- outdir ...
+    sys.argv = sys.argv[sys.argv.index("--"):]
+import numpy as np
 import bpy, dunes, sdf; from common import *; from mathutils import Matrix
 from scipy.ndimage import map_coordinates, gaussian_filter; from skimage import measure
 FPS, DUR = 30, 9.0
@@ -13,8 +16,8 @@ def ringfield(piece):
     """The ring's distance field, sharp and melted, on its own grid (made once)."""
     p = os.path.join(sdf.HERE, "meshes", piece + "_field.npz")
     if not os.path.exists(p):
-        import muse, duo; M = dict(sculpt_muse=(muse, muse.P0), duo_dore=(duo, duo.P0))[piece]; h = .02; ax, P = M[0].grid(h); d = np.pad(np.clip(M[0].field(P, M[1]), -.6, .6), 20, constant_values=.6)
-        d = gaussian_filter(d, .6); np.savez_compressed(p, d=d.astype(np.float16), m=gaussian_filter(d, .13 / h).astype(np.float16), o=np.array([a[0] - 20 * h for a in ax]), h=h)
+        import muse, duo; M = dict(sculpt_muse=(muse, muse.P0), duo_dore=(duo, duo.P0))[piece]; h = .014; ax, P = M[0].grid(h); d = np.pad(np.clip(M[0].field(P, M[1]), -.6, .6), 24, constant_values=.6)
+        d = gaussian_filter(d, .6); np.savez_compressed(p, d=d.astype(np.float16), m=gaussian_filter(d, .13 / h).astype(np.float16), o=np.array([a[0] - 24 * h for a in ax]), h=h)
     z = np.load(p); return z["d"].astype(np.float32), z["m"].astype(np.float32), z["o"], float(z["h"])
 
 
@@ -70,11 +73,14 @@ shot_of = dict(open="hero", macro="macro", duo="duo", duo_macro="duo_macro").get
 def main():
     out, w, h, n = sys.argv[1], *map(int, sys.argv[2:5]); os.makedirs(out, exist_ok=True); z0, sweep = dunes.world(w, h, n); s = bpy.context.scene; s.render.use_persistent_data = True; s.render.use_motion_blur = False
     G = gold(.055); C = cam((0, -9, 2), (0, 0, 1), 74); st = {k: dunes.stand(k, z0) for k in ("hero", "macro", "duo", "duo_macro")}; F = ringfield("sculpt_muse"); liq = None; rings = {}
-    hm = .030 if h < 900 else .017
+    hm = .030 if h < 900 else .0145
     for p in ("sculpt_muse", "duo_dore"):
         rings[p] = load(p, G); rings[p].hide_render = True
     mix = lambda a, b, u: Vector(a).lerp(Vector(b), u)  # noqa: E731
     for i in frames(sys.argv[5:]):
+        dst = os.path.join(out, f"{i:04d}.png")
+        if os.path.exists(dst) and os.path.getsize(dst) > 20000:
+            continue  # already rendered, so a stopped run carries on
         t = i / FPS; name = next(k for k, (a, b) in CUT.items() if a <= t < b); a, b = CUT[name]; p = (t - a) / (b - a); fy = 0; z = lambda v: (v[0], v[1] + fy, v[2] + z0)  # noqa: E731
         for r in rings.values():
             r.hide_render = True
@@ -101,7 +107,7 @@ def main():
             aim(C, z(mix((1.9, -5.2, 2.35), (1.0, -5.1, 2.8), p)), z(mix((.10, 0, 1.4), (-.05, 0, 1.5), p)), 80, z((.1, -.45, 1.6)), 2.4); sweep(.55 - 1.15 * p)
         else:
             aim(C, z(mix((.5, -7.9, 2.0), (.5, -7.4, 1.9), ss(p))), z((0, 0, .75)), 74, z((0, -.1, .4)), 2.8); sweep(.25 - .80 * soft(p, 0, 1))
-        s.render.filepath = os.path.join(out, f"{i:04d}.png"); bpy.ops.render.render(write_still=True)
+        s.render.filepath = dst + ".part.png"; bpy.ops.render.render(write_still=True); os.replace(dst + ".part.png", dst); print("FRAME", i, flush=True)
 
 
 main()

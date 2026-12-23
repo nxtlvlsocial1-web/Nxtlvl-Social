@@ -11,6 +11,14 @@ def reset(w, h, samples):
         s.cycles.denoiser = "OPENIMAGEDENOISE"
     except TypeError:
         pass
+    try:  # the graphics card, when there is one
+        pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "OPTIX"; pr.get_devices()
+        for d in pr.devices:
+            d.use = d.type == "OPTIX"
+        if any(d.use for d in pr.devices):
+            s.cycles.device = "GPU"; s.cycles.denoiser = "OPENIMAGEDENOISE"; s.cycles.denoising_use_gpu = True; print("rendering on the GPU")
+    except Exception as e:
+        print("rendering on the CPU:", e)
     s.world = bpy.data.worlds.new("w"); s.world.use_nodes = True
     return s
 
