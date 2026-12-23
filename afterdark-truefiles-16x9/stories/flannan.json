@@ -1,0 +1,500 @@
+{
+ "key": "flannan",
+ "file": "TRUE FILE 08",
+ "title": "The Vanishing Keepers",
+ "voice": "bm_george",
+ "speed": 0.95,
+ "semi": -0.8,
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1899\\b",
+   "eighteen ninety-nine"
+  ],
+  [
+   "\\b1912\\b",
+   "nineteen twelve"
+  ],
+  [
+   "\\b1995\\b",
+   "nineteen ninety-five"
+  ],
+  [
+   "\\b1971\\b",
+   "nineteen seventy-one"
+  ],
+  [
+   "\\b20th\\b",
+   "twentieth"
+  ],
+  [
+   "\\b29th\\b",
+   "twenty-ninth"
+  ],
+  [
+   "\\b13th\\b",
+   "thirteenth"
+  ],
+  [
+   "Eilean Mor",
+   "Ellan More"
+  ],
+  [
+   "Ducat",
+   "Duckit"
+  ],
+  [
+   "Archtor",
+   "Arktor"
+  ],
+  [
+   "Muirhead",
+   "Myoor-head"
+  ],
+  [
+   "Leith",
+   "Leeth"
+  ],
+  [
+   "Flannans",
+   "Flannanz"
+  ],
+  [
+   "Breasclete",
+   "Bress-cleet"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "December 26th, 1900. A small steamer fights through the winter sea, towards a lonely island off the west coast of Scotland.",
+   "shots": [
+    "o_ship"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "FLANNAN ISLES, SCOTLAND  ·  DEC 26, 1900",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "On top of the island stands a brand new lighthouse. Three men live there. But no flag is flying, and no one comes down to meet the boat.",
+   "shots": [
+    "o_island"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "One man goes ashore and climbs the steps. The gate is shut. The door is shut. Inside, the clock has stopped.",
+   "shots": [
+    "o_climb",
+    [
+     "o_clock",
+     16
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "The three lighthouse keepers are gone. They were never seen again.",
+   "shots": [
+    "o_empty"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "3 MEN GONE",
+     "at": 5,
+     "wy": 800
+    }
+   ]
+  },
+  {
+   "text": "This is the mystery of the Flannan Isles lighthouse.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE VANISHING KEEPERS",
+     "sub": "The Flannan Isles mystery",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The Flannan Isles are a cluster of rocky islands, twenty miles west of the Isle of Lewis, in the wild North Atlantic.",
+   "shots": [
+    "map_isles"
+   ],
+   "chapter": "THE ISLAND",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "20 MILES",
+     "sub": "west of the Isle of Lewis",
+     "at": 10,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Sailors called them the Seven Hunters. For centuries, shepherds brought sheep to graze on the biggest one, Eilean Mor. But they never stayed the night.",
+   "shots": [
+    "hunters"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "In December 1899, a new lighthouse was lit at the top of Eilean Mor, high above the waves.",
+   "shots": [
+    "lit"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "EILEAN MOR  ·  DECEMBER 1899",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Four keepers ran it. Three lived on the island at a time, while the fourth rested on shore. Every two weeks, a ship called the Hesperus brought a fresh man and fresh supplies.",
+   "shots": [
+    "rota"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "In December 1900, the three on duty were James Ducat, the principal keeper, Thomas Marshall, and Donald MacArthur, who was filling in for a sick keeper.",
+   "shots": [
+    "keepers"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "list",
+     "head": "ON THE ISLAND",
+     "items": [
+      "JAMES DUCAT",
+      "THOMAS MARSHALL",
+      "DONALD MacARTHUR"
+     ],
+     "marks": [
+      8,
+      13,
+      16
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "On the night of December 15th, a steamer called the Archtor passed the islands, on her way to Leith.",
+   "shots": [
+    "archtor"
+   ],
+   "chapter": "THE DARK LIGHT",
+   "n": "02",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NIGHT OF DECEMBER 15, 1900",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Her crew looked for the light. It was not there. The lighthouse was dark.",
+   "shots": [
+    "dark"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO LIGHT",
+     "at": 13,
+     "wy": 800
+    }
+   ]
+  },
+  {
+   "text": "The Archtor reported it when she reached port, but nobody acted on it. Then a storm rolled in.",
+   "shots": [
+    "storm"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "The relief ship was due on December 20th. The weather kept her in harbour for six days. Christmas came and went.",
+   "shots": [
+    "harbour"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "6 DAYS",
+     "sub": "the storm kept the relief ship in port",
+     "at": 15,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "On December 26th, the Hesperus finally reached the island. Her captain, Jim Harvie, blew the ship's whistle. Then he fired a signal rocket.",
+   "shots": [
+    "whistle",
+    [
+     "rocket",
+     17
+    ]
+   ]
+  },
+  {
+   "text": "Nothing. No flag. No empty supply boxes waiting at the landing. No one came down.",
+   "shots": [
+    "landing_empty"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Joseph Moore, the fourth keeper, rowed ashore and climbed the long steps up the cliff.",
+   "shots": [
+    "climb"
+   ],
+   "chapter": "THE EMPTY LIGHTHOUSE",
+   "n": "03",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "JOSEPH MOORE  ·  RELIEF KEEPER",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The gate to the yard was closed. So was the main door. He went inside, calling their names.",
+   "shots": [
+    "gate"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "In the kitchen, the fire was out. The ashes were cold. The clock on the wall had stopped.",
+   "shots": [
+    "kitchen"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "The beds were empty. Up in the tower, the lamp was cleaned and filled with oil, ready for the night.",
+   "shots": [
+    "lamp"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Then Moore saw the coat hooks by the door. Two sets of oilskins were gone. But one set was still hanging there.",
+   "shots": [
+    "hooks"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1 COAT LEFT",
+     "sub": "two sets of oilskins were gone",
+     "at": 16,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "One of the men had gone out into the December storm, in his shirt sleeves.",
+   "shots": [
+    "coat"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Moore and two sailors searched the whole island. They found no one.",
+   "shots": [
+    "search"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Captain Harvie sent a telegram. A dreadful accident has happened at the Flannans. The three keepers have disappeared from the island.",
+   "shots": [
+    "telegram"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "On December 29th, Superintendent Robert Muirhead came to investigate. He had chosen all three men for the job himself.",
+   "shots": [
+    "muirhead"
+   ],
+   "chapter": "THE WEST LANDING",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "DECEMBER 29, 1900",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The logbook was filled in up to December 13th. The slate, used for rough notes, went on until the morning of the 15th. Whatever happened, happened that day.",
+   "shots": [
+    "slate"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "DEC 15",
+     "sub": "the last notes on the slate",
+     "at": 22,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Then he walked across to the west landing, on the far side of the island.",
+   "shots": [
+    "west"
+   ]
+  },
+  {
+   "text": "A box of ropes, kept in a crack in the cliff thirty-three metres above the sea, was gone.",
+   "shots": [
+    "crevice"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "33 METRES",
+     "sub": "above the sea, and the box was gone",
+     "at": 11,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Iron railings were bent. A rock of more than a ton had been moved. Turf was torn off the cliff top, sixty metres up.",
+   "shots": [
+    "rails"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Muirhead believed the men went down to secure their gear on the afternoon of the 15th, and a huge wave swept them off the cliff.",
+   "shots": [
+    "wave"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "RECONSTRUCTION",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "That might have been the end of it. But in 1912, a poet named Wilfrid Gibson wrote about the island. In his poem, a meal sits untouched on the table, and a chair lies knocked over.",
+   "shots": [
+    "poem"
+   ],
+   "chapter": "THE LEGEND",
+   "n": "05",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "THE POEM  ·  1912",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "None of that was in the real report. Later writers added sea serpents, ghost ships, and fake log entries about the keepers crying and praying.",
+   "shots": [
+    "legend"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "MYTH",
+     "at": 16
+    }
+   ]
+  },
+  {
+   "text": "So why would one man run out without his coat? One idea is that he saw a giant wave coming from the lighthouse, and ran down to warn the others.",
+   "shots": [
+    "run"
+   ],
+   "chapter": "THE LAST MAN",
+   "n": "06"
+  },
+  {
+   "text": "For a long time, sailors' stories of monster waves were not believed. Then, in 1995, an oil platform in the North Sea measured one, almost twenty-six metres high.",
+   "shots": [
+    "rig"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "26 METRES",
+     "sub": "a rogue wave measured in 1995",
+     "at": 25,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "The Flannan Isles light still shines today. Since 1971, it has worked by itself, with no keepers at all.",
+   "shots": [
+    "auto"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "EILEAN MOR  ·  TODAY",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "But the steps still lead down to the west landing, where three men went out one winter afternoon, and never came back.",
+   "shots": [
+    "alone"
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "What do you think happened to the keepers of the Flannan Isles?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

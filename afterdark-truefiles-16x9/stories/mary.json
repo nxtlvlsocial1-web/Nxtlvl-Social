@@ -1,0 +1,485 @@
+{
+ "key": "mary",
+ "file": "TRUE FILE 07",
+ "title": "The Ghost Ship",
+ "voice": "am_michael",
+ "speed": 0.95,
+ "semi": -0.8,
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1884\\b",
+   "eighteen eighty-four"
+  ],
+  [
+   "\\b1885\\b",
+   "eighteen eighty-five"
+  ],
+  [
+   "\\b2006\\b",
+   "two thousand and six"
+  ],
+  [
+   "\\b1,701\\b",
+   "seventeen hundred and one"
+  ],
+  [
+   "\\b4th\\b",
+   "fourth"
+  ],
+  [
+   "\\b7th\\b",
+   "seventh"
+  ],
+  [
+   "\\b25th\\b",
+   "twenty-fifth"
+  ],
+  [
+   "\\b400\\b",
+   "four hundred"
+  ],
+  [
+   "Dei Gratia",
+   "Day-ee Grah-tsee-ah"
+  ],
+  [
+   "Deveau",
+   "Duh-voh"
+  ],
+  [
+   "Genoa",
+   "Jen-oh-ah"
+  ],
+  [
+   "Azores",
+   "Ay-zores"
+  ],
+  [
+   "Solly-Flood",
+   "Solly Flood"
+  ],
+  [
+   "Sella",
+   "Sell-ah"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "December 4th, 1872. In the middle of the Atlantic, the crew of a small ship spot another ship ahead, sailing in a strange, crooked line.",
+   "shots": [
+    "o_spot"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "EAST OF THE AZORES  ·  DEC 4, 1872",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "They wave. They shout. Nobody answers. And there is nobody at the wheel.",
+   "shots": [
+    "o_wheel"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Three men row across and climb aboard. The ship is fine. The sails are up. The cargo is safe.",
+   "shots": [
+    "o_board"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "But the captain, his wife, their two-year-old daughter, and the seven sailors are all gone.",
+   "shots": [
+    "o_cabin"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOBODY ON BOARD",
+     "at": 13,
+     "wy": 800
+    }
+   ]
+  },
+  {
+   "text": "This is the story of the Mary Celeste.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE GHOST SHIP",
+     "sub": "The mystery of the Mary Celeste",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "November 1872. At a pier in New York, men load a small American ship called the Mary Celeste.",
+   "shots": [
+    "quay"
+   ],
+   "chapter": "THE VOYAGE",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NEW YORK  ·  NOVEMBER 1872",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Her cargo is 1,701 barrels of alcohol, bound for Genoa, in Italy.",
+   "shots": [
+    "barrels"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1,701 BARRELS",
+     "sub": "of industrial alcohol, bound for Genoa",
+     "at": 3,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Her captain is Benjamin Briggs, an experienced sailor who does not drink, and reads his Bible.",
+   "shots": [
+    "briggs"
+   ]
+  },
+  {
+   "text": "This time, he brings his family. His wife, Sarah, and their little girl, Sophia.",
+   "shots": [
+    "family"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "On November 7th, with a crew of seven, the Mary Celeste sails out into the Atlantic.",
+   "shots": [
+    "depart"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "10 PEOPLE",
+     "sub": "on board when she sailed",
+     "at": 7,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Eight days later, a Canadian ship called the Dei Gratia leaves New York, on almost the same route.",
+   "shots": [
+    "map_route"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "On December 4th, the Dei Gratia's captain, David Morehouse, sees a ship ahead. Through his telescope, he reads her name. It is the Mary Celeste.",
+   "shots": [
+    "spot",
+    [
+     "scope",
+     13
+    ]
+   ],
+   "chapter": "THE EMPTY SHIP",
+   "n": "02"
+  },
+  {
+   "text": "Her sails are half set, and some are torn. She is drifting, turning slowly in the wind. No one is on deck.",
+   "shots": [
+    "drift"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "The first mate, Oliver Deveau, rows over with two men, and climbs aboard.",
+   "shots": [
+    "row"
+   ]
+  },
+  {
+   "text": "He searches the whole ship. There is no one. Not a single soul.",
+   "shots": [
+    "search"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "EMPTY",
+     "at": 7,
+     "wy": 800
+    }
+   ]
+  },
+  {
+   "text": "Down in the hold, there is water, about three and a half feet of it. But the ship is not sinking.",
+   "shots": [
+    "hold"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "3.5 FEET OF WATER",
+     "sub": "in the hold, but the ship is still sound",
+     "at": 7,
+     "x": 1380,
+     "fs": 84
+    }
+   ]
+  },
+  {
+   "text": "In the cabins, the crew's clothes, their pipes and their boots are still there. There is food and fresh water for six months.",
+   "shots": [
+    "cabin"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "6 MONTHS",
+     "sub": "of food and water still on board",
+     "at": 16,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "But some things are gone. The ship's lifeboat. The sextant and the chronometer, used to find the way. And the ship's papers.",
+   "shots": [
+    "missing"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "list",
+     "head": "WHAT WAS GONE",
+     "items": [
+      "THE LIFEBOAT",
+      "THE SEXTANT",
+      "THE CHRONOMETER",
+      "THE SHIP'S PAPERS"
+     ],
+     "marks": [
+      7,
+      9,
+      12,
+      21
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "The last entry in the log is from November 25th, at eight in the morning. The ship was passing an island in the Azores.",
+   "shots": [
+    "log"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "NOV 25  ·  8 AM",
+     "sub": "the last entry in the log",
+     "at": 8,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "That was nine days earlier. For nine days, the Mary Celeste had sailed on by herself, for about 400 miles.",
+   "shots": [
+    "map_drift"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "9 DAYS ALONE",
+     "at": 12
+    }
+   ]
+  },
+  {
+   "text": "Deveau and two men sail the empty ship all the way to Gibraltar, to claim a reward for saving her.",
+   "shots": [
+    "gib"
+   ],
+   "chapter": "GIBRALTAR",
+   "n": "03",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "GIBRALTAR  ·  DECEMBER 13, 1872",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "But in court, Gibraltar's attorney general, Frederick Solly-Flood, smells a crime.",
+   "shots": [
+    "court"
+   ]
+  },
+  {
+   "text": "Maybe the crew got drunk on the alcohol, and killed the captain. Or maybe the men of the Dei Gratia did it, for the reward.",
+   "shots": [
+    "court_dg"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "He points to stains on a sword, and calls them blood. The tests say they are not.",
+   "shots": [
+    "sword"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOT BLOOD",
+     "at": 12,
+     "wy": 800
+    }
+   ]
+  },
+  {
+   "text": "No crime is ever proven. The Dei Gratia's crew get their reward, but only a sixth of what the ship and her cargo were worth.",
+   "shots": [
+    "verdict"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Then, in 1884, a young doctor named Arthur Conan Doyle writes a story about the ship. He calls her the Marie Celeste.",
+   "shots": [
+    "doyle"
+   ],
+   "chapter": "THE LEGEND",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "ENGLAND  ·  1884",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "It is fiction, but many readers believe it. Later tales add warm cups of tea and half-eaten breakfasts. None of that was real.",
+   "shots": [
+    "legend"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "MYTH",
+     "at": 18
+    }
+   ]
+  },
+  {
+   "text": "The real ship ends badly too. In 1885, her last captain runs her onto a reef off Haiti on purpose, for the insurance money.",
+   "shots": [
+    "haiti"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "OFF HAITI  ·  1885",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "So what happened? Pirates would have taken the cargo. Mutineers would have left signs of a fight. There were none.",
+   "shots": [
+    "theories"
+   ],
+   "chapter": "THE THEORIES",
+   "n": "05"
+  },
+  {
+   "text": "One clue is the pump. It was found taken apart, and a measuring rod was lying on the deck. Maybe the captain thought his ship was filling with water, and ordered everyone into the lifeboat.",
+   "shots": [
+    "pump"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Another clue is the cargo. When it was unloaded in Genoa, nine of the barrels were empty.",
+   "shots": [
+    "empty9"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "9 EMPTY BARRELS",
+     "sub": "found when the cargo was unloaded",
+     "at": 11,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "In 2006, a chemist named Andrea Sella built a model of the hold and filled it with gas. When he lit it, a wave of flame rushed through. But nothing was burned.",
+   "shots": [
+    "lab"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "LONDON  ·  2006",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "If fumes from leaking barrels went up like that, the crew may have run for the boat, sure the ship was about to explode.",
+   "shots": [
+    "flee"
+   ]
+  },
+  {
+   "text": "A thick rope was found broken, hanging over the side. Some believe the lifeboat was tied to the ship with it, and the rope snapped.",
+   "shots": [
+    "rope"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "The ship sailed on. The little boat, and the ten people in it, were never seen again.",
+   "shots": [
+    "alone"
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "What do you think happened on the Mary Celeste?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

@@ -641,7 +641,7 @@ const SHOTS = {
     showB(AMELIA, true); walkTo(AMELIA, [[PX - 4.2, 9.4], [PX - 2.2, 15.0]], ss(u, .6, d * .5), t); faceB(AMELIA, { e: "happy", b: "up", m: "grin" });
     if (u > d * .5) standB(AMELIA, PX - 2.2, 15.0, face(PX - 2.2, 15.0, PX + 2.6, 16.6) - .8, t, { a: [[.2, .1], [2.5, .2 + Math.sin(t * 7) * .1]] });
     showB(FARMER, true); walkTo(FARMER, [[PX + 9, 21], [PX + 2.6, 16.6]], ss(u, 0, d * .6), t); if (u > d * .6) standB(FARMER, PX + 2.6, 16.6, face(PX + 2.6, 16.6, PX - 2.2, 15.0) + .8, t); faceB(FARMER, { e: "wide", b: "up", m: "o" });
-    const k = sm(clamp(u / d)); frame(mix3([PX - 2.2, 2.8, 23.5], [PX - 1.6, 2.7, 22.2], k), [PX + .2, 2.4, 15.8], F2(40, 58), t, .006, F2(-.05, 0), F2(.02, -.1));
+    const k = sm(clamp(u / d)); frame(mix3(F2([PX - 2.2, 2.8, 23.5], [PX - 3.4, 3.3, 29.5]), F2([PX - 1.6, 2.7, 22.2], [PX - 2.4, 3.1, 28.0]), k), F2([PX + .2, 2.4, 15.8], [PX - 1.4 + k * 1.7, 2.5, 14.6]), F2(40, 58), t, .006, F2(-.05, 0), F2(.02, -.1));
     keyOn(AMELIA, 1.5, 0xfff0dc, 2.0, .4, .3);
   },
   fame(u, d, t) {
