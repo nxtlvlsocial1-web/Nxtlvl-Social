@@ -27,3 +27,12 @@ All sounds are from Freesound, found through Openverse, and released under CC0 1
 | whooshdeep.mp3 | Deep Whoosh #1 | Kinoton | CC0 1.0 | https://freesound.org/people/Kinoton/sounds/351256 |
 | whooshdeep3.mp3 | Deep Whoosh #3 | Kinoton | CC0 1.0 | https://freesound.org/people/Kinoton/sounds/369502 |
 | city.mp3 | street ambience.wav | OutofPhaze | CC0 1.0 | https://freesound.org/people/OutofPhaze/sounds/463901/ |
+
+## Licensed recordings (v2 mix)
+
+Supplied by the owner from Epidemic Sound; not CC0. They are used only inside the video's mix and the files are kept out of git (`assets/sfx/licensed/`).
+
+| File | Title | Library |
+| --- | --- | --- |
+| licensed/busy_city.mp3 | Ambience, Urban, City, Middle East, Busy Traffic, Car Horns, Distant people | Epidemic Sound |
+| licensed/electric_car.mp3 | Vehicles, Electric, Tesla Model 3 2017, Driving, Medium, Engine Perspective | Epidemic Sound |

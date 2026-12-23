@@ -2,8 +2,8 @@
 
 python build/audio.py      (from the project root, after build/timing.py and build/generate.py)
 
-A low city air bed (and a real street recording, city.mp3, when one is in assets/sfx) sits under the whole film, with
-the car's electric whir under the car shots. The signal falls from orbit on a reversed deep swell and hits the glass;
+A busy city street (stereo) runs under the whole film and an electric car drives under the car shots: both are the
+owner's Epidemic Sound recordings in assets/sfx/licensed (not in git). Without them the CC0 street and motor stand in. The signal falls from orbit on a reversed deep swell and hits the glass;
 each tower bounce clicks and the delay readout chirps with it. "Wrong street" and "wrong turn" land on glitch hits.
 "Stops trusting the sky" cuts the GPS with a buzz; wheel ticks, the turn and the camera matches each get their own small
 sound, and "together, they hold" lands on a confirm and a soft impact. Air whooshes mark the cuts; a soft impact lands
@@ -91,18 +91,68 @@ a = lambda k: SH[k][0]  # noqa: E731
 air = loop("gust1", "highpass=f=40,lowpass=f=700", xf=1.2) * .06
 air *= db(env([(0, -20), (a("S2"), -24), (a("S4"), -20), (a("S6"), -16), (a("S7"), -24), (a("S13"), -18), (END_T, -22),
                 (END_T + 1.5, -34), (DUR + 1, -34)]))
-city = np.zeros(N)
-if has("city"):
-    city = loop("city", "highpass=f=70,lowpass=f=9000", xf=1.5) * .19
-    # close on the street for the car shots, distant from the air
-    city *= db(env([(0, -26), (a("S2"), -20), (a("S3"), -22), (a("S4"), -21), (a("S6"), -28), (a("S7"), -19),
-                    (a("S11"), -21), (a("S12"), -28), (a("S13"), -24), (END_T, -30), (END_T + 1, -40), (DUR + 1, -40)]))
 
-# ---- the car's electric whir when the camera is on it
-whir = loop("motor", "highpass=f=60,lowpass=f=1800,asetrate=48000*0.8,aresample=48000", xf=1.0) * .06
-whir *= db(env([(0, -60), (a("S2") - .05, -60), (a("S2"), -24), (a("S2") + 1.6, -30), (a("S3"), -60),
-                (a("S7"), -60), (a("S7") + .05, -23), (a("S8"), -20), (a("S9"), -26), (a("S10"), -22), (a("S11"), -24),
-                (a("S12"), -60), (DUR + 1, -60)]))
+
+def load2(path, af, start=0.0):
+    """Stereo, cut to the film's length."""
+    cmd = ["ffmpeg", "-loglevel", "error", "-ss", str(start), "-t", str(N / SR + 1), "-i", path, "-ac", "2", "-ar", str(SR),
+           "-af", af, "-f", "f32le", "-"]
+    x = np.frombuffer(subprocess.check_output(cmd), dtype=np.float32).astype(np.float64).reshape(-1, 2)
+    y = np.zeros((N, 2)); y[:min(N, len(x))] = x[:N]
+    return y / (np.sqrt(np.mean(y ** 2)) + 1e-9)
+
+
+def shots(levels, floor=-60, ramp=.10):
+    """A gain curve in dB that holds one level per shot and crosses over around each cut."""
+    ks = sorted(SH, key=lambda k: SH[k][0]); keys = [(0, levels.get(ks[0], floor))]
+    for p, k in zip(ks, ks[1:]):
+        keys += [(a(k) - ramp, levels.get(p, floor)), (a(k) + ramp / 2, levels.get(k, floor))]
+    return keys
+
+
+LIC = os.path.join(SFX, "licensed")
+CITY, CAR = os.path.join(LIC, "busy_city.mp3"), os.path.join(LIC, "electric_car.mp3")
+if not os.path.exists(CITY):
+    CITY = os.path.join(SFX, "city.mp3")
+if not os.path.exists(CAR):
+    CAR = os.path.join(SFX, "motor.mp3")
+VOX = -17.0  # the voice's level in this mix, dB RMS: the levels below are set against it
+
+# ---- the city: its first car horn opens the film; full at street level, further away from the air
+near = load2(CITY, "highpass=f=90,equalizer=f=250:t=q:w=1:g=-3,equalizer=f=2600:t=q:w=1.2:g=-2")
+far = load2(CITY, "highpass=f=90,lowpass=f=1500,equalizer=f=250:t=q:w=1:g=-3")
+hi = dict(S1=1, S3=.8, S4=.7, S6=1, S12=1, S13=.5)  # how much of the distant version each shot from above takes
+w = np.interp(t, *zip(*shots(hi, 0)))[:, None]
+city = far * w + near * (1 - w)
+lv = shots(dict(S1=-14, S2=-14, S3=-14, S4=-13, S5=-11, S6=-14, S7=-11, S8=-16, S9=-11, S10=-10, S11=-12, S12=-13, S13=-13))
+lv = [(0, -14), (1.2, -16)] + [k for k in lv if k[0] > 1.5 and k[0] < END_T - .5] + [
+    (END_T - .4, -13), (END_T + .3, -24), (DUR + 1, -30)]
+city = city * db(VOX + env(lv))[:, None]
+
+# ---- the electric car: the road-and-motor body, and the motor's rising whine, which is what a phone speaker can play
+body = load2(CAR, "highpass=f=70,lowpass=f=2500,equalizer=f=90:t=q:w=1:g=-6,equalizer=f=700:t=q:w=.8:g=9", 12)
+body *= db(VOX + env(shots(dict(S2=-20, S5=-15, S7=-14, S8=-10, S9=-12, S10=-15, S11=-11, S13=-15))))[:, None]
+body *= db(np.interp(t, [a("S13") + .3, END_T - .6, END_T], [0, -14, -60]))[:, None]  # it drives off as we rise
+whine = np.zeros((N, 2))
+
+
+def pull(tt, start, length, gain, sp=1.0, pan=0.0, fi=.25, fo=.5):
+    """A piece of the recording's pull-away (its first nine seconds), the whine on its own."""
+    x = load(CAR, "highpass=f=900,highpass=f=900,lowpass=f=9000")[int(start * SR):int((start + length * sp) * SR)]
+    x = np.interp(np.arange(0, len(x) - 1, sp), np.arange(len(x)), x)
+    x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9)
+    p = min(len(x), int(fi * SR)); q = min(len(x), int(fo * SR))
+    x[:p] *= np.linspace(0, 1, p); x[-q:] *= np.linspace(1, 0, q)
+    i = int(tt * SR); n = min(len(x), N - i)
+    whine[i:i + n] += (x[:n] * db(VOX + gain))[:, None] * np.array([1 - max(0, pan), 1 + min(0, pan)])
+
+
+pull(a("S5"), 1.6, 2.4, -24)
+pull(a("S7"), 1.4, 2.26, -22)
+pull(a("S8") - .1, 2.4, 1.6, -19)
+pull(a("S9") - .05, 3.6, 1.3, -21, pan=.3)
+pull(a("S11") - .1, 2.6, 3.0, -20, pan=-.25)
+pull(a("S13"), 1.8, 2.3, -23, fo=1.4)
 
 # ---- the opening and the cuts
 place("whooshdeep", 0.0, -14, fade_out=.8)
@@ -167,14 +217,20 @@ place("impactsoft", END_T + .02, -9, fade_out=1.5)
 # ---- voice on top, everything else ducks a little under it
 vo = load(os.path.join(ROOT, "voice", "vo.mp3"))
 v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]
+v *= db(np.interp(t, [LN["fall"][0] - .4, LN["fall"][0] - .2], [3, 0]))  # the first two lines were read quieter than the rest
 e = np.convolve(np.abs(v), np.ones(int(.12 * SR)) / int(.12 * SR), mode="same")
 duck = np.interp(e, [0, .01, .05], [1, .75, .6])
-fx = (air + city + whir + bus) * duck
-mix = v * db(4) + fx * db(-3)
+soft = np.interp(e, [0, .01, .05], [1, .85, .72])[:, None]  # the street and the car dip less than the effects
+bed = (city + body + whine) * soft
+mix = (v * db(4) + (air + bus) * duck * db(-3))[:, None] + bed
+if "--stems" in sys.argv:
+    for nm, x in (("voice", (v * db(4))[:, None] * np.ones(2)), ("city", city * soft), ("car", (body + whine) * soft),
+                  ("fx", ((air + bus) * duck * db(-3))[:, None] * np.ones(2))):
+        sf.write(os.path.join(B, f"_stem_{nm}.wav"), x[:int(DUR * SR)].astype(np.float32), SR)
 mix = mix[:int(DUR * SR)]
-fade = int(.6 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
+fade = int(.6 * SR); mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
 tmp = os.path.join(B, "_premix.wav")
-sf.write(tmp, np.stack([mix, mix], 1).astype(np.float32), SR)
+sf.write(tmp, mix.astype(np.float32), SR)
 out = os.path.join(ROOT, "assets", "audio", "mix.wav")
 m = subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                    capture_output=True, text=True).stderr
@@ -185,4 +241,4 @@ subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-af", af, "-ar
 os.remove(tmp)
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 print(out, re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1], "LUFS, peak", re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1], "dBTP",
-      "city bed" if has("city") else "no city bed yet")
+      os.path.relpath(CITY, ROOT), os.path.relpath(CAR, ROOT))
