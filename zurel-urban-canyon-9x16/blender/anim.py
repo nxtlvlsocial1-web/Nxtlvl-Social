@@ -201,6 +201,34 @@ def animate_vehicle(U, veh, wheels):
             w.keyframe_insert("rotation_euler", frame=f)
 
 
+def animate_wheel_light(U):
+    """A soft key beside the front wheel, on only for the close-up (S8): the street alone leaves the wheel almost black."""
+    energy = float(os.environ.get("UC_WHEELKEY", "60"))
+    lt = bpy.data.lights.new("WheelKey", "AREA")
+    lt.shape = "RECTANGLE"
+    lt.size, lt.size_y = 1.6, 0.7
+    lt.color = (0.80, 0.90, 1.0)
+    lo = bpy.data.objects.new("WheelKey", lt)
+    bpy.context.scene.collection.objects.link(lo)
+    lo.visible_camera = False
+    lo.rotation_mode = "QUATERNION"
+    _, f0, f1 = [s for s in shot_frames() if s[0] == "S8"][0]
+    for f in range(f0 - 1, f1 + 2):
+        T = f / FPS
+        a, b = on_car(T, (2.7, 3.1, 1.7)), on_car(T, (0.95, 1.55, 0.35))
+        lo.location = a
+        lo.rotation_quaternion = (b - a).to_track_quat("-Z", "Y")
+        lo.hide_render = not (f0 <= f <= f1)
+        lt.energy = energy if f0 <= f <= f1 else 0.0
+        for key in ("location", "rotation_quaternion", "hide_render"):
+            lo.keyframe_insert(key, frame=f)
+        lt.keyframe_insert("energy", frame=f)
+    linear(lo)
+    for fc in lt.animation_data.action.fcurves:
+        for k in fc.keyframe_points:
+            k.interpolation = "CONSTANT"
+
+
 def linear(obj):
     ad = obj.animation_data
     if ad and ad.action:
@@ -416,6 +444,7 @@ def setup(G, W):
     animate_vehicle(U, W["veh"], W["wheels"])
     animate_traffic(U, W["traffic"])
     animate_beam(U, G["new_coll"]("BeamAnim"))
+    animate_wheel_light(U)
     cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam"))
     sc.collection.objects.link(cam)
     cam.data.sensor_fit = "AUTO"

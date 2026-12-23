@@ -37,7 +37,9 @@ $n = Get-GoodCount
 if ($n -lt $Total) { Set-Stage "FAILED frames $n/$Total"; exit 1 }
 
 Set-Stage "ENCODING"
+# the two darkest night shots (S11 orbit, S12 map view) are lifted so they read on a phone
+$grade = "curves=all='0/0 0.06/0.085 0.15/0.24 0.35/0.50 0.7/0.82 1/1':enable='between(n,780,979)',eq=saturation=1.08:enable='between(n,780,979)'"
 & ffmpeg -hide_banner -loglevel error -y -framerate 35 -start_number 0 -i (Join-Path $out "f_%04d.jpg") `
-  -vf "noise=c0s=3:c0f=t,vignette=angle=PI/6" -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart (Join-Path $P "plates\plate_final.mp4")
+  -vf "$grade,noise=c0s=3:c0f=t,vignette=angle=PI/6" -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart (Join-Path $P "plates\plate_final.mp4")
 if (-not (Test-Path (Join-Path $P "plates\plate_final.mp4"))) { Set-Stage "FAILED encode"; exit 1 }
 Set-Stage "DONE"
