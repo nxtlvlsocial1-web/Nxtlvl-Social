@@ -17,3 +17,19 @@ The mascot used on the Nxtlvl Social website, at full size with transparent back
 Made for Nxtlvl Social with an AI image model (Nano Banana via YepAPI), cut out with rembg; agent colours are hue shifts of
 the purple originals, matched to the site. Use them in posts, reels, decks and the site; keep the purple Nextyy as the main
 character and the coloured ones for the agents.
+
+## Mascot logo (`logo/`)
+
+Nextyy as a logo, built from `png/nextyy-wave.png` and the brand kit's wordmark (Archivo Bold, same colours as `logo.svg`).
+`logo/preview.png` shows all of them.
+
+| File | Use |
+| --- | --- |
+| `nextyy-icon-1024.png` (also 512, 192, 64) | App icon on dark, rounded corners, transparent outside them |
+| `nextyy-icon-light-1024.png` | The same on a light background |
+| `nextyy-profile-1024.png`, `nextyy-profile-light-1024.png` | Profile pictures: square, with room for a platform's circle crop |
+| `nextyy-logo.png`, `nextyy-logo-white.png` | Mascot beside the wordmark, transparent, for light and dark backgrounds |
+| `nextyy-logo-stacked.png`, `nextyy-logo-white-stacked.png` | Mascot above the wordmark, for square spaces |
+
+The mascot artwork is 699 by 842 pixels, so these are sharp up to about 1024 pixels. For print or a large banner the
+mascot needs a larger render or a vector redraw first.
