@@ -47,6 +47,7 @@ def put(F, img, x, y, h, cam=None, d=1., rot=0., piv=(.5, .5), blur=0., a=1., mu
     if blur > .3: T = cv2.GaussianBlur(T, (0, 0), blur)
     T = np.clip(T, 0, 4)
     u0, v0 = max(0, -x0), max(0, -y0); T = T[v0:v0 + min(y1, H) - max(y0, 0), u0:u0 + min(x1, W) - max(x0, 0)]
+    if y1 <= 0 or x1 <= 0 or y0 >= H or x0 >= W: return   # just outside the picture
     R = F[max(y0, 0):min(y1, H), max(x0, 0):min(x1, W)]; al = np.clip(T[..., 3:], 0, 1) * a; col = T[..., :3] * a
     if mul is not None: col = col * np.float32(mul[::-1])
     R[:] = R + col if add else R * (1 - al) + col
@@ -81,6 +82,17 @@ def finish(F, t=0., vig=.28, bloom=.22, thr=.78):
     F = F + cv2.resize(b, (W, H)) * bloom; Y, X = np.ogrid[:H, :W]; F = F * (1 - vig * np.clip((((X - W / 2) / (W * .72)) ** 2 + ((Y - H * .5) / (H * .66)) ** 2), 0, 1) ** 1.4)[..., None].astype(np.float32)
     F = np.where(F > .86, .86 + .14 * np.tanh((F - .86) / .14 * .8), F)   # soft shoulder
     g = np.random.default_rng(int(t * 30)).normal(0, .0065, (H, W, 1)).astype(np.float32); return (np.clip(F + g, 0, 1) * 255 + .5).astype(np.uint8)
-def main(frame):
+def loop(scene, t, T=9., x=.36):   # the last x seconds melt into the lead-in before 0, so the film loops
+    F = scene(t); u = (t - (T - x)) / x
+    if u <= 0: return F
+    u = smooth(u); return F * (1 - u) + scene(t - T) * u
+def back(t, t0, T=9., x=.36):   # clock for the entrances: runs back to its lead-in before the film melts into its start
+    w = smooth((t - t0) / (T - x - t0)); return t if w <= 0 else (t - T) * w + min(t, 2.2) * (1 - w)
+def main(frame):   # OUTDIR t [t ...]   or   OUTDIR frames FIRST STEP [END] (30 fps, skips frames already there)
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
+    if sys.argv[2] == 'frames':
+        for n in range(int(sys.argv[3]), int(sys.argv[5]) if len(sys.argv) > 5 else 270, int(sys.argv[4])):
+            f = os.path.join(out, f'{n:04d}.png')
+            if not os.path.exists(f): g = f'{f}.{os.getpid()}.tmp.png'; cv2.imwrite(g, frame(n / 30), [cv2.IMWRITE_PNG_COMPRESSION, 2]); os.rename(g, f)
+        return
     for t in map(float, sys.argv[2:]): cv2.imwrite(os.path.join(out, f'{t:05.2f}.png'), frame(t)); print(t, flush=True)
