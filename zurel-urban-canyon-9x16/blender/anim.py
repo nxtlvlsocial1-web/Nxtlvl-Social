@@ -203,7 +203,7 @@ def animate_vehicle(U, veh, wheels):
 
 def animate_wheel_light(U):
     """A soft key beside the front wheel, on only for the close-up (S8): the street alone leaves the wheel almost black."""
-    energy = float(os.environ.get("UC_WHEELKEY", "60"))
+    energy = float(os.environ.get("UC_WHEELKEY", "170"))
     lt = bpy.data.lights.new("WheelKey", "AREA")
     lt.shape = "RECTANGLE"
     lt.size, lt.size_y = 1.6, 0.7
