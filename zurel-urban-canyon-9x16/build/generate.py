@@ -90,7 +90,7 @@ def captions():
             tw = max(0.0, x["s"] - .03) if j else t0
             add(f'tl.fromTo("#{pid} span:nth-child({j + 1})",{{opacity:0,y:18,scale:1.18}},{{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"}},{tw:.3f});')
             if (re.sub(r"[^a-z]", "", x["w"].lower()), k) in KEY:
-                add(f'tl.fromTo("#{pid} span:nth-child({j + 1})",{{backgroundColor:"rgba(115,183,255,0)",color:"#F5F7FA"}},{{backgroundColor:"rgba(115,183,255,1)",color:"#06121F",duration:.1}},{tw + .04:.3f});')
+                add(f'tl.fromTo("#{pid} span:nth-child({j + 1})",{{backgroundColor:"rgba(0,0,0,0)",color:"#F5F7FA"}},{{backgroundColor:"rgba(0,0,0,1)",color:"#73B7FF",duration:.1}},{tw + .04:.3f});')
         add(f'tl.to("#{pid} span",{{opacity:0,duration:.07}},{t1 - .07:.3f});')
     return "".join(html)
 
@@ -212,20 +212,20 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .box > i { position: absolute; width: 14px; height: 14px; border-color: #73B7FF; border-style: solid; border-width: 0; }
 .box .tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; } .box .tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; }
 .box .bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; } .box .br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
-.box .row { display: flex; justify-content: space-between; font: 500 21px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #A6ACB2; }
-.box .row .il { color: #7E8A96; }
-#sig { top: 1290px; }
+.box .row { display: flex; justify-content: space-between; font: 500 23px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #A6ACB2; }
+.box .row small { font: inherit; } .box .row .il { color: #8E99A4; }
+#sig { top: auto; bottom: 420px; }
 #sig .two { display: flex; justify-content: space-between; margin: 12px 0 10px; }
 #sig .two > div { width: 48%; }
-#sig .two small { display: block; font: 500 21px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #8E99A4; margin-bottom: 6px; }
+#sig .two small { display: block; font: 500 25px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #8E99A4; margin-bottom: 6px; }
 #sig .two b { display: block; font: 800 72px/1 "Barlow Condensed"; letter-spacing: 2px; color: #F5F7FA; font-variant-numeric: tabular-nums; }
 #sig .two b.bad { color: #FF7A6E; text-shadow: 0 0 26px rgba(255,90,78,.5); }
-#sig .foot { display: flex; justify-content: space-between; align-items: center; font: 500 21px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #DCE6F0; }
+#sig .foot { display: flex; justify-content: space-between; align-items: center; font: 500 25px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #DCE6F0; }
 #sig .late { padding: 6px 10px 7px; color: #1A0604; background: #FF5A4E; border-radius: 3px; opacity: 0; }
 #fusw { position: absolute; inset: 0; }
 #fus { top: auto; bottom: 420px; }
 #fus .fr { display: none; }
-#fus .fr { display: flex; align-items: center; margin-top: 11px; padding: 8px 12px 9px; border: 1px solid rgba(245,247,250,.16); font: 500 26px/1 "IBM Plex Mono"; letter-spacing: 2px; }
+#fus .fr { display: flex; align-items: center; margin-top: 11px; padding: 8px 12px 9px; border: 1px solid rgba(245,247,250,.16); font: 500 28px/1 "IBM Plex Mono"; letter-spacing: 1px; }
 #fus .fr .n { flex: 0 0 300px; color: #DCE6F0; }
 #fus .fr .v { flex: 1; color: #F5F7FA; font-variant-numeric: tabular-nums; }
 #fus .fr .dr { flex: 0 0 140px; text-align: right; color: #FF8F84; font-variant-numeric: tabular-nums; }
@@ -234,7 +234,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 #mk { position: absolute; inset: 0; }
 #mk > div { position: absolute; left: 0; top: 0; opacity: 0; }
 #mk i { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; }
-#mk span { position: absolute; left: 24px; top: -14px; white-space: nowrap; padding: 6px 9px 7px; font: 500 20px/1 "IBM Plex Mono"; letter-spacing: 2px; border-radius: 3px; }
+#mk span { position: absolute; left: 24px; top: -14px; white-space: nowrap; padding: 7px 11px 8px; font: 500 26px/1 "IBM Plex Mono"; letter-spacing: 2px; border-radius: 3px; }
 #mk .true i { border: 3px solid #73B7FF; box-shadow: 0 0 14px rgba(115,183,255,.8); }
 #mk .true span { color: #06121F; background: #73B7FF; }
 #mk .fix i { background: #FF5A4E; box-shadow: 0 0 22px 6px rgba(255,90,78,.65); }
