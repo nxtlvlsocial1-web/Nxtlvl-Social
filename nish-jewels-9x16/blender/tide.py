@@ -99,7 +99,7 @@ def main():
     cm = [flat(c, .75, .2) for c in ((.90, .52, .46), (.92, .80, .70), (.80, .40, .42))]
     for m in cm:
         haze(m, m.node_tree.nodes["Principled BSDF"].outputs[0])
-    for x, y, k, j in ((-3.2, 6.2, 1.5, 0), (-2.0, 7.6, 1.25, 1), (3.3, 6.6, 1.65, 1), (2.3, 8.2, 1.35, 2), (-4.6, 9.5, 2.2, 2), (4.9, 10, 2.4, 0)):
+    for x, y, k, j in ((-3.4, 6.2, 1.3, 0), (-2.5, 7.6, 1.05, 1), (3.7, 6.4, 1.22, 1), (3.0, 8.4, 1.0, 2), (-4.6, 9.5, 2.2, 2), (5.6, 10, 2.0, 0)):
         coral(rng, (x, y, float(bed(x, y)) - .05), k, cm[j])
     bub, gr, spk = Swarm(46, bubble_mat(), 20), Swarm(260, flat((.86, .77, .62), .9), 6), Swarm(90, flat((.75, .95, .95), .5), 6)
     U = rng.uniform(0, 1, (46, 6)); V = rng.uniform(0, 1, (260, 5)); Q = rng.uniform(0, 1, (90, 5)); mix = lambda a, b, u: Vector(a).lerp(Vector(b), u)  # noqa: E731
