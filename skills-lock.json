@@ -632,6 +632,12 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "recipe-create-expense-tracker": {
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "skillPath": "skills/recipe-create-expense-tracker/SKILL.md",
+      "computedHash": "e96639dbaa30920c019ac1db63ff1e427a1e8f22725968d7cd56763b82b5c939"
+    },
     "slideshow": {
       "computedHash": "",
       "skillPath": "skills/slideshow/SKILL.md",
