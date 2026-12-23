@@ -6,16 +6,17 @@
     <title>Burger Club Janakpuri: lights off, drinks on 9x16</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
-@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("assets/fonts/archivo-variable.woff2"); }
+@font-face { font-family: "Young Serif"; src: url("assets/fonts/YoungSerif.ttf"); }
+@font-face { font-family: "Figtree"; font-weight: 500; src: url("assets/fonts/Figtree-500.ttf"); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
-#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: "Archivo", sans-serif; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: "Figtree", sans-serif; }
 .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#brand { position: absolute; left: 0; right: 0; top: 506px; text-align: center; color: #fff; font-weight: 500; font-size: 40px; letter-spacing: 15px; padding-left: 15px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
-#logo { position: absolute; left: 430px; top: 262px; width: 220px; height: 220px; border-radius: 50%; box-shadow: 0 8px 28px rgba(0,0,0,.55); }
-.label { position: absolute; top: 1284px; width: 292px; }
-.name { color: #FFD9A8; font-weight: 800; font-stretch: 68%; font-size: 52px; line-height: 1.02; text-shadow: 0 2px 12px rgba(0,0,0,.75); }
-.desc { color: #fff; font-weight: 400; font-size: 28px; line-height: 1.22; margin-top: 12px; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+#brand { position: absolute; left: 0; right: 0; top: 500px; text-align: center; color: #fff; font-family: "Young Serif", serif; font-size: 54px; line-height: 1.1; }
+#logo { position: absolute; left: 430px; top: 262px; width: 220px; height: 220px; border-radius: 50%; }
+.label { position: absolute; top: 1306px; width: 292px; }
+.name { color: #FFD9A8; font-family: "Young Serif", serif; font-size: 48px; line-height: 1.06; letter-spacing: -.5px; white-space: nowrap; }
+.desc { color: #fff; font-weight: 500; font-size: 28px; line-height: 1.25; margin-top: 12px; text-wrap: balance; }
 #labL, #allL { left: 64px; }
 #labM, #allM { left: 396px; }
 #labR, #allR { left: 726px; }
@@ -31,7 +32,8 @@ html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; 
       <img id="all" class="clip still" src="assets/img/all.jpg" alt="" data-start="10.499" data-duration="3.001" data-track-index="1" />
 
       <img id="logo" class="clip" src="assets/img/logo_disc.png" alt="The Burger Club" data-start="10.499" data-duration="3.001" data-track-index="2" />
-      <div id="brand" class="clip" data-start="10.499" data-duration="3.001" data-track-index="6">THE BURGER CLUB</div>
+      <div id="brand" class="clip" data-start="10.499" data-duration="3.001" data-track-index="6">The Burger Club</div>
+      <audio id="sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="13.5" data-track-index="7" data-volume="1"></audio>
 
       <div id="labL" class="clip label" data-start="0.299" data-duration="2" data-track-index="3"><div class="name" data-layout-allow-safe-zone>Alphonso</div><div class="name" data-layout-allow-safe-zone>Mango Boba</div><div class="desc" data-layout-allow-safe-zone>Thick mango with chewy boba pearls.</div></div>
       <div id="labM" class="clip label" data-start="3.699" data-duration="2" data-track-index="3"><div class="name" data-layout-allow-safe-zone>Strawberry</div><div class="name" data-layout-allow-safe-zone>Club Shake</div><div class="desc" data-layout-allow-safe-zone>Creamy strawberry shake under whipped cream.</div></div>
