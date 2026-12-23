@@ -261,6 +261,7 @@ tl.fromTo("#b1", {scaleX: 0}, {scaleX: 0.27, duration: 0.55, ease: "power2.out",
 tl.fromTo("#n1", {opacity: 0, x: 20}, {opacity: 1, x: 0, duration: 0.25, ease: "power3.out", immediateRender: false}, 24.520);
 tl.fromTo("#b2", {scaleX: 0}, {scaleX: 0.15, duration: 0.55, ease: "power2.out", immediateRender: false}, 24.980);
 tl.fromTo("#n2", {opacity: 0, x: 20}, {opacity: 1, x: 0, duration: 0.25, ease: "power3.out", immediateRender: false}, 25.080);
+tl.fromTo("#po .op:nth-of-type(1) p", {color: "#F3F8FF", textShadow: "0px 2px 10px rgba(4,6,15,0.55)"}, {color: "#04060F", textShadow: "0px 2px 10px rgba(4,6,15,0)", duration: 0.15, ease: "power3.out", immediateRender: false}, 25.240);
 tl.fromTo("#b0", {backgroundColor: "#4A63FF"}, {backgroundColor: "#35F0DC", duration: 0.15, ease: "power3.out", immediateRender: false}, 25.240);
 tl.fromTo("#po", {scale: 1}, {scale: 1.045, duration: 0.08, ease: "power3.out", immediateRender: false}, 25.260);
 tl.fromTo("#po", {scale: 1.045}, {scale: 1, duration: 0.25, ease: "power3.out", immediateRender: false}, 25.340);
@@ -1110,6 +1111,8 @@ gsap.set("#po", {opacity: 0});
 gsap.set("#po", {rotationX: 42});
 gsap.set("#po", {scale: 0.84});
 gsap.set("#po", {y: 190});
+gsap.set("#po .op:nth-of-type(1) p", {color: "#F3F8FF"});
+gsap.set("#po .op:nth-of-type(1) p", {textShadow: "0px 2px 10px rgba(4,6,15,0.55)"});
 gsap.set("#sb", {opacity: 0});
 gsap.set("#sb", {rotationX: -42});
 gsap.set("#sb", {scale: 0.84});

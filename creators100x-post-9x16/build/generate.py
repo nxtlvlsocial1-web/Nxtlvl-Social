@@ -114,7 +114,7 @@ opts = [("One-pan pasta", 58), ("Fried rice", 27), ("Tacos", 15)]
 card("po", '<small>EXAMPLE POLL</small><h4>What should I cook next?</h4>' + "".join(f'<div class="op"><i id="b{i}"></i><p>{o}</p><b id="n{i}">{n}%</b></div>' for i, (o, n) in enumerate(opts)), 824, 860, t["t_poll"] - .04, t["S6"] - .02, "gl po", 190)
 for i, (o, n) in enumerate(opts):
     a = [0, 1, 3][i]; to(f"#b{i}", {"scaleX": 0}, {"scaleX": n / 100}, T3["TAPS"][a][0], .55, "power2.out"); to(f"#n{i}", {"opacity": 0, "x": 20}, {"opacity": 1, "x": 0}, T3["TAPS"][a][0] + .1, .25)
-to("#b0", {"backgroundColor": "#4A63FF"}, {"backgroundColor": AQUA}, t["t_tap2"], .15); to("#po", {"scale": 1}, {"scale": 1.045}, t["t_tap2"] + .02, .08, pre=False); to("#po", {"scale": 1.045}, {"scale": 1}, t["t_tap2"] + .1, .25, pre=False)
+to("#po .op:nth-of-type(1) p", {"color": WHITE, "textShadow": "0px 2px 10px rgba(4,6,15,0.55)"}, {"color": BLK, "textShadow": "0px 2px 10px rgba(4,6,15,0)"}, t["t_tap2"], .15); to("#b0", {"backgroundColor": "#4A63FF"}, {"backgroundColor": AQUA}, t["t_tap2"], .15); to("#po", {"scale": 1}, {"scale": 1.045}, t["t_tap2"] + .02, .08, pre=False); to("#po", {"scale": 1.045}, {"scale": 1}, t["t_tap2"] + .1, .25, pre=False)
 
 # S7: the comment being typed, then the checklist
 card("cm", '<i></i><p><u id="cu">Add a comment</u>' + "".join(f'<b id="cl{i}">{c}</b>' for i, c in enumerate("POST")) + '</p><em id="cs">Post</em>', 1010, 860, t["S7"] + .1, W("send") - .06, "gl cm", 160)
