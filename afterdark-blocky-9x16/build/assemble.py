@@ -250,6 +250,23 @@ def lastbus(C, M, tl, add):
     add("slide", C["away"]["s"], .9); add("rev", C["away"]["s"] + .5, 1.0)
 
 
+def snowman(C, M, tl, add):
+    add("swell", C["yard"]["s"] + .2, .6)
+    for t0 in np.arange(C["build"]["s"] + .2, C["build"]["e"] - .3, .7):
+        add("stepW", t0, .35)
+    add("thump", C["wed"]["s"] + .55, 1.0); add("swell", C["wed"]["s"] + .4, .9)
+    add("door", C["dad"]["s"] + .2, .5)
+    add("click", C["phone"]["s"] + 1.7, 1.0); add("beep", C["phone"]["s"] + 1.8, .7)
+    add("glitch", C["glitch"]["e"] - .9, 1.0); add("static", C["glitch"]["e"] - .8, .9)
+    add("static", C["gone"]["s"], .6)
+    for t0 in (.35, 1.25, 2.1, 2.9):
+        add("drip", C["drip"]["s"] + t0, 1.1)
+    for t0 in (.4, 1.7, 3.1):
+        add("drip", C["puddle"]["s"] + t0, 1.0)
+    add("creak", C["closet"]["s"] + .6, .9)
+    add("drip", C["closet"]["s"] + 2.4, .8)
+
+
 def present(C, M, tl, add):
     for t0 in np.arange(C["sneak"]["s"] + .35, C["sneak"]["e"] - 1.0, .62):
         add("stepW", t0, .5)
@@ -283,6 +300,8 @@ STORY = {
                    "beds": {"landing": "night", "hide": "room", "front": "night", "both": "room"}, "bed0": "room", "whoosh": ["text2", "runup", "front", "end"]},
     "lastbus": {"fn": lastbus, "root": 37, "brand_from": "stare", "brand_off": [], "pulse": [("turn", "driver"), ("window", "wave")],
                 "beds": {"doors": "idle", "window": "night", "wave": "night", "away": "night"}, "bed0": "bus", "whoosh": ["stare", "turn", "doors", "away", "end"]},
+    "snowman": {"fn": snowman, "root": 36, "brand_from": "build", "brand_off": [], "pulse": [("wed", "tracks"), ("drip", "end")],
+                "beds": {"phone": "room"}, "bed0": "outside", "whoosh": ["build", "wed", "phone", "drip", "closet", "end"]},
     "present": {"fn": present, "root": 38, "brand_from": "count", "brand_off": [], "pulse": [("breathe", "run"), ("paper", "room")],
                 "beds": {"run": "night", "room": "night", "end": "night"}, "bed0": "fire", "whoosh": ["count", "run", "twelve", "paper", "end"]},
 }

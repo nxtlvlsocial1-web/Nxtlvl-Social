@@ -8,65 +8,135 @@
  "lines": [
   {
    "text": "December 24th. 2:58 AM. I snuck downstairs to count the presents.",
-   "shots": ["sneak"],
-   "ov": [{"kind": "hook", "text": "THE 13TH PRESENT", "at": 0, "to": 5}]
+   "shots": [
+    "sneak"
+   ],
+   "ov": [
+    {
+     "kind": "hook",
+     "text": "THE 13TH PRESENT",
+     "at": 0,
+     "to": 3,
+     "y": 330
+    }
+   ]
   },
   {
    "text": "Ten. Eleven. Twelve. Thirteen.",
-   "shots": ["count"],
+   "shots": [
+    "count"
+   ],
    "pause": 0.2,
-   "ov": [{"kind": "stamp", "text": "13", "at": 3, "y": 620}]
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "13",
+     "at": 3,
+     "y": 620
+    }
+   ]
   },
   {
    "text": "Mom said we only bought twelve.",
-   "shots": ["count2"],
+   "shots": [
+    "count2"
+   ],
    "pause": 0.3
   },
   {
    "text": "The thirteenth was wrapped in black paper. The tag had my name on it. In my handwriting.",
-   "shots": [["tag", 0], ["tagcu", 8]],
+   "shots": [
+    [
+     "tag",
+     0
+    ],
+    [
+     "tagcu",
+     8
+    ]
+   ],
    "pause": 0.3
   },
   {
    "text": "Then the box breathed.",
-   "shots": ["breathe"],
+   "shots": [
+    "breathe"
+   ],
    "pause": 0.9,
-   "ov": [{"kind": "stamp", "text": "IT BREATHED", "at": 3, "y": 620}]
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "IT BREATHED",
+     "at": 3,
+     "y": 620
+    }
+   ]
   },
   {
    "text": "I ran upstairs and woke up my dad.",
-   "shots": ["run"]
+   "shots": [
+    "run"
+   ]
   },
   {
    "text": "When we came back down, there were only twelve presents.",
-   "shots": ["twelve"],
+   "shots": [
+    "twelve"
+   ],
    "pause": 0.2
   },
   {
    "text": "Dad said I was dreaming.",
-   "shots": ["dad"],
+   "shots": [
+    "dad"
+   ],
    "pause": 0.1,
-   "fx": [{"voice": "am_onyx", "text": "You were dreaming, buddy. Back to bed.", "after": true, "speed": 0.92, "semi": -0.5, "gain": 0.8, "proc": "near"}]
+   "fx": [
+    {
+     "voice": "am_onyx",
+     "text": "You were dreaming, buddy. Back to bed.",
+     "after": true,
+     "speed": 0.92,
+     "semi": -0.5,
+     "gain": 0.8,
+     "proc": "near"
+    }
+   ]
   },
   {
    "text": "Then I saw the black paper behind the tree. Torn open. From the inside.",
-   "shots": ["paper"],
+   "shots": [
+    "paper"
+   ],
    "pause": 0.3,
-   "ov": [{"kind": "stamp", "text": "FROM THE INSIDE", "at": 10, "y": 620}]
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "FROM THE INSIDE",
+     "at": 10,
+     "y": 620
+    }
+   ]
   },
   {
    "text": "Tiny wet footprints led away from it. Up the stairs.",
-   "shots": ["prints"],
+   "shots": [
+    "prints"
+   ],
    "pause": 0.2
   },
   {
    "text": "Straight to my room.",
-   "shots": ["room"],
+   "shots": [
+    "room"
+   ],
    "pause": 0.8
   },
   {
    "text": "What do you think was inside?",
-   "shots": ["end"],
+   "shots": [
+    "end"
+   ],
    "end": true
   }
  ]
