@@ -4,7 +4,7 @@ The picture is the Blender plate (plates/plate.mp4, from blender/urban.py render
 build/finish_plates.ps1). Drawn here over it:
 
 - ZUREL's brand lock: top-left ZUREL / HOW IT WORKS, top-right NAVIGATION, word-by-word captions in Barlow Condensed
-  with the key word on a blue chip, the end card
+  with the key word in blue on a black chip, the end card
 - a GPS RECEIVER callout on the roof fin (S2)
 - a signal readout whose delay and position error climb with each bounce (ILLUSTRATIVE)
 - "WRONG STREET." / "WRONG TURN." impact lines while the GPS fix jumps on the top-down map (S6)
