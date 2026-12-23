@@ -219,6 +219,13 @@ def glass(g=1.0):                          # windows bursting: a crash and a sho
     return x * g
 
 
+def whistle(d=1.8, g=1.0):                 # a steamer's whistle: a chord of three pipes and a hiss of steam
+    n = int(d * SR); t = np.arange(n) / SR
+    e = np.clip(t / .08, 0, 1) * np.clip((d - t) / .35, 0, 1)
+    tone = sum(np.sin(2 * np.pi * f * t * (1 + .004 * np.sin(2 * np.pi * 5 * t))) * a for f, a in ((392, .5), (494, .35), (588, .25), (784, .08)))
+    return (tone * .12 + bp(noise(n), 1500, 5000) * .04) * e * g
+
+
 def bed(N, kind):
     t = np.arange(N) / SR
     if kind == "storm":
@@ -608,7 +615,58 @@ def mary(C, add, reel):
         add("chime", at("end", .6), .45)
 
 
+def flannan(C, add, reel):
+    def at(k, u=0.0):
+        return C[k]["s"] + u if k in C else None
+    def d(k):
+        return C[k]["d"] if k in C else 0
+    for k in ("title", "map_isles", "slate", "poem", "legend", "end"):
+        if k in C:
+            add("paper", at(k, .15), .8)
+    for k, u in (("o_ship", .55), ("storm", .3), ("storm", .75), ("title", .5)):   # lightning in the storm shots
+        if k in C:
+            add("thunder", at(k, d(k) * u), .8)
+    if "whistle" in C:
+        add("whistle", (at("whistle", .6), at("whistle", .6 + min(2.2, d("whistle") * .55))), .9)
+    if "rocket" in C:
+        add("rush", at("rocket", 0), .7); add("crack", at("rocket", d("rocket") * .8), .6)
+    for k, gap, g in (("o_climb", .5, .6), ("climb", .5, .6), ("gate", .5, .55), ("coat", .45, .55), ("search", .45, .5), ("west", .5, .5), ("run", .3, .7)):
+        if k in C:
+            for t0 in np.arange(at(k, .3), C[k]["e"] - .3, gap):
+                add("stepT", t0, g)
+    if "gate" in C:
+        add("metal", at("gate", d("gate") * .42), .5)
+    if "kitchen" in C:
+        add("click", at("kitchen", .2), .6)
+    if "o_clock" in C:
+        add("click", at("o_clock", .3), .4); add("click", at("o_clock", 1.3), .4)
+    if "lit" in C:
+        add("click", at("lit", .5), .5)
+    if "telegram" in C:
+        for i, t0 in enumerate(np.arange(at("telegram", .3), at("telegram", min(4.0, d("telegram") * .45)), .22)):
+            add("beep", t0, .35 if i % 3 else .5)
+    if "wave" in C:
+        add("rumble", (at("wave", d("wave") * .3), at("wave", d("wave") * .95)), .9); add("thunder", at("wave", d("wave") * .78), 1.0)
+    if "rails" in C:
+        add("metal", at("rails", .6), .35)
+    if "end" in C:
+        add("chime", at("end", .6), .45)
+
+
 STORY = {
+    "flannan": {"fn": flannan, "root": 39,
+                "beds": {"storm": ["o_ship", "o_island", "o_climb", "title", "storm", "wave"],
+                         "ship": ["archtor", "dark", "harbour", "whistle", "rocket", "hunters", "rig"],
+                         "shore": ["landing_empty", "climb", "gate", "coat", "search", "muirhead", "west", "crevice", "rails", "run", "keepers",
+                                   "rota", "lit", "auto", "alone"],
+                         "hall": ["o_clock", "o_empty", "kitchen", "lamp", "hooks", "slate", "poem"],
+                         "desk": ["map_isles", "telegram"], "above": ["legend", "end"]},
+                "acts": [("o_ship", 0, False, False), ("title", 1, False, False), ("map_isles", 0, True, False), ("keepers", 2, False, False),
+                         ("archtor", 3, False, True), ("harbour", 1, False, False), ("landing_empty", 2, False, True), ("kitchen", 3, True, True),
+                         ("telegram", 0, True, False), ("muirhead", 1, False, False), ("west", 2, False, True), ("wave", 3, False, True),
+                         ("poem", 0, False, False), ("legend", 1, False, False), ("run", 3, False, True), ("rig", 2, False, False),
+                         ("auto", 1, False, False), ("end", 0, False, False)],
+                "whoosh": ["title", "map_isles", "telegram", "slate", "legend", "rig", "end"]},
     "mary": {"fn": mary, "root": 37,
              "beds": {"ship": ["o_spot", "o_wheel", "o_board", "o_cabin", "family", "depart", "spot", "scope", "drift", "row", "search", "hold",
                                "cabin", "missing", "log", "gib", "legend", "alone"],
@@ -807,6 +865,7 @@ def score(tl, D, reel):
         elif kind == "glass": put(sfx, glass(g), at, 1, RNG.uniform(-.2, .2))
         elif kind == "snap": put(sfx, crack(.35 * g), at, 1, RNG.uniform(-.5, .5))
         elif kind == "hoof": put(sfx, step(.55 * g, .3), at, 1, RNG.uniform(-.4, .4))
+        elif kind == "whistle": a, b = at; put(sfx, whistle(b - a, g), a, 1, .25)
     D["fn"](C, add, reel)
     for o in tl["ov"]:
         if o["kind"] == "stamp":
