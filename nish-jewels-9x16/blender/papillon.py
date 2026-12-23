@@ -30,7 +30,10 @@ def main(h=.013):
     body = np.where(q < D, np.hypot(np.maximum(D - q, 0), z * D / T) - D, np.abs(z) * D / T - D); pit = np.maximum(-r, FLOOR + .03 * np.clip(1 - r / .3, 0, 1) - z); d = -sdf.smin(-body, pit, .022)
     for x, y in mir(STONES):  # an open seat under every stone, so light comes back out of it
         d = np.maximum(d, -np.maximum(np.hypot(P[0] - x, P[1] - y) - .150, FLOOR - .15 - z))
-    sdf.mesh(d, ax, h, "papillon_body", soft=.012); b = np.load(os.path.join(OUT, "papillon_body.npz")); os.remove(os.path.join(OUT, "papillon_body.npz")); gold = [(b["v"], b["f"], b["n"])]
+    sdf.mesh(d, ax, h, "papillon_body", soft=.012); body = os.path.join(OUT, "papillon_body.npz")
+    with np.load(body) as b:
+        gold = [(b["v"], b["f"], b["n"])]
+    os.remove(body)
     rng = np.random.default_rng(4); bead = ball(1, 26); st = brilliant(23.6 / U, table=.55, crown=.30); stones = []
     for x, y, *s in mir(BEADS):
         k = (s[0] if s else 8.2) / U; gold += [move((bead[0] * [k, k, k * 1.15], bead[1], bead[2]), (x, y, FLOOR + .095)), move(lathe([(k * .95, .10), (k * 1.05, 0), (k * 1.25, -.05)], 20), (x, y, FLOOR))]
