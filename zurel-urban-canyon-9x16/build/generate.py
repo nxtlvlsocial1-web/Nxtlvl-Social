@@ -48,6 +48,7 @@ T.update({"gps": wd("lies", "gps"), "glass": wd("fall", "glass"), "itslate": wd(
           "hits": [h[1] for h in TRK["beam_hits"]]})
 
 NOCAP = {"wstreet", "wturn"}
+BREAK = {("counts", "wheels"), ("what", "cams"), ("time", "late"), ("dot", "dot")}   # forced caption breaks (word, line): these ran past the 60 px margins
 KEY = {("gps", "lies"), ("lies", "lies"), ("signal", "fall"), ("glass", "fall"), ("bounces", "bounce"),
        ("late", "late"), ("wrong", "wrong"), ("sky", "trust"), ("wheels", "wheels"), ("turn", "turn"),
        ("cameras", "cams"), ("map", "cams"), ("drifts", "drift"), ("together", "hold"), ("hold", "hold"),
@@ -66,7 +67,7 @@ def captions():
         for w in ws:
             cur.append(w)
             txt = " ".join(x["w"] for x in cur)
-            if re.search(r"[.!?,:]$", w["w"]) or (len(txt) > 13 and w["w"].lower().strip(".,?") not in weak) or len(txt) > 17:
+            if (w["w"].lower(), k) in BREAK or re.search(r"[.!?,:]$", w["w"]) or (len(txt) > 13 and w["w"].lower().strip(".,?") not in weak) or len(txt) > 17:
                 chunks.append(cur)
                 cur = []
         if cur:
@@ -139,13 +140,15 @@ def readout():
 
 def fusion():
     rows = [("f1", "WHEEL ODOMETRY", "fv1"), ("f2", "INERTIAL (IMU)", "fv2"), ("f3", "CAMERA / MAP", "fv3")]
-    h = ['<div id="fus" class="box"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>'
+    h = ['<div id="fusw"><div id="fus" class="box"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>'
          '<div class="row"><small>SENSOR FUSION</small><small class="il">ILLUSTRATIVE</small></div>']
     for rid, name, vid in rows:
         h.append(f'<div class="fr" id="{rid}"><span class="n">{name}</span><span class="v" id="{vid}"></span>'
                  f'<span class="dr" id="{rid}d"></span></div>')
     h.append('<div class="fr fz" id="f4"><span class="n">FUSED ESTIMATE</span><span class="v" id="fv4">LOCKED</span>'
-             '<span class="dr" id="f4d">&#177;0.3 M</span></div></div>')
+             '<span class="dr" id="f4d">&#177;0.3 M</span></div></div></div>')
+    # on the orbit shot the panel sits between the caption and the roof, so the ZUREL lettering on the tail stays clear
+    add(f'tl.set("#fusw",{{y:-762}},{SH["S11"][0]:.3f});')
     fade_box("#fus", T["wheels"] - .05, SH["S11"][1] + .05)
     for rid, t0 in (("#f1", T["wheels"]), ("#f2", T["turn"]), ("#f3", T["matches"]), ("#f4", T["together"] + .1)):
         HIDE.append(rid)
@@ -200,7 +203,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .cap .k { text-shadow: none; }
 .imp { position: absolute; left: 0; right: 0; top: 1170px; text-align: center; transform-origin: 50% 60%; }
 .imp small { display: block; font: 500 28px/1 "IBM Plex Mono"; letter-spacing: 4px; color: #FFB4AC; margin-bottom: 14px; text-shadow: 0 2px 12px rgba(0,0,0,.9); }
-.imp b { display: block; font: 800 168px/.92 "Barlow Condensed"; letter-spacing: 3px; color: #FFFFFF; text-shadow: 0 0 40px rgba(255,90,78,.7), 0 8px 40px rgba(0,0,0,.85); }
+.imp b { display: block; font: 800 154px/.92 "Barlow Condensed"; letter-spacing: 3px; color: #FFFFFF; text-shadow: 0 0 40px rgba(255,90,78,.7), 0 8px 40px rgba(0,0,0,.85); }
 #rej { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; }
 #rej .gps { position: relative; display: inline-block; padding: 6px 34px 10px; font: 800 132px/1 "Barlow Condensed"; letter-spacing: 8px; color: #F5F7FA; border: 2px solid rgba(255,90,78,.85); background: rgba(10,4,4,.55); text-shadow: 0 6px 30px rgba(0,0,0,.8); }
 #rej .gps i { position: absolute; left: -10px; right: -10px; top: 50%; height: 8px; margin-top: -4px; background: #FF5A4E; transform-origin: 0 50%; transform: rotate(-12deg); box-shadow: 0 0 20px rgba(255,90,78,.8); }
@@ -209,19 +212,20 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
 .box > i { position: absolute; width: 14px; height: 14px; border-color: #73B7FF; border-style: solid; border-width: 0; }
 .box .tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; } .box .tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; }
 .box .bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; } .box .br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
-.box .row { display: flex; justify-content: space-between; font: 500 19px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #A6ACB2; }
+.box .row { display: flex; justify-content: space-between; font: 500 21px/1 "IBM Plex Mono"; letter-spacing: 3px; color: #A6ACB2; }
 .box .row .il { color: #7E8A96; }
 #sig { top: 1290px; }
 #sig .two { display: flex; justify-content: space-between; margin: 12px 0 10px; }
 #sig .two > div { width: 48%; }
-#sig .two small { display: block; font: 500 17px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #8E99A4; margin-bottom: 6px; }
+#sig .two small { display: block; font: 500 21px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #8E99A4; margin-bottom: 6px; }
 #sig .two b { display: block; font: 800 72px/1 "Barlow Condensed"; letter-spacing: 2px; color: #F5F7FA; font-variant-numeric: tabular-nums; }
 #sig .two b.bad { color: #FF7A6E; text-shadow: 0 0 26px rgba(255,90,78,.5); }
-#sig .foot { display: flex; justify-content: space-between; align-items: center; font: 500 19px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #DCE6F0; }
+#sig .foot { display: flex; justify-content: space-between; align-items: center; font: 500 21px/1 "IBM Plex Mono"; letter-spacing: 2px; color: #DCE6F0; }
 #sig .late { padding: 6px 10px 7px; color: #1A0604; background: #FF5A4E; border-radius: 3px; opacity: 0; }
+#fusw { position: absolute; inset: 0; }
 #fus { top: auto; bottom: 420px; }
 #fus .fr { display: none; }
-#fus .fr { display: flex; align-items: center; margin-top: 12px; padding: 9px 12px 10px; border: 1px solid rgba(245,247,250,.16); font: 500 21px/1 "IBM Plex Mono"; letter-spacing: 2px; }
+#fus .fr { display: flex; align-items: center; margin-top: 11px; padding: 8px 12px 9px; border: 1px solid rgba(245,247,250,.16); font: 500 26px/1 "IBM Plex Mono"; letter-spacing: 2px; }
 #fus .fr .n { flex: 0 0 300px; color: #DCE6F0; }
 #fus .fr .v { flex: 1; color: #F5F7FA; font-variant-numeric: tabular-nums; }
 #fus .fr .dr { flex: 0 0 140px; text-align: right; color: #FF8F84; font-variant-numeric: tabular-nums; }
