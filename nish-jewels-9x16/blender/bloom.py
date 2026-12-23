@@ -155,8 +155,10 @@ def main():
         for k, (g, l) in enumerate(gob):
             g.location = l + Vector((.35 * math.sin(2 * math.pi * t / DUR + k), 0, .2 * math.cos(2 * math.pi * t / DUR + k))); g.rotation_euler = (0, .06 * math.sin(2 * math.pi * t / DUR * 2 + k), 0)
         lit = soft(tl, .1, 2.2) if name in ("open", "end") else 1; sun.energy = 1.1 + 3.6 * lit
-        if name in ("open", "end"):
-            u = soft(tl, -1.4, 3.7) if name == "open" else soft(tl, -1.4, 3.7); aim(C, mix((-1.0, -9.6, 3.3), (.30, -9.0, 4.4), u), mix((0, 0, 2.25), (0, -.3, 2.45), u), 74, heart + Vector((0, -.2, 0)), 2.0)
+        if name == "end":  # wider, with clear wall above the bud for the logo
+            aim(C, mix((-.75, -13.2, 4.1), (-.45, -12.7, 4.0), p), (0, .2, 3.18), 74, heart + Vector((0, -.2, 0)), 1.6)
+        elif name == "open":
+            u = soft(tl, -1.4, 3.7); aim(C, mix((-1.0, -9.6, 3.3), (.30, -9.0, 4.4), u), mix((0, 0, 2.25), (0, -.3, 2.45), u), 74, heart + Vector((0, -.2, 0)), 2.0)
         elif name == "macro":
             aim(C, mix((-1.7, -3.1, 5.0), (-.8, -3.2, 5.3), p), heart + mix((.10, 0, -.05), (.0, 0, 0), p), 85, heart + Vector((0, -.05, .08)), 2.2)
         else:
