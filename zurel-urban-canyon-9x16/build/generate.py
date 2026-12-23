@@ -148,7 +148,7 @@ def fusion():
     h.append('<div class="fr fz" id="f4"><span class="n">FUSED ESTIMATE</span><span class="v" id="fv4">LOCKED</span>'
              '<span class="dr" id="f4d">&#177;0.3 M</span></div></div></div>')
     # on the orbit shot the panel sits between the caption and the roof, so the ZUREL lettering on the tail stays clear
-    add(f'tl.set("#fusw",{{y:-762}},{SH["S11"][0]:.3f});')
+    add(f'tl.set("#fusw",{{y:-742}},{SH["S11"][0]:.3f});')
     fade_box("#fus", T["wheels"] - .05, SH["S11"][1] + .05)
     for rid, t0 in (("#f1", T["wheels"]), ("#f2", T["turn"]), ("#f3", T["matches"]), ("#f4", T["together"] + .1)):
         HIDE.append(rid)
