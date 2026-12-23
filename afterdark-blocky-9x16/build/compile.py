@@ -110,7 +110,8 @@ def main(name, l1, l2, specs, *keys):
               "[b]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0[v0];[v0][1:v]overlay=0:0,format=yuv420p[v]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-loop", "1", "-i", png, "-filter_complex", fc, "-map", "[v]", "-map", "0:a",
                         "-shortest", "-r", "24", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M",
-                        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", seg], check=True)
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", seg + ".tmp.mp4"], check=True)
+        os.replace(seg + ".tmp.mp4", seg)                  # only a whole segment is kept, so a stopped run resumes cleanly
         print("segment", i + 1, k, flush=True)
     lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
     out = os.path.join(ROOT, "renders", f"afterdark_blocks-{name}_16x9.mp4")

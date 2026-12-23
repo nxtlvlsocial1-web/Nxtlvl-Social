@@ -58,7 +58,7 @@
    "text": "Waving goodbye.",
    "shots": ["wave"],
    "pause": 0.8,
-   "ov": [{"kind": "stamp", "text": "WAVING GOODBYE", "at": 0, "y": 620}]
+   "ov": [{"kind": "stamp", "text": "WAVING GOODBYE", "at": 0, "y": 1020}]
   },
   {
    "text": "Then the doors closed, and the bus kept going.",

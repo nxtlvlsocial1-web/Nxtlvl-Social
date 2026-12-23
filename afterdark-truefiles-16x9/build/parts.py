@@ -158,9 +158,9 @@ def write_ass(tl, meta, parts, p, path):
         if k == "label":
             E(max(a, h1), b, "Label", r"{\an5\pos(540,400)\fad(150,150)}" + o["text"], 3)
         elif k == "stamp":
-            A.stamp(E, a, b, o["text"], 540, o.get("y", 760), 880, 140)
+            A.stamp(E, a, b, o["text"], 540, o.get("ty", o.get("y", 760)), 880, 140)
         elif k == "fact":
-            y = o.get("y", 520)
+            y = o.get("ty", o.get("y", 520))           # ty: the height in the 9:16 parts, where y is the long-form's
             fs = o.get("rfs", min(150, int(1450 / max(8, len(o["text"])))))
             E(a, b, "Big", r"{\q2\pos(540," + str(y) + r")\fs" + str(fs) + r"\fscx140\fscy140\alpha&HFF&\t(0,140,\fscx100\fscy100\alpha&H00&)\fad(0,150)}" + o["text"], 3)
             if o.get("sub"):

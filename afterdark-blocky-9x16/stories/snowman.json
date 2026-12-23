@@ -32,7 +32,7 @@
      "kind": "stamp",
      "text": "MONDAY",
      "at": 3,
-     "y": 620
+     "y": 1050
     }
    ]
   },
@@ -47,7 +47,7 @@
      "kind": "stamp",
      "text": "TUESDAY",
      "at": 0,
-     "y": 620
+     "y": 1050
     }
    ]
   },
@@ -62,7 +62,7 @@
      "kind": "stamp",
      "text": "WEDNESDAY",
      "at": 0,
-     "y": 620
+     "y": 1050
     }
    ]
   },
@@ -117,7 +117,7 @@
      "kind": "stamp",
      "text": "3:12 AM",
      "at": 1,
-     "y": 620
+     "y": 1050
     }
    ]
   },
@@ -147,7 +147,7 @@
      "kind": "stamp",
      "text": "INSIDE",
      "at": 4,
-     "y": 620
+     "y": 1050
     }
    ]
   },

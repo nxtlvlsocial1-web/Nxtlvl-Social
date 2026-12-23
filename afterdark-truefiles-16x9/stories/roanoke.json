@@ -162,7 +162,8 @@
      "text": "VIRGINIA DARE",
      "sub": "the first English child born in the Americas",
      "at": 0,
-     "x": 1380
+     "x": 1380,
+     "ty": 1000
     }
    ]
   },
@@ -267,7 +268,8 @@
     {
      "kind": "stamp",
      "text": "NO ANSWER",
-     "at": 2
+     "at": 2,
+     "ty": 520
     }
    ]
   },

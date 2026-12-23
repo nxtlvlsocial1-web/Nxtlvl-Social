@@ -298,9 +298,9 @@ STORY = {
                    "whoosh": ["list", "monitor", "clock", "morning", "end"]},
     "downstairs": {"fn": downstairs, "root": 39, "brand_off": [("text1", 3.0), "text2", "shadow", ("text3", 1.15)], "pulse": [("stop", "shadow")],
                    "beds": {"landing": "night", "hide": "room", "front": "night", "both": "room"}, "bed0": "room", "whoosh": ["text2", "runup", "front", "end"]},
-    "lastbus": {"fn": lastbus, "root": 37, "brand_from": "stare", "brand_off": [], "pulse": [("turn", "driver"), ("window", "wave")],
+    "lastbus": {"fn": lastbus, "root": 37, "endy": 1150, "brand_from": "stare", "brand_off": [], "pulse": [("turn", "driver"), ("window", "wave")],
                 "beds": {"doors": "idle", "window": "night", "wave": "night", "away": "night"}, "bed0": "bus", "whoosh": ["stare", "turn", "doors", "away", "end"]},
-    "snowman": {"fn": snowman, "root": 36, "brand_from": "build", "brand_off": [], "pulse": [("wed", "tracks"), ("drip", "end")],
+    "snowman": {"fn": snowman, "root": 36, "brand_from": "build", "brand_off": ["glitch", "gone"], "pulse": [("wed", "tracks"), ("drip", "end")],
                 "beds": {"phone": "room"}, "bed0": "outside", "whoosh": ["build", "wed", "phone", "drip", "closet", "end"]},
     "present": {"fn": present, "root": 38, "brand_from": "count", "brand_off": [], "pulse": [("breathe", "run"), ("paper", "room")],
                 "beds": {"run": "night", "room": "night", "end": "night"}, "bed0": "fire", "whoosh": ["count", "run", "twelve", "paper", "end"]},
@@ -515,6 +515,8 @@ def write_ass(tl, D, path):
         a, b = CS[k]["s"] + off, CS[k]["e"]; seg = segs[-1]
         if seg[0] < a < seg[1]:
             segs[-1] = [seg[0], a]; segs.append([b, seg[1]])
+        elif a <= seg[0] < b:                        # a shot right after one already off: start the header after it
+            segs[-1] = [b, seg[1]]
     for a, b in segs:
         E(a, b, "Brand", r"{\pos(540,282)\fad(250,200)}AFTERDARK BLOCKS")
         E(a, b, "Tag", r"{\pos(540,322)\fad(250,200)}" + f"{tl['file']}  ·  {tl['title'].upper()}")
