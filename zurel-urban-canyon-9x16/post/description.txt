@@ -1,0 +1,19 @@
+Follow ZUREL for more systems breakdowns.
+
+In a city like this, GPS lies. The signal falls from space and hits glass. It bounces from tower to tower, and by the time it reaches the car it's late. Late means wrong: wrong street, wrong turn.
+
+So the car stops trusting the sky and leans on what it carries itself:
+
+1. Wheel odometry counts every turn of the wheels.
+2. An inertial sensor feels every turn of the car.
+3. Cameras match what they see to the map.
+
+Each one drifts on its own. Together, they hold. The dot stops jumping, street by street.
+
+That's navigation without GPS.
+
+Educational explainer. A generic vehicle in a fictional city, rendered in Blender; the delay, error and drift figures on screen are illustrative.
+
+#navigation #sensorfusion #gps #systemsengineering #autonomousvehicles
+
+gps multipath explained, why gps fails in cities, urban canyon gps error, sensor fusion explained, dead reckoning navigation, how cars navigate without gps

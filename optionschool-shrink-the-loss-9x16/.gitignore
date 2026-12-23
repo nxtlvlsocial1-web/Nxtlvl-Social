@@ -1,0 +1,7 @@
+renders/
+plates/
+source/
+.hyperframes/
+assets/audio/*.wav
+__pycache__/
+stills/

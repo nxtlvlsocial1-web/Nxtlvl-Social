@@ -1,0 +1,165 @@
+[   2.06-   8.38] When markets are volatile, it is the strength of the strategy and strength of our understanding of
+[   8.38-  15.38] trades that can give us profits. Otherwise, volatile markets can be very punishing for
+[  15.38-  21.16] any kind of casual trading. In this video, let us check whether the iron butterfly strategy worked in
+[  21.16-  27.42] the volatile month of October or not. Again, this is one of the best part of our strategies wherein
+[  27.42-  32.34] it contributes really well in generating 1 lakh rupees per month. So, let me come to 1st
+[  32.34-  37.90] October morning 9 30 and we will be taking a monthly rate. Iron butterfly per se requires
+[  37.90-  45.68] me to sell 50 50 delta call and put. So, here I will see what is the delta of this call 22 6 50
+[  45.68-  51.52] it is 50 and what is the delta of this put it is minus 50. So, I will sell this call and I will
+[  51.52-  59.84] sell this put also here one thing we must notice that market is at around 22 539 but we are not
+[  59.84-  67.22] selling 22 550 we are selling 22 650 because selling a 50 50 delta is important that makes the
+[  67.22-  74.86] trade much more balanced now once i have sold 22 650 call and 22 650 put i am getting around 600
+[  74.86-  82.08] rupees in the trade so what i will do i will buy a protection at 550 points from 22650 so 550
+[  82.08-  88.90] points up i will buy a call and 550 points down i will buy a put i will buy a call of 23200
+[  88.90- 100.26] and 22650 minus 550 is 26100 i will buy a put of 26100 this is a balanced trade this trade requires
+[ 100.26- 107.42] around 1.13 lakhs in margin this is again estimated margin this can be little bit different
+[ 107.42- 113.74] depending upon what are the market conditions in this case my max loss is 10 000 rupees my max
+[ 113.74- 118.76] profit is 25 000 rupees when i am deploying something like 1 lakh rupees i need to get a
+[ 118.76- 123.72] profit of somewhere close to 2 to 3 000 rupees so that i am making 2 to 3 percent profit on the
+[ 123.72- 129.98] deployed capital and iron butterfly always has a very good risk reward 1 is to 2.4 this loss can
+[ 129.98- 136.68] be reduced by shrinking the purchase call and purchase put but as of now to start with we will
+[ 136.68- 143.02] start with this and during the trade we will see what can be done to reduce this loss but one
+[ 143.02- 147.58] adjustment and this loss can be reduced by more than 50 percent now again suppose we are deploying
+[ 147.58- 153.70] 10 lakh rupees in this so i will deploy four five six seven eight lots i am not going for nine
+[ 153.70- 160.66] lots also because 8 lots it is showing a margin of 8.97 lakhs 1 lakh rupee i am just keeping in
+[ 160.66- 166.52] hand in case the margin requirement changes so let me again give you the framework of the trade
+[ 166.52- 172.86] we are deploying 10 lakh rupees in this trade we are expecting to make 25 000 to 35 000 rupees in
+[ 172.86- 178.54] this trade we are allocating 10 lakhs but we are deploying 8.97 only keeping 1 lakh rupees as a
+[ 178.54- 187.90] cushion what is the trade 22650 put is sold 22650 call is sold on upside 23200 call is purchased
+[ 187.90- 196.46] and on downside 22100 put is purchased all the strikes 88 lots are done 8 lots of selling 8 lots
+[ 196.46- 205.30] of buying max loss is 83000 max profit is 20000 we are looking for something close to 25 to 35000
+[ 205.30- 209.90] profit in this trade welcome to another video by the option school this is your friend pradeep
+[ 209.90- 215.82] singla you can join our youtube whatsapp community link is given in the description let us see how
+[ 215.82- 221.82] market behaves again there are three zones in this trade two red areas on left hand side which
+[ 221.82- 228.94] means in case market falls below 22 261 there can be a loss in case market goes above 23039 there
+[ 228.94- 235.86] can again be a loss and if market stays within 22 261 and 23039 which is this green zone green
+[ 235.86- 242.00] triangle in that case there will be a profit and as and when market makes any move we will try to
+[ 242.00- 249.02] adjust the trade so as to reduce this maximum loss our first aim is i am not going to bear this kind
+[ 249.02- 255.36] of a loss not at all and as soon as i get my desired profit i will definitely square off the
+[ 255.36- 262.32] trade and book profit let us see how trade goes next day market is making a very small move so
+[ 262.32- 268.34] trade is giving me 2500 rupees profit no change at all as of now next day no change now here if
+[ 268.34- 273.88] you see we have made the trade on 1st october but 2nd october 3rd october 4th october all three were
+[ 273.88- 279.72] holidays so 5th and 6th october is although it is 6th day of the calendar but it is just the
+[ 279.72- 285.44] third day for the trade third day trade is still very much okay not much change in the market
+[ 285.44- 291.80] market is very well within the green profitable zone of the trade so no need to do anything we
+[ 291.80- 297.20] will do adjustments as and when we are seeing that okay the break-even point is getting breached
+[ 297.20- 303.68] on any side next day no issue at all trade is giving me 5000 rupees profit do i need to make
+[ 303.68- 308.76] any adjustment not at all because everything looks very comfortable as of now because so far
+[ 308.76- 316.36] market has not made any substantial move little bit of moves are definitely there next day market
+[ 316.36- 321.86] has fallen a bit but still trade is giving me 8 000 rupees i can definitely book my one percent
+[ 321.86- 327.26] profit if i want one percent on whatever capital is deployed but since this is a monthly trade so
+[ 327.26- 332.38] far market is not giving any challenge to my payoff diagram or to the trade i can still continue in
+[ 332.38- 338.10] the trade and try to make more profits next day next day again market has gone down but trade is
+[ 338.10- 344.32] still giving me 11 000 rupees now here i would like to do one adjustment which makes lot of sense
+[ 344.32- 351.02] whenever we are trading iron flight in this case you see my buying of call is 23 200 which is now
+[ 351.02- 358.22] only 40 rupees i purchased it at 99.7 it has now reduced to 40 rupees whenever market has gone
+[ 358.22- 365.82] down it makes lot of sense to reduce the upside loss because that will be much cheaper to do that
+[ 365.82- 370.76] so what i will do i will just scare off this eight lots i'll go back to option chain i have
+[ 370.76- 377.66] scared off 23 200 which was in 40 rupees i am giving another 13 14 rupees only to the trade
+[ 377.66- 384.10] and i am buying 23 100 just see what will be the impact of this change now once i have done that
+[ 384.10- 391.60] my upside loss has reduced upside loss is no more that 80 000 rupees it is now maximum 38 000
+[ 391.60- 397.22] rupees so i have reduced the upside loss by 50 60 percent in case market makes a up move what
+[ 397.22- 401.74] happened to downside definitely downside loss has slightly increased from 80 000 rupees it has
+[ 401.74- 408.10] gone to 90 000 rupees whatever 14 rupees i have paid on the call side that has got added on the
+[ 408.10- 413.24] port side but whenever market goes up we will do the same thing on the port side whenever market
+[ 413.24- 419.04] goes down we will do this same thing on the call side this is known as reverse harvey method if
+[ 419.04- 423.40] market breaches my lower break-even point definitely i need to do adjustment on the
+[ 423.40- 429.92] downside also let us see how things pan out as of now we are having 11,596 profit in the trade
+[ 429.92- 436.86] it is showing booked loss as 30,000 rupees but let me tell you this 11,000 rupees is the profit
+[ 436.86- 443.10] even after that 30,000 rupees loss so this is the main number we need to be focusing on let us see
+[ 443.10- 449.38] next day what happened market has recovered a bit and now the trade is making 19,656 for me at
+[ 449.38- 455.36] this stage definitely out of eight lots i can try to book two to three to four lots that will reduce
+[ 455.36- 461.22] any kind of a potential loss in the trade but let us say this is a stage at which we have not
+[ 461.22- 466.94] made much money then what is the process we need to follow it is very important to make adjustments
+[ 466.94- 473.38] at the right time let us see next again market has tanked down a bit 21 000 rupees profit things are
+[ 473.38- 478.72] going pretty well let's see next sudden up move in the market sudden up move in the market means
+[ 478.72- 486.38] now i have an opportunity to shift my puts my purchase put was at 61 rupees now i purchased it
+[ 486.38- 491.48] at 130 it is giving me a loss overall the trade is still giving me profit in spite of this loss
+[ 491.48- 496.86] so what i will do i will take this as an opportunity to make overall a very favorable
+[ 496.86- 504.74] trade i will scare off this 22100 put and i will try to bring it to 22200 shrinking the trade and
+[ 504.74- 510.70] reducing the chances of loss in the trade so i've scared off that in 61.8 i am giving another 15
+[ 510.70- 516.70] rupees to the market and buying this in 76 rupees see how it will change payoff diagram now if you
+[ 516.70- 522.74] see my max loss is 46 000 my max loss when we started the trade was around 83 000 we brought
+[ 522.74- 528.56] the purchased call down when it was possible to do that in just 10 15 rupees and when it was possible
+[ 528.56- 534.98] to shift the put we have shifted that also now the max loss is 46 000 rupees one more adjustment we
+[ 534.98- 541.70] will remove all the loss from the trade as of now it is giving me a good 24 000 rupees i am looking
+[ 541.70- 547.38] for 30 000 rupees not more than that in case before any big move i get that money i will
+[ 547.38- 553.06] definitely book my profit profit booked is my profit profit on screen can go away anytime so
+[ 553.06- 558.62] as i said in volatile markets it is important to know your strategy to know your adjustments
+[ 558.62- 564.88] very very deeply we have created a complete course on ironfly where we have given exact
+[ 564.88- 571.30] entry rules exact adjustment rules when to adjust how to adjust how to lock your profit
+[ 571.30- 579.34] how to book your profit all the rules are back tested for 12 different months in 12 months you
+[ 579.34- 586.40] see almost all the cycles of market a big down move a big up move up move and then down move so
+[ 586.40- 593.50] when you see rule-based trading for 12 different months your know-how of the strategy increases
+[ 593.50- 598.78] exponentially if you are interested in enrolling for the post you can contact us on the numbers
+[ 598.78- 603.66] given on the screen i am leaving these numbers in the description of this video also in addition to
+[ 603.66- 609.70] iron fly we have similarly done a course for iron condor as well as double calendar spell so it is
+[ 609.70- 615.92] 14th october expiry is 27th october we still have few days we are already making decent profit
+[ 615.92- 621.64] one of the options available with me is out of eight lots i can book few lots or i can still
+[ 621.64- 627.80] wait and see whether the trade can give me some more profit i am not very very far away from my
+[ 627.80- 634.30] desired profit level let us see for another day next day market has gone up of it now i'm making
+[ 634.30- 639.18] 23 000 rupees it is slightly lesser than what i was making the previous day because whenever market
+[ 639.18- 645.16] will make a move outside this green zone definitely it will cause me pain and whenever market remains
+[ 645.16- 650.50] within this green triangle it will be increasing my profit my maximum profit can still be 1.88
+[ 650.50- 656.28] lakhs in this trade next day again market has made a big move and it is now sort of challenging
+[ 656.28- 661.46] me on the upside it is very very close to my upper break-even point the trade is giving me
+[ 661.46- 669.46] 17 000 rupees 17 940 as a profit even on a margin allocation of 10 lakh rupees it is almost 1.7 to
+[ 669.46- 675.60] 1.8 percent but i will wait now here there are two things we must notice that blue line break-even
+[ 675.60- 681.50] is quite far away green line break-even point is slightly far away not very far away so i can
+[ 681.50- 687.12] definitely wait up to blue line breakeven point if that happens then definitely we will do the
+[ 687.12- 691.64] adjustment right let us see for two hours only so that because we are very close to
+[ 691.64- 697.26] upper breakeven point in case market really makes a big move we are able to adjust next two hours
+[ 697.26- 703.78] okay it is almost there let me wait for another two hours okay okay it has not broken my upper
+[ 703.78- 710.64] breakeven point although it has almost taken all the profit let me make it at 9 30 to be consistent
+[ 710.64- 714.30] So we are not in a hurry to make any kind of an adjustment.
+[ 714.60- 717.48] Still, it is not giving me any reason to do the adjustments.
+[ 717.74- 719.88] This is the strength of monthly strategies.
+[ 720.10- 721.58] Right now, it looks okay.
+[ 721.66- 722.92] Let me see for another two hours.
+[ 723.22- 729.58] Okay, it is just hovering around breaking my upper blue line breakeven point and between green line breakeven point.
+[ 729.66- 730.66] Trade is still profitable.
+[ 730.66- 736.02] If I am worried, I can definitely close the trade or otherwise I can still continue on next two hours only.
+[ 736.16- 738.00] Okay, it has now gone down substantially.
+[ 738.00- 744.22] the trade is giving me excellent profit 30 000 rupees as we said we can create four buckets of
+[ 744.22- 750.02] 10 lakhs each and if each bucket gives you 25 to 30 000 rupees we are good to go for 1 lakh
+[ 750.02- 755.68] rupees profit a month so this time also this trade has worked well for us let us see next two
+[ 755.68- 762.14] hours 28 000 next 30 minutes again it has become slightly challenging let us see next again it has
+[ 762.14- 769.40] gone back so we have to keep control on our nerve do not over do the adjustment part if i know the
+[ 769.40- 774.94] adjustment that doesn't mean i need to keep on doing unnecessary adjustments next okay now the
+[ 774.94- 781.22] trade is giving me 43 000 rupees profit there is no point at all in holding these trades now it
+[ 781.22- 785.44] has already given all the profit we wanted so even if you have allocated 10 lakh rupees it has
+[ 785.44- 792.66] given me more than four percent even if i say 400 500 rupees my expense what if i want to still hold
+[ 792.66- 798.08] the trade then definitely definitely i should remove all the possibility of loss and how to
+[ 798.08- 803.72] remove that possibility of loss let me show you now again if you see my buying call is 23 100 i
+[ 803.72- 811.46] will secure it off my buying put is 22 200 i will secure it off also and i will bring the call down
+[ 811.46- 820.04] from 23,100 I will bring it down to 23,000 and put from 22,200 I will bring it up to 22,300 and let
+[ 820.04- 825.90] me see what happens if this is the trade now my maximum loss is 12,000 rupees only wherever the
+[ 825.90- 831.34] market goes it is not the expiry of the monthly series we are still six seven days away this
+[ 831.34- 835.50] needs to be done only in case I'm not getting sufficient profit in this case I'm getting
+[ 835.50- 840.32] sufficient profit I'm getting more than sufficient profit but there can be a situation where even at
+[ 840.32- 845.60] this stage desired profit is not there in the trade in that case near the fag end of the series
+[ 845.60- 851.88] it is important to plug all the loophole in the trade definitely what i can do is i can bring this
+[ 851.88- 858.54] call further down by let us say 50 points and i can bring this put up further by 50 points once
+[ 858.54- 865.64] i have done that now there is no scope of loss in the trade even for any wild range there is no loss
+[ 865.64- 871.72] for any range even if market goes 4000 point up and down there will not be a loss in the trade
+[ 871.72- 878.52] max profit can be still 1.58 lakh rupees already we are making 43 now 940 rupees is this the best
+[ 878.52- 883.78] adjustment i will not say yes because there can be many more adjustments to iron fly trade some of
+[ 883.78- 888.58] the finer details we are showing to our members there are three kinds of memberships toss silver
+[ 888.58- 895.46] toss insights and toss premium if you want to know further insights into strategies and in general
+[ 895.46- 900.76] in options trading you can explore our memberships also so what happened to this trade on expiry
+[ 900.76- 906.52] would you like to see that or i can close this trade here and you can go ahead and try to simulate
+[ 906.52- 913.02] these trades yourself it is always better that you do a lot of simulation and if you want this
+[ 913.02- 918.60] simulation software free of cost you can open an account with our broker link is given in the
+[ 918.60- 923.80] description a very similar simulator is available free of cost if you open account with them
+[ 923.80- 929.18] otherwise on very little charges this simulator is available link for that is also given in the
+[ 929.18- 936.62] description so let us not keep things as it is let us see what happens on expiry so that we also know
+[ 936.62- 943.36] not booking profit means what another two hours 30 minutes it is giving me 47 000 rupees let me
+[ 943.36- 951.36] keep it at 9 30 next day 43 000 rupees next day monday it has given me 56 000 rupees which is a
+[ 951.36- 958.86] great profit last day tuesday 71 000 rupees and end of day it is giving 1 lakh 5000 rupees is it
+[ 958.86- 964.06] possible every time not at all not at all not at all i should be very conservative in my approach
+[ 964.06- 969.52] if market would have gone to these levels the profit would have gone down also right leaving
+[ 969.52- 974.58] you here with another very interesting video hope you will definitely like it please like this video
+[ 974.58- 981.04] also to improve the reach of the video do subscribe to the channel and click that bell icon so that
+[ 981.04- 985.44] you are amongst the first few who are able to see the new strategy video. Feel free to write
+[ 985.44- 991.00] your questions, comments, suggestions in the comment section. We will try to answer each
+[ 991.00- 994.26] and every comment as soon as possible. See you in the next video.

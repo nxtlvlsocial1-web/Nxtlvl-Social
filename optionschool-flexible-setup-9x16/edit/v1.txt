@@ -1,0 +1,135 @@
+[   2.13-   5.73] When markets are tough, trader needs to be tougher.
+[   6.17-   8.35] Options trading is a zero-sum game.
+[   8.61-  12.53] If my setup, if my strategy, if my adjustments are weak,
+[  12.73-  14.71] definitely we will be on the losing side.
+[  14.83-  20.53] But if our setup is strong, even in tough markets, we will be on the winning side.
+[  20.79-  24.81] This one strategy generally wins whether you make it on the call side,
+[  24.95-  26.77] whether you make it on the put side.
+[  26.95-  29.37] I have shown you in my earlier videos also,
+[  29.37-  35.83] this is one of the great consistent profit generators for a trader who understands the
+[  35.83-  41.11] adjustments well let me show you how this panned out in the volatile month of october i am on the
+[  41.11-  49.43] first day of october month morning 9 30 market is around 22 5 39 so i will go to monthly options
+[  49.43-  59.85] that is 27th of october i will buy 22 700 call one lot and i will sell let's say 23 000 call
+[  59.85-  66.35] i will sell three lots of this not one lot i will sell three lots of this one two and three i will
+[  66.35-  71.89] tell you the logic also how i am selecting the strike and what should be the gap between the
+[  71.89-  78.53] strike but these are only two legs the third leg is i will buy 23 150 and i will buy two lots of
+[  78.53-  86.87] this see this trade now this trade is i am buying one lot of 22,700 call and giving 281 rupees to
+[  86.87-  95.41] the market whenever i buy i need to give money i am selling three lots of 23,000 and taking 157.8
+[  95.41- 104.09] in each lot so 157 plus 157 plus 157 this is helping me to take credit from the market and i do not
+[ 104.09- 111.11] want any kind of unlimited loss so i am buying two lots of 23001 this gives me a very balanced
+[ 111.11- 116.63] payoff diagram if you see there are three zones in this payoff diagram the lower zone the red area
+[ 116.63- 124.01] here i can lose maximum 2138 there is a middle area in which i can make maximum 17 000 rupees
+[ 124.01- 129.85] and there is a upper area in which again i can lose maximum 2000 rupees this trade is requiring
+[ 129.85- 135.87] a margin of 1.24 lakh rupees so even if you're a trader with small capital these kind of trades
+[ 135.87- 141.45] can be done because we do not know at the start of the month whether the market will go up or
+[ 141.45- 148.01] whether the market will go down but we are always with the market so as the market moves we will
+[ 148.01- 155.49] see how we are doing the adjustments in the trade and the trade is created so well it gives me lot
+[ 155.49- 161.63] of bandwidth to do right kind of adjustment that is the strength of this strategy welcome to another
+[ 161.63- 166.91] video by the option school this is your friend pradeep singla you can join our youtube whatsapp
+[ 166.91- 173.05] community in this community we give you a pre-market releases report every morning link to join the
+[ 173.05- 178.63] community is given in the description now biggest thing is my risk is very very defined only 2000
+[ 178.63- 183.97] rupees whatever happens to the market now once i have created a strategy where my risk is so defined
+[ 183.97- 189.09] i can sleep peacefully i am not bothered with every five minutes move of the market 10 minutes
+[ 189.09- 194.87] move of the market positional traders do not need to see market so frequently so on 1st of october
+[ 194.87- 201.33] i am creating a trade for 27th of october expiry so that doesn't mean that from 1st of october
+[ 201.33- 207.19] till 27th of october i will be sitting glued to the screen and seeing every move of the market
+[ 207.19- 212.97] not at all required i know my maximum loss is defined even if i am in office i am not able to
+[ 212.97- 218.43] do anything my maximum loss in this is 2000 rupees and whether i should do it in one lot or whether
+[ 218.43- 222.79] i should be doing in multiple lots that totally depends upon what kind of capital is available
+[ 222.79- 228.71] to you when you do it in let us say four five lots what happens your brokerage cost gets
+[ 228.71- 234.55] drastically reduced because most of the times we are paying 20 rupees per order so i will do at
+[ 234.55- 240.51] least in three lots so that brokerage per lot to me is now six rupees only six to 6.5 rupees
+[ 240.51- 246.71] that is the only saving and now my total investment is 3.72 lakhs my maximum loss is
+[ 246.71- 254.09] 6400 rupees in 3.72 lakhs my maximum loss is 6400 rupees if i don't do anything else there is more
+[ 254.09- 261.49] risk in even buying stocks 1.7 percent it can fall within half an hour also and you cannot do anything
+[ 261.49- 266.75] in this case you can do a lot of things so that is the trick in options trading with proper strategy
+[ 266.75- 273.03] know-how you can do lot of things to mitigate all the losses but you can definitely do lot of
+[ 273.03- 279.69] wrong things also to attract losses so we should be very careful with what kind of strategy we are
+[ 279.69- 285.33] doing what kind of adjustments we are doing and what kind of time frame we are choosing for our
+[ 285.33- 291.35] strategies for me personally there are three strategies which i have decided based on market
+[ 291.35- 296.83] environment although all three strategies i'm able to do almost every month even if the market
+[ 296.83- 302.73] is very volatile then also so iron condor iron fly and double clander spread whenever weeks is low
+[ 302.73- 308.01] i prefer to use more of a double clander spread that doesn't mean when weeks is high i'm not at
+[ 308.01- 314.61] all using it so if i'm saying i'm dividing my capital into three parts when weeks is low maybe
+[ 314.61- 321.01] 50 will be taken by double clander spread and when weeks is high 50 is allocated to ironwood
+[ 321.01- 328.83] And when Wix is, you can say in the middle range, then 33%, 33%, 33% to Ironfly, Ironcondor and Double Films.
+[ 328.99- 330.95] So that is the whole playbook.
+[ 331.15- 339.65] And chances are all three strategies with proper adjustments and proper locking techniques give you really decent returns even in very volatile market.
+[ 339.75- 342.97] So we have developed courses for all these three strategies.
+[ 343.33- 348.57] If you are interested in an ruling for these courses, you can contact us on the numbers given on the screen.
+[ 348.57- 355.41] we are giving you a complete framework plus 12 months of step-by-step backtesting of these
+[ 355.41- 362.79] strategies that backtesting that simulation makes execution crystal clear to you i am also leaving
+[ 362.79- 367.45] these numbers in the description of the video for easier access now let us see let us see how
+[ 367.45- 372.85] this strategy pans out where the market goes up where the market goes down i am very much clear
+[ 372.85- 379.53] about my max loss and what i am looking for is in 3.72 even if i am able to make two percent that
+[ 379.53- 384.41] would mean i am able to make somewhere close to seven thousand rupees or eight thousand rupees in
+[ 384.41- 389.63] this day two percent per month means 24 percent in a year and obviously we are not trading in cash
+[ 389.63- 394.39] we are using that money which is giving us some interest also so let us see what happens next
+[ 394.39- 400.41] day okay market has slightly gone up trade is already giving me a little bit of profit nothing
+[ 400.41- 406.23] to be done we are waiting for the market to take the first action and then based on whatever market
+[ 406.23- 411.11] is doing we will decide what to do in the trade next day nothing is happening trade is giving me
+[ 411.11- 417.41] little bit of profit which is okay next day again it is not moving anywhere not going up not going
+[ 417.41- 424.31] down so initial few days of the month seems to be very very sideways which is not bad for the strategy
+[ 424.31- 428.47] if you see overall payoff diagram we are still in the negative zone but the blue line is saying
+[ 428.47- 433.79] not to do any adjustments so we are not doing any adjustment at all let's see next day okay
+[ 433.79- 440.13] market is falling a bit i am still into a small profit which is perfectly okay as of now blue
+[ 440.13- 445.89] line is not saying me to do any adjustment on the downside upside in any case as of now there is no
+[ 445.89- 452.95] issue next day so because this is a positional trade because i know my maximum loss i can
+[ 452.95- 459.29] peacefully sit without wasting any money on lot of adjustment as of now also there seems to be
+[ 459.29- 463.63] no hurry we are still having some margin on the downside and we are having a lot of time
+[ 463.63- 470.33] this is 9th october only market expiry for this trade is 27th so i can anytime do some adjustment
+[ 470.33- 477.03] to bring this 645 back into the system next day okay again market is coming up it is moving
+[ 477.03- 481.99] towards that profitable zone i need not worry i am already making 2000 rupees in the profit
+[ 481.99- 489.15] my aim is to make at least 1.5 to 2 percent as soon as i get that i will definitely get out of
+[ 489.15- 496.11] the trade or lock profit next day okay nothing is happening next day again it is very much in
+[ 496.11- 505.01] the range now i'm making 2770 which is okay next day now i am making 3081 so no adjustments so far
+[ 505.01- 511.39] nothing we have changed so far and the trade is giving me 3000 rupees profit which is roughly
+[ 511.39- 518.07] around 1% already 15th october is gone now onwards i need to see that how i can adjust the trade
+[ 518.07- 525.47] as it when required next day now the trade is giving me a decent 33.92 as a profit definitely
+[ 525.47- 532.47] i need to see in case market further moves up will it disturb the upside of the trade as of now
+[ 532.47- 539.63] things look very normal i can definitely try to book some profit also but maybe we can wait and
+[ 539.63- 546.09] see if we can make some more profit now without any adjustment on 19th of october i am making
+[ 546.09- 553.03] a decent profit of triple six nine which is 1.7 percent on whatever is the margin required no
+[ 553.03- 558.91] adjustments done so far but definitely this is a very critical point in the trade where i need to
+[ 558.91- 564.25] do some adjustments so that in case market from here moves up or moves down suddenly then i am
+[ 564.25- 569.23] not facing any losses so what is the best adjustment in this case just see it very very
+[ 569.23- 574.41] carefully first thing is i will try to protect my downside to protect my downside what i will do i
+[ 574.41- 581.83] will shift this 22 700 call i will just close this and book profit in this and instead of 22 700
+[ 581.83- 591.77] maybe i will buy something like 22 800 22 700 is 360 rupees 22 800 is 287 rupees so we are saving
+[ 591.77- 598.11] almost 70 rupees per lot and we have three lots see how the payoff diagram changes so downside
+[ 598.11- 606.11] is completely safe what about upside we need to make our upside also safe so we have six lots of
+[ 606.11- 613.09] 23,150 i will square off this and let us try buying 23,100 i'm not giving too much of money to the
+[ 613.09- 619.83] market but this will definitely control my losses so if i buy this 23,100 i need to buy
+[ 619.83- 627.85] six slots three four five once i buy six now i have locked the trade just first day of adjustment
+[ 627.85- 633.57] from first october till 19th october we have not done any adjustment we are seeing there is a
+[ 633.57- 640.01] profit of triple six nine and ultimately we did an adjustment which ensures that i have locked
+[ 640.01- 646.91] profit in this trade now whatever happens to the trade i am not going to lose any money there can
+[ 646.91- 653.93] be a reduction in profit yes but as of now either i can book this profit or i can continue in the
+[ 653.93- 659.73] trade without any worry that there will be any loss in the trade now this is the right kind of
+[ 659.73- 665.79] adjustment for this kind of a strategy i could have done this strategy from put 132 also here
+[ 665.79- 672.03] i am showing you call 132 definitely in our upcoming videos we will also show you put 132
+[ 672.03- 675.83] because i really do not know on first of october whether market is going to go up
+[ 675.83- 683.03] or whether market is going to go down right this is 19th of october and expiry is on 27th of
+[ 683.03- 687.33] october let us see whether the profit increases or whether profit remains just like that next day
+[ 687.33- 693.81] or market has gone up like anything it has crossed this peak and gone to this level but
+[ 693.81- 700.45] still we are making same 65 100 rupees profit so no worries i have absorbed all the big volatility
+[ 700.45- 704.77] of the market see what has happened to the market i'm going one day back now the market is
+[ 704.77- 713.41] 23 0 7 9 if i just go one day back it was 22 982 which was lower than this big it's although it's
+[ 713.41- 718.13] not a very big volatility but from the on the payoff diagram it looks really big move okay
+[ 718.13- 725.39] next day where is market market has gone down by almost 500 points see this market has gone down by
+[ 725.39- 731.83] almost 500 points but are we worried we are not worried we are still making some profit that is
+[ 731.83- 737.85] the strength of strategy see in the payoff diagram everything has gone haywire but we are not losing
+[ 737.85- 744.99] any money i could have booked 6600 rupees but i have not booked that and now market once has gone
+[ 744.99- 751.75] up like anything and after that in just one day it has fallen by 500 points i am still safe in the
+[ 751.75- 759.13] next day little bit of recovery i am making 7157 next day again a big fall i am still making money
+[ 759.13- 765.89] in the trade next day it is expiry day i am making more than 2.4 percent in the trade and
+[ 765.89- 770.65] in the last day also we are making a decent amount of profit so this is how a right adjustment
+[ 770.65- 776.61] a right strategy can help you even in highly volatile markets but before committing any money
+[ 776.61- 782.57] in any of the strategies please do a lot of back testing a lot of paper trading it gives you strength
+[ 782.57- 788.01] on how to deal with different kinds of markets if you want to use something similar to the
+[ 788.01- 793.73] simulator shown here you have two options you can open an account with the broker whose link is
+[ 793.73- 799.21] given in the description a free simulator is available with that broker or if you want to
+[ 799.21- 804.31] buy this simulator i am giving you some links you can buy that simulator at a special price for our
+[ 804.31- 809.41] audience leaving you with another very interesting video hope you will like it do click on the
+[ 809.41- 815.03] subscribe button as well as on the bell icon so that you are amongst the first few who are able
+[ 815.03- 818.31] to see this strategy videos. See you in the next video. Thank you.
