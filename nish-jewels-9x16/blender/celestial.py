@@ -64,9 +64,9 @@ def main():
     def starry(nd, L, em, out):
         em.inputs[0].default_value = (1, .90, .80, 1); em.inputs[1].default_value = 9; L.new(em.outputs[0], out.inputs[0])
     st = Swarm(300, emit("star", starry), 8); Q = rng.uniform(0, 1, (300, 6)); P = [((a - .5) * 22, 15 + 10 * b, -2 + 17 * c) if e < .9 else ((a - .5) * 9, 4 + 5 * b, .8 + 7 * c) for a, b, c, d, e, f in Q]
-    for o in st.o:
-        o.visible_glossy = o.visible_diffuse = False
     dust = Swarm(70, flat((.95, .80, .62), .5), 6); D = rng.uniform(0, 1, (70, 6))
+    for o in st.o + dust.o:
+        o.visible_glossy = o.visible_diffuse = o.visible_shadow = False
     for i in frames(sys.argv[5:]):
         dst = os.path.join(out, f"{i:04d}.png")
         if os.path.exists(dst) and os.path.getsize(dst) > 20000:
