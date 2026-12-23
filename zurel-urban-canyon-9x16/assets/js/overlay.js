@@ -117,7 +117,7 @@
     const ticks = Math.max(0, Math.floor((t - T.wheels) * 14 / (2 * Math.PI * .4) * 48));
     fv[0].textContent = `${(18420 + ticks).toLocaleString("en-US")} TICKS`;
     const yaw = t > 19.0 && t < 20.3 ? 9.6 * Math.sin(Math.PI * (t - 19.0) / 1.3) : 0;
-    fv[1].textContent = `YAW ${(yaw + (hash(f) - .5) * .2).toFixed(1)}\u00B0/S`;
+    fv[1].textContent = `YAW ${(yaw + (hash(f) - .5) * .2).toFixed(1).replace("-0.0", "0.0")}\u00B0/S`;
     fv[2].textContent = `${Math.max(0, Math.min(212, Math.floor((t - T.matches) * 140)))} MATCHES`;
     // each drifts on its own: the error bars climb from "drifts", then hold as the fused row locks
     const g = ss((t - T.drift) / 1.2);
