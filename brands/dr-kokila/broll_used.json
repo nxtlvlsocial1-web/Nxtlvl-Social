@@ -29,12 +29,6 @@
    "slot": "tb4"
   }
  ],
- "pexels:10860983": [
-  {
-   "project": "kokila-panic-9x16",
-   "slot": "f_daily"
-  }
- ],
  "pexels:11194551": [
   {
    "project": "kokila-sixthings-9x16",
@@ -125,12 +119,6 @@
    "slot": "f_hear"
   }
  ],
- "pexels:30305461": [
-  {
-   "project": "kokila-panic-9x16",
-   "slot": "f_lanes"
-  }
- ],
  "pexels:3130376": [
   {
    "project": "kokila-wounds-9x16",
@@ -207,12 +195,6 @@
   {
    "project": "kokila-peace-9x16",
    "slot": "tb7"
-  }
- ],
- "pexels:4334057": [
-  {
-   "project": "kokila-panic-9x16",
-   "slot": "t_hook"
   }
  ],
  "pexels:4356357": [
@@ -419,12 +401,6 @@
    "slot": "f_tiger"
   }
  ],
- "pexels:7565459": [
-  {
-   "project": "kokila-panic-9x16",
-   "slot": "t_hook"
-  }
- ],
  "pexels:7581169": [
   {
    "project": "kokila-panic-9x16",
@@ -624,7 +600,7 @@
  "pexels:9346244": [
   {
    "project": "kokila-panic-9x16",
-   "slot": "t_hook/f_future/f_present/f_smell"
+   "slot": "f_smell"
   }
  ],
  "pexels:9347899": [

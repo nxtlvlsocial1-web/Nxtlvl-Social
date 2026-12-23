@@ -279,19 +279,18 @@ def sense_card(t0, t1, step):
 
 
 def lanes(t0, t_switch, t1):
-    """two glowing lanes over the road; a signal runs up the PANIC lane, then switches into the SENSES lane"""
+    """labels over the 3D road (blender/lanes.py): PANIC on the coral lane, SENSES on the aqua one; at "switch" PANIC is
+    struck through and SENSES lights up"""
     i = nid("ln")
-    POST.append(f'<div class="lanes" id="{i}"><div class="lane l0"><b>PANIC</b></div><div class="lane l1"><b>SENSES</b></div>'
-                f'<div class="orb"></div></div>')
+    POST.append(f'<div class="lanes" id="{i}"><div class="lane l0"><b>PANIC</b></div><div class="lane l1"><b>SENSES</b></div></div>')
     show(f"#{i}", t0, t1)
-    js(f'tl.fromTo("#{i} .lane", {{scaleY: 0, opacity: 0}}, {{scaleY: 1, opacity: 1, duration: .45, ease: "expo.out", stagger: .1, immediateRender: false}}, {t0:.3f});')
-    js(f'tl.fromTo("#{i} .orb", {{x: 360, y: 1560, opacity: 0}}, {{x: 360, y: 1000, opacity: 1, duration: {max(.4, t_switch - t0 - .2):.2f}, ease: "sine.inOut", immediateRender: false}}, {t0 + .2:.3f});')
-    js(f'tl.to("#{i} .orb", {{x: 720, y: 640, duration: .45, ease: "power2.inOut"}}, {t_switch:.3f});')
-    js(f'tl.to("#{i} .orb", {{y: 360, duration: {max(.3, t1 - t_switch - .7):.2f}, ease: "sine.out"}}, {t_switch + .45:.3f});')
-    js(f'tl.to("#{i} .l0", {{opacity: .35, duration: .3}}, {t_switch + .2:.3f});')
-    js(f'tl.fromTo("#{i} .l1", {{boxShadow: "0 0 0px rgba(80,220,210,0)"}}, {{boxShadow: "0 0 60px rgba(80,220,210,.9)", duration: .4, immediateRender: false}}, {t_switch + .3:.3f});')
+    js(f'tl.fromTo("#{i} .lane", {{y: 40, opacity: 0, scale: .7}}, {{y: 0, opacity: 1, scale: 1, duration: .45, ease: "back.out(2)", stagger: .12, immediateRender: false}}, {t0:.3f});')
+    js(f'tl.to("#{i} .l0", {{opacity: .45, scale: .88, duration: .3}}, {t_switch + .15:.3f});')
+    js(f'tl.fromTo("#{i} .l0 b", {{"--strike": 0}}, {{"--strike": 1, duration: .25, immediateRender: false}}, {t_switch + .15:.3f});')
+    js(f'tl.fromTo("#{i} .l1", {{scale: 1}}, {{scale: 1.15, duration: .35, ease: "back.out(3)", immediateRender: false}}, {t_switch + .25:.3f});')
+    js(f'tl.fromTo("#{i} .l1 b", {{boxShadow: "0 0 0px rgba(80,220,210,0)"}}, {{boxShadow: "0 0 50px rgba(80,220,210,.95)", duration: .4, immediateRender: false}}, {t_switch + .25:.3f});')
     js(f'tl.to("#{i}", {{opacity: 0, duration: .25, ease: "power2.in"}}, {t1 - .25:.3f});')
-    CUES.extend([(t0, "whoosh"), (t_switch, "swish")])
+    CUES.extend([(t0, "pop"), (t_switch, "swish")])
 
 
 def week(t0, t1, t_calm):
@@ -353,21 +352,21 @@ def brain_stage():
 # ------------------------------------------------------------------------------------------------ layout
 L = lambda n: LW(f"L{n}")
 SPLIT_END = wi("most")                         # the split runs through "It's called the 5-4-3-2-1 method"
-TOP_VIDS = [(0, "t_hook", 0.0)]                # a woman in a soft anxious moment by a window, breathing, calming
+TOP_VIDS = [(0, "b_hook", 0.0)]                # 3D (blender/heart.py): a heart racing in a panic, then calming
 # full-screen B-roll: (first word, word after the last, clip, media start); holds 0.1 s under the next one
-FULL_REFS = [(L(3), wi("this", L(3)), "f_future", 0.0),      # When anxiety hits, your brain is nervous about the future.
-             (wi("this", L(3)), L(4), "f_present", 0.0),     # This technique brings it back to the present moment.
+FULL_REFS = [(L(3), wi("this", L(3)), "b_time", 0.0),        # 3D clock (blender/clock.py): When anxiety hits, ... the future.
+             (wi("this", L(3)), L(4), "b_time", None),       # This technique brings it back to the present moment. (same clip, runs on)
              (L(5), L(6), "f_see", 0.0),                     # Name five things that you can see.
              (L(6), L(7), "f_touch", 0.0),                   # Four things that you can physically touch.
              (L(7), L(8), "f_hear", 0.0),                    # Three things you can hear,
              (L(8), wi("one", L(8)), "f_smell", 0.0),        # two things you can smell
              (wi("one", L(8)), L(9), "f_taste", 0.0),        # and one thing you can taste.
-             (L(11), L(12), "f_lanes", 0.0),                 # So you're essentially forcing your brain to switch lanes.
+             (L(11), L(12), "b_lanes", 0.0),                 # 3D road (blender/lanes.py): So you're essentially forcing your brain to switch lanes.
              (L(12), L(13), "f_imagine", 0.0),               # Anxiety needs your imagination to survive, and this method removes it.
              (L(13), wi("students", L(13)), "f_eng", 0.0),   # I've used this with engineers mid-breakdown,
              (wi("students", L(13)), wi("professionals", L(13)), "f_stud", 0.0),   # students before exams
              (wi("professionals", L(13)), L(14), "f_prof", 0.0),                   # and professionals before presentations.
-             (L(16), L(17), "f_daily", 0.0)]                 # Or better yet, use it once every day, even if you're calm.
+             (L(16), L(17), "b_daily", 0.0)]                 # 3D sunrise (blender/sunrise.py): Or better yet, use it once every day, even if you're calm.
 BRAIN_SPAN = (L(10), L(11))                    # Your amygdala cannot process a threat or a panic attack and a sensory input at the same time.
 END_CLIP = (L(17), "f_end")                    # So you can train the brain before the panic, not during.   (to the end)
 
@@ -407,14 +406,21 @@ def layout():
         js(f'tl.set("#punch", {{scale: {1.0 if k % 2 == 0 else 1.1}}}, {t0 + .001:.3f});')
     for k, (a, b, clip, at) in enumerate(FULL_REFS):
         t0, t1 = CUT(a), CUT(b)
+        if at is None:                                 # the same clip runs on from the slot before
+            at = t0 - CUT(FULL_REFS[k - 1][0]) + (FULL_REFS[k - 1][3] or 0.0)
         if (k + 1 < len(FULL_REFS) and FULL_REFS[k + 1][0] == b) or b == BRAIN_SPAN[0] or b == END_CLIP[0]:
             t1 += .1                                   # hold under the next: her frame never flashes between
         vid = nid("fv")
         OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{clip}.mp4" data-start="{t0:.3f}" data-duration="{t1 - t0:.3f}" '
                     f'data-media-start="{at:.3f}" data-track-index="{5 + k % 2}" muted playsinline></video>')
         show(f"#{vid}", t0, t1)
-        js(f'tl.fromTo("#{vid}", {{scale: 1.18, filter: "blur(10px)"}}, {{scale: 1.0, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}}, {t0:.3f});')
-        js(f'tl.to("#{vid}", {{scale: 1.06, duration: {max(.3, t1 - t0 - .5):.2f}, ease: "none"}}, {t0 + .5:.3f});')
+        if clip.startswith("b_") and k and FULL_REFS[k - 1][2] == clip:
+            js(f'tl.set("#{vid}", {{scale: 1.0}}, {t0:.3f});')          # a continuation: no punch, the 3D camera moves
+        elif clip.startswith("b_"):
+            js(f'tl.fromTo("#{vid}", {{opacity: 0, scale: 1.06}}, {{opacity: 1, scale: 1.0, duration: .35, ease: "power2.out", immediateRender: false}}, {t0:.3f});')
+        else:
+            js(f'tl.fromTo("#{vid}", {{scale: 1.18, filter: "blur(10px)"}}, {{scale: 1.0, filter: "blur(0px)", duration: .45, ease: "expo.out", immediateRender: false}}, {t0:.3f});')
+            js(f'tl.to("#{vid}", {{scale: 1.06, duration: {max(.3, t1 - t0 - .5):.2f}, ease: "none"}}, {t0 + .5:.3f});')
         if k == 0 or FULL_REFS[k - 1][1] != a:
             CUES.append((t0 - .05, "whoosh"))
     ea, eclip = END_CLIP
@@ -618,15 +624,15 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 .tmt {{ position: absolute; inset: 0; display: grid; place-items: center; font: italic 900 78px/1 "Mont"; color: #111; }}
 .tmt small {{ font-size: 40px; color: #e3202b; }}
 .lanes {{ position: absolute; inset: 0; z-index: 8; opacity: 0; }}
-.lane {{ position: absolute; top: 250px; width: 200px; height: 1400px; border-radius: 100px; transform-origin: 50% 100%; }}
-.lane b {{ position: absolute; left: 50%; top: 30px; transform: translateX(-50%); background: #fff; border-radius: 14px; padding: 10px 18px 12px;
-  font: italic 900 40px/1 "Mont"; white-space: nowrap; box-shadow: 0 8px 22px rgba(0,0,0,.3); }}
-.lane.l0 {{ left: 260px; background: linear-gradient(0deg, rgba(240,90,96,.05), rgba(240,90,96,.42)); border: 5px solid rgba(255,255,255,.85); }}
+.lane {{ position: absolute; top: 1110px; }}
+.lane b {{ position: relative; display: inline-block; background: #fff; border-radius: 14px; padding: 10px 18px 12px; --strike: 0;
+  font: italic 900 44px/1 "Mont"; white-space: nowrap; box-shadow: 0 8px 22px rgba(0,0,0,.3); }}
+.lane b::after {{ content: ""; position: absolute; left: 10px; right: 10px; top: 50%; height: 6px; border-radius: 3px; background: #e3202b;
+  transform: scaleX(var(--strike)); transform-origin: 0 50%; }}
+.lane.l0 {{ left: 120px; }}
 .lane.l0 b {{ color: #e3202b; }}
-.lane.l1 {{ left: 620px; background: linear-gradient(0deg, rgba(60,210,200,.05), rgba(60,210,200,.45)); border: 5px solid rgba(255,255,255,.85); }}
+.lane.l1 {{ right: 120px; }}
 .lane.l1 b {{ color: #0f8f86; }}
-.orb {{ position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; opacity: 0;
-  background: radial-gradient(circle, #fff 0 30%, #9ff3ea 45%, rgba(60,210,200,0) 72%); box-shadow: 0 0 40px 10px rgba(120,240,230,.7); }}
 .week {{ position: absolute; left: 0; right: 0; top: 230px; text-align: center; z-index: 9; opacity: 0; perspective: 1200px; }}
 .whd {{ display: inline-block; font: 800 32px/1 "Inter"; letter-spacing: .26em; color: #fff; background: #e3202b; padding: 12px 22px; border-radius: 10px; }}
 .wrow {{ display: flex; justify-content: center; gap: 14px; margin-top: 22px; }}
