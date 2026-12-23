@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 KEYS="earhart dyatlov flight19 roanoke tunguska dbcooper"
 need() { python3 -c "import json;t=json.load(open('out/$1_tall/timeline.json'));print(round(t['duration']*24))"; }
 while true; do
-  if ! pgrep -f "frames.mjs frames" >/dev/null; then
+  if ! pgrep -f "frames.mjs frames (earhart|dyatlov|flight19|roanoke|tunguska|dbcooper|flannan|mary)" >/dev/null; then   # true-file renders only
     for k in $KEYS; do
       [ -f out/${k}_tall/STOP ] && continue
       have=$(ls out/${k}_tall/frames 2>/dev/null | grep -c jpg)
