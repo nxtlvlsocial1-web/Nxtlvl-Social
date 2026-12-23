@@ -26,4 +26,4 @@ picture of it: ask the client for the SVG or PDF before a final. Redraw it only 
 - The client has no other photos, so the models are built from the website pictures. Match each one against its photo
   first (`nish-jewels-9x16/blender/match.py`), and keep the camera near the photographed angle: the sides the photo
   doesn't show are our guess.
-- The client compares a still with the real piece before any final render.
+- The client does not need to approve stills (owner, 2026-12-23). We check each model against its shop photo ourselves.

@@ -47,7 +47,10 @@ def sky():
     t = s.world.node_tree; N_, L = t.nodes, t.links; g = N_.new("ShaderNodeTexCoord"); sp = N_.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Generated"], sp.inputs[0])
     r = N_.new("ShaderNodeValToRGB"); mr = N_.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -.35; mr.inputs["From Max"].default_value = .42; L.new(sp.outputs["X"], mr.inputs[0]); L.new(mr.outputs[0], r.inputs[0])
     e = r.color_ramp.elements; e[0].color = (.006, .008, .010, 1); e[1].color = (.085, .125, .155, 1); q = e.new(.55); q.color = (.020, .029, .039, 1)
-    L.new(r.outputs[0], N_["Background"].inputs[0]); N_["Background"].inputs[1].default_value = 1
+    gd = N_.new("ShaderNodeVectorMath"); gd.operation = "DOT_PRODUCT"; gd.inputs[1].default_value = Vector((.17, 1, .045)).normalized(); L.new(g.outputs["Generated"], gd.inputs[0])
+    gm = N_.new("ShaderNodeMapRange"); gm.interpolation_type = "SMOOTHERSTEP"; gm.inputs["From Min"].default_value = .955; gm.inputs["To Max"].default_value = 1; L.new(gd.outputs["Value"], gm.inputs[0])
+    gx = N_.new("ShaderNodeMixRGB"); gx.blend_type = "ADD"; gx.inputs[2].default_value = (.10, .15, .185, 1); L.new(gm.outputs[0], gx.inputs[0]); L.new(r.outputs[0], gx.inputs[1])
+    L.new(gx.outputs[0], N_["Background"].inputs[0]); N_["Background"].inputs[1].default_value = 1
     # what the gold sees instead of the blue sky: a warm studio gradient, bright overhead, dark at the horizon
     b2 = N_.new("ShaderNodeBackground"); r2 = N_.new("ShaderNodeValToRGB"); m2 = N_.new("ShaderNodeMapRange"); m2.inputs["From Min"].default_value = -1; L.new(sp.outputs["Z"], m2.inputs[0]); L.new(m2.outputs[0], r2.inputs[0])
     e = r2.color_ramp.elements; e[0].color = (.02, .013, .009, 1); e[1].color = (.75, .66, .56, 1)
@@ -58,16 +61,18 @@ def sky():
 
 
 g, z0 = ground(); g.data.materials.append(ground_mat()); sky()
-ring = load("sculpt_muse", gold(.06))
-V = dict(hero=((0, -11.5, 2.7), (0, 0, 1.3), 74, 24, 41, 3.2), macro=((-1.9, -4.6, 2.0), (-.12, 0, 1.0), 85, 10, 34, 2.2))[shot]
-loc, to, lens, az, el, fs = V; loc, to = Vector(loc), Vector(to) + Vector((0, 0, z0))
+MUSE, DUO = ("sculpt_muse", 1.0, 21.5, 40), ("duo_dore", 1.12, -3, 32)  # piece, size, and the angle its photo was taken from
+V = dict(hero=(MUSE, (0, -11.5, 2.7), (0, 0, 1.3), 74, 3.2), macro=(MUSE, (-1.6, -4.8, 1.9), (-.05, 0, 1.05), 80, 2.4),
+         duo=(DUO, (.6, -11.5, 2.9), (0, 0, 1.2), 74, 3.2), duo_macro=(DUO, (1.5, -5.2, 2.6), (.05, 0, 1.45), 80, 2.4))[shot]
+(piece, size, az, el), loc, to, lens, fs = V; ring = load(piece, gold(.055))
+loc, to = Vector(loc), Vector(to) + Vector((0, 0, z0))
 C = cam(loc, to, lens, focus=(loc - Vector((0, -.2, z0 + 1))).length, f=fs)
 # the ring stands the way the product photo shows it, turned to this camera
 a, e = math.radians(az), math.radians(el); d = Vector((math.sin(a) * math.cos(e), -math.sin(e), math.cos(a) * math.cos(e)))
 x = Vector((0, 1, 0)).cross(d).normalized(); A = Matrix((x, d.cross(x), d)).transposed()
 f = Vector((loc.x, loc.y, 0)).normalized(); f = (f + Vector((0, 0, .10))).normalized(); x2 = Vector((0, 0, 1)).cross(f).normalized(); B = Matrix((x2, f.cross(x2), f)).transposed()
-R = B @ A.transposed(); P = np.load(os.path.join(HERE, "meshes", "sculpt_muse.npz"))["v"] @ np.array(R).T
-ring.matrix_world = Matrix.Translation((-(P[:, 0].min() + P[:, 0].max()) / 2, 0, z0 - P[:, 2].min() - .11)) @ R.to_4x4()
+R = B @ A.transposed(); P = np.load(os.path.join(HERE, "meshes", piece + ".npz"))["v"] * size @ np.array(R).T
+ring.matrix_world = Matrix.Translation((-(P[:, 0].min() + P[:, 0].max()) / 2, 0, z0 - P[:, 2].min() - .11)) @ R.to_4x4() @ Matrix.Scale(size, 4)
 c = Vector((0, 0, z0 + .9))
 area((8, 10, 3.6), c, 2.2, 1900, (.66, .83, 1.0))                 # the moon, low and behind right: rims every ridge
 

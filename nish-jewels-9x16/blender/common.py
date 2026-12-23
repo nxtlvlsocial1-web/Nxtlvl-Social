@@ -24,7 +24,7 @@ def load(name, mat, scale=1.0):
 
 def gold(rough=.07):
     m = bpy.data.materials.new("gold"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (.95, .58, .18, 1); b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = rough
+    b.inputs["Base Color"].default_value = (1.0, .67, .235, 1); b.inputs["Metallic"].default_value = 1; b.inputs["Roughness"].default_value = rough
     return m
 
 
