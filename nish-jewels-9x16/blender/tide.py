@@ -102,6 +102,8 @@ def main():
     for x, y, k, j in ((-3.4, 6.2, 1.3, 0), (-2.5, 7.6, 1.05, 1), (3.7, 6.4, 1.22, 1), (3.0, 8.4, 1.0, 2), (-4.6, 9.5, 2.2, 2), (5.6, 10, 2.0, 0)):
         coral(rng, (x, y, float(bed(x, y)) - .05), k, cm[j])
     bub, gr, spk = Swarm(46, bubble_mat(), 20), Swarm(260, flat((.86, .77, .62), .9), 6), Swarm(90, flat((.75, .95, .95), .5), 6)
+    for o in bub.o + spk.o + gr.o:
+        o.visible_glossy = o.visible_shadow = False  # mirrored in the gold they look like scratches
     U = rng.uniform(0, 1, (46, 6)); V = rng.uniform(0, 1, (260, 5)); Q = rng.uniform(0, 1, (90, 5)); mix = lambda a, b, u: Vector(a).lerp(Vector(b), u)  # noqa: E731
     seat = lambda R, v: -min((R.to_3x3() @ Vector(a)).z for a in v)  # noqa: E731
     zc = np.load(os.path.join(HERE, "meshes", "conch_gold.npz"))["v"][::11]; zs = np.load(os.path.join(HERE, "meshes", "ocean_gold.npz"))["v"][::11]; lie = rz(-10) @ rx(71) @ Matrix.Scale(.92, 4); zr = seat(lie, zc) - .10; pose = {}
