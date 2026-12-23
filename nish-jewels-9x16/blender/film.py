@@ -21,6 +21,16 @@ def ringfield(piece):
     z = np.load(p); return z["d"].astype(np.float32), z["m"].astype(np.float32), z["o"], float(z["h"])
 
 
+def tear(q, z, A=.215, L=.80, m=1.35):
+    """Signed distance to a real teardrop: round below, drawn out to a fine tail above, with no seam. z = 0 is the bead's centre."""
+    a = np.linspace(0, math.pi, 240); pr, pz = A / .77 * np.sin(a) * np.sin(a / 2) ** m + .004 * np.cos(a / 2), L * (np.cos(a) + 1) / 2 - .215; g = .008
+    Gq, Gz = np.meshgrid(np.arange(-.02, .62, g), np.arange(-.62, 1.0, g), indexing="ij"); e = np.full(Gq.shape, 9.)
+    for j in range(len(a) - 1):
+        ux, uz = pr[j + 1] - pr[j], pz[j + 1] - pz[j]; h = np.clip(((Gq - pr[j]) * ux + (Gz - pz[j]) * uz) / (ux * ux + uz * uz), 0, 1); e = np.minimum(e, np.hypot(Gq - pr[j] - h * ux, Gz - pz[j] - h * uz))
+    e = np.where((Gq < np.interp(Gz, pz[::-1], pr[::-1], left=-1, right=-1)), -e, e)
+    return map_coordinates(e, [(q + .02) / g, (z + .62) / g], order=1, mode="nearest").astype(np.float32)
+
+
 def liquid(t, z0, R, T, size, F, h):
     """The puddle, the drop, its splash, and the ring coming up out of it, as one surface."""
     r_, y0 = 1.62, (-2.45 if t > RISE[0] else -1.72); X = np.meshgrid(np.arange(-r_ - .1, r_ + .1, h), np.arange(y0, r_ + .1, h), np.arange(z0 - .10, z0 + 3.1, h), indexing="ij"); X = [x.astype(np.float32) for x in X]
@@ -36,9 +46,8 @@ def liquid(t, z0, R, T, size, F, h):
     if 0 < dry < 1:
         lvl = lvl + calm * .008 * np.sin(12 * r - 9 * t)
     d = (X[2] - z0 - lvl[:, :, None]) * .75; d = np.maximum(d, (z0 - .08) - X[2])
-    if k < 0:  # the falling drop, a round bead with a short tail
-        zc = z0 + .15 + .5 * 9.0 * (HIT - t) * (HIT - t + .28); q = np.sqrt(X[0] ** 2 + X[1] ** 2); dz = X[2] - zc; rad = .19 * np.where(dz > 0, np.clip(1 - dz / .62, .02, 1) ** 1.1, 1); b = np.where(dz > 0, (q - rad * np.sqrt(np.clip(1 - (dz / .62) ** 2, 0, 1))) * .9 , np.sqrt(q ** 2 + dz ** 2) - .19)
-        b = np.maximum(b, dz - .62); d = sdf.smin(d, b, .06)
+    if k < .16:  # the falling drop, its tail still sinking in while the splash rises
+        zc = z0 + .15 + (4.5 * -k * (.28 - k) if k < 0 else -1.26 * k - 38 * k * k); d = sdf.smin(d, tear(np.hypot(X[0], X[1]), X[2] - zc), .06)
     up = soft(t, *RISE)
     if up > 0:
         D, Mt, o, hs = F; sink = (1 - up) * 2.75; Ri = np.array(R).T; Q = [X[0] - T.x, X[1] - T.y, X[2] - T.z + sink]
