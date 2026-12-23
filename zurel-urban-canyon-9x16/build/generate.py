@@ -4,7 +4,7 @@ The picture is the Blender plate (plates/plate.mp4, from blender/urban.py render
 build/finish_plates.ps1). Drawn here over it:
 
 - ZUREL's brand lock: top-left ZUREL / HOW IT WORKS, top-right NAVIGATION, word-by-word captions in Barlow Condensed
-  with the key word in blue on a black chip, the end card
+  with the key word on a blue chip, the end card
 - a GPS RECEIVER callout on the roof fin (S2)
 - a signal readout whose delay and position error climb with each bounce (ILLUSTRATIVE)
 - "WRONG STREET." / "WRONG TURN." impact lines while the GPS fix jumps on the top-down map (S6)
@@ -90,7 +90,7 @@ def captions():
             tw = max(0.0, x["s"] - .03) if j else t0
             add(f'tl.fromTo("#{pid} span:nth-child({j + 1})",{{opacity:0,y:18,scale:1.18}},{{opacity:1,y:0,scale:1,duration:.12,ease:"power3.out"}},{tw:.3f});')
             if (re.sub(r"[^a-z]", "", x["w"].lower()), k) in KEY:
-                add(f'tl.fromTo("#{pid} span:nth-child({j + 1})",{{backgroundColor:"rgba(0,0,0,0)",color:"#F5F7FA"}},{{backgroundColor:"rgba(0,0,0,1)",color:"#73B7FF",duration:.1}},{tw + .04:.3f});')
+                add(f'tl.fromTo("#{pid} span:nth-child({j + 1})",{{backgroundColor:"rgba(115,183,255,0)",color:"#F5F7FA"}},{{backgroundColor:"rgba(115,183,255,1)",color:"#06121F",duration:.1}},{tw + .04:.3f});')
         add(f'tl.to("#{pid} span",{{opacity:0,duration:.07}},{t1 - .07:.3f});')
     return "".join(html)
 
