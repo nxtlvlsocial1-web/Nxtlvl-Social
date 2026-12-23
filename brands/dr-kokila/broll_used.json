@@ -29,6 +29,12 @@
    "slot": "tb4"
   }
  ],
+ "pexels:10860983": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_daily"
+  }
+ ],
  "pexels:11194551": [
   {
    "project": "kokila-sixthings-9x16",
@@ -101,10 +107,28 @@
    "slot": "f_brain"
   }
  ],
+ "pexels:18596130": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_imagine"
+  }
+ ],
  "pexels:29184317": [
   {
    "project": "kokila-wounds-9x16",
    "slot": "f_trained"
+  }
+ ],
+ "pexels:30265681": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_hear"
+  }
+ ],
+ "pexels:30305461": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_lanes"
   }
  ],
  "pexels:3130376": [
@@ -143,6 +167,12 @@
    "slot": "f_tiger"
   }
  ],
+ "pexels:37426480": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_see"
+  }
+ ],
  "pexels:3801360": [
   {
    "project": "kokila-sixthings-9x16",
@@ -161,6 +191,12 @@
    "slot": "f_broken"
   }
  ],
+ "pexels:40898230": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_end"
+  }
+ ],
  "pexels:4173998": [
   {
    "project": "kokila-sixthings-9x16",
@@ -171,6 +207,12 @@
   {
    "project": "kokila-peace-9x16",
    "slot": "tb7"
+  }
+ ],
+ "pexels:4334057": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "t_hook"
   }
  ],
  "pexels:4356357": [
@@ -347,6 +389,12 @@
    "slot": "earlier version"
   }
  ],
+ "pexels:7281326": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_taste"
+  }
+ ],
  "pexels:7328516": [
   {
    "project": "kokila-sixthings-9x16",
@@ -369,6 +417,18 @@
   {
    "project": "kokila-wounds-9x16",
    "slot": "f_tiger"
+  }
+ ],
+ "pexels:7565459": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "t_hook"
+  }
+ ],
+ "pexels:7581169": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_prof"
   }
  ],
  "pexels:7581266": [
@@ -483,6 +543,18 @@
    "slot": "tb9"
   }
  ],
+ "pexels:8293012": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_eng"
+  }
+ ],
+ "pexels:8357462": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_touch"
+  }
+ ],
  "pexels:8416831": [
   {
    "project": "kokila-peace-9x16",
@@ -541,6 +613,18 @@
   {
    "project": "kokila-peace-9x16",
    "slot": "earlier version"
+  }
+ ],
+ "pexels:9198577": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "f_stud"
+  }
+ ],
+ "pexels:9346244": [
+  {
+   "project": "kokila-panic-9x16",
+   "slot": "t_hook/f_future/f_present/f_smell"
   }
  ],
  "pexels:9347899": [

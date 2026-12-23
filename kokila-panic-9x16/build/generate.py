@@ -437,7 +437,7 @@ def layout():
     flip_word(T(L(12)) + .1, T(wi("removes", L(12))) - .1, CUT(L(13)), "WHAT IF...?", "WHAT IS.")
     checklist(T(L(13)) + .1, CUT(L(14)) + .1, [(T(wi("engineers", L(13))) - .05, "Engineers"), (T(wi("students", L(13))) - .05, "Students"),
                                               (T(wi("professionals", L(13))) - .05, "Professionals")], "I'VE USED IT WITH")
-    strike_to(T(wi("magic", L(14))) - .1, T(wi("neuroscience", L(14))) - .05, CUT(L(15)), "Magic", "Neuroscience")
+    strike_to(T(wi("magic", L(14))) - .1, T(wi("but", L(14))) - .05, CUT(L(15)), "Magic", "Neuroscience")
     title3d(T(L(15)) - .05, CUT(L(16)), "SAVE THIS", "For your next<br><b>spiral</b>")
     week(T(wi("every", L(16))) - .1, CUT(L(17)) + .1, T(wi("even", L(16))) - .05)
     title3d(T(wi("before", L(17))) - .05, DUR, "", "Train it <b>before</b><br>the panic.", hold=True)
