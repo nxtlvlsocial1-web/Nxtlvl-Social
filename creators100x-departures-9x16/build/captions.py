@@ -20,14 +20,14 @@ for i, (s, e, ln) in enumerate(rows):
         if s + .2 < c < off and c > e: off = c
         elif s < c < s + .2: pass
     if i == len(rows) - 1: off = END
-    y = 1484 if s > 27.5 else 1402; col = "w"; tx = ""
+    y = 1490 if s > 27.5 else 1466; col = "w"; tx = ""
     for w in ln.split():
         m = re.match(r"([ryg]):(.*)", w)
         if m: col, w = m[1], m[2]
         tx += f"{{\\1c{C[col]}}}{w} "
     pop = "" if i == 0 else "\\fscx82\\fscy82\\t(0,90,\\fscx104\\fscy104)\\t(90,150,\\fscx100\\fscy100)"
-    big = 118 if len(re.sub(r"[ryg]:", "", ln)) <= 12 else 104
-    if s > 27.5: big = 84
+    big = 140 if len(re.sub(r"[ryg]:", "", ln)) <= 12 else 128
+    if s > 27.5: big = 96
     for lay, st in ((0, "Glow"), (1, "Cap")): out.append(f"Dialogue: {lay},{ts(s)},{ts(off)},{st},,0,0,0,,{{\\an5\\pos(540,{y})\\fs{big}{pop}}}" + (re.sub(r"\{\\1c[^}]*\}", "", tx) if lay == 0 else tx).strip())
 head = """[Script Info]
 ScriptType: v4.00+

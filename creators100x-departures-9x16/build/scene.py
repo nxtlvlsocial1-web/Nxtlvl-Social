@@ -132,7 +132,7 @@ line(4, "COMMENT", "w", 26.74, n=4, center=True); line(5, "HOOKS", "y", 27.18, n
 if a.cover:
     for R_ in CELLS:
         for c in R_: c.ev, c.base = [], (" ", "w")
-    for r, tx, k in ((3, "YOUR HOOK", "w"), (4, "CANCELLED", "r"), (6, "TRY THESE 3", "g")): line(r, tx, k, center=True)
+    for r, tx, k in ((1, "YOUR HOOK", "w"), (2, "CANCELLED", "r"), (4, "TRY THESE 3", "g")): line(r, tx, k, center=True)
 [c.bake() for R_ in CELLS for c in R_]
 
 BW, BH = NC * PX + .012, NR * PZ + .004; box("back", (BW, .01, BH), (0, .03, 0), SLOT)
@@ -245,7 +245,7 @@ SHOTS = [      # start, f-stop, keys (yaw + = from the right, pitch + = from abo
  (26.40, 1.2, [(26.40, (B(0, 4.5), .84, -19, -10, -1)), (26.98, (B(0, 4.5), .76, -14, -9, 0)), (27.30, (B(0, 4.9), .55, -8, -6, 0)), (27.66, (B(0, 4.9), .53, -7, -6, 0))]),
  (27.66, 2.2, [(27.66, ((0, -5.202, -1.262), .30, -17, -7, 0)), (29.30, ((0, -5.202, -1.235), .225, -7, -4, 0)), (31.0, ((0, -5.202, -1.232), .208, -3, -3, 0))]),
 ]
-if a.cover: SHOTS = [(0, 2.0, [(0, (B(0, 4.9), .99, -13, -9, -1.5))])]
+if a.cover: SHOTS = [(0, 2.0, [(0, (B(0, 3.0), 1.10, -10, -8, -1.0))])]
 n1 = lambda x, s: math.sin(x * 1.7 + s) * .5 + math.sin(x * 2.9 + s * 2.3) * .3 + math.sin(x * 5.3 + s * 4.1) * .12
 def campose(t, i):
     P, wv, yaw, pit, roll = key(t, SHOTS[i][2]); P = Vector(P); dist = wv * LENS / 20.25; yaw += .35 * n1(t, 1); pit += .28 * n1(t, 5); y, p = math.radians(yaw), math.radians(pit)

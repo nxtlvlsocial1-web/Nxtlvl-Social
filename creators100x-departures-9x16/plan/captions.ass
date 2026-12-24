@@ -12,73 +12,73 @@ Style: Cap,Barlow Condensed SemiBold,104,&H00FFFFFF,&H00FFFFFF,&H30000000,&H6000
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
-Dialogue: 0,0:00:00.00,0:00:00.80,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104}Your hook just got
-Dialogue: 1,0:00:00.00,0:00:00.80,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104}{\1c&HFFFFFF&}Your {\1c&HFFFFFF&}hook {\1c&HFFFFFF&}just {\1c&HFFFFFF&}got
-Dialogue: 0,0:00:00.80,0:00:01.62,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}cancelled.
-Dialogue: 1,0:00:00.80,0:00:01.62,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}cancelled.
-Dialogue: 0,0:00:01.88,0:00:02.76,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Hi guys?
-Dialogue: 1,0:00:01.88,0:00:02.76,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Hi {\1c&HFFFFFF&}guys?
-Dialogue: 0,0:00:02.76,0:00:03.46,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Cancelled.
-Dialogue: 1,0:00:02.76,0:00:03.46,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}Cancelled.
-Dialogue: 0,0:00:03.56,0:00:04.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}So today?
-Dialogue: 1,0:00:03.56,0:00:04.40,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}So {\1c&HFFFFFF&}today?
-Dialogue: 0,0:00:04.40,0:00:05.08,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Cancelled.
-Dialogue: 1,0:00:04.40,0:00:05.08,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}Cancelled.
-Dialogue: 0,0:00:05.24,0:00:05.98,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Wait for it?
-Dialogue: 1,0:00:05.24,0:00:05.98,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Wait {\1c&HFFFFFF&}for {\1c&HFFFFFF&}it?
-Dialogue: 0,0:00:05.98,0:00:06.70,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Delayed.
-Dialogue: 1,0:00:05.98,0:00:06.70,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}Delayed.
-Dialogue: 0,0:00:06.84,0:00:07.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}They all make
-Dialogue: 1,0:00:06.84,0:00:07.40,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}They {\1c&HFFFFFF&}all {\1c&HFFFFFF&}make
-Dialogue: 0,0:00:07.40,0:00:08.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}people wait.
-Dialogue: 1,0:00:07.40,0:00:08.40,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}people {\1c&H1FBEFF&}wait.
-Dialogue: 0,0:00:08.50,0:00:09.14,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}So start with
-Dialogue: 1,0:00:08.50,0:00:09.14,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}So {\1c&HFFFFFF&}start {\1c&HFFFFFF&}with
-Dialogue: 0,0:00:09.14,0:00:09.88,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}the point.
-Dialogue: 1,0:00:09.14,0:00:09.88,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}the {\1c&H1FBEFF&}point.
-Dialogue: 0,0:00:10.04,0:00:10.52,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}These three
-Dialogue: 1,0:00:10.04,0:00:10.52,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}These {\1c&H1FBEFF&}three
-Dialogue: 0,0:00:10.52,0:00:11.82,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}board right away.
-Dialogue: 1,0:00:10.52,0:00:11.82,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H6FE06B&}board {\1c&H6FE06B&}right {\1c&H6FE06B&}away.
-Dialogue: 0,0:00:12.08,0:00:12.54,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}One.
-Dialogue: 1,0:00:12.08,0:00:12.54,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}One.
-Dialogue: 0,0:00:12.54,0:00:13.46,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Name the mistake.
-Dialogue: 1,0:00:12.54,0:00:13.46,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Name {\1c&HFFFFFF&}the {\1c&H1FBEFF&}mistake.
-Dialogue: 0,0:00:13.58,0:00:14.04,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Three mistakes
-Dialogue: 1,0:00:13.58,0:00:14.04,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Three {\1c&HFFFFFF&}mistakes
-Dialogue: 0,0:00:14.04,0:00:15.12,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}I made early.
-Dialogue: 1,0:00:14.04,0:00:15.12,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}I {\1c&HFFFFFF&}made {\1c&HFFFFFF&}early.
-Dialogue: 0,0:00:15.42,0:00:15.88,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Two.
-Dialogue: 1,0:00:15.42,0:00:15.88,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Two.
-Dialogue: 0,0:00:15.88,0:00:16.92,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Say who it's for.
-Dialogue: 1,0:00:15.88,0:00:16.92,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Say {\1c&H1FBEFF&}who {\1c&H1FBEFF&}it's {\1c&H1FBEFF&}for.
-Dialogue: 0,0:00:16.92,0:00:18.00,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}If you film alone,
-Dialogue: 1,0:00:16.92,0:00:18.00,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}If {\1c&HFFFFFF&}you {\1c&HFFFFFF&}film {\1c&HFFFFFF&}alone,
-Dialogue: 0,0:00:18.00,0:00:18.72,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}do this.
-Dialogue: 1,0:00:18.00,0:00:18.72,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}do {\1c&HFFFFFF&}this.
-Dialogue: 0,0:00:18.96,0:00:19.46,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Three.
-Dialogue: 1,0:00:18.96,0:00:19.46,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Three.
-Dialogue: 0,0:00:19.46,0:00:20.70,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Show the result first.
-Dialogue: 1,0:00:19.46,0:00:20.70,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Show {\1c&HFFFFFF&}the {\1c&H1FBEFF&}result {\1c&H1FBEFF&}first.
-Dialogue: 0,0:00:20.84,0:00:21.38,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}This took me
-Dialogue: 1,0:00:20.84,0:00:21.38,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}This {\1c&HFFFFFF&}took {\1c&HFFFFFF&}me
-Dialogue: 0,0:00:21.38,0:00:22.28,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}10 minutes.
-Dialogue: 1,0:00:21.38,0:00:22.28,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}10 {\1c&H1FBEFF&}minutes.
-Dialogue: 0,0:00:22.60,0:00:23.18,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Now read your
-Dialogue: 1,0:00:22.60,0:00:23.18,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Now {\1c&HFFFFFF&}read {\1c&HFFFFFF&}your
-Dialogue: 0,0:00:23.18,0:00:24.10,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}first line.
-Dialogue: 1,0:00:23.18,0:00:24.10,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}first {\1c&H1FBEFF&}line.
-Dialogue: 0,0:00:24.10,0:00:24.66,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}If it could open
-Dialogue: 1,0:00:24.10,0:00:24.66,Cap,,0,0,0,,{\an5\pos(540,1402)\fs104\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}If {\1c&HFFFFFF&}it {\1c&HFFFFFF&}could {\1c&HFFFFFF&}open
-Dialogue: 0,0:00:24.66,0:00:25.60,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}any video,
-Dialogue: 1,0:00:24.66,0:00:25.60,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}any {\1c&H3B4BFF&}video,
-Dialogue: 0,0:00:25.60,0:00:26.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}change it.
-Dialogue: 1,0:00:25.60,0:00:26.40,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H6FE06B&}change {\1c&H6FE06B&}it.
-Dialogue: 0,0:00:26.50,0:00:27.10,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Comment
-Dialogue: 1,0:00:26.50,0:00:27.10,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Comment
-Dialogue: 0,0:00:27.10,0:00:27.58,Glow,,0,0,0,,{\blur14\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}HOOKS
-Dialogue: 1,0:00:27.10,0:00:27.58,Cap,,0,0,0,,{\an5\pos(540,1402)\fs118\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}HOOKS
-Dialogue: 0,0:00:27.58,0:00:28.38,Glow,,0,0,0,,{\blur14\an5\pos(540,1484)\fs84\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}and I'll send you
-Dialogue: 1,0:00:27.58,0:00:28.38,Cap,,0,0,0,,{\an5\pos(540,1484)\fs84\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}and {\1c&HFFFFFF&}I'll {\1c&HFFFFFF&}send {\1c&HFFFFFF&}you
-Dialogue: 0,0:00:28.38,0:00:31.00,Glow,,0,0,0,,{\blur14\an5\pos(540,1484)\fs84\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}my list.
-Dialogue: 1,0:00:28.38,0:00:31.00,Cap,,0,0,0,,{\an5\pos(540,1484)\fs84\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}my {\1c&H1FBEFF&}list.
+Dialogue: 0,0:00:00.00,0:00:00.80,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128}Your hook just got
+Dialogue: 1,0:00:00.00,0:00:00.80,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128}{\1c&HFFFFFF&}Your {\1c&HFFFFFF&}hook {\1c&HFFFFFF&}just {\1c&HFFFFFF&}got
+Dialogue: 0,0:00:00.80,0:00:01.62,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}cancelled.
+Dialogue: 1,0:00:00.80,0:00:01.62,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}cancelled.
+Dialogue: 0,0:00:01.88,0:00:02.76,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Hi guys?
+Dialogue: 1,0:00:01.88,0:00:02.76,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Hi {\1c&HFFFFFF&}guys?
+Dialogue: 0,0:00:02.76,0:00:03.46,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Cancelled.
+Dialogue: 1,0:00:02.76,0:00:03.46,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}Cancelled.
+Dialogue: 0,0:00:03.56,0:00:04.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}So today?
+Dialogue: 1,0:00:03.56,0:00:04.40,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}So {\1c&HFFFFFF&}today?
+Dialogue: 0,0:00:04.40,0:00:05.08,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Cancelled.
+Dialogue: 1,0:00:04.40,0:00:05.08,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}Cancelled.
+Dialogue: 0,0:00:05.24,0:00:05.98,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Wait for it?
+Dialogue: 1,0:00:05.24,0:00:05.98,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Wait {\1c&HFFFFFF&}for {\1c&HFFFFFF&}it?
+Dialogue: 0,0:00:05.98,0:00:06.70,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Delayed.
+Dialogue: 1,0:00:05.98,0:00:06.70,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}Delayed.
+Dialogue: 0,0:00:06.84,0:00:07.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}They all make
+Dialogue: 1,0:00:06.84,0:00:07.40,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}They {\1c&HFFFFFF&}all {\1c&HFFFFFF&}make
+Dialogue: 0,0:00:07.40,0:00:08.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}people wait.
+Dialogue: 1,0:00:07.40,0:00:08.40,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}people {\1c&H1FBEFF&}wait.
+Dialogue: 0,0:00:08.50,0:00:09.14,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}So start with
+Dialogue: 1,0:00:08.50,0:00:09.14,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}So {\1c&HFFFFFF&}start {\1c&HFFFFFF&}with
+Dialogue: 0,0:00:09.14,0:00:09.88,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}the point.
+Dialogue: 1,0:00:09.14,0:00:09.88,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}the {\1c&H1FBEFF&}point.
+Dialogue: 0,0:00:10.04,0:00:10.52,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}These three
+Dialogue: 1,0:00:10.04,0:00:10.52,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}These {\1c&H1FBEFF&}three
+Dialogue: 0,0:00:10.52,0:00:11.82,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}board right away.
+Dialogue: 1,0:00:10.52,0:00:11.82,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H6FE06B&}board {\1c&H6FE06B&}right {\1c&H6FE06B&}away.
+Dialogue: 0,0:00:12.08,0:00:12.54,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}One.
+Dialogue: 1,0:00:12.08,0:00:12.54,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}One.
+Dialogue: 0,0:00:12.54,0:00:13.46,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Name the mistake.
+Dialogue: 1,0:00:12.54,0:00:13.46,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Name {\1c&HFFFFFF&}the {\1c&H1FBEFF&}mistake.
+Dialogue: 0,0:00:13.58,0:00:14.04,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Three mistakes
+Dialogue: 1,0:00:13.58,0:00:14.04,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Three {\1c&HFFFFFF&}mistakes
+Dialogue: 0,0:00:14.04,0:00:15.12,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}I made early.
+Dialogue: 1,0:00:14.04,0:00:15.12,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}I {\1c&HFFFFFF&}made {\1c&HFFFFFF&}early.
+Dialogue: 0,0:00:15.42,0:00:15.88,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Two.
+Dialogue: 1,0:00:15.42,0:00:15.88,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Two.
+Dialogue: 0,0:00:15.88,0:00:16.92,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Say who it's for.
+Dialogue: 1,0:00:15.88,0:00:16.92,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Say {\1c&H1FBEFF&}who {\1c&H1FBEFF&}it's {\1c&H1FBEFF&}for.
+Dialogue: 0,0:00:16.92,0:00:18.00,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}If you film alone,
+Dialogue: 1,0:00:16.92,0:00:18.00,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}If {\1c&HFFFFFF&}you {\1c&HFFFFFF&}film {\1c&HFFFFFF&}alone,
+Dialogue: 0,0:00:18.00,0:00:18.72,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}do this.
+Dialogue: 1,0:00:18.00,0:00:18.72,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}do {\1c&HFFFFFF&}this.
+Dialogue: 0,0:00:18.96,0:00:19.46,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Three.
+Dialogue: 1,0:00:18.96,0:00:19.46,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Three.
+Dialogue: 0,0:00:19.46,0:00:20.70,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Show the result first.
+Dialogue: 1,0:00:19.46,0:00:20.70,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Show {\1c&HFFFFFF&}the {\1c&H1FBEFF&}result {\1c&H1FBEFF&}first.
+Dialogue: 0,0:00:20.84,0:00:21.38,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}This took me
+Dialogue: 1,0:00:20.84,0:00:21.38,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}This {\1c&HFFFFFF&}took {\1c&HFFFFFF&}me
+Dialogue: 0,0:00:21.38,0:00:22.28,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}10 minutes.
+Dialogue: 1,0:00:21.38,0:00:22.28,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}10 {\1c&H1FBEFF&}minutes.
+Dialogue: 0,0:00:22.60,0:00:23.18,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Now read your
+Dialogue: 1,0:00:22.60,0:00:23.18,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Now {\1c&HFFFFFF&}read {\1c&HFFFFFF&}your
+Dialogue: 0,0:00:23.18,0:00:24.10,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}first line.
+Dialogue: 1,0:00:23.18,0:00:24.10,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}first {\1c&H1FBEFF&}line.
+Dialogue: 0,0:00:24.10,0:00:24.66,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}If it could open
+Dialogue: 1,0:00:24.10,0:00:24.66,Cap,,0,0,0,,{\an5\pos(540,1466)\fs128\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}If {\1c&HFFFFFF&}it {\1c&HFFFFFF&}could {\1c&HFFFFFF&}open
+Dialogue: 0,0:00:24.66,0:00:25.60,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}any video,
+Dialogue: 1,0:00:24.66,0:00:25.60,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H3B4BFF&}any {\1c&H3B4BFF&}video,
+Dialogue: 0,0:00:25.60,0:00:26.40,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}change it.
+Dialogue: 1,0:00:25.60,0:00:26.40,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H6FE06B&}change {\1c&H6FE06B&}it.
+Dialogue: 0,0:00:26.50,0:00:27.10,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}Comment
+Dialogue: 1,0:00:26.50,0:00:27.10,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}Comment
+Dialogue: 0,0:00:27.10,0:00:27.58,Glow,,0,0,0,,{\blur14\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}HOOKS
+Dialogue: 1,0:00:27.10,0:00:27.58,Cap,,0,0,0,,{\an5\pos(540,1466)\fs140\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}HOOKS
+Dialogue: 0,0:00:27.58,0:00:28.38,Glow,,0,0,0,,{\blur14\an5\pos(540,1490)\fs96\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}and I'll send you
+Dialogue: 1,0:00:27.58,0:00:28.38,Cap,,0,0,0,,{\an5\pos(540,1490)\fs96\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&HFFFFFF&}and {\1c&HFFFFFF&}I'll {\1c&HFFFFFF&}send {\1c&HFFFFFF&}you
+Dialogue: 0,0:00:28.38,0:00:31.00,Glow,,0,0,0,,{\blur14\an5\pos(540,1490)\fs96\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}my list.
+Dialogue: 1,0:00:28.38,0:00:31.00,Cap,,0,0,0,,{\an5\pos(540,1490)\fs96\fscx82\fscy82\t(0,90,\fscx104\fscy104)\t(90,150,\fscx100\fscy100)}{\1c&H1FBEFF&}my {\1c&H1FBEFF&}list.
