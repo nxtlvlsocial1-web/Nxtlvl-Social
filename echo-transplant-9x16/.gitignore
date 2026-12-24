@@ -3,3 +3,4 @@ frames*/
 *.log
 *.mp4
 __pycache__/
+# still frames for approval live in preview/ (JPG)

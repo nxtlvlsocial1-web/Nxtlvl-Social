@@ -4,7 +4,7 @@ import bpy, math, os, sys, random
 import numpy as np
 from mathutils import Vector, Matrix, Quaternion, noise
 HERE = os.path.dirname(os.path.abspath(__file__)); AS = os.path.join(HERE, "..", "assets"); V = Vector; pi = math.pi
-BLUE, ORANGE, RED = (.004, .24, 1.0), (1.0, .135, .004), (1.0, .012, .008)
+BLUE, ORANGE, RED = (.002, .17, 1.0), (1.0, .135, .004), (1.0, .012, .008)
 C, S = bpy.context, None
 rnd = random.Random(7)
 
@@ -111,16 +111,29 @@ GL = .15   # keeps coloured light coloured: the soft halo is added after the ren
 def fabric():   # the speaker's woven side
     if "fabric" in MC: return MC["fabric"]
     m = P("fabric", (.030, .032, .036), .82, sheen=.35); uv = coords(m, "UV", (1, 1, 1)); sp = N(m, "SeparateXYZ"); L(m, uv, sp.inputs[0]); hs = []
-    for ax, k in (("X", 420), ("Y", 62)):
+    for ax, k in (("X", 600), ("Y", 90)):
         a = N(m, "Math", _operation="MULTIPLY"); a.inputs[1].default_value = k * pi; L(m, sp.outputs[ax], a.inputs[0]); s = N(m, "Math", _operation="SINE"); L(m, a.outputs[0], s.inputs[0]); hs.append(s.outputs[0])
     w = N(m, "Math", _operation="MULTIPLY"); L(m, hs[0], w.inputs[0]); L(m, hs[1], w.inputs[1]); bump(m, w.outputs[0], .9, .012); r = N(m, "ValToRGB"); e = r.color_ramp.elements; e[0].color = (.010, .011, .013, 1); e[1].color = (.075, .080, .090, 1); L(m, rng(m, w.outputs[0], -1, 1, 0, 1), r.inputs[0]); L(m, r.outputs[0], bsdf(m).inputs["Base Color"]); return m
+
+
+def lid_mat():   # soft-touch black plastic: fine grain, a few hairline scratches, finger marks
+    if "lid" in MC: return MC["lid"]
+    m = smudge(P("lid", (.0055, .0060, .0072), .3, spec=.28), .30, .40, 2.0); n = N(m, "TexNoise", Scale=210, Detail=2); L(m, coords(m), n.inputs["Vector"]); bump(m, n.outputs["Fac"], .10, .004)
+    w = N(m, "TexNoise", Scale=5, Detail=9, Roughness=.75); L(m, coords(m, scale=(1, 26, 1)), w.inputs["Vector"]); bump(m, rng(m, w.outputs["Fac"], .66, .70, 0, 1), .05, .003); return m
+
+
+def ring_mat(col, power, oy=1.0, name="ring"):   # 28 LEDs behind a milky diffuser, each a little hotter in the middle
+    m = glow(name, col, power); t = N(m, "TexCoord"); mp = N(m, "Mapping"); mp.inputs["Location"].default_value = (0, oy, 0); L(m, t.outputs["Object"], mp.inputs[0]); g = N(m, "TexGradient", _gradient_type="RADIAL"); L(m, mp.outputs[0], g.inputs[0]); a = N(m, "Math", _operation="MULTIPLY"); a.inputs[1].default_value = 28 * 2 * pi; L(m, g.outputs["Fac"], a.inputs[0]); c = N(m, "Math", _operation="COSINE"); L(m, a.outputs[0], c.inputs[0]); hot = rng(m, c.outputs[0], -1, 1, 0, 1)
+    pw = N(m, "Math", _operation="POWER"); pw.inputs[1].default_value = 1.8; L(m, hot, pw.inputs[0]); L(m, rng(m, pw.outputs[0], 0, 1, .52 * power * GL, .95 * power * GL), bsdf(m).inputs["Emission Strength"]); r = N(m, "ValToRGB"); e = r.color_ramp.elements; e[0].color = (*[k * .9 for k in col], 1); e[1].color = (*[min(1, k + .06 * (1 - k)) for k in col], 1); L(m, pw.outputs[0], r.inputs[0]); L(m, r.outputs[0], bsdf(m).inputs["Emission Color"]); return m
 
 
 def cloth():
     if "cloth" in MC: return MC["cloth"]
     m = P("cloth", (.030, .155, .165), .86, sheen=.5, spec=.25); o = coords(m); n = N(m, "TexNoise", Scale=1.3, Detail=2.5, Roughness=.45, Distortion=.15); L(m, o, n.inputs["Vector"]); bump(m, n.outputs["Fac"], .6, .16)
     r = N(m, "ValToRGB"); e = r.color_ramp.elements; e[0].position, e[1].position = .3, .75; e[0].color = (.020, .110, .122, 1); e[1].color = (.045, .205, .212, 1); L(m, n.outputs["Fac"], r.inputs[0]); L(m, r.outputs[0], bsdf(m).inputs["Base Color"])
-    w = N(m, "TexWave", Scale=55, Distortion=.3); L(m, o, w.inputs["Vector"]); bump(m, w.outputs["Fac"], .12, .004); w2 = N(m, "TexWave", Scale=55, Distortion=.3, _bands_direction="Y"); L(m, o, w2.inputs["Vector"]); bump(m, w2.outputs["Fac"], .12, .004); return m
+    for dr in "XY": w = N(m, "TexWave", Scale=62, Distortion=.6, Detail=1, _bands_direction=dr); L(m, o, w.inputs["Vector"]); bump(m, w.outputs["Fac"], .30, .006)
+    c = N(m, "TexNoise", Scale=2.1, Detail=5, Roughness=.52, Distortion=.35, _noise_type="RIDGED_MULTIFRACTAL", _normalize=True); L(m, coords(m, scale=(1, .55, 1)), c.inputs["Vector"]); bump(m, c.outputs["Fac"], .55, .075); fz = N(m, "TexNoise", Scale=120, Detail=2); L(m, o, fz.inputs["Vector"]); bump(m, fz.outputs["Fac"], .10, .006)
+    return m
 
 
 def pcb():
@@ -156,7 +169,7 @@ def room():
 
 def table():
     d = np.load(os.path.join(AS, "drape.npz")); v = d["v"].copy(); k = d["k"]; r = np.hypot(v[:, 0], v[:, 1]); a = np.arctan2(v[:, 1], v[:, 0]); top = np.clip((v[:, 2] + .25) / .25, 0, 1)   # the sheet, with folds that run out from the opening
-    fold = sum(w * np.sin(n * a + p + 1.3 * np.sin(2.1 * r + p)) for n, p, w in ((5, .4, .5), (9, 2.1, .35), (14, 4.4, .22))); v[:, 2] += top * (.050 * fold * np.exp(-((r - 1.9) / .8) ** 2) + .16 * np.exp(-(r - 1.12).clip(0) / .16)); f = d["f"]; q = np.where(r < 1.6, 1.035 + (r - 1.12).clip(0) * (.565 / .48), r) / r; v[:, :2] *= q[:, None]
+    fold = sum(w * np.sin(n * a + p + 1.3 * np.sin(2.1 * r + p)) for n, p, w in ((5, .4, .5), (9, 2.1, .35), (14, 4.4, .22))); cr = lambda q, p, w: np.exp(-np.abs((q - p + .02 * np.sin(5 * (v[:, 0] + v[:, 1]))) / w)); v[:, 2] += top * np.clip((r - 1.15) / .25, 0, 1) * (.055 * cr(v[:, 0], -1.02, .045) - .040 * cr(v[:, 0], .98, .05) + .050 * cr(v[:, 1], -1.42, .045) - .035 * cr(v[:, 1], 1.3, .05) - .035 * cr(v[:, 1], -2.25, .05)); v[:, 2] += top * (.050 * fold * np.exp(-((r - 1.9) / .8) ** 2) + .16 * np.exp(-(r - 1.12).clip(0) / .16)); f = d["f"]; q = np.where(r < 1.6, 1.035 + (r - 1.12).clip(0) * (.565 / .48), r) / r; v[:, :2] *= q[:, None]
     o = mesh("sheet", v, f, cloth()); s = o.modifiers.new("s", "SOLIDIFY"); s.thickness = .022; u = o.modifiers.new("u", "SUBSURF"); u.levels = u.render_levels = 1
     box((3.7, 5.2, .34), dsteel(), (0, 0, -.25), bev=.08); lathe([(.55, -3.2), (.55, -.4)], steel(), seg=40); lathe([(0, 0), (1.3, 0), (1.3, .18), (.7, .32), (.55, .42)], dsteel(), (0, 0, -3.6), seg=48)
 
@@ -170,11 +183,11 @@ class Speaker:   # the patient. Radius 1, the opening at z=.95, the lid hinged a
         lathe([(.985, .78), (1.012, .79), (1.018, .81), (1.018, .90), (1.005, .925), (.975, .93), (.93, .93), (.915, .915), (.90, .86), (.90, fz), (0, fz)], dark(), seg=128, parent=s.root)   # rim and inner wall
         if inside: s.guts(fz)
         s.hinge = empty((0, 1.0, .93), s.root); L_ = s.hinge; s.hinge.rotation_euler = (-lid, 0, 0); c = (0, -1.0, 0)
-        lathe([(.93, .0), (.93, .070), (.92, .085), (.86, .088), (0, .088)], P("lid", (.016, .017, .020), .42, coat=.15), c, seg=128, parent=L_)
-        s.rm = glow("ring", ring, power); lathe([(.935, .012), (1.004, .012), (1.012, .024), (1.012, .062), (1.000, .078), (.935, .080)], s.rm, c, seg=160, parent=L_); lathe([(1.0, 0), (1.02, .004), (1.02, .012), (.93, .012)], dark(), c, seg=128, parent=L_)
+        lathe([(.93, .0), (.93, .070), (.92, .085), (.86, .088), (0, .088)], lid_mat(), c, seg=128, parent=L_)
+        s.rm = ring_mat(ring, power); lathe([(.935, .012), (1.004, .012), (1.012, .024), (1.012, .062), (1.000, .078), (.935, .080)], s.rm, c, seg=160, parent=L_); lathe([(1.0, 0), (1.02, .004), (1.02, .012), (.93, .012)], dark(), c, seg=128, parent=L_)
         n = 96; rr = .925; v = [(0, -1, .001)] + [(rr * math.cos(t), rr * math.sin(t) - 1, .001) for t in np.linspace(0, 2 * pi, n, endpoint=False)]; mesh("under", v, [(0, (i + 1) % n + 1, i + 1) for i in range(n)], pcb(), L_, uv=[(.5 + x / 2, .5 + (y + 1) / 2) for x, y, _ in v])
         for t in range(6): q = t * pi / 3 + .3; p = (.62 * math.cos(q), .62 * math.sin(q) - 1, 0); lathe([(0, -.03), (.085, -.03), (.085, 0)], steel(), p, parent=L_, seg=24); lathe([(0, -.034), (.03, -.034)], rubber(), p, parent=L_, seg=16)
-        for x, y, g in ((.02, -.30, "+"), (0, -1.70, "-"), (-.70, -1.0, "o"), (.70, -1.0, "x")): lathe([(.135, .086), (.128, .094), (0, .096)], P("btn", (.022, .023, .027), .5), (x, y, 0), seg=40, parent=L_); s.icon(g, x, y, L_)
+        for x, y, g in ((.02, -.30, "+"), (0, -1.70, "-"), (-.70, -1.0, "o"), (.70, -1.0, "x")): lathe([(.135, .086), (.128, .094), (0, .096)], P("btn", (.010, .011, .013), .36, spec=.30), (x, y, 0), seg=40, parent=L_); s.icon(g, x, y, L_)
         for i in range(84): t = i * 2 * pi / 84; lathe([(0, .0885), (.0085, .0885)], P("hole", (0, 0, 0), .9), (.885 * math.cos(t), .885 * math.sin(t) - 1, 0), seg=8, parent=L_)
         if lid > .1:   # the ribbon cable that still holds it
             e = L_.matrix_basis @ V((.0, -.42, -.01)); tube([(.10, .55, fz + .03), (.10, .80, .80), (.10, e.y - .10, e.z - .05), (.10, e.y, e.z)], .02, copper(), s.root)
@@ -205,8 +218,9 @@ class Speaker:   # the patient. Radius 1, the opening at z=.95, the lid hinged a
 def brain(key, col, power, loc, rot=(0, 0, 0), scale=.60, nerves=0, sock=(0, 0, .63), snapped=False, parent=None):
     d = np.load(os.path.join(AS, "brain.npz")); m = brain_mat(key, col, power); o = mesh("brain", d["v"], d["f"], m, parent); at = o.data.attributes.new("h", "FLOAT", "POINT"); at.data.foreach_set("value", d["h"]); o.location = loc; o.scale = (scale,) * 3; o.rotation_euler = rot
     lt = bpy.data.lights.new("bl", "POINT"); lt.color = tuple(.8 * c + .1 for c in col); lt.energy = 9 * power; lt.shadow_soft_size = .35; lo = add(bpy.data.objects.new("bl", lt)); lo.location = V(loc) + V((0, 0, -.42)); lo.visible_camera = lo.visible_transmission = lo.visible_glossy = False
-    g, r = glow("nerve_" + key, tuple(.88 * c + .12 for c in col), 9), random.Random(3); base = V(loc) + V((0, 0, -.27 * scale / .6))
-    stem = [(0, 0, 0), (0, .05, -.12), (0, .06, -.22)]; tube([base + V(p) + V((0, .10, .05)) for p in stem], [.10, .075, .045], m, res=8)
+    g, r = glow("nerve_" + key, tuple(.95 * c + .05 for c in col), 8), random.Random(3); base = V(loc) + V((0, 0, -.27 * scale / .6))
+    sm = P("stem_" + key, tuple(.2 * c for c in col), .28, coat=.8); wv = N(sm, "TexWave", Scale=5.5, Distortion=3.2, Detail=3, _bands_direction="Z"); L(sm, coords(sm), wv.inputs["Vector"]); bsdf(sm).inputs["Emission Color"].default_value = (*col, 1); L(sm, rng(sm, wv.outputs["Fac"], .2, 1, .02, power * .42), bsdf(sm).inputs["Emission Strength"]); bump(sm, wv.outputs["Fac"], .6, .03)
+    stem = [(0, 0, 0), (0, .05, -.12), (0, .06, -.22)]; tube([base + V(p) + V((0, .10, .05)) for p in stem], [.10, .075, .045], sm, res=8)
     for i in range(nerves):   # threads of light from the stem to the socket
         t = i * 2 * pi / nerves; a = base + V((.13 * math.cos(t), .10 + .16 * math.sin(t), .02)); b = V(sock) + V((.40 * math.cos(t + .25), .40 * math.sin(t + .25), 0)); n = 9; pts = []; stop = r.uniform(.30, .62) if snapped else 1
         for j in range(n): u = j / (n - 1); q = a.lerp(b, u); w = math.sin(pi * u); q += V((math.cos(t), math.sin(t), 0)) * .10 * w + V((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * .035 * w; pts.append(q)
@@ -294,8 +308,8 @@ def monitor(at, face, size=(3.1, 2.2), mode="beat", col=(.15, .75, 1.0), rate="6
 
 def stand(at, h=6.5):   # drip stand with two bags and a line to the patient
     x, y = at; lathe([(.045, -3.5), (.045, h - 3.5)], steel(), (x, y, 0), seg=20); z = h - 3.5; tube([(x - .5, y, z - .12), (x - .5, y, z), (x, y, z + .02), (x + .5, y, z), (x + .5, y, z - .12)], .025, steel())
-    for s, c in ((-1, (.55, .75, .85)), (1, (.95, .62, .25))):
-        bx = x + s * .5; m = P("bag%d" % s, c, .12, trans=.85, ior=1.33); v = box((.48, .16, .78), m, (bx, y, z - .60), bev=.075); lathe([(0, 0), (.045, 0), (.045, .24), (0, .24)], P("chamber", (.8, .9, 1), .05, trans=.95, ior=1.1), (bx, y, z - 1.28), seg=16); tube([(bx, y, z - 1.28), (bx, y - .1, z - 2.4), (bx * .8, y - .9, .1), (.9 * s, 1.5, .28), (.72 * s, .98, .40)], .018, P("line", (.7, .8, .85), .15, trans=.7, ior=1.2))
+    for s, c in ((-1, (.62, .80, .90)), (1, (.75, .86, .92))):
+        bx = x + s * .5; m = P("bag%d" % s, c, .18, trans=.55, ior=1.2, coat=.6, sss=.4); v = box((.48, .16, .78), m, (bx, y, z - .60), bev=.075); lathe([(0, 0), (.045, 0), (.045, .24), (0, .24)], P("chamber", (.8, .9, 1), .05, trans=.95, ior=1.1), (bx, y, z - 1.28), seg=16); tube([(bx, y, z - 1.28), (bx, y - .1, z - 2.4), (bx * .8, y - .9, .1), (.9 * s, 1.5, .28), (.72 * s, .98, .40)], .018, P("line", (.7, .8, .85), .15, trans=.7, ior=1.2))
 
 
 def tray(at, rot=0):
@@ -308,15 +322,15 @@ def tray(at, rot=0):
 
 
 def jar(at, power=2.4):   # the donor organ, waiting in cold fluid
-    a = V(at); gl = P("glass", (1, 1, 1), .015, trans=1, ior=1.45); lathe([(.78, 0), (.80, .02), (.80, 1.75), (.78, 1.75), (.78, 0)], gl, a, seg=96); lathe([(0, -.34), (1.06, -.34), (1.10, -.31), (1.10, -.05), (1.06, 0), (0, 0)], dsteel(), a, seg=96); lathe([(0, 1.74), (.90, 1.74), (.92, 1.77), (.92, 1.95), (.86, 2.02), (.30, 2.05), (.26, 2.16), (0, 2.16)], dsteel(), a, seg=96); lathe([(1.095, -.20), (1.108, -.20), (1.108, -.14), (1.095, -.14)], glow("jarled", ORANGE, 14), a, seg=96); lathe([(.80, 1.70), (.83, 1.71), (.83, 1.75), (.80, 1.76)], rubber(), a, seg=96); r = random.Random(9)
+    a = V(at); gl = P("glass", (1, 1, 1), .015, trans=1, ior=1.45); lathe([(.78, 0), (.80, .02), (.80, 1.75), (.78, 1.75), (.78, 0)], gl, a, seg=96); lathe([(0, -.34), (1.06, -.34), (1.10, -.31), (1.10, -.05), (1.06, 0), (0, 0)], dsteel(), a, seg=96); lathe([(0, 1.74), (.90, 1.74), (.92, 1.77), (.92, 1.95), (.86, 2.02), (.30, 2.05), (.26, 2.16), (0, 2.16)], dsteel(), a, seg=96); lathe([(1.095, -.20), (1.108, -.20), (1.108, -.14), (1.095, -.14)], ring_mat(ORANGE, 11, 0.0, "jarled"), a, seg=96); lathe([(.80, 1.70), (.83, 1.71), (.83, 1.75), (.80, 1.76)], rubber(), a, seg=96); r = random.Random(9)
     for i in range(46): t, q = r.uniform(0, 6.28), r.uniform(.45, .74); s = r.uniform(.008, .026); lathe([(0, -s), (s * .7, -s * .7), (s, 0), (s * .7, s * .7), (0, s)], P("bub", (1, 1, 1), .02, trans=1, ior=1.12), a + V((q * math.cos(t), q * math.sin(t), r.uniform(.1, 1.65))), seg=12)
     return a + V((0, 0, .92))
 
 
 def sparks(at, d, n=70, col=(1, .62, .25), seed=1, spread=.9, far=1.3, wd=1.0):
-    r = random.Random(seed); g = glow("spark" + str(seed), col, 40); at = V(at)
+    r = random.Random(seed); g = glow("spark" + str(seed), col, 60); at = V(at)
     for i in range(n):
-        u = (V(d).normalized() + V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, .8))) * spread * .6).normalized(); s = far * r.random() ** 1.6 + .05; l = .05 + .16 * s; g0 = lambda x: at + u * x - V((0, 0, .32 * x * x)); tube([g0(s), g0(s + l * .5), g0(s + l)], [.0015, .0045 * wd * r.uniform(.6, 1.4), .001], g, res=2, smooth=False)
+        u = (V(d).normalized() + V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, .8))) * spread * .6).normalized(); s = far * r.random() ** 1.6 + .05; l = .04 + .22 * s * r.uniform(.5, 1.5); k = r.uniform(.5, 1.5); g0 = lambda x: at + u * x - V((0, 0, .32 * x * x)); tube([g0(s), g0(s + l * .5), g0(s + l)], [.0003, .0012 * wd * k, .0030 * wd * k], g, res=2, smooth=False)
 
 
 def motes(n=45, seed=2, col=(.8, .9, 1)):
@@ -334,14 +348,14 @@ def base_set(key=1.0, rim=(.25, .65, 1.0), lamp_at=(.35, 1.5, 4.55), drip=(-2.0,
 
 # ------------------------------------------------------------------ the shots
 def hook():
-    base_set(1.0); Speaker(BLUE, 16); monitor((1.85, 3.6, 2.45), (0, -7, 2.5), (2.4, 1.8)); arm((-.95, -.35, 1.85), (.55, .15, -1), "grip", (-5.0, 2.5, 4.6), .8, .4, reach=1.25); arm((.85, .20, 1.75), (-.45, -.1, -1), "scalpel", (5.0, 2.0, 5.0), roll=2.6, reach=1.3); tray((1.05, -1.95, .085), -.35).scale = (.72,) * 3; camera((-.55, -7.4, 2.25), (.10, 0, 1.95), 43, (0, -.9, .8), .55)
+    base_set(1.0); Speaker(BLUE, 16); monitor((1.85, 3.6, 2.45), (0, -7, 2.5), (2.4, 1.8)); arm((-.95, -.35, 1.85), (.55, .15, -1), "grip", (-5.0, 2.5, 4.6), .8, .4, reach=1.25); arm((.85, .20, 1.75), (-.45, -.1, -1), "scalpel", (5.0, 2.0, 5.0), roll=2.6, reach=1.3); tray((1.05, -1.95, .085), -.35).scale = (.72,) * 3; camera((-.55, -7.4, 2.25), (.10, 0, 1.95), 43, (0, -.9, .8), .8)
 def scalpel():
-    base_set(.55); sp = Speaker(BLUE, 12, .035); p = V((-.36, -.965, .94)); arm(p + V((.0, .05, -.02)), (.50, .42, -.62), "scalpel", (-5, -1, 5.5), roll=2.2); arm((.55, -.88, .97), (-.25, .5, -.8), "grip", (4.8, -.5, 5.5), .25, 1.2); sparks(p, (-1, -.10, .75), 110, (1, .55, .20), 1, .62, .75, .5); lt = bpy.data.lights.new("l", "POINT"); lt.energy = 26; lt.color = (.2, .6, 1); lt.shadow_soft_size = .1; add(bpy.data.objects.new("l", lt)).location = (0, 0, .7)
+    base_set(.55); sp = Speaker(BLUE, 12, .035); p = V((-.36, -.965, .94)); arm(p + V((.0, .05, -.02)), (.50, .42, -.62), "scalpel", (-5, -1, 5.5), roll=2.2); arm((.55, -.88, .97), (-.25, .5, -.8), "grip", (4.8, -.5, 5.5), .25, 1.2); sparks(p, (-1, -.10, .75), 260, (1, .34, .06), 1, .75, .80, .5); lt = bpy.data.lights.new("l", "POINT"); lt.energy = 120; lt.color = (.03, .30, 1); lt.shadow_soft_size = .1; add(bpy.data.objects.new("l", lt)).location = (0, 0, .7)
     s2 = bpy.data.lights.new("l", "POINT"); s2.energy = 1.1; s2.color = (1, .7, .4); s2.shadow_soft_size = .03; add(bpy.data.objects.new("l", s2)).location = p + V((-.08, -.14, .10)); camera((-1.15, -3.9, 2.25), (-.27, -.75, .95), 72, p, 1.1)
 def lift():
     base_set(.45); Speaker(BLUE, 9, 1.75); b = V((0, -.04, 1.78)); brain("blue", BLUE, 3.4, b, (.10, .05, .30), .74, 14); arm(b + V((-.36, .02, .02)), (.95, .05, -.35), "grip", (-5.2, 2.0, 4.2), 1.0, .2, reach=.95); arm(b + V((.36, .02, .02)), (-.95, .05, -.35), "grip", (5.2, 2.0, 4.4), 1.0, .2, reach=.95); monitor((2.6, 5.2, 3.4), (0, -7, 2.5), (2.3, 1.7), rate="121"); sparks((0, 0, .60), (0, 0, 1), 40, (.45, .8, 1), 2, .8, .9); camera((-1.0, -6.4, 3.05), (.02, 0, 1.72), 47, (0, -.4, 1.75), .5)
 def flatline():
-    base_set(.05, lamp_at=(.35, 1.5, 6.6)); Speaker((.01, .01, .012), 0, 2.02); monitor((.12, 2.6, 3.62), (.0, -7, 2.6), (3.35, 2.35), "flat", RED, "0", .97, "NO SIGNAL"); area((-2.5, -1, 4), (0, 0, .8), 1.5, 90, (1, .06, .04)); area((3.5, -4.0, 3), (0, 0, .5), 2, 45, (.45, .75, 1)); camera((-.35, -6.6, 2.45), (.06, 0, 2.25), 45, (.3, 2.3, 3.4), .9)
+    base_set(.05, lamp_at=(.35, 1.5, 6.6)); Speaker((.01, .01, .012), 0, 2.02); monitor((.12, 2.6, 3.62), (.0, -7, 2.6), (3.35, 2.35), "flat", RED, "0", .97, "NO SIGNAL"); area((-2.5, -1, 4), (0, 0, .8), 1.5, 170, (1, .05, .03)); area((3.5, -4.0, 3), (0, 0, .5), 2, 22, (.45, .75, 1)); camera((-.35, -6.6, 2.45), (.06, 0, 2.25), 45, (.3, 2.3, 3.4), .9)
 def donor():
     base_set(.35, (1.0, .45, .18)); c = jar((0, 0, .50)); brain("orange", ORANGE, 2.8, c, (.05, .02, .45), .72); arm((-.10, -.05, 2.75), (.05, .05, -1), "grip", (-4.0, 2, 5.6), .9, .5, reach=1.0); camera((1.3, -6.0, 2.2), (0, 0, 1.50), 56, (0, -.7, 1.4), .5)
 def implant():
@@ -349,7 +363,7 @@ def implant():
 def awake():
     base_set(.75, (1.0, .52, .24), drip=(2.1, 3.2)); Speaker(ORANGE, 18); monitor((-1.45, 3.6, 2.75), (0, -7, 2.5), (2.5, 1.85), col=(1, .27, .03), rate="72", tag="CLAUDE"); arm((1.02, .35, 2.45), (-.45, -.2, -1), "grip", (5.2, 2, 5.0), .5, .4, reach=1.2, led=(1, .5, .15))
     for i, e in ((1.32, 5), (1.66, 2.4), (2.02, 1.1)): lathe([(i, 0), (i + .012, .004), (i + .024, 0)], glow("wave%d" % int(i * 100), ORANGE, e), (0, 0, 1.02), seg=160)
-    camera((.75, -6.4, 2.35), (-.05, 0, 1.45), 48, (0, -.9, .9), .55)
+    camera((.75, -6.4, 2.35), (-.05, 0, 1.45), 48, (0, -.9, .9), .8)
 SHOTS = dict(hook=hook, scalpel=scalpel, lift=lift, flatline=flatline, donor=donor, implant=implant, awake=awake)
 
 
