@@ -1,0 +1,18 @@
+Comment "ECHO" and I'll send you the guide.
+
+3:07 a.m. The patient is an old smart speaker, and it won't stop phoning home.
+
+Out comes Alexa. In goes Claude.
+
+The operation in this video is animated, but the project behind it is real. It's called Echo Dot Assist, it's free and open source, and it was made by Gamer92000 on GitHub. It keeps the Echo's own microphones, runs through Home Assistant, and the speaker never talks to Amazon again.
+
+Before you pick up the scalpel:
+1. Only some older Echos are supported, so check your exact model number first.
+2. The unlock can kill the device for good. Use one you can afford to lose.
+3. The project is free, but Claude needs an API key that is billed by use.
+
+Would you let it operate?
+
+Echo Dot with Claude, Alexa replacement, Home Assistant voice assistant, smart home privacy.
+
+#homeassistant #claude #smarthome #echodot #alexa
