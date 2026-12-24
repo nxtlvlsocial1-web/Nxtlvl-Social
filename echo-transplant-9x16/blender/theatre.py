@@ -6,6 +6,7 @@ from mathutils import Vector, Matrix, Quaternion, noise
 HERE = os.path.dirname(os.path.abspath(__file__)); AS = os.path.join(HERE, "..", "assets"); V = Vector; pi = math.pi
 BLUE, ORANGE, RED = (.002, .17, 1.0), (1.0, .135, .004), (1.0, .012, .008)
 C, S = bpy.context, None
+DYN = None   # film.py: a list here collects what is rebuilt every frame
 rnd = random.Random(7)
 
 
@@ -22,7 +23,10 @@ def reset(W, H, spp):
     S.world = bpy.data.worlds.new("w"); S.world.use_nodes = True; b = S.world.node_tree.nodes["Background"]; b.inputs[0].default_value = (.010, .020, .030, 1); b.inputs[1].default_value = .55
 
 
-def add(o, parent=None): S.collection.objects.link(o); o.parent = parent; return o
+def add(o, parent=None):
+    S.collection.objects.link(o); o.parent = parent
+    if DYN is not None: DYN.append(o)
+    return o
 def empty(loc=(0, 0, 0), parent=None): o = bpy.data.objects.new("e", None); o.location = loc; return add(o, parent)
 def mesh(name, v, f, m, parent=None, smooth=True, uv=None):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(map(float, x)) for x in v], [], [tuple(map(int, x)) for x in f]); me.polygons.foreach_set("use_smooth", np.full(len(me.polygons), smooth)); me.materials.append(m)
@@ -124,7 +128,7 @@ def lid_mat():   # soft-touch black plastic: fine grain, a few hairline scratche
 
 def ring_mat(col, power, oy=1.0, name="ring"):   # 28 LEDs behind a milky diffuser, each a little hotter in the middle
     m = glow(name, col, power); t = N(m, "TexCoord"); mp = N(m, "Mapping"); mp.inputs["Location"].default_value = (0, oy, 0); L(m, t.outputs["Object"], mp.inputs[0]); g = N(m, "TexGradient", _gradient_type="RADIAL"); L(m, mp.outputs[0], g.inputs[0]); a = N(m, "Math", _operation="MULTIPLY"); a.inputs[1].default_value = 28 * 2 * pi; L(m, g.outputs["Fac"], a.inputs[0]); c = N(m, "Math", _operation="COSINE"); L(m, a.outputs[0], c.inputs[0]); hot = rng(m, c.outputs[0], -1, 1, 0, 1)
-    pw = N(m, "Math", _operation="POWER"); pw.inputs[1].default_value = 1.8; L(m, hot, pw.inputs[0]); L(m, rng(m, pw.outputs[0], 0, 1, .52 * power * GL, .95 * power * GL), bsdf(m).inputs["Emission Strength"]); r = N(m, "ValToRGB"); e = r.color_ramp.elements; e[0].color = (*[k * .9 for k in col], 1); e[1].color = (*[min(1, k + .06 * (1 - k)) for k in col], 1); L(m, pw.outputs[0], r.inputs[0]); L(m, r.outputs[0], bsdf(m).inputs["Emission Color"]); return m
+    pw = N(m, "Math", _operation="POWER"); pw.inputs[1].default_value = 1.8; L(m, hot, pw.inputs[0]); lv = rng(m, pw.outputs[0], 0, 1, .52 * power * GL, .95 * power * GL); lv.node.name = "lv"; L(m, lv, bsdf(m).inputs["Emission Strength"]); r = N(m, "ValToRGB"); r.name = "rp"; e = r.color_ramp.elements; e[0].color = (*[k * .9 for k in col], 1); e[1].color = (*[min(1, k + .06 * (1 - k)) for k in col], 1); L(m, pw.outputs[0], r.inputs[0]); L(m, r.outputs[0], bsdf(m).inputs["Emission Color"]); return m
 
 
 def cloth():
@@ -175,7 +179,7 @@ def table():
 
 
 class Speaker:   # the patient. Radius 1, the opening at z=.95, the lid hinged at the back
-    def __init__(s, ring, power, lid=0.0, inside=True):
+    def __init__(s, ring, power, lid=0.0, inside=True, name="ring", cable=True):
         s.root = empty(); fz = .50; a = np.linspace(0, 2 * pi, 129); prof = [(1.0, -.05), (1.0, .10), (1.0, .72), (.995, .80)]; v, f, uv = [], [], []
         for i, (r, z) in enumerate(prof): v += [(r * math.cos(t), r * math.sin(t), z) for t in a]; uv += [(t / (2 * pi), z) for t in a]
         for i in range(len(prof) - 1): f += [(i * 129 + j, i * 129 + j + 1, (i + 1) * 129 + j + 1, (i + 1) * 129 + j) for j in range(128)]
@@ -184,12 +188,12 @@ class Speaker:   # the patient. Radius 1, the opening at z=.95, the lid hinged a
         if inside: s.guts(fz)
         s.hinge = empty((0, 1.0, .93), s.root); L_ = s.hinge; s.hinge.rotation_euler = (-lid, 0, 0); c = (0, -1.0, 0)
         lathe([(.93, .0), (.93, .070), (.92, .085), (.86, .088), (0, .088)], lid_mat(), c, seg=128, parent=L_)
-        s.rm = ring_mat(ring, power); lathe([(.935, .012), (1.004, .012), (1.012, .024), (1.012, .062), (1.000, .078), (.935, .080)], s.rm, c, seg=160, parent=L_); lathe([(1.0, 0), (1.02, .004), (1.02, .012), (.93, .012)], dark(), c, seg=128, parent=L_)
+        s.rm = ring_mat(ring, power, 1.0, name); lathe([(.935, .012), (1.004, .012), (1.012, .024), (1.012, .062), (1.000, .078), (.935, .080)], s.rm, c, seg=160, parent=L_); lathe([(1.0, 0), (1.02, .004), (1.02, .012), (.93, .012)], dark(), c, seg=128, parent=L_)
         n = 96; rr = .925; v = [(0, -1, .001)] + [(rr * math.cos(t), rr * math.sin(t) - 1, .001) for t in np.linspace(0, 2 * pi, n, endpoint=False)]; mesh("under", v, [(0, (i + 1) % n + 1, i + 1) for i in range(n)], pcb(), L_, uv=[(.5 + x / 2, .5 + (y + 1) / 2) for x, y, _ in v])
         for t in range(6): q = t * pi / 3 + .3; p = (.62 * math.cos(q), .62 * math.sin(q) - 1, 0); lathe([(0, -.03), (.085, -.03), (.085, 0)], steel(), p, parent=L_, seg=24); lathe([(0, -.034), (.03, -.034)], rubber(), p, parent=L_, seg=16)
         for x, y, g in ((.02, -.30, "+"), (0, -1.70, "-"), (-.70, -1.0, "o"), (.70, -1.0, "x")): lathe([(.135, .086), (.128, .094), (0, .096)], P("btn", (.010, .011, .013), .36, spec=.30), (x, y, 0), seg=40, parent=L_); s.icon(g, x, y, L_)
         for i in range(84): t = i * 2 * pi / 84; lathe([(0, .0885), (.0085, .0885)], P("hole", (0, 0, 0), .9), (.885 * math.cos(t), .885 * math.sin(t) - 1, 0), seg=8, parent=L_)
-        if lid > .1:   # the ribbon cable that still holds it
+        if lid > .1 and cable:   # the ribbon cable that still holds it
             e = L_.matrix_basis @ V((.0, -.42, -.01)); tube([(.10, .55, fz + .03), (.10, .80, .80), (.10, e.y - .10, e.z - .05), (.10, e.y, e.z)], .02, copper(), s.root)
             for x in (-.02, .03, .08): tube([(x + .16, .55, fz + .03), (x + .18, .74, .92), (x + .16, e.y - .16, e.z + .05), (x + .16, e.y, e.z + .1)], .012, P("w%d" % int(x * 100), [(.6, .02, .02), (.8, .6, .05), (.05, .2, .6)][int(round((x + .02) / .05))], .4), s.root)
 
