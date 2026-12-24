@@ -19,7 +19,7 @@ for i, (s, e, ln) in enumerate(rows):
     for c in CUTS:
         if s + .2 < c < off and c > e: off = c
         elif s < c < s + .2: pass
-    if i == len(rows) - 1: off = END
+    if i == len(rows) - 1: off = e + .42  # the printer strip rises into the caption after this
     y = 1490 if s > 27.5 else 1466; col = "w"; tx = ""
     for w in ln.split():
         m = re.match(r"([ryg]):(.*)", w)
