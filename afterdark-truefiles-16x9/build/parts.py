@@ -216,6 +216,7 @@ def build(key, which):
     os.makedirs(os.path.join(ROOT, "renders", "parts"), exist_ok=True)
     for p in todo:
         f0, nf = round(p["a"] * FPS), round((p["b"] - p["a"]) * FPS)
+        nf = min(nf, round(tl["duration"] * FPS) - f0)   # the last part ends on the last frame (rounding can ask for one past it)
         missing = [i for i in range(f0, f0 + nf) if not os.path.exists(os.path.join(frames, f"f{i:05d}.jpg"))]
         if missing:
             continue

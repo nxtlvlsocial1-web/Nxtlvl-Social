@@ -558,7 +558,7 @@ const SHOTS = {
     faceB(BR[3], { e: "happy", m: "grin" }); faceB(GE[1], { e: "open", m: "smile" });
     const ph = Math.min(4, Math.floor(clamp(u / d) * 5)); const it = [CIGARS, CIGARS, CHOC, PUD, BUTTON][ph];
     holdIn(ph % 2 ? BR[3] : GE[1], it, { arm: ph % 2 ? 1 : 0, y: -.82, z: .3 });
-    const k = sm(clamp(u / d)); frame([lerp(-.5, .5, k), 2.15, lerp(3.2, 2.8, k)], [0, 1.5, 0], F2(42, 58), t, .003, F2(-.2, 0), F2(0, -.02));
+    const k = sm(clamp(u / d)); frame([lerp(-.5, .5, k), 2.15, lerp(F2(3.2, 4.6), F2(2.8, 4.2), k)], [0, 1.5, 0], F2(42, 58), t, .003, F2(-.2, 0), F2(0, -.3));   // 9:16: wider and lower, under the chapter card and list   // 9:16: heads low, under the chapter card and list
     keyOn(BR[3], .8, 0xffe8d0, 1.6, .3, 0); keyOn(GE[1], .8, 0xffe8d0, 1.6, .3, 0, PL[1]);
   },
   beer(u, d, t) {
