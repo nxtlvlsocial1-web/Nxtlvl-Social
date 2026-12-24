@@ -187,3 +187,10 @@ Script v2 (v1 used Add topics; confirm the caption poll shows on the owner's pho
 On every reel: a caption written in words people search; highest quality uploads on; a caption poll with 2 to 4 options (25 characters each at most);
 five specific hashtags at most. Write the poll in each project's caption.md. Alt text: photos and carousels only,
 one plain sentence describing the picture.
+
+## Lane A: photoreal 3D reels, rendered on the owner's laptop (idea from the owner, Dec 24, 2026; not chosen yet)
+
+- Laptop: RTX 3050 (4 GB), Blender 4.5, folder "Claude Renders" over Remote Control. Test frame 1080x1920, 128 samples, OptiX:
+  16.7 s, so about 4 hours for 30 seconds of full 3D. Test scene: creators100x-realism-test/board.py (the copy here is set to CPU).
+- Concepts pitched: DEPARTURES board (hooks as flights: cancelled / delayed / boarding), hook VENDING machine, RECEIPT (what the first
+  seconds cost you), DOMINO (one idea into five posts), CRASH test (weak hook hits the wall). Hook examples are ours, no view claims.
