@@ -1,0 +1,115 @@
+{
+ "title": ["3 THINGS", "BEFORE", "*YOU POST*"],
+ "kicker": "Free posting checklist",
+ "subtitle": "Search-friendly caption lines, the quality setting, ready-made polls, and one page to tick off every time you post.",
+ "tagline": "From the reel: three things before you post",
+ "blocks": [
+  {
+   "type": "text",
+   "heading": "The *three things*",
+   "intro": "Do these before you tap Share. The steps are on the next pages.",
+   "steps": [
+    ["Write a caption people search", "Use the words someone would type to find this reel. Instagram says keywords belong in the caption if you want to be found in search."],
+    ["Turn on highest quality", "Profile, then the menu, then [Your app and media], then [Media quality]. Turn on [Upload at highest quality]."],
+    ["Add a poll to the caption", "Tap your caption while you're making the post and add a poll. People can answer with one tap."]
+   ],
+   "note": "What about hashtags? Instagram caps them at five per post, and its head says they don't get you more reach. Use up to five that describe the reel, then move on."
+  },
+  {
+   "type": "text",
+   "heading": "Write it like *a search*",
+   "intro": "Three quick steps from a vague caption to a clear one.",
+   "steps": [
+    ["Say it in plain words", "What is the reel about? [Quick pasta I make after class.]"],
+    ["Add who it's for", "Students, beginners, small kitchens: [Easy pasta for students.]"],
+    ["Put it in the first line", "Only the start of a caption shows before people tap to read more, so don't save the topic for later."]
+   ],
+   "note": "Not \"new vlog\". Not \"finally posting this\". If a stranger can't tell what the reel is about from the first line, rewrite it."
+  },
+  {
+   "type": "cards",
+   "heading": "First lines to *fill in*",
+   "per_page": 4,
+   "items": [
+    {"tag": "Caption line", "line": "Easy [thing] for [who].", "example": "Easy pasta for students."},
+    {"tag": "Caption line", "line": "How to [do the thing] without [problem].", "example": "How to film yourself without a tripod."},
+    {"tag": "Caption line", "line": "[Number] [things] for [goal].", "example": "5 stretches for a stiff back."},
+    {"tag": "Caption line", "line": "[Thing] for beginners: [what you'll show].", "example": "Crochet for beginners: your first row."},
+    {"tag": "Caption line", "line": "What to [do / wear / pack] for [situation].", "example": "What to pack for a weekend in the mountains."},
+    {"tag": "Caption line", "line": "[Place] on a budget: [what's inside].", "example": "Jaipur on a budget: where I ate for a day."},
+    {"tag": "Caption line", "line": "[Problem]? Try [this].", "example": "Dry curls? Try this wash day routine."},
+    {"tag": "Caption line", "line": "[Thing] vs [thing] for [who].", "example": "Film camera vs phone for travel photos."}
+   ]
+  },
+  {
+   "type": "cards",
+   "heading": "Polls to *copy*",
+   "restart": true,
+   "example_label": "Options",
+   "per_page": 4,
+   "items": [
+    {"tag": "Which one", "line": "Which one would you pick?", "example": "First one / Second one / Neither"},
+    {"tag": "Be honest", "line": "Do you do this already?", "example": "Every time / Sometimes / Never / I will now"},
+    {"tag": "What's hard", "line": "What's the hardest part?", "example": "Starting / Filming / Editing / Posting"},
+    {"tag": "What's next", "line": "What should I show next?", "example": "The full steps / The cost / My mistakes"},
+    {"tag": "Try it", "line": "Would you try this?", "example": "Today / This weekend / Not for me"},
+    {"tag": "Guess", "line": "How long do you think this took?", "example": "10 minutes / 1 hour / All day"},
+    {"tag": "Your level", "line": "Where are you with this?", "example": "Brand new / Still learning / Pretty good"},
+    {"tag": "This or that", "line": "[This] or [that]?", "example": "Tea / Coffee / Both"}
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "Before you *add the poll*",
+   "intro": "Read it once more, because you can't change it after you post.",
+   "steps": [
+    ["Keep it to 2 to 4 options", "That's what a caption poll allows."],
+    ["Keep each option short", "Up to 25 characters each, and that includes spaces."],
+    ["Ask about the reel", "Pick a question people can answer because they watched it."],
+    ["Use the answers", "If most people pick one option, that's a good idea for your next reel."]
+   ],
+   "note": "No box for the question? Write it as the last line of your caption. Can't see the poll option at all? Update Instagram, since features don't reach every account at the same time."
+  },
+  {
+   "type": "partner",
+   "kicker": "Partner pick",
+   "heading": "Check it *before you post*",
+   "logo": "brands/creedom/logo.png",
+   "intro": "Your caption, quality and poll won't save a weak reel. Creedom is an AI coach for Instagram creators, and it checks the video itself while you can still change it.",
+   "points": [
+    "It scores your reel out of 5, with separate scores for Hook, Pacing, Ending, Visuals, Audio and CTA.",
+    "It goes through the reel second by second and flags the moments that need work.",
+    "Each flag comes with the timestamp and the fix, so you know what to change.",
+    "It can catch small slips too, like a missing word in your on-screen text."
+   ],
+   "cta": "Check your reel in Creedom",
+   "url": "https://link.creedom.ai/creators100x"
+  },
+  {
+   "type": "text",
+   "heading": "Use *Creedom* before you post",
+   "intro": "Do this first, then the three things.",
+   "steps": [
+    ["Open Creedom", "Tap the button below, sign up and add your Instagram account."],
+    ["Add the finished reel", "Choose [Upload from phone] and ask Cree to check it before you post."],
+    ["Fix what it flags", "Start with the lowest score in the SECOND BY SECOND breakdown. Skip a note if you have a good reason to."],
+    ["Then do the three things", "Caption, highest quality, poll. Now post it."]
+   ],
+   "note": "The score is feedback on the reel. It isn't a prediction of how many views you'll get.",
+   "link": {"label": "Open Creedom", "url": "https://link.creedom.ai/creators100x"}
+  },
+  {
+   "type": "checklist",
+   "heading": "Your *posting* checklist",
+   "items": [
+    "Checked the reel in Creedom and fixed what it flagged",
+    "The first caption line says what the reel is about",
+    "It uses words people would search",
+    "Upload at highest quality is on",
+    "Poll added, 2 to 4 short options, spelling checked",
+    "Five hashtags at most, all about this reel"
+   ],
+   "closing": "Follow *@creators.100x* for the next one."
+  }
+ ]
+}

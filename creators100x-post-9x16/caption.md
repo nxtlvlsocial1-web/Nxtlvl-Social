@@ -23,6 +23,12 @@ Which one do you usually skip?
 - Poll in the caption: "Which one do you skip?" Options: Search words / Highest quality / The poll / All three
 - Upload at highest quality: on
 
+## POST automation (PDF: brands/creators-100x/pdf/creators100x_post.pdf)
+
+- Comment reply: Sent! Check your DMs.
+- DM 1: Hey! Here's the posting checklist: caption lines you can fill in, polls to copy, and one page to tick off before you post. Tap below and I'll send it. Button: Send me the checklist
+- DM 2: Here you go. [PDF link] Keep it open next time you post and tick it off as you go. Which one do you usually skip?
+
 ## Notes
 
 - Voice: Kokoro-82M af_heart (hexgrad, Apache 2.0, free for commercial use), build/vo_kokoro.py. Voice is AI-generated. No music.

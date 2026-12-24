@@ -11,7 +11,7 @@
 //   "subtitle": "...", "tagline": "...",     cover lines under the title
 //   "blocks": [                              the pages after the cover, in order
 //     { "type": "text", "heading": "...", "intro": "...", "steps": [["title", "body"], ...], "note": "..." },
-//     { "type": "cards", "heading": "...", "per_page": 4,
+//     { "type": "cards", "heading": "...", "per_page": 4, ("restart": true, "example_label": "Options",)
 //       "items": [{ "tag": "Result first", "line": "I got [result] in [time]...", "example": "...", "why": "..." }] },
 //     { "type": "checklist", "heading": "...", "items": ["...", ...], "closing": "..." },
 //     { "type": "image", "heading": "...", "intro": "...", "images": [{ "src": "path.png", "label": "..." }], "note": "..." },
@@ -68,12 +68,13 @@ for (const b of C.blocks || []) {
       <div class="figs">${figs}</div>${b.note ? `<div class="note">${blanks(b.note)}</div>` : ""}</div>${foot()}</section>`);
   } else if (b.type === "cards") {
     const per = b.per_page || 4;
+    if (b.restart) n = 0;   // number this block from 01 again
     for (let i = 0; i < b.items.length; i += per) {
       const cards = b.items.slice(i, i + per).map((it) => {
         n += 1;
         return `<div class="card"><div class="ch"><b class="num">${String(n).padStart(2, "0")}</b><span class="tag">${esc(it.tag)}</span></div>
           <p class="line">${blanks(it.line)}</p>
-          <p class="ex"><em>Example</em>${esc(it.example)}</p>
+          <p class="ex"><em>${esc(b.example_label || "Example")}</em>${esc(it.example)}</p>
           ${it.why ? `<p class="why"><em>Why it works</em>${esc(it.why)}</p>` : ""}</div>`;
       }).join("");
       const first = i === 0;
