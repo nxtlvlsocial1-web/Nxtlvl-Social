@@ -1,0 +1,104 @@
+[
+{
+"line": "l1",
+"text": "Your hook just got [cancelled](+1).",
+"s": 0.06,
+"e": 1.452
+},
+{
+"line": "l2",
+"text": "Hi guys? Cancelled.",
+"s": 1.912,
+"e": 3.275
+},
+{
+"line": "l2",
+"text": "So today? Cancelled.",
+"s": 3.595,
+"e": 4.925
+},
+{
+"line": "l2",
+"text": "Wait for it? Delayed.",
+"s": 5.245,
+"e": 6.465
+},
+{
+"line": "l3",
+"text": "They all make people [wait](+1).",
+"s": 6.925,
+"e": 8.231
+},
+{
+"line": "l3",
+"text": "So start with the point.",
+"s": 8.531,
+"e": 9.686
+},
+{
+"line": "l3",
+"text": "These three, board right away.",
+"s": 10.086,
+"e": 11.586
+},
+{
+"line": "l4",
+"text": "One. Name the mistake.",
+"s": 12.086,
+"e": 13.286
+},
+{
+"line": "l4",
+"text": "Three mistakes I made early.",
+"s": 13.566,
+"e": 14.917
+},
+{
+"line": "l5",
+"text": "Two. Say who it's for.",
+"s": 15.417,
+"e": 16.681
+},
+{
+"line": "l5",
+"text": "If you film alone, do this.",
+"s": 16.961,
+"e": 18.492
+},
+{
+"line": "l6",
+"text": "Three. Show the result first.",
+"s": 18.992,
+"e": 20.565
+},
+{
+"line": "l6",
+"text": "This took me ten minutes.",
+"s": 20.845,
+"e": 22.111
+},
+{
+"line": "l7",
+"text": "Now read your first line.",
+"s": 22.631,
+"e": 23.835
+},
+{
+"line": "l7",
+"text": "If it could open [any](+1) video, change it.",
+"s": 24.115,
+"e": 26.09
+},
+{
+"line": "l8",
+"text": "Comment, hooks,",
+"s": 26.59,
+"e": 27.577
+},
+{
+"line": "l8",
+"text": "and I'll send you my list.",
+"s": 27.777,
+"e": 28.983
+}
+]
