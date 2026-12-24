@@ -1,0 +1,676 @@
+{
+ "key": "phoenix",
+ "file": "TRUE FILE 12",
+ "title": "The Phoenix Lights",
+ "voice": "am_michael",
+ "speed": 0.96,
+ "semi": -0.8,
+ "say": [
+  [
+   "\\b1997\\b",
+   "nineteen ninety-seven"
+  ],
+  [
+   "\\b2007\\b",
+   "two thousand seven"
+  ],
+  [
+   "\\b13th\\b",
+   "thirteenth"
+  ],
+  [
+   "\\bA-10s\\b",
+   "A tens"
+  ],
+  [
+   "\\bA-10\\b",
+   "A ten"
+  ],
+  [
+   "Hale-Bopp",
+   "Hail-Bop"
+  ],
+  [
+   "Symington",
+   "Simmington"
+  ],
+  [
+   "Bobbi",
+   "Bobby"
+  ],
+  [
+   "Paulden",
+   "Paul-den"
+  ],
+  [
+   "Prescott",
+   "Press-cut"
+  ],
+  [
+   "Tucson",
+   "Too-sahn"
+  ],
+  [
+   "Estrella",
+   "Es-tray-ya"
+  ],
+  [
+   "Barry M\\. Goldwater",
+   "Barry M Goldwater"
+  ],
+  [
+   "\\bLey\\b",
+   "Lee"
+  ],
+  [
+   "o'clock",
+   "oh clock"
+  ],
+  [
+   "Glendale",
+   "Glen-dale"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "March 13th, 1997. Eight thirty at night. In the suburbs of Phoenix, Arizona, people walk out into their backyards and look up.",
+   "shots": [
+    "o_yard"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "ARIZONA  \u00b7  MARCH 13, 1997  \u00b7  8:30 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "A giant V of lights is crossing the sky. Slowly. And without a sound.",
+   "shots": [
+    "o_v"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NO SOUND",
+     "at": 11,
+     "wy": 800,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Some say it is so big, it blots out the stars behind it.",
+   "shots": [
+    "o_stars"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Ninety minutes later, it happens again. A row of glowing orbs hangs over the mountains, and half the city is filming.",
+   "shots": [
+    "o_orbs",
+    [
+     "o_cam",
+     15
+    ]
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "10:00 PM",
+     "sub": "the second lights",
+     "at": 1,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Thousands of people saw something that night. Almost thirty years later, nobody agrees on what it was.",
+   "shots": [
+    "o_city"
+   ],
+   "pause": 0.5,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "THOUSANDS",
+     "sub": "of people reported lights",
+     "at": 0,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "This is the story of the Phoenix Lights.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE PHOENIX LIGHTS",
+     "sub": "Arizona, March 13, 1997",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Phoenix, 1997. A huge, flat grid of streets and houses, spread across the desert, and ringed by mountains.",
+   "shots": [
+    "valley"
+   ],
+   "chapter": "THE EVENING",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "PHOENIX, ARIZONA  \u00b7  MARCH 1997",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "It is a Thursday evening in March. Warm, and clear. A good night to be outside.",
+   "shots": [
+    "street"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "And many people already are. A bright comet called Hale-Bopp is hanging in the evening sky.",
+   "shots": [
+    "comet"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "HALE-BOPP",
+     "sub": "a comet you could see from the city",
+     "at": 8,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "At seven fifty-five, someone in Henderson, Nevada, reports a large, V-shaped object, heading south-east.",
+   "shots": [
+    "map_hen"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "HENDERSON, NEVADA  \u00b7  7:55 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Twenty minutes later, in Paulden, Arizona, a former police officer sees reddish-orange lights, sinking toward the southern horizon.",
+   "shots": [
+    "paulden"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "PAULDEN, ARIZONA  \u00b7  8:15 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Then the reports come from Prescott, and Prescott Valley. Whatever it is, it is heading south. Toward Phoenix.",
+   "shots": [
+    "map_route"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "TOWARD PHOENIX",
+     "at": 16,
+     "wy": 820,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Along its path, one family watches it come: Tim Ley, his wife Bobbi, his son Hal and his grandson Damien.",
+   "shots": [
+    "ley"
+   ],
+   "chapter": "THE V",
+   "n": "02"
+  },
+  {
+   "text": "At first, they see five lights in an arc, far away. They look as if they are sitting on top of a balloon.",
+   "shots": [
+    "ley_pov"
+   ]
+  },
+  {
+   "text": "Over about ten minutes, the lights come closer, and slowly form an upside-down V.",
+   "shots": [
+    "ley_close"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "10 MINUTES",
+     "sub": "as the lights came closer",
+     "at": 1,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Then it passes right over them. A hundred to a hundred and fifty feet up, they said. So slowly, it seemed to hover.",
+   "shots": [
+    "ley_over"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "100-150 FT",
+     "sub": "above their heads",
+     "at": 6,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "To them, it is one solid object, shaped like a carpenter's square, with five lights set into it.",
+   "shots": [
+    "v_solid"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "ONE OBJECT?",
+     "at": 4,
+     "wy": 820,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Over Glendale, crowds watch it pass high overhead, behind thin cloud. Some guess it is a mile wide.",
+   "shots": [
+    "glendale"
+   ]
+  },
+  {
+   "text": "And almost nobody hears a thing.",
+   "shots": [
+    "silent"
+   ],
+   "pause": 0.5,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "SILENT",
+     "at": 3,
+     "wy": 800,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "At about ten o'clock, the second event begins.",
+   "shots": [
+    "night_city"
+   ],
+   "chapter": "TEN O'CLOCK",
+   "n": "03",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "PHOENIX  \u00b7  10:00 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Over the mountains south-west of the city, a row of bright orange orbs appears. And it just hangs there.",
+   "shots": [
+    "orbs_wide",
+    [
+     "orbs_cu",
+     14
+    ]
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "This time, people are ready. They grab their camcorders, and film from rooftops, yards and parking lots.",
+   "shots": [
+    "camcorders",
+    [
+     "viewfinder",
+     9
+    ]
+   ]
+  },
+  {
+   "text": "Then, one by one, the orbs blink out, as if someone switched them off.",
+   "shots": [
+    "blink"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "GONE",
+     "at": 6,
+     "wy": 800,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "The videos play on the news, again and again.",
+   "shots": [
+    "tv"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "And a question spreads: was this the same thing that flew over at eight thirty?",
+   "shots": [
+    "conflate"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "For the orbs, there is an answer. That night, A-10 jets of the Maryland Air National Guard were in Arizona, on a training exercise.",
+   "shots": [
+    "jets"
+   ],
+   "chapter": "THE FLARES",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "A-10 JETS",
+     "sub": "Maryland Air National Guard",
+     "at": 9,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "It was called Operation Snowbird. Over the Barry M. Goldwater Range, south-west of Phoenix, they dropped illumination flares.",
+   "shots": [
+    "flare_drop"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "BARRY M. GOLDWATER RANGE  \u00b7  10 PM",
+     "at": 5
+    }
+   ]
+  },
+  {
+   "text": "Each flare hangs from a small parachute and burns for several minutes. Its own heat slows its fall, so it seems to float.",
+   "shots": [
+    "flare_cu"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "FLARES",
+     "sub": "on small parachutes",
+     "at": 1,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Seen from Phoenix, they were fifty to seventy miles away, just above the Sierra Estrella mountains.",
+   "shots": [
+    "sightline"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "50-70 MILES",
+     "sub": "from the city",
+     "at": 5,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "As they sank lower, the mountains hid them, one by one. That is why they seemed to blink out.",
+   "shots": [
+    "sight_blink"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "SOLVED?",
+     "at": 17,
+     "wy": 820,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "In 2007, one of the pilots confirmed that he had flown one of the planes.",
+   "shots": [
+    "pilot"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "But flares fall. They do not glide across a whole state. So what was the V?",
+   "shots": [
+    "v_question"
+   ],
+   "pause": 0.6,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "WHAT WAS THE V?",
+     "at": 12,
+     "wy": 800,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "In Scottsdale, an amateur astronomer named Mitch Stanley turned his telescope toward the V as it passed.",
+   "shots": [
+    "stanley"
+   ],
+   "chapter": "THE TELESCOPE",
+   "n": "05",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "SCOTTSDALE, ARIZONA  \u00b7  8:30 PM",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Through the eyepiece, he said, it was clearly not one object. It was separate planes, flying in formation.",
+   "shots": [
+    "eyepiece"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "PLANES",
+     "at": 14,
+     "wy": 860,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Some investigators later argued that the V was a formation of A-10s too, flying high on its way to land in Tucson.",
+   "shots": [
+    "formation"
+   ]
+  },
+  {
+   "text": "At night, they say, only the planes' lights would show, and from that height, they could pass almost unheard.",
+   "shots": [
+    "formation_ground"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "But many witnesses refuse to accept it. They insist it was one solid craft, so big that it blocked out the stars.",
+   "shots": [
+    "witness"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "In Phoenix, city councilwoman Frances Barwood asks for an investigation. She says she has spoken to more than seven hundred witnesses.",
+   "shots": [
+    "council"
+   ],
+   "chapter": "THE GOVERNOR",
+   "n": "06",
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "700+",
+     "sub": "witnesses, she said",
+     "at": 18,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Then, in June, Arizona's governor, Fife Symington, calls a press conference. He says they have found who is responsible.",
+   "shots": [
+    "press"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "PHOENIX  \u00b7  JUNE 1997",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "And his chief of staff walks in, dressed as an alien.",
+   "shots": [
+    "alien"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "A JOKE",
+     "at": 10,
+     "wy": 820,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "The reporters laugh. To many witnesses, it feels as if they are being laughed at too.",
+   "shots": [
+    "press_laugh",
+    [
+     "witness_tv",
+     3
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Ten years later, in 2007, Symington tells a very different story. He says he saw the lights himself, that night.",
+   "shots": [
+    "sym2007"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "2007",
+     "sub": "the governor speaks",
+     "at": 4,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "He calls it enormous, and says it felt otherworldly. As a pilot, he says, it looked like nothing made by people.",
+   "shots": [
+    "sym_memory"
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "OTHERWORLDLY",
+     "at": 8,
+     "wy": 820,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "He says he kept quiet back then, because he did not want to panic people.",
+   "shots": [
+    "sym_quiet"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Today, the flares are widely accepted as the answer to the orbs. The V is still argued over.",
+   "shots": [
+    "today"
+   ],
+   "chapter": "TODAY",
+   "n": "07"
+  },
+  {
+   "text": "Some still say planes. Some say a secret aircraft. And some witnesses still say that what they saw was not from here.",
+   "shots": [
+    "theories"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "list",
+     "head": "THE THEORIES",
+     "items": [
+      "PLANES IN FORMATION",
+      "A SECRET AIRCRAFT",
+      "SOMETHING ELSE"
+     ],
+     "marks": [
+      2,
+      6,
+      13
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Planes, flares, or something else? What do you think flew over Phoenix that night?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}
