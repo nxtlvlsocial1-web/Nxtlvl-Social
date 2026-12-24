@@ -349,6 +349,69 @@ def brain_stage():
     js(f'tl.to({{}}, {{duration: {DUR:.3f}, onUpdate: function () {{ if (window.__brainRender) window.__brainRender(tl.time()); }}}}, 0);')
 
 
+
+def train_stage(a):
+    """2D end card for L17 ("So you can train the brain before the panic, not during."): a cute brain does dumbbell reps while
+    a CALM STRENGTH bar fills; on "panic" a storm cloud rushes in, bounces off an aqua shield and dissolves"""
+    import random
+    rnd = random.Random(7)
+    t0 = CUT(a)
+    t_train, t_panic, t_not = T(wi("train", a)), T(wi("panic", a)), T(wi("not", a))
+    bokeh = "".join(f'<i class="bk" style="left:{rnd.randint(-60, 1000)}px;top:{rnd.randint(-60, 1800)}px;width:{d}px;height:{d}px;'
+                    f'opacity:{rnd.uniform(.25, .6):.2f}"></i>' for d in [rnd.randint(90, 240) for _ in range(12)])
+    lobes = [(190, 300, 95), (290, 245, 108), (400, 290, 96), (240, 370, 92), (360, 372, 92), (300, 330, 110)]
+    folds = ["M200 260 Q230 230 260 262", "M318 200 Q300 240 330 270", "M395 250 Q370 280 405 315", "M150 300 Q175 280 168 330",
+             "M445 300 Q425 285 440 330"]
+    brain = (''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#f7a9c4"/>' for x, y, r in lobes)
+             + '<ellipse cx="250" cy="225" rx="70" ry="34" fill="#fcd3e1" opacity=".9"/>'
+             + ''.join(f'<path d="{d}" fill="none" stroke="#e07ca3" stroke-width="9" stroke-linecap="round"/>' for d in folds)
+             + '<ellipse cx="255" cy="318" rx="15" ry="19" fill="#3a1f2c"/><ellipse cx="345" cy="318" rx="15" ry="19" fill="#3a1f2c"/>'
+             + '<circle cx="260" cy="311" r="5" fill="#fff"/><circle cx="350" cy="311" r="5" fill="#fff"/>'
+             + '<ellipse cx="222" cy="352" rx="20" ry="11" fill="#f27fa6" opacity=".55"/><ellipse cx="378" cy="352" rx="20" ry="11" fill="#f27fa6" opacity=".55"/>'
+             + '<path class="tsmile" d="M268 356 Q300 388 332 356" fill="none" stroke="#3a1f2c" stroke-width="8" stroke-linecap="round"/>')
+    bell = ('<g class="tdb"><path d="M200 300 L150 168" stroke="#e98bb0" stroke-width="22" stroke-linecap="round"/>'
+            '<path d="M400 300 L450 168" stroke="#e98bb0" stroke-width="22" stroke-linecap="round"/>'
+            '<rect x="70" y="152" width="460" height="18" rx="9" fill="#8a8fa8"/>'
+            '<rect x="60" y="112" width="44" height="98" rx="12" fill="#4b4f73"/><rect x="496" y="112" width="44" height="98" rx="12" fill="#4b4f73"/>'
+            '<rect x="100" y="126" width="22" height="70" rx="8" fill="#6a6f96"/><rect x="478" y="126" width="22" height="70" rx="8" fill="#6a6f96"/>'
+            '<circle cx="150" cy="161" r="20" fill="#e98bb0"/><circle cx="450" cy="161" r="20" fill="#e98bb0"/></g>')
+    spark = "".join(f'<b class="tsp" style="left:{x}px;top:{y}px">&#10022;</b>' for x, y in ((200, 560), (850, 600), (170, 900), (880, 930), (520, 470)))
+    cloud = ('<div class="tcloud"><svg viewBox="0 0 300 220" width="300" height="220">'
+             '<circle cx="95" cy="110" r="58" fill="#6d6680"/><circle cx="160" cy="85" r="70" fill="#7a7290"/><circle cx="220" cy="118" r="52" fill="#6d6680"/>'
+             '<rect x="60" y="110" width="200" height="60" rx="30" fill="#6d6680"/>'
+             '<path d="M150 150 L128 196 L152 192 L138 226 L184 174 L160 178 L176 150 Z" fill="#ffd24a"/></svg><b>PANIC</b></div>')
+    OVER.append(f'<div id="tstage"><div class="bsbg"></div>{bokeh}<div class="tshield"></div>'
+                f'<svg class="tbrain" viewBox="0 0 600 600" width="600" height="600">{bell}<g class="tbody">{brain}</g></svg>{spark}{cloud}'
+                f'<div class="tmeter"><span>CALM STRENGTH</span><div class="tbar"><i></i></div></div></div>')
+    show("#tstage", t0, DUR)
+    js(f'tl.fromTo("#tstage", {{opacity: 0}}, {{opacity: 1, duration: .35, ease: "power2.out", immediateRender: false}}, {t0:.3f});')
+    js(f'tl.fromTo("#tstage .tbrain", {{scale: .3, y: 80}}, {{scale: 1, y: 0, duration: .55, ease: "back.out(2.2)", immediateRender: false}}, {t0 + .05:.3f});')
+    js(f'tl.fromTo("#tstage .tmeter", {{opacity: 0, y: 30}}, {{opacity: 1, y: 0, duration: .4, ease: "expo.out", immediateRender: false}}, {t0 + .25:.3f});')
+    js(f'tl.fromTo("#tstage .bk", {{y: 0}}, {{y: -80, duration: {DUR - t0:.2f}, ease: "sine.inOut", stagger: .05, immediateRender: false}}, {t0:.3f});')
+    CUES.extend([(t0 - .05, "whoosh"), (t0 + .1, "pop")])
+    # reps: the dumbbell goes up and down, the brain squashes a little on each lift, sparkles pop, the bar fills
+    reps, tr, half = 0, t_train - .05, .3
+    while tr + 2 * half <= t_panic - .05:
+        js(f'tl.fromTo("#tstage .tdb", {{y: 0}}, {{y: 46, duration: {half}, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false}}, {tr:.3f});')
+        js(f'tl.fromTo("#tstage .tbody", {{scaleY: 1, scaleX: 1}}, {{scaleY: .95, scaleX: 1.04, duration: {half}, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false}}, {tr:.3f});')
+        js(f'tl.fromTo("#tstage .tsp:nth-of-type({reps % 5 + 1})", {{scale: 0, opacity: 0, rotation: -40}}, {{scale: 1.2, opacity: 1, rotation: 0, duration: .25, ease: "back.out(3)", immediateRender: false}}, {tr + half:.3f});')
+        js(f'tl.to("#tstage .tsp:nth-of-type({reps % 5 + 1})", {{opacity: 0, scale: .6, duration: .3}}, {tr + half + .35:.3f});')
+        CUES.append((tr + half, "swish" if reps % 2 else "pop"))
+        reps += 1
+        tr += 2 * half
+    js(f'tl.fromTo("#tstage .tbar i", {{scaleX: 0}}, {{scaleX: 1, duration: {t_panic - t_train:.2f}, ease: "power1.inOut", immediateRender: false}}, {t_train:.3f});')
+    js(f'tl.fromTo("#tstage .tbar", {{boxShadow: "0 0 0px rgba(60,210,200,0)"}}, {{boxShadow: "0 0 34px rgba(60,210,200,.9)", duration: .3, immediateRender: false}}, {t_panic - .1:.3f});')
+    # the panic cloud rushes in, hits the shield, bounces off and dissolves; the brain smiles on
+    js(f'tl.fromTo("#tstage .tcloud", {{x: 520, opacity: 0, rotation: 8}}, {{x: 0, opacity: 1, rotation: 0, duration: .5, ease: "power3.out", immediateRender: false}}, {t_panic - .45:.3f});')
+    js(f'tl.fromTo("#tstage .tcloud", {{x: 0}}, {{x: -60, duration: .3, ease: "power2.in", immediateRender: false}}, {t_panic + .05:.3f});')
+    js(f'tl.fromTo("#tstage .tshield", {{scale: .5, opacity: 0}}, {{scale: 1, opacity: 1, duration: .3, ease: "back.out(2.5)", immediateRender: false}}, {t_panic + .3:.3f});')
+    js(f'tl.to("#tstage .tcloud", {{x: 420, y: -160, rotation: 25, scale: .35, opacity: 0, duration: .6, ease: "power2.out"}}, {t_panic + .38:.3f});')
+    js(f'tl.fromTo("#tstage .tshield", {{boxShadow: "0 0 0px 0px rgba(80,230,220,0)"}}, {{boxShadow: "0 0 90px 20px rgba(80,230,220,.75)", duration: .25, yoyo: true, repeat: 1, immediateRender: false}}, {t_panic + .3:.3f});')
+    js(f'tl.to("#tstage .tshield", {{opacity: .45, duration: .5}}, {t_not + .4:.3f});')
+    js(f'tl.fromTo("#tstage .tbrain", {{y: 0}}, {{y: -14, duration: .8, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false}}, {t_panic + .4:.3f});')
+    CUES.extend([(t_panic - .45, "whoosh"), (t_panic + .35, "hit"), (t_panic + .4, "shimmer")])
+
+
 # ------------------------------------------------------------------------------------------------ layout
 L = lambda n: LW(f"L{n}")
 SPLIT_END = wi("most")                         # the split runs through "It's called the 5-4-3-2-1 method"
@@ -368,7 +431,7 @@ FULL_REFS = [(L(3), wi("this", L(3)), "b_time", 0.0),        # 3D clock (blender
              (wi("professionals", L(13)), L(14), "f_prof", 0.0),                   # and professionals before presentations.
              (L(16), L(17), "b_daily", 0.0)]                 # 3D sunrise (blender/sunrise.py): Or better yet, use it once every day, even if you're calm.
 BRAIN_SPAN = (L(10), L(11))                    # Your amygdala cannot process a threat or a panic attack and a sensory input at the same time.
-END_CLIP = (L(17), "f_end")                    # So you can train the brain before the panic, not during.   (to the end)
+END_CLIP = None                                # L17 "So you can train the brain before the panic, not during." is on her face (client: the end B-roll did not fit)
 
 
 def layout():
@@ -408,7 +471,7 @@ def layout():
         t0, t1 = CUT(a), CUT(b)
         if at is None:                                 # the same clip runs on from the slot before
             at = t0 - CUT(FULL_REFS[k - 1][0]) + (FULL_REFS[k - 1][3] or 0.0)
-        if (k + 1 < len(FULL_REFS) and FULL_REFS[k + 1][0] == b) or b == BRAIN_SPAN[0] or b == END_CLIP[0]:
+        if (k + 1 < len(FULL_REFS) and FULL_REFS[k + 1][0] == b) or b == BRAIN_SPAN[0] or (END_CLIP and b == END_CLIP[0]):
             t1 += .1                                   # hold under the next: her frame never flashes between
         vid = nid("fv")
         OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{clip}.mp4" data-start="{t0:.3f}" data-duration="{t1 - t0:.3f}" '
@@ -423,14 +486,15 @@ def layout():
             js(f'tl.to("#{vid}", {{scale: 1.06, duration: {max(.3, t1 - t0 - .5):.2f}, ease: "none"}}, {t0 + .5:.3f});')
         if k == 0 or FULL_REFS[k - 1][1] != a:
             CUES.append((t0 - .05, "whoosh"))
-    ea, eclip = END_CLIP
-    vid = nid("fv")
-    OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{eclip}.mp4" data-start="{CUT(ea):.3f}" data-duration="{DUR - CUT(ea):.3f}" '
-                f'data-media-start="0.000" data-track-index="7" muted playsinline></video>')
-    show(f"#{vid}", CUT(ea), DUR)
-    js(f'tl.fromTo("#{vid}", {{opacity: 0, scale: 1.08}}, {{opacity: 1, scale: 1.0, duration: .6, ease: "power2.out", immediateRender: false}}, {CUT(ea):.3f});')
-    js(f'tl.to("#{vid}", {{scale: 1.05, duration: {DUR - CUT(ea) - .6:.2f}, ease: "none"}}, {CUT(ea) + .6:.3f});')
-    CUES.append((CUT(ea) - .05, "shimmer"))
+    if END_CLIP:
+        ea, eclip = END_CLIP
+        vid = nid("fv")
+        OVER.append(f'<video id="{vid}" class="fullref" src="assets/video/{eclip}.mp4" data-start="{CUT(ea):.3f}" data-duration="{DUR - CUT(ea):.3f}" '
+                    f'data-media-start="0.000" data-track-index="7" muted playsinline></video>')
+        show(f"#{vid}", CUT(ea), DUR)
+        js(f'tl.fromTo("#{vid}", {{opacity: 0, scale: 1.08}}, {{opacity: 1, scale: 1.0, duration: .6, ease: "power2.out", immediateRender: false}}, {CUT(ea):.3f});')
+        js(f'tl.to("#{vid}", {{scale: 1.05, duration: {DUR - CUT(ea) - .6:.2f}, ease: "none"}}, {CUT(ea) + .6:.3f});')
+        CUES.append((CUT(ea) - .05, "shimmer"))
     # graphics, in script order
     stamp(T(wi("doing", L(2))) - .05, CUT(L(3)), "Doing it<br>wrong")
     flip_word(T(wi("nervous", L(3))) - .05, T(wi("present", L(3))) - .1, CUT(L(4)), "THE FUTURE", "THE PRESENT", top=1060)
@@ -446,13 +510,14 @@ def layout():
     strike_to(T(wi("magic", L(14))) - .1, T(wi("but", L(14))) - .05, CUT(L(15)), "Magic", "Neuroscience")
     title3d(T(L(15)) - .05, CUT(L(16)), "SAVE THIS", "For your next<br><b>spiral</b>")
     week(T(wi("every", L(16))) - .1, CUT(L(17)) + .1, T(wi("even", L(16))) - .05)
+    train_stage(L(17))
     title3d(T(wi("before", L(17))) - .05, DUR, "", "Train it <b>before</b><br>the panic.", hold=True)
     HIDE.append("#hold")
     js(f'tl.set("#hold", {{opacity: 1}}, {VDUR - .04:.3f});')
 
 
 def share():
-    ref = CUT(SPLIT_END) + sum(CUT(b) - CUT(a) for a, b, _, _ in FULL_REFS) + DUR - CUT(END_CLIP[0]) + CUT(BRAIN_SPAN[1]) - CUT(BRAIN_SPAN[0])
+    ref = CUT(SPLIT_END) + sum(CUT(b) - CUT(a) for a, b, _, _ in FULL_REFS) + (DUR - CUT(END_CLIP[0]) if END_CLIP else 0) + CUT(BRAIN_SPAN[1]) - CUT(BRAIN_SPAN[0])
     return ref, ref / DUR
 
 
@@ -571,6 +636,21 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 .btlab span {{ display: block; margin-top: 6px; font: 800 26px/1 "Inter"; letter-spacing: .2em; color: #555; text-transform: uppercase; }}
 .alarm {{ inset: 0; z-index: 7; box-shadow: inset 0 0 170px 40px rgba(240,112,112,.6); }}
 #bstage {{ position: absolute; inset: 0; overflow: hidden; opacity: 0; }}
+#tstage {{ position: absolute; inset: 0; overflow: hidden; opacity: 0; }}
+#tstage .bsbg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 40% at 50% 42%, #e9e2ff 0%, rgba(233,226,255,0) 70%), linear-gradient(180deg, #f4f1ff 0%, #fbeef0 55%, #fde3d6 100%); }}
+#tstage .bk {{ position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,236,226,.5) 45%, rgba(255,236,226,0) 70%); }}
+#tstage .tbrain {{ position: absolute; left: 240px; top: 470px; overflow: visible; filter: drop-shadow(0 26px 30px rgba(150,90,140,.28)); }}
+#tstage .tbody {{ transform-origin: 300px 420px; transform-box: view-box; }}
+#tstage .tshield {{ position: absolute; left: 180px; top: 450px; width: 720px; height: 720px; border-radius: 50%; opacity: 0;
+  border: 8px solid rgba(90,225,215,.9); background: radial-gradient(circle, rgba(120,240,230,0) 55%, rgba(120,240,230,.22) 100%); }}
+#tstage .tsp {{ position: absolute; font-size: 58px; color: #ffc94a; opacity: 0; text-shadow: 0 0 18px rgba(255,200,80,.8); }}
+#tstage .tcloud {{ position: absolute; left: 730px; top: 690px; width: 300px; text-align: center; opacity: 0; }}
+#tstage .tcloud b {{ display: inline-block; margin-top: -26px; background: #fff; color: #e3202b; border-radius: 12px; padding: 8px 16px 10px;
+  font: italic 900 38px/1 "Mont"; box-shadow: 0 8px 20px rgba(0,0,0,.25); }}
+#tstage .tmeter {{ position: absolute; left: 190px; width: 700px; top: 1130px; text-align: center; opacity: 0; }}
+#tstage .tmeter span {{ display: inline-block; font: 800 28px/1 "Inter"; letter-spacing: .24em; color: #fff; background: #12a594; padding: 10px 18px; border-radius: 10px; }}
+#tstage .tbar {{ margin-top: 16px; height: 34px; border-radius: 17px; background: rgba(255,255,255,.85); padding: 6px; box-shadow: 0 8px 22px rgba(120,80,140,.2); }}
+#tstage .tbar i {{ display: block; height: 100%; border-radius: 12px; background: linear-gradient(90deg, #7be3d6, #19b3a3); transform-origin: 0 50%; transform: scaleX(0); }}
 #brain3d {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
 .bt.anch .btg, .bt.anch .btr {{ display: none; }}
 #bstage .bsbg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 40% at 45% 38%, #e9e2ff 0%, rgba(233,226,255,0) 70%), linear-gradient(180deg, #f4f1ff 0%, #fbeef0 55%, #fde3d6 100%); }}

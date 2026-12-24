@@ -181,10 +181,34 @@
 },
 {
 "t": 67.105,
-"type": "shimmer"
+"type": "whoosh"
+},
+{
+"t": 67.255,
+"type": "pop"
+},
+{
+"t": 68.01,
+"type": "pop"
 },
 {
 "t": 68.45,
+"type": "shimmer"
+},
+{
+"t": 68.61,
+"type": "swish"
+},
+{
+"t": 68.85,
+"type": "whoosh"
+},
+{
+"t": 69.65,
+"type": "hit"
+},
+{
+"t": 69.7,
 "type": "shimmer"
 }
 ]
