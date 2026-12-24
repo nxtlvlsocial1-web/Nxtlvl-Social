@@ -167,8 +167,9 @@ nt.links.new(geo.outputs["Position"], sep.inputs[0]); nt.links.new(sep.outputs["
 box("sky", (30, .02, 6.2), (0, 16.7, .5), SKY)
 for i in range(17): box("mull", (.13, .30, 6.4), (-14 + i * 1.75, 16.5, .5), HOUSE)
 for z in (-1.2, 1.9): box("mullh", (30, .24, .12), (0, 16.5, z), HOUSE)
+DOWN = []
 for i in range(7):
-    for k in range(4): cyl(.085, .02, L1 if (i + k) % 3 else L2, (-6 + i * 2, 8.6 + k * 2.1, 4.52), seg=20)
+    for k in range(4): cyl(.085, .02, L1 if (i + k) % 3 else L2, (-6 + i * 2, 8.6 + k * 2.1, 4.52), seg=20, grp=DOWN)
 PAD = mat("pad", (.018, .020, .026), .38)
 for k, y in enumerate((3.6, 6.4)):      # beam seating
     box("beam", (6.2, .06, .06), (0, y, FZ + .36), STEEL, .008)
@@ -210,7 +211,7 @@ PAPER = mat("paper", (.95, .94, .90), .62, bump=.06, scale=900); INKP = mat("ink
 box("paper", (PW, .00045, PL), (0, 0, -PL / 2), PAPER, 0, **ck); box("band", (PW, .0002, .034), (0, -.00030, -.017), YP, 0, **ck)
 def ptxt(tx, size, x, z, m=INKP, al="LEFT", sp=1.): put(textmesh(tx, size, m, al, .00004, sp), card, (x, -.00045, z), grp=KIOSK)
 ptxt("BOARDING PASS", .0215, -.052, -.0245, INKP, "LEFT", 1.02); ptxt("HOOK", .066, -.053, -.088); ptxt("LIST", .066, -.053, -.140)
-ptxt("FROM", .0100, -.052, -.1555); ptxt("FIRST LINE", .0165, -.052, -.1695); ptxt("TO", .0100, .010, -.1555); ptxt("YOUR DMS", .0165, .010, -.1695)
+ptxt("FROM", .0100, -.052, -.1555); ptxt("FIRST LINE", .0165, -.052, -.1695); ptxt("TO", .0100, .0045, -.1555); ptxt("YOUR DMS", .0165, .0045, -.1695)
 x = -.052; rb = random.Random(8)
 while x < .050: w_ = rb.choice((.0008, .0014, .0022)); box("bar", (w_, .0001, .034), (x + w_ / 2, -.00030, -.198), INKP, 0, **ck); x += w_ + rb.choice((.0009, .0015))
 area((-1.0, -6.3, -.35), (0, -5.2, -1.25), 27, .6, .4, (1., .95, .88), KIOSK); area((.9, -4.7, -.9), (0, -5.2, -1.25), 10, .25, .8, (.55, .74, 1.), KIOSK); area((.0, -4.4, -.7), (0, -5.2, -1.2), 5, .5, .2, (1., .72, .45), KIOSK)
@@ -266,6 +267,7 @@ def setframe(f):
     lamps(t); printer(t, f); q = t - 6.74; TAG.rotation_euler = (-.10 + .05 * math.sin(q * 5.2), .10 + .20 * math.cos(q * 4.1) * math.exp(-max(q, 0) * .9), 0)
     for o in CASE: o.hide_render = i != 4
     for o in KIOSK: o.hide_render = i != 12
+    for o in DOWN: o.hide_render = i == 12
     sc.frame_set(f)
 
 # ================================================================ render
