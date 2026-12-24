@@ -1,24 +1,22 @@
 #!/bin/bash
-# queue.sh <key> <key> ...: the render queue for new true files. A story joins the queue when its builder marks it
-# out/<key>/READY (script, shots, sound and part titles checked). One render at a time, in the order given: the portrait cut
-# (out/<key>_tall, for the part series) and then the 16:9 long-form (out/<key>). As each finishes, the parts
+# queue.sh <cut> <cut> ...: the render queue for new true files, e.g. truce_tall truce agatha_tall agatha. A cut is a story's
+# portrait cut (<key>_tall, for the part series) or its 16:9 long-form (<key>). A story joins the queue when its builder marks
+# it out/<key>/READY (script, shots, sound and part titles checked). One render at a time, in the order given. As each finishes, the parts
 # (build/parts.py <key> all) or the long-form (build/assemble.py <key>) are assembled. Stops when every story is done.
 # Run detached (setsid nohup, held-open input). SHARDS (default 3) sets the Chromium shards per render. Log: out/queue.log
 cd "$(dirname "$0")/.."
-KEYS="$*"; SH=${SHARDS:-3}
+CUTS="$*"; KEYS=$(for c in $CUTS; do echo ${c%_tall}; done | awk '!s[$0]++' | tr '\n' ' '); SH=${SHARDS:-3}
 need() { python3 -c "import json;t=json.load(open('out/$1/timeline.json'));print(round(t['duration']*24))"; }
 have() { ls out/$1/frames 2>/dev/null | grep -c '^f.*[0-9]\.jpg$'; }
 busy() { pgrep -f "frames.mjs frames ($(echo $KEYS | tr ' ' '|')) " >/dev/null; }
 while true; do
   if ! busy; then
-    for k in $KEYS; do
-      [ -f out/$k/READY ] || continue
-      for c in ${k}_tall $k; do
-        [ -f out/$c/timeline.json ] || continue
-        if [ "$(have $c)" -lt "$(need $c)" ]; then
-          echo "$(date -u +%H:%M) render $c ($(have $c)/$(need $c) frames, $SH shards)"; bash build/render.sh $k $c $SH; break 2
-        fi
-      done
+    for c in $CUTS; do
+      k=${c%_tall}
+      [ -f out/$k/READY ] && [ -f out/$c/timeline.json ] || continue
+      if [ "$(have $c)" -lt "$(need $c)" ]; then
+        echo "$(date -u +%H:%M) render $c ($(have $c)/$(need $c) frames, $SH shards)"; bash build/render.sh $k $c $SH; break
+      fi
     done
   fi
   left=0

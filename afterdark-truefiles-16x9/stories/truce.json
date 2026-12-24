@@ -1,0 +1,683 @@
+{
+ "key": "truce",
+ "file": "TRUE FILE 09",
+ "title": "The Night the War Stopped",
+ "voice": "am_michael",
+ "speed": 0.96,
+ "semi": -0.8,
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1914\\b",
+   "nineteen fourteen"
+  ],
+  [
+   "\\b1915\\b",
+   "nineteen fifteen"
+  ],
+  [
+   "\\b7th\\b",
+   "seventh"
+  ],
+  [
+   "\\b440\\b",
+   "four hundred and forty"
+  ],
+  [
+   "\\b100,000\\b",
+   "a hundred thousand"
+  ],
+  [
+   "Frelinghien",
+   "Freh-lin-yen"
+  ],
+  [
+   "Stille Nacht",
+   "Shtill-uh Nahkt"
+  ],
+  [
+   "Benedict the Fifteenth",
+   "Benedict the Fifteenth"
+  ],
+  [
+   "Flanders",
+   "Flan-ders"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "Christmas Eve, 1914. A frozen night on the Western Front, in Belgium. For five months, the men in these trenches have been trying to kill each other.",
+   "shots": [
+    "o_line"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "FLANDERS, BELGIUM  ·  DEC 24, 1914",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Then, on the German side, small lights begin to appear. One by one.",
+   "shots": [
+    "o_lights"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Christmas trees. Lit with candles, and standing right on top of the trenches.",
+   "shots": [
+    "o_tree"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "And across no man's land, the British hear something they will never forget.",
+   "shots": [
+    "o_listen"
+   ]
+  },
+  {
+   "text": "The enemy is singing. Stille Nacht. Silent Night.",
+   "shots": [
+    "o_sing"
+   ],
+   "pause": 0.7,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "SILENT NIGHT",
+     "at": 6,
+     "wy": 800,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "By morning, the men who had been trying to kill each other are shaking hands in the middle of no man's land.",
+   "shots": [
+    "o_hands"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Nobody planned it. And their generals would make sure it never happened again.",
+   "shots": [
+    "o_crowd"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOBODY PLANNED IT",
+     "at": 0,
+     "wy": 300,
+     "ty": 600
+    }
+   ]
+  },
+  {
+   "text": "This is the story of the Christmas Truce. The night the war stopped.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE NIGHT THE WAR STOPPED",
+     "sub": "The Christmas Truce of 1914",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "August 1914. A great war breaks out in Europe. Many people say it will all be over by Christmas.",
+   "shots": [
+    "map_war"
+   ],
+   "chapter": "OVER BY CHRISTMAS",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "EUROPE  ·  AUGUST 1914",
+     "at": 0
+    }
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "It is not. By winter, a line of trenches runs about 440 miles, from the North Sea all the way to Switzerland.",
+   "shots": [
+    "map_line"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "440 MILES",
+     "sub": "of front line, from the sea to Switzerland",
+     "at": 11,
+     "ty": 520
+    }
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "In Flanders, the British and German lines face each other across a strip of mud called no man's land. In places, the men can hear each other talk.",
+   "shots": [
+    "nml_day",
+    [
+     "close_lines",
+     20
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "FLANDERS  ·  DECEMBER 1914",
+     "at": 0
+    }
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "The trenches are cold and flooded. Men stand for days in icy water, under rain that never seems to stop.",
+   "shots": [
+    "trench_rain"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Five months in, hundreds of thousands of men have already been killed.",
+   "shots": [
+    "flashes"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "5 MONTHS",
+     "sub": "of war, and no end in sight",
+     "at": 0,
+     "ty": 520
+    }
+   ]
+  },
+  {
+   "text": "On December 7th, Pope Benedict the Fifteenth begs the leaders of the war for a pause, just for Christmas.",
+   "shots": [
+    "pope"
+   ],
+   "chapter": "A PLEA FOR PEACE",
+   "n": "02",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "VATICAN CITY  ·  DECEMBER 7, 1914",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "He asks that the guns may fall silent, at least upon the night the angels sang.",
+   "shots": [
+    "pope_cu"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "“THE NIGHT THE ANGELS SANG”",
+     "sub": "Pope Benedict XV, December 1914",
+     "at": 11,
+     "x": 1300,
+     "fs": 70,
+     "ty": 420,
+     "rfs": 64
+    }
+   ]
+  },
+  {
+   "text": "The governments refuse. The war will go on.",
+   "shots": [
+    "refused"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "REFUSED",
+     "at": 2,
+     "wy": 820,
+     "ty": 1180
+    }
+   ]
+  },
+  {
+   "text": "So the soldiers get ready for a miserable Christmas. Parcels pour in from home: warm socks, cake, and letters.",
+   "shots": [
+    "parcels"
+   ]
+  },
+  {
+   "text": "British soldiers are sent a small brass gift box from the King's daughter, Princess Mary, filled with tobacco or sweets.",
+   "shots": [
+    "brassbox"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "BRASS GIFT BOX",
+     "sub": "from Princess Mary, Christmas 1914",
+     "at": 6,
+     "ty": 500
+    }
+   ]
+  },
+  {
+   "text": "And on the German side, thousands of little Christmas trees are sent up to the front.",
+   "shots": [
+    "tree_cart"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "THOUSANDS",
+     "sub": "of little Christmas trees",
+     "at": 5,
+     "ty": 500
+    }
+   ]
+  },
+  {
+   "text": "Christmas Eve. After weeks of rain, the sky clears, and a hard white frost covers the ground.",
+   "shots": [
+    "frost"
+   ],
+   "chapter": "CHRISTMAS EVE",
+   "n": "03",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "THE WESTERN FRONT  ·  DEC 24, 1914",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "In the British trenches, men stamp their feet to keep warm, and write letters home by candlelight.",
+   "shots": [
+    "letter",
+    [
+     "letter_cu",
+     11
+    ]
+   ]
+  },
+  {
+   "text": "Then a sentry calls out. There are lights on the German parapet.",
+   "shots": [
+    "sentry",
+    [
+     "lights_far",
+     5
+    ]
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "At first, some think it is a trick. A sign that an attack is coming.",
+   "shots": [
+    "trick"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "But the lights are candles, burning on little Christmas trees. And the Germans are singing.",
+   "shots": [
+    "trees_line"
+   ]
+  },
+  {
+   "text": "Across the frozen mud comes a song the British know. Silent Night.",
+   "shots": [
+    "choir"
+   ],
+   "pause": 1.2
+  },
+  {
+   "text": "When it ends, the British clap and cheer. Then they sing back, with carols of their own.",
+   "shots": [
+    "brit_sing"
+   ]
+  },
+  {
+   "text": "Voices start shouting across the dark.",
+   "shots": [
+    "shout"
+   ],
+   "pause": 0.1,
+   "fx": [
+    {
+     "voice": "am_fenrir",
+     "text": "Merry Christmas, Englishmen!",
+     "after": true,
+     "speed": 0.92,
+     "semi": -1.0,
+     "gain": 0.85,
+     "proc": "far",
+     "pan": -0.2
+    },
+    {
+     "voice": "bm_george",
+     "text": "Merry Christmas!",
+     "after": true,
+     "speed": 0.95,
+     "semi": -0.5,
+     "gain": 0.8,
+     "proc": "far",
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "text": "One British soldier later remembered a German calling out to them.",
+   "shots": [
+    "noshoot"
+   ],
+   "pause": 0.1,
+   "fx": [
+    {
+     "voice": "am_fenrir",
+     "text": "Tomorrow, you no shoot. We no shoot.",
+     "after": true,
+     "speed": 0.88,
+     "semi": -1.0,
+     "gain": 0.9,
+     "proc": "far",
+     "pan": -0.15
+    }
+   ]
+  },
+  {
+   "text": "That night, along many stretches of the line, the guns go quiet.",
+   "shots": [
+    "quiet"
+   ],
+   "pause": 0.8,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "SILENCE",
+     "at": 10,
+     "wy": 300,
+     "ty": 640
+    }
+   ]
+  },
+  {
+   "text": "Christmas morning. Mist hangs over the frozen fields.",
+   "shots": [
+    "dawn"
+   ],
+   "chapter": "CHRISTMAS DAY",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NO MAN'S LAND  ·  DEC 25, 1914",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "A German soldier climbs out of his trench. No rifle. His hands are empty.",
+   "shots": [
+    "climb_ge"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Nobody shoots. A British soldier climbs out to meet him. Then another. And another.",
+   "shots": [
+    "climb_br"
+   ]
+  },
+  {
+   "text": "In the middle of no man's land, they shake hands.",
+   "shots": [
+    "meet",
+    [
+     "shake",
+     7
+    ]
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "MERRY CHRISTMAS",
+     "at": 8,
+     "wy": 150,
+     "ty": 560
+    }
+   ]
+  },
+  {
+   "text": "Up and down the front, it happens again and again. Historians estimate that about 100,000 men took part.",
+   "shots": [
+    "crowd"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "100,000 MEN",
+     "sub": "took part in the truce",
+     "at": 14,
+     "ty": 480
+    }
+   ]
+  },
+  {
+   "text": "There was no plan. It simply spread, from one trench to the next.",
+   "shots": [
+    "spread"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "They swap whatever they have. Cigars and tobacco, chocolate and plum pudding, even buttons and badges cut from their own coats.",
+   "shots": [
+    "swap"
+   ],
+   "chapter": "A DAY OF PEACE",
+   "n": "05",
+   "ov": [
+    {
+     "kind": "list",
+     "head": "WHAT THEY SWAPPED",
+     "items": [
+      "CIGARS",
+      "TOBACCO",
+      "CHOCOLATE",
+      "PLUM PUDDING",
+      "BUTTONS"
+     ],
+     "marks": [
+      5,
+      7,
+      8,
+      10,
+      13
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "At Frelinghien, the Germans hold a brewery. One account says they roll a barrel of beer over to the British, who send back a Christmas pudding.",
+   "shots": [
+    "beer"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "FRELINGHIEN, FRANCE  ·  DEC 25, 1914",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "A British machine gunner, an amateur barber, gives a German soldier a haircut, right there in no man's land.",
+   "shots": [
+    "barber"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Men show each other photos of their families. Some even bring cameras, and take pictures of the day.",
+   "shots": [
+    "family_photo",
+    [
+     "camera",
+     8
+    ]
+   ]
+  },
+  {
+   "text": "Weeks later, their photos are on the front pages of British newspapers.",
+   "shots": [
+    "paper"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "LONDON  ·  JANUARY 1915",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "And in some places, someone brings out a football. Letters home describe kickabout games, with caps for goalposts.",
+   "shots": [
+    "ball",
+    [
+     "football",
+     9
+    ]
+   ]
+  },
+  {
+   "text": "Historians still argue about whether real matches were played. Either way, for one afternoon, the enemy was just another man chasing a ball.",
+   "shots": [
+    "football2"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "ACCOUNTS DIFFER",
+     "at": 2,
+     "wy": 190,
+     "ty": 520
+    }
+   ]
+  },
+  {
+   "text": "There is a sadder task too. Both sides use the truce to bury their fallen, and in some places, they pray together.",
+   "shots": [
+    "service"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "In many places, the truce ends that night. In others, it lasts for days, even until New Year.",
+   "shots": [
+    "calendar"
+   ],
+   "chapter": "THE GUNS RETURN",
+   "n": "06"
+  },
+  {
+   "text": "But the generals are furious. Orders go out: no more friendly contact with the enemy.",
+   "shots": [
+    "generals",
+    [
+     "orders",
+     5
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "FORBIDDEN",
+     "at": 8,
+     "wy": 380,
+     "ty": 640
+    }
+   ]
+  },
+  {
+   "text": "At Frelinghien, on Boxing Day, a British captain fires three shots into the air, and raises a flag that says Merry Christmas.",
+   "shots": [
+    "flag"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "FRELINGHIEN  ·  DEC 26, 1914",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "A German captain raises a sheet that says, Thank you. The two men salute, climb down, and the war is on again.",
+   "shots": [
+    "thanks"
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "A year later, commanders order heavy shelling over Christmas, so it can never happen again. A few small truces still break out. But never again on that scale.",
+   "shots": [
+    "year1915"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "THE WESTERN FRONT  ·  CHRISTMAS 1915",
+     "at": 0
+    },
+    {
+     "kind": "stamp",
+     "text": "NEVER AGAIN",
+     "at": 23,
+     "wy": 300,
+     "ty": 640
+    }
+   ]
+  },
+  {
+   "text": "For one night, the men in the trenches stopped a war that their leaders would not.",
+   "shots": [
+    "last"
+   ],
+   "pause": 1.0
+  },
+  {
+   "text": "Would you have climbed out of the trench?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}

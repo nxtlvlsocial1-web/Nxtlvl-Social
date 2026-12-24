@@ -1,0 +1,757 @@
+{
+ "key": "wow",
+ "file": "TRUE FILE 11",
+ "title": "72 Seconds",
+ "voice": "am_michael",
+ "speed": 0.96,
+ "semi": -0.8,
+ "say": [
+  [
+   "\\b1977\\b",
+   "nineteen seventy-seven"
+  ],
+  [
+   "\\b1973\\b",
+   "nineteen seventy-three"
+  ],
+  [
+   "\\b1959\\b",
+   "nineteen fifty-nine"
+  ],
+  [
+   "\\b1998\\b",
+   "nineteen ninety-eight"
+  ],
+  [
+   "\\b2017\\b",
+   "twenty seventeen"
+  ],
+  [
+   "\\b2024\\b",
+   "twenty twenty-four"
+  ],
+  [
+   "\\b11:16\\b",
+   "eleven sixteen"
+  ],
+  [
+   "\\b1420\\b",
+   "fourteen twenty"
+  ],
+  [
+   "\\b15th\\b",
+   "fifteenth"
+  ],
+  [
+   "\\b72\\b",
+   "seventy-two"
+  ],
+  [
+   "\\b12\\b",
+   "twelve"
+  ],
+  [
+   "Voyager 2",
+   "Voyager Two"
+  ],
+  [
+   "\\bWow!",
+   "Wow"
+  ],
+  [
+   "Ehman",
+   "Eh-man"
+  ],
+  [
+   "Mendez",
+   "Men-dez"
+  ],
+  [
+   "Arecibo",
+   "Ah-reh-see-bo"
+  ],
+  [
+   "Sagittarius",
+   "Sadge-ih-tair-ee-us"
+  ],
+  [
+   "\\bkilohertz\\b",
+   "kilo-hurts"
+  ]
+ ],
+ "lines": [
+  {
+   "text": "August 15th, 1977. 11:16 at night. In a field in Ohio, a giant radio telescope is listening to the stars. And nobody is there.",
+   "shots": [
+    "o_field",
+    [
+     "o_ctrl",
+     20
+    ]
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "BIG EAR  \u00b7  DELAWARE, OHIO  \u00b7  AUG 15, 1977",
+     "at": 0
+    },
+    {
+     "kind": "fact",
+     "text": "11:16 PM",
+     "sub": "August 15, 1977",
+     "at": 3,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "Then, for 72 seconds, something comes in from deep space. Strong, narrow, and right on the channel where scientists hoped aliens might call.",
+   "shots": [
+    "o_wave",
+    [
+     "o_horn",
+     10
+    ]
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "72 SECONDS",
+     "sub": "and then it was gone",
+     "at": 2,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "A computer types it out as six characters. 6, E, Q, U, J, 5.",
+   "shots": [
+    "o_printer",
+    [
+     "o_code",
+     8
+    ]
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "6EQUJ5",
+     "at": 13,
+     "wy": 300,
+     "ty": 640
+    }
+   ],
+   "spoken": "A computer types it out as six characters. Six. E. Q. U. J. Five."
+  },
+  {
+   "text": "Days later, an astronomer reading the printouts at home circles them in red, and writes one word.",
+   "shots": [
+    "o_ehman",
+    [
+     "o_circle",
+     9
+    ]
+   ],
+   "pause": 0.1
+  },
+  {
+   "text": "Wow!",
+   "shots": [
+    "o_wow"
+   ],
+   "pause": 0.7,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "WOW!",
+     "at": 0,
+     "wy": 300,
+     "ty": 640
+    }
+   ],
+   "spoken": "Wow."
+  },
+  {
+   "text": "Almost fifty years later, it has never been heard again. And nobody knows what sent it.",
+   "shots": [
+    "o_sky"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NEVER HEARD AGAIN",
+     "at": 6,
+     "wy": 800,
+     "ty": 700
+    }
+   ]
+  },
+  {
+   "text": "This is the story of the Wow! signal.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "72 SECONDS",
+     "sub": "The mystery of the Wow! signal",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Ohio, 1977. North of Columbus, in farm country, sits a strange machine called the Big Ear.",
+   "shots": [
+    "ear_wide",
+    [
+     "ear_name",
+     12
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NEAR DELAWARE, OHIO  \u00b7  1977",
+     "at": 0
+    }
+   ],
+   "chapter": "THE BIG EAR",
+   "n": "01"
+  },
+  {
+   "text": "It has no dish that turns. A huge tilted wall of metal catches radio waves, and throws them across a metal floor the size of three football fields.",
+   "shots": [
+    "ear_flat",
+    [
+     "ear_floor",
+     16
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "3 FOOTBALL FIELDS",
+     "sub": "of reflector and metal floor",
+     "at": 25,
+     "fs": 96,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "A curved wall at the far end focuses them onto two small horns, which pass the signal to a computer.",
+   "shots": [
+    "ear_curve",
+    [
+     "ear_horns",
+     10
+    ]
+   ]
+  },
+  {
+   "text": "Big Ear can't follow a star. It stares at one strip of sky, and lets the turning Earth carry the stars past.",
+   "shots": [
+    "ear_strip"
+   ]
+  },
+  {
+   "text": "So any spot in the sky drifts past in just 72 seconds.",
+   "shots": [
+    "ear_drift"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "72 SECONDS",
+     "sub": "for each spot in the sky",
+     "at": 10,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "Since 1973, it has been doing something almost no other telescope does: listening for signals from other civilizations.",
+   "shots": [
+    "ear_seti",
+    [
+     "room_day",
+     12
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "SINCE 1973",
+     "sub": "listening for alien signals",
+     "at": 0,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "The search is run by volunteers, on evenings and weekends. One of them is astronomer Jerry Ehman.",
+   "shots": [
+    "vols",
+    [
+     "ehman_intro",
+     10
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "JERRY R. EHMAN",
+     "sub": "volunteer astronomer",
+     "at": 15,
+     "fs": 96,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "On the night of August 15th, the strip of sky drifting past Big Ear is in the constellation Sagittarius.",
+   "shots": [
+    "sag"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "SAGITTARIUS  \u00b7  AUG 15, 1977",
+     "at": 18
+    }
+   ]
+  },
+  {
+   "text": "Why that channel? In 1959, two physicists asked a simple question. If aliens wanted to call us, which channel would they pick?",
+   "shots": [
+    "journal",
+    [
+     "physicists",
+     5
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "1959",
+     "at": 4
+    }
+   ],
+   "chapter": "THE HYDROGEN LINE",
+   "n": "02"
+  },
+  {
+   "text": "Their answer was 1420 megahertz. The natural radio hum of hydrogen, the most common element in the universe.",
+   "shots": [
+    "hydrogen"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1420 MHz",
+     "sub": "the hydrogen line",
+     "at": 3,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "Anyone who studies the sky would know that note. A perfect place to meet.",
+   "shots": [
+    "meet"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Big Ear listens on fifty narrow channels around it. Every 12 seconds, its computer prints how loud each one is.",
+   "shots": [
+    "room_night",
+    [
+     "printing",
+     9
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "50 CHANNELS",
+     "sub": "a new line every 12 seconds",
+     "at": 4,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "Quiet is a blank or a 1. Louder means higher numbers. Past 9, it switches to letters.",
+   "shots": [
+    "code"
+   ],
+   "spoken": "Quiet is a blank or a one. Louder means higher numbers. Past nine, it switches to letters."
+  },
+  {
+   "text": "At 11:16 that night, in channel 2, the letters start to climb. 6. E. Q. U. J. 5.",
+   "shots": [
+    "climb",
+    [
+     "climb_cu",
+     12
+    ]
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "6EQUJ5",
+     "at": 17,
+     "wy": 300,
+     "ty": 640
+    }
+   ],
+   "spoken": "At eleven sixteen that night, in channel two, the letters start to climb. Six. E. Q. U. J. Five."
+  },
+  {
+   "text": "U is the loudest. About thirty times louder than the hiss of space.",
+   "shots": [
+    "meter"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "30 TIMES",
+     "sub": "louder than the background",
+     "at": 5,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "And it rises, peaks and fades over the full 72 seconds that Big Ear can hear that spot.",
+   "shots": [
+    "graph"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "That is exactly what a signal from a fixed point among the stars would do.",
+   "shots": [
+    "beam_pass"
+   ],
+   "chapter": "WOW!",
+   "n": "03"
+  },
+  {
+   "text": "And it is narrow, under 10 kilohertz wide. Nature spreads its noise across many channels. Narrow is what transmitters do.",
+   "shots": [
+    "channels"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "UNDER 10 kHz",
+     "sub": "packed into one channel",
+     "at": 4,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "But nobody was watching. The telescope ran by itself, and the paper just piled up.",
+   "shots": [
+    "room_empty"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "A few days later, a technician drops the printouts at Jerry Ehman's home. He sits down to check them. Page after page of quiet.",
+   "shots": [
+    "home_arrive",
+    [
+     "home_read",
+     13
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "A FEW DAYS LATER",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Then he sees it.",
+   "shots": [
+    "home_see"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "He grabs a red pen, circles the six characters, and writes in the margin. Wow!",
+   "shots": [
+    "home_pen",
+    [
+     "circle_cu",
+     5
+    ]
+   ],
+   "pause": 0.6,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "WOW!",
+     "at": 14,
+     "wy": 300,
+     "ty": 640
+    }
+   ]
+  },
+  {
+   "text": "But there is a problem. Big Ear has two horns, side by side, sweeping across the same spot one after the other.",
+   "shots": [
+    "horns2"
+   ],
+   "chapter": "ONLY ONCE",
+   "n": "04"
+  },
+  {
+   "text": "A real signal from space should come through twice, a few minutes apart. It comes through once.",
+   "shots": [
+    "twice"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "ONLY ONCE",
+     "at": 16,
+     "wy": 800,
+     "ty": 700
+    }
+   ]
+  },
+  {
+   "text": "Did it switch off? Did it sweep past us, like a lighthouse beam? Nobody knows.",
+   "shots": [
+    "lighthouse"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "For about two months, Big Ear keeps listening to that patch of sky. Silence.",
+   "shots": [
+    "listen"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "ABOUT 60 DAYS",
+     "sub": "listening to the same strip of sky",
+     "at": 2,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "Five days later, NASA launches Voyager 2, carrying a golden record of greetings from Earth. We are calling out too.",
+   "shots": [
+    "voyager"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "AUGUST 20, 1977",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Over the years, astronomer Robert Gray goes looking with bigger telescopes, in Massachusetts, New Mexico and Tasmania.",
+   "shots": [
+    "gray_map",
+    [
+     "vla",
+     13
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "ROBERT GRAY",
+     "sub": "searched for years",
+     "at": 4,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "The signal never comes back.",
+   "shots": [
+    "vla_night"
+   ],
+   "pause": 0.6,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NEVER AGAIN",
+     "at": 2,
+     "wy": 800,
+     "ty": 700
+    }
+   ]
+  },
+  {
+   "text": "So what was it? There are four main suspects.",
+   "shots": [
+    "theories"
+   ],
+   "pause": 1.2,
+   "ov": [
+    {
+     "kind": "list",
+     "head": "THE THEORIES",
+     "items": [
+      "A SIGNAL FROM EARTH",
+      "A PAIR OF COMETS",
+      "A HYDROGEN CLOUD",
+      "SOMEONE OUT THERE"
+     ],
+     "marks": [
+      4,
+      6,
+      7,
+      8
+     ],
+     "at": 0
+    }
+   ],
+   "chapter": "THE THEORIES",
+   "n": "05"
+  },
+  {
+   "text": "Some suspected a signal from Earth, bounced off a satellite. But that band is kept clear for astronomers, and no source was ever found.",
+   "shots": [
+    "bounce"
+   ]
+  },
+  {
+   "text": "In 2017, one researcher blamed two passing comets. Most astronomers rejected it. Comets don't glow like that on this channel.",
+   "shots": [
+    "comets"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "REJECTED",
+     "at": 10,
+     "wy": 800,
+     "ty": 700
+    }
+   ]
+  },
+  {
+   "text": "Then, in 2024, a team led by Abel Mendez in Puerto Rico dug through old data from the giant Arecibo telescope.",
+   "shots": [
+    "lab"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "PUERTO RICO  \u00b7  2024",
+     "at": 2
+    }
+   ]
+  },
+  {
+   "text": "They found faint signals just like it, a hundred times weaker, coming from cold clouds of hydrogen drifting between the stars.",
+   "shots": [
+    "cloud"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "100 TIMES FAINTER",
+     "sub": "but the same kind of signal",
+     "at": 8,
+     "fs": 96,
+     "ty": 470
+    }
+   ]
+  },
+  {
+   "text": "Their idea: a burst from a strange dead star, like a magnetar, lit up one of those clouds. For a moment, it blazed like a natural radio laser.",
+   "shots": [
+    "magnetar",
+    [
+     "blaze",
+     18
+    ]
+   ]
+  },
+  {
+   "text": "It fits the clues. But it is still not proven.",
+   "shots": [
+    "cloud_fade"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOT PROVEN",
+     "at": 8,
+     "wy": 800,
+     "ty": 700
+    }
+   ]
+  },
+  {
+   "text": "And Big Ear? In 1998, it was torn down. The land was sold to make a golf course bigger.",
+   "shots": [
+    "demolish"
+   ],
+   "ov": [
+    {
+     "kind": "label",
+     "text": "1998",
+     "at": 4
+    }
+   ],
+   "chapter": "THE QUIET FIELD",
+   "n": "06"
+  },
+  {
+   "text": "Today, golfers play where the giant ear once listened. The printout, with its red circle, is kept by the Ohio History Connection.",
+   "shots": [
+    "golf",
+    [
+     "printout_today",
+     4
+    ]
+   ]
+  },
+  {
+   "text": "Out toward Sagittarius, whatever sent it has gone quiet. Or it is still out there, waiting for us to listen at the right moment.",
+   "shots": [
+    "far"
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "What do you think sent the Wow! signal?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ]
+}
