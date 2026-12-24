@@ -6,7 +6,7 @@ import argparse, math, os, random, sys, time
 import bpy, bmesh
 from mathutils import Vector, Matrix
 
-ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--frames", default="1-930"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--scale", type=float, default=1.); ap.add_argument("--samples", type=int, default=128); ap.add_argument("--device", default="CPU"); ap.add_argument("--fast", action="store_true"); ap.add_argument("--cover", action="store_true"); ap.add_argument("--check", action="store_true")
+ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--frames", default="1-930"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--scale", type=float, default=1.); ap.add_argument("--samples", type=int, default=128); ap.add_argument("--thr", type=float, default=.012); ap.add_argument("--device", default="CPU"); ap.add_argument("--fast", action="store_true"); ap.add_argument("--cover", action="store_true"); ap.add_argument("--check", action="store_true")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:]); P0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); random.seed(4); FPS, DUR = 30, 31.0
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; col = sc.collection
 clamp = lambda x, a=0., b=1.: min(b, max(a, x)); lerp = lambda a, b, t: a + (b - a) * t; pr = lambda t, a, d: clamp((t - a) / d); io = lambda x: x * x * (3 - 2 * x); out3 = lambda x: 1 - (1 - x) ** 3
@@ -35,6 +35,13 @@ def boxmesh(name, size, m, bev=0., seg=3):
     for v in bm.verts: v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
     if bev: bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bev, segments=seg, profile=.5, affect="EDGES")
     return newmesh(name, bm, m, bool(bev))
+def ringmesh(name, w, d, h, rad, m, n=10):      # rounded-rectangle band that follows the case's own corners
+    bm = bmesh.new(); pts = []
+    for cx, cz, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
+        for k in range(n + 1): q = math.radians(a0 + 90 * k / n); pts.append((cx * (w / 2 - rad) + rad * math.cos(q), cz * (h / 2 - rad) + rad * math.sin(q)))
+    A = [bm.verts.new((x, -d / 2, z)) for x, z in pts]; Bv = [bm.verts.new((x, d / 2, z)) for x, z in pts]; N = len(pts); bm.faces.new(A); bm.faces.new(Bv[::-1])
+    for k in range(N): bm.faces.new((A[k], Bv[k], Bv[(k + 1) % N], A[(k + 1) % N]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); return newmesh(name, bm, m, False)
 def put(me, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), grp=None):
     o = bpy.data.objects.new("i", me); o.parent = parent; o.location = loc; o.rotation_euler = rot; col.objects.link(o)
     if grp is not None: grp.append(o)
@@ -152,9 +159,16 @@ FZ = -3.0; box("wall", (34, .1, 14), (0, 17, 2), mat("wall", (.040, .050, .068),
 L1, L2, L3 = mat("tube", (1., .93, .82), emit=16), mat("shop", (1., .60, .28), emit=26), mat("cool", (.42, .66, 1.), emit=26); L4 = mat("day", (1., .90, .76), emit=30)
 for i in range(8):
     for s in (-1, 1): box("tube", (.10, 1.5, .03), (s * 2.2, 1.4 + i * 2.2, 4.4), L1)
-bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=1); BALL = {k: newmesh("ball", bm.copy(), m) for k, m in (("a", L2), ("b", L3), ("c", L4))}; bm.free()
-for i in range(95): o = put(BALL[random.choice("aaabccc")], None, (random.uniform(-9, 9), random.uniform(11, 16.4), random.uniform(-2.2, 3.6))); o.scale = [random.uniform(.030, .075)] * 3
-for i in range(9): box("shopfront", (random.uniform(.8, 1.8), .05, .9), (-8 + i * 2, 16.6, -1.5), random.choice([mat("sf", (1., .72, .45), emit=1.6), mat("sg", (.55, .72, 1.), emit=1.2)]))
+# dusk through the terminal windows: one sky gradient, real mullions; ceiling downlights in rows
+SKY = bpy.data.materials.new("sky"); SKY.use_nodes = True; nt = SKY.node_tree; nt.nodes.clear(); geo = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -2.6; mr.inputs["From Max"].default_value = 3.6; ramp = nt.nodes.new("ShaderNodeValToRGB"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = .85; mo = nt.nodes.new("ShaderNodeOutputMaterial")
+for (pos, c) in ((0, (.012, .014, .022)), (.10, (.03, .03, .04)), (.13, (1., .40, .13)), (.24, (.85, .30, .20)), (.45, (.20, .16, .32)), (1, (.018, .045, .15))):
+    e_ = ramp.color_ramp.elements[0] if pos == 0 else ramp.color_ramp.elements[-1] if pos == 1 else ramp.color_ramp.elements.new(pos); e_.color = (*c, 1)
+nt.links.new(geo.outputs["Position"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], mr.inputs["Value"]); nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], em.inputs["Color"]); nt.links.new(em.outputs[0], mo.inputs["Surface"])
+box("sky", (30, .02, 6.2), (0, 16.7, .5), SKY)
+for i in range(17): box("mull", (.13, .30, 6.4), (-14 + i * 1.75, 16.5, .5), HOUSE)
+for z in (-1.2, 1.9): box("mullh", (30, .24, .12), (0, 16.5, z), HOUSE)
+for i in range(7):
+    for k in range(4): cyl(.085, .02, L1 if (i + k) % 3 else L2, (-6 + i * 2, 8.6 + k * 2.1, 4.52), seg=20)
 PAD = mat("pad", (.018, .020, .026), .38)
 for k, y in enumerate((3.6, 6.4)):      # beam seating
     box("beam", (6.2, .06, .06), (0, y, FZ + .36), STEEL, .008)
@@ -174,7 +188,7 @@ kw = dict(parent=root, grp=CASE); W_, D_, H_, zb = .40, .25, .56, .07
 box("shell", (W_, D_, H_), (0, 0, zb + H_ / 2), POLY, .052, 8, **kw)
 for s in (-1, 1):
     for i in range(7): box("rib", (.026, .012, H_ - .13), (-.138 + i * .046, s * (D_ / 2 + .001), zb + H_ / 2), POLY, .0058, 4, **kw)
-box("zip", (W_ + .004, .016, H_ + .004), (0, 0, zb + H_ / 2), RUB, .0075, 4, **kw); box("zip2", (W_ + .0056, .005, H_ + .0056), (0, 0, zb + H_ / 2), PIN, .002, 2, **kw)
+put(ringmesh("zip", W_ + .003, .016, H_ + .003, .0535, RUB), root, (0, 0, zb + H_ / 2), grp=CASE); put(ringmesh("zip2", W_ + .0046, .004, H_ + .0046, .0543, PIN), root, (0, 0, zb + H_ / 2), grp=CASE)
 for sx in (-1, 1):
     for sy in (-1, 1):
         x, y = sx * (W_ / 2 - .055), sy * (D_ / 2 - .045); box("fork", (.034, .040, .034), (x, y, .062), RUB, .008, **kw)
@@ -199,7 +213,7 @@ ptxt("BOARDING PASS", .0215, -.052, -.0245, INKP, "LEFT", 1.02); ptxt("HOOK", .0
 ptxt("FROM", .0100, -.052, -.1555); ptxt("FIRST LINE", .0165, -.052, -.1695); ptxt("TO", .0100, .010, -.1555); ptxt("YOUR DMS", .0165, .010, -.1695)
 x = -.052; rb = random.Random(8)
 while x < .050: w_ = rb.choice((.0008, .0014, .0022)); box("bar", (w_, .0001, .034), (x + w_ / 2, -.00030, -.198), INKP, 0, **ck); x += w_ + rb.choice((.0009, .0015))
-area((-1.0, -6.3, -.35), (0, -5.2, -1.25), 13, .6, .4, (1., .95, .88), KIOSK); area((.9, -4.7, -.9), (0, -5.2, -1.25), 10, .25, .8, (.55, .74, 1.), KIOSK); area((.0, -4.4, -.7), (0, -5.2, -1.2), 5, .5, .2, (1., .72, .45), KIOSK)
+area((-1.0, -6.3, -.35), (0, -5.2, -1.25), 27, .6, .4, (1., .95, .88), KIOSK); area((.9, -4.7, -.9), (0, -5.2, -1.25), 10, .25, .8, (.55, .74, 1.), KIOSK); area((.0, -4.4, -.7), (0, -5.2, -1.2), 5, .5, .2, (1., .72, .45), KIOSK)
 def printer(t, f):
     z = 0.
     for k in range(9): z += out3(pr(t, 27.72 + k * .155, .125)) / 9      # paper comes out in motor steps
@@ -256,7 +270,7 @@ def setframe(f):
 
 # ================================================================ render
 R = sc.render; R.engine = "CYCLES"; R.resolution_x, R.resolution_y = int(1080 * a.scale) // 2 * 2, int(1920 * a.scale) // 2 * 2; R.image_settings.file_format = "PNG"; R.image_settings.color_mode = "RGB"; R.image_settings.compression = 30; R.fps = FPS; R.use_motion_blur = not a.fast; R.motion_blur_shutter = .45; R.use_persistent_data = True
-C = sc.cycles; C.samples = a.samples; C.use_adaptive_sampling = True; C.adaptive_threshold = .03 if a.fast else .012; C.use_denoising = True; C.denoiser = "OPENIMAGEDENOISE"; C.max_bounces = 5; C.diffuse_bounces = 2; C.glossy_bounces = 4; C.caustics_reflective = C.caustics_refractive = False; C.sample_clamp_indirect = 5; C.use_auto_tile = False
+C = sc.cycles; C.samples = a.samples; C.use_adaptive_sampling = True; C.adaptive_threshold = .03 if a.fast else a.thr; C.use_denoising = True; C.denoiser = "OPENIMAGEDENOISE"; C.max_bounces = 5; C.diffuse_bounces = 2; C.glossy_bounces = 4; C.caustics_reflective = C.caustics_refractive = False; C.sample_clamp_indirect = 5; C.use_auto_tile = False
 if a.device != "CPU":
     P = bpy.context.preferences.addons["cycles"].preferences; P.compute_device_type = a.device; P.get_devices(); [setattr(d, "use", d.type == a.device) for d in P.devices]; C.device = "GPU"; C.denoising_use_gpu = True; print("DEVICES", [(d.name, d.type) for d in P.devices if d.use], flush=True)
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .12
