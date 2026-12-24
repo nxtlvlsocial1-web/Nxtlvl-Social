@@ -64,10 +64,11 @@ def fountain(t, on, off, at, d, rate, col=(1, .34, .06), seed=1, spread=.6, spee
     """sparks thrown from `at` (a point, or a function of time) between on and off"""
     if t < on or t > off + life: return
     L1, L2 = [], []; g = splines
+    rate *= 1.5
     for i in range(int((min(t, off) - on) * rate) + 1):
         b = on + i / rate; age = t - b; r = random.Random(seed * 9973 + i); lf = life * r.uniform(.35, 1)
         if age < 0 or age > lf: continue
-        a = V(at(b) if callable(at) else at); u = (V(d).normalized() + V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))) * spread).normalized() * speed * r.uniform(.25, 1.1); pos = lambda q: a + u * q * (1 - .55 * q) - V((0, 0, .5 * grav * q * q)); q0 = max(0, age - .030); k = w * r.uniform(.6, 1.5) * (1 - .6 * age / lf); (L1 if age < lf * .5 else L2).append(([pos(q0), pos((q0 + age) / 2), pos(age)], [.0004, .0014 * k, .0028 * k]))
+        a = V(at(b) if callable(at) else at); u = (V(d).normalized() + V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))) * spread).normalized() * speed * r.uniform(.25, 1.1); pos = lambda q: a + u * q * (1 - .55 * q) - V((0, 0, .5 * grav * q * q)); q0 = max(0, age - .034); k = w * (.35 + .75 * r.random() ** 2.2) * (1 - .6 * age / lf); (L1 if age < lf * .5 else L2).append(([pos(q0), pos((q0 + age) / 2), pos(age)], [.0003, .0013 * k, .0024 * k]))
     g("sp1", L1, glow("sph" + str(seed), tuple(.75 * c + .25 for c in col), 80), False); g("sp2", L2, glow("spc" + str(seed), col, 34), False)
 
 
@@ -177,7 +178,7 @@ def s_phone():   # and it won't stop phoning home
 
 
 def s_scalpel():   # Scalpel
-    s = Theatre(front=130); sp = Speaker(BLUE, 12, .01); l1 = area((0, 0, .80), (0, 0, 2), .8, 0, (.03, .30, 1)); l2 = bpy.data.lights.new("weld", "POINT"); l2.color = (1, .62, .30); l2.shadow_soft_size = .03; lo = add(bpy.data.objects.new("weld", l2)); lo.visible_camera = False
+    s = Theatre(front=130); sp = Speaker(BLUE, 12, .01); l1 = area((0, 0, .80), (0, 0, 2), .8, 0, (.03, .30, 1)); l2 = bpy.data.lights.new("weld", "POINT"); l2.color = (1, .62, .30); l2.shadow_soft_size = .03; lo = add(bpy.data.objects.new("weld", l2)); lo.visible_camera = lo.visible_glossy = False
     l1.data.type = "AREA"
     def f(t):
         u = t - 5.35; s.key(.55); cut = out(.32, 1.25, u); a = mix(-2.35, -1.22, cut); tip = lambda b: V((math.cos(mix(-2.35, -1.22, out(.32, 1.25, b - 5.35))) * 1.02, math.sin(mix(-2.35, -1.22, out(.32, 1.25, b - 5.35))) * 1.02, .945)); p = tip(t); ap = 1 - out(0, .32, u); sp.hinge.rotation_euler = (-mix(.0, .055, cut), 0, 0); l1.data.energy = 60 * cut; ring("ring", BLUE, 12 * (1 if u < .32 else .75 + .35 * abs(math.sin(u * 47) * math.sin(u * 31)))); arm(p + V((-.45, -.35, .55)) * ap + V((wob(t * 9, 1, .003), 0, 0)), (.50, .42, -.62), "scalpel", (-5, -1, 5.5), roll=2.2); fountain(t, 5.67, 6.62, tip, (-.9, -.5, .75), 520, seed=1, spread=.55, speed=3.0, life=.40, w=1.0)
@@ -197,7 +198,7 @@ def s_lift():   # Out comes Alexa
 def s_flat():   # No pulse. No cloud. Nobody listening
     s = Theatre(front=150, lamp_at=(.35, 1.5, 6.6)); Speaker((.01, .01, .012), 0, 2.02); a1 = area((-2.5, -1, 4), (0, 0, .8), 1.5, 170, (1, .05, .03)); a2 = area((3.5, -4.0, 3), (0, 0, .5), 2, 22, (.45, .75, 1)); die = 8.62
     def f(t):
-        u = t - 8.55; p = .55 + .45 * math.sin(u * 2 * pi / .62) if t > die + .1 else .2; s.key(.05, .05); s.r1.data.energy = 90; s.r2.data.energy = 60; a1.data.energy = 60 + 170 * max(0, p); c = RED if t > die + .1 else (.15, .75, 1.0); monitor2((.12, 2.6, 3.62), (0, -7, 2.6), (3.35, 2.35), t, [6.3, 6.9, 7.5, 8.05, 8.5], c, "0" if t > die + .1 else "31", "0%" if t > die + .1 else "3%", "NO SIGNAL" if t > die + .1 else "ALEXA", 1.7, die); s.look(t, path(u, [(-.2, (-.55, -7.2, 2.35)), (2.2, (.05, -5.55, 2.65))]), path(u, [(-.2, (.06, 0, 2.15)), (2.2, (.10, 0, 2.62))]), 45, (.3, 2.3, 3.4), .9)
+        u = t - 8.55; p = .55 + .45 * math.sin(u * 2 * pi / .62) if t > die + .1 else .2; s.key(.05, .05); s.r1.data.energy = 90; s.r2.data.energy = 60; a1.data.energy = 60 + 170 * max(0, p); c = RED if t > die + .1 else (.15, .75, 1.0); monitor2((.12, 2.6, 3.62), (0, -7, 2.6), (3.35, 2.35), t, [7.2, 7.55, 7.9, 8.2, 8.5], c, "0" if t > die + .1 else "31", "0%" if t > die + .1 else "3%", "NO SIGNAL" if t > die + .1 else "ALEXA", 1.15, die); s.look(t, path(u, [(-.2, (-.55, -7.2, 2.35)), (2.2, (.05, -5.55, 2.65))]), path(u, [(-.2, (.06, 0, 2.15)), (2.2, (.10, 0, 2.62))]), 45, (.3, 2.3, 3.4), .9)
     return f
 
 
@@ -220,7 +221,7 @@ def s_in():   # In goes Claude
 def s_wake():   # (one heartbeat) Same ears. New brain
     s = Theatre((1.0, .52, .24), drip=(2.1, 3.2)); Speaker(ORANGE, 18); h = 13.02
     def f(t):
-        up = sm(13.60, 13.95, t); s.key(mix(.05, .75, up), mix(.12, 1, up)); p = beat(t, [h, h + .24], .05); ring("ring", ORANGE, .15 + 9 * p * (t < 13.6) + up * (14 + 9 * beat(t, [13.72, 14.95, 15.3], .10))); s.r1.data.energy = mix(60, 260, up) + 260 * p; s.r2.data.energy = mix(40, 170, up); bt = [h] + [13.9 + i * .83 for i in range(4)]; monitor2((-1.45, 3.6, 2.75), (0, -7, 2.5), (2.5, 1.85), t, bt, (1, .27, .03), "72" if up > .3 else "--", "98%" if up > .3 else "1%", "CLAUDE" if up > .3 else "...", 2.9); waves(t, [13.70, 13.98, 14.92, 15.16], ORANGE)
+        up = sm(13.60, 13.95, t); s.key(mix(.05, .75, up), mix(.12, 1, up)); p = beat(t, [h, h + .24], .05); ring("ring", ORANGE, .15 + 9 * p * (t < 13.6) + up * (14 + 9 * beat(t, [13.72, 14.95, 15.3], .10))); s.r1.data.energy = mix(60, 260, up) + 260 * p; s.r2.data.energy = mix(40, 170, up); bt = [h] + [13.9 + i * .83 for i in range(4)]; monitor2((-.98, 3.6, 2.75), (0, -7, 2.5), (2.5, 1.85), t, bt, (1, .27, .03), "72" if up > .3 else "--", "98%" if up > .3 else "1%", "CLAUDE" if up > .3 else "...", 2.9); waves(t, [13.70, 13.98, 14.92, 15.16], ORANGE)
         for x, y in ((1, .0),): arm(path(t, [(13.5, (.98, .2, 1.75)), (15.6, (1.10, .4, 2.75))]), (-.45, -.2, -1), "grip", (5.2, 2, 5.0), .5, .4, reach=1.2, led=(1, .5, .15))
         s.look(t, path(t, [(12.7, (.35, -5.2, 1.75)), (13.6, (.40, -5.35, 1.85)), (16.4, (.95, -6.4, 2.45))]), path(t, [(12.7, (0, 0, 1.15)), (13.6, (0, 0, 1.2)), (16.4, (-.05, 0, 1.50))]), 48, (0, -.9, .9), .8)
     return f
@@ -234,7 +235,7 @@ def filecard(r, W, H, g, dim, mid, t):
 
 
 def s_real():   # And this one's real. It's a free project called Echo Dot Assist
-    s = Theatre((1.0, .52, .24), lamp_at=(.35, 1.2, 6.8), drip=None, front=130); Speaker(ORANGE, 14); quiet(*s.lamp, s.fr)
+    s = Theatre((1.0, .52, .24), lamp_at=(.35, 1.2, 6.8), drip=None, front=130); Speaker(ORANGE, 14); quiet(*s.lamp, s.fr, s.r1, s.r2)
     def f(t):
         s.key(.25, .8); ring("ring", ORANGE, 11 + 6 * beat(t, [16.9, 17.72, 18.9], .12)); k = sm(16.7, 17.6, t); monitor2((0, 2.3, 3.55), (0, -7, 2.7), (3.5, 2.45), t, [], (1, .27, .03), "", "", "", card=filecard); arm(path(t, [(16.0, (1.5, .9, 1.5)), (17.6, (1.35, 1.9, 2.0)), (17.78, (.62, 2.18, 2.98)), (18.3, (1.2, 1.9, 2.35)), (20.3, (1.45, 1.4, 1.9))]), (-.45, .8, .55), "grip", (5.0, -1.0, 3.2), .25, .4, reach=1.1, led=(1, .5, .15)); s.look(t, path(t, [(15.8, (-1.1, -6.6, 2.3)), (20.4, (.15, -5.3, 2.75))]), path(t, [(15.8, (.0, 0, 2.05)), (20.4, (0, 0, 2.62))]), 44, (0, 2.2, 3.4), .9)
     return f
@@ -279,10 +280,10 @@ def s_old():   # Side effects? Only some old Echos survive
 
 
 def s_kill():   # One mistake can kill yours for good
-    s = Theatre((1.0, .35, .15), front=120, drip=None); sp = Speaker(ORANGE, 14, .03); bad = 27.82; l = bpy.data.lights.new("arc", "POINT"); l.shadow_soft_size = .05; l.color = (1, .55, .25); o = add(bpy.data.objects.new("arc", l)); o.visible_camera = False; pt = V((.42, -.93, .95)); o.location = pt + V((.1, -.25, .15))
+    s = Theatre((1.0, .35, .15), front=120, drip=None); sp = Speaker(ORANGE, 14, .03); bad = 27.82; l = bpy.data.lights.new("arc", "POINT"); l.shadow_soft_size = .05; l.color = (1, .55, .25); o = add(bpy.data.objects.new("arc", l)); o.visible_camera = o.visible_glossy = False; pt = V((.42, -.93, .95)); o.location = pt + V((.1, -.25, .15))
     def f(t):
         d = t - bad; dead = sm(.10, .75, d); s.key(mix(.50, .10, dead), mix(1, .30, dead)); fl = (math.sin(t * 83) > .0) if 0 < d < .75 else 1; ring("ring", ORANGE if d < 0 else RED, (14 if d < 0 else 17 * fl * (1 - dead)) + .01); l.energy = (14 * (math.sin(t * 97) > -.2) * (1 - cl(d / .55))) if d > 0 else 0; arm(path(t, [(27.0, pt + V((.55, -.5, .75))), (27.62, pt + V((.05, -.05, .12))), (bad, pt), (bad + .12, pt + V((.25, -.2, .30))), (29.4, pt + V((.75, -.4, 1.2)))]), (-.45, .42, -.75), "scalpel", (4.6, -1.6, 5.0), roll=.8, reach=1.1); fountain(t, bad, bad + .45, pt, (.5, -.7, .8), 620, (1, .34, .06), 7, .65, 3.4, .5, 1.1); smoke(t, bad + .25, pt + V((-.05, .1, 0)))
-        monitor2((-1.5, 3.6, 2.75), (0, -7, 2.5), (2.5, 1.85), t, [25.5 + i * .72 for i in range(4)], RED if d > .15 else (1, .27, .03), "0" if d > .15 else "72", "0%" if d > .15 else "98%", "LOST" if d > .15 else "002", 2.0, bad + .1); s.look(t, path(t, [(26.9, (1.05, -4.9, 2.15)), (29.6, (.35, -5.6, 2.3))]), path(t, [(26.9, (.12, -.3, 1.05)), (29.6, (-.05, 0, 1.45))]), 48, pt, .8, shake=1 + 7 * beat(t, [bad], .08))
+        monitor2((-1.0, 3.6, 2.62), (0, -7, 2.5), (2.3, 1.7), t, [25.5 + i * .72 for i in range(4)], RED if d > .15 else (1, .27, .03), "0" if d > .15 else "72", "0%" if d > .15 else "98%", "LOST" if d > .15 else "002", 2.0, bad + .1); s.look(t, path(t, [(26.9, (1.05, -4.9, 2.15)), (29.6, (.35, -5.6, 2.3))]), path(t, [(26.9, (.10, -.3, 1.32)), (29.6, (-.05, 0, 1.50))]), 48, pt, .8, shake=1 + 7 * beat(t, [bad], .08))
     return f
 
 
@@ -290,8 +291,8 @@ def s_pov():   # Would you let it operate?   (what the patient sees)
     room(); s = Theatre.__new__(Theatre); s.e = 5200; L_ = (0, .1, 4.7); lamp(L_, (0, 0, -1), 1.0, energy=130); [box((.16, 7, .05), glow("ceil", (.30, .72, 1), 5), (x, 0, 9.5), bev=0) for x in (-2.6, 2.6)]; s.f0 = 0; s.fr = area((0, -1.5, 1.4), (0, 0, 3), 1.2, 40, (.65, .82, 1.0)); s.r1 = area((-3.5, 0, 1.0), (0, 0, 3.2), 1.6, 130, (.25, .65, 1)); s.r2 = area((3.5, .5, 1.0), (0, 0, 3.2), 1.6, 110, (1, .50, .22)); s.e = 130; s.dust = empty(); c = bpy.data.cameras.new("cam"); c.sensor_fit = "VERTICAL"; c.sensor_height = 36; c.dof.use_dof = True; s.cam = add(bpy.data.objects.new("cam", c)); s.cam.rotation_mode = "QUATERNION"; S_().camera = s.cam
     lathe([(1.02, .0), (.96, .02), (.93, .06), (.92, -.9)], P("well", (.004, .005, .006), .7, spec=.08), (0, 0, 1.12), seg=160); lathe([(.945, .030), (.985, .012), (1.0, .02), (.95, .045)], glow("rimr", ORANGE, 9), (0, 0, 1.12), seg=160)
     def f(t):
-        u = t - 29.32; s.key(.45, 0); light("lamp").energy = 130; s.fr.data.energy = 26; k = sm(0, 1.9, u); arm(path(u, [(-.2, (-.95, .50, 2.6)), (1.9, (.16, -.10, .98))]) + V((wob(t, 1, .01), wob(t, 2, .01), 0)), (.80, -.55, -.42), "scalpel", (-4.6, 3.0, 3.6), roll=.35 + .25 * u, reach=1.15, led=(1, .5, .15)); arm(path(u, [(-.2, (.95, -.55, 2.5)), (1.9, (.20, -.52, 1.25))]) + V((wob(t, 4, .01), wob(t, 5, .01), 0)), (-.80, .20, -.45), "grip", (4.6, -1.8, 3.8), mix(.3, 1.3, .5 + .5 * math.sin(u * 7)), .3 + .4 * u, reach=1.2, led=(1, .5, .15))
-        s.look(t, (0, -.02, -.35), (0, .02, 4), 25, path(u, [(-.2, (0, 0, 2.5)), (1.9, (.10, -.06, 1.0))]), .55, .10 * u, shake=.8)
+        u = t - 29.32; s.key(.45, 0); light("lamp").energy = 130; s.fr.data.energy = 26; k = sm(0, 1.9, u); arm(path(u, [(-.2, (-.95, .50, 2.6)), (1.5, (.16, -.10, 1.02)), (1.95, (.03, -.07, .12))]) + V((wob(t, 1, .01), wob(t, 2, .01), 0)), (.80, -.55, -.42), "scalpel", (-4.6, 3.0, 3.6), roll=.35 + .25 * u, reach=1.15, led=(1, .5, .15)); arm(path(u, [(-.2, (.95, -.55, 2.5)), (1.9, (.20, -.52, 1.25))]) + V((wob(t, 4, .01), wob(t, 5, .01), 0)), (-.80, .20, -.45), "grip", (4.6, -1.8, 3.8), mix(.3, 1.3, .5 + .5 * math.sin(u * 7)), .3 + .4 * u, reach=1.2, led=(1, .5, .15))
+        s.look(t, (0, -.02, -.35), (0, .02, 4), 25, path(u, [(-.2, (0, 0, 2.5)), (1.5, (.10, -.06, 1.0)), (1.9, (0, 0, .35))]), .55, .10 * u, shake=.8)
     return f
 
 
@@ -300,7 +301,7 @@ def ctacard(r, W, H, g, dim, mid, t):
 
 
 def s_cta():   # Comment Echo, and I'll send you the guide
-    s = Theatre((1.0, .52, .24), lamp_at=(.35, 1.2, 6.8), drip=(-2.3, 3.2)); Speaker(ORANGE, 16); quiet(*s.lamp, s.fr); w = [31.70, 32.53, 33.36, 34.19]
+    s = Theatre((1.0, .52, .24), lamp_at=(.35, 1.2, 6.8), drip=(-2.3, 3.2)); Speaker(ORANGE, 16); quiet(*s.lamp, s.fr, s.r1, s.r2); w = [31.70, 32.53, 33.36, 34.19]
     def f(t):
         s.key(.42, 1); ring("ring", ORANGE, 12 + 9 * beat(t, w, .1)); waves(t, w, ORANGE, 1.02, 1.5, 1.0); monitor2((0, 2.4, 3.60), (0, -7, 2.7), (3.4, 2.4), t, [], (1, .27, .03), "", "", "", card=ctacard)
         for x in (-1, 1): arm(path(t, [(31.0, (x * 1.25, -.1, 1.5)), (34.6, (x * 1.45, .1, 2.0))]) + V((0, 0, wob(t, x, .02))), (-x * .55, .1, -1), "grip", (x * 5.0, 1.5, 4.4), .6, .4, reach=1.1, led=(1, .5, .15))
