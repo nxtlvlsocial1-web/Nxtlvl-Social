@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# film.sh OUT.mp4 [FRAMES]: the finished reel from frames/: lights' halo, grade, captions, sound. Run from the project folder.
+n=${2:-1038}
+ffmpeg -v error -stats -y -framerate 30 -start_number 0 -i frames/%04d.png -i assets/audio/mix.flac -frames:v "$n" -filter_complex "[0:v]format=gbrp,split=3[a][b][c];[b]curves=all='0/0 0.62/0 1/1',gblur=sigma=9[b1];[c]curves=all='0/0 0.55/0 1/1',scale=540:960:flags=area,gblur=sigma=23,scale=1080:1920:flags=bicubic[c1];[a][b1]blend=all_mode=screen:all_opacity=0.50[d];[d][c1]blend=all_mode=screen:all_opacity=0.60,eq=saturation=1.16:contrast=1.06:gamma=1.04,vignette=PI/15,noise=alls=3:allf=t,ass=captions.ass:fontsdir=assets/fonts,format=yuv420p[v]" -map "[v]" -map 1:a -t "$(awk "BEGIN{print $n/30}")" -c:v libx264 -preset slow -crf 15 -profile:v high -maxrate 28M -bufsize 40M -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$1"

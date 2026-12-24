@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>The Echo transplant guide</title>
+<style>
+@font-face{font-family:T;src:url(../assets/fonts/caption-bold.ttf)}@font-face{font-family:M;src:url(../assets/fonts/jbmono-bold.ttf)}
+@page{size:A4;margin:13mm 16mm 11mm}*{box-sizing:border-box}body{font:9.9pt/1.42 "Liberation Sans",Arial,sans-serif;color:#17202a;margin:0}
+h1{font:27pt/1.08 T;margin:0 0 4mm;letter-spacing:-.4pt}h2{font:14.5pt/1.2 T;margin:5mm 0 1.8mm;break-after:avoid}p{margin:0 0 2.6mm}
+.k{font:8.5pt M;color:#c2500c;letter-spacing:.6pt;margin-bottom:3mm}.w{background:#fdeee4;border-radius:3mm;padding:4mm 5mm;margin:4mm 0;break-inside:avoid}.w b{color:#a83c04}
+table{border-collapse:collapse;width:100%;font-size:9.7pt;margin:2mm 0 3mm}th{font:8.2pt M;text-align:left;color:#5a6672}td,th{padding:1.3mm 3mm 1.3mm 0;border-bottom:.25mm solid #d9dee3;vertical-align:top}tr{break-inside:avoid}
+ol,ul{margin:0 0 3mm;padding-left:5.5mm}li{margin-bottom:1.2mm;break-inside:avoid}code{font:9pt M;background:#eef1f4;padding:.4mm 1.4mm;border-radius:1mm}a{color:#a83c04}.s{font-size:9pt;color:#55606b}
+</style>
+<div class="k">THE TRANSPLANT / COMPANION GUIDE</div>
+<h1>Take Alexa out of an old Echo and put Claude in</h1>
+<p>The project in the reel is real. It is called <b>echo-dot-assist</b>, it is free and open source (MIT licence), and it was made by Gamer92000 on GitHub. It keeps the Echo's microphones and wake word engine, removes Alexa, and connects the speaker to Home Assistant on your own network. You then choose the brain that answers. This guide shows how to make that brain Claude.</p>
+<div class="w"><b>Read this before you touch anything.</b> The install unlocks the Echo and rewrites its system. A mistake can kill it for good, and there is no warranty or support. The author says the code was written by an AI, has not been audited, and was tried on one Echo of each model. Only use an Echo that you own and can afford to lose.</div>
+<h2>1. Check that your Echo can be done</h2>
+<p>Look for the model number on the underside. It has to match exactly.</p>
+<table><tr><th>ECHO</th><th>MODEL</th><th>HOW YOU GET IN</th></tr>
+<tr><td>Echo Dot 2nd gen (2016)</td><td>RS03QR</td><td>micro-USB cable, no soldering</td></tr>
+<tr><td>Echo Dot 3rd gen (2018)</td><td>D9N29T only</td><td>open the case, wires on test pads</td></tr>
+<tr><td>Echo 2nd gen (2017)</td><td>XC56PY</td><td>open the case, solder a USB cable</td></tr>
+<tr><td>Echo Input (2018)</td><td>C1125P</td><td>micro-USB cable, no soldering. Has no speaker of its own</td></tr>
+<tr><td>Echo Show 5, 1st and 2nd gen</td><td>H23K37, C76N8S</td><td>micro-USB cable, no soldering</td></tr>
+<tr><td>Echo Show 8, 1st and 2nd gen</td><td>C7H6N3, A8H3N2</td><td>micro-USB cable, no soldering</td></tr></table>
+<p><b>Easiest first patient:</b> the Echo Dot 2nd gen. <b>Not supported:</b> the Dot 3 from 2019 to 2020 (C78MP8) and the Dot 3 with a clock (36EBT3). The Dot 4, Dot 5 and Echo 4 are still in progress and have no guided setup.</p>
+<p><b>Keep it offline.</b> Older firmware is more likely to unlock, so do not set the Echo up in the Alexa app and do not put it on Wi-Fi until the installer does.</p>
+<h2>2. What you need</h2>
+<ul><li>A PC running <b>Linux directly</b>. A Linux live USB stick works. A Mac, a virtual machine or WSL does not, because the unlock needs direct USB access.</li>
+<li>A micro-USB <b>data</b> cable, or tools for opening and soldering, depending on your model.</li>
+<li><b>Home Assistant 2026.8 or newer</b>, already running at home, with a voice assistant that works in its app.</li>
+<li>Wi-Fi with a normal WPA2 password.</li>
+<li>An <b>Anthropic API key</b> for Claude. The speaker project is free, but Claude is billed by use, and billing has to be switched on.</li></ul>
+<h2>3. Give Home Assistant its new brain</h2>
+<p>Do this first. If it does not work in the app, it will not work on the speaker.</p>
+<ol><li>Create an API key in the Anthropic console and turn on billing. Set a spending limit while you are there.</li>
+<li>In Home Assistant, open <b>Settings &gt; Devices &amp; services &gt; Add integration</b>, search for <b>Anthropic</b> and paste the key.</li>
+<li>Open <b>Settings &gt; Voice assistants &gt; Add assistant</b>. Under <b>Conversation agent</b>, choose Claude, then pick a speech-to-text and a text-to-speech engine. Claude does the thinking, not the listening or the talking.</li>
+<li>In the agent settings, under <b>AI tools</b>, choose <b>Device control</b>. It only reaches the devices you expose to voice assistants. Do not choose the tool set called "Home Assistant": it does not work from a speaker.</li>
+<li>Test it in the Home Assistant app by typing and by voice.</li></ol>
+<h2>4. The operation</h2>
+<ol><li>Open the project page and read the page for your exact model: <a href="https://github.com/Gamer92000/echo-dot-assist">github.com/Gamer92000/echo-dot-assist</a></li>
+<li>Download the project on the Linux PC and run <code>scripts/setup.sh</code> in its folder. To see every command without running any, use <code>scripts/setup.sh --dry-run</code>.</li>
+<li>The setup stops for the unlock, which you do by hand by following the XDA thread it shows you. The unlocking is the work of the developer R0rt1z2, who asks that it is never automated. Go slowly here. This is the step that can kill the Echo.</li>
+<li>The setup asks you to type <code>yes</code> before it wipes the Echo. It then installs the new software, blocks Amazon with a firewall and joins your Wi-Fi. If it stops, run it again and it carries on where it left off.</li>
+<li>Keep a copy of <code>secrets/update.key</code>. It signs your future updates.</li></ol>
+<h2>5. Wake it up</h2>
+<ol><li>Home Assistant finds the Echo by itself. Add it and choose the assistant you made in step 3.</li>
+<li>Say the wake word. It is still "Alexa" at first. You can change it on the Echo's settings page, at <code>http://[the Echo's address]:28931</code></li></ol>
+<h2>6. If something goes wrong</h2>
+<ul><li><b>It does not answer:</b> check that Home Assistant and the Echo can reach each other on your network.</li>
+<li><b>It hears you but stays silent:</b> check the volume, then the address of Home Assistant under Settings &gt; System &gt; Network.</li>
+<li><b>You want Alexa back:</b> the project has an "Undo it" section, including going back to the original software. It cannot help an Echo that no longer starts.</li></ul>
+<h2>What stays private, and what does not</h2>
+<p>The Echo itself no longer talks to Amazon. With Claude as the brain, though, the text of what you ask is sent to Anthropic to be answered, and your speech engines may use a cloud too, depending on which ones you pick. For a fully local setup, choose local speech engines and a local model in step 3.</p>
+<p class="s">Checked on 24 December 2026 against the project's own instructions and the Home Assistant documentation. Both can change, so follow the project page if it says something different. This guide is not affiliated with or endorsed by Amazon, Anthropic, Home Assistant or the project's author. Alexa and Echo are trademarks of Amazon. You work on your device at your own risk.</p>
