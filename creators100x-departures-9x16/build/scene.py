@@ -6,7 +6,7 @@ import argparse, math, os, random, sys, time
 import bpy, bmesh
 from mathutils import Vector, Matrix
 
-ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--frames", default="1-930"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--scale", type=float, default=1.); ap.add_argument("--samples", type=int, default=128); ap.add_argument("--device", default="CPU"); ap.add_argument("--fast", action="store_true"); ap.add_argument("--check", action="store_true")
+ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--frames", default="1-930"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--scale", type=float, default=1.); ap.add_argument("--samples", type=int, default=128); ap.add_argument("--device", default="CPU"); ap.add_argument("--fast", action="store_true"); ap.add_argument("--cover", action="store_true"); ap.add_argument("--check", action="store_true")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:]); P0 = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); random.seed(4); FPS, DUR = 30, 31.0
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; col = sc.collection
 clamp = lambda x, a=0., b=1.: min(b, max(a, x)); lerp = lambda a, b, t: a + (b - a) * t; pr = lambda t, a, d: clamp((t - a) / d); io = lambda x: x * x * (3 - 2 * x); out3 = lambda x: 1 - (1 - x) ** 3
@@ -79,14 +79,15 @@ class Cell:
         cur, tp = s.base, -9
         for tl, ch, ink, n in sorted(s.ev):
             if (ch, ink) == cur and n == 0: continue
+            if n < 0: s.fl.append((tl, cur, (ch, ink), 0.)); cur = (ch, ink); tp = tl; continue
             n = max(1, min(n, int((tl - tp) / FD))); rnd = random.Random(s.r * 97 + s.c * 13 + int(tl * 100)); seq = [(rnd.choice("ABCDEFGHJKLMNPRSTUVWXYZ0123456789"), rnd.choice("wwwwy")) for _ in range(n - 1)] + [(ch, ink)]
-            for k, to in enumerate(seq): s.fl.append((tl - (n - k) * FD, cur, to)); cur = to
+            for k, to in enumerate(seq): s.fl.append((tl - (n - k) * FD, cur, to, FD)); cur = to
             tp = tl
     def at(s, t, f):
         act = None; cur = s.base
-        for ts, a0, b0 in s.fl:
+        for ts, a0, b0, du in s.fl:
             if ts > t: break
-            cur = b0; act = (ts, a0, b0) if t < ts + FD else None
+            cur = b0; act = (ts, a0, b0) if t < ts + du else None
         if act: ts, a0, b0 = act; top, bot, front, back = b0, a0, a0, b0
         else: top = bot = cur; front = back = (" ", "w")
         key = (top, bot, front, back, bool(act))
@@ -101,32 +102,36 @@ def line(r, tx, ink="w", t=None, right=False, n=6, center=False, lag=.016):
     s = tx.center(NC) if center else tx.rjust(NC) if right else tx.ljust(NC); assert len(s) == NC, tx
     for c in range(NC):
         if t is None: CELLS[r][c].base = (s[c], ink if s[c] != " " else "w")
-        else: CELLS[r][c].ev.append((t + c * lag, s[c], ink if s[c] != " " else "w", (n + (c * 7 + r * 3) % 3) if n else 0))
+        else: CELLS[r][c].ev.append((t + c * lag, s[c], ink if s[c] != " " else "w", (n + (c * 7 + r * 3) % 3) if n > 0 and not (center and s[c] == " " and t > 26) else n if n < 0 else 0))
     LAMPEV[r].append((-1 if t is None else t + .10, ink if (right and tx) else None))
 def yl(r, tx, t, n=5):      # number in yellow, the words in white
     line(r, tx, "w", t, n=n); x = CELLS[r][0].ev.pop(); CELLS[r][0].ev.append((x[0], x[1], "y", x[3]))
 
 # the whole show, timed to the words (plan/heard.json)
-line(0, "HI GUYS"); line(1, "ON TIME", "g", right=True); line(2, "SO TODAY"); line(3, "ON TIME", "g", right=True); line(4, "WAIT FOR IT"); line(5, "ON TIME", "g", right=True)
-line(1, "CANCELLED", "r", .92, True, 9); line(1, "CANCELLED", "r", 2.84, True, 4); line(3, "CANCELLED", "r", 4.42, True, 8); line(5, "DELAYED", "y", 6.0, True, 8)
+line(0, "YOUR HOOK"); line(1, "ON TIME", "g", right=True); line(2, "SO TODAY"); line(3, "ON TIME", "g", right=True); line(4, "WAIT FOR IT"); line(5, "ON TIME", "g", right=True)
+line(1, "CANCELLED", "r", .92, True, 9); line(0, "HI GUYS", "w", 2.02, n=3); line(1, "ON TIME", "g", 1.96, True, 2); line(1, "CANCELLED", "r", 2.84, True, 7); line(3, "CANCELLED", "r", 4.42, True, 8); line(5, "DELAYED", "y", 6.0, True, 8)
 for r in range(NR): line(r, "", "w", 8.72 + r * .03, n=5 if r < 6 else 3)
 line(4, "START WITH", "w", 9.10, n=3, center=True); line(5, "THE POINT", "y", 9.34, n=4, center=True)
-for r in range(NR): line(r, "", "w", 10.02 + r * .012, n=2 if r in (4, 5) else 0)
+for r in range(NR): line(r, "", "w", 9.98, n=-1, lag=0)
 for i, r in enumerate((0, 4, 8)): yl(r, str(i + 1), 10.32 + i * .1, 4); line(r + 2, "BOARDING", "g", 10.72 + i * .17, True, 5)
-[line(r, "", "w", 11.96, n=0, lag=0) for r in (2, 6, 10)]; yl(0, "1 THE MISTAKE", 12.84); line(0, "3 MISTAKES I", "w", 13.92, n=5); line(1, "MADE EARLY", "w", 14.42, n=6); line(2, "BOARDING", "g", 14.82, True, 4)
+[line(r, "", "w", 11.98, n=-1, lag=0) for r in (2, 6, 10)]; yl(0, "1 THE MISTAKE", 12.84); line(0, "3 MISTAKES I", "w", 13.92, n=5); line(1, "MADE EARLY", "w", 14.42, n=6); line(2, "BOARDING", "g", 14.82, True, 4)
 yl(4, "2 THE VIEWER", 16.28); line(4, "IF YOU FILM", "w", 17.28, n=5); line(5, "ALONE DO THIS", "w", 18.02, n=6); line(6, "BOARDING", "g", 18.42, True, 4)
 yl(8, "3 THE RESULT", 19.92); line(8, "THIS TOOK ME", "w", 21.16, n=5); line(9, "10 MINUTES", "w", 21.62, n=6); line(10, "BOARDING", "g", 22.02, True, 4)
-for r in (0, 1, 2, 3, 7, 8, 9, 10): line(r, "", "w", 22.62 + (r % 4) * .03, n=3)
+for r in (0, 1, 2, 3, 7, 8, 9, 10): line(r, "", "w", 22.72 + (r % 4) * .02, n=2, lag=.006)
 line(4, "YOUR FIRST", "w", 23.02, n=4); line(5, "LINE", "w", 23.36, n=7); line(6, "ON TIME", "g", 23.10, True, 4)
 line(4, "ANY VIDEO", "y", 24.66, n=6); line(5, "", "w", 24.62, n=5); line(6, "CANCELLED", "r", 25.12, True, 7); line(4, "YOUR NEW", "w", 25.82, n=7); line(5, "FIRST LINE", "w", 25.96, n=11); line(6, "BOARDING", "g", 26.12, True, 6)
-for r in range(NR): line(r, "", "w", 26.46, n=0)
+for r in range(NR): line(r, "", "w", 26.40, n=-1, lag=0)
 line(4, "COMMENT", "w", 26.74, n=4, center=True); line(5, "HOOKS", "y", 27.18, n=8, center=True)
+if a.cover:
+    for R_ in CELLS:
+        for c in R_: c.ev, c.base = [], (" ", "w")
+    for r, tx, k in ((3, "YOUR HOOK", "w"), (4, "CANCELLED", "r"), (6, "TRY THESE 3", "g")): line(r, tx, k, center=True)
 [c.bake() for R_ in CELLS for c in R_]
 
 BW, BH = NC * PX + .012, NR * PZ + .004; box("back", (BW, .01, BH), (0, .03, 0), SLOT)
 for r in range(NR + 1): box("bar", (BW, .030, PZ - CH - .003), (0, -.002, Z0 + PZ / 2 - r * PZ), HOUSE, .003)
 for s in (-1, 1): box("side", (.075, .13, BH + .34), (s * (BW / 2 + .0375), .02, .105), HOUSE, .008)
-box("foot", (BW + .15, .13, .07), (0, .02, -BH / 2 - .035), HOUSE, .008); box("sign", (BW, .06, .235), (0, .01, BH / 2 + .118), mat("sign", (.86, .40, .006), .55, emit=.10), .006); box("lid", (BW + .15, .16, .05), (0, .01, BH / 2 + .262), HOUSE, .008); box("rear", (BW + .1, .14, BH + .3), (0, .11, .1), HOUSE, .01)
+box("foot", (BW + .15, .13, .07), (0, .02, -BH / 2 - .035), HOUSE, .008); box("sign", (BW, .06, .235), (0, .01, BH / 2 + .118), mat("sign", (.86, .40, .006), .55, emit=.05), .006); box("lid", (BW + .15, .16, .05), (0, .01, BH / 2 + .262), HOUSE, .008); box("rear", (BW + .1, .14, BH + .3), (0, .11, .1), HOUSE, .01)
 SIGNINK = mat("signink", (.004, .004, .004), .95); SIGNINK.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = .1
 for tx, x, al in (("HOOKS", -BW / 2 + .045, "LEFT"), ("STATUS", BW / 2 - .045, "RIGHT")): put(textmesh(tx, .175, SIGNINK, al, .0006), None, (x, -.0212, BH / 2 + .118 - .061))
 for s in (-1, 1): box("rod", (.022, .022, 2.2), (s * .36, .03, BH / 2 + 1.38), HOUSE, .004)
@@ -161,7 +166,7 @@ for x in (-4.6, 4.6): cyl(.32, 7.6, mat("col", (.32, .33, .35), .35, rvar=.06), 
 def area(loc, look, w, sx, sy, c, grp=None):
     d = bpy.data.lights.new("a", "AREA"); d.shape = "RECTANGLE"; d.size = sx; d.size_y = sy; d.energy = w; d.color = c; o = bpy.data.objects.new("a", d); o.location = loc; o.rotation_euler = (Vector(look) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); col.objects.link(o)
     if grp is not None: grp.append(o)
-area((-1.5, -1.9, 2.6), (0, 0, .1), 135, 1.6, .5, (1., .95, .87)); area((2.4, -1.2, .4), (.2, 0, -.2), 20, .4, 1.8, (.55, .74, 1.)); area((0, -.30, BH / 2 + .42), (0, .02, -.2), 7, 1.0, .05, (1., .93, .82)); area((-1.2, -2.4, -1.9), (0, 0, -.5), 16, 1.2, .4, (1., .80, .60))
+area((-1.5, -1.9, 2.6), (0, 0, .1), 135, 1.6, .5, (1., .95, .87)); area((2.4, -1.2, .4), (.2, 0, -.2), 20, .4, 1.8, (.55, .74, 1.)); area((0, -.30, BH / 2 + .42), (0, .02, -.2), 5, 1.0, .05, (1., .93, .82)); area((-1.2, -2.4, -1.9), (0, 0, -.5), 16, 1.2, .4, (1., .80, .60))
 
 # ---------------------------------------------------------------- the suitcase that waits
 CASE = []; root = bpy.data.objects.new("case", None); root.location = (.03, -3.3, FZ); root.rotation_euler = (0, 0, .50); col.objects.link(root); POLY = mat("poly", (.93, .47, .012), .24, coat=.6, bump=.10, scale=260, dist=.0012, rvar=.05)
@@ -225,6 +230,7 @@ SHOTS = [      # start, f-stop, keys (yaw + = from the right, pitch + = from abo
  (26.40, 1.2, [(26.40, (B(0, 4.5), .84, -19, -10, -1)), (26.98, (B(0, 4.5), .76, -14, -9, 0)), (27.30, (B(0, 4.9), .55, -8, -6, 0)), (27.66, (B(0, 4.9), .53, -7, -6, 0))]),
  (27.66, 2.2, [(27.66, ((0, -5.202, -1.262), .30, -17, -7, 0)), (29.30, ((0, -5.202, -1.235), .225, -7, -4, 0)), (31.0, ((0, -5.202, -1.232), .208, -3, -3, 0))]),
 ]
+if a.cover: SHOTS = [(0, 2.0, [(0, (B(0, 4.9), .99, -13, -9, -1.5))])]
 n1 = lambda x, s: math.sin(x * 1.7 + s) * .5 + math.sin(x * 2.9 + s * 2.3) * .3 + math.sin(x * 5.3 + s * 4.1) * .12
 def campose(t, i):
     P, wv, yaw, pit, roll = key(t, SHOTS[i][2]); P = Vector(P); dist = wv * LENS / 20.25; yaw += .35 * n1(t, 1); pit += .28 * n1(t, 5); y, p = math.radians(yaw), math.radians(pit)
