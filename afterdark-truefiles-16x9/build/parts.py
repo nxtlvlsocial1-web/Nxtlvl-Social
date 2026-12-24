@@ -102,7 +102,7 @@ def stems_for(tl, key):
     if os.path.exists(cache):
         z = np.load(cache)
         return tuple(z[k].astype(np.float64) for k in ("mus", "amb", "sfx", "vo", "fx"))
-    D = A.STORY[key]
+    D = A.story_cfg(key)
     vo, vsr = sf.read(os.path.join(ROOT, "out", key, "voice.wav"), dtype="float64")
     if vo.ndim > 1:
         vo = vo.mean(1)
