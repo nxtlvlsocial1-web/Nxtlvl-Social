@@ -1,0 +1,63 @@
+{
+ "key": "card",
+ "file": "STORY 09",
+ "title": "The Christmas Card",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "semi": -0.2,
+ "lines": [
+  {
+   "text": "The family who lived in our house before us sent us a Christmas card.",
+   "shots": ["card"],
+   "ov": [{"kind": "hook", "text": "THE PHOTO WAS IN OUR HOUSE", "at": 0, "y": 430}]
+  },
+  {
+   "text": "The photo inside was taken in our living room.",
+   "shots": ["photo"],
+   "pause": 0.15
+  },
+  {
+   "text": "It came on Christmas Eve. The Millers moved out three years ago. We never even met them.",
+   "shots": ["eve"]
+  },
+  {
+   "text": "But there they were, smiling in front of our tree, with my paper star on top. I made it this year.",
+   "shots": ["tree"],
+   "ov": [{"kind": "stamp", "text": "MY STAR", "at": 13, "y": 1150}]
+  },
+  {
+   "text": "Dad laughed, but not really.",
+   "shots": ["dad"],
+   "fx": [{"voice": "am_onyx", "text": "Somebody's messing with us, bud.", "after": true, "speed": 0.92, "semi": -0.8, "gain": 3.2, "proc": "near"}]
+  },
+  {
+   "text": "On the back, in neat handwriting, it said: Thanks for having us again!",
+   "shots": ["back"],
+   "pause": 0.2
+  },
+  {
+   "text": "Last night, we all fell asleep on the couch, watching a Christmas movie.",
+   "shots": ["night"],
+   "pause": 0.2
+  },
+  {
+   "text": "So I looked at the photo again. Really close.",
+   "shots": ["zoom"]
+  },
+  {
+   "text": "Behind the Millers, on our couch, under our blanket,",
+   "shots": ["couch"]
+  },
+  {
+   "text": "was us. Fast asleep.",
+   "shots": ["us"],
+   "pause": 0.6,
+   "ov": [{"kind": "stamp", "text": "US", "at": 1, "y": 1150}]
+  },
+  {
+   "text": "So who took the picture?",
+   "shots": ["end"],
+   "end": true
+  }
+ ]
+}

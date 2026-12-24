@@ -1,0 +1,26 @@
+{
+ "key": "lights",
+ "file": "STORY 08",
+ "title": "The Lights Next Door",
+ "voice": "af_heart",
+ "speed": 0.96,
+ "semi": -0.3,
+ "lines": [
+  {"text": "My neighbor's Christmas lights were blinking for help.", "shots": ["lights"],
+   "ov": [{"kind": "hook", "text": "HIS LIGHTS SAID SOS", "at": 0, "y": 330}]},
+  {"text": "I know Morse code from scouts. Short flash, long flash.", "shots": ["morse"], "pause": 0.1},
+  {"text": "It was Christmas Eve, way past midnight. I was watching the snow when Mister Hale's lights started blinking.", "shots": ["eve"], "pause": 0.15},
+  {"text": "Short, short, short. Long, long, long. Short, short, short.", "shots": ["sos"], "pause": 0.2,
+   "ov": [{"kind": "stamp", "text": "SOS", "at": 8, "y": 1150}]},
+  {"text": "So I texted him. Are you okay?", "shots": ["text"], "pause": 0.1,
+   "fx": [{"voice": "am_adam", "text": "All good, kiddo! I'm in Florida till New Year's. The lights are on a timer.", "after": true, "speed": 0.98, "semi": -0.5, "gain": 2.5, "proc": "near"}]},
+  {"text": "A timer. Sure. Then the lights spelled two more words, slowly, like somebody was doing it by hand.", "shots": ["spell"], "pause": 0.15},
+  {"text": "Not. Me.", "shots": ["notme"], "pause": 0.35,
+   "ov": [{"kind": "stamp", "text": "NOT ME", "at": 1, "y": 1150}]},
+  {"text": "I read his text again. Mister Hale has never once called me kiddo.", "shots": ["kiddo"], "pause": 0.3},
+  {"text": "Then my phone buzzed.", "shots": ["buzz"], "pause": 0.1,
+   "fx": [{"voice": "am_adam", "text": "Why are you still awake?", "after": true, "speed": 0.8, "semi": -2.0, "gain": 2.4, "proc": "near"}]},
+  {"text": "Across the street, in Mister Hale's dark window, a phone screen was glowing.", "shots": ["glow"], "pause": 0.7},
+  {"text": "What would you text back?", "shots": ["end"], "end": true}
+ ]
+}
