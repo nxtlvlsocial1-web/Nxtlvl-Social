@@ -64,10 +64,10 @@ def petals(t):   # t seconds; the outer rows lead, the heart follows and stays h
 
 P = petals(0.); F = np.concatenate([grid(NU, NV, k * NU * NV) for k in range(NP)]); fl = mesh("petals", P, F, petal_mat(), np.tile(np.stack([UU, VV * .5 + .5], -1).reshape(-1, 2) , (NP, 1)) + np.repeat(np.stack([np.zeros(NP), np.arange(NP) * 1.7], 1), NU * NV, 0)); sd = fl.modifiers.new("s", "SUBSURF"); sd.levels = sd.render_levels = 1; root = bpy.data.objects.new("root", None); link(root); fl.parent = root
 
-# --- dew: drops that ride on the petals
+# --- dew: drops that ride on the petals (hidden: at this size they read as dark specks)
 gm, n_, L_, gb = mat("dew"); gb.inputs["Transmission Weight"].default_value = 1; gb.inputs["Roughness"].default_value = 0; gb.inputs["IOR"].default_value = 1.33; lp, tr, mx = n_.new("ShaderNodeLightPath"), n_.new("ShaderNodeBsdfTransparent"), n_.new("ShaderNodeMixShader"); L_.new(lp.outputs["Is Shadow Ray"], mx.inputs[0]); L_.new(gb.outputs[0], mx.inputs[1]); L_.new(tr.outputs[0], mx.inputs[2]); L_.new(mx.outputs[0], n_["Material Output"].inputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16); ball = bpy.context.object; ball.hide_render = True; ball.data.materials.append(gm); ball.data.polygons.foreach_set("use_smooth", np.ones(len(ball.data.polygons), bool)); DEW = []
 for _ in range(120):
-    k, i, j = rng.integers(0, 80), rng.integers(9, NU - 3), rng.integers(2, NV - 2); o = bpy.data.objects.new("d", ball.data); link(o); o.parent = root; DEW.append((o, k, i, j, .006 + .020 * rng.random() ** 3))
+    k, i, j = rng.integers(0, 80), rng.integers(9, NU - 3), rng.integers(2, NV - 2); o = bpy.data.objects.new("d", ball.data); link(o); o.hide_render = True; o.parent = root; DEW.append((o, k, i, j, .006 + .020 * rng.random() ** 3))
 
 # --- stem, sepals, leaves
 stem = green((.075, .16, .045)); leaf = green((.040, .125, .035), .38, .3); cu = bpy.data.curves.new("stem", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .062; cu.bevel_resolution = 6; sp = cu.splines.new("NURBS"); sp.points.add(4); sp.use_endpoint_u = True

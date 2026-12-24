@@ -1,6 +1,6 @@
 # Renders one film's frames on the graphics card, detached and with no time limit. Restarts after a crash and skips finished frames.
 #   render.ps1
-param([string]$Script = "flower.py", [string]$Out = "frames", [int]$Samples = 128, [int]$Total = 60)
+param([string]$Script = "flower.py", [string]$Out = "frames2", [int]$Samples = 128, [int]$Total = 60)
 $proj = $PSScriptRoot
 $dir = "$proj\$Out"
 New-Item -ItemType Directory -Force $dir | Out-Null
