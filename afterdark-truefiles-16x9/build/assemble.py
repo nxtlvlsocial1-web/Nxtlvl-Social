@@ -776,6 +776,17 @@ STORY = {
 }
 
 
+def story_cfg(base):
+    """A story's sound design: from STORY above, or from build/sound/<base>.py (CFG = {"root", "beds", "acts", "whoosh"} and
+    fn(C, add, reel)), so a new true file can add its own without touching this file."""
+    if base in STORY:
+        return STORY[base]
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("sound_" + base, os.path.join(ROOT, "build", "sound", base + ".py"))
+    m = importlib.util.module_from_spec(spec); m.A = sys.modules[__name__]; spec.loader.exec_module(m)   # A: this module's helpers
+    return {**m.CFG, "fn": m.fn}
+
+
 def score(tl, D, reel):
     dur = tl["duration"]; N = int(dur * SR)
     C = {c["id"]: {**c, "d": c["e"] - c["s"]} for c in tl["cues"]}
@@ -841,6 +852,7 @@ def score(tl, D, reel):
     def add(kind, at, g=1.0):
         if at is None:
             return
+        if isinstance(kind, np.ndarray): put(sfx, kind, at, g); return          # a sound the story made itself (mono or stereo)
         if kind == "thunder": put(sfx, thunder(g=g), at, 1, RNG.uniform(-.3, .3))
         elif kind == "paper": put(sfx, paper(g), at)
         elif kind == "roar": a, b = at; put(sfx, roar(b - a, g), a)
@@ -1111,7 +1123,7 @@ def write_ass_reel(tl, path):
 def main(key):
     tl = json.load(open(os.path.join(ROOT, "out", key, "timeline.json")))
     reel = tl["size"][1] > tl["size"][0]
-    D = STORY[key.replace("_reel", "")]
+    D = story_cfg(key.replace("_reel", ""))
     out = os.path.join(ROOT, "out", key)
     frames = os.path.join(out, "frames")
     n = len([f for f in os.listdir(frames) if f.endswith(".jpg") and not f.endswith(".tmp.jpg")])
