@@ -162,7 +162,7 @@ def s_hook():   # 3:07 AM. The patient is a speaker
 
 
 def s_phone():   # and it won't stop phoning home
-    s = Theatre(front=60, drip=(2.7, 3.2)); Speaker(BLUE, 16); g = P("sig", (0, 0, 0), .5, emit=BLUE, es=1.0); h = glow("pk", (.35, .65, 1.0), 40)
+    s = Theatre(front=60, drip=(2.7, 3.2)); Speaker(BLUE, 16); g = P("sig", (0, 0, 0), .5, emit=BLUE, es=1.0); h = glow("pk", (.22, .55, 1.0), 26)
     def f(t):
         u = t - 3.0; s.key(.32, .5); ring("ring", BLUE, 13 + 7 * abs(math.sin(u * 9))); A, B = [], []
         for i in range(30):
@@ -172,7 +172,7 @@ def s_phone():   # and it won't stop phoning home
             A.append(([pt(e * k / 17) for k in range(18)], [.0042] * 18))
             for m in range(4):
                 w = (u * r.uniform(.8, 1.3) + m / 4 + r.random()) % 1
-                if w < e: B.append(([pt(max(0, w - .035)), pt(max(0, w - .012)), pt(w)], [.001, .009, .013]))
+                if w < e: B.append(([pt(max(0, w - q)) for q in (.050, .034, .018, .007, .002, .0)], [.0006, .0030, .0062, .0088, .0066, .0008]))
         splines("thr", A, g, True, 2); splines("pk", B, h, False); monitor2((-1.75, 3.6, 2.55), (0, -7, 2.5), (2.4, 1.8), t + 1.9, [b + 1.9 for b in B64], (.15, .75, 1.0), "64", "98%", "ALEXA"); s.look(t, path(t, [(2.9, (1.7, -5.2, 1.35)), (5.5, (.7, -5.0, 1.05))]), path(t, [(2.9, (0, 0, 1.45)), (5.5, (0, 0, 2.15))]), 36, (0, -.7, 1.1), .8, .03)
     return f
 
