@@ -298,8 +298,13 @@ if a.check:      # where does every settled letter land on screen? prints the bo
 os.makedirs(a.out, exist_ok=True); todo = []
 for part in a.frames.split(","): s, _, e = part.partition("-"); todo += list(range(int(s), int(e or s) + 1, a.step))
 print("READY", len(todo), "frames", len(bpy.data.objects), "objects", flush=True)
+def keep(src, dst):      # Windows can hold a fresh file for a moment (virus scan): wait, then try again
+    for k in range(120):
+        try: return os.replace(src, dst)
+        except PermissionError: time.sleep(.5)
+    print("LOCKED", dst, flush=True)
 for f in todo:
     fp = os.path.abspath(os.path.join(a.out, f"f_{f:04d}.png"))
     if os.path.exists(fp): continue
-    t0 = time.time(); setframe(f); R.filepath = fp[:-4] + ".part.png"; bpy.ops.render.render(write_still=True); os.replace(fp[:-4] + ".part.png", fp); print("FRAME", f, round(time.time() - t0, 1), flush=True)
+    t0 = time.time(); setframe(f); R.filepath = fp[:-4] + ".part.png"; bpy.ops.render.render(write_still=True); keep(fp[:-4] + ".part.png", fp); print("FRAME", f, round(time.time() - t0, 1), flush=True)
 print("ALLDONE", flush=True)
