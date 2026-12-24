@@ -74,7 +74,7 @@ for (const b of C.blocks || []) {
         return `<div class="card"><div class="ch"><b class="num">${String(n).padStart(2, "0")}</b><span class="tag">${esc(it.tag)}</span></div>
           <p class="line">${blanks(it.line)}</p>
           <p class="ex"><em>Example</em>${esc(it.example)}</p>
-          <p class="why"><em>Why it works</em>${esc(it.why)}</p></div>`;
+          ${it.why ? `<p class="why"><em>Why it works</em>${esc(it.why)}</p>` : ""}</div>`;
       }).join("");
       const first = i === 0;
       pages.push(`<section class="pg"><div class="body"><h2 class="sm">${pink(b.heading)}${first ? "" : ` <span class="cont">(continued)</span>`}</h2><div class="cards">${cards}</div></div>${foot()}</section>`);

@@ -133,6 +133,7 @@ if a.cover:
     for R_ in CELLS:
         for c in R_: c.ev, c.base = [], (" ", "w")
     for r, tx, k in ((1, "YOUR HOOK", "w"), (2, "CANCELLED", "r"), (4, "TRY THESE 3", "g")): line(r, tx, k, center=True)
+    LAMPEV = {r: [(-9, {2: "r", 4: "g"}.get(r))] for r in range(NR)}
 [c.bake() for R_ in CELLS for c in R_]
 
 BW, BH = NC * PX + .012, NR * PZ + .004; box("back", (BW, .01, BH), (0, .03, 0), SLOT)

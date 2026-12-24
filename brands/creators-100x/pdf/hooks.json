@@ -1,0 +1,233 @@
+{
+ "title": [
+  "24 HOOKS",
+  "*READY TO BOARD*"
+ ],
+ "kicker": "Free hook list",
+ "subtitle": "Twenty-four first lines you can fill in and film today, in three types that start with the point.",
+ "tagline": "From the reel: your hook just got cancelled",
+ "blocks": [
+  {
+   "type": "text",
+   "heading": "Start with *the point*",
+   "intro": "A slow opening asks people to wait. These three types tell them what they're getting in the first line.",
+   "steps": [
+    [
+     "Name the mistake",
+     "Say what went wrong, or what to stop. People who do it too will want to know."
+    ],
+    [
+     "Say who it's for",
+     "Name the person or the problem. The right viewer hears themselves in it."
+    ],
+    [
+     "Show the result first",
+     "Put the finished thing on screen, then explain. The proof comes before the steps."
+    ]
+   ],
+   "note": "Only use a line that's true for you. If you didn't make three mistakes, say the one you did make."
+  },
+  {
+   "type": "cards",
+   "heading": "The *hook list*",
+   "per_page": 4,
+   "items": [
+    {
+     "tag": "Name the mistake · 1",
+     "line": "[Number] mistakes I made [early on].",
+     "example": "3 mistakes I made in my first month of filming."
+    },
+    {
+     "tag": "Name the mistake · 2",
+     "line": "Stop [doing this] in your [thing].",
+     "example": "Stop starting your reels with your name."
+    },
+    {
+     "tag": "Name the mistake · 3",
+     "line": "I wasted [time] on [thing]. Skip it.",
+     "example": "I wasted 6 months on fancy transitions. Skip them."
+    },
+    {
+     "tag": "Name the mistake · 4",
+     "line": "You're [doing the thing] too [early / late].",
+     "example": "You're salting your pasta water too late."
+    },
+    {
+     "tag": "Name the mistake · 5",
+     "line": "If your [thing] looks [bad], check this.",
+     "example": "If your videos look blurry, check this."
+    },
+    {
+     "tag": "Name the mistake · 6",
+     "line": "I kept [doing this] and [bad result].",
+     "example": "I kept filming by the window and my face went dark."
+    },
+    {
+     "tag": "Name the mistake · 7",
+     "line": "The [thing] I'd never do again.",
+     "example": "The haircut I'd never do again."
+    },
+    {
+     "tag": "Name the mistake · 8",
+     "line": "[Common advice]? I stopped doing it.",
+     "example": "Posting three times a day? I stopped doing it."
+    },
+    {
+     "tag": "Say who it's for · 1",
+     "line": "If you [situation], do this.",
+     "example": "If you film alone, do this."
+    },
+    {
+     "tag": "Say who it's for · 2",
+     "line": "[Type of person], save this.",
+     "example": "New runners, save this."
+    },
+    {
+     "tag": "Say who it's for · 3",
+     "line": "For anyone who [struggle].",
+     "example": "For anyone who hates talking to a camera."
+    },
+    {
+     "tag": "Say who it's for · 4",
+     "line": "You have [limit]? This is for you.",
+     "example": "You have ten minutes? This lunch is for you."
+    },
+    {
+     "tag": "Say who it's for · 5",
+     "line": "New to [thing]? Start here.",
+     "example": "New to thrifting? Start here."
+    },
+    {
+     "tag": "Say who it's for · 6",
+     "line": "Read this before you [action].",
+     "example": "Read this before you book a cheap flight."
+    },
+    {
+     "tag": "Say who it's for · 7",
+     "line": "You don't need [thing] to [goal].",
+     "example": "You don't need a ring light to look good on camera."
+    },
+    {
+     "tag": "Say who it's for · 8",
+     "line": "Still [doing the hard way]? Try this.",
+     "example": "Still editing on your laptop? Try this."
+    },
+    {
+     "tag": "Show the result first · 1",
+     "line": "This took me [time].",
+     "example": "This took me ten minutes."
+    },
+    {
+     "tag": "Show the result first · 2",
+     "line": "I made this with [small budget].",
+     "example": "I made this with 5 dollars."
+    },
+    {
+     "tag": "Show the result first · 3",
+     "line": "Before. [Show it.] After.",
+     "example": "Before. (Messy desk.) After."
+    },
+    {
+     "tag": "Show the result first · 4",
+     "line": "Here's my [thing] after [time].",
+     "example": "Here's my balcony after 30 days."
+    },
+    {
+     "tag": "Show the result first · 5",
+     "line": "I [did the thing]. Here's what changed.",
+     "example": "I filmed every day for a week. Here's what changed."
+    },
+    {
+     "tag": "Show the result first · 6",
+     "line": "Look at this [result]. Now watch how.",
+     "example": "Look at this braid. Now watch how."
+    },
+    {
+     "tag": "Show the result first · 7",
+     "line": "[Number] [things] from one [source].",
+     "example": "Four outfits from one shirt."
+    },
+    {
+     "tag": "Show the result first · 8",
+     "line": "It cost [price]. It looks like [this].",
+     "example": "It cost 12 dollars. It looks like this."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "Cancelled, and *what to say*",
+   "intro": "The openings from the reel, and a line that starts with the point.",
+   "steps": [
+    [
+     "\"Hi guys\"",
+     "Start with who it's for: [If you film alone, do this.]"
+    ],
+    [
+     "\"So today I'm going to...\"",
+     "Skip to the thing: [Three mistakes I made early.]"
+    ],
+    [
+     "\"Wait for it\"",
+     "Show the ending first: [This took me ten minutes.]"
+    ]
+   ],
+   "note": "The test from the reel: read your first line on its own. If it could open any video, change it."
+  },
+  {
+   "type": "partner",
+   "kicker": "Partner pick",
+   "heading": "Check your *first line*",
+   "logo": "brands/creedom/logo.png",
+   "intro": "Creedom is an AI coach for Instagram creators, and Cree is the assistant inside it. Give it your reel and it looks at your opening before you post.",
+   "points": [
+    "It scores your reel out of 5, and Hook is one of the scores, next to Pacing, Ending, Visuals, Audio and CTA.",
+    "It goes through the reel second by second, so you see what happens right after your first line.",
+    "Each flag comes with the timestamp and the fix, so you change the right second, not the whole video.",
+    "Tap \"Give me editing instructions for the first 5 seconds\" to work on just the opening."
+   ],
+   "cta": "Check your hook in Creedom",
+   "url": "https://link.creedom.ai/creators100x"
+  },
+  {
+   "type": "text",
+   "heading": "Use *Creedom* with your hook",
+   "intro": "Four steps, from a line on this list to a finished opening.",
+   "steps": [
+    [
+     "Open Creedom",
+     "Tap the button below, sign up and add your Instagram account."
+    ],
+    [
+     "Add your reel",
+     "Choose [Upload from phone] or [Paste a link] and ask Cree to check it."
+    ],
+    [
+     "Look at the Hook score",
+     "Read what it says about your opening, then the flags in the SECOND BY SECOND breakdown."
+    ],
+    [
+     "Fix the first 5 seconds",
+     "Tap [Give me editing instructions for the first 5 seconds]. Change what it flags, then post."
+    ]
+   ],
+   "link": {
+    "label": "Open Creedom",
+    "url": "https://link.creedom.ai/creators100x"
+   }
+  },
+  {
+   "type": "checklist",
+   "heading": "Your *boarding* checklist",
+   "items": [
+    "My first line names a mistake, a person or a result",
+    "It would not fit any other video",
+    "It's true for me",
+    "The first frame shows what the line is about",
+    "No greeting and no \"today I'm going to\"",
+    "Checked the Hook score and the first 5 seconds in Creedom"
+   ],
+   "closing": "Follow *@creators.100x* for the next one."
+  }
+ ]
+}
