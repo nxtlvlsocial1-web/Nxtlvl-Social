@@ -66,7 +66,7 @@ def b_radar(kind):
 def b_reveal():   # in the murk: only its lights, then lightning
     st = G.Stage("storm", 0, .10); M = A.mothership(False); cam = Cam(50, 5.6); W = G.Wisps(46, (.16, .20, .27), (12, 30), ((-34, 40), (-13, 13), (-11, 11)), 46, .5, 4); R = G.Rain(320, 5); back = st.lamp((-34, 9, 15), 1, 6); top = st.lamp((16, -20, 26), 1, 8)
     def go(t, T):
-        f = strike(t, .10, 3) + 1.25 * strike(t, .62, 8); g = strike(t, .70, 8); sway(M, T, -4, -2); st.set(.05, .4 * f, .3 * g, 14 * t); back.data.energy = 9e4 * f; top.data.energy = 5e4 * g + 2600; u = ease(t / 1.4, .2); cam.at(V((37, -3.4, -2.4)).lerp(V((29, -2.2, -1.9)), u), (0, 0, .35), -4, .10, T, focus=28); W.set(t, cam.p, .05 + .42 * f + .2 * g); R.set(t, cam.p, .05 + .5 * f)
+        f = strike(t, .10, 3) + 1.25 * strike(t, .62, 8); g = strike(t, .70, 8); sway(M, T, -4, -2); st.set(.16, .8 * f, .6 * g, 14 * t); back.data.energy = 2.6e5 * f + 1.2e4; top.data.energy = 9e4 * g + 7000; u = ease(t / 1.4, .2); cam.at(V((37, -3.4, -2.4)).lerp(V((29, -2.2, -1.9)), u), (0, 0, .35), -4, .10, T, focus=28); W.set(t, cam.p, .03 + .22 * f + .12 * g); R.set(t, cam.p, .10 + .8 * f)
     return go
 
 
