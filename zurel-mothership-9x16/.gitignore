@@ -1,0 +1,6 @@
+stills/
+frames*/
+assets/clouds/
+*.log
+*.mp4
+__pycache__/
