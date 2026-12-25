@@ -75,9 +75,23 @@ put('rumble', 49.65, 4.1, 3, -36, hi=260, fi=.05, fo=1.0); [ping(t, d) for t, d 
 # music: one long dark tone, under everything
 b = load('bed', 2)[:N]; b = filt(b, 38, 3800); e = np.interp(np.arange(N) / SR, [0, .6, 3.3, 3.5, 17.2, 17.5, 22.3, 24.9, 25.3, 31, 31.5, 36.5, 41.2, 45, 47.6, 50, 52.6, END], [.5, .8, .8, 1, 1, 1.25, 1.4, 1.6, 1, 1, .85, .9, 1, 1.45, 1.45, .9, .9, 0]); BUS['bed'] += b * e[:, None] * 10 ** (-31 / 20) / np.sqrt((b ** 2).mean())
 vo = load(f'{H}/assets/audio/vo.mp3', 1)[:, 0]; v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]; v = filt(v[:, None], 70)[:, 0]; en = np.sqrt(np.convolve(v ** 2, np.ones(2400) / 2400, 'same')); loud = np.sqrt((v[en > en.max() * .1] ** 2).mean()); v = v * 10 ** (-18.5 / 20) / loud
-g = (en > en.max() * .06).astype(float); k = np.hanning(int(.24 * SR)); g = np.clip(np.convolve(g, k / k.sum(), 'same') * 1.25, 0, 1); duck = 10 ** (-g * 8.5 / 20)[:, None]; mus = 10 ** (-g * 3.0 / 20)[:, None]
+W = json.load(open(f'{H}/assets/audio/vo_words.json')); bp = lambda x: filt(x, 300, 4000); rms = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9)
+vb = bp(v[:, None])[:, 0]; fb = bp((BUS['fx'] + BUS['bed'] * .7).mean(1)[:, None])[:, 0]; tm = np.arange(N) / SR; L = [(min(w['s'] for w in W if w['l'] == l), max(w['e'] for w in W if w['l'] == l)) for l in range(22)]
+def track(vals, base, pre=.05, post=.22):   # one value per line, eased in the gaps
+    x, y = [0], [base]
+    for (a, b), q in zip(L, vals):
+        if a - pre > x[-1] + .3: x += [x[-1] + .15, a - pre - .06]; y += [base, base]
+        x += [max(a - pre, x[-1] + .01), b + .02]; y += [q, q]
+    return np.interp(tm, x + [L[-1][1] + post, END], y + [base, base])
+lv = [float(np.clip((-23.5 - rms(vb[int(a * SR):int(b * SR)])) * .8, -4, 9)) for a, b in L]   # level the voice, line by line
+v = v * 10 ** (track(lv, 0) / 20); vb = bp(v[:, None])[:, 0]
+need = [float(np.clip(10.5 - (rms(vb[int(a * SR):int(b * SR)]) - rms(fb[int(a * SR):int(b * SR)])), 3, 17)) for a, b in L]   # and the effects dip only as far as that line needs
+print('voice lift', [round(q) for q in lv]); print('effects dip', [round(q) for q in need]); d = track(need, 0); duck = 10 ** (-d / 20)[:, None]; mus = 10 ** (-np.minimum(d, 4) / 20)[:, None]
 stems = BUS['fx'] * duck, BUS['bed'] * mus; m = stems[0] + stems[1] + v[:, None]
 def write(x, p, af='anull'): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', af, '-ar', str(SR), p], input=x.astype(np.float32).tobytes(), check=True)
-write(m, f'{H}/assets/audio/mix.flac', 'volume=2.5dB,alimiter=limit=0.80:attack=2:release=60:level=false')
-sp = en > en.max() * .15; bp = lambda x: filt(x, 300, 4000); f_ = bp((stems[0] + stems[1]).mean(1)[:, None])[:, 0]; vb = bp(v[:, None])[:, 0]; db = lambda a, b: 20 * np.log10(np.sqrt((a ** 2).mean()) / np.sqrt((b ** 2).mean() + 1e-12)); print('voice clarity overall %.1f dB' % db(vb[sp], f_[sp]))
-W = json.load(open(f'{H}/assets/audio/vo_words.json')); print('  '.join('%d:%.0f' % (l, db(*[z[int(min(w['s'] for w in W if w['l'] == l) * SR):int(max(w['e'] for w in W if w['l'] == l) * SR)] for z in (vb, f_)])) for l in range(22)))
+write(m, f'{H}/assets/audio/mix.flac', 'volume=1.0dB,alimiter=limit=0.80:attack=2:release=60:level=false')
+sp = en > en.max() * .15; f_ = bp((stems[0] + stems[1]).mean(1)[:, None])[:, 0]; vb = bp(v[:, None])[:, 0]; db = lambda a, b: 20 * np.log10(np.sqrt((a ** 2).mean()) / np.sqrt((b ** 2).mean() + 1e-12)); print('voice clarity overall %.1f dB' % db(vb[sp], f_[sp]))
+print('  '.join('%d:%.0f' % (l, db(*[z[int(min(w['s'] for w in W if w['l'] == l) * SR):int(max(w['e'] for w in W if w['l'] == l) * SR)] for z in (vb, f_)])) for l in range(22)))
+if os.environ.get('SHOW'):
+    for l in range(22):
+        a, b = min(w['s'] for w in W if w['l'] == l), max(w['e'] for w in W if w['l'] == l); r = lambda z: 20 * np.log10(np.sqrt((z[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9); print(l, '%.2f-%.2f voice %.0f fx %.0f music %.0f' % (a, b, r(vb), r(bp(stems[0].mean(1)[:, None])[:, 0]), r(bp(stems[1].mean(1)[:, None])[:, 0])), ' '.join(w['w'] for w in W if w['l'] == l)[:60])
