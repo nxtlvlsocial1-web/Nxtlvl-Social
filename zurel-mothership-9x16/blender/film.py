@@ -71,7 +71,7 @@ def b_reveal():   # in the murk: only its lights, then lightning
 
 
 def b_hero():
-    st = G.Stage("storm", .9, .9); M = A.mothership(False); cam = Cam(27, 8); st.bolt((-14, -9), .195, 1500, 3); st.bolt((-14, -9), -.15, 2100, 8, 1); W = G.Wisps(18, (.34, .37, .44), (8, 22), ((-60, 60), (-26, 26), (-16, 16)), 60, .28, 7, lambda p: abs(p.y - 8) > 5 or abs(p.z) > 5); R = G.Rain(200, 6); k = st.lamp((14, 22, 14), 1, 5, (.70, .82, 1))
+    st = G.Stage("storm", .9, .9); M = A.mothership(False); cam = Cam(27, 8); st.bolt((-14, -9), .25, 1500, 3); st.bolt((-14, -9), -.15, 2100, 8, 1); W = G.Wisps(18, (.34, .37, .44), (8, 22), ((-60, 60), (-26, 26), (-16, 16)), 60, .28, 7, lambda p: abs(p.y - 8) > 5 or abs(p.z) > 5); R = G.Rain(200, 6); k = st.lamp((14, 22, 14), 1, 5, (.70, .82, 1))
     def go(t, T):
         f, g = strike(t, .30, 11) + .9 * strike(t, 2.45, 6), .8 * strike(t, 1.55, 2); sway(M, T, -9 + 3 * ease(t / 3.55), -2); st.set(None, f, g, 14 * t); k.data.energy = 5200; u = ease(t / 3.55, .5); cam.at(path(u, (18, 7.6, -4.3), (14.2, 9.0, -3.3), (9.6, 9.8, -1.3)), path(u, (3.4, 0, .5), (2.2, 0, .5), (.6, 0, .6)), -5 + 5 * u, .08, T, focus=(4, 0, 0)); W.set(t, cam.p, .5 + 1.4 * f + g); R.set(t, cam.p, .12 + .5 * f)
     return go
@@ -199,8 +199,8 @@ def b_signal():   # night, a dark valley: the lights come back
 
 
 def b_flew():   # what is confirmed: one aircraft, morning, clear air
-    st = G.Stage("dawn", 1.0, 1.0); M = A.mothership(False); [setattr(w, "default_value", .15) for w in A.WET]; cam = Cam(44); W = G.Wisps(8, (.95, .80, .70), (10, 26), ((-70, 70), (-60, 30), (-26, -9)), 40, .22, 23)
-    def go(t, T): sway(M, T, 5 - 3 * ease(t / 5.45), -1); st.set(None, 0, 0, 14 * t); u = ease(t / 5.45, .5); cam.at(path(u, (15, 24, -3.4), (10, 27, -1.6), (3, 28, 1.6)), path(u, (.5, 0, .5), (.2, 0, .5), (-.6, 0, .6)), -2 + 2 * u, .07, T); W.set(t, cam.p, .9)
+    st = G.Stage("dawn", 1.0, 1.0); M = A.mothership(False); [setattr(w, "default_value", .15) for w in A.WET]; cam = Cam(31); W = G.Wisps(8, (.95, .80, .70), (10, 26), ((-70, 70), (-60, 30), (-26, -9)), 40, .22, 23)
+    def go(t, T): sway(M, T, 5 - 3 * ease(t / 5.45), -1); st.set(None, 0, 0, 14 * t); u = ease(t / 5.45, .5); cam.at(path(u, (19, 20, -3.6), (13, 24, -1.8), (6, 26, 1.8)), path(u, (.9, 0, .5), (.6, 0, .5), (.1, 0, .6)), -2 + 2 * u, .07, T); W.set(t, cam.p, .9)
     return go
 
 
@@ -244,7 +244,7 @@ EXPO = dict(radar=.3, one=.3, wire=.2, rack=.5, signal=.25, map=.3, flew=.55)
 
 
 def start(name, W, H, spp):
-    KEYS.clear(); FC.clear(); MC.clear(); A.TPL.clear(); A.WET.clear(); kit.reset(W, H, spp); S = kit.S; r = S.render; r.use_motion_blur = name not in ("radar", "one", "wire"); r.motion_blur_shutter = .5; r.motion_blur_position = 'CENTER'; S.view_settings.exposure = EXPO.get(name, .55); r.film_transparent = False; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 25; c = S.cycles; c.transparent_max_bounces = 28; c.max_bounces = 7; c.transmission_bounces = 4; c.adaptive_threshold = .015
+    KEYS.clear(); FC.clear(); MC.clear(); A.TPL.clear(); A.WET.clear(); kit.reset(W, H, spp); S = kit.S; r = S.render; r.use_motion_blur = name not in ("radar", "one", "wire"); r.motion_blur_shutter = .5; r.motion_blur_position = 'CENTER'; S.view_settings.exposure = EXPO.get(name, .55); r.film_transparent = False; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 25; c = S.cycles; c.transparent_max_bounces = 160; c.max_bounces = 7; c.transmission_bounces = 4; c.adaptive_threshold = .015
     S.frame_set(1); return BUILD[name]()
 
 
