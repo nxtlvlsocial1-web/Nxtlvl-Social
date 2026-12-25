@@ -11,7 +11,7 @@ def paint(az, el, sun=(-.80, .50), px=.0012):   # -> sky, sun, fl1, fl2 as RGB; 
     TS = [band(s) for s in (3, 11, 23)]; ce = np.cos(el); se = np.sin(el); t = 1 / (se + .055); X = ce * np.cos(az) * t; Y = ce * np.sin(az) * t; foot = px * t * np.sqrt(1 + (ce * t) ** 2)   # what one pixel covers up there
     w = look(TS[2], X * 14, Y * 14)[..., 0] * .13; w2 = look(TS[1], X * 14 + 400, Y * 14 + 90)[..., 0] * .13; X_ = X + w; Y_ = Y + w2; h = np.zeros_like(X, np.float32); gx = np.zeros_like(h); gy = np.zeros_like(h); A = 1.0; tot = 0
     for k in range(9):
-        fr = .30 * 1.93 ** k; fade = np.clip(1.5 - foot * fr * 2.6, 0, 1); q = look(TS[k % 3], X_ * fr * 64 + 137 * k, Y_ * fr * 64 + 311 * k); b = np.sqrt(q[..., 0] ** 2 + .30); r = .55 if k < 4 else .25; v = r * (b - .85) + (1 - r) * q[..., 0] * .6; s = r * q[..., 0] / b + (1 - r) * .6; h += A * fade * v; B = .50 ** k * 1.0; gx += B * fade * s * q[..., 1] * fr; gy += B * fade * s * q[..., 2] * fr; tot += A * .5; A *= .50
+        fr = .30 * 1.93 ** k; fade = np.clip(1.5 - foot * fr * 2.6, 0, 1); q = look(TS[k % 3], X_ * fr * 64 + 137 * k, Y_ * fr * 64 + 311 * k); b = np.sqrt(q[..., 0] ** 2 + .30); r = .55 if k < 4 else .25; v = r * (b - .85) + (1 - r) * q[..., 0] * .6; s = r * q[..., 0] / b + (1 - r) * .6; h += A * fade * v; B = .52 ** k * (1 if k < 3 else .72 ** (k - 2)); gx += B * fade * s * q[..., 1] * fr; gy += B * fade * s * q[..., 2] * fr; tot += A * .5; A *= .47
     h = h / tot; dx, dy = np.array(sun) / np.hypot(*sun); ca = ce * (np.cos(az) * dx + np.sin(az) * dy); rake = (gx * dx + gy * dy); up = .5 + .5 * np.tanh(rake * .55 - .30); far = np.exp(-.055 * np.hypot(X - 14 * dx, Y - 14 * dy))
     big = look(TS[0], X * 7 + 700, Y * 7 + 60)[..., 0]; body = np.clip(.55 + .22 * h + .13 * big, .08, 1.4)
     sky = (body ** 1.5)[..., None] * np.array([.80, .92, 1.0]); lit = np.clip(.03 + .60 * up ** 1.4 * (.75 + .35 * h), 0, None) * far; low = np.exp(-el * 7.5) * np.clip(ca, 0, 1) ** 4
@@ -21,7 +21,7 @@ def paint(az, el, sun=(-.80, .50), px=.0012):   # -> sky, sun, fl1, fl2 as RGB; 
         for x, y, p, r in pts: d2 = ((X - x) ** 2 + (Y - y) ** 2) / r ** 2; L = L + p * (1 / (1 + d2) ** 1.5 + .05 / (1 + d2 * .08))
         out.append((L * np.clip(.62 - .60 * h - .14 * big, .07, 2.0) ** 1.8)[..., None] * np.array([.72, .85, 1.0]))
     return [o.astype(np.float32) for o in out]
-GAIN = dict(sky=np.array([.27, .175, .125]), sun=.40, fl1=5.0, fl2=5.0)
+GAIN = dict(sky=np.array([.185, .125, .092]), sun=.30, fl1=5.0, fl2=5.0)
 
 
 def main():
@@ -32,7 +32,10 @@ def main():
     def get(l): p = os.path.join(raw, f"{lookn}_{l}.exr"); q = os.path.join(SKYD, f"{lookn}_{l}.exr"); os.path.exists(p) or shutil.copy(q, p); return load(p)
     M = load(os.path.join(SKYD, f"{lookn}_mask.exr"))[..., 3]
     def grid(h, w): v = (np.arange(h) + .5) / h; u = (np.arange(w) + .5) / w; return np.meshgrid((.5 - u) * 2 * np.pi, (v - .5) * np.pi)
-    def cover(h, w): mh, mw = M.shape; return M[np.ix_((np.arange(h) * mh // h), (np.arange(w) * mw // w))]
+    def cover(h, w):
+        mh, mw = M.shape; m = M if mh == h else M[np.ix_((np.arange(h) * mh // h), (np.arange(w) * mw // w))]; k = 2 * mw // 2560 if mh == h else 1
+        for _ in range(k): m = (np.roll(m, 1, 0) + np.roll(m, -1, 0) + 2 * m) / 4; m = (np.roll(m, 1, 1) + np.roll(m, -1, 1) + 2 * m) / 4
+        return m
     P = None
     for k, l in enumerate(("sky", "sun", "fl1", "fl2")):
         if os.environ.get("ONLY") and l not in os.environ["ONLY"].split(","): continue
