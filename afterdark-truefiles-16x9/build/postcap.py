@@ -18,7 +18,7 @@ def cap(key, n):
     nxt = T[n].replace("\\N", " ") if n < N else None
     if nxt and nxt.isupper():   # on-screen titles in capitals read as shouting in a caption: use title case there
         small = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"}
-        nxt = " ".join(w.capitalize() if i == 0 or w.lower() not in small else w.lower() for i, w in enumerate(nxt.split()))
+        nxt = " ".join(w if any(c.isdigit() for c in w) else w.capitalize() if i == 0 or w.lower() not in small else w.lower() for i, w in enumerate(nxt.split()))   # codes like 6EQUJ5 stay as they are
     lines = [p["hook"], "", p["body"], "",
              f"Part {n} of {N}: {P['series']}, told in 3D. An animated retelling of real events; the scenes are dramatized.", ""]
     if nxt:

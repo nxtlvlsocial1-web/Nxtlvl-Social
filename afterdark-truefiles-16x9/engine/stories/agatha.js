@@ -302,11 +302,11 @@ const LOUNGE = [[-4, 4.5, .6], [1.4, 5.8, -.4], [4, 4.6, -.7]].map(([x, z, r]) =
 for (const x of [-14.95]) for (let k = 0; k < 4; k++) { plane(1.8, 3.4, new THREE.MeshBasicMaterial({ color: 0x24304a, fog: false }), x, 3.0, -7 + k * 4.5, 0, Math.PI / 2, HI); bx(.12, 3.6, .14, 0xe8dcc0, x + .05, 3.0, -7 + k * 4.5, HI); }
 
 // ---------------------------------------------------------------- the station (x 4000): a platform under a canopy, a steam engine and carriages
-const TX = 4000, STN = grp(WORLD, TX, 0, 0);
+const TX = 4000, STN = grp(WORLD, TX, 0, 0), STNPOST = [];   // STNPOST: the canopy posts, so a shot can clear one off the camera line
 { plane(400, 300, pm(0x4a4a44, { roughness: .95 }), 0, 0, 0, -Math.PI / 2, 0, STN).receiveShadow = true;
   bx(80, 1.1, 6, 0x8a8478, 0, .55, -4, STN); bx(80, .1, .3, 0xe8e0c8, 0, 1.12, -1.1, STN);
   for (const z of [1.2, 2.6]) bx(400, .14, .14, 0x8a8a8a, 0, .2, z, STN); for (let x = -200; x < 200; x += 1.2) bx(.3, .08, 2.4, 0x3a2a1e, x, .06, 1.9, STN, false);
-  for (let x = -30; x <= 30; x += 6) rod([x, 1.1, -4.5], [x, 6, -4.5], .14, 0x2a3a2a, STN, true); const cn = bx(64, .3, 7, 0x3a4a3a, 0, 6.2, -3.4, STN); cn.rotation.x = .08;
+  for (let x = -30; x <= 30; x += 6) STNPOST.push(rod([x, 1.1, -4.5], [x, 6, -4.5], .14, 0x2a3a2a, STN, true)); const cn = bx(64, .3, 7, 0x3a4a3a, 0, 6.2, -3.4, STN); cn.rotation.x = .08;
   bx(80, 7, .4, 0x7a4a3a, 0, 3.5, -7.2, STN); for (let x = -36; x < 36; x += 4) { const w = bx(1.6, 2, .1, 0, x, 3.2, -6.95, STN, false); w.material = WINM; } }
 const TRAIN = grp(WORLD); { const C = 0x2a4a3a; const E = grp(TRAIN, 0, 0, 0);
   cyl(1.0, 1.0, 6, C, 0, 2.3, 1, 16, E).rotation.x = Math.PI / 2; rb(2.2, 2.6, 2.6, .06, C, 0, 2.6, -3.2, E); rb(2.4, .2, 2.8, .04, 0x1a1a1a, 0, 4.0, -3.2, E); cyl(.35, .3, 1.4, 0x1a1a1a, 0, 3.8, 3.2, 10, E); cyl(.4, .4, .3, 0xc8a040, 0, 3.4, 1.0, 10, E); cyl(1.02, 1.02, .4, 0x1a1a1a, 0, 2.3, 4.0, 16, E).rotation.x = Math.PI / 2;
@@ -861,7 +861,7 @@ const SHOTS = {
   },
   // ======== 05 Found
   train(u, d, t) {
-    use(STN); look("station"); scene.fog.near = 10; scene.fog.far = 110; SHADOW_EXT = 24; const k = clamp(u / d);
+    use(STN); look("station"); scene.fog.near = 10; scene.fog.far = 110; SHADOW_EXT = 24; const k = clamp(u / d); STNPOST.forEach((p) => (p.visible = true));
     TRAIN.visible = true; const x = TX + 70 + k * 30; TRAIN.position.set(x, 0, 1.9); TRAIN.rotation.y = Math.PI / 2;
     smoke(t, x + 3.2, 4.2, 1.9, 1);
     fd([[TX + 100, 2.2, 14], [x - 6, 2.2, 1.9], F2(42, 60)], [[TX + 108, 2.6, 13], [x - 2, 2.4, 1.9], F2(40, 58)], u, d, t, { sy: F2(0, -.08), sh: .04 });
@@ -893,7 +893,8 @@ const SHOTS = {
     keyOn(NEELE, 1.8, 0xffe0b8, 1.4, .3); keyOn(DOC[0], 1.4, 0xffe0b8, 1.4, .3, 0, PL[1]);
   },
   station(u, d, t) {
-    use(STN); look("station"); SHADOW_EXT = 18; TRAIN.visible = true; TRAIN.position.set(TX + 10, 0, 1.9); TRAIN.rotation.y = Math.PI / 2; smoke(t, TX + 13.2, 4.2, 1.9, .2); WINM.emissiveIntensity = .6;
+    use(STN); look("station"); SHADOW_EXT = 18; STNPOST.forEach((p) => (p.visible = PORT || Math.abs(p.position.x) > 7));   // 16:9: the camera tracks behind the posts, and the near ones swept across faces
+    TRAIN.visible = true; TRAIN.position.set(TX + 10, 0, 1.9); TRAIN.rotation.y = Math.PI / 2; smoke(t, TX + 13.2, 4.2, 1.9, .2); WINM.emissiveIntensity = .6;
     const k = clamp(u / d); showB(AGC, true); showB(ARCHC, true);
     const ax = lerp(TX - 5, TX - 1, k); walkTo(AGC, [[ax, -3.6], [ax + .1, -3.6]], .5, t, { y: 1.1, ry: Math.PI / 2, hy: .55 }); faceB(AGC, { e: "open", b: "worry", m: "flat" });
     walkTo(ARCHC, [[ax - .7, -2.6], [ax - .6, -2.6]], .5, t, { y: 1.1, ry: Math.PI / 2, hy: .3 }); faceB(ARCHC, { e: "open", b: "down", m: "flat" });
