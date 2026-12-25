@@ -5,58 +5,689 @@
  "voice": "am_michael",
  "speed": 0.96,
  "semi": -0.8,
- "size": [1920, 1080],
- "say": [["\\b1926\\b", "nineteen twenty-six"], ["\\b1928\\b", "nineteen twenty-eight"], ["\\b4th\\b", "fourth"], ["\\b3rd\\b", "third"], ["\\b14th\\b", "fourteenth"], ["Neele", "Neel"], ["Harrogate", "Harra-gut"], ["Godalming", "God-ul-ming"], ["Guildford", "Gilford"], ["Berkshire", "Bark-shur"], ["Sayers", "Sairs"], ["Dorothy L\\.", "Dorothy L"], ["fugue", "fyoog"], ["Hydropathic", "Hydro-pathic"], ["Ackroyd", "Ack-royd"], ["Tappin", "Tappin"]],
+ "size": [
+  1920,
+  1080
+ ],
+ "say": [
+  [
+   "\\b1926\\b",
+   "nineteen twenty-six"
+  ],
+  [
+   "\\b1928\\b",
+   "nineteen twenty-eight"
+  ],
+  [
+   "\\b4th\\b",
+   "fourth"
+  ],
+  [
+   "\\b3rd\\b",
+   "third"
+  ],
+  [
+   "\\b14th\\b",
+   "fourteenth"
+  ],
+  [
+   "Neele",
+   "Neel"
+  ],
+  [
+   "Harrogate",
+   "Harra-gut"
+  ],
+  [
+   "Godalming",
+   "God-ul-ming"
+  ],
+  [
+   "Guildford",
+   "Gilford"
+  ],
+  [
+   "Berkshire",
+   "Bark-shur"
+  ],
+  [
+   "Sayers",
+   "Sairs"
+  ],
+  [
+   "Dorothy L\\.",
+   "Dorothy L"
+  ],
+  [
+   "fugue",
+   "fyoog"
+  ],
+  [
+   "Hydropathic",
+   "Hydro-pathic"
+  ],
+  [
+   "Ackroyd",
+   "Ack-royd"
+  ],
+  [
+   "Tappin",
+   "Tappin"
+  ]
+ ],
  "lines": [
-  {"text": "Saturday, December 4th, 1926. Eight in the morning. On a misty hilltop in Surrey, a car is found, run down a slope into the bushes.", "shots": ["o_hill"], "pause": 0.2, "ov": [{"kind": "label", "text": "NEWLANDS CORNER, SURREY  ·  DEC 4, 1926", "at": 0}]},
-  {"text": "Its headlights are still on. Inside, there is a fur coat, a suitcase, and a driving licence.", "shots": ["o_lights", ["o_inside", 5]], "pause": 0.2},
-  {"text": "The licence belongs to Agatha Christie, already a famous writer of murder mysteries. And she has vanished.", "shots": ["o_licence", ["o_missing", 13]], "pause": 0.4, "ov": [{"kind": "stamp", "text": "MISSING", "at": 16, "wy": 680, "ty": 1100}]},
-  {"text": "For eleven days, the whole country will hunt for her. And when she is found, she will be using another woman's name.", "shots": ["o_search", ["o_register", 15]], "pause": 0.3},
-  {"text": "This is the true story of the eleven days.", "shots": ["title"], "pause": 2.6, "ov": [{"kind": "title", "text": "THE ELEVEN DAYS", "sub": "The disappearance of Agatha Christie", "at": 0}]},
-  {"text": "Sunningdale, Berkshire, 1926. Agatha lives here with her husband and daughter, in a house she named Styles, after her first novel. From the outside, it looks like a perfect life. It is not.", "shots": ["styles_ext", ["styles_win", 30]], "chapter": "STYLES", "n": "01", "ov": [{"kind": "label", "text": "SUNNINGDALE, BERKSHIRE  ·  1926", "at": 0}]},
-  {"text": "She is thirty-six. That summer, her new mystery, The Murder of Roger Ackroyd, became a sensation.", "shots": ["study"], "ov": [{"kind": "fact", "text": "ROGER ACKROYD", "sub": "her 1926 sensation", "at": 8, "x": 1380, "fs": 100, "ty": 1100}]},
-  {"text": "In truth, this has been the worst year of her life. In April, her mother died.", "shots": ["mother"], "pause": 0.3},
-  {"text": "Then in August, her husband Archie told her he had fallen in love with another woman, named Nancy Neele. He wants a divorce.", "shots": ["archie", ["divorce", 19]], "pause": 0.4, "ov": [{"kind": "fact", "text": "NANCY NEELE", "sub": "the woman Archie loves", "at": 17, "x": 1380, "wy": 760, "ty": 1100}]},
-  {"text": "On Friday, December 3rd, they quarrel. Archie leaves to spend the weekend with friends. Nancy will be there too.", "shots": ["quarrel"], "pause": 0.2, "ov": [{"kind": "label", "text": "FRIDAY, DECEMBER 3, 1926", "at": 0}]},
-  {"text": "That night, at about a quarter to ten, Agatha kisses their sleeping daughter, Rosalind, goodnight.", "shots": ["rosalind"], "ov": [{"kind": "fact", "text": "9:45 PM", "sub": "Friday, December 3", "at": 5, "x": 1380, "ty": 1100}]},
-  {"text": "She tells the maid she is going for a drive. Then she gets into her car, and drives away into the dark.", "shots": ["maid", ["drive", 10]]},
-  {"text": "She never comes home.", "shots": ["drive_away"], "pause": 0.6},
-  {"text": "Next morning, her car is found fifteen miles away, at Newlands Corner, a hilltop near Guildford.", "shots": ["found_car"], "chapter": "THE EMPTY CAR", "n": "02", "ov": [{"kind": "fact", "text": "15 MILES", "sub": "from her home", "at": 6, "x": 1380}]},
-  {"text": "It has run down a slope and stopped in the bushes, just above an old chalk pit. The bonnet is up. The lights are on.", "shots": ["chalk"], "pause": 0.2},
-  {"text": "Her fur coat is still inside. On a freezing December night. So where did she go without it?", "shots": ["coat"], "pause": 0.3},
-  {"text": "Police search the hills. They drag a deep lake nearby, called the Silent Pool. They find nothing.", "shots": ["pool"], "pause": 0.3, "ov": [{"kind": "stamp", "text": "NOTHING", "at": 16, "wy": 820, "ty": 1100}]},
-  {"text": "So the police turn to her husband.", "shots": ["archie_police"], "pause": 0.3},
-  {"text": "That night, Archie had been at a house party in Godalming, a few miles away. Nancy Neele was there too.", "shots": ["map_godalming"], "pause": 0.2},
-  {"text": "He says his wife left him a letter. He read it, and destroyed it.", "shots": ["letter"], "pause": 0.3, "ov": [{"kind": "stamp", "text": "DESTROYED", "at": 12, "wy": 800, "ty": 1100}]},
-  {"text": "Soon, detectives in plain clothes are following him wherever he goes. Archie has become a suspect.", "shots": ["tail", ["suspect", 11]], "pause": 0.4},
-  {"text": "Within a week, it is one of the biggest manhunts Britain has ever seen.", "shots": ["hunt_wide"], "chapter": "THE MANHUNT", "n": "03"},
-  {"text": "More than a thousand police officers. And as many as fifteen thousand volunteers, walking the hills in long lines.", "shots": ["police_line", ["vol_line", 6]], "ov": [{"kind": "fact", "text": "1,000+ POLICE", "sub": "searching the hills", "at": 3, "x": 1380, "wy": 680}, {"kind": "fact", "text": "15,000", "sub": "volunteers, by some counts", "at": 10, "x": 1380, "wy": 760}]},
-  {"text": "For the first time in a British search, aeroplanes fly overhead. Bloodhounds sniff through the woods.", "shots": ["plane", ["dogs", 11]]},
-  {"text": "Newspapers put her face on the front pages and offer rewards. The Home Secretary himself presses the police for answers.", "shots": ["news", ["hq", 11]], "pause": 0.2, "ov": [{"kind": "fact", "text": "£100", "sub": "reward offered by one newspaper", "at": 9, "x": 1380}]},
-  {"text": "Arthur Conan Doyle, the creator of Sherlock Holmes, gives one of her gloves to a medium.", "shots": ["doyle"]},
-  {"text": "The medium holds the glove and says she is alive. And that they will hear of her next Wednesday.", "shots": ["medium"], "pause": 0.3},
-  {"text": "Dorothy L. Sayers, another crime writer, reportedly comes to study the scene for herself. But the answer is nowhere near Surrey.", "shots": ["sayers", ["sayers_mist", 14]]},
-  {"text": "Day after day, there is no sign of her. Then, far to the north, a man with a banjo looks up, and stares.", "shots": ["no_sign", ["banjo_tease", 9]], "pause": 0.5},
-  {"text": "Harrogate, Yorkshire. A spa town almost two hundred miles to the north.", "shots": ["harrogate"], "chapter": "MRS NEELE", "n": "04", "ov": [{"kind": "label", "text": "HARROGATE, YORKSHIRE  ·  DECEMBER 1926", "at": 0}, {"kind": "fact", "text": "184 MILES", "sub": "north of her home", "at": 6, "x": 1380}]},
-  {"text": "At the grand Swan Hydropathic Hotel, a guest arrived that first Saturday night. She signed in as Mrs Teresa Neele, of Cape Town, South Africa.", "shots": ["lobby", ["register", 13]]},
-  {"text": "Neele. The same surname as the woman her husband loves.", "shots": ["neele"], "pause": 0.4, "ov": [{"kind": "stamp", "text": "NEELE", "at": 0, "wy": 860}]},
-  {"text": "Mrs Neele is friendly. She dances. She sings for the other guests. She plays billiards.", "shots": ["dance", ["billiards", 12]]},
-  {"text": "She reads the newspapers, full of the missing writer. Reportedly, she even talks about the case with other guests.", "shots": ["papers"], "pause": 0.2},
-  {"text": "But a banjo player in the hotel band, Bob Tappin, is sure he knows that face. He goes to the police.", "shots": ["band", ["tappin", 16]], "pause": 0.5},
-  {"text": "Tuesday, December 14th. Archie hurries north by train.", "shots": ["train"], "chapter": "FOUND", "n": "05", "ov": [{"kind": "label", "text": "HARROGATE  ·  TUESDAY, DEC 14, 1926", "at": 0}]},
-  {"text": "That evening, he waits in the hotel. Mrs Neele comes down to dinner. He knows her at once.", "shots": ["stairs"], "pause": 0.3, "ov": [{"kind": "stamp", "text": "FOUND", "at": 14, "wy": 860, "ty": 1150}]},
-  {"text": "Reportedly, she seems to know him, but she cannot quite say who he is.", "shots": ["dinner"], "pause": 0.3},
-  {"text": "Two doctors examine her. They say she has a genuine loss of memory.", "shots": ["doctors"], "ov": [{"kind": "fact", "text": "MEMORY LOSS", "sub": "the doctors' verdict", "at": 9, "x": 1380, "fs": 100, "wy": 760, "ty": 1100}]},
-  {"text": "The next day, crowds and reporters pack the station. Many people are furious. They call it a publicity stunt.", "shots": ["station"], "pause": 0.5},
-  {"text": "So what really happened during the eleven days?", "shots": ["theories"], "chapter": "THE THEORIES", "n": "06", "ov": [{"kind": "list", "head": "THE THEORIES", "items": ["A FUGUE STATE", "A PLAN AGAINST ARCHIE", "A PUBLICITY STUNT"], "marks": [0, 3, 6], "at": 0}]},
-  {"text": "Many experts think it was a fugue state. Grief and stress so heavy that the mind runs away, and becomes someone else.", "shots": ["fugue"]},
-  {"text": "Others believe she planned it, to shame her husband, or even to make him look guilty. The name she chose is hard to ignore.", "shots": ["plan"], "pause": 0.2},
-  {"text": "A stunt for publicity? Few who knew her believed that. She was wary of reporters for the rest of her life.", "shots": ["stunt"], "pause": 0.2},
-  {"text": "In 1928, she told one newspaper she had been under terrible strain. That her car hit something, her head struck the wheel, and her memory was gone.", "shots": ["interview"], "pause": 0.3},
-  {"text": "Her autobiography leaves the eleven days out completely.", "shots": ["autobio"], "pause": 0.4, "ov": [{"kind": "stamp", "text": "LEFT OUT", "at": 6}]},
-  {"text": "She and Archie divorced in 1928, and he married Nancy Neele. Agatha married again, and kept on writing.", "shots": ["after"]},
-  {"text": "Today, her books have sold more than two billion copies. No novelist has ever sold more.", "shots": ["legacy"], "ov": [{"kind": "fact", "text": "2 BILLION+", "sub": "copies sold", "at": 7, "x": 1380}]},
-  {"text": "The greatest mystery writer of all left one mystery unsolved. Her own.", "shots": ["hill_end"], "pause": 0.8},
-  {"text": "What do you think happened in those eleven days?", "shots": ["end"], "end": true}
- ]
+  {
+   "text": "Saturday, December 4th, 1926. Eight in the morning. On a misty hilltop in Surrey, a car is found, run down a slope into the bushes.",
+   "shots": [
+    "o_hill"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "NEWLANDS CORNER, SURREY  \u00b7  DEC 4, 1926",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Its headlights are still on. Inside, there is a fur coat, a suitcase, and a driving licence.",
+   "shots": [
+    "o_lights",
+    [
+     "o_inside",
+     5
+    ]
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "The licence belongs to Agatha Christie, already a famous writer of murder mysteries. And she has vanished.",
+   "shots": [
+    "o_licence",
+    [
+     "o_missing",
+     13
+    ]
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "MISSING",
+     "at": 16,
+     "wy": 680,
+     "ty": 1100
+    }
+   ]
+  },
+  {
+   "text": "For eleven days, the whole country will hunt for her. And when she is found, she will be using another woman's name.",
+   "shots": [
+    "o_search",
+    [
+     "o_register",
+     15
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "This is the true story of the eleven days.",
+   "shots": [
+    "title"
+   ],
+   "pause": 2.6,
+   "ov": [
+    {
+     "kind": "title",
+     "text": "THE ELEVEN DAYS",
+     "sub": "The disappearance of Agatha Christie",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Sunningdale, Berkshire, 1926. Agatha lives here with her husband and daughter, in a house she named Styles, after her first novel. From the outside, it looks like a perfect life. It is not.",
+   "shots": [
+    "styles_ext",
+    [
+     "styles_win",
+     30
+    ]
+   ],
+   "chapter": "STYLES",
+   "n": "01",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "SUNNINGDALE, BERKSHIRE  \u00b7  1926",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "She is thirty-six. That summer, her new mystery, The Murder of Roger Ackroyd, became a sensation.",
+   "shots": [
+    "study"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "ROGER ACKROYD",
+     "sub": "her 1926 sensation",
+     "at": 8,
+     "x": 1380,
+     "fs": 100,
+     "ty": 1100
+    }
+   ]
+  },
+  {
+   "text": "In truth, this has been the worst year of her life. In April, her mother died.",
+   "shots": [
+    "mother"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Then in August, her husband Archie told her he had fallen in love with another woman, named Nancy Neele. He wants a divorce.",
+   "shots": [
+    "archie",
+    [
+     "divorce",
+     19
+    ]
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "NANCY NEELE",
+     "sub": "the woman Archie loves",
+     "at": 17,
+     "x": 1380,
+     "wy": 760,
+     "ty": 1100
+    }
+   ]
+  },
+  {
+   "text": "On Friday, December 3rd, they quarrel. Archie leaves to spend the weekend with friends. Nancy will be there too.",
+   "shots": [
+    "quarrel"
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "label",
+     "text": "FRIDAY, DECEMBER 3, 1926",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "That night, at about a quarter to ten, Agatha kisses their sleeping daughter, Rosalind, goodnight.",
+   "shots": [
+    "rosalind"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "9:45 PM",
+     "sub": "Friday, December 3",
+     "at": 5,
+     "x": 1380,
+     "ty": 1100
+    }
+   ]
+  },
+  {
+   "text": "She tells the maid she is going for a drive. Then she gets into her car, and drives away into the dark.",
+   "shots": [
+    "maid",
+    [
+     "drive",
+     10
+    ]
+   ]
+  },
+  {
+   "text": "She never comes home.",
+   "shots": [
+    "drive_away"
+   ],
+   "pause": 0.6
+  },
+  {
+   "text": "Next morning, her car is found fifteen miles away, at Newlands Corner, a hilltop near Guildford.",
+   "shots": [
+    "found_car"
+   ],
+   "chapter": "THE EMPTY CAR",
+   "n": "02",
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "15 MILES",
+     "sub": "from her home",
+     "at": 6,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "It has run down a slope and stopped in the bushes, just above an old chalk pit. The bonnet is up. The lights are on.",
+   "shots": [
+    "chalk"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Her fur coat is still inside. On a freezing December night. So where did she go without it?",
+   "shots": [
+    "coat"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Police search the hills. They drag a deep lake nearby, called the Silent Pool. They find nothing.",
+   "shots": [
+    "pool"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NOTHING",
+     "at": 16,
+     "wy": 820,
+     "ty": 1100
+    }
+   ]
+  },
+  {
+   "text": "So the police turn to her husband.",
+   "shots": [
+    "archie_police"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "That night, Archie had been at a house party in Godalming, a few miles away. Nancy Neele was there too.",
+   "shots": [
+    "map_godalming"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "He says his wife left him a letter. He read it, and destroyed it.",
+   "shots": [
+    "letter"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "DESTROYED",
+     "at": 12,
+     "wy": 800,
+     "ty": 1100
+    }
+   ]
+  },
+  {
+   "text": "Soon, detectives in plain clothes are following him wherever he goes. Archie has become a suspect.",
+   "shots": [
+    "tail",
+    [
+     "suspect",
+     11
+    ]
+   ],
+   "pause": 0.4
+  },
+  {
+   "text": "Within a week, it is one of the biggest manhunts Britain has ever seen.",
+   "shots": [
+    "hunt_wide"
+   ],
+   "chapter": "THE MANHUNT",
+   "n": "03"
+  },
+  {
+   "text": "More than a thousand police officers. And as many as fifteen thousand volunteers, walking the hills in long lines.",
+   "shots": [
+    "police_line",
+    [
+     "vol_line",
+     6
+    ]
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "1,000+ POLICE",
+     "sub": "searching the hills",
+     "at": 3,
+     "x": 1380,
+     "wy": 680
+    },
+    {
+     "kind": "fact",
+     "text": "15,000",
+     "sub": "volunteers, by some counts",
+     "at": 10,
+     "x": 1380,
+     "wy": 760
+    }
+   ]
+  },
+  {
+   "text": "For the first time in a British search, aeroplanes fly overhead. Bloodhounds sniff through the woods.",
+   "shots": [
+    "plane",
+    [
+     "dogs",
+     11
+    ]
+   ]
+  },
+  {
+   "text": "Newspapers put her face on the front pages and offer rewards. The Home Secretary himself presses the police for answers.",
+   "shots": [
+    "news",
+    [
+     "hq",
+     11
+    ]
+   ],
+   "pause": 0.2,
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "\u00a3100",
+     "sub": "reward offered by one newspaper",
+     "at": 9,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "Arthur Conan Doyle, the creator of Sherlock Holmes, gives one of her gloves to a medium.",
+   "shots": [
+    "doyle"
+   ]
+  },
+  {
+   "text": "The medium holds the glove and says she is alive. And that they will hear of her next Wednesday.",
+   "shots": [
+    "medium"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Dorothy L. Sayers, another crime writer, reportedly comes to study the scene for herself. But the answer is nowhere near Surrey.",
+   "shots": [
+    "sayers",
+    [
+     "sayers_mist",
+     14
+    ]
+   ]
+  },
+  {
+   "text": "Day after day, there is no sign of her. Then, far to the north, a man with a banjo looks up, and stares.",
+   "shots": [
+    "no_sign",
+    [
+     "banjo_tease",
+     9
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Harrogate, Yorkshire. A spa town almost two hundred miles to the north.",
+   "shots": [
+    "harrogate"
+   ],
+   "chapter": "MRS NEELE",
+   "n": "04",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "HARROGATE, YORKSHIRE  \u00b7  DECEMBER 1926",
+     "at": 0
+    },
+    {
+     "kind": "fact",
+     "text": "184 MILES",
+     "sub": "north of her home",
+     "at": 6,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "At the grand Swan Hydropathic Hotel, a guest arrived that first Saturday night. She signed in as Mrs Teresa Neele, of Cape Town, South Africa.",
+   "shots": [
+    "lobby",
+    [
+     "register",
+     13
+    ]
+   ]
+  },
+  {
+   "text": "Neele. The same surname as the woman her husband loves.",
+   "shots": [
+    "neele"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "NEELE",
+     "at": 0,
+     "wy": 860
+    }
+   ]
+  },
+  {
+   "text": "Mrs Neele is friendly. She dances. She sings for the other guests. She plays billiards.",
+   "shots": [
+    "dance",
+    [
+     "billiards",
+     12
+    ]
+   ]
+  },
+  {
+   "text": "She reads the newspapers, full of the missing writer. Reportedly, she even talks about the case with other guests.",
+   "shots": [
+    "papers"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "But a banjo player in the hotel band, Bob Tappin, is sure he knows that face. He goes to the police.",
+   "shots": [
+    "band",
+    [
+     "tappin",
+     16
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "Tuesday, December 14th. Archie hurries north by train.",
+   "shots": [
+    "train"
+   ],
+   "chapter": "FOUND",
+   "n": "05",
+   "ov": [
+    {
+     "kind": "label",
+     "text": "HARROGATE  \u00b7  TUESDAY, DEC 14, 1926",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "That evening, he waits in the hotel. Mrs Neele comes down to dinner. He knows her at once.",
+   "shots": [
+    "stairs"
+   ],
+   "pause": 0.3,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "FOUND",
+     "at": 14,
+     "wy": 860,
+     "ty": 1150
+    }
+   ]
+  },
+  {
+   "text": "Reportedly, she seems to know him, but she cannot quite say who he is.",
+   "shots": [
+    "dinner"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Two doctors examine her. They say she has a genuine loss of memory.",
+   "shots": [
+    "doctors"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "MEMORY LOSS",
+     "sub": "the doctors' verdict",
+     "at": 9,
+     "x": 1380,
+     "fs": 100,
+     "wy": 760,
+     "ty": 1100
+    }
+   ]
+  },
+  {
+   "text": "The next day, crowds and reporters pack the station. Many people are furious. They call it a publicity stunt.",
+   "shots": [
+    "station"
+   ],
+   "pause": 0.5
+  },
+  {
+   "text": "So what really happened during the eleven days?",
+   "shots": [
+    "theories"
+   ],
+   "chapter": "THE THEORIES",
+   "n": "06",
+   "ov": [
+    {
+     "kind": "list",
+     "head": "THE THEORIES",
+     "items": [
+      "A FUGUE STATE",
+      "A PLAN AGAINST ARCHIE",
+      "A PUBLICITY STUNT"
+     ],
+     "marks": [
+      0,
+      3,
+      6
+     ],
+     "at": 0
+    }
+   ]
+  },
+  {
+   "text": "Many experts think it was a fugue state. Grief and stress so heavy that the mind runs away, and becomes someone else.",
+   "shots": [
+    "fugue"
+   ]
+  },
+  {
+   "text": "Others believe she planned it, to shame her husband, or even to make him look guilty. The name she chose is hard to ignore.",
+   "shots": [
+    "plan"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "A stunt for publicity? Few who knew her believed that. She was wary of reporters for the rest of her life.",
+   "shots": [
+    "stunt"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "In 1928, she told one newspaper she had been under terrible strain. That her car hit something, her head struck the wheel, and her memory was gone.",
+   "shots": [
+    "interview"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "Her autobiography leaves the eleven days out completely.",
+   "shots": [
+    "autobio"
+   ],
+   "pause": 0.4,
+   "ov": [
+    {
+     "kind": "stamp",
+     "text": "LEFT OUT",
+     "at": 6
+    }
+   ]
+  },
+  {
+   "text": "She and Archie divorced in 1928, and he married Nancy Neele. Agatha married again, and kept on writing.",
+   "shots": [
+    "after"
+   ]
+  },
+  {
+   "text": "Today, her books have sold more than two billion copies. No novelist has ever sold more.",
+   "shots": [
+    "legacy"
+   ],
+   "ov": [
+    {
+     "kind": "fact",
+     "text": "2 BILLION+",
+     "sub": "copies sold",
+     "at": 7,
+     "x": 1380
+    }
+   ]
+  },
+  {
+   "text": "The greatest mystery writer of all left one mystery unsolved. Her own.",
+   "shots": [
+    "hill_end"
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "What do you think happened in those eleven days?",
+   "shots": [
+    "end"
+   ],
+   "end": true
+  }
+ ],
+ "teaser_dy": {
+  "1": -260
+ }
 }
