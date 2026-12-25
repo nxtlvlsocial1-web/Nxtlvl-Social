@@ -241,14 +241,14 @@ EXPO = dict(radar=.3, one=.3, wire=.2, rack=.5, signal=.25, map=.3, flew=.2)
 
 
 def start(name, W, H, spp):
-    KEYS.clear(); MC.clear(); A.TPL.clear(); A.WET.clear(); kit.reset(W, H, spp); S = kit.S; r = S.render; r.use_motion_blur = name not in ("radar", "one", "wire"); r.motion_blur_shutter = .5; r.motion_blur_position = 'CENTER'; S.view_settings.exposure = EXPO.get(name, .55); r.film_transparent = False; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 25; c = S.cycles; c.transparent_max_bounces = 28; c.max_bounces = 7; c.transmission_bounces = 4; c.adaptive_threshold = .015
+    KEYS.clear(); FC.clear(); MC.clear(); A.TPL.clear(); A.WET.clear(); kit.reset(W, H, spp); S = kit.S; r = S.render; r.use_motion_blur = name not in ("radar", "one", "wire"); r.motion_blur_shutter = .5; r.motion_blur_position = 'CENTER'; S.view_settings.exposure = EXPO.get(name, .55); r.film_transparent = False; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 25; c = S.cycles; c.transparent_max_bounces = 28; c.max_bounces = 7; c.transmission_bounces = 4; c.adaptive_threshold = .015
     S.frame_set(1); return BUILD[name]()
 
 
 def shot_of(f): t = f / FPS; return [i for i, (n, s) in enumerate(SHOTS[:-1]) if t >= s - 1e-6][-1]
 
 
-KEYS = {}
+KEYS, FC = {}, {}
 def pose(go, S, f, t0):   # real motion blur: every moving part gets two keys either side of this frame
     if not S.render.use_motion_blur: go(f / FPS - t0, f / FPS); return
     obs = [o for o in S.objects if o.type != "LIGHT"]; got = []
@@ -265,12 +265,12 @@ def pose(go, S, f, t0):   # real motion blur: every moving part gets two keys ei
             o.animation_data_create(); ac = bpy.data.actions.new("mb"); o.animation_data.action = ac
             for c in ch:
                 for i in range(len(getattr(o, c))):
-                    fc = ac.fcurves.new(c, index=i); fc.keyframe_points.add(2)
+                    fc = ac.fcurves.new(c, index=i) if hasattr(ac, "fcurves") else ac.fcurve_ensure_for_datablock(o, c, index=i); FC.setdefault(o, []).append(fc); fc.keyframe_points.add(2)
                     for k in fc.keyframe_points: k.interpolation = "LINEAR"
             KEYS[o] = ac
         ac = KEYS[o]; o.animation_data.action = ac; n = 0
         if hasattr(o.animation_data, "action_slot") and o.animation_data.action_slot is None and len(ac.slots): o.animation_data.action_slot = ac.slots[0]
-        fcs = list(ac.fcurves)
+        fcs = FC[o]
         for v0, v1 in zip(A0, A1):
             for x, y in zip(v0, v1): fcs[n].keyframe_points[0].co = (0, x); fcs[n].keyframe_points[1].co = (2, y); fcs[n].update(); n += 1
     S.frame_set(1)
