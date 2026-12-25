@@ -2,6 +2,7 @@
 from kit import *
 import kit
 SKY = os.path.join(AS, "sky"); SUN = dict(storm=(-.80, .50, .085), dawn=(.62, .72, .16))
+TINT = dict(storm=((.10, .13, .20), (.75, .62, .55), (1, 1, 1), (1, 1, 1)), dawn=((.55, .62, .80), (1.1, 1, .92), (0, 0, 0), (0, 0, 0)))   # how much of each light layer, per look
 def smooth(a, b, x): x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x)
 def img(n, cs="Linear Rec.709"):
     p = os.path.join(SKY, n + ".exr"); p = p if os.path.exists(p) else os.path.join(SKY, "blank.png"); i = bpy.data.images.load(p, check_existing=True)
@@ -24,15 +25,15 @@ class Stage:
     def lamp(s, p, e, r=25, col=(.62, .76, 1)): l = bpy.data.lights.new("f", "POINT"); l.energy = 0; l.color = col; l.shadow_soft_size = r; o = add(bpy.data.objects.new("f", l)); o.location = p; return o
     def mix(s, nt, kind, uvn, level):
         out = None; vs = []
-        for k, lay in enumerate(("base", "fl1", "fl2")):
-            t = nt.nodes.new(kind); t.image = img(f"{s.look}_{lay}"); mu = nt.nodes.new("ShaderNodeVectorMath"); mu.operation = "SCALE"; nt.links.new(t.outputs[0], mu.inputs[0]); mu.inputs[3].default_value = level if k == 0 else 0; vs.append(mu.inputs[3])
+        for k, lay in enumerate(("sky", "sun", "fl1", "fl2")):
+            t = nt.nodes.new(kind); t.image = img(f"{s.look}_{lay}"); tn = nt.nodes.new("ShaderNodeVectorMath"); tn.operation = "MULTIPLY"; tn.inputs[1].default_value = TINT[s.look][k]; nt.links.new(t.outputs[0], tn.inputs[0]); mu = nt.nodes.new("ShaderNodeVectorMath"); mu.operation = "SCALE"; nt.links.new(tn.outputs[0], mu.inputs[0]); mu.inputs[3].default_value = level if k < 2 else 0; vs.append(mu.inputs[3])
             if out is None: out = mu.outputs[0]
             else: ad = nt.nodes.new("ShaderNodeVectorMath"); nt.links.new(out, ad.inputs[0]); nt.links.new(mu.outputs[0], ad.inputs[1]); out = ad.outputs[0]
         s.vals.append(vs); return out
     def set(s, base=None, f1=0.0, f2=0.0, drift=0.0, key=2.2e5):
         for vs in s.vals:
-            if base is not None: vs[0].default_value = base
-            vs[1].default_value = f1; vs[2].default_value = f2
+            if base is not None: vs[0].default_value = vs[1].default_value = base
+            vs[2].default_value = f1; vs[3].default_value = f2
         s.fl[0].data.energy = f1 * key * 2; s.fl[1].data.energy = f2 * key; s.dome.location = (-drift, 0, 0)
 
 

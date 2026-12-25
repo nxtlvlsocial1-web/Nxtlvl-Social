@@ -19,7 +19,8 @@ def cloud(kind, p, size, rot=0, zs=1.0, m=None, step=None):
     o = bpy.data.objects.new(kind, VD[key]); kit.S.collection.objects.link(o); c, s = math.cos(rot), math.sin(rot); h = .5 * size; o.location = (p[0] - (c * h - s * h), p[1] - (s * h + c * h), p[2]); o.scale = (size, size, size * zs); o.rotation_euler = (0, 0, rot); return o
 
 
-def sky(sun_dir=(-.9, .45, .10), glow_=1.0, amb=1.0):   # a slit of dusk under a heavy lid of cloud
+def sky(sun_dir=(-.9, .45, .10), glow_=1.0, amb=1.0, part=None):   # part: 'sun' only the sun's own light, 'sky' everything else
+       # a slit of dusk under a heavy lid of cloud
     w = kit.S.world; nt = w.node_tree; nt.nodes.clear(); o = nt.nodes.new("ShaderNodeOutputWorld"); bg = nt.nodes.new("ShaderNodeBackground"); nt.links.new(bg.outputs[0], o.inputs[0]); tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sp.inputs[0]); r = nt.nodes.new("ShaderNodeValToRGB"); mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs[1].default_value = -.35; mr.inputs[2].default_value = .65; nt.links.new(sp.outputs[2], mr.inputs[0]); nt.links.new(mr.outputs[0], r.inputs[0]); e = r.color_ramp.elements
     st = [(0, (.004, .007, .012)), (.30, (.012, .020, .032)), (.36, (.075, .095, .125)), (.41, (.11, .135, .17)), (.50, (.050, .070, .100)), (.72, (.016, .025, .040)), (1, (.006, .010, .017))]
     while len(e) < len(st): e.new(.5)
@@ -29,9 +30,9 @@ def sky(sun_dir=(-.9, .45, .10), glow_=1.0, amb=1.0):   # a slit of dusk under a
     wide = M_("MULTIPLY", M_("MULTIPLY", M_("POWER", dot, 5.0), M_("EXPONENT", M_("MULTIPLY", z, -10.0))), st_.outputs[0]); core = M_("MULTIPLY", M_("POWER", dot, 60.0), M_("EXPONENT", M_("MULTIPLY", z, -24.0))); out = r.outputs[0]
     for f, c in ((wide, (1.25, .44, .17)), (core, (3.2, 1.75, .85))):
         sc = nt.nodes.new("ShaderNodeVectorMath"); sc.operation = "SCALE"; sc.inputs[0].default_value = [k * glow_ for k in c]; nt.links.new(f, sc.inputs[3]); ad = nt.nodes.new("ShaderNodeVectorMath"); nt.links.new(out, ad.inputs[0]); nt.links.new(sc.outputs[0], ad.inputs[1]); out = ad.outputs[0]
-    nt.links.new(out, bg.inputs[0]); bg.inputs[1].default_value = amb
-    l = bpy.data.lights.new("sun", "SUN"); l.energy = 2.3 * glow_; l.color = (1, .60, .36); l.angle = .03; s = bpy.data.objects.new("sun", l); kit.S.collection.objects.link(s); s.rotation_euler = V(sun_dir).to_track_quat("Z", "Y").to_euler()
-    l = bpy.data.lights.new("fill", "SUN"); l.energy = 1.5 * amb; l.color = (.42, .60, 1); l.angle = 2.4; f = bpy.data.objects.new("fill", l); kit.S.collection.objects.link(f); f.rotation_euler = (.35, -.2, 0); return s, bg   # cold light from above: shadows go blue, not black
+    nt.links.new(out, bg.inputs[0]); bg.inputs[1].default_value = 0 if part == 'sun' else amb
+    l = bpy.data.lights.new("sun", "SUN"); l.energy = 0 if part == 'sky' else 2.3 * glow_; l.color = (1, .60, .36); l.angle = .03; s = bpy.data.objects.new("sun", l); kit.S.collection.objects.link(s); s.rotation_euler = V(sun_dir).to_track_quat("Z", "Y").to_euler()
+    l = bpy.data.lights.new("fill", "SUN"); l.energy = 0 if part == 'sun' else 1.5 * amb; l.color = (.42, .60, 1); l.angle = 2.4; f = bpy.data.objects.new("fill", l); kit.S.collection.objects.link(f); f.rotation_euler = (.35, -.2, 0); return s, bg   # cold light from above: shadows go blue, not black
 
 
 def _m(nt, op, a, b=None):
@@ -69,5 +70,5 @@ def field(seed=4, near=130, n=34, floor=-250, lid=False):   # the cloudscape rou
         if abs(p[1]) > s * .5 + near or d > 1800: out.append(cloud(k, p, s, r.uniform(0, 6.28), r.uniform(.8, 1.05)))
     if lid:   # the underside of the storm, hanging overhead
         for i in range(-1, 2):
-            for j in range(-1, 2): o = cloud("deck", (i * 2500 + 500 * (j % 2), j * 2500, 1150 + r.uniform(-60, 60)), 3200, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.3, .3), -1.3, step=30); o.visible_shadow = False; out.append(o)
+            for j in range(-1, 2): o = cloud("deck", (i * 2500 + 500 * (j % 2), j * 2500, 1150 + r.uniform(-60, 60)), 3200, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.3, .3), -1.3, m=vol_mat("lid", col=(.52, .56, .62)), step=30); o.visible_shadow = False; out.append(o)
     return out
