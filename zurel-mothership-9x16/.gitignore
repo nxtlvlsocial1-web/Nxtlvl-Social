@@ -4,3 +4,5 @@ assets/clouds/
 *.log
 *.mp4
 __pycache__/
+assets/radar/
+assets/sky/*.exr

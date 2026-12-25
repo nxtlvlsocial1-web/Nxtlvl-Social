@@ -54,7 +54,7 @@ def fuselage(root):
     doors = []; mid = (BAY[0] + BAY[1]) / 2
     for side, (a, b) in ((1, (j0, j1)), (-1, (NV - j1, NV - j0))):
         for x0, x1 in ((BAY[0], mid), (mid, BAY[1])):
-            ix = [i for i, x in enumerate(xs) if x0 - 1e-4 <= x <= x1 + 1e-4]; pt = R[np.ix_(ix, range(a, b + 1))]; hj = 0 if side > 0 else b - a; h = V(pt[:, hj].mean(0)); q = pt.reshape(-1, 3).copy(); q[:, 0] = np.clip(q[:, 0], x0 + .008, x1 - .008); q -= np.array(h); n = b - a + 1; e = empty(h, root); u2 = uv.reshape(len(xs), nv, 2)[np.ix_(ix, range(a, b + 1))].reshape(-1, 2)
+            ix = [i for i, x in enumerate(xs) if x0 - 1e-4 <= x <= x1 + 1e-4]; pt = R[np.ix_(ix, range(a, b + 1))]; hj = 0 if side > 0 else b - a; h = V(pt[:, hj].mean(0)); q = pt.reshape(-1, 3).copy(); q[:, 0] = np.clip(q[:, 0], x0 + .014, x1 - .014); q -= np.array(h); n = b - a + 1; e = empty(h, root); u2 = uv.reshape(len(xs), nv, 2)[np.ix_(ix, range(a, b + 1))].reshape(-1, 2)
             o = mesh("door", q, grid_faces(len(ix), n), hull(), e, uv=u2); s = o.modifiers.new("s", "SOLIDIFY"); s.thickness = .055; s.offset = -1; s.material_offset = 1; s.material_offset_rim = 1; o.data.materials.append(inner()); doors.append((e, side))
             for k in range(1, 5):   # stiffeners on the inside of the door
                 xk = x0 + (x1 - x0) * k / 5; r = section(xk)[a:b + 1] - np.array(h); c = np.array([-0, 0, 0]); tube([(p[0], p[1] - side * .075, p[2]) for p in r[2:-2:3]], .018, inner(), e)
@@ -147,15 +147,25 @@ def shell(): return smudge(P("shellg", (.30, .31, .32), .35, 0, .4), .28, .5, 3)
 
 
 # ------------------------------------------------------------------ the small drones
+TPL = {}
+def clone(src, parent=None):   # copies a part tree, sharing the meshes
+    o = src.copy(); add(o, parent); o.matrix_parent_inverse = src.matrix_parent_inverse
+    for c in src.children: clone(c, o)
+    return o
+def get_drone(parent=None, fold=0.0):   # fast: one set of meshes for the whole swarm. returns (root, wings, prop)
+    if "d" not in TPL: TPL["d"] = drone(None, 0.0); TPL["d"].location = (0, 0, -9000)
+    e = clone(TPL["d"], parent); e.location = (0, 0, 0); w = [c for c in e.children if c.name.startswith("wing")]; p = [c for c in e.children if c.name.startswith("prop")][0]; [setattr(q, "rotation_euler", (0, 0, (1 if i == 0 else -1) * fold * math.radians(86))) for i, q in enumerate(w)]; return e, w, p
+
+
 def drone(parent, fold=0.0, spin=0.0, lights=True):   # 1.05 m long, wings 1.5 m; fold 0 open .. 1 wings swept along the body
     e = empty(parent=parent); b = smudge(P("dbody", (.045, .049, .056), .45, 0, .45), .28, .55, 6); hi = smudge(P("dgrey", (.17, .18, .19), .45, 0, .3), .3, .55, 6)
     lathe([(.045, -.50), (.062, -.44), (.080, -.28), (.086, 0), (.086, .24), (.074, .37), (.055, .43)], b, d=(1, 0, 0), seg=40, parent=e); lathe([(.054, .425), (.058, .44), (.050, .475), (.030, .505), (0, .52)], lens(), d=(1, 0, 0), seg=32, parent=e); lathe([(.087, .17), (.0885, .175), (.0885, .205), (.087, .21)], hi, d=(1, 0, 0), seg=40, parent=e)
     box((.34, .10, .035), hi, (.02, 0, .082), bev=.012, parent=e); box((.05, .045, .04), lens(), (.27, 0, -.085), bev=.01, parent=e); uvf = lambda c, d, up, ch: (c, d)
     for s in (1, -1):
-        w = empty((.06, s * .03, .098), e); w.rotation_euler = (0, 0, s * fold * math.radians(86)); surface("dw", [((.07 - .03 * k, s * .73 * k, .02 * k), .150 - .045 * k, 0, 1, (0, 0, 1)) for k in np.linspace(0, 1, 9)], b, w, .11, .02, uvf); lathe([(.03, -.012), (.03, .014), (0, .016)], steel(), (0, 0, 0), (0, 0, 1), 20, w); surface("dv", [((-.33 - .06 * k, s * (.05 + .19 * k), .05 + .17 * k), .115 - .035 * k, 0, 1, (0, -s * .66, .75)) for k in np.linspace(0, 1, 6)], b, e, .09, 0, uvf)
+        w = empty((.06, s * .03, .098), e); w.name = 'wing%d' % (s < 0); w.rotation_euler = (0, 0, s * fold * math.radians(86)); surface("dw", [((.07 - .03 * k, s * .73 * k, .02 * k), .150 - .045 * k, 0, 1, (0, 0, 1)) for k in np.linspace(0, 1, 9)], b, w, .11, .02, uvf); lathe([(.03, -.012), (.03, .014), (0, .016)], steel(), (0, 0, 0), (0, 0, 1), 20, w); surface("dv", [((-.33 - .06 * k, s * (.05 + .19 * k), .05 + .17 * k), .115 - .035 * k, 0, 1, (0, -s * .66, .75)) for k in np.linspace(0, 1, 6)], b, e, .09, 0, uvf)
         if lights: box((.03, .012, .010), glow("dl", (.10, .42, 1), 55), (.05, s * .735, .02), bev=.003, parent=w)
     if lights: box((.018, .018, .012), glow("dl", (.10, .42, 1), 55), (-.30, 0, .098), bev=.003, parent=e)
-    pr = empty((-.515, 0, 0), e); pr.rotation_euler = (spin, 0, 0); lathe([(.028, .02), (.026, -.03), (0, -.05)], dsteel(), d=(1, 0, 0), seg=20, parent=pr)
+    pr = empty((-.515, 0, 0), e); pr.name = 'prop'; pr.rotation_euler = (spin, 0, 0); lathe([(.028, .02), (.026, -.03), (0, -.05)], dsteel(), d=(1, 0, 0), seg=20, parent=pr)
     for a in (0, pi): surface("dp", [(Matrix.Rotation(a, 3, "X") @ V((.012, -.014, r)), .034 - .03 * abs(r - .1), 40 - 120 * r, 1, Matrix.Rotation(a, 3, "X") @ V((0, 1, 0))) for r in np.linspace(.02, .21, 7)], b, pr, .10, 0, uvf)
     return e
 
@@ -166,9 +176,26 @@ def rack(root, n=(4, 2)):   # the drones waiting on their rails, wings folded, n
         for i in range(3):
             x = BAY[0] + .72 + i * 1.36
             for k, z in enumerate((.52, .08, -.36)):
-                y = s * .60; e = drone(root, 1.0); e.location = (x, y, z); out.append((e, s, i, k)); box((1.0, .05, .03), al, (x, y, z + .165), bev=.008, parent=root); box((.05, .50, .03), al, (x + .28, s * .36, z + .165), bev=.008, parent=root); box((.05, .50, .03), al, (x - .28, s * .36, z + .165), bev=.008, parent=root)
+                y = s * .60; e = get_drone(root, 1.0)[0]; e.location = (x, y, z); out.append((e, s, i, k)); box((1.0, .05, .03), al, (x, y, z + .165), bev=.008, parent=root); box((.05, .50, .03), al, (x + .28, s * .36, z + .165), bev=.008, parent=root); box((.05, .50, .03), al, (x - .28, s * .36, z + .165), bev=.008, parent=root)
                 for dx in (-.22, .22): box((.035, .13, .05), dsteel(), (x + dx, y, z + .135), bev=.008, parent=root)
     return out
+
+
+def leak(root, m=None):   # red working light showing through the closed door seams
+    m = m or glow("leak", (1, .035, .010), 90); xm = (BAY[0] + BAY[1]) / 2; j0, j1 = round(BAY[2] * NV), round(BAY[3] * NV)
+    for s in (1, -1):
+        for x in (BAY[0] + .004, xm, BAY[1] - .004): r = section(x); q = r[j0:j1 + 1] if s > 0 else r[NV - j1:NV - j0 + 1]; tube([(a[0], a[1] - s * .07, a[2]) for a in q[::4]], .012, m, root)
+        a = section(0)[j1 if s > 0 else NV - j1]; tube([(BAY[0], a[1] - s * .05, a[2] + .03), (BAY[1], a[1] - s * .05, a[2] + .03)], .012, m, root, smooth=False)
+    return m
+
+
+def crates(root):   # the cargo module: strapped cases on a pallet floor
+    r = random.Random(5); m = [smudge(P("case%d" % i, c, .55), .4, .7, 3) for i, c in enumerate(((.11, .12, .10), (.16, .165, .17), (.045, .05, .055)))]; st = P("strap", (.75, .33, .03), .7); al = inner()
+    for s in (1, -1):
+        for i in range(4):
+            x = BAY[0] + .56 + i * 1.03; h = 0
+            for k in range(2): hh = r.uniform(.52, .68); w = r.uniform(.82, .94); c = box((w, .74, hh), m[r.randrange(3)], (x, s * .56, -.80 + h + hh / 2), bev=.025, parent=root); [box((.05, .77, hh * .9), al, (x + dx * w * .44, s * .56, -.80 + h + hh / 2), bev=.006, parent=root) for dx in (-1, 1)]; box((.14, .02, .05), al, (x, s * .935, -.80 + h + hh * .72), bev=.006, parent=root); h += hh + .015
+            for dx in (-.2, .2): box((.05, .79, h + .02), st, (x + dx, s * .56, -.80 + h / 2), bev=.004, parent=root)
 
 
 def mothership(drones=True):
