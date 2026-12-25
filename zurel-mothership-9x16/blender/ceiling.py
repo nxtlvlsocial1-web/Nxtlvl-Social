@@ -12,16 +12,16 @@ def paint(az, el, sun=(-.80, .50), px=.0012):   # -> sky, sun, fl1, fl2 as RGB; 
     w = look(TS[2], X * 14, Y * 14)[..., 0] * .13; w2 = look(TS[1], X * 14 + 400, Y * 14 + 90)[..., 0] * .13; X_ = X + w; Y_ = Y + w2; h = np.zeros_like(X, np.float32); gx = np.zeros_like(h); gy = np.zeros_like(h); A = 1.0; tot = 0
     for k in range(9):
         fr = .30 * 1.93 ** k; fade = np.clip(1.5 - foot * fr * 2.6, 0, 1); q = look(TS[k % 3], X_ * fr * 64 + 137 * k, Y_ * fr * 64 + 311 * k); b = np.sqrt(q[..., 0] ** 2 + .30); r = .55 if k < 4 else .25; v = r * (b - .85) + (1 - r) * q[..., 0] * .6; s = r * q[..., 0] / b + (1 - r) * .6; h += A * fade * v; B = .50 ** k * 1.0; gx += B * fade * s * q[..., 1] * fr; gy += B * fade * s * q[..., 2] * fr; tot += A * .5; A *= .50
-    h = h / tot; dx, dy = np.array(sun) / np.hypot(*sun); ca = ce * (np.cos(az) * dx + np.sin(az) * dy); rake = (gx * dx + gy * dy); up = .5 + .5 * np.tanh(rake * .85 - .35); far = np.exp(-.055 * np.hypot(X - 14 * dx, Y - 14 * dy))
+    h = h / tot; dx, dy = np.array(sun) / np.hypot(*sun); ca = ce * (np.cos(az) * dx + np.sin(az) * dy); rake = (gx * dx + gy * dy); up = .5 + .5 * np.tanh(rake * .55 - .30); far = np.exp(-.055 * np.hypot(X - 14 * dx, Y - 14 * dy))
     big = look(TS[0], X * 7 + 700, Y * 7 + 60)[..., 0]; body = np.clip(.55 + .22 * h + .13 * big, .08, 1.4)
     sky = (body ** 1.5)[..., None] * np.array([.80, .92, 1.0]); lit = np.clip(.03 + .60 * up ** 1.4 * (.75 + .35 * h), 0, None) * far; low = np.exp(-el * 7.5) * np.clip(ca, 0, 1) ** 4
-    S = lit[..., None] * (np.array([1.0, .46, .24]) * (.35 + .65 * np.clip(ca, 0, 1)[..., None]) + np.array([.0, .02, .05])) * 2.4 + (low * (.55 + .5 * np.clip(h, -.8, 1)))[..., None] * np.array([2.2, .92, .42]) + .05 * sky; out = [sky, S]
+    S = lit[..., None] * (np.array([1.0, .46, .24]) * (.05 + .95 * np.clip(.35 + .65 * ca, 0, 1)[..., None]) + np.array([.10, .12, .16])) * 2.4 + (low * (.55 + .5 * np.clip(h, -.8, 1)))[..., None] * np.array([2.2, .92, .42]) + .05 * sky; out = [sky, S]
     for pts in (((-1.6, 1.05, 1.0, .75), (-2.9, .2, .7, .5)), ((1.1, -1.35, .9, .7), (3.2, -.5, .6, .9))):   # where the flash sits up in the cloud, how strong, how wide
         L = 0
         for x, y, p, r in pts: d2 = ((X - x) ** 2 + (Y - y) ** 2) / r ** 2; L = L + p * (1 / (1 + d2) ** 1.5 + .05 / (1 + d2 * .08))
         out.append((L * np.clip(.62 - .60 * h - .14 * big, .07, 2.0) ** 1.8)[..., None] * np.array([.72, .85, 1.0]))
     return [o.astype(np.float32) for o in out]
-GAIN = dict(sky=1.0, sun=1.0, fl1=1.0, fl2=1.0)
+GAIN = dict(sky=np.array([.27, .175, .125]), sun=.40, fl1=5.0, fl2=5.0)
 
 
 def main():
