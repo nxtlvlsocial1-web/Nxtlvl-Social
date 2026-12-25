@@ -182,11 +182,13 @@ def rack(root, n=(4, 2)):   # the drones waiting on their rails, wings folded, n
 
 
 def leak(root, m=None):   # red working light showing through the closed door seams
-    m = m or glow("leak", (1, .035, .010), 90); xm = (BAY[0] + BAY[1]) / 2; j0, j1 = round(BAY[2] * NV), round(BAY[3] * NV)
+    m = m or glow("leak", (1, .035, .010), 90); xm = (BAY[0] + BAY[1]) / 2; root = empty((0, 0, 0), root); root.name = 'leak'; j0, j1 = round(BAY[2] * NV), round(BAY[3] * NV)
     for s in (1, -1):
         for x in (BAY[0] + .004, xm, BAY[1] - .004): r = section(x); q = r[j0:j1 + 1] if s > 0 else r[NV - j1:NV - j0 + 1]; tube([(a[0], a[1] - s * .07, a[2]) for a in q[::4]], .012, m, root)
         a = section(0)[j1 if s > 0 else NV - j1]; tube([(BAY[0], a[1] - s * .05, a[2] + .03), (BAY[1], a[1] - s * .05, a[2] + .03)], .012, m, root, smooth=False)
-    return m
+    m['_'] = 1; TPL['leak'] = root; return m
+def leak_show(on):
+    for c in TPL['leak'].children: c.hide_render = not on
 
 
 def crates(root):   # the cargo module: strapped cases on a pallet floor

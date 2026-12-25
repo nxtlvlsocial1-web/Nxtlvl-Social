@@ -93,7 +93,7 @@ def b_nose():
 def b_belly():
     st = G.Stage("storm", .7, .7); M = A.mothership(False); leak = A.leak(M["root"]); cam = Cam(30, 4); R = G.Rain(220, 10, ((-7, 7), (-5, 5), (-5, 5))); W = G.Wisps(10, (.34, .37, .44), (7, 16), ((-40, 40), (8, 34), (-14, 14)), 60, .3, 13); area((5, 9, 1.5), (0, 1, -.2), 2, 520, (.62, .78, 1)); red = area((.2, 1.75, -.1), (.2, 1, -.1), 1.6, 0, (1, .05, .02))
     def go(t, T):
-        sway(M, T, 7, 0); f = strike(t, .55, 21); st.set(None, f, .5 * f, 14 * t); u = ease(t / 2.6, .5); q = smooth(.9, 2.1, t); cam.at(path(u, (8.2, 4.4, -2.3), (4.8, 4.5, -1.7), (1.7, 3.7, -.55)), path(u, (4.6, .8, -.3), (2.2, 1, -.15), (.05, 1, -.02)), 5 - 7 * u, .035, T, focus=(1.2 - u, 1.05, 0)); bsdf(leak).inputs["Emission Strength"].default_value = 4 + 150 * q * (.85 + .15 * math.sin(t * 23)); red.data.energy = 26 * q; R.set(t, cam.p, .10 + .4 * f); W.set(t, cam.p, .5 + f)
+        sway(M, T, 7, 0); f = strike(t, .55, 21); st.set(None, f, .5 * f, 14 * t); u = ease(t / 2.6, .5); q = smooth(.9, 2.1, t); cam.at(path(u, (8.2, 4.4, -2.3), (4.8, 4.5, -1.7), (1.7, 3.7, -.55)), path(u, (4.6, .8, -.3), (2.2, 1, -.15), (.05, 1, -.02)), 5 - 7 * u, .035, T, focus=(1.2 - u, 1.05, 0)); bsdf(leak).inputs["Emission Strength"].default_value = 4 + 110 * q * (.85 + .15 * math.sin(t * 23)); red.data.energy = 6 * q; R.set(t, cam.p, .10 + .4 * f); W.set(t, cam.p, .5 + f)
     return go
 
 
@@ -108,10 +108,12 @@ def b_rack():   # inside, before the doors open
     return go
 
 
-def b_doors():   # from inside, looking out as they lift
-    st = G.Stage("storm", 1.2, 1.25); M = A.mothership(True); cam = Cam(17, 5); W = G.Wisps(14, (.40, .43, .50), (9, 22), ((-50, 50), (12, 44), (-14, 14)), 80, .38, 15); bsdf(MC["g_bay"]).inputs["Emission Strength"].default_value = 16
+def b_doors():   # the doors lift and red light spills into the storm
+    st = G.Stage("storm", .7, 1.0); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(24, 4.5); W = G.Wisps(12, (.40, .43, .50), (7, 18), ((-40, 40), (8, 34), (-14, 14)), 80, .34, 15); R = G.Rain(220, 21, ((-7, 7), (-5, 5), (-5, 5))); lm = bsdf(MC["g_bay"]).inputs["Emission Strength"]; area((6, 9, 1.5), (0, 1, -.2), 2, 260, (.62, .78, 1)); red = [area((x, 1.02, .45), (x, 3, -1.2), .9, 0, (1, .05, .02), M["root"]) for x in (-.9, 1.1)]
     def go(t, T):
-        k = smooth(.06, 1.05, t); sway(M, T, 4, 0); f = strike(t, .72, 31); st.set(None, f, .5 * f, 14 * t); M["open"](k); u = ease(t / 1.6, .3); cam.at(V((.95, .15, .30)).lerp(V((.72, .30, .28)), u), (.25 - .1 * u, 4, .16), 2, .025, T, focus=1.6 + 6 * u); W.set(t, cam.p, .6 + 1.4 * f)
+        k = smooth(.12, 1.20, t); sway(M, T, 6, 0); f = strike(t, 1.02, 31); st.set(None, f, .5 * f, 14 * t); M["open"](k); A.leak_show(k < .03); bsdf(leak).inputs["Emission Strength"].default_value = 150; lm.default_value = 34
+        for l in red: l.data.energy = 60 * smooth(.05, .8, k)
+        u = ease(t / 1.6, .3); cam.at(V((5.0, 4.1, -1.75)).lerp(V((3.5, 3.7, -1.15)), u), (.55 - .15 * u, .75, .02), 5 - 4 * u, .035, T, focus=(.8, .9, 0)); R.set(t, cam.p, .10 + .4 * f); W.set(t, cam.p, .5 + 1.2 * f)
     return go
 
 
@@ -232,7 +234,7 @@ def b_net():   # many machines acting as one
 
 def b_close():
     st = G.Stage("storm", .9, .8); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(34, 4.5); bsdf(MC["g_bay"]).inputs["Emission Strength"].default_value = 26; bsdf(leak).inputs["Emission Strength"].default_value = 60; R = G.Rain(200, 14, ((-7, 7), (-5, 5), (-5, 5))); W = G.Wisps(16, (.34, .37, .44), (7, 18), ((-40, 40), (5, 34), (-14, 14)), 60, .4, 29); area((5, 9, 1.5), (0, 1, -.2), 2, 420, (.62, .78, 1))
-    def go(t, T): k = 1 - smooth(.10, 1.25, t); sway(M, T, 5, 0); f = strike(t, 1.32, 71); st.set(None, f, .5 * f, 14 * t); M["open"](k); u = ease(t / 2, .3); cam.at(path(u, (3.0, 5.0, -.9), (3.6, 6.3, -1.1), (4.4, 7.8, -1.3)), (.2, .9, 0), -2, .03, T, focus=(.6, 1.05, 0)); bsdf(leak).inputs["Emission Strength"].default_value = 70 * (1 - smooth(1.3, 1.75, t)); R.set(t, cam.p, .10 + .4 * f); W.set(t, cam.p, .5 + f)
+    def go(t, T): k = 1 - smooth(.10, 1.25, t); sway(M, T, 5, 0); f = strike(t, 1.32, 71); st.set(None, f, .5 * f, 14 * t); M["open"](k); A.leak_show(k < .03); u = ease(t / 2, .3); cam.at(path(u, (3.0, 5.0, -.9), (3.6, 6.3, -1.1), (4.4, 7.8, -1.3)), (.2, .9, 0), -2, .03, T, focus=(.6, 1.05, 0)); bsdf(leak).inputs["Emission Strength"].default_value = 70 * (1 - smooth(1.3, 1.75, t)); R.set(t, cam.p, .10 + .4 * f); W.set(t, cam.p, .5 + f)
     return go
 
 
