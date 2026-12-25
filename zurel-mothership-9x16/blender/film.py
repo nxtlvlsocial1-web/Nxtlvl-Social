@@ -109,10 +109,10 @@ def b_rack():   # inside, before the doors open
 
 
 def b_doors():   # the doors lift and red light spills into the storm
-    st = G.Stage("storm", .7, 1.0); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(24, 4.5); W = G.Wisps(12, (.40, .43, .50), (7, 18), ((-40, 40), (8, 34), (-14, 14)), 80, .34, 15); R = G.Rain(220, 21, ((-7, 7), (-5, 5), (-5, 5))); lm = bsdf(MC["g_bay"]).inputs["Emission Strength"]; area((6, 9, 1.5), (0, 1, -.2), 2, 260, (.62, .78, 1)); red = [area((x, 1.02, .45), (x, 3, -1.2), .9, 0, (1, .05, .02), M["root"]) for x in (-.9, 1.1)]
+    st = G.Stage("storm", .7, 1.0); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(24, 4.5); W = G.Wisps(12, (.40, .43, .50), (7, 18), ((-40, 40), (8, 34), (-14, 14)), 80, .34, 15); R = G.Rain(220, 21, ((-7, 7), (-5, 5), (-5, 5))); lm = bsdf(MC["g_bay"]).inputs["Emission Strength"]; area((6, 9, 1.5), (0, 1, -.2), 2, 260, (.62, .78, 1)); red = [area((x, .80, .45), (x, 3, -1.2), .9, 0, (1, .05, .02), M["root"]) for x in (-.9, 1.1)]
     def go(t, T):
         k = smooth(.12, 1.20, t); sway(M, T, 6, 0); f = strike(t, 1.02, 31); st.set(None, f, .5 * f, 14 * t); M["open"](k); A.leak_show(k < .03); bsdf(leak).inputs["Emission Strength"].default_value = 150; lm.default_value = 34
-        for l in red: l.data.energy = 60 * smooth(.05, .8, k)
+        for l in red: l.data.energy = 60 * smooth(.30, .85, k)
         u = ease(t / 1.6, .3); cam.at(V((5.0, 4.1, -1.75)).lerp(V((3.5, 3.7, -1.15)), u), (.55 - .15 * u, .75, .02), 5 - 4 * u, .035, T, focus=(.8, .9, 0)); R.set(t, cam.p, .10 + .4 * f); W.set(t, cam.p, .5 + 1.2 * f)
     return go
 
