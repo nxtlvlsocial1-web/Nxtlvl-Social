@@ -146,7 +146,8 @@ def write_ass(tl, meta, parts, p, path):
                 a = w["s"]; b = ph[wi + 1]["s"] if wi + 1 < len(ph) else min(nxt, ph[-1]["e"] + .35)
                 txt = " ".join((r"{\c" + YEL + "}" + x["w"] + r"{\c" + WHITE + "}") if x is w else x["w"] for x in ph)
                 pop = r"\fscx105\fscy105\t(0,90,\fscx100\fscy100)" if wi == 0 else ""
-                E(a, b, "Cap", r"{\pos(540," + str(cy) + ")" + pop + "}" + txt, 2)
+                y = next((w["y"] for w in tl.get("cap_y", []) if w["s"] <= ph[0]["s"] < w["e"]), cy)   # cap_y: lift or drop captions off a face for a stretch
+                E(a, b, "Cap", r"{\pos(540," + str(y) + ")" + pop + "}" + txt, 2)
     for f in tl.get("fx", []):
         if a0 <= f["s"] <= ve:
             E(f["s"], f["e"] + .3, "Voice", r"{\pos(540," + str(cy + 10) + r")\fad(120,150)}" + "\u201c" + f["text"] + "\u201d", 3)
