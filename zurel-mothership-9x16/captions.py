@@ -53,8 +53,9 @@ for l in LINES:
     for w in l.split('|'):
         q = W[k]; assert re.sub(r'\W', '', w.lower()) == re.sub(r'\W', '', q[0].lower()), (w, q); g.append((w, q[1], q[2])); k += 1
     G.append(g)
-assert k == len(W), (k, len(W)); Y = 385; GAP, PAD = 26, 14
+assert k == len(W), (k, len(W)); GAP, PAD = 26, 14
 for i, g in enumerate(G):
+    Y = 318 if g[0][1] < 3.2 or g[0][1] > 49.6 else 385   # above the dial on the radar
     a = 0 if i == 0 else g[0][1] - .05; end = min(g[-1][2] + .40, G[i + 1][0][1] - .05 if i + 1 < len(G) else 52.1); ws = [F.getlength(w.lstrip('*').upper()) for w, _, _ in g]; tot = sum(ws) + GAP * (len(g) - 1); x = 540 - tot / 2; assert tot < 960, (g, tot)
     for (w, s, e), wd in zip(g, ws):
         key = w.startswith('*'); w = w.lstrip('*').upper(); c = x + wd / 2; x += wd + GAP; s = 0 if i == 0 else max(a, s - .04); pop = r'\fscx88\fscy88\t(0,120,\fscx100\fscy100)'
