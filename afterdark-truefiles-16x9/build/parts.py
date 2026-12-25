@@ -152,7 +152,7 @@ def write_ass(tl, meta, parts, p, path):
             E(f["s"], f["e"] + .3, "Voice", r"{\pos(540," + str(cy + 10) + r")\fad(120,150)}" + "\u201c" + f["text"] + "\u201d", 3)
     for o in tl["ov"]:
         a, b, k = o["s"], min(o["e"], ve + .1), o["kind"]
-        if b <= a0 or a >= ve:
+        if b <= a0 + .4 or a >= ve:   # an overlay carried over from the previous part that ends right away would only flash
             continue
         a = max(a, h1 + .05) if k in ("fact", "title", "chapter", "list") and a < h1 else a
         if k == "label":
