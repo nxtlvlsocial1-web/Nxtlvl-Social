@@ -2,7 +2,7 @@
 from kit import *
 import kit
 SKY = os.path.join(AS, "sky"); SUN = dict(storm=(-.80, .50, .085), dawn=(.62, .72, .16))
-TINT = dict(storm=((.085, .125, .21), (.60, .50, .46), (.055, .06, .065), (.05, .055, .06)), dawn=((.55, .62, .80), (1.1, 1, .92), (0, 0, 0), (0, 0, 0)))   # how much of each light layer, per look
+TINT = dict(storm=((.070, .125, .225), (.47, .43, .45), (.055, .06, .065), (.05, .055, .06)), dawn=((.55, .62, .80), (1.1, 1, .92), (0, 0, 0), (0, 0, 0)))   # how much of each light layer, per look
 def smooth(a, b, x): x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x)
 def img(n, cs="Linear Rec.709"):
     p = os.path.join(SKY, n + ".exr"); p = p if os.path.exists(p) else os.path.join(SKY, "blank.png"); i = bpy.data.images.load(p, check_existing=True)
@@ -13,7 +13,7 @@ def img(n, cs="Linear Rec.709"):
 
 class Stage:
     def __init__(s, look, sun=1.0, level=1.0):
-        s.look, s.vals = look, []; d = img(look + "_depth"); w, h = d.size; px = np.empty(w * h * 4, np.float32); d.pixels.foreach_get(px); z = px.reshape(h, w, 4)[..., 0]; z = np.clip(z, .12, 4) if w > 8 else np.full((64, 128), 4.0, np.float32); h, w = z.shape
+        s.look, s.vals, s.bolts = look, [], []; d = img(look + "_depth"); w, h = d.size; px = np.empty(w * h * 4, np.float32); d.pixels.foreach_get(px); z = px.reshape(h, w, 4)[..., 0]; z = np.clip(z, .12, 4) if w > 8 else np.full((64, 128), 4.0, np.float32); h, w = z.shape
         for _ in range(2): z = np.minimum(z, (np.roll(z, 1, 1) + np.roll(z, -1, 1) + z) / 3)
         nu, nv = 960, 480; u = np.arange(nu + 1) / nu; v = (np.arange(nv + 1) / nv); zz = z[np.ix_(np.clip((v * h).astype(int), 0, h - 1), (u * w).astype(int) % w)] * 1000; az = (.5 - u) * 2 * pi; el = (v - .5) * pi; X = np.cos(el)[:, None] * np.cos(az)[None] * zz; Y = np.cos(el)[:, None] * np.sin(az)[None] * zz; Z = np.sin(el)[:, None] * zz; P_ = np.stack([X, Y, Z], -1).reshape(-1, 3); uv = np.stack(np.meshgrid(u, v), -1).reshape(-1, 2); a = np.arange(nv)[:, None] * (nu + 1) + np.arange(nu)[None]; F = np.stack([a, a + 1, a + nu + 2, a + nu + 1], -1).reshape(-1, 4)
         me = bpy.data.meshes.new("dome"); me.vertices.add(len(P_)); me.vertices.foreach_set("co", P_.astype(np.float32).ravel()); me.loops.add(F.size); me.loops.foreach_set("vertex_index", F.astype(np.int32).ravel()); me.polygons.add(len(F)); me.polygons.foreach_set("loop_start", np.arange(0, F.size, 4, dtype=np.int32)); me.update(calc_edges=True); l = me.uv_layers.new(name="uv"); l.data.foreach_set("uv", uv[F.ravel()].astype(np.float32).ravel()); me.polygons.foreach_set("use_smooth", np.ones(len(F), bool))
@@ -23,6 +23,11 @@ class Stage:
         l = bpy.data.lights.new("sun", "SUN"); l.energy = 5.0 * sun; l.color = (1, .55, .28) if look == "storm" else (1, .74, .50); l.angle = .02; s.sun = add(bpy.data.objects.new("sun", l)); s.sun.rotation_euler = V(SUN[look]).to_track_quat("Z", "Y").to_euler()
         s.fl = [s.lamp((-300, 200, 40), 1.0), s.lamp((210, -260, 60), 1.0)]
     def lamp(s, p, e, r=25, col=(.62, .76, 1)): l = bpy.data.lights.new("f", "POINT"); l.energy = 0; l.color = col; l.shadow_soft_size = r; o = add(bpy.data.objects.new("f", l)); o.location = p; return o
+    def bolt(s, view, side=0, dist=1500, seed=1, which=0, w=2.6):   # a fork of lightning far behind the subject; lit only while its flash is
+        import storm as T
+        v = V((view[0], view[1], 0)).normalized(); l = V((-v.y, v.x, 0)); c = v * dist + l * side * dist; r = random.Random(seed); m = glow('bolt%d' % len(s.bolts), (.62, .76, 1), 0); MC['g_bolt'] = m; pa = empty(); T.bolt(c + V((r.uniform(-90, 90), r.uniform(-90, 90), 620)), c + V((r.uniform(-160, 160), r.uniform(-160, 160), -260)), seed, w, 60, pa); del MC['g_bolt']
+        for o in pa.children: o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+        s.bolts.append((pa, bsdf(m).inputs['Emission Strength'], which))
     def mix(s, nt, kind, uvn, level):
         out = None; vs = []
         for k, lay in enumerate(("sky", "sun", "fl1", "fl2")):
@@ -35,6 +40,9 @@ class Stage:
             if base is not None: vs[0].default_value = vs[1].default_value = base
             vs[2].default_value = f1; vs[3].default_value = f2
         s.fl[0].data.energy = f1 * key * 2; s.fl[1].data.energy = f2 * key; s.dome.location = (-drift, 0, 0)
+        for pa, e, k in s.bolts:
+            x = (f1, f2)[k]; e.default_value = 55 * x
+            for o in pa.children: o.hide_render = x < .12
 
 
 def strike(t, t0, seed=0):   # how bright a lightning flash is at time t: two or three quick pulses, then a fade

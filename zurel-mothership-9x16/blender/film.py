@@ -20,6 +20,7 @@ def path(u, *pts):   # smooth travel through points, u 0..1
     n = len(pts) - 1; u = min(.9999, max(0, u)) * n; i = int(u); f = u - i; g = [V(pts[max(0, min(n, i + k))]) for k in (-1, 0, 1, 2)]; return .5 * ((2 * g[1]) + (g[2] - g[0]) * f + (2 * g[0] - 5 * g[1] + 4 * g[2] - g[3]) * f * f + (3 * g[1] - g[0] - 3 * g[2] + g[3]) * f ** 3)
 def ease(u, k=.5): u = min(1, max(0, u)); return u * (1 - k) + k * u * u * (3 - 2 * u)
 def area(p, t, size, e, col=(1, 1, 1), parent=None): l = bpy.data.lights.new("a", "AREA"); l.size = size; l.energy = e; l.color = col; o = add(bpy.data.objects.new("a", l), parent); o.location = p; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (V(p) - V(t)).to_track_quat("Z", "Y"); return o
+def sunlamp(d, e, col): l = bpy.data.lights.new('s', 'SUN'); l.energy = e; l.color = col; l.angle = .5; o = add(bpy.data.objects.new('s', l)); o.rotation_euler = V(d).to_track_quat('Z', 'Y').to_euler(); return o
 def strobe(M, t): g = bsdf(MC["g_strobe"]).inputs["Emission Strength"]; g.default_value = 260 if (t % 1.15) < .05 or .14 < (t % 1.15) < .18 else 0
 def sway(M, t, bank=0, pitch=0): M["root"].rotation_euler = (rad(bank + 1.1 * math.sin(t * .9)), rad(pitch + .5 * math.sin(t * 1.3 + 1)), rad(.4 * math.sin(t * .7))); M["root"].location = (0, 0, .12 * math.sin(t * 1.1)); M["fan"].rotation_euler = (t * 31, 0, 0); strobe(M, t)
 
@@ -65,19 +66,19 @@ def b_radar(kind):
 def b_reveal():   # in the murk: only its lights, then lightning
     st = G.Stage("storm", 0, .10); M = A.mothership(False); cam = Cam(50, 5.6); W = G.Wisps(46, (.16, .20, .27), (12, 30), ((-34, 40), (-13, 13), (-11, 11)), 46, .5, 4); R = G.Rain(320, 5); back = st.lamp((-34, 9, 15), 1, 6); top = st.lamp((16, -20, 26), 1, 8)
     def go(t, T):
-        f = strike(t, .10, 3) + 1.25 * strike(t, .62, 8); g = strike(t, .70, 8); sway(M, T, -4, -2); st.set(.05, .4 * f, .3 * g, 14 * t); back.data.energy = 9e4 * f; top.data.energy = 5e4 * g + 2600; u = ease(t / 1.4, .2); cam.at(V((37, -3.4, -2.4)).lerp(V((29, -2.2, -1.9)), u), (0, 0, .35), -4, .10, T, focus=28); W.set(t, cam.p, .10 + .9 * f + .4 * g); R.set(t, cam.p, .05 + .5 * f)
+        f = strike(t, .10, 3) + 1.25 * strike(t, .62, 8); g = strike(t, .70, 8); sway(M, T, -4, -2); st.set(.05, .4 * f, .3 * g, 14 * t); back.data.energy = 9e4 * f; top.data.energy = 5e4 * g + 2600; u = ease(t / 1.4, .2); cam.at(V((37, -3.4, -2.4)).lerp(V((29, -2.2, -1.9)), u), (0, 0, .35), -4, .10, T, focus=28); W.set(t, cam.p, .05 + .42 * f + .2 * g); R.set(t, cam.p, .05 + .5 * f)
     return go
 
 
 def b_hero():
-    st = G.Stage("storm", .9, .9); M = A.mothership(False); cam = Cam(34, 8); W = G.Wisps(18, (.34, .37, .44), (8, 22), ((-60, 60), (-26, 26), (-16, 16)), 60, .28, 7, lambda p: abs(p.y - 8) > 5 or abs(p.z) > 5); R = G.Rain(200, 6); k = st.lamp((14, 22, 14), 1, 5, (.70, .82, 1))
+    st = G.Stage("storm", .9, .9); M = A.mothership(False); cam = Cam(27, 8); st.bolt((-14, -9), .16, 1500, 3); st.bolt((-14, -9), -.22, 2100, 8, 1); W = G.Wisps(18, (.34, .37, .44), (8, 22), ((-60, 60), (-26, 26), (-16, 16)), 60, .28, 7, lambda p: abs(p.y - 8) > 5 or abs(p.z) > 5); R = G.Rain(200, 6); k = st.lamp((14, 22, 14), 1, 5, (.70, .82, 1))
     def go(t, T):
-        f, g = strike(t, .30, 11) + .9 * strike(t, 2.45, 6), .8 * strike(t, 1.55, 2); sway(M, T, -9 + 3 * ease(t / 3.55), -2); st.set(None, f, g, 14 * t); k.data.energy = 5200; u = ease(t / 3.55, .5); cam.at(path(u, (23, 11.5, -4.4), (17.5, 11.8, -3.2), (11.5, 11.2, -1.2)), path(u, (2.5, 0, .4), (1.8, 0, .5), (.6, 0, .6)), -5 + 5 * u, .08, T, focus=(4, 0, 0)); W.set(t, cam.p, .5 + 1.4 * f + g); R.set(t, cam.p, .12 + .5 * f)
+        f, g = strike(t, .30, 11) + .9 * strike(t, 2.45, 6), .8 * strike(t, 1.55, 2); sway(M, T, -9 + 3 * ease(t / 3.55), -2); st.set(None, f, g, 14 * t); k.data.energy = 5200; u = ease(t / 3.55, .5); cam.at(path(u, (18, 7.6, -4.3), (14.2, 9.0, -3.3), (9.6, 9.8, -1.3)), path(u, (3.4, 0, .5), (2.2, 0, .5), (.6, 0, .6)), -5 + 5 * u, .08, T, focus=(4, 0, 0)); W.set(t, cam.p, .5 + 1.4 * f + g); R.set(t, cam.p, .12 + .5 * f)
     return go
 
 
 def b_wing():
-    st = G.Stage("storm", 1.0, .9); M = A.mothership(False); cam = Cam(24, 6.3); W = G.Wisps(22, (.40, .43, .50), (7, 18), ((-50, 50), (0, 46), (-9, 9)), 66, .30, 9, lambda p: not (abs(p.z - 1.5) < 2.6 and p.y < 14)); R = G.Rain(240, 8); k = st.lamp((10, 2, 12), 1, 4, (.70, .82, 1))
+    st = G.Stage("storm", 1.0, .9); M = A.mothership(False); cam = Cam(24, 6.3); st.bolt((-.22, 1), .14, 1600, 5); st.bolt((-.22, 1), -.20, 1900, 9, 1); W = G.Wisps(22, (.40, .43, .50), (7, 18), ((-50, 50), (0, 46), (-9, 9)), 66, .30, 9, lambda p: not (abs(p.z - 1.5) < 2.6 and p.y < 14)); R = G.Rain(240, 8); k = st.lamp((10, 2, 12), 1, 4, (.70, .82, 1))
     def go(t, T):
         f, g = strike(t, .15, 4) + 1.1 * strike(t, 2.55, 12), .7 * strike(t, 1.5, 5); sway(M, T, -5 + 2 * math.sin(t), 0); st.set(None, f, g, 14 * t); k.data.energy = 2600; u = ease(t / 4.45, .5); cam.at(path(u, (2.55, 1.6, 1.62), (2.1, 4.8, 1.78), (1.9, 8.2, 2.15)), path(u, (.15, 9, 1.35), (.0, 12.4, 1.6), (-.35, 14.5, 1.75)), 6 - 8 * u, .05, T, focus=6.0 - 2 * u); W.set(t, cam.p, .5 + 1.5 * f + g); R.set(t, cam.p, .12 + .5 * f)
     return go
@@ -109,7 +110,7 @@ def b_rack():   # inside, before the doors open
 
 
 def b_doors():   # the doors lift and red light spills into the storm
-    st = G.Stage("storm", .7, 1.0); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(24, 4.5); W = G.Wisps(12, (.40, .43, .50), (7, 18), ((-40, 40), (8, 34), (-14, 14)), 80, .34, 15); R = G.Rain(220, 21, ((-7, 7), (-5, 5), (-5, 5))); lm = bsdf(MC["g_bay"]).inputs["Emission Strength"]; area((6, 9, 1.5), (0, 1, -.2), 2, 260, (.62, .78, 1)); red = [area((x, .80, .45), (x, 3, -1.2), .9, 0, (1, .05, .02), M["root"]) for x in (-.9, 1.1)]
+    st = G.Stage("storm", .7, 1.0); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(24, 4.5); st.bolt((-3.2, -3), -.25, 1500, 12); W = G.Wisps(12, (.40, .43, .50), (7, 18), ((-40, 40), (8, 34), (-14, 14)), 80, .34, 15); R = G.Rain(220, 21, ((-7, 7), (-5, 5), (-5, 5))); lm = bsdf(MC["g_bay"]).inputs["Emission Strength"]; area((6, 9, 1.5), (0, 1, -.2), 2, 260, (.62, .78, 1)); red = [area((x, .80, .45), (x, 3, -1.2), .9, 0, (1, .05, .02), M["root"]) for x in (-.9, 1.1)]
     def go(t, T):
         k = smooth(.12, 1.20, t); sway(M, T, 6, 0); f = strike(t, 1.02, 31); st.set(None, f, .5 * f, 14 * t); M["open"](k); A.leak_show(k < .03); bsdf(leak).inputs["Emission Strength"].default_value = 150; lm.default_value = 34
         for l in red: l.data.energy = 60 * smooth(.30, .85, k)
@@ -121,7 +122,7 @@ def b_many(wire=False):
     st = G.Stage("storm", 1.35, 1.15) if not wire else None; M = A.mothership(True); M["open"](1); sw = Swarm(46, .02, .052); cam = Cam(26, None)
     for e, *_ in M["racks"]: e.hide_render = False
     if wire: hologram()
-    else: W = G.Wisps(20, (.42, .45, .52), (9, 24), ((-60, 60), (-30, 40), (-24, 12)), 80, .30, 17, lambda p: (p - V((-6, 9, -4))).length > 13); bsdf(MC["g_bay"]).inputs["Emission Strength"].default_value = 30; area((3, 11, -5), (0, 1, 0), 4, 900, (.55, .74, 1))
+    else: W = G.Wisps(20, (.42, .45, .52), (9, 24), ((-60, 60), (-30, 40), (-24, 12)), 80, .30, 17, lambda p: (p - V((-6, 9, -4))).length > 13); bsdf(MC["g_bay"]).inputs["Emission Strength"].default_value = 30; sunlamp((5, 14, -6), .9, (.55, .74, 1)); st.bolt((-6, -11), .28, 1500, 17)
     def go(t, T):
         sway(M, T, 3, 0); M["root"].location = (0, 0, 0); M["root"].rotation_euler = (0, 0, 0)
         if wire: sw.set(t * .72 - .1); u = ease(t / 4.75, .4); a = rad(118 - 62 * u); cam.at((24 * math.cos(a) + 1, 25 * math.sin(a), 3.6 - 7.6 * u), (-.8 + 1.6 * u, 1.6, -1.2 - .5 * u), 0, .0, T, lens=27); return
@@ -214,20 +215,20 @@ def hologram():   # turns everything into the line-drawn look of a computer anim
 
 
 def b_net():   # many machines acting as one
-    st = G.Stage("storm", 1.3, 1.1); M = A.mothership(False); cam = Cam(30); r = random.Random(4); D = []; W = G.Wisps(14, (.42, .45, .52), (12, 30), ((-80, 80), (-50, 50), (-34, -10)), 60, .28, 27)
+    st = G.Stage("storm", 1.3, 1.1); M = A.mothership(False); cam = Cam(30); st.bolt((-6, -27), .1, 1700, 14); r = random.Random(4); D = []; W = G.Wisps(14, (.42, .45, .52), (12, 30), ((-80, 80), (-50, 50), (-34, -10)), 60, .28, 27)
     for ring, (n, rx, ry, z) in enumerate(((7, 9, 11, -2.2), (11, 16, 18.5, -4.4), (16, 25, 27, -7.0))):
         for i in range(n): a = (i + .5 * (ring % 2)) / n * 2 * pi; e, w, p = A.get_drone(None, 0.0); e.scale = (1.5,) * 3; D.append((e, p, V((rx * math.cos(a) + r.uniform(-1, 1), ry * math.sin(a) + r.uniform(-1, 1), z + r.uniform(-.8, .8))), r.uniform(0, 6), ring))
     pts = [V((0, 0, -.9))] + [d[2] for d in D]; links = set()
     for i, p in enumerate(pts):
         near = sorted(range(len(pts)), key=lambda j: (pts[j] - p).length)[1:4 if i else 8]; links |= {(min(i, j), max(i, j)) for j in near}
-    links = sorted(links); lm = glow("link", (.12, .45, 1), 3.2); pm = glow("pulse", (.65, .85, 1), 40); lk = []
+    links = sorted(links); lm = glow("link", (.10, .42, 1), 1.5); pm = glow("pulse", (.65, .85, 1), 40); lk = []
     cy = tube([(0, 0, 0), (0, 0, 1)], 1, lm, None, smooth=False); cy.hide_render = True; ps = lathe([(0, -1), (.7, -.7), (1, 0), (.7, .7), (0, 1)], pm, seg=12); ps.hide_render = True
     for a, b in links: o = add(cy.copy()); o.hide_render = False; q = add(ps.copy()); q.hide_render = False; o.visible_shadow = q.visible_shadow = False; lk.append((o, q, a, b, r.uniform(0, 1), min(pts[a].length, pts[b].length)))
     def go(t, T):
         sway(M, T, 0, 0); f = strike(t, 2.75, 61); st.set(None, f, .6 * f, 14 * t); P_ = [V((0, 0, -.9))]
         for e, p, q, ph, ring in D: x = q + V((.5 * math.sin(t * .8 + ph), .4 * math.sin(t * 1.1 + ph * 2), .35 * math.sin(t * 1.4 + ph))); e.location = x; e.rotation_euler = (rad(5) * math.sin(t * 1.1 + ph), 0, rad(2) * math.sin(t + ph)); p.rotation_euler = (T * 50 + ph, 0, 0); P_.append(x)
         for o, q, a, b, ph, d0 in lk:
-            k = smooth(.25 + d0 * .055, .60 + d0 * .055, t); p, d = P_[a], P_[b] - P_[a]; o.location = p; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y"); o.scale = (.018, .018, d.length * max(k, .001)); s = (t * .9 + ph) % 1; q.location = p + d * s; q.scale = (.075,) * 3; q.hide_render = k < .99
+            k = smooth(.25 + d0 * .055, .60 + d0 * .055, t); p, d = P_[a], P_[b] - P_[a]; o.location = p; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y"); o.scale = (.013, .013, d.length * max(k, .001)); s = (t * .9 + ph) % 1; q.location = p + d * s; q.scale = (.075,) * 3; q.hide_render = k < .99
         u = ease(t / 6.35, .5); cam.at(path(u, (17, 12, -1.5), (4, 27, 9), (-22, 25, 21), (-37, 9, 27)), path(u, (2, 2, -2), (1, 0, -2.6), (2, 0, -3.4)), 4 - 4 * u, .06, T); W.set(t, cam.p, .6 + f)
     return go
 

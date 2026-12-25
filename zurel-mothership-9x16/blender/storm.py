@@ -69,6 +69,6 @@ def field(seed=4, near=130, n=34, floor=-250, lid=False):   # the cloudscape rou
         a = (i + r.uniform(-.4, .4)) / n * 2 * pi * 3; d = (520, 1250, 2300)[i % 3] * r.uniform(.8, 1.25); s = (430, 900, 1700)[i % 3] * r.uniform(.75, 1.2); k = ("heapA", "heapB", "tower")[r.choice((0, 1, 1, 0) if i % 3 == 0 else (0, 1, 2, 2))]; p = (d * math.cos(a), d * math.sin(a), floor - s * .16)
         if abs(p[1]) > s * .5 + near or d > 1800: out.append(cloud(k, p, s, r.uniform(0, 6.28), r.uniform(.8, 1.05)))
     if lid:   # the underside of the storm, hanging overhead
-        for i in range(-1, 2):
-            for j in range(-1, 2): o = cloud("deck", (i * 2500 + 500 * (j % 2), j * 2500, 1150 + r.uniform(-60, 60)), 3200, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.3, .3), -1.3, m=vol_mat("lid", col=(.52, .56, .62)), step=30); o.visible_shadow = False; out.append(o)
+        for i in range(-2, 3):
+            for j in range(-2, 3): o = cloud("deck", (i * 2500 + 500 * (j % 2), j * 2500, 1650 + r.uniform(-60, 60)), 3200, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.3, .3), -.8, m=vol_mat("lid", k=.045, col=(.36, .40, .47)), step=30); o.visible_shadow = False; out.append(o)
     return out
