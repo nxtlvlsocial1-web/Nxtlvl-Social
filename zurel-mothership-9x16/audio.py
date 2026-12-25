@@ -38,7 +38,7 @@ PING = onsets('sonar', 1.0, 3)[0]
 # radar room
 put('rumble', 0, 3.5, 3, -36, hi=260, fi=.05, fo=.1, wide=.01); [ping(t) for t in (.10, 2.2)]; put('whooshdeep3', 2.35, 1.15, 0, -15, fi=.5, fo=.1); put('data', 0.0, 2.4, 0, -41, lo=900, fo=.8)
 # out into the storm
-thunder(3.42, -8.5, 'th06', 0, 3.6); thunder(3.97, -11, 'th07', 1, 3); jet(3.35, 12.75, -21); wind(3.35, 14.7, -24)
+thunder(3.36, -15, 'th07', 1, 2.6); thunder(4.36, -8.5, 'th06', 0, 3.6); jet(3.35, 12.75, -21); wind(3.35, 14.7, -24)
 thunder(5.05, -16, 'th07', 0, 2.8, hi=2500); thunder(6.30, -20, 'th11', 0, 2.5, hi=900, sub=False); thunder(8.42, -13, 'th06', 2, 2.8, hi=4000); thunder(10.85, -13.5, 'th06', 1, 2.8)
 put('jby', 4.75, 3.6, 8.6, -19, -.5, .4, 1.2, pan2=.5); put('swooshwind', 8.25, 1.2, 0, -21, -.4, pan2=.4); put('whooshair', 11.6, 1.0, 0, -25, .4, pan2=-.4)
 jet(12.65, 17.35, -23, hi=1900); put('servo', 13.10, .72, 21.0, -23, .1, .05, .12, lo=350, hi=5000, rate=1.5); put('cricket', 13.80, None, 0, -24); thunder(13.70, -19, 'th11', 0, 2.4, hi=1100, sub=False); thunder(15.25, -18, 'th07', 2, 2.4, hi=1500)
