@@ -215,7 +215,7 @@ def hologram():   # turns everything into the line-drawn look of a computer anim
 
 
 def b_net():   # many machines acting as one
-    st = G.Stage("storm", 1.3, 1.1, .75); M = A.mothership(False); cam = Cam(30); st.bolt((-6, -27), .1, 1700, 14); r = random.Random(4); D = []; W = G.Wisps(14, (.42, .45, .52), (12, 30), ((-80, 80), (-50, 50), (-34, -10)), 60, .28, 27)
+    st = G.Stage("storm", 1.3, 1.1, .75); M = A.mothership(False); cam = Cam(30); r = random.Random(4); D = []; W = G.Wisps(14, (.42, .45, .52), (12, 30), ((-80, 80), (-50, 50), (-34, -10)), 60, .28, 27)
     for ring, (n, rx, ry, z) in enumerate(((7, 9, 11, -2.2), (11, 16, 18.5, -4.4), (16, 25, 27, -7.0))):
         for i in range(n): a = (i + .5 * (ring % 2)) / n * 2 * pi; e, w, p = A.get_drone(None, 0.0); e.scale = (1.5,) * 3; D.append((e, p, V((rx * math.cos(a) + r.uniform(-1, 1), ry * math.sin(a) + r.uniform(-1, 1), z + r.uniform(-.8, .8))), r.uniform(0, 6), ring))
     pts = [V((0, 0, -.9))] + [d[2] for d in D]; links = set()
@@ -261,8 +261,12 @@ def pose(go, S, f, t0):   # real motion blur: every moving part gets two keys ei
     go(f / FPS - t0, f / FPS); mid = snap()
     for o in obs:
         A0, A1 = got[0][o], got[1][o]
+        if o.rotation_mode == "QUATERNION":   # same turn, opposite sign: without this the blur spins the long way round
+            if sum(x * y for x, y in zip(A0[1], A1[1])) < 0: A1 = (A1[0], tuple(-x for x in A1[1]), A1[2])
+        else: A1 = (A1[0], tuple(y - 2 * pi * round((y - x) / (2 * pi)) if abs(y - x) > 5 else y for x, y in zip(A0[1], A1[1])), A1[2])
         if max(abs(x - y) for p, q in zip(A0, A1) for x, y in zip(p, q)) < 1e-6 and o not in KEYS: continue
-        if (V(A0[0]) - V(A1[0])).length > 12: A0 = A1 = mid[o]   # it wrapped round to the far side: no streak
+        g_ = (V(A0[0]) - V(A1[0])).length
+        if g_ > 12 or (g_ > .8 and ((V(A0[0]) + V(A1[0])) / 2 - V(mid[o][0])).length > .3 * g_): A0 = A1 = mid[o]   # it wrapped round to the far side: no streak
         ch = ("location", "rotation_quaternion" if o.rotation_mode == "QUATERNION" else "rotation_euler", "scale")
         if o not in KEYS:
             o.animation_data_create(); ac = bpy.data.actions.new("mb"); o.animation_data.action = ac
