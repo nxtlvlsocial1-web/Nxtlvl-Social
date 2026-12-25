@@ -30,7 +30,7 @@ def tiled(shape, cell, seed, n=160):   # periodic billowy noise, repeated over t
 
 def billow(shape, cell, seed, o=6, g=.56):
     out, a, t = 0, 1, 0
-    for k in range(o): c = max(3.4, cell / 2.1 ** k); out = out + (tiled(shape, c, seed + k) if c < 26 else lattice(shape, c, seed + k, "worley")) * a; t += a; a *= g
+    for k in range(o): c = max(3.4, cell / 2.1 ** k); out = out + tiled(shape, c, seed + k, 160 if c < 26 else round(4 * c)) * a; t += a; a *= g
     return out / t
 
 
