@@ -19,9 +19,18 @@ def lattice(shape, cell, seed, kind):   # trilinear value noise, or billowy (inv
     return 1 - np.sqrt(best)
 
 
-def billow(shape, cell, seed, o=5, g=.52):
+def tiled(shape, cell, seed, n=160):   # periodic billowy noise, repeated over the grid
+    m = max(2, round(n / cell)); c = n / m; r = np.random.default_rng(seed); p = r.random((m, m, m, 3)).astype(np.float32); a = np.arange(n, dtype=np.float32) / c; i = a.astype(int); f = a - i; best = np.full((n, n, n), 9, np.float32)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                q = p[np.ix_((i + dx) % m, (i + dy) % m, (i + dz) % m)]; np.minimum(best, (q[..., 0] + dx - f[:, None, None]) ** 2 + (q[..., 1] + dy - f[None, :, None]) ** 2 + (q[..., 2] + dz - f[None, None, :]) ** 2, out=best)
+    t = 1 - np.sqrt(best); return np.tile(t, [-(-k // n) for k in shape])[:shape[0], :shape[1], :shape[2]]
+
+
+def billow(shape, cell, seed, o=6, g=.56):
     out, a, t = 0, 1, 0
-    for k in range(o): out = out + lattice(shape, max(3.0, cell / 2.1 ** k), seed + k, "worley") * a; t += a; a *= g
+    for k in range(o): c = max(3.4, cell / 2.1 ** k); out = out + (tiled(shape, c, seed + k) if c < 26 else lattice(shape, c, seed + k, "worley")) * a; t += a; a *= g
     return out / t
 
 
@@ -43,9 +52,9 @@ def heap(seed, n, cx, cy, spread, z0, top, r0):   # cauliflower: big blobs low, 
 
 if __name__ == "__main__":
     want = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    J = dict(tower=lambda: cloud("tower", (288, 288, 384), heap(3, 26, .375, .375, .20, .12, .86, .17), 11, base=.06),
-             heapA=lambda: cloud("heapA", (384, 300, 220), heap(5, 14, .34, .38, .17, .14, .42, .15) + heap(6, 14, .64, .40, .16, .12, .34, .13), 23, base=.05),
-             heapB=lambda: cloud("heapB", (384, 340, 170), heap(8, 12, .30, .42, .16, .12, .30, .12) + heap(9, 12, .60, .46, .20, .10, .26, .13), 37, base=.04),
-             deck=lambda: cloud("deck", (512, 512, 124), [(x, y, .085 + .02 * np.sin(x * 19 + y * 13), .10 + .035 * np.sin(x * 31 - y * 17)) for x in np.arange(.10, .95, .095) for y in np.arange(.10, .95, .095)], 41, rough=.62, edge=.09),
+    J = dict(tower=lambda: cloud("tower", (400, 400, 532), heap(3, 26, .375, .375, .20, .12, .86, .17), 11, base=.06),
+             heapA=lambda: cloud("heapA", (560, 438, 320), heap(5, 14, .34, .38, .17, .14, .42, .15) + heap(6, 14, .64, .40, .16, .12, .34, .13), 23, base=.05),
+             heapB=lambda: cloud("heapB", (560, 496, 248), heap(8, 12, .30, .42, .16, .12, .30, .12) + heap(9, 12, .60, .46, .20, .10, .26, .13), 37, base=.04),
+             deck=lambda: cloud("deck", (720, 720, 172), [(x, y, .085 + .02 * np.sin(x * 19 + y * 13), .10 + .035 * np.sin(x * 31 - y * 17)) for x in np.arange(.10, .95, .095) for y in np.arange(.10, .95, .095)], 41, rough=.62, edge=.09),
              wisp=lambda: cloud("wisp", (256, 200, 120), heap(12, 9, .5, .39, .26, .12, .33, .11), 53, dense=.35, edge=.5, rough=.8))
     for k in want or J: J[k]()
