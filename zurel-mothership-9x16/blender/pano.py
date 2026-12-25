@@ -2,7 +2,7 @@
 import sys, os, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *; import storm as T
 a = sys.argv[sys.argv.index("--") + 1:]; look, layer = a[0], a[1]; W = int(a[2]) if len(a) > 2 else 8192; spp = int(a[3]) if len(a) > 3 else 40; O = os.path.abspath(os.path.join(AS, "sky")); os.makedirs(O, exist_ok=True)
-kit.reset(W, W // 2, spp); S = kit.S; c = S.cycles; c.volume_bounces = 7; c.max_bounces = 8; c.volume_step_rate = 1; c.volume_max_steps = 256; c.use_light_tree = False; c.adaptive_threshold = .02; S.view_settings.view_transform = "Raw"; S.view_settings.look = "None"; S.view_settings.exposure = 0; c.use_auto_tile = True; c.tile_size = 2048; c.denoising_use_gpu = False
+kit.reset(W, W // 2, spp); S = kit.S; c = S.cycles; c.volume_bounces = 7; c.max_bounces = 8; c.volume_step_rate = 1; c.volume_max_steps = 256; c.use_light_tree = False; c.time_limit = float(os.environ.get('LIMIT', 5400)); c.adaptive_threshold = .02; S.view_settings.view_transform = "Raw"; S.view_settings.look = "None"; S.view_settings.exposure = 0; c.use_auto_tile = True; c.tile_size = 2048; c.denoising_use_gpu = False
 LOOKS = dict(storm=dict(sun=(-.80, .50, .085), glow=2.0, amb=.62, seed=4, n=24, floor=-240, lid=True), dawn=dict(sun=(.62, .72, .16), glow=2.4, amb=1.5, seed=19, n=18, floor=-300, lid=False))
 q = LOOKS[look]
 if layer == "depth":   # a cloud that glows with its own distance: what comes out is how far away it is

@@ -282,6 +282,7 @@ def main():
     cur = None; go = None
     for f in fr:
         fp = os.path.join(out, f"{f:04d}.png")
+        if os.path.exists(os.path.join(out, "STOP")): print("DONE stopped by file", flush=True); return
         if os.path.exists(fp) or f >= TOTAL: continue
         s = shot_of(f)
         if s != cur: go = start(SHOTS[s][0], W, H, spp); cur = s
