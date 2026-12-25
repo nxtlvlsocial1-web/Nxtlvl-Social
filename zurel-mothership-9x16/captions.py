@@ -62,7 +62,7 @@ for i, g in enumerate(G):
         if key: out.append(f"Dialogue: 1,{ts(s)},{ts(end)},Box,,0,0,0,,{{\\an5\\pos({c:.0f},{Y + 3}){pop}\\p1}}{rrect(round(wd + PAD * 2), 104)}{{\\p0}}")
         out.append(f"Dialogue: 2,{ts(s)},{ts(end)},{'Key' if key else 'Cap'},,0,0,0,,{{\\an5\\pos({c:.0f},{Y}){pop}}}{w}")
 def tag(a, b, s, y=1448, st='Tag'): out.append(f"Dialogue: 1,{ts(a)},{ts(b)},{st},,0,0,0,,{{\\an5\\pos(540,{y})\\fad(140,{0 if st == 'End' else 140})}}{s}")
-tag(5.9, 8.2, 'JIUTIAN  /  AVIC, CHINA'); tag(8.6, 10.1, 'MAX TAKE-OFF WEIGHT  16 T'); tag(10.3, 12.6, 'WINGSPAN  25 M'); tag(13.0, 14.6, 'UNCREWED'); tag(17.6, 20.7, 'ILLUSTRATIVE BAY LAYOUT'); tag(20.95, 25.0, 'ILLUSTRATIVE: RELEASE NOT PUBLICLY DEMONSTRATED')
+tag(5.9, 8.2, 'JIUTIAN  /  AVIC, CHINA'); tag(8.6, 10.1, 'MAX TAKE-OFF WEIGHT  16 T'); tag(10.3, 12.6, 'WINGSPAN  25 M'); tag(13.0, 14.6, 'UNCREWED'); tag(17.6, 20.7, 'ILLUSTRATIVE BAY LAYOUT'); tag(20.95, 25.0, r'ILLUSTRATIVE\NRELEASE NOT PUBLICLY DEMONSTRATED')
 tag(25.3, 27.4, 'MODULE  /  CARGO'); tag(27.55, 28.8, 'MODULE  /  TERRAIN MAPPING'); tag(28.95, 31.0, 'MODULE  /  SIGNAL RELAY'); tag(33.8, 36.4, 'FIRST FLIGHT  11 DEC 2025'); tag(36.8, 41.2, 'RELEASE SHOWN IN ANIMATION ONLY'); tag(41.5, 47.5, 'ILLUSTRATIVE'); tag(52.15, 53.8, 'ENGINEERED FOR THE MISSION', 1512, 'End')
 open(f'{H}/captions.ass', 'w', encoding='utf-8').write(f"""[Script Info]
 ScriptType: v4.00+
@@ -77,8 +77,8 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,{FAM},{EM*K:.1f},&H00FAF7F5,&H00FAF7F5,&H60000000,&H90000000,-1,0,0,0,100,100,0,0,1,2.5,3,5,0,0,0,1
 Style: Key,{FAM},{EM*K:.1f},&H001F1206,&H001F1206,&HFF000000,&HFF000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
 Style: Box,{FAM},20,&H00FFB773,&H00FFB773,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
-Style: Tag,{MF},{30*MK:.1f},&H00FAF7F5,&H00FAF7F5,&H50000000,&H90000000,0,0,0,0,100,100,1.5,0,1,2,2,5,0,0,0,1
-Style: End,{MF},{34*MK:.1f},&H00FFB773,&H00FFB773,&H50000000,&H90000000,0,0,0,0,100,100,3,0,1,0,0,5,0,0,0,1
+Style: Tag,{MF},{37*MK:.1f},&H00FAF7F5,&H00FAF7F5,&H30000000,&H70000000,-1,0,0,0,100,100,1.2,0,1,2.5,3,5,0,0,0,1
+Style: End,{MF},{37*MK:.1f},&H00FFB773,&H00FFB773,&H50000000,&H90000000,0,0,0,0,100,100,3,0,1,0,0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
