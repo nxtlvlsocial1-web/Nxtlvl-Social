@@ -16,6 +16,9 @@ def cap(key, n):
     T = json.load(open(os.path.join(ROOT, "stories", f"{key}_parts.json")))["titles"]
     parts = P["parts"]; N = len(parts); p = parts[n - 1]
     nxt = T[n].replace("\\N", " ") if n < N else None
+    if nxt and nxt.isupper():   # on-screen titles in capitals read as shouting in a caption: use title case there
+        small = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"}
+        nxt = " ".join(w.capitalize() if i == 0 or w.lower() not in small else w.lower() for i, w in enumerate(nxt.split()))
     lines = [p["hook"], "", p["body"], "",
              f"Part {n} of {N}: {P['series']}, told in 3D. An animated retelling of real events; the scenes are dramatized.", ""]
     if nxt:

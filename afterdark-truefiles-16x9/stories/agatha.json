@@ -85,7 +85,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "NEWLANDS CORNER, SURREY  \u00b7  DEC 4, 1926",
+     "text": "NEWLANDS CORNER, SURREY  ·  DEC 4, 1926",
      "at": 0
     }
    ]
@@ -161,7 +161,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "SUNNINGDALE, BERKSHIRE  \u00b7  1926",
+     "text": "SUNNINGDALE, BERKSHIRE  ·  1926",
      "at": 0
     }
    ]
@@ -406,7 +406,7 @@
    "ov": [
     {
      "kind": "fact",
-     "text": "\u00a3100",
+     "text": "£100",
      "sub": "reward offered by one newspaper",
      "at": 9,
      "x": 1380
@@ -457,7 +457,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "HARROGATE, YORKSHIRE  \u00b7  DECEMBER 1926",
+     "text": "HARROGATE, YORKSHIRE  ·  DECEMBER 1926",
      "at": 0
     },
     {
@@ -532,7 +532,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "HARROGATE  \u00b7  TUESDAY, DEC 14, 1926",
+     "text": "HARROGATE  ·  TUESDAY, DEC 14, 1926",
      "at": 0
     }
    ]
@@ -688,6 +688,15 @@
   }
  ],
  "teaser_dy": {
-  "1": -260
- }
+  "1": -260,
+  "4": -200
+ },
+ "cap_y": [
+  {
+   "s": 173.0,
+   "e": 177.2,
+   "y": 1480,
+   "why": "the missing poster's portrait"
+  }
+ ]
 }
