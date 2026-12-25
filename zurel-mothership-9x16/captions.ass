@@ -1,0 +1,171 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Barlow Condensed,134.9,&H00FAF7F5,&H00FAF7F5,&H60000000,&H90000000,-1,0,0,0,100,100,0,0,1,2.5,3,5,0,0,0,1
+Style: Key,Barlow Condensed,134.9,&H001F1206,&H001F1206,&HFF000000,&HFF000000,-1,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Box,Barlow Condensed,20,&H00FFB773,&H00FFB773,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Tag,IBM Plex Mono Medium,39.0,&H00FAF7F5,&H00FAF7F5,&H50000000,&H90000000,0,0,0,0,100,100,1.5,0,1,2,2,5,0,0,0,1
+Style: End,IBM Plex Mono Medium,44.2,&H00FFB773,&H00FFB773,&H50000000,&H90000000,0,0,0,0,100,100,3,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.12,0:00:01.28,Cap,,0,0,0,,{\an5\pos(398,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ON
+Dialogue: 1,0:00:00.30,0:00:01.28,Box,,0,0,0,,{\an5\pos(602,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 277 0 b 286 0 286 0 286 9 l 286 95 b 286 104 286 104 277 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:00.30,0:00:01.28,Key,,0,0,0,,{\an5\pos(602,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}RADAR,
+Dialogue: 2,0:00:01.29,0:00:03.30,Cap,,0,0,0,,{\an5\pos(212,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THIS
+Dialogue: 2,0:00:01.52,0:00:03.30,Cap,,0,0,0,,{\an5\pos(353,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IS
+Dialogue: 2,0:00:01.69,0:00:03.30,Cap,,0,0,0,,{\an5\pos(484,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ONE
+Dialogue: 2,0:00:02.10,0:00:03.30,Cap,,0,0,0,,{\an5\pos(765,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AIRCRAFT.
+Dialogue: 2,0:00:03.47,0:00:04.68,Cap,,0,0,0,,{\an5\pos(380,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}LOOK
+Dialogue: 1,0:00:03.65,0:00:04.68,Box,,0,0,0,,{\an5\pos(646,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 312 0 b 321 0 321 0 321 9 l 321 95 b 321 104 321 104 312 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:03.65,0:00:04.68,Key,,0,0,0,,{\an5\pos(646,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}CLOSER.
+Dialogue: 2,0:00:04.88,0:00:06.98,Cap,,0,0,0,,{\an5\pos(201,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}CHINA
+Dialogue: 2,0:00:05.26,0:00:06.98,Cap,,0,0,0,,{\an5\pos(447,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}CALLS
+Dialogue: 2,0:00:05.61,0:00:06.98,Cap,,0,0,0,,{\an5\pos(619,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IT
+Dialogue: 1,0:00:05.78,0:00:06.98,Box,,0,0,0,,{\an5\pos(834,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 327 0 b 336 0 336 0 336 9 l 336 95 b 336 104 336 104 327 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:05.78,0:00:06.98,Key,,0,0,0,,{\an5\pos(834,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}JIUTIAN.
+Dialogue: 2,0:00:06.99,0:00:08.46,Cap,,0,0,0,,{\an5\pos(355,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}NINE
+Dialogue: 2,0:00:07.39,0:00:08.46,Cap,,0,0,0,,{\an5\pos(638,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}HEAVENS.
+Dialogue: 1,0:00:08.47,0:00:10.12,Box,,0,0,0,,{\an5\pos(374,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 320 0 b 329 0 329 0 329 9 l 329 95 b 329 104 329 104 320 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:08.47,0:00:10.12,Key,,0,0,0,,{\an5\pos(374,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SIXTEEN
+Dialogue: 1,0:00:09.14,0:00:10.12,Box,,0,0,0,,{\an5\pos(703,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 324 0 b 333 0 333 0 333 9 l 333 95 b 333 104 333 104 324 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:09.14,0:00:10.12,Key,,0,0,0,,{\an5\pos(703,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}TONNES.
+Dialogue: 2,0:00:10.13,0:00:11.45,Cap,,0,0,0,,{\an5\pos(282,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}WINGS
+Dialogue: 1,0:00:10.73,0:00:11.45,Box,,0,0,0,,{\an5\pos(670,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 509 0 b 518 0 518 0 518 9 l 518 95 b 518 104 518 104 509 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:10.73,0:00:11.45,Key,,0,0,0,,{\an5\pos(670,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}TWENTY-FIVE
+Dialogue: 1,0:00:11.46,0:00:12.86,Box,,0,0,0,,{\an5\pos(378,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 300 0 b 309 0 309 0 309 9 l 309 95 b 309 104 309 104 300 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:11.46,0:00:12.86,Key,,0,0,0,,{\an5\pos(378,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}METRES
+Dialogue: 2,0:00:11.82,0:00:12.86,Cap,,0,0,0,,{\an5\pos(693,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ACROSS.
+Dialogue: 2,0:00:12.94,0:00:14.79,Cap,,0,0,0,,{\an5\pos(180,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AND
+Dialogue: 1,0:00:13.16,0:00:14.79,Box,,0,0,0,,{\an5\pos(422,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 304 0 b 313 0 313 0 313 9 l 313 95 b 313 104 313 104 304 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:13.16,0:00:14.79,Key,,0,0,0,,{\an5\pos(422,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}NOBODY
+Dialogue: 2,0:00:13.68,0:00:14.79,Cap,,0,0,0,,{\an5\pos(640,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ON
+Dialogue: 2,0:00:13.86,0:00:14.79,Cap,,0,0,0,,{\an5\pos(844,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BOARD.
+Dialogue: 2,0:00:14.80,0:00:16.00,Cap,,0,0,0,,{\an5\pos(226,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BUT
+Dialogue: 2,0:00:14.95,0:00:16.00,Cap,,0,0,0,,{\an5\pos(392,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 2,0:00:15.04,0:00:16.00,Cap,,0,0,0,,{\an5\pos(579,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}REAL
+Dialogue: 2,0:00:15.40,0:00:16.00,Cap,,0,0,0,,{\an5\pos(811,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}STORY
+Dialogue: 2,0:00:16.01,0:00:17.40,Cap,,0,0,0,,{\an5\pos(316,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IS
+Dialogue: 2,0:00:16.17,0:00:17.40,Cap,,0,0,0,,{\an5\pos(413,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IN
+Dialogue: 2,0:00:16.27,0:00:17.40,Cap,,0,0,0,,{\an5\pos(534,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ITS
+Dialogue: 1,0:00:16.48,0:00:17.40,Box,,0,0,0,,{\an5\pos(707,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 200 0 b 209 0 209 0 209 9 l 209 95 b 209 104 209 104 200 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:16.48,0:00:17.40,Key,,0,0,0,,{\an5\pos(707,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SIDE.
+Dialogue: 2,0:00:17.41,0:00:18.43,Cap,,0,0,0,,{\an5\pos(296,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}A
+Dialogue: 1,0:00:17.48,0:00:18.43,Box,,0,0,0,,{\an5\pos(490,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 307 0 b 316 0 316 0 316 9 l 316 95 b 316 104 316 104 307 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:17.48,0:00:18.43,Key,,0,0,0,,{\an5\pos(490,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}MISSION
+Dialogue: 1,0:00:17.92,0:00:18.43,Box,,0,0,0,,{\an5\pos(734,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 168 0 b 177 0 177 0 177 9 l 177 95 b 177 104 177 104 168 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:17.92,0:00:18.43,Key,,0,0,0,,{\an5\pos(734,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BAY,
+Dialogue: 2,0:00:18.44,0:00:19.33,Cap,,0,0,0,,{\an5\pos(352,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}DESIGNED
+Dialogue: 2,0:00:18.89,0:00:19.33,Cap,,0,0,0,,{\an5\pos(598,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}TO
+Dialogue: 2,0:00:18.97,0:00:19.33,Cap,,0,0,0,,{\an5\pos(786,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}CARRY
+Dialogue: 1,0:00:19.34,0:00:20.87,Box,,0,0,0,,{\an5\pos(375,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 342 0 b 351 0 351 0 351 9 l 351 95 b 351 104 351 104 342 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:19.34,0:00:20.87,Key,,0,0,0,,{\an5\pos(375,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SMALLER
+Dialogue: 1,0:00:19.85,0:00:20.87,Box,,0,0,0,,{\an5\pos(715,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 323 0 b 332 0 332 0 332 9 l 332 95 b 332 104 332 104 323 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:19.85,0:00:20.87,Key,,0,0,0,,{\an5\pos(715,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}DRONES.
+Dialogue: 2,0:00:20.92,0:00:22.34,Cap,,0,0,0,,{\an5\pos(291,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 2,0:00:21.02,0:00:22.34,Cap,,0,0,0,,{\an5\pos(504,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}DOORS
+Dialogue: 1,0:00:21.46,0:00:22.34,Box,,0,0,0,,{\an5\pos(752,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 230 0 b 239 0 239 0 239 9 l 239 95 b 239 104 239 104 230 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:21.46,0:00:22.34,Key,,0,0,0,,{\an5\pos(752,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}OPEN.
+Dialogue: 2,0:00:22.46,0:00:23.67,Cap,,0,0,0,,{\an5\pos(268,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AND
+Dialogue: 2,0:00:22.63,0:00:23.67,Cap,,0,0,0,,{\an5\pos(439,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ONE
+Dialogue: 2,0:00:22.99,0:00:23.67,Cap,,0,0,0,,{\an5\pos(711,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AIRCRAFT
+Dialogue: 2,0:00:23.68,0:00:25.17,Cap,,0,0,0,,{\an5\pos(419,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BECOMES
+Dialogue: 1,0:00:24.15,0:00:25.17,Box,,0,0,0,,{\an5\pos(717,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 236 0 b 245 0 245 0 245 9 l 245 95 b 245 104 245 104 236 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:24.15,0:00:25.17,Key,,0,0,0,,{\an5\pos(717,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}MANY.
+Dialogue: 2,0:00:25.18,0:00:26.18,Cap,,0,0,0,,{\an5\pos(292,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}CHANGE
+Dialogue: 2,0:00:25.51,0:00:26.18,Cap,,0,0,0,,{\an5\pos(530,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 1,0:00:25.58,0:00:26.18,Box,,0,0,0,,{\an5\pos(777,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 324 0 b 333 0 333 0 333 9 l 333 95 b 333 104 333 104 324 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:25.58,0:00:26.18,Key,,0,0,0,,{\an5\pos(777,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}MODULE,
+Dialogue: 2,0:00:26.19,0:00:26.61,Cap,,0,0,0,,{\an5\pos(363,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AND
+Dialogue: 2,0:00:26.43,0:00:26.61,Cap,,0,0,0,,{\an5\pos(498,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IT
+Dialogue: 2,0:00:26.50,0:00:26.61,Cap,,0,0,0,,{\an5\pos(674,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}COULD
+Dialogue: 2,0:00:26.62,0:00:27.59,Cap,,0,0,0,,{\an5\pos(399,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}HAUL
+Dialogue: 1,0:00:26.87,0:00:27.59,Box,,0,0,0,,{\an5\pos(646,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 275 0 b 284 0 284 0 284 9 l 284 95 b 284 104 284 104 275 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:26.87,0:00:27.59,Key,,0,0,0,,{\an5\pos(646,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}CARGO,
+Dialogue: 2,0:00:27.60,0:00:28.54,Cap,,0,0,0,,{\an5\pos(363,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}MAP
+Dialogue: 1,0:00:27.87,0:00:28.54,Box,,0,0,0,,{\an5\pos(628,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 348 0 b 357 0 357 0 357 9 l 357 95 b 357 104 357 104 348 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:27.87,0:00:28.54,Key,,0,0,0,,{\an5\pos(628,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}TERRAIN,
+Dialogue: 2,0:00:28.55,0:00:29.22,Cap,,0,0,0,,{\an5\pos(313,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}OR
+Dialogue: 2,0:00:28.81,0:00:29.22,Cap,,0,0,0,,{\an5\pos(494,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BRING
+Dialogue: 2,0:00:29.04,0:00:29.22,Cap,,0,0,0,,{\an5\pos(721,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BACK
+Dialogue: 2,0:00:29.23,0:00:29.76,Cap,,0,0,0,,{\an5\pos(399,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}A
+Dialogue: 1,0:00:29.28,0:00:29.76,Box,,0,0,0,,{\an5\pos(577,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 275 0 b 284 0 284 0 284 9 l 284 95 b 284 104 284 104 275 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:29.28,0:00:29.76,Key,,0,0,0,,{\an5\pos(577,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SIGNAL
+Dialogue: 2,0:00:29.77,0:00:31.26,Cap,,0,0,0,,{\an5\pos(308,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AFTER
+Dialogue: 2,0:00:30.04,0:00:31.26,Cap,,0,0,0,,{\an5\pos(472,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}A
+Dialogue: 2,0:00:30.07,0:00:31.26,Cap,,0,0,0,,{\an5\pos(704,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}DISASTER.
+Dialogue: 2,0:00:31.27,0:00:32.63,Cap,,0,0,0,,{\an5\pos(199,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SO,
+Dialogue: 2,0:00:31.61,0:00:32.63,Cap,,0,0,0,,{\an5\pos(415,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}WHAT'S
+Dialogue: 2,0:00:32.14,0:00:32.63,Cap,,0,0,0,,{\an5\pos(756,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ACTUALLY
+Dialogue: 1,0:00:32.64,0:00:33.74,Box,,0,0,0,,{\an5\pos(540,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 466 0 b 475 0 475 0 475 9 l 475 95 b 475 104 475 104 466 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:32.64,0:00:33.74,Key,,0,0,0,,{\an5\pos(540,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}CONFIRMED?
+Dialogue: 2,0:00:33.75,0:00:34.71,Cap,,0,0,0,,{\an5\pos(419,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IT
+Dialogue: 1,0:00:33.88,0:00:34.71,Box,,0,0,0,,{\an5\pos(588,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 235 0 b 244 0 244 0 244 9 l 244 95 b 244 104 244 104 235 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:33.88,0:00:34.71,Key,,0,0,0,,{\an5\pos(588,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}FLEW.
+Dialogue: 2,0:00:34.72,0:00:36.72,Cap,,0,0,0,,{\an5\pos(427,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}DECEMBER
+Dialogue: 1,0:00:35.23,0:00:36.72,Box,,0,0,0,,{\an5\pos(740,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 218 0 b 227 0 227 0 227 9 l 227 95 b 227 104 227 104 218 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:35.23,0:00:36.72,Key,,0,0,0,,{\an5\pos(740,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}2025.
+Dialogue: 2,0:00:36.73,0:00:38.12,Cap,,0,0,0,,{\an5\pos(209,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 2,0:00:36.84,0:00:38.12,Cap,,0,0,0,,{\an5\pos(431,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SWARM
+Dialogue: 1,0:00:37.21,0:00:38.12,Box,,0,0,0,,{\an5\pos(762,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 375 0 b 384 0 384 0 384 9 l 384 95 b 384 104 384 104 375 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:37.21,0:00:38.12,Key,,0,0,0,,{\an5\pos(762,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}RELEASE?
+Dialogue: 2,0:00:38.13,0:00:39.34,Cap,,0,0,0,,{\an5\pos(228,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SO
+Dialogue: 2,0:00:38.39,0:00:39.34,Cap,,0,0,0,,{\an5\pos(377,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}FAR,
+Dialogue: 2,0:00:38.80,0:00:39.34,Cap,,0,0,0,,{\an5\pos(550,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 2,0:00:39.01,0:00:39.34,Cap,,0,0,0,,{\an5\pos(771,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}PUBLIC
+Dialogue: 2,0:00:39.35,0:00:40.23,Cap,,0,0,0,,{\an5\pos(225,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}HAS
+Dialogue: 2,0:00:39.49,0:00:40.23,Cap,,0,0,0,,{\an5\pos(413,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ONLY
+Dialogue: 2,0:00:39.70,0:00:40.23,Cap,,0,0,0,,{\an5\pos(623,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SEEN
+Dialogue: 2,0:00:39.99,0:00:40.23,Cap,,0,0,0,,{\an5\pos(832,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THAT
+Dialogue: 2,0:00:40.24,0:00:41.48,Cap,,0,0,0,,{\an5\pos(322,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IN
+Dialogue: 1,0:00:40.36,0:00:41.48,Box,,0,0,0,,{\an5\pos(590,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 429 0 b 438 0 438 0 438 9 l 438 95 b 438 104 438 104 429 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:40.36,0:00:41.48,Key,,0,0,0,,{\an5\pos(590,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ANIMATION.
+Dialogue: 2,0:00:41.49,0:00:42.53,Cap,,0,0,0,,{\an5\pos(203,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BUT
+Dialogue: 2,0:00:41.65,0:00:42.53,Cap,,0,0,0,,{\an5\pos(369,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 2,0:00:41.74,0:00:42.53,Cap,,0,0,0,,{\an5\pos(591,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}BIGGER
+Dialogue: 2,0:00:42.09,0:00:42.53,Cap,,0,0,0,,{\an5\pos(846,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SHIFT
+Dialogue: 2,0:00:42.54,0:00:44.05,Cap,,0,0,0,,{\an5\pos(261,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ISN'T
+Dialogue: 2,0:00:42.90,0:00:44.05,Cap,,0,0,0,,{\an5\pos(447,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 2,0:00:43.04,0:00:44.05,Cap,,0,0,0,,{\an5\pos(726,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AIRCRAFT.
+Dialogue: 2,0:00:44.06,0:00:45.37,Cap,,0,0,0,,{\an5\pos(257,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IT'S
+Dialogue: 2,0:00:44.26,0:00:45.37,Cap,,0,0,0,,{\an5\pos(418,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THE
+Dialogue: 1,0:00:44.36,0:00:45.37,Box,,0,0,0,,{\an5\pos(701,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 395 0 b 404 0 404 0 404 9 l 404 95 b 404 104 404 104 395 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:44.36,0:00:45.37,Key,,0,0,0,,{\an5\pos(701,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}NETWORK.
+Dialogue: 2,0:00:45.38,0:00:46.31,Cap,,0,0,0,,{\an5\pos(338,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}MANY
+Dialogue: 2,0:00:45.70,0:00:46.31,Cap,,0,0,0,,{\an5\pos(654,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}MACHINES,
+Dialogue: 2,0:00:46.32,0:00:47.81,Cap,,0,0,0,,{\an5\pos(387,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ACTING
+Dialogue: 2,0:00:46.81,0:00:47.81,Cap,,0,0,0,,{\an5\pos(588,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AS
+Dialogue: 1,0:00:46.93,0:00:47.81,Box,,0,0,0,,{\an5\pos(741,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 184 0 b 193 0 193 0 193 9 l 193 95 b 193 104 193 104 184 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:46.93,0:00:47.81,Key,,0,0,0,,{\an5\pos(741,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ONE.
+Dialogue: 2,0:00:47.82,0:00:48.57,Cap,,0,0,0,,{\an5\pos(293,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}AND
+Dialogue: 2,0:00:47.93,0:00:48.57,Cap,,0,0,0,,{\an5\pos(499,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}UNTIL
+Dialogue: 2,0:00:48.32,0:00:48.57,Cap,,0,0,0,,{\an5\pos(745,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}THOSE
+Dialogue: 2,0:00:48.58,0:00:49.75,Cap,,0,0,0,,{\an5\pos(422,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}DOORS
+Dialogue: 1,0:00:48.90,0:00:49.75,Box,,0,0,0,,{\an5\pos(670,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 229 0 b 238 0 238 0 238 9 l 238 95 b 238 104 238 104 229 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:48.90,0:00:49.75,Key,,0,0,0,,{\an5\pos(670,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}OPEN,
+Dialogue: 2,0:00:49.83,0:00:50.85,Cap,,0,0,0,,{\an5\pos(378,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ALL
+Dialogue: 2,0:00:50.02,0:00:50.85,Cap,,0,0,0,,{\an5\pos(541,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}YOU
+Dialogue: 2,0:00:50.20,0:00:50.85,Cap,,0,0,0,,{\an5\pos(703,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}SEE
+Dialogue: 2,0:00:50.86,0:00:52.08,Cap,,0,0,0,,{\an5\pos(445,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}IS
+Dialogue: 1,0:00:51.04,0:00:52.08,Box,,0,0,0,,{\an5\pos(587,388)\fscx88\fscy88\t(0,120,\fscx100\fscy100)\p1}m 9 0 l 184 0 b 193 0 193 0 193 9 l 193 95 b 193 104 193 104 184 104 l 9 104 b 0 104 0 104 0 95 l 0 9 b 0 0 0 0 9 0{\p0}
+Dialogue: 2,0:00:51.04,0:00:52.08,Key,,0,0,0,,{\an5\pos(587,385)\fscx88\fscy88\t(0,120,\fscx100\fscy100)}ONE.
+Dialogue: 1,0:00:05.90,0:00:08.20,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}JIUTIAN  /  AVIC, CHINA
+Dialogue: 1,0:00:08.60,0:00:10.10,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}MAX TAKE-OFF WEIGHT  16 T
+Dialogue: 1,0:00:10.30,0:00:12.60,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}WINGSPAN  25 M
+Dialogue: 1,0:00:13.00,0:00:14.60,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}UNCREWED
+Dialogue: 1,0:00:17.60,0:00:20.70,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}ILLUSTRATIVE BAY LAYOUT
+Dialogue: 1,0:00:20.95,0:00:25.00,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}ILLUSTRATIVE: RELEASE NOT PUBLICLY DEMONSTRATED
+Dialogue: 1,0:00:25.30,0:00:27.40,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}MODULE  /  CARGO
+Dialogue: 1,0:00:27.55,0:00:28.80,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}MODULE  /  TERRAIN MAPPING
+Dialogue: 1,0:00:28.95,0:00:31.00,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}MODULE  /  SIGNAL RELAY
+Dialogue: 1,0:00:33.80,0:00:36.40,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}FIRST FLIGHT  11 DEC 2025
+Dialogue: 1,0:00:36.80,0:00:41.20,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}RELEASE SHOWN IN ANIMATION ONLY
+Dialogue: 1,0:00:41.50,0:00:47.50,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}ILLUSTRATIVE
+Dialogue: 1,0:00:52.15,0:00:53.80,End,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}ENGINEERED FOR THE MISSION
