@@ -31,8 +31,8 @@ def cloud(name, shape, blobs, seed, dense=1.0, edge=.10, rough=.42, base=None): 
         d = 1 - np.sqrt((X[:, None, None] + wx - x) ** 2 + (Y[None, :, None] + wy - y) ** 2 + ((Z[None, None, :] + wz - z) * 1.12) ** 2) / r; k = .22; h = np.clip(.5 + .5 * (d - f) / k, 0, 1); f = f * (1 - h) + d * h + k * h * (1 - h)
     b = billow(shape, N * .13, seed); f = f + (b - .52) * rough * 2.1 - .06
     if base is not None: f = f - np.clip((base - Z[None, None, :] + wz * .6) / .05, 0, 3)
-    w = np.minimum.reduce([np.minimum(a, a[::-1]).reshape(s) for a, s in ((X, (-1, 1, 1)), (Y, (1, -1, 1)), (Z, (1, 1, -1)))]); f = f - np.clip(1 - w / .05, 0, 1) * 1.2; d = np.clip(f / edge, 0, 1); d = d * d * (3 - 2 * d) * (.55 + .45 * np.clip(f * 1.6, 0, 1)) * dense; d[d < .004] = 0
-    g = vdb.FloatGrid(); g.copyFromArray(d.astype(np.float32), tolerance=.002); g.name = "density"; g.gridClass = vdb.GridClass.FOG_VOLUME; g.transform = vdb.createLinearTransform(voxelSize=1.0 / N); vdb.write(f"{O}/{name}.vdb", grids=[g]); np.save(f"/tmp/{name}_col.npy", d.sum(2)); print(name, shape, "filled", round(float((d > 0).mean()), 3), os.path.getsize(f"{O}/{name}.vdb") // 1000, "kB", flush=True)
+    w = [np.minimum(a, a[::-1]).reshape(s) for a, s in ((X, (-1, 1, 1)), (Y, (1, -1, 1)), (Z, (1, 1, -1)))]; w = np.minimum(np.minimum(w[0], w[1]), w[2]); f = f - np.clip(1 - w / .05, 0, 1) * 1.2; d = np.clip(f / edge, 0, 1); d = d * d * (3 - 2 * d) * (.55 + .45 * np.clip(f * 1.6, 0, 1)) * dense; d[d < .004] = 0
+    g = vdb.FloatGrid(); g.copyFromArray(d.astype(np.float32), tolerance=.002); g.name = "density"; g.gridClass = vdb.GridClass.FOG_VOLUME; g.transform = vdb.createLinearTransform(voxelSize=1.0 / N); vdb.write(f"{O}/{name}.vdb", grids=[g]); print(name, shape, "filled", round(float((d > 0).mean()), 3), os.path.getsize(f"{O}/{name}.vdb") // 1000, "kB", flush=True)
 
 
 def heap(seed, n, cx, cy, spread, z0, top, r0):   # cauliflower: big blobs low, smaller ones piled on top

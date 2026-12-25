@@ -1,6 +1,6 @@
 import sys, os, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *; import aircraft as A, storm as T
-a = sys.argv[sys.argv.index("--") + 1:]; out, W, spp = a[0], int(a[1]), int(a[2]); kit.reset(W, W * 16 // 9, spp); S = kit.S; c = S.cycles; c.volume_bounces = 3; c.volume_step_rate = 3; c.volume_max_steps = 192; S.view_settings.exposure = .8
+a = sys.argv[sys.argv.index("--") + 1:]; out, W, spp = os.path.abspath(a[0]), int(a[1]), int(a[2]); kit.reset(W, W * 16 // 9, spp); S = kit.S; c = S.cycles; c.volume_bounces = 3; c.volume_step_rate = 3; c.volume_max_steps = 192; S.view_settings.exposure = .8
 s, bg = T.sky(); T.field(); M = A.mothership(); M["root"].rotation_euler = (math.radians(-7), 0, 0); M["open"](0)
 cam = bpy.data.cameras.new("c"); cam.clip_end = 9000; co = bpy.data.objects.new("c", cam); S.collection.objects.link(co); S.camera = co
 key = T.flash((300, -160, 190), 9e7, 40); inn = T.flash((-700, 380, 60), 4e8, 60); B = T.bolt((-900, 520, 420), (-760, 380, -240), 5, 2.2)
