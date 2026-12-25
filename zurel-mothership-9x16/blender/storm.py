@@ -30,7 +30,7 @@ def sky(sun_dir=(-.9, .45, .10), glow_=1.0, amb=1.0, part=None):   # part: 'sun'
     wide = M_("MULTIPLY", M_("MULTIPLY", M_("POWER", dot, 5.0), M_("EXPONENT", M_("MULTIPLY", z, -10.0))), st_.outputs[0]); core = M_("MULTIPLY", M_("POWER", dot, 60.0), M_("EXPONENT", M_("MULTIPLY", z, -24.0))); out = r.outputs[0]
     for f, c in ((wide, (1.25, .44, .17)), (core, (3.2, 1.75, .85))):
         sc = nt.nodes.new("ShaderNodeVectorMath"); sc.operation = "SCALE"; sc.inputs[0].default_value = [k * glow_ for k in c]; nt.links.new(f, sc.inputs[3]); ad = nt.nodes.new("ShaderNodeVectorMath"); nt.links.new(out, ad.inputs[0]); nt.links.new(sc.outputs[0], ad.inputs[1]); out = ad.outputs[0]
-    nt.links.new(out, bg.inputs[0]); bg.inputs[1].default_value = 0 if part == 'sun' else amb
+    nt.links.new(out, bg.inputs[0]); bg.inputs[1].default_value = 0 if part == 'sky' else 2.2 if part == 'sun' else amb
     l = bpy.data.lights.new("sun", "SUN"); l.energy = 0 if part == 'sky' else 2.3 * glow_; l.color = (1, .60, .36); l.angle = .03; s = bpy.data.objects.new("sun", l); kit.S.collection.objects.link(s); s.rotation_euler = V(sun_dir).to_track_quat("Z", "Y").to_euler()
     l = bpy.data.lights.new("fill", "SUN"); l.energy = 0 if part == 'sun' else 1.5 * amb; l.color = (.42, .60, 1); l.angle = 2.4; f = bpy.data.objects.new("fill", l); kit.S.collection.objects.link(f); f.rotation_euler = (.35, -.2, 0); return s, bg   # cold light from above: shadows go blue, not black
 

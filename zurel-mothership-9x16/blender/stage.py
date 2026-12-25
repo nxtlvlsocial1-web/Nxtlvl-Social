@@ -2,7 +2,7 @@
 from kit import *
 import kit
 SKY = os.path.join(AS, "sky"); SUN = dict(storm=(-.80, .50, .085), dawn=(.62, .72, .16))
-TINT = dict(storm=((.10, .13, .20), (.75, .62, .55), (1, 1, 1), (1, 1, 1)), dawn=((.55, .62, .80), (1.1, 1, .92), (0, 0, 0), (0, 0, 0)))   # how much of each light layer, per look
+TINT = dict(storm=((.085, .125, .21), (.60, .50, .46), (.055, .06, .065), (.05, .055, .06)), dawn=((.55, .62, .80), (1.1, 1, .92), (0, 0, 0), (0, 0, 0)))   # how much of each light layer, per look
 def smooth(a, b, x): x = min(1, max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x)
 def img(n, cs="Linear Rec.709"):
     p = os.path.join(SKY, n + ".exr"); p = p if os.path.exists(p) else os.path.join(SKY, "blank.png"); i = bpy.data.images.load(p, check_existing=True)
