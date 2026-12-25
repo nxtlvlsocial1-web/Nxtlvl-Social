@@ -4,9 +4,10 @@ import kit
 CL = os.path.join(AS, "clouds")
 
 
-def vol_mat(name="cloudm", k=.045, col=(.93, .95, 1.0), g=.45, lift=0.0):
+def vol_mat(name="cloudm", k=.11, col=(.93, .95, 1.0), g=.45, lift=0.0):
     if name in MC: return MC[name]
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new("ShaderNodeOutputMaterial"); v = nt.nodes.new("ShaderNodeVolumePrincipled"); a = nt.nodes.new("ShaderNodeAttribute"); a.attribute_name = "density"; q = nt.nodes.new("ShaderNodeMath"); q.operation = "MULTIPLY"; q.inputs[1].default_value = k; nt.links.new(a.outputs["Fac"], q.inputs[0]); nt.links.new(q.outputs[0], v.inputs["Density"]); v.inputs["Density Attribute"].default_value = ""; v.inputs["Color"].default_value = (*col, 1); v.inputs["Anisotropy"].default_value = g
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new("ShaderNodeOutputMaterial"); v = nt.nodes.new("ShaderNodeVolumePrincipled"); a = nt.nodes.new("ShaderNodeAttribute"); a.attribute_name = "density"; q = nt.nodes.new("ShaderNodeMath"); q.operation = "MULTIPLY"; q.inputs[1].default_value = k; nt.links.new(a.outputs["Fac"], q.inputs[0]); 
+    ge = nt.nodes.new("ShaderNodeNewGeometry"); of = nt.nodes.new("ShaderNodeVectorMath"); of.operation = "ADD"; of.name = "drift"; nt.links.new(ge.outputs["Position"], of.inputs[0]); no = nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = .055; no.inputs["Detail"].default_value = 3; no.inputs["Roughness"].default_value = .62; nt.links.new(of.outputs[0], no.inputs["Vector"]); mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs[1].default_value = .30; mr.inputs[2].default_value = .72; mr.inputs[3].default_value = 0; mr.inputs[4].default_value = .62; nt.links.new(no.outputs["Fac"], mr.inputs[0]); su = nt.nodes.new("ShaderNodeMath"); su.operation = "SUBTRACT"; nt.links.new(a.outputs["Fac"], su.inputs[0]); nt.links.new(mr.outputs[0], su.inputs[1]); mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MAXIMUM"; mx.inputs[1].default_value = 0; nt.links.new(su.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[0], q.inputs[0]); nt.links.new(q.outputs[0], v.inputs["Density"]); v.inputs["Density Attribute"].default_value = ""; v.inputs["Color"].default_value = (*col, 1); v.inputs["Anisotropy"].default_value = g
     if lift: v.inputs["Emission Strength"].default_value = 0
     nt.links.new(v.outputs[0], o.inputs["Volume"]); MC[name] = m; return m
 
