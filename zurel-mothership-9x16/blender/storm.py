@@ -7,15 +7,16 @@ CL = os.path.join(AS, "clouds")
 def vol_mat(name="cloudm", k=.06, col=(.955, .97, 1.0), g=.35, lift=0.0):
     if name in MC: return MC[name]
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new("ShaderNodeOutputMaterial"); v = nt.nodes.new("ShaderNodeVolumePrincipled"); a = nt.nodes.new("ShaderNodeAttribute"); a.attribute_name = "density"; q = nt.nodes.new("ShaderNodeMath"); q.operation = "MULTIPLY"; q.inputs[1].default_value = k; 
-    ge = nt.nodes.new("ShaderNodeNewGeometry"); no = nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = .06; no.inputs["Detail"].default_value = 2.5; no.inputs["Roughness"].default_value = .65; nt.links.new(ge.outputs["Position"], no.inputs["Vector"]); r1 = nt.nodes.new("ShaderNodeMapRange"); r1.inputs[1].default_value, r1.inputs[2].default_value, r1.inputs[3].default_value, r1.inputs[4].default_value = .34, .66, 0, .5; nt.links.new(no.outputs["Fac"], r1.inputs[0]); su = nt.nodes.new("ShaderNodeMath"); su.operation = "SUBTRACT"; su.use_clamp = True; nt.links.new(a.outputs["Fac"], su.inputs[0]); nt.links.new(r1.outputs[0], su.inputs[1]); nt.links.new(su.outputs[0], q.inputs[0]);  nt.links.new(q.outputs[0], v.inputs["Density"]); v.inputs["Density Attribute"].default_value = ""; v.inputs["Color"].default_value = (*col, 1); v.inputs["Anisotropy"].default_value = g
+    ge = nt.nodes.new("ShaderNodeNewGeometry"); no = nt.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = .06; no.inputs["Detail"].default_value = 1.0; no.inputs["Roughness"].default_value = .65; nt.links.new(ge.outputs["Position"], no.inputs["Vector"]); r1 = nt.nodes.new("ShaderNodeMapRange"); r1.inputs[1].default_value, r1.inputs[2].default_value, r1.inputs[3].default_value, r1.inputs[4].default_value = .34, .66, 0, .5; nt.links.new(no.outputs["Fac"], r1.inputs[0]); su = nt.nodes.new("ShaderNodeMath"); su.operation = "SUBTRACT"; su.use_clamp = True; nt.links.new(a.outputs["Fac"], su.inputs[0]); nt.links.new(r1.outputs[0], su.inputs[1]); nt.links.new(su.outputs[0], q.inputs[0]);  nt.links.new(q.outputs[0], v.inputs["Density"]); v.inputs["Density Attribute"].default_value = ""; v.inputs["Color"].default_value = (*col, 1); v.inputs["Anisotropy"].default_value = g
     if lift: v.inputs["Emission Strength"].default_value = 0
     nt.links.new(v.outputs[0], o.inputs["Volume"]); MC[name] = m; return m
 
 
 VD = {}
-def cloud(kind, p, size, rot=0, zs=1.0, m=None):
-    if (kind, m) not in VD: d = bpy.data.volumes.new(kind); d.filepath = os.path.join(CL, kind + ".vdb"); d.materials.append(m or vol_mat()); d.render.space = "WORLD"; VD[kind, m] = d
-    o = bpy.data.objects.new(kind, VD[kind, m]); kit.S.collection.objects.link(o); c, s = math.cos(rot), math.sin(rot); h = .5 * size; o.location = (p[0] - (c * h - s * h), p[1] - (s * h + c * h), p[2]); o.scale = (size, size, size * zs); o.rotation_euler = (0, 0, rot); return o
+def cloud(kind, p, size, rot=0, zs=1.0, m=None, step=None):
+    m = m or vol_mat(); step = step or max(5, size / 130); key = (kind, m, round(step / 4)) 
+    if key not in VD: d = bpy.data.volumes.new(kind); d.filepath = os.path.join(CL, kind + ".vdb"); d.materials.append(m); d.render.space = "WORLD"; d.render.step_size = step; VD[key] = d
+    o = bpy.data.objects.new(kind, VD[key]); kit.S.collection.objects.link(o); c, s = math.cos(rot), math.sin(rot); h = .5 * size; o.location = (p[0] - (c * h - s * h), p[1] - (s * h + c * h), p[2]); o.scale = (size, size, size * zs); o.rotation_euler = (0, 0, rot); return o
 
 
 def sky(sun_dir=(-.9, .45, .10), glow_=1.0, amb=1.0):   # a slit of dusk under a heavy lid of cloud
@@ -58,12 +59,15 @@ def bolt(a, b, seed=1, w=1.2, es=60, parent=None):   # a forked bolt
 
 def field(seed=4, near=130, n=34, floor=-250, lid=False):   # the cloudscape round the flight path (along +x at y = z = 0)
     r = random.Random(seed); out = []
-    for i in range(-3, 4):
-        for j in range(-3, 4): out.append(cloud("deck", (i * 700 + 230 * (j % 2), j * 700, floor - 150 - 25 * math.hypot(i, j) + r.uniform(-25, 25)), 900 * r.uniform(1, 1.12), r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.25, .25), r.uniform(1.3, 1.8)))
+    for i in range(-1, 2):   # near tiles are small and crisp, the far floor is big and coarse
+        for j in range(-1, 2): out.append(cloud("deck", (i * 760 + 200 * (j % 2), j * 760, floor - 160 + r.uniform(-25, 25)), 960, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.2, .2), r.uniform(1.4, 1.8)))
+    for i in range(-2, 3):
+        for j in range(-2, 3):
+            if max(abs(i), abs(j)) == 2 or (abs(i) + abs(j) == 2): out.append(cloud("deck", (i * 1700, j * 1700, floor - 420 + r.uniform(-50, 50)), 2150, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.2, .2), 1.5, step=26))
     for i in range(n):
         a = (i + r.uniform(-.4, .4)) / n * 2 * pi * 3; d = (520, 1250, 2300)[i % 3] * r.uniform(.8, 1.25); s = (430, 900, 1700)[i % 3] * r.uniform(.75, 1.2); k = ("heapA", "heapB", "tower")[r.choice((0, 1, 1, 0) if i % 3 == 0 else (0, 1, 2, 2))]; p = (d * math.cos(a), d * math.sin(a), floor - s * .16)
         if abs(p[1]) > s * .5 + near or d > 1800: out.append(cloud(k, p, s, r.uniform(0, 6.28), r.uniform(.8, 1.05)))
     if lid:   # the underside of the storm, hanging overhead
-        for i in range(-2, 3):
-            for j in range(-2, 3): o = cloud("deck", (i * 1500 + 400 * (j % 2), j * 1500, 900 + r.uniform(-60, 60)), 2000, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.3, .3), -1.5); o.visible_shadow = False; out.append(o)
+        for i in range(-1, 2):
+            for j in range(-1, 2): o = cloud("deck", (i * 2500 + 500 * (j % 2), j * 2500, 1150 + r.uniform(-60, 60)), 3200, r.choice([0, pi / 2, pi, -pi / 2]) + r.uniform(-.3, .3), -1.3, step=30); o.visible_shadow = False; out.append(o)
     return out
