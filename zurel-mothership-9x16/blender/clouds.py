@@ -52,9 +52,9 @@ def heap(seed, n, cx, cy, spread, z0, top, r0):   # cauliflower: big blobs low, 
 
 if __name__ == "__main__":
     want = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    J = dict(tower=lambda: cloud("tower", (400, 400, 532), heap(3, 26, .375, .375, .20, .12, .86, .17), 11, base=.06),
+    J = dict(tower=lambda: cloud("tower", (400, 400, 532), heap(3, 16, .375, .375, .19, .12, .52, .17) + [(.375 + .075 * np.cos(a * 2.4), .375 + .075 * np.sin(a * 2.4), .40 + a * .034, .150) for a in range(9)] + [(.375 + .15 * np.cos(a * 1.05) + .03, .375 + .13 * np.sin(a * 1.05), .74 + .03 * np.sin(a * 2.7), .135) for a in range(6)], 11, base=.06, edge=.10),
              heapA=lambda: cloud("heapA", (560, 438, 320), heap(5, 14, .34, .38, .17, .14, .42, .15) + heap(6, 14, .64, .40, .16, .12, .34, .13), 23, base=.05),
              heapB=lambda: cloud("heapB", (560, 496, 248), heap(8, 12, .30, .42, .16, .12, .30, .12) + heap(9, 12, .60, .46, .20, .10, .26, .13), 37, base=.04),
-             deck=lambda: cloud("deck", (720, 720, 172), [(x, y, .085 + .02 * np.sin(x * 19 + y * 13), .10 + .035 * np.sin(x * 31 - y * 17)) for x in np.arange(.10, .95, .095) for y in np.arange(.10, .95, .095)], 41, rough=.62, edge=.09),
+             deck=lambda: cloud("deck", (640, 640, 160), [(x, y, .085 + .02 * np.sin(x * 19 + y * 13), .10 + .035 * np.sin(x * 31 - y * 17)) for x in np.arange(.10, .95, .095) for y in np.arange(.10, .95, .095)], 41, rough=.74, edge=.17),
              wisp=lambda: cloud("wisp", (256, 200, 120), heap(12, 9, .5, .39, .26, .12, .33, .11), 53, dense=.35, edge=.5, rough=.8))
     for k in want or J: J[k]()
