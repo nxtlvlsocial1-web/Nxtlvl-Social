@@ -122,7 +122,7 @@ def b_many(wire=False):
     else: W = G.Wisps(20, (.42, .45, .52), (9, 24), ((-60, 60), (-30, 40), (-24, 12)), 80, .30, 17, lambda p: (p - V((-6, 9, -4))).length > 13); bsdf(MC["g_bay"]).inputs["Emission Strength"].default_value = 30; area((3, 11, -5), (0, 1, 0), 4, 900, (.55, .74, 1))
     def go(t, T):
         sway(M, T, 3, 0); M["root"].location = (0, 0, 0); M["root"].rotation_euler = (0, 0, 0)
-        if wire: sw.set(t * .72 - .1); u = ease(t / 4.75, .4); a = rad(118 - 62 * u); cam.at((20 * math.cos(a) + 1, 22 * math.sin(a), 3.6 - 7.6 * u), (.6 + 1.2 * u, 1.6, -1.2 - .5 * u), 0, .0, T, lens=27); return
+        if wire: sw.set(t * .72 - .1); u = ease(t / 4.75, .4); a = rad(118 - 62 * u); cam.at((24 * math.cos(a) + 1, 25 * math.sin(a), 3.6 - 7.6 * u), (-.8 + 1.6 * u, 1.6, -1.2 - .5 * u), 0, .0, T, lens=27); return
         sw.set(t + .12); f, g = strike(t, .35, 41), .8 * strike(t, 1.75, 44); st.set(None, f, g, 130 + 30 * t); u = ease(t / 2.7, .4); cam.at(path(u, (8.5, 9.0, -1.4), (7.0, 12.2, -3.6), (4.6, 15.4, -6.0)), path(u, (.4, 1.3, .1), (.5, 3.0, -1.1), (1.2, 4.6, -2.4)), -6 + 10 * u, .09, T); W.set(t, cam.p, .6 + 1.2 * f + g)
     return go
 
@@ -144,28 +144,43 @@ def land(night=False):
     v = np.stack([X * sz, Y * sz, Z], -1).reshape(-1, 3); o = mesh("land", v, A.grid_faces(n, n), m); return o, (lambda px, py: Z[min(n - 1, max(0, int((px / sz + 1) / 2 * n))), min(n - 1, max(0, int((py / sz + 1) / 2 * n)))]), valley, m
 
 
+def haze(m, col, d0, d1, k=.9):   # distance fades the ground into the air
+    nt = m.node_tree; o = [n for n in nt.nodes if n.bl_idname == "ShaderNodeOutputMaterial"][0]; src = o.inputs[0].links[0].from_socket; cd = nt.nodes.new("ShaderNodeCameraData"); r = nt.nodes.new("ShaderNodeMapRange"); r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[4].default_value = d0, d1, k; L(m, cd.outputs["View Distance"], r.inputs[0]); e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (*col, 1); mx = nt.nodes.new("ShaderNodeMixShader"); L(m, r.outputs[0], mx.inputs[0]); L(m, src, mx.inputs[1]); L(m, e.outputs[0], mx.inputs[2]); L(m, mx.outputs[0], o.inputs[0])
+def gradsky(stops, stars=False):   # sky by height: [(z 0..1, colour)]
+    nt = kit.S.world.node_tree; bg = nt.nodes["Background"]; bg.inputs[1].default_value = 1; g = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(g.outputs["Generated"], sp.inputs[0]); r = nt.nodes.new("ShaderNodeValToRGB"); nt.links.new(sp.outputs[2], r.inputs[0]); e = r.color_ramp.elements
+    while len(e) < len(stops): e.new(.5)
+    for q, (z, c) in zip(e, stops): q.position = z
+    for q, (z, c) in zip(e, stops): q.color = (*c, 1)
+    out = r.outputs[0]
+    if stars: v = nt.nodes.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 210; nt.links.new(g.outputs["Generated"], v.inputs["Vector"]); q = nt.nodes.new("ShaderNodeMapRange"); q.inputs[1].default_value, q.inputs[2].default_value, q.inputs[3].default_value, q.inputs[4].default_value = .03, .10, .8, 0; nt.links.new(v.outputs["Distance"], q.inputs[0]); a = nt.nodes.new("ShaderNodeVectorMath"); nt.links.new(out, a.inputs[0]); nt.links.new(q.outputs[0], a.inputs[1]); out = a.outputs[0]
+    nt.links.new(out, bg.inputs[0])
+
+
 def b_map():   # looking straight down: a fan of light draws the ground
-    o, H, _, m = land(); w = kit.S.world.node_tree.nodes["Background"]; w.inputs[0].default_value = (.10, .14, .20, 1); w.inputs[1].default_value = .5; sl = bpy.data.lights.new("s", "SUN"); sl.energy = 1.5; sl.color = (1, .62, .38); so = add(bpy.data.objects.new("s", sl)); so.rotation_euler = V((-.8, .5, .28)).to_track_quat("Z", "Y").to_euler(); M = A.mothership(False); M["root"].location = (0, 0, 0); cam = Cam(42)
+    o, H, _, m = land(); w = kit.S.world.node_tree.nodes["Background"]; gradsky([(0, (.20, .26, .36)), (.12, (.10, .16, .27)), (1, (.03, .06, .13))]); haze(m, (.085, .125, .20), 700, 3600); sl = bpy.data.lights.new("s", "SUN"); sl.energy = 4.2; sl.color = (1, .62, .38); so = add(bpy.data.objects.new("s", sl)); so.rotation_euler = V((-.7, .55, .50)).to_track_quat("Z", "Y").to_euler(); M = A.mothership(False); M["root"].location = (0, 0, 0); cam = Cam(33); area((16, 14, 12), (0, 0, 0), 5, 2600, (1, .90, .80))
     g = N(m, "NewGeometry"); sp = N(m, "SeparateXYZ"); L(m, g.outputs["Position"], sp.inputs[0]); nt = m.node_tree   # contour and grid lines light up behind the scan
     def M2(op, a, b=None): q = nt.nodes.new("ShaderNodeMath"); q.operation = op; [L(m, s, q.inputs[i]) if hasattr(s, "links") else setattr(q.inputs[i], "default_value", s) for i, s in enumerate((a, b)) if s is not None]; return q.outputs[0]
-    off = nt.nodes.new("ShaderNodeValue"); off.outputs[0].default_value = 0; wx = M2("ADD", sp.outputs[0], off.outputs[0]); line = lambda src, per, wd: M2("LESS_THAN", M2("ABSOLUTE", M2("SUBTRACT", M2("FRACT", M2("DIVIDE", src, per)), .5)), wd); grid = M2("MAXIMUM", line(sp.outputs[2], 26, .055), M2("MULTIPLY", M2("MAXIMUM", line(wx, 60, .022), line(sp.outputs[1], 60, .022)), .5)); front = nt.nodes.new("ShaderNodeValue"); front.outputs[0].default_value = -400; d = M2("SUBTRACT", sp.outputs[0], front.outputs[0]); beh = M2("MULTIPLY", M2("LESS_THAN", d, 0), M2("GREATER_THAN", d, -1500)); swp = M2("LESS_THAN", M2("ABSOLUTE", d), 3.0); inside = M2("LESS_THAN", M2("ABSOLUTE", sp.outputs[1]), 330); em = M2("MULTIPLY", inside, M2("ADD", M2("MULTIPLY", grid, M2("MULTIPLY", beh, .9)), M2("MULTIPLY", swp, 9.0))); bsdf(m).inputs["Emission Color"].default_value = (.10, .42, 1, 1); L(m, em, bsdf(m).inputs["Emission Strength"])
-    fm = bpy.data.materials.new("fan"); fm.use_nodes = True; q = fm.node_tree; q.nodes.clear(); oo = q.nodes.new("ShaderNodeOutputMaterial"); mx = q.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = .055; tr = q.nodes.new("ShaderNodeBsdfTransparent"); ee = q.nodes.new("ShaderNodeEmission"); ee.inputs[0].default_value = (.16, .48, 1, 1); ee.inputs[1].default_value = 5; q.links.new(tr.outputs[0], mx.inputs[1]); q.links.new(ee.outputs[0], mx.inputs[2]); q.links.new(mx.outputs[0], oo.inputs[0]); fan = mesh("fan", [(4, 0, -1.2), (4, -330, -640), (4, 330, -640)], [(0, 1, 2)], fm, smooth=False); fan.visible_shadow = False
-    def go(t, T): sway(M, T, 0, 0); o.location = (-150 * t, 0, 0); off.outputs[0].default_value = 150 * t; front.outputs[0].default_value = 4 ; u = ease(t / 1.4, .2); cam.at((-15 + 3 * u, 5 - 2 * u, 47 - 4 * u), (3.2, 0, 0), 90 - 88 + 6 * u, .10, T)
+    off = nt.nodes.new("ShaderNodeValue"); off.outputs[0].default_value = 0; wx = M2("ADD", sp.outputs[0], off.outputs[0]); line = lambda src, per, wd: M2("LESS_THAN", M2("ABSOLUTE", M2("SUBTRACT", M2("FRACT", M2("DIVIDE", src, per)), .5)), wd); sn = N(m, "SeparateXYZ"); L(m, g.outputs["Normal"], sn.inputs[0]); nz = sn.outputs[2]; tan = M2("DIVIDE", M2("SQRT", M2("MAXIMUM", M2("SUBTRACT", 1.0, M2("MULTIPLY", nz, nz)), 0.0)), M2("MAXIMUM", nz, .05)); wd = M2("MINIMUM", M2("MULTIPLY", tan, 1.0 / 14), .42); grid = M2("MAXIMUM", line(sp.outputs[2], 14, wd), M2("MULTIPLY", M2("MAXIMUM", line(wx, 60, .013), line(sp.outputs[1], 60, .013)), .30)); front = nt.nodes.new("ShaderNodeValue"); front.outputs[0].default_value = -400; d = M2("SUBTRACT", sp.outputs[0], front.outputs[0]); beh = M2("MULTIPLY", M2("LESS_THAN", d, 0), M2("GREATER_THAN", d, -1500)); swp = M2("LESS_THAN", M2("ABSOLUTE", d), 3.0); inside = M2("LESS_THAN", M2("ABSOLUTE", sp.outputs[1]), 330); em = M2("MULTIPLY", inside, M2("ADD", M2("MULTIPLY", grid, M2("MULTIPLY", beh, 1.5)), M2("MULTIPLY", swp, 9.0))); bsdf(m).inputs["Emission Color"].default_value = (.10, .42, 1, 1); L(m, em, bsdf(m).inputs["Emission Strength"])
+    fm = bpy.data.materials.new("fan"); fm.use_nodes = True; q = fm.node_tree; q.nodes.clear(); oo = q.nodes.new("ShaderNodeOutputMaterial"); mx = q.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = .16; tr = q.nodes.new("ShaderNodeBsdfTransparent"); ee = q.nodes.new("ShaderNodeEmission"); ee.inputs[0].default_value = (.10, .40, 1, 1); ee.inputs[1].default_value = .55; q.links.new(tr.outputs[0], mx.inputs[1]); q.links.new(ee.outputs[0], mx.inputs[2]); q.links.new(mx.outputs[0], oo.inputs[0]); fan = mesh("fan", [(4, 0, -1.2), (4, -330, -640), (4, 330, -640)], [(0, 1, 2)], fm, smooth=False); fan.visible_shadow = False
+    def go(t, T): sway(M, T, 0, 0); o.location = (-150 * t, 0, 0); off.outputs[0].default_value = 150 * t; front.outputs[0].default_value = 4 ; u = ease(t / 1.4, .2); cam.at((33 - 4 * u, 13 - 3 * u, 21 - 2 * u), (-4, 0, -5.5), 4 - 3 * u, .10, T)
     return go
 
 
 def b_signal():   # night, a dark valley: the lights come back
-    o, H, val, m = land(True); w = kit.S.world.node_tree.nodes["Background"]; w.inputs[0].default_value = (.030, .055, .095, 1); w.inputs[1].default_value = .55; sl = bpy.data.lights.new("s", "SUN"); sl.energy = .30; sl.color = (.55, .70, 1); so = add(bpy.data.objects.new("s", sl)); so.rotation_euler = V((-.5, -.6, .45)).to_track_quat("Z", "Y").to_euler(); M = A.mothership(False); cam = Cam(31); r = random.Random(8); cx = 620; area((-20, 12, 14), (0, 0, 0), 5, 2600, (.55, .72, 1)); rings = []
+    o, H, val, m = land(True); w = kit.S.world.node_tree.nodes["Background"]; gradsky([(0, (.050, .095, .17)), (.10, (.020, .045, .095)), (1, (.004, .010, .026))], True); haze(m, (.022, .042, .080), 500, 3800); sl = bpy.data.lights.new("s", "SUN"); sl.energy = .55; sl.color = (.55, .70, 1); so = add(bpy.data.objects.new("s", sl)); so.rotation_euler = V((-.5, -.6, .45)).to_track_quat("Z", "Y").to_euler(); M = A.mothership(False); cam = Cam(31); r = random.Random(8); cx = 620; area((-20, 14, 14), (0, 0, 0), 5, 7000, (.55, .72, 1)); area((14, -14, 8), (0, 0, 0), 4, 3000, (.40, .62, 1)); rings = []
     bands = [[] for _ in range(9)]
-    for _ in range(9000):
+    for _ in range(8200):
         x = cx + r.gauss(0, 430); y = 512 * math.sin((x / 3200) * 3.1 + .6) + r.gauss(0, 210)
-        if r.random() < .55: x = round(x / 46) * 46 + r.gauss(0, 2)
-        else: y = round(y / 46) * 46 + r.gauss(0, 2)
+        q = r.random(); a = .35 + .5 * noise.noise(V((x / 420, y / 420, 3))); ca, sa = math.cos(a), math.sin(a); u_, v_ = x * ca + y * sa, -x * sa + y * ca   # streets bend with the valley
+        if q < .30: u_ = round(u_ / 58) * 58 + r.gauss(0, 2.5)
+        elif q < .55: v_ = round(v_ / 58) * 58 + r.gauss(0, 2.5)
+        x, y = u_ * ca - v_ * sa, u_ * sa + v_ * ca
+        if noise.noise(V((x / 150, y / 150, 9))) < -.12: continue
         d = math.hypot(x - cx, y - 330); bands[min(8, int(d / 105))].append((x, y, H(x, y) + 3))
     for i, b in enumerate(bands):
         for c, (nm, col) in enumerate((("w", (1, .62, .28)), ("c", (.75, .88, 1)))):
             pts = [p for j, p in enumerate(b) if (j % 5 == 0) == bool(c)]; v, f = [], []
-            for x, y, z in pts: k = len(v); s = r.uniform(.9, 2.0); v += [(x - s, y - s, z), (x + s, y - s, z), (x + s, y + s, z), (x - s, y + s, z), (x, y, z + s * 1.6)]; f += [(k, k + 1, k + 4), (k + 1, k + 2, k + 4), (k + 2, k + 3, k + 4), (k + 3, k, k + 4)]
+            for x, y, z in pts: k = len(v); s = r.choice((.45, .55, .6, .7, .9, 1.4)); v += [(x - s, y - s, z), (x + s, y - s, z), (x + s, y + s, z), (x - s, y + s, z), (x, y, z + s * 1.6)]; f += [(k, k + 1, k + 4), (k + 1, k + 2, k + 4), (k + 2, k + 3, k + 4), (k + 3, k, k + 4)]
             if v: g = mesh("city", v, f, glow(f"city{nm}{i}", col, 0), smooth=False); g.visible_diffuse = g.visible_shadow = False
     rm = glow("ring", (.16, .50, 1), 6)
     for i in range(3): a = np.linspace(0, 2 * pi, 97); q = tube([(math.cos(b), math.sin(b), 0) for b in a], .006, rm, None, smooth=False); q.location = (cx - 40, 330, -735); q.visible_shadow = False; rings.append(q)
@@ -174,7 +189,7 @@ def b_signal():   # night, a dark valley: the lights come back
         for i in range(9):
             on = smooth(i * 105 - 20, i * 105 + 90, reach); fl = .75 + .25 * math.sin(t * 60 + i) if on < .95 else 1
             for nm in "wc":
-                if f"g_city{nm}{i}" in MC: bsdf(MC[f"g_city{nm}{i}"]).inputs["Emission Strength"].default_value = (16 if nm == "w" else 24) * on * fl
+                if f"g_city{nm}{i}" in MC: bsdf(MC[f"g_city{nm}{i}"]).inputs["Emission Strength"].default_value = (9 if nm == "w" else 13) * on * fl
         for i, q in enumerate(rings): k = max(.01, reach - i * 210); q.scale = (k, k, 260); q.hide_render = k < 5 or k > 1250
         rm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 7
     return go
@@ -222,27 +237,43 @@ def b_close():
 
 
 BUILD = dict(radar=lambda: b_radar("a"), one=lambda: b_radar("b"), reveal=b_reveal, hero=b_hero, wing=b_wing, nose=b_nose, belly=b_belly, rack=b_rack, doors=b_doors, many=b_many, cargo=b_cargo, map=b_map, signal=b_signal, flew=b_flew, wire=lambda: b_many(True), net=b_net, close=b_close)
-EXPO = dict(radar=.3, one=.3, wire=.2, rack=.5, signal=.7, flew=.2)
+EXPO = dict(radar=.3, one=.3, wire=.2, rack=.5, signal=.25, map=.3, flew=.2)
 
 
 def start(name, W, H, spp):
-    MC.clear(); A.TPL.clear(); A.WET.clear(); kit.reset(W, H, spp); S = kit.S; r = S.render; r.use_motion_blur = name not in ("radar", "one", "wire"); r.motion_blur_shutter = .4; S.view_settings.exposure = EXPO.get(name, .55); r.film_transparent = False; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 25; c = S.cycles; c.transparent_max_bounces = 28; c.max_bounces = 7; c.transmission_bounces = 4; c.adaptive_threshold = .015
+    KEYS.clear(); MC.clear(); A.TPL.clear(); A.WET.clear(); kit.reset(W, H, spp); S = kit.S; r = S.render; r.use_motion_blur = name not in ("radar", "one", "wire"); r.motion_blur_shutter = .5; r.motion_blur_position = 'CENTER'; S.view_settings.exposure = EXPO.get(name, .55); r.film_transparent = False; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 25; c = S.cycles; c.transparent_max_bounces = 28; c.max_bounces = 7; c.transmission_bounces = 4; c.adaptive_threshold = .015
     S.frame_set(1); return BUILD[name]()
 
 
 def shot_of(f): t = f / FPS; return [i for i, (n, s) in enumerate(SHOTS[:-1]) if t >= s - 1e-6][-1]
 
 
-def pose(go, S, f, shot):   # keys before and after the frame so motion blur has real movement
-    t0 = SHOTS[shot][1]
-    if S.render.use_motion_blur:
-        obs = [o for o in S.objects if o.type != "LIGHT"]
-        for k, d in ((0, -.5), (2, .5)):
-            go(max(0, (f + d) / FPS - t0), (f + d) / FPS)
-            for o in obs:
-                if k == 0: o["_a"] = (*o.location, *o.scale)
-        # simple and robust: animate with handlers off, using the frame-change of two keyed frames
-    go(f / FPS - t0, f / FPS)
+KEYS = {}
+def pose(go, S, f, t0):   # real motion blur: every moving part gets two keys either side of this frame
+    if not S.render.use_motion_blur: go(f / FPS - t0, f / FPS); return
+    obs = [o for o in S.objects if o.type != "LIGHT"]; got = []
+    snap = lambda: {o: (tuple(o.location), tuple(o.rotation_quaternion if o.rotation_mode == "QUATERNION" else o.rotation_euler), tuple(o.scale)) for o in obs}
+    for o, a in KEYS.items(): o.animation_data.action = None   # hands off while posing
+    for d in (-1, 1): go((f + d) / FPS - t0, (f + d) / FPS); got.append(snap())
+    go(f / FPS - t0, f / FPS); mid = snap()
+    for o in obs:
+        A0, A1 = got[0][o], got[1][o]
+        if max(abs(x - y) for p, q in zip(A0, A1) for x, y in zip(p, q)) < 1e-6 and o not in KEYS: continue
+        if (V(A0[0]) - V(A1[0])).length > 12: A0 = A1 = mid[o]   # it wrapped round to the far side: no streak
+        ch = ("location", "rotation_quaternion" if o.rotation_mode == "QUATERNION" else "rotation_euler", "scale")
+        if o not in KEYS:
+            o.animation_data_create(); ac = bpy.data.actions.new("mb"); o.animation_data.action = ac
+            for c in ch:
+                for i in range(len(getattr(o, c))):
+                    fc = ac.fcurves.new(c, index=i); fc.keyframe_points.add(2)
+                    for k in fc.keyframe_points: k.interpolation = "LINEAR"
+            KEYS[o] = ac
+        ac = KEYS[o]; o.animation_data.action = ac; n = 0
+        if hasattr(o.animation_data, "action_slot") and o.animation_data.action_slot is None and len(ac.slots): o.animation_data.action_slot = ac.slots[0]
+        fcs = list(ac.fcurves)
+        for v0, v1 in zip(A0, A1):
+            for x, y in zip(v0, v1): fcs[n].keyframe_points[0].co = (0, x); fcs[n].keyframe_points[1].co = (2, y); fcs[n].update(); n += 1
+    S.frame_set(1)
 
 
 def main():
@@ -254,7 +285,7 @@ def main():
         if os.path.exists(fp) or f >= TOTAL: continue
         s = shot_of(f)
         if s != cur: go = start(SHOTS[s][0], W, H, spp); cur = s
-        S = kit.S; S.render.use_motion_blur = False; t = time.time(); go(f / FPS - SHOTS[s][1], f / FPS); S.render.filepath = fp + ".part.png"; bpy.ops.render.render(write_still=True); os.replace(fp + ".part.png", fp); print("TOOK", f, SHOTS[s][0], round(time.time() - t, 1), flush=True)
+        S = kit.S; t = time.time(); pose(go, S, f, SHOTS[s][1]); t1 = time.time(); S.render.filepath = fp + ".part.png"; bpy.ops.render.render(write_still=True); os.replace(fp + ".part.png", fp); print("TOOK", f, SHOTS[s][0], round(time.time() - t, 1), "pose", round(t1 - t, 1), flush=True)
 
 
 if __name__ == "__main__": main()
