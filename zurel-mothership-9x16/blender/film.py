@@ -54,12 +54,12 @@ def b_radar(kind):
     box((2.7, 1.2, .08), c, (0, -.72, -1.42), (rad(14), 0, 0), .02)
     for i in range(15):
         for j in range(4): lit = (i * 7 + j * 3) % 11 == 0; box((.12, .11, .05), glow("key", (.10, .38, 1), 3) if lit else P("kb", (.03, .032, .037), .45), (-1.05 + i * .15, -.42 - j * .16, -1.33 - j * .040), (rad(14), 0, 0), .015)
-    lm = bpy.data.materials.new("logo"); lm.use_nodes = True; nt = lm.node_tree; b2 = nt.nodes["Principled BSDF"]; ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(os.path.join(AS, "img", "zurel-logo.png"), check_existing=True); nt.links.new(ti.outputs["Alpha"], b2.inputs["Alpha"]); b2.inputs["Base Color"].default_value = (.9, .92, .95, 1); b2.inputs["Emission Color"].default_value = (.8, .9, 1, 1); b2.inputs["Emission Strength"].default_value = .9; w = .62; mesh("logo", [(-w / 2, -.106, 1.09 - w * .107), (w / 2, -.106, 1.09 - w * .107), (w / 2, -.106, 1.09 + w * .107), (-w / 2, -.106, 1.09 + w * .107)], [(0, 1, 2, 3)], lm, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
-    area((-2.6, -2.4, 2.4), (0, 0, 0), 1.2, 16, (.55, .72, 1)); area((2.8, -1.6, -.4), (0, 0, 0), .5, 5, (1, .5, .25)); cam = Cam(50, 2.2); blip = V((.12, -.01, .34))
+    lm = bpy.data.materials.new("logo"); lm.use_nodes = True; nt = lm.node_tree; b2 = nt.nodes["Principled BSDF"]; ti = nt.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(os.path.join(AS, "img", "zurel-logo.png"), check_existing=True); nt.links.new(ti.outputs["Alpha"], b2.inputs["Alpha"]); b2.inputs["Base Color"].default_value = (.9, .92, .95, 1); b2.inputs["Emission Color"].default_value = (.8, .9, 1, 1); b2.inputs["Emission Strength"].default_value = .9; w = .62; mesh("logo", [(-w / 2, -.106, -1.09 - w * .107), (w / 2, -.106, -1.09 - w * .107), (w / 2, -.106, -1.09 + w * .107), (-w / 2, -.106, -1.09 + w * .107)], [(0, 1, 2, 3)], lm, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    area((-2.6, -1.6, 2.6), (0, 0, 0), .9, 95, (.55, .72, 1)); area((2.6, -1.0, -.9), (.6, 0, -.4), .4, 26, (1, .45, .20)); area((0, -.9, 2.7), (0, 0, 1), 1.0, 30, (.6, .75, 1)); cam = Cam(50, 2.2); blip = V((.12, -.01, .34))
     def go(t, T):
         n, k = ("a", 104) if kind == "a" else ("b", 129); fp = os.path.join(AS, "radar", f"{n}{min(k, max(0, int(round(t * 30)))):03d}.jpg"); old = t_.image; t_.image = bpy.data.images.load(fp); old and bpy.data.images.remove(old)
-        if kind == "a": u = ease(t / 3.35, .3) ; z = smooth(2.45, 3.35, t) ** 1.5; cam.at(V((-.75, -4.35, .28)).lerp(V((.02, -3.5, .10)), u).lerp(blip + V((0, -.50, 0)), z), V((0, 0, -.02)).lerp(blip, smooth(.6, 3.0, t)), -3 + 3 * u, .015, T, focus=blip)
-        else: u = ease(t / 4.15, .6); cam.at(V((.05, -2.0, .22)).lerp(V((0, -4.6, .06)), u), blip.lerp(V((0, 0, 0)), smooth(0, 3, t)), 0, .012, T, focus=blip)
+        if kind == "a": u = ease(t / 3.35, .3) ; z = smooth(2.45, 3.35, t) ** 1.5; cam.at(V((-1.35, -4.9, .55)).lerp(V((.02, -4.2, .05)), u).lerp(blip + V((0, -.50, 0)), z), V((0, 0, -.15)).lerp(blip, smooth(1.5, 3.1, t)), -4 + 4 * u, .015, T, focus=blip)
+        else: u = 1 - (1 - min(1, t / 4.0)) ** 2.6; cam.at(V((.05, -2.0, .22)).lerp(V((0, -5.12, -.05)), u), blip.lerp(V((0, 0, -.153)), smooth(0, 1.8, t)), 0, .012, T, focus=blip)
     t_ = t; return go
 
 
