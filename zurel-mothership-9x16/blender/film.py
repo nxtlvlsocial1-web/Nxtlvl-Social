@@ -240,7 +240,7 @@ def b_close():
 
 
 BUILD = dict(radar=lambda: b_radar("a"), one=lambda: b_radar("b"), reveal=b_reveal, hero=b_hero, wing=b_wing, nose=b_nose, belly=b_belly, rack=b_rack, doors=b_doors, many=b_many, cargo=b_cargo, map=b_map, signal=b_signal, flew=b_flew, wire=lambda: b_many(True), net=b_net, close=b_close)
-EXPO = dict(radar=.3, one=.3, wire=.2, rack=.5, signal=.25, map=.3, flew=.55)
+EXPO = dict(reveal=1.05, radar=.3, one=.3, wire=.2, rack=.5, signal=.25, map=.3, flew=.55)
 
 
 def start(name, W, H, spp):
