@@ -53,7 +53,7 @@ def bolt(a, b, seed=1, w=1.2, es=60, parent=None):   # a forked bolt
     def path(a, b, w, depth):
         pts = [V(a), V(b)]; j = (V(b) - V(a)).length * .16
         for _ in range(6): pts = [q for i in range(len(pts) - 1) for q in (pts[i], (pts[i] + pts[i + 1]) / 2 + V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, .5))) * j * .5)] + [pts[-1]]; j *= .52
-        n = len(pts); out.append(tube(pts, [w * (1 - .7 * i / n) for i in range(n)], m, parent, smooth=False))
+        n = len(pts); out.append(tube(pts, [w * (1 - .75 * i / n) * (.8 + .4 * r.random()) for i in range(n)], m, parent, smooth=False))
         if depth: [path(pts[k], pts[k] + (V(b) - V(a)).length * r.uniform(.15, .38) * (V(b) - V(a) + V((r.gauss(0, 1), r.gauss(0, 1), 0)) * (V(b) - V(a)).length * .6).normalized(), w * .45, depth - 1) for k in r.sample(range(6, n - 8), 4 if depth > 1 else 2)]
     path(a, b, w, 2); return out
 

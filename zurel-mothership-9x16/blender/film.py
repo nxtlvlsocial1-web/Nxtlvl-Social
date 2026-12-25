@@ -71,7 +71,7 @@ def b_reveal():   # in the murk: only its lights, then lightning
 
 
 def b_hero():
-    st = G.Stage("storm", .9, .9); M = A.mothership(False); cam = Cam(27, 8); st.bolt((-14, -9), .16, 1500, 3); st.bolt((-14, -9), -.22, 2100, 8, 1); W = G.Wisps(18, (.34, .37, .44), (8, 22), ((-60, 60), (-26, 26), (-16, 16)), 60, .28, 7, lambda p: abs(p.y - 8) > 5 or abs(p.z) > 5); R = G.Rain(200, 6); k = st.lamp((14, 22, 14), 1, 5, (.70, .82, 1))
+    st = G.Stage("storm", .9, .9); M = A.mothership(False); cam = Cam(27, 8); st.bolt((-14, -9), .195, 1500, 3); st.bolt((-14, -9), -.15, 2100, 8, 1); W = G.Wisps(18, (.34, .37, .44), (8, 22), ((-60, 60), (-26, 26), (-16, 16)), 60, .28, 7, lambda p: abs(p.y - 8) > 5 or abs(p.z) > 5); R = G.Rain(200, 6); k = st.lamp((14, 22, 14), 1, 5, (.70, .82, 1))
     def go(t, T):
         f, g = strike(t, .30, 11) + .9 * strike(t, 2.45, 6), .8 * strike(t, 1.55, 2); sway(M, T, -9 + 3 * ease(t / 3.55), -2); st.set(None, f, g, 14 * t); k.data.energy = 5200; u = ease(t / 3.55, .5); cam.at(path(u, (18, 7.6, -4.3), (14.2, 9.0, -3.3), (9.6, 9.8, -1.3)), path(u, (3.4, 0, .5), (2.2, 0, .5), (.6, 0, .6)), -5 + 5 * u, .08, T, focus=(4, 0, 0)); W.set(t, cam.p, .5 + 1.4 * f + g); R.set(t, cam.p, .12 + .5 * f)
     return go
@@ -215,7 +215,7 @@ def hologram():   # turns everything into the line-drawn look of a computer anim
 
 
 def b_net():   # many machines acting as one
-    st = G.Stage("storm", 1.3, 1.1); M = A.mothership(False); cam = Cam(30); st.bolt((-6, -27), .1, 1700, 14); r = random.Random(4); D = []; W = G.Wisps(14, (.42, .45, .52), (12, 30), ((-80, 80), (-50, 50), (-34, -10)), 60, .28, 27)
+    st = G.Stage("storm", 1.3, 1.1, .75); M = A.mothership(False); cam = Cam(30); st.bolt((-6, -27), .1, 1700, 14); r = random.Random(4); D = []; W = G.Wisps(14, (.42, .45, .52), (12, 30), ((-80, 80), (-50, 50), (-34, -10)), 60, .28, 27)
     for ring, (n, rx, ry, z) in enumerate(((7, 9, 11, -2.2), (11, 16, 18.5, -4.4), (16, 25, 27, -7.0))):
         for i in range(n): a = (i + .5 * (ring % 2)) / n * 2 * pi; e, w, p = A.get_drone(None, 0.0); e.scale = (1.5,) * 3; D.append((e, p, V((rx * math.cos(a) + r.uniform(-1, 1), ry * math.sin(a) + r.uniform(-1, 1), z + r.uniform(-.8, .8))), r.uniform(0, 6), ring))
     pts = [V((0, 0, -.9))] + [d[2] for d in D]; links = set()
