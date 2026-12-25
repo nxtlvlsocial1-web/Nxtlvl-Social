@@ -57,7 +57,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "FLANDERS, BELGIUM  ·  DEC 24, 1914",
+     "text": "FLANDERS, BELGIUM  \u00b7  DEC 24, 1914",
      "at": 0
     }
    ]
@@ -146,7 +146,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "EUROPE  ·  AUGUST 1914",
+     "text": "EUROPE  \u00b7  AUGUST 1914",
      "at": 0
     }
    ],
@@ -180,7 +180,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "FLANDERS  ·  DECEMBER 1914",
+     "text": "FLANDERS  \u00b7  DECEMBER 1914",
      "at": 0
     }
    ],
@@ -219,7 +219,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "VATICAN CITY  ·  DECEMBER 7, 1914",
+     "text": "VATICAN CITY  \u00b7  DECEMBER 7, 1914",
      "at": 0
     }
    ]
@@ -232,7 +232,7 @@
    "ov": [
     {
      "kind": "fact",
-     "text": "“THE NIGHT THE ANGELS SANG”",
+     "text": "\u201cTHE NIGHT THE ANGELS SANG\u201d",
      "sub": "Pope Benedict XV, December 1914",
      "at": 11,
      "x": 1300,
@@ -305,7 +305,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "THE WESTERN FRONT  ·  DEC 24, 1914",
+     "text": "THE WESTERN FRONT  \u00b7  DEC 24, 1914",
      "at": 0
     }
    ]
@@ -431,7 +431,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "NO MAN'S LAND  ·  DEC 25, 1914",
+     "text": "NO MAN'S LAND  \u00b7  DEC 25, 1914",
      "at": 0
     }
    ]
@@ -528,7 +528,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "FRELINGHIEN, FRANCE  ·  DEC 25, 1914",
+     "text": "FRELINGHIEN, FRANCE  \u00b7  DEC 25, 1914",
      "at": 0
     }
    ]
@@ -559,7 +559,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "LONDON  ·  JANUARY 1915",
+     "text": "LONDON  \u00b7  JANUARY 1915",
      "at": 0
     }
    ]
@@ -632,7 +632,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "FRELINGHIEN  ·  DEC 26, 1914",
+     "text": "FRELINGHIEN  \u00b7  DEC 26, 1914",
      "at": 0
     }
    ]
@@ -653,7 +653,7 @@
    "ov": [
     {
      "kind": "label",
-     "text": "THE WESTERN FRONT  ·  CHRISTMAS 1915",
+     "text": "THE WESTERN FRONT  \u00b7  CHRISTMAS 1915",
      "at": 0
     },
     {
@@ -679,5 +679,13 @@
    ],
    "end": true
   }
- ]
+ ],
+ "teaser_dy": {
+  "3": -280,
+  "5": -320,
+  "6": -330
+ },
+ "follow_dy": {
+  "6": 230
+ }
 }

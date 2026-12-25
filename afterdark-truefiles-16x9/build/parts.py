@@ -152,7 +152,7 @@ def write_ass(tl, meta, parts, p, path):
             E(f["s"], f["e"] + .3, "Voice", r"{\pos(540," + str(cy + 10) + r")\fad(120,150)}" + "\u201c" + f["text"] + "\u201d", 3)
     for o in tl["ov"]:
         a, b, k = o["s"], min(o["e"], ve + .1), o["kind"]
-        if b <= a0 or a >= ve:
+        if b <= a0 + .4 or a >= ve:   # an overlay carried over from the previous part that ends right away would only flash
             continue
         a = max(a, h1 + .05) if k in ("fact", "title", "chapter", "list") and a < h1 else a
         if k == "label":
@@ -216,6 +216,7 @@ def build(key, which):
     os.makedirs(os.path.join(ROOT, "renders", "parts"), exist_ok=True)
     for p in todo:
         f0, nf = round(p["a"] * FPS), round((p["b"] - p["a"]) * FPS)
+        nf = min(nf, round(tl["duration"] * FPS) - f0)   # the last part ends on the last frame (rounding can ask for one past it)
         missing = [i for i in range(f0, f0 + nf) if not os.path.exists(os.path.join(frames, f"f{i:05d}.jpg"))]
         if missing:
             continue

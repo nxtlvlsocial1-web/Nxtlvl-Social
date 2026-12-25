@@ -288,6 +288,81 @@ def present(C, M, tl, add):
     add("creak", C["room"]["s"] + .5, 1.0)
 
 
+def grandma(C, M, tl, add):
+    add("carol", (2.75, C["lean"]["s"] + 1.2), 1.0)               # Grandma's carols, coming through the phone
+    add("swell", tl["fx"][0]["s"] - 2.32, .6)                     # lands just before she says "who's your tall friend?"
+    add("creak", C["turn"]["s"] + .35, .7)
+    for t0 in np.arange(C["walk"]["s"] + .2, C["walk"]["e"] - .5, .56):
+        add("stepW", t0, .55)
+    for t0 in (1.0, 2.15):
+        add("switch", C["walk"]["s"] + t0, .8)
+    fw = C["follow"]["s"]
+    for t0 in np.arange(fw + .1, C["follow"]["e"] - 1.4, .56):     # my steps, and a heavier one just after each of mine
+        add("stepW", t0, .5); add("thud", t0 + .27, .35)
+    add("glitch", C["glitch"]["s"] + .35, .9); add("static", C["glitch"]["s"] + .4, .8)
+    add("riser", C["self"]["s"] + .4, .8)
+    add("swell", C["self"]["s"] + 2.6, 1.0)                        # he bends down into the picture
+
+
+def morse_on(code, u, t0, loop_to=None):    # the on-intervals of a Morse string ("." one unit, "-" three, " " letter gap, "/" word gap)
+    on, tq = [], 0.0
+    for ch in code:
+        if ch == ".": on.append((tq, tq + u)); tq += 2 * u
+        elif ch == "-": on.append((tq, tq + 3 * u)); tq += 4 * u
+        elif ch == " ": tq += 2 * u
+        elif ch == "/": tq += 6 * u
+    out, k = [], 0
+    while True:
+        for a, b in on:
+            a2, b2 = t0 + k * tq + a, t0 + k * tq + b
+            if loop_to is not None and a2 >= loop_to: return out
+            out.append((a2, min(b2, loop_to) if loop_to else b2))
+        if loop_to is None: return out
+        k += 1
+
+
+def lights(C, M, tl, add):
+    sos = "... --- ... /"
+    for a, b in morse_on(sos, .16, 0, C["lights"]["e"] - .1): add("tone", (a, b), 1.0); add("tick", a, .5)
+    for a, b in morse_on(sos, .16, 0, C["morse"]["e"])[len(morse_on(sos, .16, 0, C["lights"]["e"] - .1)):]: add("tick", a, .25)
+    for t0, t1 in ((5.32, 5.52), (6.09, 6.62)): add("click", t0, .7); add("tone", (t0, t1), .35); add("click", t1, .4)
+    add("switch", 12.5, .5)
+    for a, b in morse_on(sos, .16, 12.53, 13.8): add("tone", (a, b), .45); add("tick", a, .4)
+    for s0, l in [(13.85, 0), (14.27, 0), (14.68, 0), (15.1, 1), (15.52, 1), (15.94, 1), (16.35, 0), (16.77, 0), (17.19, 0)]:
+        add("tone", (s0, s0 + (.36 if l else .13)), .6); add("tick", s0, .5)
+    add("swell", 17.14 - 2.15, .55)
+    for a, b in morse_on(sos, .16, 17.9, C["sos"]["e"]): add("tone", (a, b), .3)
+    add("keys", C["text"]["s"] + .45, .7); add("keys", C["text"]["s"] + 1.2, .5)
+    add("buzz", tl["fx"][0]["s"] - 1.25, .7)
+    sp = morse_on("-. --- - / -- .", .15, 25.95)
+    for a, b in sp: add("tone", (a, b), .85); add("tick", a, .45)
+    q, t0 = "-. --- - / -- .", 25.95
+    tq, ends = 0.0, []
+    for ch in q:
+        if ch == ".": tq += .3
+        elif ch == "-": tq += .6
+        elif ch == " ": ends.append(t0 + tq - .15); tq += .3
+        elif ch == "/": ends.append(t0 + tq - .15); tq += .9
+    ends.append(t0 + tq - .15)
+    for e in ends: add("scribble", (e + .05, e + .45), 1.0)
+    add("swell", 31.555 - 2.15, .9)
+    add("heart", (C["kiddo"]["s"] + 1.0, C["buzz"]["s"] + .6), .6)
+    add("buzz", C["buzz"]["s"] + .75, 1.0)
+    add("switch", 40.62, 1.0)
+    add("riser", 41.2, .5); add("swell", 43.55 - 2.15, .7)
+    add("heart", (C["glow"]["e"] - .4, C["end"]["e"] - .3), .7)
+
+
+def card(C, M, tl, add):
+    add("paper", C["card"]["s"] + .35, 1.0); add("paper", C["card"]["s"] + .95, .8); add("slide", C["card"]["s"] + 1.0, .5)
+    add("swell", C["photo"]["s"] + .1 - 2.15, .55)
+    add("paper", C["back"]["s"] + .15, .9)
+    add("heart", (C["zoom"]["s"] + .8, C["end"]["s"] + 2.4), .7)
+    add("riser", C["couch"]["s"] + .2, .55)
+    add("swell", 41.97 - 2.15, .8)
+    add("click", C["end"]["s"] + 2.55, .9); add("hit", C["end"]["s"] + 2.58, .35)
+
+
 STORY = {
     "floor13": {"fn": floor13, "root": 40, "brand_from": "doors", "brand_off": ["panel", "phone"], "pulse": [("feed", "feed"), ("under", "under")],
                 "beds": {"lift": "lift", "panel": "lift", "doors": "fluor", "hall": "fluor", "door": "fluor", "key": "fluor", "run": "fluor", "real": "fluor",
@@ -304,6 +379,14 @@ STORY = {
                 "beds": {"phone": "room"}, "bed0": "outside", "whoosh": ["build", "wed", "phone", "drip", "closet", "end"]},
     "present": {"fn": present, "root": 38, "brand_from": "count", "brand_off": [], "pulse": [("breathe", "run"), ("paper", "room")],
                 "beds": {"run": "night", "room": "night", "end": "night"}, "bed0": "fire", "whoosh": ["count", "run", "twelve", "paper", "end"]},
+    "grandma": {"fn": grandma, "root": 38, "capy": 1390, "brand_from": "alone", "brand_off": ["lean", "past", "roommate", "self"],
+                "pulse": [("past", "follow"), ("self", "end")], "beds": {"hall": "night", "walk": "night", "follow": "night"}, "bed0": "room",
+                "whoosh": ["tree", "turn", "walk", "self", "end"]},
+    "lights": {"fn": lights, "root": 37, "capy": 1420, "brand_from": "morse", "brand_off": ["text", "kiddo", "buzz"],
+               "pulse": [("sos", "sos"), ("kiddo", "glow")], "beds": {"lights": "outside", "glow": "night", "end": "outside"}, "bed0": "room",
+               "whoosh": ["morse", "text", "kiddo", "glow", "end"]},
+    "card": {"fn": card, "root": 38, "capy": 1420, "brand_from": "photo", "brand_off": ["dad", "zoom"], "pulse": [("zoom", "us")],
+             "beds": {"night": "tv"}, "bed0": "fire", "whoosh": ["photo", "eve", "night", "zoom", "end"]},
 }
 
 
@@ -386,6 +469,19 @@ def score(tl, D):
             x = fftconvolve(x, noise(int(.6 * SR)) * np.exp(-np.arange(int(.6 * SR)) / SR / .18) * .05)[:n]
             put(sfx, x * .05 * g, a, 1, .25)
         elif kind == "heart": heart(at[0], at[1], g)
+        elif kind == "riser": put(sfx, S["riser"], at, .45 * g)
+        elif kind == "tone":                   # one Morse flash as a soft radio beep
+            a, b = at; n = int((b - a) * SR); ts = np.arange(n) / SR
+            x = (np.sin(2 * np.pi * 660 * ts) + .25 * np.sin(2 * np.pi * 1320 * ts)) * np.clip(np.minimum(ts / .006, (b - a - ts) / .012), 0, 1)
+            put(sfx, x * .07 * g, a, 1, .15)
+        elif kind == "carol":                  # Silent Night on a music box, through a phone speaker
+            a, b = at; n = int((b - a) * SR); x = np.zeros(n + int(3 * SR)); bt = .42; tq = 0.0
+            for m, d in [(67, 1.5), (69, .5), (67, 1), (64, 3), (67, 1.5), (69, .5), (67, 1), (64, 3), (74, 2), (74, 1), (71, 3), (72, 2), (72, 1), (67, 3)]:
+                if tq * bt < b - a - .3:
+                    i0 = int(tq * bt * SR); y = mbox(m, 2.0, .8)[: len(x) - i0]; x[i0:i0 + len(y)] += y
+                tq += d
+            x = np.tanh(bp(x, 450, 3200, 3) * 3) * .3 * np.clip(np.minimum(np.arange(len(x)) / SR / .4, (b - a - np.arange(len(x)) / SR) / .8), 0, 1)
+            put(sfx, x * .32 * g, a, 1, -.15)
         elif kind == "breath":                 # something breathing inside a box: a slow, low in-and-out, twice
             for k, t1 in enumerate((0, 1.25)):
                 n = int(1.1 * SR); ts = np.arange(n) / SR
@@ -430,6 +526,8 @@ def voices(tl, key, N):
         x = x / (np.max(np.abs(x)) + 1e-9)
         if f["proc"] == "far":
             x = lp(hp(x, 250), 2600); wet = fftconvolve(x, ir_room)[: len(x) + int(.9 * SR)] * .05; x = np.pad(x, (0, len(wet) - len(x))) * .55 + wet
+        elif f["proc"] == "phone":             # Grandma, through the phone: band-limited, a little crunchy, no room
+            x = np.tanh(bp(x, 340, 3400, 3) * 2.2) / np.tanh(2.2) * 2.0
         elif f["proc"] == "deep":
             x = lp(x, 3200); wet = fftconvolve(x, ir_room * .6)[: len(x) + int(.9 * SR)] * .025; x = np.pad(x, (0, len(wet) - len(x))) + wet
         else:

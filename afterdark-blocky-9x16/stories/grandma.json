@@ -1,0 +1,30 @@
+{
+ "key": "grandma",
+ "file": "STORY 07",
+ "title": "Grandma's Video Call",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "semi": -0.2,
+ "lines": [
+  {"text": "Grandma asked who the tall man behind me was.", "shots": ["call"],
+   "ov": [{"kind": "hook", "text": "WHO'S BEHIND YOU?", "at": 0, "y": 330}]},
+  {"text": "I live alone.", "shots": ["alone"], "pause": 0.25,
+   "ov": [{"kind": "stamp", "text": "I LIVE ALONE", "at": 0, "y": 1050}]},
+  {"text": "It was Christmas Eve, my first in my own apartment, and she wanted to see my tree.", "shots": ["tree"], "pause": 0.1},
+  {"text": "Then she leaned right up to her screen.", "shots": ["lean"], "pause": 0.1,
+   "fx": [{"voice": "bf_emma", "text": "Sweetie, who's your tall friend?", "after": true, "speed": 0.86, "semi": -1.5, "gain": 0.85, "proc": "phone"}]},
+  {"text": "I turned around. Nobody. Just my tree, and the dark hallway.", "shots": [["turn", 0], ["hall", 8]], "pause": 0.3},
+  {"text": "But Grandma kept looking past me.", "shots": ["past"], "pause": 0.1,
+   "fx": [{"voice": "bf_emma", "text": "He's right behind you, honey. He's smiling.", "after": true, "speed": 0.86, "semi": -1.5, "gain": 0.85, "proc": "phone"}]},
+  {"text": "So I carried her through every room. Kitchen. Bathroom. Closet. All empty.", "shots": ["walk"], "pause": 0.2,
+   "ov": [{"kind": "stamp", "text": "EMPTY", "at": 10, "y": 1050}]},
+  {"text": "Grandma went quiet.", "shots": ["follow"], "pause": 0.1,
+   "fx": [{"voice": "bf_emma", "text": "Honey. He's following you.", "after": true, "speed": 0.84, "semi": -1.5, "gain": 0.85, "proc": "phone"}]},
+  {"text": "I said it was a glitch. Nobody lives here but me.", "shots": ["glitch"], "pause": 0.1},
+  {"text": "Grandma laughed. She said he's in every call.", "shots": ["roommate"], "pause": 0.05,
+   "ov": [{"kind": "stamp", "text": "EVERY CALL", "at": 6, "y": 1160}],
+   "fx": [{"voice": "bf_emma", "text": "I thought he was your roommate!", "after": true, "speed": 0.9, "semi": -1.5, "gain": 0.85, "proc": "phone"}]},
+  {"text": "Then I looked at the little box in the corner of the call. The one that shows me.", "shots": ["self"], "pause": 0.8},
+  {"text": "Would you turn around?", "shots": ["end"], "end": true}
+ ]
+}
