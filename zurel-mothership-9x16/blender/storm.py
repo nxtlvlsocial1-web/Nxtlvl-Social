@@ -13,7 +13,7 @@ def vol_mat(name="cloudm", k=.045, col=(.93, .95, 1.0), g=.45, lift=0.0):
 
 VD = {}
 def cloud(kind, p, size, rot=0, zs=1.0, m=None):
-    if (kind, m) not in VD: d = bpy.data.volumes.new(kind); d.filepath = os.path.join(CL, kind + ".vdb"); d.materials.append(m or vol_mat()); d.render.space = "OBJECT" if hasattr(d.render, "space") else "OBJECT"; VD[kind, m] = d
+    if (kind, m) not in VD: d = bpy.data.volumes.new(kind); d.filepath = os.path.join(CL, kind + ".vdb"); d.materials.append(m or vol_mat()); d.render.space = "WORLD"; VD[kind, m] = d
     o = bpy.data.objects.new(kind, VD[kind, m]); kit.S.collection.objects.link(o); c, s = math.cos(rot), math.sin(rot); h = .5 * size; o.location = (p[0] - (c * h - s * h), p[1] - (s * h + c * h), p[2]); o.scale = (size, size, size * zs); o.rotation_euler = (0, 0, rot); return o
 
 
