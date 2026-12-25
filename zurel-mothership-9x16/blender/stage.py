@@ -23,9 +23,9 @@ class Stage:
         l = bpy.data.lights.new("sun", "SUN"); l.energy = 5.0 * sun; l.color = (1, .55, .28) if look == "storm" else (1, .74, .50); l.angle = .02; s.sun = add(bpy.data.objects.new("sun", l)); s.sun.rotation_euler = V(SUN[look]).to_track_quat("Z", "Y").to_euler()
         s.fl = [s.lamp((-300, 200, 40), 1.0), s.lamp((210, -260, 60), 1.0)]
     def lamp(s, p, e, r=25, col=(.62, .76, 1)): l = bpy.data.lights.new("f", "POINT"); l.energy = 0; l.color = col; l.shadow_soft_size = r; o = add(bpy.data.objects.new("f", l)); o.location = p; return o
-    def bolt(s, view, side=0, dist=1500, seed=1, which=0, w=2.6):   # a fork of lightning far behind the subject; lit only while its flash is
+    def bolt(s, view, side=0, dist=1500, seed=1, which=0, w=2.0):   # a fork of lightning far behind the subject; lit only while its flash is
         import storm as T
-        v = V((view[0], view[1], 0)).normalized(); l = V((-v.y, v.x, 0)); c = v * dist + l * side * dist; r = random.Random(seed); m = glow('bolt%d' % len(s.bolts), (.62, .76, 1), 0); MC['g_bolt'] = m; pa = empty(); T.bolt(c + V((r.uniform(-90, 90), r.uniform(-90, 90), 620)), c + V((r.uniform(-160, 160), r.uniform(-160, 160), -260)), seed, w, 60, pa); del MC['g_bolt']
+        v = V((view[0], view[1], 0)).normalized(); l = V((-v.y, v.x, 0)); c = v * dist + l * side * dist; r = random.Random(seed); m = glow('bolt%d' % len(s.bolts), (.62, .76, 1), 0); MC['g_bolt'] = m; pa = empty(); T.bolt(c + V((r.uniform(-90, 90), r.uniform(-90, 90), 1500)), c + V((r.uniform(-160, 160), r.uniform(-160, 160), -260)), seed, w, 60, pa); del MC['g_bolt']
         for o in pa.children: o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
         s.bolts.append((pa, bsdf(m).inputs['Emission Strength'], which))
     def mix(s, nt, kind, uvn, level):

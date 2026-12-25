@@ -110,7 +110,7 @@ def b_rack():   # inside, before the doors open
 
 
 def b_doors():   # the doors lift and red light spills into the storm
-    st = G.Stage("storm", .7, 1.0); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(24, 4.5); st.bolt((-3.2, -3), -.25, 1500, 12); W = G.Wisps(12, (.40, .43, .50), (7, 18), ((-40, 40), (8, 34), (-14, 14)), 80, .34, 15); R = G.Rain(220, 21, ((-7, 7), (-5, 5), (-5, 5))); lm = bsdf(MC["g_bay"]).inputs["Emission Strength"]; area((6, 9, 1.5), (0, 1, -.2), 2, 260, (.62, .78, 1)); red = [area((x, .80, .45), (x, 3, -1.2), .9, 0, (1, .05, .02), M["root"]) for x in (-.9, 1.1)]
+    st = G.Stage("storm", .7, 1.0); M = A.mothership(True); leak = A.leak(M["root"]); cam = Cam(24, 4.5); W = G.Wisps(12, (.40, .43, .50), (7, 18), ((-40, 40), (8, 34), (-14, 14)), 80, .34, 15); R = G.Rain(220, 21, ((-7, 7), (-5, 5), (-5, 5))); lm = bsdf(MC["g_bay"]).inputs["Emission Strength"]; area((6, 9, 1.5), (0, 1, -.2), 2, 260, (.62, .78, 1)); red = [area((x, .80, .45), (x, 3, -1.2), .9, 0, (1, .05, .02), M["root"]) for x in (-.9, 1.1)]
     def go(t, T):
         k = smooth(.12, 1.20, t); sway(M, T, 6, 0); f = strike(t, 1.02, 31); st.set(None, f, .5 * f, 14 * t); M["open"](k); A.leak_show(k < .03); bsdf(leak).inputs["Emission Strength"].default_value = 150; lm.default_value = 34
         for l in red: l.data.energy = 60 * smooth(.30, .85, k)
@@ -200,7 +200,7 @@ def b_signal():   # night, a dark valley: the lights come back
 
 def b_flew():   # what is confirmed: one aircraft, morning, clear air
     st = G.Stage("dawn", 1.0, 1.0); M = A.mothership(False); [setattr(w, "default_value", .15) for w in A.WET]; cam = Cam(44); W = G.Wisps(8, (.95, .80, .70), (10, 26), ((-70, 70), (-60, 30), (-26, -9)), 40, .22, 23)
-    def go(t, T): sway(M, T, 5 - 3 * ease(t / 5.45), -1); st.set(None, 0, 0, 14 * t); u = ease(t / 5.45, .5); cam.at(path(u, (25, -19, 5.2), (22, -23, 3.6), (15.5, -26, 2.0)), path(u, (.5, 0, .5), (.2, 0, .5), (-.6, 0, .6)), -2 + 2 * u, .07, T); W.set(t, cam.p, .9)
+    def go(t, T): sway(M, T, 5 - 3 * ease(t / 5.45), -1); st.set(None, 0, 0, 14 * t); u = ease(t / 5.45, .5); cam.at(path(u, (15, 24, -3.4), (10, 27, -1.6), (3, 28, 1.6)), path(u, (.5, 0, .5), (.2, 0, .5), (-.6, 0, .6)), -2 + 2 * u, .07, T); W.set(t, cam.p, .9)
     return go
 
 
@@ -240,7 +240,7 @@ def b_close():
 
 
 BUILD = dict(radar=lambda: b_radar("a"), one=lambda: b_radar("b"), reveal=b_reveal, hero=b_hero, wing=b_wing, nose=b_nose, belly=b_belly, rack=b_rack, doors=b_doors, many=b_many, cargo=b_cargo, map=b_map, signal=b_signal, flew=b_flew, wire=lambda: b_many(True), net=b_net, close=b_close)
-EXPO = dict(radar=.3, one=.3, wire=.2, rack=.5, signal=.25, map=.3, flew=.2)
+EXPO = dict(radar=.3, one=.3, wire=.2, rack=.5, signal=.25, map=.3, flew=.55)
 
 
 def start(name, W, H, spp):
