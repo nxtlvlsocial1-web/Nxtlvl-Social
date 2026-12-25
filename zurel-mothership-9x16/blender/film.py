@@ -199,7 +199,7 @@ def b_signal():   # night, a dark valley: the lights come back
 
 
 def b_flew():   # what is confirmed: one aircraft, morning, clear air
-    st = G.Stage("dawn", 1.9, .92, .8); M = A.mothership(False); [setattr(w, "default_value", .55) for w in A.WET]; cam = Cam(31); W = G.Wisps(8, (.95, .80, .70), (10, 26), ((-70, 70), (-60, 30), (-26, -9)), 40, .22, 23)
+    st = G.Stage("dawn", 1.9, .92, 1.6); M = A.mothership(False); [setattr(w, "default_value", .55) for w in A.WET]; cam = Cam(31); W = G.Wisps(8, (.95, .80, .70), (10, 26), ((-70, 70), (-60, 30), (-26, -9)), 40, .22, 23)
     def go(t, T): sway(M, T, 5 - 3 * ease(t / 5.45), -1); st.set(None, 0, 0, 14 * t); u = ease(t / 5.45, .5); cam.at(path(u, (25, 5.5, -4.2), (22, 12, -2.6), (17, 18, .6)), path(u, (1.2, 0, .6), (.9, 0, .5), (.6, 0, .5)), -2 + 2 * u, .07, T); W.set(t, cam.p, .9)
     return go
 
