@@ -277,10 +277,15 @@ sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High 
 if os.environ.get("DBG"):
     for f in (40,75,113,120): sc.frame_set(f); print("DBG",f,LEV.name,[round(v,3) for v in LEV.matrix_world.translation],LEV.animation_data.action_slot,GL.data.energy)
     print("DBG",[(o.name,[round(v,3) for v in o.location]) for o in col.objects if "LEV" in o.name]); sys.exit()
+def keep(src,dst):      # Windows may hold a fresh file for a moment (virus scan, indexing): wait and try again
+    for k in range(40):
+        try: return os.replace(src,dst)
+        except PermissionError: time.sleep(.25)
+    os.replace(src,dst)
 F=[]
 for x in a.frames.split(","): lo,_,hi=x.partition("-"); F+=list(range(int(lo),int(hi or lo)+1,a.step))
 print("READY",round(time.time()-T0,1),"s",len(F),"frames",flush=True)
 for f in F:
     fp=os.path.join(os.path.abspath(a.out),f"f_{f:04d}.png")
     if os.path.exists(fp): continue
-    t1=time.time(); sc.frame_set(f); r.filepath=fp[:-4]+".part.png"; bpy.ops.render.render(write_still=True); os.replace(r.filepath,fp); print("FRAME",f,round(time.time()-t1,1),flush=True)
+    t1=time.time(); sc.frame_set(f); r.filepath=fp[:-4]+".part.png"; bpy.ops.render.render(write_still=True); keep(r.filepath,fp); print("FRAME",f,round(time.time()-t1,1),flush=True)
