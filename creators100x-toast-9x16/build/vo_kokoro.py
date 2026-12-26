@@ -1,17 +1,17 @@
 """TOAST reel voice: Kokoro-82M (hexgrad, Apache 2.0), af_heart, the Creators 100X house voice, directed phrase by phrase.
-Every phrase has its own speaking speed and the exact breath after it, so the read slows on the key words, moves through the
+Every phrase has its own speaking speed and the exact second it starts at, so the read slows on the key words, moves through the
 connecting ones and always pauses before a reveal. Spoken at that speed by the model: no time-stretch. The closing line
 takes a touch of af_nicole for warmth.
   HF_HOME=/root/tts/hf /root/tts/kk/bin/python build/vo_kokoro.py     -> assets/vo/vo.wav, plan/phrases.json"""
 import json, pathlib, numpy as np, soundfile as sf
 from kokoro import KPipeline
 P = pathlib.Path(__file__).resolve().parent.parent; SR = 24000
-# (line, text, speed, breath after in s, share of af_nicole)
+# (line, text, speed, second it starts at, share of af_nicole)
 SCORE = [
- ("a", "Start with the [toast](+1).", .96, .42, 0),
- ("b", "Not the [toaster](+1).", .94, .80, 0),
- ("c", "Cut the wait.", .98, .30, 0),
- ("d", "Open your reel on the [action](+1).", .96, 0, 0),
+ ("a", "This is how you open a [reel](+1).", 1.0, .06, 0),
+ ("b", "Not like [this](+1).", .92, 1.74, 0),
+ ("c", "Cut the wait.", .98, 3.279, 0),
+ ("d", "Open on the [action](+1).", .92, 4.318, 0),
 ]
 pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
 H, N = pipe.load_voice("af_heart"), pipe.load_voice("af_nicole")
@@ -21,10 +21,10 @@ def say(t, s, n):
     e = np.sqrt(np.convolve(a ** 2, np.ones(240) / 240, "same")); nz = np.where(e > e.max() * .02)[0]
     a = a[max(nz[0] - 360, 0): nz[-1] + 720].copy(); a[:120] *= np.linspace(0, 1, 120); a[-600:] *= np.linspace(1, 0, 600) ** 2
     return a
-out, ph, t = [np.zeros(int(.06 * SR), np.float32)], [], .06
-for l, tx, s, g, n in SCORE:
-    a = say(tx, s, n); ph.append({"line": l, "text": tx, "s": round(t, 3), "e": round(t + len(a) / SR, 3)})
-    out += [a, np.zeros(int(g * SR), np.float32)]; t += len(a) / SR + g
+out, ph, t = [], [], 0.
+for l, tx, s, at, n in SCORE:
+    a = say(tx, s, n); assert at >= t, f"line {l} starts before the last one ends ({t:.2f})"
+    ph.append({"line": l, "text": tx, "s": round(at, 3), "e": round(at + len(a) / SR, 3)}); out += [np.zeros(int((at - t) * SR), np.float32), a]; t = at + len(a) / SR
 y = np.concatenate(out); (P / "assets/vo").mkdir(parents=True, exist_ok=True); sf.write(P / "assets/vo/raw.wav", y, SR)
 (P / "plan/phrases.json").write_text(json.dumps(ph, indent=0))
 import subprocess

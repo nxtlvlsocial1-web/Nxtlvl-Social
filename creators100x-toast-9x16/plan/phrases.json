@@ -1,15 +1,15 @@
 [
 {
 "line": "a",
-"text": "Start with the [toast](+1).",
+"text": "This is how you open a [reel](+1).",
 "s": 0.06,
-"e": 1.111
+"e": 1.494
 },
 {
 "line": "b",
-"text": "Not the [toaster](+1).",
-"s": 1.531,
-"e": 2.479
+"text": "Not like [this](+1).",
+"s": 1.74,
+"e": 2.617
 },
 {
 "line": "c",
@@ -19,8 +19,8 @@
 },
 {
 "line": "d",
-"text": "Open your reel on the [action](+1).",
+"text": "Open on the [action](+1).",
 "s": 4.318,
-"e": 5.809
+"e": 5.421
 }
 ]
