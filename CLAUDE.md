@@ -79,6 +79,9 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Branded diagrams and charts as HTML/SVG/PNG             | `diagram-design`                              |
 | Colour palettes with WCAG checks; brand identity sets   | `color-palette-designer`, `brand-identity`    |
 | Design skills and accessibility (small)                 | `design-skill-os`                             |
+| Dashboards, forms and tables without the AI look: plain defaults and a pass / revise checklist | `no-slop-ui` |
+| UI motion (Emil Kowalski): build, review, audit, remove, sequence, frame rate, gestures, naming an effect | `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `remove-animations`, `choreograph`, `animation-performance`, `gestures`, `interrupt-ui`, `animation-vocabulary` (with `apple-design`, `find-animation-opportunities`) |
+| Hardening a web UI: phone feel, worst-case data, layout shift, how good products solve it, turning corrections into rules | `mobile-native`, `break-ui`, `fix-layout-shift`, `ui-research`, `learn-taste` |
 
 **Carousels and static graphics:**
 
@@ -145,6 +148,13 @@ All skills except our own are third-party, and their versions are pinned in `ski
   (11 of 26), `addyosmani/web-quality-skills` (2 of 6; its `seo` and `performance` would overwrite ours), `DietrichGebert/ponytail`
   (4 of 7), `cloudflare/security-audit-skill`, `anthropics/skills` (`webapp-testing`). Skills only: these projects' plugins also
   carry session hooks and bootstrap skills (`using-superpowers`, `brainstorming`) that take over every request; do not add them.
+- Design post of 26 December 2026, pinned in `skills-lock.json`: `LeoStehlik/no-slop-ui` and `emilkowalski/skills` (17 of 23;
+  its `prototype` would overwrite ours; the rest are a router, React and React Native guides and Swift). Checked and left out:
+  `flohoeller/affectui` (React 19 only, and most of its components need a paid key), `prathameshagrawal/design-anti-slop`
+  (MIT is stated in its README but it has no licence file) and `agshinrajabov/no-slop-design` (its `shoot.py` fetches pages
+  posing as a browser and runs their scripts in Chrome with the sandbox off; do not add it). `impeccable`, `hallmark` and the
+  `ui-ux-pro-max` set are behind their sources; read the changes before updating them. `Leonxlnx/taste-skill` is now 122 MB
+  upstream, so keep the copy we have.
 
 Don't edit them by hand. Update one with:
 

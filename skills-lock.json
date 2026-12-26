@@ -110,10 +110,31 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "animate": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "5aaabe90aed10d2d3b0863e55aa97771454848e14ec9b6963923332facb06f5f",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "animated-component-libraries": {
       "computedHash": "",
       "skillPath": ".claude/skills/animated-component-libraries/SKILL.md",
       "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "animation-performance": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "c22e5445bae87fb9ff6d22541552dcb40b4e36bc819689da7c1af9adfbc36a7a",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animation-vocabulary": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "739710f32d704ecacd7fa639ded7cdc725db290c4e9fcca60b7fc9d6e6cfdc5a",
+      "skillPath": "skills/animation-vocabulary/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "animejs": {
@@ -144,7 +165,8 @@
       "sourceType": "github"
     },
     "apple-design": {
-      "computedHash": "",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "51f46a0bb090131ec3eaff35e66e931564d9064aaf053a0498e4667471627fee",
       "skillPath": "skills/apple-design/SKILL.md",
       "source": "emilkowalski/skills",
       "sourceType": "github"
@@ -261,6 +283,13 @@
       "source": "plugin87/ux-ui-agent-skills",
       "sourceType": "github"
     },
+    "break-ui": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "90992bd71726c52f6c5e06291c8784c13e52f048519b82666fe1350b6b233767",
+      "skillPath": "skills/break-ui/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "budget-scenario-planner": {
       "commit": "07b47516f77d92e174a1069629e15297bdb07b58",
       "computedHash": "6bfcd56935790f0834b48ffb5a9631b05e397404436d64f4ed8fa3394ceb3962",
@@ -300,6 +329,13 @@
       "computedHash": "a0203c91566c1438060b1de24f84c95b982862002e30fc3f4cdc20f6132588d0",
       "skillPath": "skills/channel-mix-optimizer/SKILL.md",
       "source": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "sourceType": "github"
+    },
+    "choreograph": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "7eb86416124baac7f749e444f34cf40235a5172fc221d74a71c1b0927e5802d6",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "churn-prevention": {
@@ -682,6 +718,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "emil-design-eng": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "events": {
       "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
       "computedHash": "fe550419dfe385a4d7b40325ad31a5e131d26187aa838512fcbacf4a63750034",
@@ -727,8 +770,16 @@
       "sourceType": "github"
     },
     "find-animation-opportunities": {
-      "computedHash": "",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "0228c6280d442bb76e7c7cd6bfe294cee853f163376261825cb4c51c70081fe5",
       "skillPath": "skills/find-animation-opportunities/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "fix-layout-shift": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "57a1f1741c907424a0ffe759b4385dfa1b92521c1516e79cfda9412a62846564",
+      "skillPath": "skills/fix-layout-shift/SKILL.md",
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
@@ -929,6 +980,13 @@
       "source": "zubair-trabzada/geo-seo-claude",
       "sourceType": "github"
     },
+    "gestures": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "f0303491e662d2a3795a8115e986f876ce84c6c324feba20937c5008579730b9",
+      "skillPath": "skills/gestures/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "governance": {
       "computedHash": "",
       "skillPath": ".claude/skills/governance/SKILL.md",
@@ -1118,6 +1176,13 @@
       "source": "onvoyage-ai/gtm-engineer-skills",
       "sourceType": "github"
     },
+    "improve-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "3a6263db7692f53f1718bc95e68cedbcd11dabf0f74aca07da1031d5ea204a93",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "incremental-implementation": {
       "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
       "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa",
@@ -1136,6 +1201,13 @@
       "computedHash": "6af66c88c80c4ccc4683ecbdfea454b0063259f02d610303fef43f75ffdf918a",
       "skillPath": "skills/influencer-marketing/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "interrupt-ui": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8a61bd5d47d4270cd559a3d9d5aa2316300a300bca9c71adb36ebd111305b702",
+      "skillPath": "skills/interrupt-ui/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "keyword-research": {
@@ -1164,6 +1236,13 @@
       "computedHash": "d6eea3541ee5761567d7a7ea7758e1a2900a386f86b042d34c1ee6240b9b00f9",
       "skillPath": "skills/lead-magnets/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "learn-taste": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "0aab0d9315aa10e211c3a43b66d8bf5924257777767e483773f2409576ccab83",
+      "skillPath": "skills/learn-taste/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "lightweight-3d-effects": {
@@ -1283,6 +1362,13 @@
       "source": "ceorkm/mobile-app-ui-design",
       "sourceType": "github"
     },
+    "mobile-native": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "5a0abd703e9dbe3fa2da28e839097454bafeaac60a6d804be372af5c92f72768",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "model-routing": {
       "computedHash": "",
       "skillPath": "skills/model-routing/SKILL.md",
@@ -1331,6 +1417,13 @@
       "computedHash": "354b010974002b032c365f3b07f722275e39ced883e2b645bf8088b64c9ebfb3",
       "skillPath": "skills/no-slop/SKILL.md",
       "source": "lcsxu/zero-slop",
+      "sourceType": "github"
+    },
+    "no-slop-ui": {
+      "commit": "50a6a729f009597b3d1b992af475c455bec777ba",
+      "computedHash": "63c6cf7f0fcc5419f7f561ffd17ad6799bdaa2f3e5280d0eca22b7288a248e1b",
+      "skillPath": "SKILL.md",
+      "source": "LeoStehlik/no-slop-ui",
       "sourceType": "github"
     },
     "observability-and-instrumentation": {
@@ -1707,6 +1800,13 @@
       "source": "remotion-dev/skills",
       "sourceType": "github"
     },
+    "remove-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "99fa68631dfe1a1d7356ff8a7614eec8b371dea4145d344a64a54da6e20f455a",
+      "skillPath": "skills/remove-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "render-reel": {
       "commit": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
       "computedHash": "a78ef4d9e5b4204f6ebb271bf3f46cf7bc86df5b8f5af61dccbf8042708ab904",
@@ -1740,6 +1840,13 @@
       "computedHash": "1437cbb1f1563a0a81fb2495d093b9a631d3409c18efd961d61debc366a3ef41",
       "skillPath": "skills/reverse-engineer-marketing/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "review-animations": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8215466a2b0eda64c03974209488d6e084623e7e867d59180f63cc4f0f794338",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "revops": {
@@ -2185,6 +2292,13 @@
       "computedHash": "",
       "skillPath": "skills/ui-animation/SKILL.md",
       "source": "mblode/agent-skills",
+      "sourceType": "github"
+    },
+    "ui-research": {
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "computedHash": "8e48f4168e89545e4ae8e392e6d50cb8f8add1dbb1d4a4b77ca54d2510776cc9",
+      "skillPath": "skills/ui-research/SKILL.md",
+      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "ui-styling": {
