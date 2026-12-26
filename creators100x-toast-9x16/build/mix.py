@@ -16,6 +16,9 @@ add(c("tick", 4.50, 5.94), 1.92, -1, 0, .02, .02)               # the wait
 add(c("snip", .30, .62), 3.24, 5)                               # cut
 add(c("pop", .10, .80), 3.62, 8)                                # pop
 add(c("whoosh", .7, 3.2), 3.70, -3, 0, .05, 1.2)
+def slow(a, r): n = int(len(a) * r); return np.interp(np.arange(n) / r, np.arange(len(a)), a).astype(np.float32)
+add(slow(c("whoosh", .5, 1.9), 1.35), 5.62, -4, -.25, .45, .8)  # slices turn over in slow motion
+add(slow(c("whoosh", .3, 1.5), 1.15), 6.55, -2, .1, .7, .03)     # and drop back, running into the loop
 v = load("assets/vo/vo.wav")[: len(out)]; mix = out.copy(); mix[: len(v)] += v[:, None]
 def ff(a, args, dst): subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", *args, str(dst)], input=a.astype(np.float32).tobytes(), check=True)
 r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=mix.tobytes(), capture_output=True).stderr.decode(); I = float(r[r.rindex("I:") + 2:].split()[0]); g = 10 ** ((-14 - I + .3) / 20)
