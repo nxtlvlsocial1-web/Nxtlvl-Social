@@ -263,7 +263,8 @@ key(bpy.data.materials["hot"].node_tree,'nodes["Principled BSDF"].inputs["Emissi
 
 if a.cover:      # one still, more wall above the toast for the title
     for o in (CAM,CAM.data): o.animation_data_clear()
-    P,L=Vector((.12,-1.10,.36)),Vector((.004,0,.205)); CAM.location=P; CAM.rotation_quaternion=(L-P).to_track_quat("-Z","Y"); CAM.data.lens=50; CAM.data.dof.focus_distance=(Vector((-.01,-.05,.30))-P).length
+    for o in col.objects: o.hide_render=o.hide_render or o.name.startswith('wooden_cutting_board')
+    P,L=Vector((.12,-1.10,.36)),Vector((.004,0,.258)); CAM.location=P; CAM.rotation_quaternion=(L-P).to_track_quat("-Z","Y"); CAM.data.lens=50; CAM.data.dof.focus_distance=(Vector((-.01,-.05,.30))-P).length
 # ================================================================ render
 r=sc.render; r.engine="CYCLES"; r.fps=FPS; r.resolution_x,r.resolution_y=1080,1920; r.resolution_percentage=round(a.scale*100); r.image_settings.file_format="PNG"; r.image_settings.compression=30; c=sc.cycles
 if a.device!="CPU":
