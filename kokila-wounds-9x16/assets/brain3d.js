@@ -1,3 +1,4 @@
+// v12 (client: dark animations, not light ones): glowing points on a deep indigo stage.
 // v11 (owner: "make some good brain animations yourself, not reuse the previous ones"): an original procedural 3D brain,
 // ~40k soft points in warm rose and peach on the cream stage. Everything is a pure function of time (window.__BRAIN_CFG
 // holds the cue times from build/generate.py): it renders on every HyperFrames seek ("hf-seek") and on GSAP updates.
@@ -110,10 +111,10 @@ const U = {
   uTime: { value: 0 }, uAssemble: { value: 0 }, uAmy: { value: 0 }, uPulse: { value: 0 },
   uWave: { value: 0 }, uWaveOn: { value: 0 }, uPfc: { value: 0 }, uPfcOff: { value: 0 }, uSpark: { value: 1 },
   uA1: { value: new THREE.Vector3(...AMY[0]) }, uA2: { value: new THREE.Vector3(...AMY[1]) },
-  uProj: { value: H / (2 * Math.tan((30 * Math.PI) / 360)) }, uBg: { value: new THREE.Color(1.0, 0.94, 0.9) },
+  uProj: { value: H / (2 * Math.tan((30 * Math.PI) / 360)) }, uBg: { value: new THREE.Color(0.05, 0.04, 0.11) },
 };
 const mat = new THREE.ShaderMaterial({
-  uniforms: U, transparent: true, depthWrite: false,
+  uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,   // dark stage: the points glow
   vertexShader: `
     attribute vec3 aStart; attribute vec3 aColor; attribute vec4 aRnd; attribute float aType;
     uniform float uTime, uAssemble, uAmy, uPulse, uWave, uWaveOn, uPfc, uPfcOff, uSpark, uProj;
@@ -141,7 +142,7 @@ const mat = new THREE.ShaderMaterial({
       float w = smoothstep(0.38, 0.82, position.z) * smoothstep(-0.3, 0.1, position.y);
       col = mix(col, vec3(0.38, 0.84, 0.86), w * uPfc * (1.0 - uPfcOff) * 0.9);
       size *= 1.0 + 0.45 * w * uPfc * (1.0 - uPfcOff);
-      col = mix(col, vec3(0.80, 0.76, 0.75), w * uPfcOff * 0.92);
+      col = mix(col, vec3(0.30, 0.29, 0.36), w * uPfcOff * 0.92);
       a *= 1.0 - 0.5 * w * uPfcOff;
       // gold sparks firing across the cortex
       float tw = pow(max(0.0, sin(uTime * (1.5 + 2.5 * aRnd.y) + aRnd.w * 40.0)), 28.0) * step(0.93, aRnd.z) * uSpark * (1.0 - w * uPfcOff);
@@ -151,7 +152,7 @@ const mat = new THREE.ShaderMaterial({
       float depth = smoothstep(7.25, 8.1, -mv.z);                  // far side: fades into the haze
       col = mix(col, uBg, depth * 0.7);
       a *= mix(1.0, 0.1, depth) * mix(0.0, 1.0, smoothstep(0.0, 0.25, k));
-      vCol = col; vA = a;
+      vCol = col; vA = a * (0.46 - 0.22 * clamp(amy, 0.0, 1.0));
       gl_PointSize = size * 1.2 * 7.6 / -mv.z;
       gl_Position = projectionMatrix * mv;
     }`,

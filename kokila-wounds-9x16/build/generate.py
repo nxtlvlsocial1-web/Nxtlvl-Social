@@ -559,8 +559,8 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 #bstage {{ position: absolute; inset: 0; overflow: hidden; opacity: 0; }}
 #brain3d {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
 .bt.anch .btg, .bt.anch .btr {{ display: none; }}
-#bstage .bsbg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 40% at 45% 38%, #ffd9dc 0%, rgba(255,217,220,0) 70%), linear-gradient(180deg, #fff6ec 0%, #fde3d3 60%, #fbd2c0 100%); }}
-#bstage .bk {{ position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,236,226,.5) 45%, rgba(255,236,226,0) 70%); }}
+#bstage .bsbg {{ position: absolute; inset: 0; background: radial-gradient(ellipse 70% 40% at 45% 40%, rgba(150,40,110,.55) 0%, rgba(150,40,110,0) 70%), linear-gradient(180deg, #0b0a1d 0%, #120c27 55%, #1c0d24 100%); }}
+#bstage .bk {{ position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,150,190,.45) 0%, rgba(170,110,255,.18) 45%, rgba(170,110,255,0) 70%); }}
 #bbrain {{ position: absolute; inset: 0; transform-origin: 45% 40%; }}
 #bbrain img {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {FH}px; }}
 #bbrain .brs {{ filter: drop-shadow(0 0 10px rgba(255,140,170,.55)); }}
