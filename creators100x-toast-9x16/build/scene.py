@@ -236,7 +236,7 @@ ZT=[(0,.34),(.6,.385),(1.5,.43),(2.6,.36),(3.3,.335),(3.75,.325),(4.35,.205)]
 FQ=Matrix.Rotation(rad(90),4,"X")                             # lying flat, face up
 def flypose(t,i):
     u=t-FLY; h=HIT[i]; w=min(u,h); x0=(-.03,.135)[i]; y0=(-.06,.05)[i]; g=dist(min(u,HIT[0]))/dist(HIT[0]); x=lerp(-.03,PX+.006,g)
-    if i==1: x=lerp(x+.155-.045*ss(w,1.,3.),PX-.010,ss(w,3.55,h))
+    if i==1: x=lerp(x+.155+.02*ss(w,3.3,4.),PX-.010,ss(w,3.95,h))
     y=lerp(y0,PY+(-.004,.004)[i],ss(w,1.,h))+(0,.075)[i]*ss(w,.3,1.5)*(1-ss(w,3.4,h)); rest=(.0365,.0195)[i]
     zf=lambda q:spline([(a0,(b0,0)) for a0,b0 in ZT],q)[0]+(0,.055)[i]*(1-ss(q,3.6,4.2))+.007*math.sin(q*2.1+i)
     f0=h-.62; z=zf(w)
@@ -261,7 +261,7 @@ def butterpose(t):       # waits on the dish, jumps, turns once in the air, land
     u=t-FLY; j=BUT-.92; home=Vector((DX,-.045,.0665))
     if u>=BUT: return on(t)
     if u<j: return home,Matrix.Rotation(rad(8),4,"Z").to_quaternion()
-    x=(u-j)/.92; tl,tq=on(FLY+BUT); p=home.lerp(tl,x); p.z=lerp(home.z,tl.z,x)+4*.135*x*(1-x); r=Matrix.Rotation(rad(8),4,"Z").to_quaternion()@Matrix.Rotation(-2*math.pi*ss(x,.05,.92),4,"Y").to_quaternion(); return p,r.slerp(tq,ss(x,.75,1.))
+    x=(u-j)/.92; tl,tq=on(FLY+BUT); p=home.lerp(tl,x); p.z=lerp(home.z,tl.z,x)+4*.185*x*(1-x); r=Matrix.Rotation(rad(8),4,"Z").to_quaternion()@Matrix.Rotation(-2*math.pi*ss(x,.05,.92),4,"Y").to_quaternion(); return p,r.slerp(tq,ss(x,.75,1.))
 melt=lambda t:ss(t-FLY,HIT[0]+.1,HIT[0]+2.6)
 CP=[(.0,(.20,-.86,-.05)),(.9,(-.10,-.90,.03)),(1.8,(-.02,-.84,.02)),(2.7,(.12,-.64,.17)),(3.4,(.10,-.60,.20)),(4.1,(.08,-.95,.20)),(4.6,(.08,-.95,.24))]      # camera, measured from the toast it follows
 CL=[(.0,(.02,.05,-.14)),(.9,(.055,.03,-.075)),(1.8,(.05,.03,-.07)),(2.7,(.0,.0,-.05)),(3.4,(.0,.0,-.045)),(4.1,(.06,.0,-.12)),(4.6,(.05,.0,-.15))]
@@ -366,6 +366,14 @@ if not a.fast and a.device=="OPTIX": c.denoiser="OPENIMAGEDENOISE"; c.denoising_
 c.max_bounces=5 if a.fast else 8; c.diffuse_bounces=2 if a.fast else 4; c.sample_clamp_indirect=5; c.caustics_reflective=c.caustics_refractive=False; c.seed=3; r.use_persistent_data=True
 r.use_motion_blur=not a.cover; r.motion_blur_position="START"; r.motion_blur_shutter=.45
 sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=.15
+if os.environ.get("HIT"):      # does anything pass through anything else during the flight?
+    from mathutils.bvhtree import BVHTree as BT
+    raw={o.name:([v.co.copy() for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons]) for o in (*TO,PAT)}
+    tree=lambda o:BT.FromPolygons([o.matrix_world@v for v in raw[o.name][0]],raw[o.name][1])
+    for f in range(169,320):
+        sc.frame_set(f); A_,B_,P_=tree(TO[0]),tree(TO[1]),tree(PAT); n=(len(A_.overlap(B_)),len(A_.overlap(P_)),len(B_.overlap(P_)))
+        if any(n): print("HIT",f,"slices",n[0],"butter-toast",n[1],"butter-other",n[2])
+    sys.exit()
 if os.environ.get("TRK"):      # where both slices, the butter and the plate sit on screen (0-1, y from the top)
     from bpy_extras.object_utils import world_to_camera_view as wv
     for f in range(168,331,int(os.environ['TRK'])):
