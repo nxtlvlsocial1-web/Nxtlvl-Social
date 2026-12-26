@@ -1,4 +1,4 @@
-// v12 (client: dark animations, not light ones): glowing points on a deep indigo stage.
+// v12 (client: dark animations, not light ones): glowing points on a near-black stage.
 // v11 (owner: "make some good brain animations yourself, not reuse the previous ones"): an original procedural 3D brain,
 // ~40k soft points in warm rose and peach on the cream stage. Everything is a pure function of time (window.__BRAIN_CFG
 // holds the cue times from build/generate.py): it renders on every HyperFrames seek ("hf-seek") and on GSAP updates.
@@ -111,7 +111,7 @@ const U = {
   uTime: { value: 0 }, uAssemble: { value: 0 }, uAmy: { value: 0 }, uPulse: { value: 0 },
   uWave: { value: 0 }, uWaveOn: { value: 0 }, uPfc: { value: 0 }, uPfcOff: { value: 0 }, uSpark: { value: 1 },
   uA1: { value: new THREE.Vector3(...AMY[0]) }, uA2: { value: new THREE.Vector3(...AMY[1]) },
-  uProj: { value: H / (2 * Math.tan((30 * Math.PI) / 360)) }, uBg: { value: new THREE.Color(0.05, 0.04, 0.11) },
+  uProj: { value: H / (2 * Math.tan((30 * Math.PI) / 360)) }, uBg: { value: new THREE.Color(0.02, 0.02, 0.025) },
 };
 const mat = new THREE.ShaderMaterial({
   uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,   // dark stage: the points glow
