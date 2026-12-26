@@ -1,0 +1,26 @@
+[
+{
+"line": "a",
+"text": "Start with the [toast](+1).",
+"s": 0.06,
+"e": 1.111
+},
+{
+"line": "b",
+"text": "Not the [toaster](+1).",
+"s": 1.531,
+"e": 2.479
+},
+{
+"line": "c",
+"text": "Cut the wait.",
+"s": 3.279,
+"e": 4.018
+},
+{
+"line": "d",
+"text": "Open your reel on the [action](+1).",
+"s": 4.318,
+"e": 5.809
+}
+]
