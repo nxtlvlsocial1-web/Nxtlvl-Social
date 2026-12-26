@@ -5,7 +5,7 @@ const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(P+f).toString('base64')}`,p
 const L=[['Start with the','toast.',0],['Not the','toaster.',1],['Cut the','wait.',2],['Open your reel','',3],['on the','action.',3]];
 const W=[[[0,'Start'],[.27,'with'],[.44,'the'],[.55,'*toast.']],[[0,'Not'],[.30,'the'],[.44,'*toaster.']],[[0,'Cut'],[.40,'the'],[.55,'*wait.']],[[0,'Open'],[.17,'your'],[.31,'reel']],[[.47,'on'],[.60,'the'],[.67,'*action.']]];
 const idx=[0,1,2,3,3],lines=W.map((w,i)=>{const p=ph[idx[i]],d=p.e-p.s;return w.map(([k,t])=>({t:t.replace('*',''),key:t[0]=='*',s:p.s+k*d}))});
-const ends=[1.50,2.95,3.98,lines[4][0].s,6.85];
+const ends=[1.50,2.95,3.98,lines[4][0].s-.03,6.85];
 const html=`<style>@font-face{font-family:Inter;font-weight:800;src:url(${b64('assets/fonts/inter-latin-800-normal.woff2','font/woff2')})}*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter;font-weight:800}
 .cap{position:absolute;left:60px;right:60px;top:1408px;height:112px;display:flex;justify-content:center;align-items:center;gap:22px;font-size:88px;letter-spacing:-2.5px;color:#fff;white-space:nowrap;text-shadow:0 3px 6px rgba(40,18,4,.55),0 0 38px rgba(40,18,4,.60)}.cap span{display:inline-block}.k{color:#FFD15C}
 #strip{position:absolute;left:0;top:262px;width:1080px;height:190px}.seg{position:absolute;top:0;height:176px;border-radius:22px;overflow:hidden;display:flex;box-shadow:0 14px 34px rgba(45,25,10,.38)}.seg i{flex:1;background-size:cover;border-right:3px solid rgba(20,14,10,.55)}.seg i:last-child{border:0}
