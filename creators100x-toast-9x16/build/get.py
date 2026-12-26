@@ -13,5 +13,5 @@ def tex(i,r='2k'):
         if k in f and r in f[k]: x=f[k][r].get('jpg') or f[k][r].get('png'); jobs.append((x['url'],f'{S}tex/{i}_{k.lower()}.'+x['url'].rsplit('.',1)[1]))
 def hdri(i,r='2k'): jobs.append((files(i)['hdri'][r]['hdr']['url'],f'{S}hdri/{i}.hdr'))
 with cf.ThreadPoolExecutor(8) as ex:
-    list(ex.map(lambda a:a[0](*a[1:]),[(model,'potted_plant_04','1k'),(model,'wooden_cutting_board','1k'),(tex,'oak_wood_planks'),(hdri,'kiara_interior')]))
+    list(ex.map(lambda a:a[0](*a[1:]),[(model,'potted_plant_04','1k'),(model,'wooden_cutting_board','1k'),(model,'ceramic_vase_03','1k'),(model,'croissant','1k'),(model,'food_lime_01','1k'),(tex,'oak_wood_planks'),(hdri,'kiara_interior')]))
     list(ex.map(lambda j:cu(*j),jobs))
