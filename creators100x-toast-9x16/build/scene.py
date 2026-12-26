@@ -153,7 +153,8 @@ def crumbs(n,fn,lo=.0006,hi=.0026):
         p=fn(i); o=bpy.data.objects.new("cr",me); o.location=p; o.rotation_euler=[random.random()*6 for _ in "xyz"]; q=lo+(hi-lo)*random.random()**2.6; o.scale=(q,q*random.uniform(.5,1),q*random.uniform(.5,1)); col.objects.link(o)
 def toaster(loc=(0,0,0),rot=0,c="8fc3b4",glow=1.):
     e=empty(loc,(0,0,rot)); EN=mat("enamel",srgb(c),.22,coat=.8,smudge=.05); H,W,Dp=.178,.285,.168
-    pts=[(-Dp/2,.016),(Dp/2,.016),(Dp/2-.006,H),(-Dp/2+.006,H)]; body=prism(rnd(pts,[.012,.012,.046,.046],14),W,EN,"x",bev=.022,seg=8,parent=e)
+    pts=[(-Dp/2,-.06),(Dp/2,-.06),(Dp/2-.006,H),(-Dp/2+.006,H)]; body=prism(rnd(pts,[.03,.03,.046,.046],14),W,EN,"x",bev=.022,seg=8,parent=e)
+    bm=bmesh.new(); bm.from_mesh(body.data); g=bm.verts[:]+bm.edges[:]+bm.faces[:]; x=bmesh.ops.bisect_plane(bm,geom=g,plane_co=(0,0,.016),plane_no=(0,0,1),clear_inner=True); bmesh.ops.contextual_create(bm,geom=[q for q in x["geom_cut"] if isinstance(q,bmesh.types.BMEdge)]); bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:]); bm.to_mesh(body.data); bm.free()
     for y in (-.030,.030): c_=box((.150,.026,.15),None,(0,y,H-.05),bev=.004,parent=e); cut(body,c_)
     DK=mat("inner",(.03,.028,.026),.6,.6)
     apply(body); body.data.materials.append(DK)
