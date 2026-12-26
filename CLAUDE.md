@@ -82,6 +82,7 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Dashboards, forms and tables without the AI look: plain defaults and a pass / revise checklist | `no-slop-ui` |
 | UI motion (Emil Kowalski): build, review, audit, remove, sequence, frame rate, gestures, naming an effect | `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `remove-animations`, `choreograph`, `animation-performance`, `gestures`, `interrupt-ui`, `animation-vocabulary` (with `apple-design`, `find-animation-opportunities`) |
 | Hardening a web UI: phone feel, worst-case data, layout shift, how good products solve it, turning corrections into rules | `mobile-native`, `break-ui`, `fix-layout-shift`, `ui-research`, `learn-taste` |
+| Redline pass on an AI-looking screen: a direction from the product itself, then spacing, colour, icons, copy, type, layout, details, visuals and motion in order | `unslop` |
 
 **Carousels and static graphics:**
 
@@ -155,6 +156,10 @@ All skills except our own are third-party, and their versions are pinned in `ski
   posing as a browser and runs their scripts in Chrome with the sandbox off; do not add it). `impeccable`, `hallmark` and the
   `ui-ux-pro-max` set are behind their sources; read the changes before updating them. `Leonxlnx/taste-skill` is now 122 MB
   upstream, so keep the copy we have.
+- `unslop`: `heydamir/unslop` (CC BY 4.0: keep the author's credit line in the skill). It asks before generating any image; its
+  `snapshot.mjs` and `story.mjs` open pages in a local browser only when a person asks for them. `Leonxlnx/taste-skill` 2.6 was
+  asked for on 26 December 2026 and not updated: it is 122 MB and now declares a Stop hook (`scripts/gate.mjs`), so it needs the
+  owner's yes first.
 
 Don't edit them by hand. Update one with:
 

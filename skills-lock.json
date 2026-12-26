@@ -2326,6 +2326,13 @@
       "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     },
+    "unslop": {
+      "commit": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+      "computedHash": "b18de44e5c6f82ec0d31d47a0845ef84b900cff8a23517bdab1dec629a937a5e",
+      "skillPath": "skills/unslop/SKILL.md",
+      "source": "heydamir/unslop",
+      "sourceType": "github"
+    },
     "utm-tracking-generator": {
       "commit": "07b47516f77d92e174a1069629e15297bdb07b58",
       "computedHash": "93425ae5597b6220d26074ec8bab3c2afee6670b86a212048280ae03ec48c3e9",
