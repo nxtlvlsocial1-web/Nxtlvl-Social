@@ -1,12 +1,12 @@
 """TOAST reel (Creators 100X, creators funnel): photoreal 3D picture, Blender 4.5 Cycles.
-  blender -b --factory-startup -P build/scene.py -- --out frames --device OPTIX [--frames 1-228] [--step 1] [--scale 1] [--samples 96]
+  blender -b --factory-startup -P build/scene.py -- --out frames --device OPTIX [--frames 1-402] [--step 1] [--scale 1] [--samples 96]
 Every frame is a pure function of its time and finished frames are skipped, so a stopped render carries on.
 Toaster, toast and crumbs are modelled here. Plant, cutting board, wood and window light: Poly Haven (CC0), fetched by build/get.py."""
 import argparse, math, os, random, sys, time
 import bpy, bmesh
 from mathutils import Vector, Matrix, noise
-ap=argparse.ArgumentParser(); ap.add_argument("--out",required=True); ap.add_argument("--frames",default="1-228"); ap.add_argument("--step",type=int,default=1); ap.add_argument("--scale",type=float,default=1.); ap.add_argument("--samples",type=int,default=96); ap.add_argument("--thr",type=float,default=.02); ap.add_argument("--device",default="CPU"); ap.add_argument("--fast",action="store_true"); ap.add_argument("--cover",action="store_true")
-a=ap.parse_args(sys.argv[sys.argv.index("--")+1:]); FPS,NF=30,228; os.makedirs(a.out,exist_ok=True)
+ap=argparse.ArgumentParser(); ap.add_argument("--out",required=True); ap.add_argument("--frames",default="1-402"); ap.add_argument("--step",type=int,default=1); ap.add_argument("--scale",type=float,default=1.); ap.add_argument("--samples",type=int,default=96); ap.add_argument("--thr",type=float,default=.02); ap.add_argument("--device",default="CPU"); ap.add_argument("--fast",action="store_true"); ap.add_argument("--cover",action="store_true")
+a=ap.parse_args(sys.argv[sys.argv.index("--")+1:]); FPS,NF=30,402; os.makedirs(a.out,exist_ok=True)
 S=os.path.dirname(os.path.abspath(__file__)); D=S+"/dl/"; random.seed(7); T0=time.time()
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; col=sc.collection; rad=math.radians
 def srgb(h): return tuple(((c/12.92) if c<=.04045 else ((c+.055)/1.055)**2.4) for c in (int(h[i:i+2],16)/255 for i in (0,2,4)))
@@ -177,16 +177,17 @@ def toaster(loc=(0,0,0),rot=0,c="8fc3b4",glow=1.):
     return e
 # ---------- sets
 def kitchen(key=30,wall=.62,table=True,sidex=-1,wash=1.):
-    world("kiara_interior",.35*wash,60); WD=texmat("counter","oak_wood_planks",.75,0,rough=(.22,.55),sat=.92,val=.95,coat=.15); box((2.6,2.2,.04),WD,(0,-.47,-.02),bev=.004); tiles((0,wall,.76))
+    world("kiara_interior",.35*wash,60); WD=texmat("counter","oak_wood_planks",.75,0,rough=(.22,.55),sat=.92,val=.95,coat=.15); box((8.2,2.2,.04),WD,(0,-.47,-.02),bev=.004); tiles((0,wall,.76),w=8.)
     area((sidex*1.15,-.10,.95),(0,0,.12),.9,1.1,key,(1.,.93,.82)); area((sidex*-1.2,-.9,.8),(0,0,.1),1.2,1.2,key*.10,(.75,.86,1.))
 def back(plant=(.30,.42),board=(-.27,.53)):
     if plant: asset("potted_plant_04",loc=(*plant,0),s=1.15)
     if board: asset("wooden_cutting_board",loc=(*board,.225),rot=(rad(80),rad(90),0),s=1.)
 
 # ================================================================ timing (seconds), cut to the voice: plan/phrases.json
-RW,WAIT,POP,END=1.50,1.92,3.74,NF/FPS; G=9.81; V=(2.10,1.85); P0=.08; R0=-24.
+RW,WAIT,POP,END=1.50,1.92,3.74,7.6; G=9.81; V=(2.10,1.85); P0=.08; R0=-24.
 ss=lambda x,a0,b0:(lambda q:q*q*(3-2*q))(min(1,max(0,(x-a0)/(b0-a0)))); lerp=lambda a0,b0,q:a0+(b0-a0)*q
-seg=lambda t:0 if t<RW else 1 if t<WAIT else 2 if t<POP else 3
+FLY=5.6                                                     # from here on: the long flight to the plate
+seg=lambda t:0 if t<RW else 1 if t<WAIT else 2 if t<POP else 3 if t<FLY else 4
 apex=[v/G for v in V]; PE=[2*x-P0 for x in apex]            # falling, a slice passes the height of frame 1 again: the loop point
 def phys(t,s,i):        # seconds since the pop, in the toast's own (real) time
     up=P0+.057*t
@@ -216,6 +217,59 @@ def crumbpose(c,p):
     if p>.02 and z<(.1795 if on else .0008): z=.1795 if on else .0008
     return (x*C_-y*Q_,x*Q_+y*C_,z),(r+w*p,r*1.7+w*.7*p,r*.4),(sz if p>.012 else 0.)
 
+# ---------------------------------------------------------------- the long flight (u = seconds since FLY)
+PX,PY=2.42,-.07; HIT=(5.02,4.70); BUT=3.30                   # the plate; when each slice lands on it; when the butter lands on slice 0
+def spline(tab,u):       # smooth curve through (time, value or tuple) knots, no overshoot at the ends
+    n=len(tab)
+    if u<=tab[0][0]: return Vector(tab[0][1])
+    if u>=tab[-1][0]: return Vector(tab[-1][1])
+    k=next(i for i in range(n-1) if u<tab[i+1][0]); t0,t1=tab[k][0],tab[k+1][0]; P=[Vector(q[1]) for q in tab]; tm=[q[0] for q in tab]; h=t1-t0; x=(u-t0)/h
+    d=lambda i:(P[i+1]-P[i-1])/(tm[i+1]-tm[i-1]) if 0<i<n-1 else Vector([0]*len(P[0]))
+    return (2*x**3-3*x*x+1)*P[k]+(x**3-2*x*x+x)*h*d(k)+(-2*x**3+3*x*x)*P[k+1]+(x**3-x*x)*h*d(k+1)
+SP=[(0,.0),(.35,.25),(.75,1.7),(1.7,1.35),(2.5,.62),(3.3,.5),(3.7,1.75),(4.0,1.5),(4.35,.55),(4.7,.3),(5.3,.2)]      # speed: whoosh out, slow for the butter, on to the plate
+def dist(u,_c={}):
+    if not _c:
+        acc=0.; _c[0]=0.
+        for k in range(1,1401): acc+=max(0,spline([(q,(v,0)) for q,v in SP],k/200)[0])/200; _c[k]=acc
+    k=max(0,min(1399.999,u*200)); i=int(k); return _c[i]+(_c[i+1]-_c[i])*(k-i)
+ZT=[(0,.34),(.6,.385),(1.5,.43),(2.6,.36),(3.3,.335),(3.75,.325),(4.35,.205)]
+FQ=Matrix.Rotation(rad(90),4,"X")                             # lying flat, face up
+def flypose(t,i):
+    u=t-FLY; h=HIT[i]; w=min(u,h); x0=(-.03,.135)[i]; y0=(-.06,.05)[i]; g=dist(min(u,HIT[0]))/dist(HIT[0]); x=lerp(-.03,PX+.006,g)
+    if i==1: x=lerp(x+.155-.045*ss(w,1.,3.),PX-.010,ss(w,3.55,h))
+    y=lerp(y0,PY+(-.004,.004)[i],ss(w,1.,h))+(0,.075)[i]*ss(w,.3,1.5)*(1-ss(w,3.4,h)); rest=(.0365,.0195)[i]
+    zf=lambda q:spline([(a0,(b0,0)) for a0,b0 in ZT],q)[0]+(0,.055)[i]*(1-ss(q,3.6,4.2))+.007*math.sin(q*2.1+i)
+    f0=h-.62; z=zf(w)
+    if i==0: z-=.012*math.exp(-max(0,w-BUT)*5)*math.sin(max(0,w-BUT)*16)*(w>BUT)
+    if w>f0: q=(w-f0)/.62; z=lerp(zf(f0),rest,q*q)
+    if u>h: e=u-h; z=rest+(.016*math.sin(min(1,e/.20)*math.pi) if e<.20 else .004*math.sin(min(1,(e-.20)/.11)*math.pi))
+    turn=(2*math.pi*2*(1-ss(w,.0,2.75)) if i==0 else -2*math.pi*3*(1-ss(w,0,h-.25)))
+    wob=(1-ss(w,h-.5,h)); yaw=rad(((-24,14)[i])+(40,-70)[i]*(1-ss(w,0,h))); rot=Matrix.Rotation(yaw,4,"Z")@Matrix.Rotation(turn,4,"X" if i==0 else "Y")@Matrix.Rotation(rad((11,8)[i])*wob*math.sin(w*2.3+i),4,"Y")@Matrix.Rotation(rad(13 if i==0 else 6)*wob*math.cos(w*1.9),4,"X")
+    if u>h: rot=rot@Matrix.Rotation(rad((2.2,1.6)[i])*math.exp(-(u-h)*9)*math.sin((u-h)*34),4,"Y")
+    if i==0: rot=rot@Matrix.Rotation(rad(3.5)*ss(u,h-.1,h+.05),4,"Y")
+    return Vector((x,y,z)),(rot@FQ).to_quaternion()
+def pose(t,s,i):
+    if s<4: return slicepose(t,s,i)
+    b=ss(t,FLY,FLY+.75); l,q=flypose(t,i)
+    if b<1: l0,q0=slicepose(t,3,i); q=q0.slerp(q,b); l=l0.lerp(l,b)
+    return l,q
+DX=None
+def butterpose(t):       # waits on the dish, jumps, turns once in the air, lands on the toast and rides along
+    global DX
+    up=.0072+.0052; on=lambda q:(lambda l,r:(l+r@Vector((.004,up,.002)),r@Matrix.Rotation(rad(-90),4,"X").to_quaternion()@Matrix.Rotation(rad(24),4,"Z").to_quaternion()))(*pose(q,4,0))
+    if DX is None: DX=on(FLY+BUT)[0].x-.055
+    u=t-FLY; j=BUT-.92; home=Vector((DX,-.045,.0665))
+    if u>=BUT: return on(t)
+    if u<j: return home,Matrix.Rotation(rad(8),4,"Z").to_quaternion()
+    x=(u-j)/.92; tl,tq=on(FLY+BUT); p=home.lerp(tl,x); p.z=lerp(home.z,tl.z,x)+4*.135*x*(1-x); r=Matrix.Rotation(rad(8),4,"Z").to_quaternion()@Matrix.Rotation(-2*math.pi*ss(x,.05,.92),4,"Y").to_quaternion(); return p,r.slerp(tq,ss(x,.75,1.))
+melt=lambda t:ss(t-FLY,HIT[0]+.1,HIT[0]+2.6)
+CP=[(.0,(.20,-.86,-.05)),(.9,(-.10,-.90,.03)),(1.8,(-.02,-.84,.02)),(2.7,(.12,-.64,.17)),(3.4,(.10,-.60,.20)),(4.1,(.08,-.95,.20)),(4.6,(.08,-.95,.24))]      # camera, measured from the toast it follows
+CL=[(.0,(.02,.05,-.14)),(.9,(.055,.03,-.075)),(1.8,(.05,.03,-.07)),(2.7,(.0,.0,-.05)),(3.4,(.0,.0,-.045)),(4.1,(.06,.0,-.12)),(4.6,(.05,.0,-.15))]
+def camfly(t):
+    u=t-FLY; T_=flypose(FLY+min(max(0,u-.05),HIT[0]),0)[0]; k=ss(u,3.7,4.65); P=T_+spline(CP,u); L=T_+spline(CL,u); q=max(0,u-4.6)
+    E0=Vector((PX+.20,PY-.60,.36)); E1=Vector((PX+.11,PY-.49,.315)); m=ss(u,4.4,7.9); P=P.lerp(E0.lerp(E1,m),k); L=L.lerp(Vector((PX+.002,PY-.01,-.030)),k); F_=T_.lerp(Vector((PX,PY-.04,.045)),k)
+    b=ss(t,FLY-.001,FLY+.7); P0_,L0_,ln,f0=camera(t,3); return tuple(Vector(P0_).lerp(P,b)),tuple(Vector(L0_).lerp(L,b)),lerp(ln,46,b),tuple(Vector(f0).lerp(F_,b))
+view=lambda t,s:camera(t,s) if s<4 else camfly(t)
 # ================================================================ the set
 kitchen(24,wash=.9); back((.285,.40),(-.25,.545)); toaster(rot=rad(R0))
 WX=-1.4; BK=mat("card",(.05,.045,.04),.9)                  # an unseen window: its bars throw the light patch on the tiles
@@ -227,6 +281,34 @@ for o in col.objects:
     if o.type=="MESH" and o.data.materials and o.data.materials[0]==BK: o.visible_camera=False; o.visible_glossy=False
 sun((.55,.62,-.55),5.2,(1.,.80,.56),.7)
 crumbs(40,lambda i:(random.uniform(-.24,.28),random.uniform(-.25,-.12),.001),.0006,.0018)
+# along the counter
+CER=mat("ceramic",srgb("f3efe6"),.16,coat=.6,smudge=.04); BUTM=mat("butter",srgb("f6d469"),.30,coat=.25,sss=.35,bump=.25,bscale=60,bd=.0006); BUTM.node_tree.nodes["Principled BSDF"].inputs["Subsurface Scale"].default_value=.008
+butterpose(FLY)
+asset("ceramic_vase_03",loc=(.72,.40,0),rot=(0,0,.4),s=.95); asset("croissant",loc=(1.02,.23,.0),rot=(0,0,rad(25))); asset("croissant",loc=(1.20,.30,.0),rot=(0,0,rad(-32))); asset("wooden_cutting_board",loc=(1.62,.545,.225),rot=(rad(80),rad(90),0))
+asset("food_lime_01",loc=(1.86,.20,.0),rot=(0,0,1)); asset("food_lime_01",loc=(1.95,.27,.031),rot=(rad(88),0,.6)); asset("potted_plant_04",loc=(2.74,.36,0),rot=(0,0,2.2),s=1.05); asset("potted_plant_04",loc=(.98,-.42,-.02),rot=(0,0,1.),s=1.1); asset("ceramic_vase_03",loc=(2.16,.44,0),rot=(0,0,1.4),s=.72)
+dish=lathe([(0,.004),(.052,.004),(.060,.0),(.066,.003),(.092,.012),(.094,.0135),(.092,.0150),(.066,.0075),(0,.0065)],CER,(DX+.01,-.045,0)); box((.094,.056,.050),BUTM,(DX+.012,-.045,.0325),(0,0,rad(8)),.0035,parent=None)
+lathe([(0,.004),(.060,.004),(.068,.0),(.074,.003),(.118,.0155),(.121,.0175),(.118,.0190),(.078,.0098),(.070,.0088),(0,.0088)],CER,(PX,PY,0))
+PAT=box((.036,.034,.0095),BUTM,bev=.0024,seg=5); PAT.rotation_mode="QUATERNION"
+OIL=mat("melted",srgb("e8a02a"),.05,coat=1.); OIL.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value=.6; bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=64,v_segments=16,radius=1)
+for v in bm.verts: r_=1+.34*noise.noise(Vector((v.co.x*1.6,v.co.y*1.6,3.)))+.16*noise.noise(Vector((v.co.x*3,v.co.y*4,8.))); v.co.x*=r_; v.co.y*=r_
+POOL=obj(bm,OIL,name="pool"); POOL.rotation_mode="QUATERNION"; POOL.visible_shadow=False
+random.seed(33); TR=[(random.gauss(0,.05),random.gauss(0,.04),random.gauss(0,.03),random.uniform(.0,4.6),random.uniform(.5,1.5),random.random()*6,random.gauss(0,9),.0006+.0020*random.random()**2.2) for _ in range(110)]
+def trail(c,t):          # crumbs that shake loose along the way and drop behind
+    x,y,z,t0,sp,r,w,sz=c; u=t-FLY; e=u-t0; l=flypose(FLY+min(t0,HIT[0]),0)[0]
+    if e<0: return tuple(l),(r,r,r),0.
+    v=.30*min(1,t0)*sp; q=(l.x+x+v*(1-math.exp(-e*1.5))/1.5,l.y+y,max(.0008,l.z+z+.05*e-.55*e*e)); return q,(r+w*min(e,.9),r*1.7,r),sz
+SB=[(random.random()*6.283,random.uniform(.05,.22),random.uniform(.25,.75),random.random()*6,random.gauss(0,10),.0006+.0016*random.random()**2) for _ in range(60)]
+def splash(c,t):         # crumbs that jump when the toast lands
+    a0,v,vz,r,w,sz=c; e=(t-FLY-HIT[0])
+    if e<0: return (PX,PY,.02),(0,0,0),0.
+    e*=.55; q=.045+v*e*1.6; z=max(.0008 if q>.12 else .016,.03+vz*e-3.2*e*e); return (PX+q*math.cos(a0),PY+q*math.sin(a0),z),(r+w*min(e,.4),r,r),sz
+n0=set(col.objects); crumbs(len(TR),lambda i:(0,0,0)); CT=sorted(set(col.objects)-n0,key=lambda o:o.name); n0=set(col.objects); crumbs(len(SB),lambda i:(0,0,0)); CS=sorted(set(col.objects)-n0,key=lambda o:o.name)
+for y,w in ((-4.2,2.2),(-.35,2.0)): box((.02,w,4.),BK,(PX-1.15,y+.62,2.55),bev=0).name="BAR2"      # a second window, so the plate gets its own patch of sun
+for z,h in ((.72,.42),(2.95,2.4)): box((.02,1.4,h),BK,(PX-1.15,-1.55,z),bev=0).name="BAR2"
+box((.03,1.4,.035),BK,(PX-1.15,-1.55,1.38),bev=0).name="BAR2"; box((.03,.035,1.1),BK,(PX-1.15,-1.44,1.4),bev=0).name="BAR2"
+for o in col.objects:
+    if o.name.startswith("BAR2"): o.visible_camera=False; o.visible_glossy=False; o.visible_diffuse=False
+K2=area((PX-.95,-.35,1.0),(PX,PY,.05),.9,.9,0,(1.,.93,.82)); K3=area((1.1,-.75,1.1),(1.1,0,.2),1.8,.7,0,(1.,.94,.85))
 n0=set(col.objects); crumbs(len(CR),lambda i:(0,0,0)); CO=sorted(set(col.objects)-n0,key=lambda o:o.name); TO=[toast((0,0,0),(0,0,0)) for _ in V]
 for o in TO: o.rotation_mode="QUATERNION"
 CAM=cam((0,-1,.3),(0,0,.1),50,3.2); CAM.rotation_mode="QUATERNION"; FO=empty(); LEV=bpy.data.objects["LEVER"]; GL=bpy.data.objects["GLOW"]; HOT=bpy.data.materials["hot"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
@@ -243,8 +325,8 @@ for f in range(1,NF+1):
     t=(f-1)/FPS; s=seg(t+1e-6); T+=[(f,t,s),(f+.5,t+.5/FPS,s)]
 prev=None; cv=[]
 for f,t,s in T:
-    P,L,ln,fo=camera(t,s); P=Vector(P); L=Vector(L)
-    if s==3: x=t-POP; e=math.exp(-x*7)*.0055; P+=Vector((math.sin(x*61)*e,0,math.cos(x*47)*e)); L+=Vector((0,0,math.sin(x*53)*e))
+    P,L,ln,fo=view(t,s); P=Vector(P); L=Vector(L)
+    if s>=3: x=t-POP; e=math.exp(-x*7)*.0055; P+=Vector((math.sin(x*61)*e,0,math.cos(x*47)*e)); L+=Vector((0,0,math.sin(x*53)*e))
     q=(L-P).to_track_quat("-Z","Y"); 
     if prev and prev.dot(q)<0: q.negate()
     prev=q.copy(); cv.append((f,P,q,ln,(Vector(fo)-P).length))
@@ -252,7 +334,7 @@ key(CAM,"location",[(c[0],c[1]) for c in cv]); key(CAM,"rotation_quaternion",[(c
 for i,o in enumerate(TO):
     vs=[]; pq=None
     for f,t,s in T:
-        l,q=slicepose(t,s,i)
+        l,q=pose(t,s,i)
         if pq and pq.dot(q)<0: q.negate()
         pq=q.copy(); vs.append((f,l,q))
     key(o,"location",[(v[0],v[1]) for v in vs]); key(o,"rotation_quaternion",[(v[0],v[2]) for v in vs])
@@ -261,6 +343,16 @@ for c,o in zip(CR,CO):
 key(LEV,"location",[(f,(LEV.location.x,0.,lever(t,s))) for f,t,s in T]); key(GL.data,"energy",[(f,.55*heat(t,s)) for f,t,s in T])
 key(bpy.data.materials["hot"].node_tree,'nodes["Principled BSDF"].inputs["Emission Strength"].default_value',[(f,26*heat(t,s)) for f,t,s in T])
 
+vs=[]; vp=[]; pq=None
+for f,t,s in T:
+    l,q=butterpose(t) if s==4 else butterpose(FLY)
+    if pq and pq.dot(q)<0: q.negate()
+    pq=q.copy(); m=melt(t); vs.append((f,l-q@Vector((0,0,.0030*m)),q,(1+.12*m,1+.12*m,1-.45*m))); z=q@Vector((0,0,-.0056)); vp.append((f,l+z,q,(.019+.021*m,.018+.019*m,.0005+.0008*m) if t-FLY>HIT[0]+.1 else (1e-5,)*3))
+for o,v_ in ((PAT,vs),(POOL,vp)): key(o,"location",[(v[0],v[1]) for v in v_]); key(o,"rotation_quaternion",[(v[0],v[2]) for v in v_]); key(o,"scale",[(v[0],v[3]) for v in v_])
+for C_,O_,fn in ((TR,CT,trail),(SB,CS,splash)):
+    for c,o in zip(C_,O_):
+        vs=[(f,fn(c,max(t,FLY))) for f,t,s in T]; key(o,"location",[(f,v[0]) for f,v in vs]); key(o,"rotation_euler",[(f,v[1]) for f,v in vs]); key(o,"scale",[(f,(v[2],v[2]*.8,v[2]*.65)) for f,v in vs])
+key(K2.data,"energy",[(f,13*ss(t,FLY+1.,FLY+3.)) for f,t,s in T]); key(K3.data,"energy",[(f,11*ss(t,FLY+.1,FLY+1.)*(1-.6*ss(t,FLY+4.,FLY+5.))) for f,t,s in T])
 if a.cover:      # one still, more wall above the toast for the title
     for o in (CAM,CAM.data): o.animation_data_clear()
     for o in col.objects: o.hide_render=o.hide_render or o.name.startswith('wooden_cutting_board')
@@ -274,6 +366,11 @@ if not a.fast and a.device=="OPTIX": c.denoiser="OPENIMAGEDENOISE"; c.denoising_
 c.max_bounces=5 if a.fast else 8; c.diffuse_bounces=2 if a.fast else 4; c.sample_clamp_indirect=5; c.caustics_reflective=c.caustics_refractive=False; c.seed=3; r.use_persistent_data=True
 r.use_motion_blur=not a.cover; r.motion_blur_position="START"; r.motion_blur_shutter=.45
 sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=.15
+if os.environ.get("TRK"):      # where both slices, the butter and the plate sit on screen (0-1, y from the top)
+    from bpy_extras.object_utils import world_to_camera_view as wv
+    for f in range(168,331,int(os.environ['TRK'])):
+        sc.frame_set(f); print("TRK",f,*[("%s %.2f %.2f"%(n,v.x,1-v.y)) for n,v in ((n,wv(sc,CAM,o.matrix_world.translation if o else Vector((PX,PY,.01)))) for n,o in (("A",TO[0]),("B",TO[1]),("but",PAT),("plate",None)))])
+    sys.exit()
 if os.environ.get("DBG"):
     for f in (40,75,113,120): sc.frame_set(f); print("DBG",f,LEV.name,[round(v,3) for v in LEV.matrix_world.translation],LEV.animation_data.action_slot,GL.data.energy)
     print("DBG",[(o.name,[round(v,3) for v in o.location]) for o in col.objects if "LEV" in o.name]); sys.exit()

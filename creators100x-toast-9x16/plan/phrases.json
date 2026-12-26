@@ -9,7 +9,7 @@
 "line": "b",
 "text": "Not like [this](+1).",
 "s": 1.74,
-"e": 2.617
+"e": 2.618
 },
 {
 "line": "c",
@@ -25,8 +25,32 @@
 },
 {
 "line": "e",
+"text": "Your best moment goes [first](+1).",
+"s": 5.95,
+"e": 7.436
+},
+{
+"line": "f",
+"text": "The [flip](+1).",
+"s": 7.72,
+"e": 8.419
+},
+{
+"line": "g",
+"text": "The [drop](+1).",
+"s": 8.86,
+"e": 9.549
+},
+{
+"line": "h",
+"text": "The [reveal](+1).",
+"s": 10.36,
+"e": 11.099
+},
+{
+"line": "i",
 "text": "Comment [toast](+1) for the full list.",
-"s": 5.78,
-"e": 7.365
+"s": 11.55,
+"e": 13.135
 }
 ]

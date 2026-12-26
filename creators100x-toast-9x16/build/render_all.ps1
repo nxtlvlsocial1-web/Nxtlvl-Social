@@ -1,7 +1,7 @@
 # Full-quality render on the laptop. Finished frames are kept, so this can be stopped and started any time.
 Set-Location (Split-Path $PSScriptRoot)
 for ($i = 1; $i -le 20; $i++) {
-  if ((Get-ChildItem frames -Filter "f_????.png" -ErrorAction SilentlyContinue).Count -ge 228) { break }
+  if ((Get-ChildItem frames -Filter "f_????.png" -ErrorAction SilentlyContinue).Count -ge 402) { break }
   "RUN $i $(Get-Date -Format s)" | Out-File render_runs.log -Append -Encoding utf8
   Start-Process -FilePath "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" -ArgumentList "-b --factory-startup -P build/scene.py -- --out frames --device OPTIX --samples 128 --thr 0.015" -RedirectStandardOutput "render_$i.log" -RedirectStandardError "render_$i.err" -WindowStyle Hidden -Wait
 }

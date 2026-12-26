@@ -12,7 +12,11 @@ SCORE = [
  ("b", "Not like [this](+1).", .92, 1.74, 0),
  ("c", "Cut the wait.", .98, 3.279, 0),
  ("d", "Open on the [action](+1).", .92, 4.318, 0),
- ("e", "Comment [toast](+1) for the full list.", .96, 5.78, 0),
+ ("e", "Your best moment goes [first](+1).", .95, 5.95, 0),
+ ("f", "The [flip](+1).", .88, 7.72, 0),
+ ("g", "The [drop](+1).", .88, 8.86, 0),
+ ("h", "The [reveal](+1).", .88, 10.36, 0),
+ ("i", "Comment [toast](+1) for the full list.", .96, 11.55, 0),
 ]
 pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
 H, N = pipe.load_voice("af_heart"), pipe.load_voice("af_nicole")

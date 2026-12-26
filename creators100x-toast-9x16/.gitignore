@@ -9,3 +9,4 @@ render_*.log
 render_*.err
 __pycache__/
 render_runs.log
+preview5/
