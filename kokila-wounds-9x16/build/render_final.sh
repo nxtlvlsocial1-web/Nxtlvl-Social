@@ -7,7 +7,8 @@ cd "$(dirname "$0")/.." || exit 1
 export HYPERFRAMES_NO_TELEMETRY=1
 mkdir -p renders
 V=${V:-1}
-OUT=renders/nxtlvl_kokila-wounds_reels_9x16_v$V.mp4
+NAME=${NAME:-kokila-wounds}  # LAYOUT=framed NAME=kokila-wounds-framed: the framed version
+OUT=renders/nxtlvl_${NAME}_reels_9x16_v$V.mp4
 LOG=renders/final.log
 : > $LOG
 python3 build/generate.py >> $LOG 2>&1 || { echo "GEN FAILED" >> $LOG; exit 1; }

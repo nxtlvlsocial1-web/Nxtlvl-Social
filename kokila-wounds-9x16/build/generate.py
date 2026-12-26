@@ -28,6 +28,12 @@ A, HIDE, POST, CUES, TOPV, OVER = [], [], [], [], [], []
 NID = [0]
 HOOK = ['Adult problems are', '<b>childhood wounds</b>', 'in disguise']
 REF_SHARE = .40
+# LAYOUT=framed: the client's second version, in the layout of a reference reel the owner sent: a cream page, the hook
+# fixed in a black box on top, and the whole reel (scaled to FR_W wide, from y FR_Y0 of the 9:16 frame) in a 4:5 frame below
+FRAMED = os.environ.get("LAYOUT") == "framed"
+FR_W, FR_H, FR_X, FR_Y, FR_Y0 = 900, 1125, 90, 482, 150
+FR_S = FR_W / FW
+BOX_HOOK = 'Adult problems are childhood<br><b>WOUNDS</b> in disguise.'
 
 
 def js(s):
@@ -129,7 +135,7 @@ def captions():
     for k, c in enumerate(ch):
         t0 = T(c[0]) - .02
         t1 = T(ch[k + 1][0]) - .02 if k + 1 < len(ch) else DUR
-        top = 1560 if c[0] < SPLIT_END else 1310
+        top = (1400 if FRAMED else 1560) if c[0] < SPLIT_END else 1310
         i = nid("cp")
         txt = " ".join(W[j]["text"].rstrip(",") for j in c)
         POST.append(f'<div class="cap" id="{i}" style="top:{top}px"><span>{txt}</span></div>')
@@ -593,6 +599,19 @@ html, body {{ width: {FW}px; height: {FH}px; overflow: hidden; background: #000;
 """
 
 
+FRAMED_CSS = f"""
+@font-face {{ font-family: "InterB"; font-weight: 700; src: url("assets/fonts/Inter-700.woff2"); }}
+html, body, #root {{ background: #faf7ef; }}
+#fbox {{ position: absolute; left: {FR_X - 18}px; width: {FR_W + 36}px; top: {FR_Y - 36}px; transform: translateY(-100%); background: #0c0c0c;
+  color: #fff; text-align: center; font: 700 50px/1.22 "InterB"; letter-spacing: -.005em; padding: 22px 20px 26px; z-index: 20; }}
+#fbox b {{ color: #ff4655; font-weight: 700; }}
+#win {{ position: absolute; left: {FR_X}px; top: {FR_Y}px; width: {FR_W}px; height: {FR_H}px; overflow: hidden; background: #000; box-shadow: 0 14px 34px rgba(60,40,20,.16); }}
+#stage {{ position: absolute; left: 0; top: 0; width: {FW}px; height: {FH}px; transform-origin: 0 0; transform: scale({FR_S:.5f}) translateY(-{FR_Y0}px); }}
+#hook {{ display: none; }}
+.cap span {{ font-size: 54px; }}
+"""
+
+
 def main():
     layout()
     captions()
@@ -608,6 +627,7 @@ def main():
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-fps="{FPS}" data-width="{FW}" data-height="{FH}">
+      {'<div id="fbox">' + BOX_HOOK + '</div><div id="win"><div id="stage">' if FRAMED else ''}
       <div id="full"><div id="fullin"><div id="punch"><video id="vfull" class="clip" src="assets/video/face_full.mp4" data-start="0" data-duration="{VDUR}" data-track-index="1" muted playsinline></video><img id="hold" src="assets/img/last_full.png" alt=""></div></div>
         <div id="overs">{"".join(OVER)}</div></div>
       <div id="split">
@@ -616,6 +636,7 @@ def main():
         <div id="seamline"></div>{hook}
       </div>
       {"".join(POST)}
+      {'</div></div>' if FRAMED else ''}
       <audio id="voice" src="assets/audio/voice.wav" data-start="0" data-duration="{VDUR}" data-track-index="10" data-volume="1"></audio>
     </div>
     <script>
@@ -637,6 +658,8 @@ def main():
   </body>
 </html>
 """
+    if FRAMED:
+        html = html.replace("</style>", FRAMED_CSS + "</style>")
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(html)
     ev = sorted(({"t": round(t, 3), "type": k} for t, k in CUES if 0 <= t < DUR), key=lambda e: e["t"])
     json.dump(ev, open(os.path.join(ROOT, "plan", "sfx_events.json"), "w"), indent=0)
