@@ -96,6 +96,22 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Client brand systems: palette, logo, social templates   | `higgsfield-brandkit`                         |
 | YouTube thumbnails, Reel / Shorts covers                | `higgsfield-youtube-thumbnail`                |
 
+**Product engineering (added 26 December 2026), for product code such as `backend/` and the SaaS, not for video projects:**
+
+| Need                                                    | Skill                                         |
+| ------------------------------------------------------- | --------------------------------------------- |
+| Spec before code, task breakdown, building in thin slices | `spec-driven-development`, `planning-and-task-breakdown`, `incremental-implementation` |
+| Test first, find the root cause of a bug, prove it works before saying so | `test-driven-development`, `systematic-debugging`, `verification-before-completion` |
+| Least-code mode; plain-English review of a change or a whole repo; ledger of `shortcut:` comments | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` |
+| Acting on review comments without blind agreement       | `receiving-code-review`                       |
+| API and module boundaries; checking an approach against official docs | `api-and-interface-design`, `source-driven-development` |
+| Writing code that is safe: input, auth, secrets, uploads, dependencies | `security-and-hardening`               |
+| Security audit of a codebase or review of one change (Cloudflare) | `security-audit` (a full audit starts many agents and can cost tens of dollars: show its estimate first) |
+| Speed: profiling, slow queries, Core Web Vitals (LCP, INP, CLS) | `performance-optimization`, `core-web-vitals` |
+| WCAG 2.2 accessibility audit and fixes                  | `accessibility`                               |
+| Testing a local web app in a real browser (Playwright)  | `webapp-testing`                              |
+| CI pipelines, logging / metrics / alerts, launch checklist and rollback, ADRs and docs | `ci-cd-and-automation`, `observability-and-instrumentation`, `shipping-and-launch`, `documentation-and-adrs` |
+
 All skills except our own are third-party, and their versions are pinned in `skills-lock.json`:
 
 - HyperFrames skills: `heygen-com/hyperframes`
@@ -125,6 +141,10 @@ All skills except our own are third-party, and their versions are pinned in `ski
   `frhscopex/design-skill-os`, `visualife/color-palette-designer-skill`, `darbycommunal344/brand-identity-skill`.
   `nicohodt/claude-code-ui-ux-skill` was tried and dropped: it is a copy of `ui-ux-pro-max` that overwrites the original with
   a smaller database.
+- 26 December 2026 additions, all pinned in `skills-lock.json`: `obra/superpowers` (4 of its 15 skills), `addyosmani/agent-skills`
+  (11 of 26), `addyosmani/web-quality-skills` (2 of 6; its `seo` and `performance` would overwrite ours), `DietrichGebert/ponytail`
+  (4 of 7), `cloudflare/security-audit-skill`, `anthropics/skills` (`webapp-testing`). Skills only: these projects' plugins also
+  carry session hooks and bootstrap skills (`using-superpowers`, `brainstorming`) that take over every request; do not add them.
 
 Don't edit them by hand. Update one with:
 

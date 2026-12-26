@@ -20,6 +20,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "skillPath": "skills/accessibility/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
+    },
     "account-structure-review": {
       "commit": "07b47516f77d92e174a1069629e15297bdb07b58",
       "computedHash": "0629691e81867e0ef1fe2e9e727b7c5bf529b5cccc8379958c63a51f143db2a1",
@@ -127,6 +134,13 @@
       "computedHash": "eb714eaa0d93508ba254128234676746329360ceeb5c143c51f379883a643244",
       "skillPath": "skills/anti-slop-design/SKILL.md",
       "source": "Ferousco-dev/anti-slop-design",
+      "sourceType": "github"
+    },
+    "api-and-interface-design": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "c7c4f1a3e1a52426e7f6c539f170fd4e285948f179cb784c4e13ca4c10cba200",
+      "skillPath": "skills/api-and-interface-design/SKILL.md",
+      "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
     "apple-design": {
@@ -295,6 +309,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "ci-cd-and-automation": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "8d7a53d810223af93c5e5d6b7fe30e49abc760e11134849a6cd4ad7b727ba2e1",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "cinematography": {
       "computedHash": "",
       "skillPath": "skills/cinematography/SKILL.md",
@@ -438,6 +459,13 @@
       "computedHash": "6b86be15d7e8397c27d339fbcbf72718854f96f096ca617889e45b5b8174c393",
       "skillPath": "skills/copywriting/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "core-web-vitals": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "de50c203aa9dafa8dee9dd8c06782e3fc610704b83c1c408e4c5ee2337c4cd2a",
+      "skillPath": "skills/core-web-vitals/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
       "sourceType": "github"
     },
     "cpa-diagnostics": {
@@ -625,6 +653,13 @@
       "computedHash": "",
       "skillPath": "skills/dockkit/SKILL.md",
       "source": "dpearson2699/swift-ios-skills",
+      "sourceType": "github"
+    },
+    "documentation-and-adrs": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "893023c3ae9f2092950fdf39344a43bfb245f86018af312c86b0db0d8878762d",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
     "email-sequence-writer": {
@@ -1083,6 +1118,13 @@
       "source": "onvoyage-ai/gtm-engineer-skills",
       "sourceType": "github"
     },
+    "incremental-implementation": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa",
+      "skillPath": "skills/incremental-implementation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "industrial-brutalist-ui": {
       "computedHash": "",
       "skillPath": "skills/brutalist-skill/SKILL.md",
@@ -1291,6 +1333,13 @@
       "source": "lcsxu/zero-slop",
       "sourceType": "github"
     },
+    "observability-and-instrumentation": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "3720071b84c8ee80bd5649dbc66da14a5a7b94262c672ca56bcb5b7480b463c4",
+      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "observe": {
       "computedHash": "",
       "skillPath": ".claude/skills/observe/SKILL.md",
@@ -1359,16 +1408,58 @@
       "source": "Ryze-AI-Adgent/marketing-engineering-skills",
       "sourceType": "github"
     },
+    "performance-optimization": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "64374f391b405b10ade944ee223c1145942f1dd3ef088d5502da5c7d0d6a0a97",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "pixijs-2d": {
       "computedHash": "",
       "skillPath": ".claude/skills/pixijs-2d/SKILL.md",
       "source": "freshtechbro/claudedesignskills",
       "sourceType": "github"
     },
+    "planning-and-task-breakdown": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "fcce61a29cf1364e78761639c0eaddd97c033e64531749f62b000c9d0a257f21",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "playcanvas-engine": {
       "computedHash": "",
       "skillPath": ".claude/skills/playcanvas-engine/SKILL.md",
       "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-audit": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-debt": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
+      "skillPath": "skills/ponytail-debt/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-review": {
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "computedHash": "d3129d8175cfd80911ffae9c0ee8685688a679dbe5c02428fc2bbce6de8e900d",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "source": "DietrichGebert/ponytail",
       "sourceType": "github"
     },
     "popups": {
@@ -1470,6 +1561,13 @@
       "computedHash": "13dd697afb713d120e9c20e83a896bdfc927e19a20446ea38f9c30e51ed69ddc",
       "skillPath": "skills/reality-skill/SKILL.md",
       "source": "lcsxu/zero-slop",
+      "sourceType": "github"
+    },
+    "receiving-code-review": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876",
+      "skillPath": "skills/receiving-code-review/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "reddit-ads-audit": {
@@ -1718,6 +1816,20 @@
       "source": "Ryze-AI-Adgent/marketing-engineering-skills",
       "sourceType": "github"
     },
+    "security-and-hardening": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "c63bd277409dea8d7fc37112a5f0b7dd8883441966a95c1a1888ab10fc1c46b7",
+      "skillPath": "skills/security-and-hardening/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "computedHash": "df23e2827245d1e3128c698319ab88fbda0837053ba5d91ef08df8e4bb3211f7",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github"
+    },
     "seo-audit-gsc": {
       "commit": "8a417253da24e8378b609f71fd68411e42d7da7f",
       "computedHash": "a7a7ccff53011a752e417abccf2aba5cb68d117c67becef561605e8325bd7675",
@@ -1736,6 +1848,13 @@
       "computedHash": "",
       "skillPath": ".claude/skills/ship/SKILL.md",
       "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "shipping-and-launch": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "2c9606fb7551871896280b9ab2fcc4349bfabeefd7284fe920dc788fcd026d59",
+      "skillPath": "skills/shipping-and-launch/SKILL.md",
+      "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
     "signup": {
@@ -1791,6 +1910,20 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "source-driven-development": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "7ea94f5b906ddc3d02ee198fe73aa255b1b15cc2c5af3cc85147d4f2e86a0781",
+      "skillPath": "skills/source-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "spec-driven-development": {
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "computedHash": "2bac81239120208ee153811fd9a3562610f4c8ecd66246c47a15d3bd4bb595f8",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
     "spline-interactive": {
       "computedHash": "",
       "skillPath": ".claude/skills/spline-interactive/SKILL.md",
@@ -1816,6 +1949,13 @@
       "source": "superdesigndev/superdesign-skill",
       "sourceType": "github"
     },
+    "systematic-debugging": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "14693affd1af7c3c480d49856f25f3315dd19c418d9ec554da4890f533825153",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "talking-head-recut": {
       "computedHash": "",
       "skillPath": "skills/talking-head-recut/SKILL.md",
@@ -1826,6 +1966,13 @@
       "computedHash": "",
       "skillPath": "skills/taste/SKILL.md",
       "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "threejs-accessibility": {
@@ -2085,6 +2232,13 @@
       "source": "plugin87/ux-ui-agent-skills",
       "sourceType": "github"
     },
+    "verification-before-completion": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "skillPath": "skills/verification-before-completion/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "video": {
       "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
       "computedHash": "76445cee7d4c53d0a64a24967e6e6d4835a8626c785ac5b34cb8d1d79a88eaf3",
@@ -2127,6 +2281,13 @@
       "computedHash": "",
       "skillPath": ".claude/skills/web3d-integration-patterns/SKILL.md",
       "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
       "sourceType": "github"
     },
     "weekly-account-summary": {
