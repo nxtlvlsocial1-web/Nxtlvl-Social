@@ -33,6 +33,7 @@ def level(a, share=.85, up=13, down=3):
     g = np.where(on, np.clip((top - env) * share, -down, up), np.nan); i = np.arange(len(a)); g = np.interp(i, i[on], g[on])
     k = int(.07 * SR); g = np.convolve(np.pad(g, k, "edge"), np.hanning(k) / np.hanning(k).sum(), "same")[k:-k]
     g = g + 2 * np.clip((i / len(a) - .45) / .15, 0, 1)      # and a small push on the closing key word
+    if len(a) < .8 * SR: g = g - 4.5 * (1 - np.clip((i / SR - .12) / .06, 0, 1))      # 'The flip.': the key word leads, not 'The'
     a = (a * 10 ** (g / 20)).astype(np.float32); a[-900:] *= np.linspace(1, 0, 900) ** 1.5
     return a
 out, ph, t = [], [], 0.

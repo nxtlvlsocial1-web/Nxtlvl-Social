@@ -3,13 +3,13 @@
 "line": "a",
 "text": "This is how you open a [reel](+1).",
 "s": 0.06,
-"e": 1.492
+"e": 1.495
 },
 {
 "line": "b",
 "text": "Not like [this](+1).",
 "s": 1.74,
-"e": 2.618
+"e": 2.617
 },
 {
 "line": "c",
@@ -27,19 +27,19 @@
 "line": "e",
 "text": "Your best moment goes [first](+1).",
 "s": 5.95,
-"e": 7.436
+"e": 7.435
 },
 {
 "line": "f",
 "text": "The [flip](+1).",
 "s": 7.72,
-"e": 8.419
+"e": 8.42
 },
 {
 "line": "g",
 "text": "The [drop](+1).",
 "s": 8.86,
-"e": 9.549
+"e": 9.551
 },
 {
 "line": "h",
@@ -51,6 +51,6 @@
 "line": "i",
 "text": "Comment [toast](+1) for the full list.",
 "s": 11.55,
-"e": 13.135
+"e": 13.136
 }
 ]

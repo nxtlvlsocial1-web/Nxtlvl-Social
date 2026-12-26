@@ -24,6 +24,7 @@ add(c("plop", 0., .34), 8.88, 3, .05)                           # and lands
 add(c("whoosh", .5, 1.9), 9.10, -4, -.1, .30, .5)               # on to the plate
 add(c("bread", .40, .80), 10.24, 4, -.1); add(c("plate", 0., .30), 10.29, 2, -.1)     # first slice
 add(c("bread", .40, .80), 10.56, 6); add(c("plate", .88, 1.25), 10.60, 0)             # second slice, on top
+add(slow(c("whoosh", .5, 1.9), 1.3), 10.75, -9, .1, .35, .7)     # the camera eases in, butter melting
 add(c("whoosh", .7, 1.6), 12.75, -8, 0, .60, .03)               # a breath into the loop
 i, d = np.arange(len(out)) / SR, np.zeros(len(out))      # sounds step back under the voice after the pop
 for a, b in ((4.30, 5.45), (5.90, 7.45), (7.70, 8.44), (8.95, 9.55), (10.70, 11.12), (11.50, 13.15)): d = np.maximum(d, np.clip(np.minimum((i - a) / .12, (b - i) / .12) + 1, 0, 1))
