@@ -1,0 +1,109 @@
+{
+ "title": ["WHAT TO", "OPEN YOUR", "*REEL ON*"],
+ "kicker": "Free first frame list",
+ "subtitle": "The best first frame for 20 kinds of reels, what to cut before it, and a checklist for your next edit.",
+ "tagline": "From the reel: this is how you open a reel",
+ "blocks": [
+  {
+   "type": "image",
+   "heading": "Toast, *not toaster*",
+   "intro": "The toaster is everything before something happens. The toast is the moment it does. Open on the toast.",
+   "images": [
+    {"src": "creators100x-toast-9x16/plan/pdf_wait.jpg", "label": "Not this: the wait"},
+    {"src": "creators100x-toast-9x16/plan/pdf_toast.jpg", "label": "This: the action"}
+   ],
+   "note": "Same clip. The only thing that changes is where you cut."
+  },
+  {
+   "type": "text",
+   "heading": "Find *your toast*",
+   "intro": "Three steps. They work in any editing app.",
+   "steps": [
+    ["Watch it with the sound off", "Stop at the first moment you'd want to show a friend. That's your toast."],
+    ["Cut right before it", "Put the playhead just before that moment, split the clip, and delete everything to the left."],
+    ["Look at frame one", "Pause on the very first frame. If nothing is happening in it yet, cut a little more."]
+   ],
+   "note": "Can't find a moment to stop at? The clip may be missing one. Film the pour, the reveal or the finished result, and open on that."
+  },
+  {
+   "type": "cards",
+   "heading": "The *first frame* list",
+   "example_label": "Cut",
+   "per_page": 4,
+   "items": [
+    {"tag": "Cooking", "line": "The pour, the sizzle or the first bite", "example": "Taking things out of the fridge."},
+    {"tag": "Baking", "line": "The knife going into the finished cake", "example": "Weighing the flour."},
+    {"tag": "Makeover", "line": "The finished look, facing the camera", "example": "Sitting down and tying your hair back."},
+    {"tag": "Outfits", "line": "The full outfit, already moving", "example": "Opening the wardrobe."},
+    {"tag": "Skincare", "line": "The product touching your skin", "example": "Showing the closed bottle."},
+    {"tag": "Gym", "line": "The middle of the hardest rep", "example": "Walking up to the bar."},
+    {"tag": "Travel", "line": "The view, the second it comes into sight", "example": "The airport and the taxi."},
+    {"tag": "Food places", "line": "The dish being pulled apart or cut open", "example": "The sign outside and the menu."},
+    {"tag": "Room makeover", "line": "The finished room, then the mess", "example": "A slow walk through the empty room."},
+    {"tag": "Cleaning", "line": "The first wipe that leaves a clean line", "example": "Lining up the sprays."},
+    {"tag": "Art", "line": "The brush making the boldest mark", "example": "The blank page and the sharpened pencils."},
+    {"tag": "Craft", "line": "The finished piece in your hands", "example": "Laying out the materials."},
+    {"tag": "Product", "line": "The product doing its job", "example": "The logo and the closed box."},
+    {"tag": "Packing orders", "line": "The item dropping into the box", "example": "Folding the empty box."},
+    {"tag": "Phone or app tips", "line": "The result on screen", "example": "Unlocking the phone and finding the app."},
+    {"tag": "Pets", "line": "The jump, the zoomies or the head tilt", "example": "Calling their name off camera."},
+    {"tag": "Dance", "line": "The strongest move, already happening", "example": "Pressing record and stepping back."},
+    {"tag": "Day in my life", "line": "The most unusual minute of the day", "example": "The alarm and the coffee."},
+    {"tag": "Study or work", "line": "The page full of notes or the finished desk", "example": "Opening the laptop."},
+    {"tag": "Teaching a tip", "line": "The mistake, or the finished result", "example": "Hello, and who you are."}
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "Best part *at the end?*",
+   "intro": "Reveals and makeovers finish on the good bit. You can still open on it.",
+   "steps": [
+    ["Show it first, then go back", "Open on a second of the result, then cut to the start and show how you got there."],
+    ["Show part of it", "Open on a close-up or one corner, and save the full view for the end."],
+    ["Start in the middle", "Open where the change is already happening: half painted, half cleaned, half done."]
+   ],
+   "note": "Make sure the rest of the reel gets to what you opened on. If the first second shows a cake, people should see that cake again."
+  },
+  {
+   "type": "partner",
+   "kicker": "Partner pick",
+   "heading": "Check your *first seconds*",
+   "logo": "brands/creedom/logo.png",
+   "intro": "It's hard to spot a slow start in your own reel, because you know what's coming. Creedom is an AI coach for Instagram creators, and it checks the reel before you post.",
+   "points": [
+    "It scores your reel out of 5, and Hook is one of the scores, next to Pacing, Ending, Visuals, Audio and CTA.",
+    "It goes through the reel second by second, so you can see what it says about your opening.",
+    "Each flag comes with the timestamp and the fix, so you know where to cut.",
+    "Tap \"Give me editing instructions for the first 5 seconds\" to work on just the start."
+   ],
+   "cta": "Check your opening in Creedom",
+   "url": "https://link.creedom.ai/creators100x"
+  },
+  {
+   "type": "text",
+   "heading": "Use *Creedom* on your hook",
+   "intro": "Make your cut first, then get a second opinion on it.",
+   "steps": [
+    ["Open Creedom", "Tap the button below, sign up and add your Instagram account."],
+    ["Add your edit", "Choose [Upload from phone] and ask Cree to check the reel before you post."],
+    ["Read the Hook score", "Then read the first part of the SECOND BY SECOND breakdown. That's your opening."],
+    ["Fix the first 5 seconds", "Tap [Give me editing instructions for the first 5 seconds]. Change what makes sense to you, then post."]
+   ],
+   "note": "The score is feedback on the reel. It isn't a prediction of how many views you'll get.",
+   "link": {"label": "Open Creedom", "url": "https://link.creedom.ai/creators100x"}
+  },
+  {
+   "type": "checklist",
+   "heading": "Your *first frame* checklist",
+   "items": [
+    "I found the moment something happens",
+    "Everything before it is gone",
+    "Something is already happening in frame one",
+    "You can tell what the reel is about with the sound off",
+    "The rest of the reel gets to what I opened on",
+    "Checked the Hook score and the first 5 seconds in Creedom"
+   ],
+   "closing": "Follow *@creators.100x* for the next one."
+  }
+ ]
+}

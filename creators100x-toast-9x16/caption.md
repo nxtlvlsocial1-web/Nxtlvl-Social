@@ -1,10 +1,11 @@
-# Start with the toast: caption and SEO description
+# This is how you open a reel: caption and SEO description
 
-Creators funnel (reach), for @creators.100x. No keyword, no PDF, no Creedom on screen. No paid label needed. 7.6 s, loops.
+Keyword: TOAST. Creators funnel, for @creators.100x. Final video: v2 (opens with the voice line "This is how you open a reel."). 7.6 s, loops.
+No Creedom on screen; the PDF has the Creedom partner pages.
 
 ## Instagram description (starts with the CTA, no emojis)
 
-Save this for the next time you edit a reel.
+Comment TOAST and I'll send you the best first frame for 20 kinds of reels.
 
 How to start a reel: open on the action, not on the part before it.
 
@@ -15,6 +16,16 @@ Filming toast? Start when it pops. Filming a makeover? Start with the after.
 What would your first frame be?
 
 #instagramtips #reelstips #videoediting #contentcreator #beginnercreator
+
+Without the automation, swap the first line for: Save this for the next time you edit a reel.
+
+## TOAST automation (PDF: brands/creators-100x/pdf/creators100x_toast.pdf)
+
+- Comment reply: Sent! Check your DMs.
+- DM 1: Hey! Here's the first frame list: what to open on for 20 kinds of reels. Tap below and I'll send it. Button: Send me the list
+- DM 2: Here you go. [PDF link] Find your kind of reel, then cut everything before that moment. What are you filming next?
+- Pinned comment: Comment TOAST for the list. What are you filming next?
+- Test it from a second account before posting.
 
 ## Posting settings (can't be changed later: the poll)
 
