@@ -1,6 +1,6 @@
 # This is how you open a reel: caption and SEO description
 
-Keyword: TOAST. Creators funnel, for @creators.100x. Final video: v4 (opens "This is how you open a reel.", ends "Comment toast for the full list."). 7.6 s, loops.
+Keyword: TOAST. Creators funnel, for @creators.100x. Final video: v5, the long flight (opens "This is how you open a reel.", ends on the buttered toast with "Comment toast for the full list."). 13.4 s. The short 7.6 s version is v4.
 No Creedom on screen; the PDF has the Creedom partner pages.
 
 ## Instagram description (starts with the CTA, no emojis)
@@ -36,5 +36,5 @@ Without the automation, use video v2 (no spoken CTA) and swap the first line for
 ## Notes
 
 - Voice: Kokoro-82M af_heart (hexgrad, Apache 2.0), build/vo_kokoro.py. AI-generated. No music.
-- Picture: Blender Cycles. Toaster, toast and crumbs modelled in build/scene.py; plant, cutting board, wood and window light from Poly Haven (CC0).
-- Sounds: six Epidemic Sound effects via Higgsfield, downloaded for this video only.
+- Picture: Blender Cycles. Toaster, toast, butter, plate and crumbs modelled in build/scene.py; plant, vase, croissants, limes, cutting board, wood and window light from Poly Haven (CC0).
+- Sounds: ten Epidemic Sound effects via Higgsfield, downloaded for this video only.
