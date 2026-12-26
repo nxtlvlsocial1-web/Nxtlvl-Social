@@ -3,7 +3,7 @@
 "line": "a",
 "text": "This is how you open a [reel](+1).",
 "s": 0.06,
-"e": 1.494
+"e": 1.493
 },
 {
 "line": "b",
@@ -21,6 +21,12 @@
 "line": "d",
 "text": "Open on the [action](+1).",
 "s": 4.318,
-"e": 5.421
+"e": 5.422
+},
+{
+"line": "e",
+"text": "Comment [toast](+1) for the full list.",
+"s": 5.78,
+"e": 7.365
 }
 ]

@@ -1,6 +1,6 @@
 # This is how you open a reel: caption and SEO description
 
-Keyword: TOAST. Creators funnel, for @creators.100x. Final video: v2 (opens with the voice line "This is how you open a reel."). 7.6 s, loops.
+Keyword: TOAST. Creators funnel, for @creators.100x. Final video: v3 (opens "This is how you open a reel.", ends "Comment toast for the full list."). 7.6 s, loops.
 No Creedom on screen; the PDF has the Creedom partner pages.
 
 ## Instagram description (starts with the CTA, no emojis)
@@ -17,7 +17,7 @@ What would your first frame be?
 
 #instagramtips #reelstips #videoediting #contentcreator #beginnercreator
 
-Without the automation, swap the first line for: Save this for the next time you edit a reel.
+Without the automation, use video v2 (no spoken CTA) and swap the first line for: Save this for the next time you edit a reel.
 
 ## TOAST automation (PDF: brands/creators-100x/pdf/creators100x_toast.pdf)
 
