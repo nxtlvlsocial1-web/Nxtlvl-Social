@@ -1,7 +1,7 @@
 #!/bin/bash
 # finish.sh <frames dir> <out.mp4> <width> <height> <crf>: picture + overlay + mix, then the checks. Run from the project folder.
 # plan/overlay.mkv = captions and timeline from overlay.cjs, lossless: colour on top, transparency below
-set -e; F=${1:-frames}; O=${2:-renders/nxtlvl_car_reels_9x16_v1.mp4}; W=${3:-1080}; H=${4:-1920}; Q=${5:-14}; mkdir -p renders
+set -e; F=${1:-frames}; O=${2:-renders/nxtlvl_car_reels_9x16_v2.mp4}; W=${3:-1080}; H=${4:-1920}; Q=${5:-14}; mkdir -p renders
 PY=python3; $PY -c "" 2>/dev/null || PY=python; $PY build/match.py "$F"
 rm -rf "$F/j"; mkdir -p "$F/j"; cp -l "$F"/f_????.png "$F/j/"; cp -f --remove-destination "$F"/m/f_????.png "$F/j/"     # j = all frames, with the matched ones swapped in
 ffmpeg -y -v error -framerate 30 -i "$F/j/f_%04d.png" -i plan/overlay.mkv -i assets/final_mix.m4a -filter_complex "[0:v]scale=$W:$H:flags=lanczos[a];[1:v]split[p][q];[p]crop=1080:1920:0:0,format=rgba[c];[q]crop=1080:1920:0:1920,format=gray[d];[c][d]alphamerge,scale=$W:$H:flags=lanczos[b];[a][b]overlay=format=auto,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -map 2:a -frames:v 402 -c:v libx264 -preset slow -crf $Q -maxrate 24M -bufsize 48M -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a copy -movflags +faststart "$O"

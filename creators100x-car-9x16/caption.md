@@ -1,6 +1,6 @@
 # This is how you hide a cut: caption and SEO description
 
-Keyword: CAR. Creators funnel, for @creators.100x. Final video: v1, 13.4 s, runs straight back into frame one.
+Keyword: CAR. Creators funnel, for @creators.100x. Final video: v2 (car engine and many more sound effects), 13.4 s, runs straight back into frame one.
 No Creedom on screen; the PDF has the Creedom partner pages.
 
 ## Instagram description (starts with the CTA, no emojis)
@@ -36,4 +36,4 @@ What would you hide a cut behind?
 
 - Voice: Kokoro-82M af_heart (hexgrad, Apache 2.0), build/vo_kokoro.py. AI-generated. No music.
 - Picture: Blender Cycles. Car, mug, toaster, moon and earth modelled in build/scene.py; plants, rocks, croissant, limes, board, wood, sand and light from Poly Haven (CC0).
-- Sounds: eight Epidemic Sound effects via Higgsfield, downloaded for this video only.
+- Sounds: 34 Epidemic Sound effects via Higgsfield, downloaded for v2 only; placed in build/mix.py. The engine is one 1979 small-car recording, sped up and slowed down with the car.
