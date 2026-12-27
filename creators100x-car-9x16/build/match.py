@@ -10,5 +10,5 @@ CUTS = {25: {25: .30, 26: .62, 27: .88}, 149: {144: .04, 145: .10, 146: .18, 147
 for c, W in CUTS.items():
     g = [b / a for a, b in zip(mid(f"{D}/f_{c:04d}.png"), mid(f"{D}/f_{c+1:04d}.png"))]
     for f, w in W.items():
-        k = [q ** (w if f <= c else w - 1) for q in g]; ff("-i", f"{D}/f_{f:04d}.png", "-vf", "format=rgb24,lutrgb=" + ":".join(f"{n}=clip(val*{v:.5f}\\,0\\,255)" for n, v in zip("rgb", k)), f"{D}/m/f_{f:04d}.png")
+        k = [q ** (w if f <= c else w - 1) for q in g]; ff("-i", f"{D}/f_{f:04d}.png", "-vf", "format=rgb24,lutrgb=" + ":".join(f"{n}=clip(val*{v:.5f}\\,0\\,255)" for n, v in zip("rgb", k)), "-pix_fmt", "rgba", f"{D}/m/f_{f:04d}.png")      # rgba like the originals: a format change mid-sequence makes newer ffmpeg drop frames
     print("cut after", c, "colour step", [round(q, 2) for q in g], "->", [tuple(int(v) for v in mid(f"{D}/m/f_{f:04d}.png")) for f in W])
