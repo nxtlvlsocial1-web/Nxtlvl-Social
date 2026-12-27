@@ -368,6 +368,10 @@ for f,t in T:
 key(CAM,"location",[(c[0],c[1]) for c in cv]); key(CAM,"rotation_quaternion",[(c[0],c[2]) for c in cv]); key(CAM.data,"lens",[(c[0],c[3]) for c in cv]); key(CAM.data,"dof.focus_distance",[(c[0],c[4]) for c in cv])
 cp=[(f,carpose(t)) for f,t in T]; key(CAR,"location",[(f,(x,0.,z)) for f,(x,z,p) in cp]); key(CAR,"rotation_euler",[(f,(0.,rad(-p),math.pi)) for f,(x,z,p) in cp])
 for w in WHEELS: key(w,"rotation_euler",[(f,(0.,-x/.0135,0.)) for f,(x,z,p) in cp])
+if a.cover:              # the cover: the back of the car goes behind the mug in the kitchen, the front comes out in the desert (cover.cjs joins them)
+    for o in (CAM,CAM.data,CAR): o.animation_data_clear()
+    x=-.043 if W=="K" else .043; z,p=(0,0) if W=="K" else sit(hD,x); CAR.location=(x,0,z); CAR.rotation_euler=(0,rad(-p),math.pi); OCC[0].location=(0,-.085,hD(0,-.085)-.001); OCC[0].rotation_euler=(0,0,rad(90))
+    P=Vector((0,-.74,.125)); L=Vector((0,0,.082)); CAM.location=P; CAM.rotation_quaternion=(L-P).to_track_quat("-Z","Y"); CAM.data.lens=66; CAM.data.dof.focus_distance=.68; CAM.data.dof.aperture_fstop=5.
 if VAL: key(VAL.id_data,'nodes["CARX"].outputs[0].default_value',[(f,x-.045) for f,(x,z,p) in cp])
 if W in "DM":            # grit thrown up by the back wheels
     n0=set(col.objects); crumbs(len(grains),lambda i:(0,0,0)); GO=sorted(set(col.objects)-n0,key=lambda o:o.name); mm=GO[0].data.materials[0]; mm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(*srgb("b87f42" if W=="D" else "7d7c7e"),1); g_=5.5 if W=="D" else .62
@@ -415,19 +419,6 @@ if not a.fast and a.device=="OPTIX": c.denoiser="OPENIMAGEDENOISE"; c.denoising_
 c.max_bounces=5 if a.fast else 8; c.diffuse_bounces=2 if a.fast else 4; c.sample_clamp_indirect=5; c.caustics_reflective=c.caustics_refractive=False; c.seed=3; r.use_persistent_data=True
 r.use_motion_blur=not a.cover; r.motion_blur_position="START"; r.motion_blur_shutter=.45
 sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=.15
-if os.environ.get("HIT"):      # does anything pass through anything else during the flight?
-    from mathutils.bvhtree import BVHTree as BT
-    raw={o.name:([v.co.copy() for v in o.data.vertices],[p.vertices[:] for p in o.data.polygons]) for o in (*TO,PAT)}
-    tree=lambda o:BT.FromPolygons([o.matrix_world@v for v in raw[o.name][0]],raw[o.name][1])
-    for f in range(169,320):
-        sc.frame_set(f); A_,B_,P_=tree(TO[0]),tree(TO[1]),tree(PAT); n=(len(A_.overlap(B_)),len(A_.overlap(P_)),len(B_.overlap(P_)))
-        if any(n): print("HIT",f,"slices",n[0],"butter-toast",n[1],"butter-other",n[2])
-    sys.exit()
-if os.environ.get("TRK"):      # where both slices, the butter and the plate sit on screen (0-1, y from the top)
-    from bpy_extras.object_utils import world_to_camera_view as wv
-    for f in range(168,331,int(os.environ['TRK'])):
-        sc.frame_set(f); print("TRK",f,*[("%s %.2f %.2f"%(n,v.x,1-v.y)) for n,v in ((n,wv(sc,CAM,o.matrix_world.translation if o else Vector((PX,PY,.01)))) for n,o in (("A",TO[0]),("B",TO[1]),("but",PAT),("plate",None)))])
-    sys.exit()
 def keep(src,dst):      # Windows may hold a fresh file for a moment (virus scan, indexing): wait and try again
     for k in range(40):
         try: return os.replace(src,dst)

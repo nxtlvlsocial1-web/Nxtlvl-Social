@@ -1,0 +1,9 @@
+// cover/K/f_0001.png (kitchen) + cover/D/f_0001.png (desert), joined behind the mug, + title -> renders/nxtlvl_car_cover_9x16_v1.png
+// scene.py -- --cover --frames 1 --world K --out cover/K   (and the same for D)
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),P=path.join(__dirname,'..')+'/',b=(f,m)=>`data:${m};base64,${fs.readFileSync(P+f).toString('base64')}`;
+const D=b(`${process.env.C||'cover'}/D/f_0001.png`,'image/png'),K=b(`${process.env.C||'cover'}/K/f_0001.png`,'image/png'),T='<p>Reel editing tip</p><h1>Hide<br>your cut.</h1>';
+(async()=>{const w=await chromium.launch(),p=await w.newPage({viewport:{width:1080,height:1920}});fs.mkdirSync(P+'renders',{recursive:true});
+await p.setContent(`<style>@font-face{font-family:Inter;font-weight:800;src:url(${b('assets/fonts/inter-latin-800-normal.woff2','font/woff2')})}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;font-weight:800;text-align:center;background:url(${K}) center/cover}
+div{position:absolute;inset:0}.d{background:url(${D}) center/cover;clip-path:inset(0 0 0 540px)}.mk{background:url(${K}) center/cover;clip-path:path('M540 912 L690 917 L690 1447 Q620 1459 540 1460 Z');-webkit-mask:linear-gradient(90deg,#000 540px,transparent 680px)}
+.t{color:#2A1A10;clip-path:inset(0 540px 0 0)}.u{color:#fff;clip-path:inset(0 0 0 540px)}h1{position:absolute;left:0;right:0;top:332px;font-size:196px;line-height:.96;letter-spacing:-6px}p{position:absolute;left:0;right:0;top:256px;font-size:54px;letter-spacing:-1.5px}</style><div class=d></div><div class=mk></div><div class=t>${T}</div><div class=u>${T}</div>`);
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:process.argv[2]||P+'renders/nxtlvl_car_cover_9x16_v1.png'});await w.close()})()
