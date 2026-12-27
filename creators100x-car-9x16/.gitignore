@@ -1,0 +1,12 @@
+build/dl
+build/dl/
+frames/
+preview/
+overlay/
+*.mp4
+assets/vo/raw.wav
+render_*.log
+render_*.err
+__pycache__/
+render_runs.log
+cover/f_*.png.part.png

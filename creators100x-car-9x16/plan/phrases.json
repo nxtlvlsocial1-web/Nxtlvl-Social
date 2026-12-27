@@ -1,0 +1,50 @@
+[
+{
+"line": "a",
+"text": "This is how you hide a [cut](+1).",
+"s": 0.06,
+"e": 1.417
+},
+{
+"line": "b",
+"text": "Not like [this](+1).",
+"s": 1.76,
+"e": 2.638
+},
+{
+"line": "c",
+"text": "Wait for the [mug](+1).",
+"s": 3.22,
+"e": 4.115
+},
+{
+"line": "d",
+"text": "Then cut [behind](+1) it.",
+"s": 4.52,
+"e": 5.728
+},
+{
+"line": "e",
+"text": "Now you're in the [desert](+1).",
+"s": 6.02,
+"e": 7.199
+},
+{
+"line": "f",
+"text": "Or on the [moon](+1).",
+"s": 8.22,
+"e": 9.088
+},
+{
+"line": "g",
+"text": "Then back [home](+1).",
+"s": 10.18,
+"e": 11.127
+},
+{
+"line": "h",
+"text": "Comment [car](+1) for the full list.",
+"s": 11.62,
+"e": 13.136
+}
+]

@@ -1,0 +1,256 @@
+{
+ "title": [
+  "20 THINGS",
+  "TO HIDE A",
+  "*CUT BEHIND*"
+ ],
+ "kicker": "Free hidden cut list",
+ "subtitle": "What to put in front of the camera, how to film the two shots so they match, and a checklist for your next edit.",
+ "tagline": "From the reel: this is how you hide a cut",
+ "blocks": [
+  {
+   "type": "image",
+   "heading": "One mug, *two shots*",
+   "intro": "The first shot ends when the mug fills the frame. The second shot starts there. Join them, and the car drives from the kitchen into the desert.",
+   "images": [
+    {
+     "src": "creators100x-car-9x16/plan/pdf_in.jpg",
+     "label": "Shot 1: the mug moves in"
+    },
+    {
+     "src": "creators100x-car-9x16/plan/pdf_out.jpg",
+     "label": "Shot 2: the mug moves out"
+    }
+   ],
+   "note": "The cut sits between these two pictures, while there's only mug to see."
+  },
+  {
+   "type": "text",
+   "heading": "How to *film it*",
+   "intro": "Any phone, any editing app. You only need the same object in both places.",
+   "steps": [
+    [
+     "Shot 1: move into the object",
+     "Move the camera past it, close, until it covers the whole frame. Keep moving for a second after that."
+    ],
+    [
+     "Shot 2: move out of it",
+     "Start with the object covering the frame again. Move the same way, at the same speed, into the new place."
+    ],
+    [
+     "Cut in the middle",
+     "Trim shot 1 to the last fully covered frame. Trim shot 2 to its first. Put them next to each other."
+    ]
+   ],
+   "note": "Get closer than feels normal. If you can still see the edges of the object, people can see the cut."
+  },
+  {
+   "type": "cards",
+   "heading": "The *hidden cut* list",
+   "example_label": "Good for",
+   "per_page": 4,
+   "items": [
+    {
+     "tag": "Mug",
+     "line": "Slide the camera past it, close enough to fill the frame",
+     "example": "Your desk in the morning, then the café."
+    },
+    {
+     "tag": "Your hand",
+     "line": "Cover the lens, then uncover it",
+     "example": "Before, then after."
+    },
+    {
+     "tag": "Door",
+     "line": "Film it closing towards you, then opening away from you",
+     "example": "Leaving home, then arriving."
+    },
+    {
+     "tag": "Wall",
+     "line": "Walk sideways until the wall fills the frame",
+     "example": "One room, then another."
+    },
+    {
+     "tag": "Pillar",
+     "line": "Pass behind it in one shot and come out in the next",
+     "example": "Outfit one, then outfit two."
+    },
+    {
+     "tag": "Tree",
+     "line": "Move past the trunk at a steady speed",
+     "example": "Day, then sunset."
+    },
+    {
+     "tag": "Passing car or bus",
+     "line": "Let it cross the whole frame",
+     "example": "An empty street, then you standing there."
+    },
+    {
+     "tag": "Someone walking past",
+     "line": "Wait until their jacket fills the frame",
+     "example": "Two takes of the same line."
+    },
+    {
+     "tag": "Your own back",
+     "line": "Walk up to the lens until it goes dark",
+     "example": "Going out, then coming home."
+    },
+    {
+     "tag": "Jacket",
+     "line": "Throw it at the camera",
+     "example": "Pyjamas, then dressed."
+    },
+    {
+     "tag": "Backpack",
+     "line": "Swing it past the lens",
+     "example": "Packing, then the trip."
+    },
+    {
+     "tag": "Notebook",
+     "line": "Close it over the camera, open it on the next shot",
+     "example": "The plan, then the result."
+    },
+    {
+     "tag": "Laptop lid",
+     "line": "Film from the keyboard as the lid closes",
+     "example": "Work, then after work."
+    },
+    {
+     "tag": "Fridge door",
+     "line": "Film from inside as it shuts",
+     "example": "Shopping, then cooking."
+    },
+    {
+     "tag": "Cupboard",
+     "line": "Reach in towards the camera, then pull out",
+     "example": "An empty shelf, then a full one."
+    },
+    {
+     "tag": "Box",
+     "line": "Close the flaps over the lens, then open them",
+     "example": "Packing an order, then unboxing it."
+    },
+    {
+     "tag": "Pan lid",
+     "line": "Lower it onto the lens",
+     "example": "Raw, then cooked."
+    },
+    {
+     "tag": "Curtain",
+     "line": "Pull it across, then open it",
+     "example": "Night, then morning."
+    },
+    {
+     "tag": "Umbrella",
+     "line": "Turn it towards the camera",
+     "example": "Rain, then sun."
+    },
+    {
+     "tag": "The floor",
+     "line": "Tilt down to it, then up from it somewhere new",
+     "example": "Two places, one step."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "Make the two shots *match*",
+   "intro": "Four things to keep the same. When a hidden cut shows, one of these is usually off.",
+   "steps": [
+    [
+     "Direction",
+     "If you move left to right in shot 1, keep going left to right in shot 2."
+    ],
+    [
+     "Speed",
+     "Don't slow down as you reach the object. Faster is easier to hide."
+    ],
+    [
+     "Height and distance",
+     "Hold the phone at the same height, and pass the object just as close."
+    ],
+    [
+     "Light on the object",
+     "Try to light it from the same side. Lock the exposure on your phone if it has that setting."
+    ]
+   ],
+   "note": "Moving two different ways? Flip one of the clips in your editor, unless there's text in it."
+  },
+  {
+   "type": "text",
+   "heading": "Still *see the cut?*",
+   "intro": "Try these before you film it again.",
+   "steps": [
+    [
+     "Trim a few more frames",
+     "Cut both clips back until nothing but the object is left on each side."
+    ],
+    [
+     "Put a sound on it",
+     "A short whoosh across the cut makes the two shots feel like one move."
+    ],
+    [
+     "Speed up the join",
+     "Make the last bit of shot 1 and the first bit of shot 2 a little faster."
+    ]
+   ],
+   "note": "Don't hide every cut. Use one where the place, the outfit or the time of day changes."
+  },
+  {
+   "type": "partner",
+   "kicker": "Partner pick",
+   "heading": "Check the *cuts you made*",
+   "logo": "brands/creedom/logo.png",
+   "intro": "After ten watches, you can't tell if a cut still shows. Creedom is an AI coach for Instagram creators, and it checks the reel before you post.",
+   "points": [
+    "It goes through the reel second by second, so you can see what it says about the moment around your cut.",
+    "Each flag comes with the timestamp and the fix, so you know which clip to trim.",
+    "It scores your reel out of 5, with Pacing and Visuals next to Hook, Ending, Audio and CTA.",
+    "Tap \"Give me editing instructions for the first 5 seconds\" if your first hidden cut is in the opening."
+   ],
+   "cta": "Check your cuts in Creedom",
+   "url": "https://link.creedom.ai/creators100x"
+  },
+  {
+   "type": "text",
+   "heading": "Use *Creedom* on your cuts",
+   "intro": "Make the hidden cut first, then get a second opinion on it.",
+   "steps": [
+    [
+     "Open Creedom",
+     "Tap the button below, sign up and add your Instagram account."
+    ],
+    [
+     "Add your edit",
+     "Choose [Upload from phone] and ask Cree to check the reel before you post."
+    ],
+    [
+     "Find your cut",
+     "Go to its timestamp in the SECOND BY SECOND breakdown and read what it says there."
+    ],
+    [
+     "Fix the flags",
+     "Start with the ones about Pacing and Visuals. Change what makes sense to you, then post."
+    ]
+   ],
+   "note": "The score is feedback on the reel. It isn't a prediction of how many views you'll get.",
+   "link": {
+    "label": "Open Creedom",
+    "url": "https://link.creedom.ai/creators100x"
+   }
+  },
+  {
+   "type": "checklist",
+   "heading": "Your *hidden cut* checklist",
+   "items": [
+    "The object fills the whole frame at the cut",
+    "Both shots move the same way",
+    "Both shots move at the same speed",
+    "The light on the object looks the same",
+    "There's a sound across the cut",
+    "Checked the moment around the cut in Creedom"
+   ],
+   "closing": "Follow *@creators.100x* for the next one."
+  }
+ ]
+}
