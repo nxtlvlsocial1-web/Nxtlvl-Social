@@ -1,9 +1,9 @@
 [
 {
 "line": "a",
-"text": "This is how you hide a [cut](+1).",
+"text": "Make two clips look like [one](+1).",
 "s": 0.06,
-"e": 1.417
+"e": 1.498
 },
 {
 "line": "b",
@@ -13,38 +13,44 @@
 },
 {
 "line": "c",
-"text": "Wait for the [mug](+1).",
-"s": 3.22,
-"e": 4.115
+"text": "Film clip one until the mug covers the [camera](+1).",
+"s": 3.18,
+"e": 5.888
 },
 {
 "line": "d",
-"text": "Then cut [behind](+1) it.",
-"s": 4.52,
-"e": 5.728
+"text": "Start clip two behind the [same](+1) mug.",
+"s": 6.05,
+"e": 7.869
 },
 {
 "line": "e",
-"text": "Now you're in the [desert](+1).",
-"s": 6.02,
-"e": 7.199
+"text": "Now put them [together](+1).",
+"s": 8.42,
+"e": 9.557
 },
 {
 "line": "f",
-"text": "Or on the [moon](+1).",
-"s": 8.22,
-"e": 9.088
+"text": "And it looks like one [shot](+1).",
+"s": 10.72,
+"e": 12.078
 },
 {
 "line": "g",
-"text": "Then back [home](+1).",
-"s": 10.18,
-"e": 11.127
+"text": "Do it again for the [moon](+1).",
+"s": 12.9,
+"e": 14.072
 },
 {
 "line": "h",
+"text": "Your [hand](+1) works too.",
+"s": 15.98,
+"e": 17.156
+},
+{
+"line": "i",
 "text": "Comment [car](+1) for the full list.",
-"s": 11.62,
-"e": 13.136
+"s": 17.28,
+"e": 18.796
 }
 ]

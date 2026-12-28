@@ -1,8 +1,8 @@
-"""CAR mix v2: the voice exactly as generated, no music. A car engine whose revs follow the car on screen, and an effect for every event.
+"""CAR mix v3: the voice exactly as generated, no music. A car engine whose revs follow the car on screen, and an effect for every event.
 All sounds are Epidemic Sound, downloaded for this version. -14 LUFS, under -1 dBTP -> assets/final_mix.m4a (and plan/mix_check.json)"""
 import pathlib, subprocess, json
 import numpy as np
-P = pathlib.Path(__file__).resolve().parent.parent; DUR = 13.4; SR = 48000; SFX_DB = -21.5; DUCK = 7.5; N = int(DUR * SR)
+P = pathlib.Path(__file__).resolve().parent.parent; DUR = 569 / 30; SR = 48000; SFX_DB = -21.5; DUCK = 7.5; N = int(DUR * SR)
 def load(f, ss=0, t=None): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), *(["-t", str(t)] if t else []), "-i", str(P / f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).copy()
 def rmspk(a): return 20 * np.log10(np.sqrt(np.convolve(a ** 2, np.ones(2400) / 2400, "same")).max() + 1e-9)
 def band(a, lo=0, hi=24000):         # gentle filter
@@ -15,13 +15,15 @@ out = np.zeros((N, 2), np.float32); LOG = []
 def add(a, t, db, p=0., fi=.004, fo=.06, what=""):
     a = a.copy() * 10 ** ((SFX_DB + db - rmspk(a)) / 20); n = len(a); fi, fo = min(int(fi * SR), n // 2), min(int(fo * SR), n // 2); a[:fi] *= np.linspace(0, 1, fi); a[n - fo:] *= np.linspace(1, 0, fo) ** 1.5; i = max(0, int(t * SR)); a = np.stack([a * np.cos((p + 1) * np.pi / 4) * 2 ** .5, a * np.sin((p + 1) * np.pi / 4) * 2 ** .5], 1)[: N - i]; out[i:i + len(a)] += a; LOG.append((round(t, 2), what))
 def speed(a, r): n = int(len(a) / r); return np.interp(np.arange(n) * r, np.arange(len(a)), a).astype(np.float32)      # r > 1: faster and higher
-C1, RW, RW1, HARD, TEACH, C2, C3, C4, UP, DOWN = .83, 1.62, 2.0, 2.58, 3.1, 4.95, 7.9, 10.2, 8.62, 9.62
+O = 292 / 30 - 125 / 30      # everything from the second drive on plays this much later than it was rendered (build/timeline.py)
+C1, RW, RW1, HARD, TEACH, MUG, SNAP, GROW, C2, C3, C4, UP, DOWN = .83, 1.62, 2.0, 2.58, 3.1, 4.80, 9.14, 9.30, 4.95 + O, 7.9 + O, 10.2 + O, 8.62 + O, 9.62 + O
 
 # ---- the car: one steady stretch of a 1979 small car engine, played faster or slower with the car, plus a toy motor on top
 E = load("assets/sfx/engine.mp3", 89, 9.5); x = int(.4 * SR); w = np.linspace(0, 1, x); E = np.concatenate([E[x:-x], E[-x:] * np.cos(w * np.pi / 2) + E[:x] * np.sin(w * np.pi / 2)])      # loops
 T = np.arange(N) / SR; ip = lambda k: np.interp(T, [q[0] for q in k], [q[1] for q in k]).astype(np.float32); e_ = 1e-4
-REV = ip([(0, 1.02), (.45, 1.30), (C1, 1.12), (1.1, 1.35), (RW - e_, 1.50), (RW, 1.5), (RW1 - e_, .95), (RW1, 1.02), (HARD - e_, 1.28), (HARD, 1.5), (TEACH - e_, 1.62), (TEACH, .85), (3.8, .92), (4.45, 1.12), (C2, 1.02), (5.3, 1.10), (5.75, 1.62), (6.3, 1.38), (7.2, 1.45), (C3, 1.25), (8.2, 1.32), (UP, 1.95), (8.9, 2.10), (DOWN - e_, 1.70), (DOWN, 1.02), (9.95, 1.35), (C4, 1.22), (10.55, 1.3), (11.2, 1.05), (11.5, 1.18), (12.6, .95), (13.1, .93), (DUR, 1.02)])
-LVL = ip([(0, 1), (C1 - .12, 0), (C1, -6), (C1 + .14, 1), (RW - .01, 1), (RW, -40), (RW1 - .01, -40), (RW1, 0), (HARD - e_, 1), (HARD, 2), (TEACH - e_, 2), (TEACH, -9), (4.0, -6), (4.7, -1), (C2 - .15, -4), (C2 + .1, -6), (5.2, 0), (5.75, 3), (6.3, 0), (C3 - .15, 1), (C3, -7), (C3 + .15, 0), (UP, 3), (8.8, -3), (DOWN - .03, -4), (DOWN, 0), (C4 - .1, 1), (C4, -6), (C4 + .15, 0), (11.1, -2), (11.6, -4), (13.0, -3), (DUR, 1)])
+sh = lambda k: [(t + O, v) for t, v in k]
+REV = ip([(0, 1.02), (.45, 1.30), (C1, 1.12), (1.1, 1.35), (RW - e_, 1.50), (RW, 1.5), (RW1 - e_, .95), (RW1, 1.02), (HARD - e_, 1.28), (HARD, 1.5), (TEACH - e_, 1.62), (TEACH, .85), (3.8, .92), (4.45, 1.12), (MUG, 1.05), (6., .9), (7.5, 1.0), (7.75, 1.4), (8.5, 1.5), (8.52, .9), (GROW, .88), *sh([(4.2, .95), (4.6, 1.12), (4.95, 1.02), (5.3, 1.10), (5.75, 1.5), (6.35, 1.75), (6.8, 1.45), (7.2, 1.45), (7.9, 1.25), (8.2, 1.32), (8.62, 1.95), (8.9, 2.10), (9.62 - e_, 1.70), (9.62, 1.02), (9.95, 1.35), (10.2, 1.22), (10.55, 1.3), (11.2, 1.05), (11.5, 1.18), (12.6, .95), (13.1, .93), (13.4, 1.02)])])
+LVL = ip([(0, 1), (C1 - .12, 0), (C1, -6), (C1 + .14, 1), (RW - .01, 1), (RW, -40), (RW1 - .01, -40), (RW1, 0), (HARD - e_, 1), (HARD, 2), (TEACH - e_, 2), (TEACH, -9), (4.0, -5), (4.6, 0), (MUG, -6), (5.6, -16), (7.5, -24), (7.65, -5), (8.45, -5), (8.52, -26), (GROW, -14), (9.7, -5), *sh([(4.6, 0), (4.95 - .1, -5), (4.95 + .1, -5), (5.25, 0), (6.3, 3), (6.9, 1), (7.75, 1), (7.9, -7), (8.05, 0), (8.62, 3), (8.8, -3), (9.59, -4), (9.62, 0), (10.1, 1), (10.2, -6), (10.35, 0), (11.1, -2), (11.6, -4), (13.0, -3), (13.4, 1)])])
 ph = np.cumsum(REV) % (len(E) - 1); i0 = ph.astype(int); eng = E[i0] + (E[i0 + 1] - E[i0]) * (ph - i0)
 eng = band(eng, 170, 5200); eng = np.tanh(eng / np.abs(eng).max() * 2.6); eng = band(eng, 150, 6500).astype(np.float32)
 M = c("motor", .5, 7.6); pm = np.cumsum(REV ** 1.1 * 1.25) % (len(M) - 1); toy = band(M[pm.astype(int)], 400, 9000)
@@ -41,29 +43,34 @@ add(c("rewind", 2.05, 2.55), RW - .02, 2, 0, .01, .06, "tape rewind"); add(speed
 add(c("pop", .02, .2), 2.01, -2, 0, .002, .03, "timeline pops in"); [add(c("tick", 0, .015), t, -1 - (n % 2) * 2, -.3 + n * .15, .0005, .006, "playhead tick") for n, t in enumerate((2.12, 2.25, 2.38, 2.5))]
 add(c("roll", 1.4, 1.98), RW1, -4, 0, .02, .01, "wheels on wood"); birds(RW1, HARD - .01)
 add(c("glitch", 0., .42), HARD - .012, 4, what="glitch: visible cut"); add(c("buzz", 0, .35), 2.68, -1.5, 0, .004, .06, "wrong answer buzzer"); gravel(HARD + .02, TEACH, -1, 3.2); add(c("wind", 4.4, 4.95), HARD + .05, -8, 0, .05, .08, "desert wind")
-# ---- 3. wait for the mug
-add(c("roll", 2.6, 4.4), TEACH, -6, 0, .10, .15, "wheels on wood"); birds(TEACH, 4.75, -12); add(c("pop", .02, .2), 3.64, -3, 0, .002, .03, "timeline pops in")
-[add(c("tick", 0, .015), 3.76 + n * .17, -3 - (n % 2) * 2, -.3 + n * .08, .0005, .006, "playhead tick") for n in range(7)]
-add(c("clink", 3.88, 4.28), 4.14, 0, .35, .003, .2, "mug clink")
-add(c("riser", 1.75, 2.55), C2 - .80, -3, 0, .2, .03, "build-up to the cut"); add(speed(c("pass", .70, 1.9), 1 / 1.5), C2 - (1.33 - .70) * 1.5, 1, 0, .10, .5, "mug slides past")
-snip(C2, 3); add(c("click", .06, .33), C2 - .04, 0, what="click"); add(c("ding", 1.78, 2.6), C2 + .12, 0, 0, .003, .4, "hidden cut: ding")
-# ---- 4. desert
-add(c("wind", 2.0, 5.0), C2 + .05, -5, 0, .3, .10, "desert wind"); gravel(5.2, C3 - .02, 0, 2.6); add(c("vroom", 3.55, 4.5), 5.62, 0, 0, .05, .4, "vroom")
-add(c("hawk", .5, 1.25), 7.12, -2, -.45, .02, .2, "hawk"); add(c("riser", 1.95, 2.55), C3 - .60, -4, 0, .2, .03, "build-up to the cut")
+# ---- 3. clip 1: film until the mug covers the camera
+add(c("roll", 2.6, 4.4), TEACH, -6, 0, .10, .15, "wheels on wood"); birds(TEACH, 4.6, -12); add(c("pop", .02, .2), 3.17, -3, 0, .002, .03, "Clip 1 badge")
+add(c("riser", 1.75, 2.55), MUG - .80, -5, 0, .2, .03, "the mug comes closer"); add(speed(c("pass", .70, 1.9), 1 / 1.5), MUG - (1.33 - .70) * 1.5, 1, 0, .10, .5, "mug covers the camera")
+# ---- 4. the two clips, side by side, then put together
+add(c("pop", .02, .2), 5.96, 1, -.4, .002, .03, "clip 1 card"); add(c("pop", .02, .2), 6.26, 1, .4, .002, .03, "clip 2 card"); add(c("clink", 3.88, 4.28), 6.42, -3, .4, .003, .2, "mug on clip 2"); add(c("clink", 3.88, 4.28), 7.0, -1, -.4, .003, .2, "mug on clip 1")
+add(c("tick", 0, .015), 7.18, 0, 0, .0005, .006, "same mug: marked"); add(band(c("wind", 2.2, 3.1), 300), 7.6, -7, .4, .1, .1, "clip 2: desert"); add(band(c("gravel", 3., 3.85), 400), 7.62, -3, .4, .05, .05, "clip 2: tyres on sand"); add(speed(c("rewind", 2.05, 2.55), 1.35), 8.49, 0, .3, .01, .05, "clip 2 back to its start")
+add(c("pass", .95, 1.75), SNAP - .40, 1, 0, .05, .25, "cards slide together"); add(c("click", .06, .33), SNAP - .03, 4, what="snap"); add(c("hit", 0, .6), SNAP, -3, 0, .004, .4, "snap: low hit"); add(c("clink", 3.88, 4.2), SNAP + .01, -1, 0, .003, .15, "snap: mug")
+add(c("pop", .02, .2), GROW, -1, 0, .002, .03, "play"); add(speed(c("pass", .9, 1.7), 1.3), GROW + .02, 0, 0, .1, .25, "grows to full screen")
+# ---- 5. the joined clip: kitchen, mug, desert in one go
+add(c("roll", 2.9, 4.0), GROW + .1, -5, 0, .15, .15, "wheels on wood"); birds(GROW + .1, C2 - .15, -12)
+add(c("riser", 1.75, 2.55), C2 - .80, -4, 0, .2, .03, "build-up to the cut"); whip(C2); snip(C2, 1); add(c("ding", 1.78, 2.6), C2 + .10, 0, 0, .003, .4, "looks like one: ding")
+add(c("wind", 2.0, 5.0), C2 + .05, -5, 0, .3, .10, "desert wind"); gravel(C2 + .25, C3 - .02, 0, 2.6); add(c("vroom", 3.55, 4.5), 11.88, 0, 0, .05, .4, "vroom")
+add(c("hawk", .5, 1.25), 12.2, -2, -.45, .02, .2, "hawk"); add(c("riser", 1.95, 2.55), C3 - .60, -4, 0, .2, .03, "build-up to the cut")
 whip(C3); add(c("rock", .55, 1.3), C3 - .36, 0, 0, .05, .2, "rock slides past"); snip(C3, 1)
-# ---- 5. moon
+# ---- 6. moon
 add(c("hit", 0, 1.4), C3 + .04, 0, 0, .004, .9, "moon: low boom"); add(c("space", 1.2, 3.55), C3 + .02, -3, 0, .15, .08, "space"); add(c("shimmer", 0, 1.2), C3 + .12, -3, .3, .01, .6, "earth: shimmer")
-add(c("rev", .0, .5), 8.36, -2, 0, .06, .1, "revs up the ramp"); add(c("boing", 0, .23), UP + .01, -2, 0, .002, .08, "take-off"); add(speed(c("pass", .9, 1.7), .8), 8.52, -4, .1, .12, .4, "take-off whoosh")
-add(c("comm", 0, .5), 9.14, -4, .4, .004, .1, "radio beep")
-add(c("land", 0., .30), DOWN - .01, 5, .05, what="landing"); add(c("hit", 0, .35), DOWN, -3, 0, .004, .25, "landing thump"); add(speed(c("spring", 6.2, 6.9), 1.4), DOWN + .04, -3, 0, .01, .2, "suspension"); add(c("pebble", 0, .5), DOWN + .06, -4, -.3, .004, .2, "moon stones"); add(speed(c("squeal", .38, .85), 1.25), DOWN + .14, -5, 0, .02, .12, "tyres grab")
-# ---- 6. home
-whip(C4); snip(C4, 1); add(c("roll", 1.6, 3.4), C4 + .05, -5, 0, .10, .5, "wheels on wood"); birds(C4 + .1, DUR, -11)
-add(c("toaster", .04, .5), 10.98, 1, .3, .003, .1, "toaster pops"); add(speed(c("horn", 0, .55), 1.12), 11.17, 1.5, 0, .003, .08, "beep beep")
-add(c("type", 0, .98), 11.70, -3, -.15, .003, .1, "typing the comment"); add(c("pop", .02, .2), 11.92, 0, 0, .002, .03, "CAR pops in"); add(c("sent", 0, .2), 13.05, 0, .2, .002, .05, "comment sent")
-add(c("roll", 1.0, 1.95), 12.45, -5, 0, .45, .004, "wheels on wood")
+add(c("rev", .0, .5), UP - .26, -2, 0, .06, .1, "revs up the ramp"); add(c("boing", 0, .23), UP + .01, -2, 0, .002, .08, "take-off"); add(speed(c("pass", .9, 1.7), .8), UP - .1, -4, .1, .12, .4, "take-off whoosh")
+add(c("comm", 0, .5), UP + .45, -4, .4, .004, .1, "radio beep")
+add(c("land", 0., .30), DOWN - .01, 5, .05, what="landing"); add(c("hit", 0, .35), DOWN, -3, 0, .004, .25, "landing thump"); add(speed(c("spring", 6.2, 6.9), 1.4), DOWN + .04, -3, 0, .01, .2, "suspension"); add(c("pebble", 0, .5), DOWN + .06, -4, -.3, .004, .2, "moon stones"); add(speed(c("squeal", .38, .85), 1.25), DOWN + .10, -5, 0, .02, .12, "tyres grab")
+# ---- 7. home: your hand works too, comment CAR
+add(c("pass", .75, 2.1), C4 - 1.33 + .75, -1.5, 0, .03, .12, "mug whooshes past"); snip(C4, 0); add(c("roll", 1.6, 3.4), C4 + .05, -5, 0, .10, .5, "wheels on wood"); birds(C4 + .1, DUR, -11)
+[add(c("pop", .02, .2), 16.13 + n * .16, 1 - n * .5, -.3 + n * .2, .002, .03, "hand, door, wall, tree") for n in range(4)]
+add(c("toaster", .04, .5), 16.98, 1, .3, .003, .1, "toaster pops")
+add(c("type", 0, .98), 17.34, -3, -.15, .003, .1, "typing the comment"); add(c("pop", .02, .2), 17.68, 0, 0, .002, .03, "CAR pops in"); add(speed(c("horn", 0, .55), 1.5), 18.56, 0, 0, .003, .04, "beep beep")
+add(c("roll", 1.0, 1.95), DUR - .95, -5, 0, .45, .004, "wheels on wood")
 
 d = np.zeros(N)      # everything steps back while the voice speaks
-for a, b in ((.10, 1.40), (1.78, 2.50), (3.25, 4.10), (4.55, 5.72), (6.05, 7.18), (8.25, 9.08), (10.22, 11.12), (11.65, 13.12)): d = np.maximum(d, np.clip(np.minimum((T - a) / .10, (b - T) / .10) + 1, 0, 1))
+for a, b in [(q["s"] + .04, q["e"] - .02) for q in json.loads((P / "plan/phrases.json").read_text())]: d = np.maximum(d, np.clip(np.minimum((T - a) / .10, (b - T) / .10) + 1, 0, 1))
 out *= (10 ** (-DUCK * d / 20))[:, None].astype(np.float32)
 q = int(.004 * SR); out[:q] *= np.linspace(0, 1, q)[:, None]; out[-q:] *= np.linspace(1, 0, q)[:, None]      # no click where the reel loops
 v = load("assets/vo/vo.wav")[:N]; mix = out.copy(); mix[: len(v)] += v[:, None]
@@ -73,4 +80,4 @@ ff(mix * g, ["-af", "alimiter=limit=0.80:level=false:attack=3:release=60", "-c:a
 # checks: how far each spoken word sits above the effects (300 Hz - 5 kHz, what a phone plays), and how loud the effects are between the words
 db = lambda a: 20 * np.log10(np.sqrt((a ** 2).mean()) + 1e-9); vb, sb = band(np.pad(v, (0, N - len(v))) * g, 300, 5000), band(out.mean(1) * g, 300, 5000)
 print("gain", round(20 * np.log10(g), 1)); print("words", " ".join(f"{q['w']}{db(vb[int(q['s']*SR):int(q['e']*SR)]) - db(sb[int(q['s']*SR):int(q['e']*SR)]):+.0f}" for q in json.loads((P / "plan/heard.json").read_text())))
-print("gaps", [(a, b, round(db(sb[int(a * SR):int(b * SR)]), 1)) for a, b in ((1.45, 1.72), (2.6, 3.1), (4.13, 4.45), (5.75, 6.0), (7.2, 7.9), (9.12, 9.6), (9.62, 10.0), (11.15, 11.6), (13.1, 13.4))]); cb = band(car * g, 300, 5000); print("car alone, gaps", [round(db(cb[int(a * SR):int(b * SR)]), 1) for a, b in ((0, .1), (5.75, 6.0), (7.2, 7.9), (11.15, 11.6))]); print("voice", round(rmspk(vb), 1), "| events", len(LOG))
+print("gaps", [(a, b, round(db(sb[int(a * SR):int(b * SR)]), 1)) for a, b in ((1.5, 1.72), (2.6, 3.1), (5.95, 6.05), (7.9, 8.4), (9.6, 10.5), (11.95, 12.85), (14.1, 15.1), (15.19, 15.6), (18.8, 18.96))]); cb = band(car * g, 300, 5000); print("car alone, gaps", [round(db(cb[int(a * SR):int(b * SR)]), 1) for a, b in ((0, .1), (9.6, 10.5), (11.95, 12.85), (15.3, 15.7))]); print("voice", round(rmspk(vb), 1), "| events", len(LOG))

@@ -1,19 +1,23 @@
-# This is how you hide a cut: caption and SEO description
+# Make two clips look like one: caption and SEO description
 
-Keyword: CAR. Creators funnel, for @creators.100x. Final video: v2 (car engine and many more sound effects), 13.4 s, runs straight back into frame one.
+Keyword: CAR. Creators funnel, for @creators.100x. Final video: v3 (explained step by step for beginners), 19 s, runs straight back into frame one. Cover: v2.
 No Creedom on screen; the PDF has the Creedom partner pages.
 
 ## Instagram description (starts with the CTA, no emojis)
 
 Comment CAR and I'll send you 20 things to hide a cut behind.
 
-How to hide a cut in a reel: let something fill the whole frame, and cut right there.
+How to make two clips look like one in a reel:
 
-Film the first shot until a mug, a wall or your hand covers the camera. Start the second shot covered by the same thing, then keep moving the same way. Put them together and it looks like one take.
+1. Film clip one until a mug covers the camera.
+2. Start clip two behind the same mug, then keep moving the same way.
+3. Put them together. The cut is hidden behind the mug, so it looks like one shot.
+
+No mug? Your hand, a door, a wall or a tree works too.
 
 That's how this car gets from the kitchen to the desert.
 
-What would you hide a cut behind?
+What would you use?
 
 #videoediting #reelstips #transitions #contentcreator #beginnercreator
 
@@ -36,4 +40,4 @@ What would you hide a cut behind?
 
 - Voice: Kokoro-82M af_heart (hexgrad, Apache 2.0), build/vo_kokoro.py. AI-generated. No music.
 - Picture: Blender Cycles. Car, mug, toaster, moon and earth modelled in build/scene.py; plants, rocks, croissant, limes, board, wood, sand and light from Poly Haven (CC0).
-- Sounds: 34 Epidemic Sound effects via Higgsfield, downloaded for v2 only; placed in build/mix.py. The engine is one 1979 small-car recording, sped up and slowed down with the car.
+- Sounds: 33 Epidemic Sound effects via Higgsfield, downloaded again for v3 and for v3 only; placed in build/mix.py. The engine is one 1979 small-car recording, sped up and slowed down with the car.

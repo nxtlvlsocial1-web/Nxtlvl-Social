@@ -8,14 +8,15 @@ from kokoro import KPipeline
 P = pathlib.Path(__file__).resolve().parent.parent; SR = 24000
 # (line, text, speed, second it starts at, share of af_nicole)
 SCORE = [
- ("a", "This is how you hide a [cut](+1).", 1.0, .06, 0),
+ ("a", "Make two clips look like [one](+1).", 1.02, .06, 0),
  ("b", "Not like [this](+1).", .92, 1.76, 0),
- ("c", "Wait for the [mug](+1).", .95, 3.22, 0),
- ("d", "Then cut [behind](+1) it.", .92, 4.52, 0),
- ("e", "Now you're in the [desert](+1).", .97, 6.02, 0),
- ("f", "Or on the [moon](+1).", .92, 8.22, 0),
- ("g", "Then back [home](+1).", .92, 10.18, 0),
- ("h", "Comment [car](+1) for the full list.", .96, 11.62, 0),
+ ("c", "Film clip one until the mug covers the [camera](+1).", 1.0, 3.18, 0),
+ ("d", "Start clip two behind the [same](+1) mug.", 1.0, 6.05, 0),
+ ("e", "Now put them [together](+1).", .96, 8.42, 0),
+ ("f", "And it looks like one [shot](+1).", .97, 10.72, 0),
+ ("g", "Do it again for the [moon](+1).", .95, 12.9, 0),
+ ("h", "Your [hand](+1) works too.", .92, 15.98, 0),
+ ("i", "Comment [car](+1) for the full list.", .96, 17.28, 0),
 ]
 pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
 H, N = pipe.load_voice("af_heart"), pipe.load_voice("af_nicole")
