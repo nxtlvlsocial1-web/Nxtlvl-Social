@@ -4,6 +4,8 @@
   python3 tools/encode.py FRAMES_DIR --fps 60 --client acme --format 1080x1350 --version 1 --out DIR [--sound mix.wav]
 
 The file is named CLIENT_FORMAT_vVERSION.mp4. Without --sound the film has no sound track. Needs FFmpeg.
+Colours are converted with the BT.709 table the file is labelled with, and a key picture comes every 10 seconds,
+so a short film has no second key picture in the middle.
 """
 import argparse, os, re, subprocess, sys
 
@@ -22,7 +24,8 @@ def main():
     fps = str(int(a.fps)) if float(a.fps).is_integer() else str(a.fps)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", fps, "-start_number", str(first), "-i", os.path.join(a.frames, "f%04d.png")]
     if a.sound: cmd += ["-i", a.sound]
-    cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", str(a.crf), "-pix_fmt", "yuv420p", "-r", fps, "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos",
+    cmd += ["-c:v", "libx264", "-preset", "slow", "-crf", str(a.crf), "-pix_fmt", "yuv420p", "-r", fps, "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos:out_color_matrix=bt709:out_range=tv",
+            "-g", str(max(1, round(a.fps * 10))),
             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart"]
     if a.sound: cmd += ["-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest"]
     cmd.append(out)
