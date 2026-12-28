@@ -913,7 +913,8 @@ def legal_page(path, title, desc, h1, lead, sections, updated='5 December 2026',
 # What the platform does with Instagram and Facebook data. Every line here was checked against the platform's own code on 28 December 2026
 # (connect, disconnect, account deletion, reading, replies). Change it only when the code changes.
 PLATFORM_PRIVACY = [
-    f'The Nxtlvl Platform is software made by {WE}. This section covers what it does with data from the Instagram and Facebook accounts you connect to it.',
+    f'The Nxtlvl Platform is software made by <strong>NXTLVL AI PRIVATE LIMITED</strong>, India, which is responsible for this data. To reach us about it, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.',
+    'This section covers what the platform does with data from the Instagram and Facebook accounts you connect to it.',
     '<p><strong>What we receive.</strong> After you sign in with Facebook and agree, Meta gives us:</p>',
     '<ul><li>your Facebook Page: its name, ID, link and follower count;</li>'
     '<li>your Instagram account: its username, name, ID, bio, and follower, following and post counts;</li>'
@@ -945,7 +946,7 @@ DATA_DELETION = [
     ('Ask us by email', [f'You do not need to sign in for this. Write to <a href="mailto:{EMAIL}?subject=Delete%20my%20data">{EMAIL}</a> with the subject "Delete my data". Send it from the email address you use on the platform, and say whether you want one connected account, your sign-in or the whole workspace deleted.',
         'We check that the request is really yours, delete the data and confirm by email within 30 days. You can use the same address to have an enquiry you sent through this website deleted.']),
     ('If you wrote to a business that uses the platform', ['If you commented on or messaged a business on Instagram, ask that business first, because it decides what happens to your message. If you cannot reach it, write to us and we will help.']),
-    ('Contact', [f'{e(WE)}. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. What we collect and why is in our <a href="/privacy">privacy policy</a>.']),
+    ('Who is responsible', [f'NXTLVL AI PRIVATE LIMITED, India. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. What we collect and why is in our <a href="/privacy">privacy policy</a>.']),
 ]
 
 PRIVACY = [
