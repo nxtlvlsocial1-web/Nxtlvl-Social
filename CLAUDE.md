@@ -81,6 +81,12 @@ rules, then hands off to `/hyperframes`, which picks the right workflow.
 | Design skills and accessibility (small)                 | `design-skill-os`                             |
 | Dashboards, forms and tables without the AI look: plain defaults and a pass / revise checklist | `no-slop-ui` |
 | UI motion (Emil Kowalski): build, review, audit, remove, sequence, frame rate, gestures, naming an effect | `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `remove-animations`, `choreograph`, `animation-performance`, `gestures`, `interrupt-ui`, `animation-vocabulary` (with `apple-design`, `find-animation-opportunities`) |
+| Premium motion on our website: decide what should move with exact values, and find AI-slop motion | `better-motion`, `design-motion-principles` (start with its audit) |
+| Surfaces, type and layout detail; one ranked report; review of a change | `better-ui`, `better-typography`, `better-layout`, `better-interface`, `interface-review` |
+| Scroll storytelling and scoring a page's scroll; words that light up with the scroll | `cinematic-scroll`, `scroll-audit`, `scroll-scrubbed-word-reveal` |
+| Text effects and page transitions with GSAP on plain HTML | `animaxxing`, `gsap-vanilla` |
+| Browser-native page transitions and scroll animations, no library | `frontend-impl-view-transitions-scroll-animations`, `page-transition-animation` |
+| Buttons, toggles, toasts; line drawings; reduced motion; slow animations; 152 review rules | `micro-interaction`, `svg-animation`, `accessible-animation`, `optimize-web-animations`, `userinterface-wiki` |
 | Hardening a web UI: phone feel, worst-case data, layout shift, how good products solve it, turning corrections into rules | `mobile-native`, `break-ui`, `fix-layout-shift`, `ui-research`, `learn-taste` |
 | Redline pass on an AI-looking screen: a direction from the product itself, then spacing, colour, icons, copy, type, layout, details, visuals and motion in order | `unslop` |
 
@@ -160,6 +166,12 @@ All skills except our own are third-party, and their versions are pinned in `ski
   `snapshot.mjs` and `story.mjs` open pages in a local browser only when a person asks for them. `Leonxlnx/taste-skill` 2.6 was
   asked for on 26 December 2026 and not updated: it is 122 MB and now declares a Stop hook (`scripts/gate.mjs`), so it needs the
   owner's yes first.
+- Motion set of 28 December 2026, pinned in `skills-lock.json`, all MIT, no hooks and no scripts: `jakubkrehel/skills` (6 of 17),
+  `kylezantos/design-motion-principles`, `iart-ai/web-animation-skills` (4 of 9), `OpenAEC-Foundation/Frontend-Design-Claude-Skill-Package`
+  (1 of 36), `MustBeSimo/cinematic-scroll-skill` (2 of 3), `raphaelsalaja/userinterface-wiki`, `johnpolacek/animaxxing-skills` (2 of 10),
+  `MengTo/Skills` (2). Left out: MengTo's `animation-systems` (its default entrance is the fade and rise that makes sites look
+  generated) and `masked-reveal` (demo photos with unclear rights), `rshvr/elite-web-design` and `stolinski/motion-skills` (no licence
+  file). For our site the rule is less motion with a reason; `better-motion` wins where two of these disagree.
 
 Don't edit them by hand. Update one with:
 

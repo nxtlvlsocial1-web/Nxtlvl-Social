@@ -27,6 +27,13 @@
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github"
     },
+    "accessible-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "b00d0816c801fb1eba4907257ea9dbf3fdbf93b05f1d73ed4c9a0d22b0fd5f5d",
+      "skillPath": "skills/accessible-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
     "account-structure-review": {
       "commit": "07b47516f77d92e174a1069629e15297bdb07b58",
       "computedHash": "0629691e81867e0ef1fe2e9e727b7c5bf529b5cccc8379958c63a51f143db2a1",
@@ -137,6 +144,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "animaxxing": {
+      "commit": "a2f86c9be17fd076a516ffb285a50e8a31b65758",
+      "computedHash": "1644754ee2c389ac20ac22b7ec911aab5944bf851e0ff2aaa8e017141cf910ea",
+      "skillPath": "skills/animaxxing/SKILL.md",
+      "source": "johnpolacek/animaxxing-skills",
+      "sourceType": "github"
+    },
     "animejs": {
       "computedHash": "",
       "skillPath": ".claude/skills/animejs/SKILL.md",
@@ -242,6 +256,41 @@
       "computedHash": "",
       "skillPath": ".claude/skills/barba-js/SKILL.md",
       "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "better-interface": {
+      "commit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
+      "computedHash": "d2b23792726b6dca483cb51066507c00c89f98540105905691e9c959f6fb5c7e",
+      "skillPath": "skills/better-interface/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-layout": {
+      "commit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
+      "computedHash": "4e7bd70fe40ce645d196346ba31607d3ac1f07482a5ea94cf34f3b1bcdf7dce3",
+      "skillPath": "skills/better-layout/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-motion": {
+      "commit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
+      "computedHash": "0054b4a6ba14cf7b8827d1e8fb8330e9627621e1e4990b70c3e132dd70bbde75",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-typography": {
+      "commit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
+      "computedHash": "218bfcaea81ca8204efeae909b425810a5ca803955b5c54bd0777014f6ae0089",
+      "skillPath": "skills/better-typography/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-ui": {
+      "commit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
+      "computedHash": "29a8d6b6a3a50c28caa0caabbf94cbd1b542566a275567a219cdd29d1e36a818",
+      "skillPath": "skills/better-ui/SKILL.md",
+      "source": "jakubkrehel/skills",
       "sourceType": "github"
     },
     "bid-strategy-recommendations": {
@@ -350,6 +399,13 @@
       "computedHash": "8d7a53d810223af93c5e5d6b7fe30e49abc760e11134849a6cd4ad7b727ba2e1",
       "skillPath": "skills/ci-cd-and-automation/SKILL.md",
       "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "cinematic-scroll": {
+      "commit": "e967ba4467e09164f3c89ce9568606fd0013c628",
+      "computedHash": "f4bb0172f4b4c2305aec62553f2651f40d214e207be66a8a92571c10061cbf9b",
+      "skillPath": "skills/cinematic-scroll/SKILL.md",
+      "source": "MustBeSimo/cinematic-scroll-skill",
       "sourceType": "github"
     },
     "cinematography": {
@@ -607,6 +663,13 @@
       "source": "plugin87/ux-ui-agent-skills",
       "sourceType": "github"
     },
+    "design-motion-principles": {
+      "commit": "4a9ca879f24a361f4dca4174fe2da0f67b5ddee3",
+      "computedHash": "afbcdb7fd0afa5cd5aaa43e4766e7326067f2ee45901e35aef912243259d0735",
+      "skillPath": "skills/design-motion-principles/SKILL.md",
+      "source": "kylezantos/design-motion-principles",
+      "sourceType": "github"
+    },
     "design-qa": {
       "computedHash": "",
       "skillPath": ".claude/skills/design-qa/SKILL.md",
@@ -826,6 +889,13 @@
       "computedHash": "",
       "skillPath": "skills/frontend-design/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "frontend-impl-view-transitions-scroll-animations": {
+      "commit": "de9f3e591de5d6441e4418e194bc3df7d9162268",
+      "computedHash": "15fd27de0c70e28d109f913e91e1511ed4c62f7c48a895f9e0577706f8a2c4a0",
+      "skillPath": "skills/source/frontend-impl/frontend-impl-view-transitions-scroll-animations/SKILL.md",
+      "source": "OpenAEC-Foundation/Frontend-Design-Claude-Skill-Package",
       "sourceType": "github"
     },
     "gate": {
@@ -1053,6 +1123,13 @@
       "source": "greensock/gsap-skills",
       "sourceType": "github"
     },
+    "gsap-vanilla": {
+      "commit": "a2f86c9be17fd076a516ffb285a50e8a31b65758",
+      "computedHash": "149a9ee425dafc333c687517ae5467e8fca10375920aa813340b46a8b392ec9c",
+      "skillPath": "skills/gsap-vanilla/SKILL.md",
+      "source": "johnpolacek/animaxxing-skills",
+      "sourceType": "github"
+    },
     "hallmark": {
       "computedHash": "",
       "skillPath": "skills/hallmark/SKILL.md",
@@ -1203,6 +1280,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "interface-review": {
+      "commit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
+      "computedHash": "8b12f35c5ba192e321f6857beb795848597be821457b763d535bf8d6198e7460",
+      "skillPath": "skills/interface-review/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
     "interrupt-ui": {
       "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "computedHash": "8a61bd5d47d4270cd559a3d9d5aa2316300a300bca9c71adb36ebd111305b702",
@@ -1337,6 +1421,13 @@
       "source": "Ryze-AI-Adgent/marketing-engineering-skills",
       "sourceType": "github"
     },
+    "micro-interaction": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "27d1607ac0ede93be80da54368d90ea518ea0f17e68b2598b39ef2cd67e67603",
+      "skillPath": "skills/micro-interaction/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
     "microsoft-ads-search-audit": {
       "commit": "07b47516f77d92e174a1069629e15297bdb07b58",
       "computedHash": "150b7a5a27516bcb75bc3486bb1fbc9336164c1d3542761e1247d23c3fa02079",
@@ -1460,11 +1551,25 @@
       "source": "skinnye/3d-web-pack",
       "sourceType": "github"
     },
+    "optimize-web-animations": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "6de055f884822f1117010d24e1e678f0cfd2d24e527abce0ea75bd34d3d48718",
+      "skillPath": "agent-skills/codex/optimize-web-animations/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    },
     "pacing-monitor": {
       "commit": "07b47516f77d92e174a1069629e15297bdb07b58",
       "computedHash": "6773751c3a2e38e8e5309ee95dbfa6d77821161674330245579c8e673dc71f71",
       "skillPath": "skills/pacing-monitor/SKILL.md",
       "source": "Ryze-AI-Adgent/marketing-engineering-skills",
+      "sourceType": "github"
+    },
+    "page-transition-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "60b8d2e30406bcdb258792608aab0c669fe68fab49e89df87dc17ecb361ab003",
+      "skillPath": "skills/page-transition-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
       "sourceType": "github"
     },
     "paywalls": {
@@ -1903,6 +2008,13 @@
       "source": "skinnye/3d-web-pack",
       "sourceType": "github"
     },
+    "scroll-audit": {
+      "commit": "e967ba4467e09164f3c89ce9568606fd0013c628",
+      "computedHash": "ee28809667ea97a94793d974993acd60acdc74fc53ca1fabbf50d785c2e8dbb4",
+      "skillPath": "skills/scroll-audit/SKILL.md",
+      "source": "MustBeSimo/cinematic-scroll-skill",
+      "sourceType": "github"
+    },
     "scroll-film": {
       "commit": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
       "computedHash": "74cea33c2ebb74a8b2f5a175bb732e3ca9fbff2cff500bf309a39f11f3c7a0d1",
@@ -1914,6 +2026,13 @@
       "computedHash": "",
       "skillPath": ".claude/skills/scroll-reveal-libraries/SKILL.md",
       "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "scroll-scrubbed-word-reveal": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "4224ffc3710eaf188c49dc578746bd76e2a8e024bc1994ab2ddc45b795069180",
+      "skillPath": "agent-skills/web-design/scroll-scrubbed-word-reveal/SKILL.md",
+      "source": "MengTo/Skills",
       "sourceType": "github"
     },
     "search-term-mining": {
@@ -2054,6 +2173,13 @@
       "computedHash": "1bbfd4289a83e3d866f39ce3e76b852db1ea57fa953f23e8e904cdfd1164d4d5",
       "skillPath": "skills/superdesign/SKILL.md",
       "source": "superdesigndev/superdesign-skill",
+      "sourceType": "github"
+    },
+    "svg-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "9736fbea4d7625967c451269bdd3e73ed42ef055bdef165e1d4de6a9fc4d2f94",
+      "skillPath": "skills/svg-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
       "sourceType": "github"
     },
     "systematic-debugging": {
@@ -2331,6 +2457,13 @@
       "computedHash": "b18de44e5c6f82ec0d31d47a0845ef84b900cff8a23517bdab1dec629a937a5e",
       "skillPath": "skills/unslop/SKILL.md",
       "source": "heydamir/unslop",
+      "sourceType": "github"
+    },
+    "userinterface-wiki": {
+      "commit": "256a954080c8bcf1b1ceb1e2a4079d1f24cf593a",
+      "computedHash": "b0101af16d186e0775415bf1d95800f3622630c090ba11d383dc9fdb4be06695",
+      "skillPath": "skills/SKILL.md",
+      "source": "raphaelsalaja/userinterface-wiki",
       "sourceType": "github"
     },
     "utm-tracking-generator": {
