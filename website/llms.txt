@@ -82,5 +82,6 @@ Nxtlvl Social is not a traditional agency. AI agents do the research, first draf
 - [About](https://nxtlvlsocial.ai/about)
 - [Contact](https://nxtlvlsocial.ai/contact)
 - [Privacy policy](https://nxtlvlsocial.ai/privacy)
+- [Delete your data](https://nxtlvlsocial.ai/data-deletion): how to disconnect an account or delete everything the Nxtlvl Platform holds
 - [Terms of service](https://nxtlvlsocial.ai/terms)
 - [Refund and cancellation policy](https://nxtlvlsocial.ai/refund-policy)

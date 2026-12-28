@@ -899,28 +899,67 @@ def contact():
                 'Book a free 20-minute call with Nxtlvl Social for AI marketing, automation, creative production, a website or software. We reply within one business day.',
                 body, '/contact', crumbs, [faq_schema(CONTACT_FAQ)], page_type='ContactPage')
 
-def legal_page(path, title, desc, h1, lead, sections, updated='5 December 2026'):
+def legal_page(path, title, desc, h1, lead, sections, updated='5 December 2026', modified=None):
     crumbs = [('/', 'Home'), (path, h1)]
-    body_html = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{x}</p>' if not x.startswith('<') else x for x in ps) for h, ps in sections)
+    body_html = ''.join((f'<h2 id="nxtlvl-platform" style="scroll-margin-top:104px">{e(h)}</h2>' if h.startswith('Nxtlvl Platform') else f'<h2>{e(h)}</h2>') + ''.join(f'<p>{x}</p>' if not x.startswith('<') else x for x in ps) for h, ps in sections)
     body = f"""
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph" style="grid-template-columns:1fr">
   <div class="tile main" data-rise style="min-height:0">{crumbs_html(crumbs)}<h1 id="ph-h"{h1_attr(h1)}>{e(h1)}</h1><p class="lead soft">{lead}</p><p class="meta"><span>Last updated {updated}</span><span>{e(WE)}</span></p></div>
 </div></section>
 <section class="sec frame" style="padding-top:48px" data-sec><div class="prose" data-rise style="max-width:72ch">{body_html}</div></section>
 """
-    return page(path, title, desc, body, '', crumbs)
+    return page(path, title, desc, body, '', crumbs, modified=modified)
+
+# What the platform does with Instagram and Facebook data. Every line here was checked against the platform's own code on 28 December 2026
+# (connect, disconnect, account deletion, reading, replies). Change it only when the code changes.
+PLATFORM_PRIVACY = [
+    f'The Nxtlvl Platform is software made by {WE}. This section covers what it does with data from the Instagram and Facebook accounts you connect to it.',
+    '<p><strong>What we receive.</strong> After you sign in with Facebook and agree, Meta gives us:</p>',
+    '<ul><li>your Facebook Page: its name, ID, link and follower count;</li>'
+    '<li>your Instagram account: its username, name, ID, bio, and follower, following and post counts;</li>'
+    '<li>your recent posts: the caption, date, type, link, and like and comment counts;</li>'
+    '<li>comments on the posts you publish through the platform, and recent messages to your Instagram account, with the name and ID Instagram gives for each sender;</li>'
+    '<li>performance numbers for your posts: reach, saves, shares and watch time;</li>'
+    '<li>access tokens, which let the platform work with the accounts you chose. We store them encrypted.</li></ul>',
+    'You sign in on Facebook\'s own page. We never see or store your Facebook or Instagram password.',
+    '<p><strong>What we use it for.</strong> We show you your results, suggest and draft content, publish the reels you approve, and help you answer comments and messages. We do not sell this data and we do not use it for advertising.</p>',
+    '<p><strong>Who else receives it.</strong></p>',
+    '<ul><li><strong>Meta</strong> receives the reels, captions and replies you send to Instagram through the platform.</li>'
+    '<li><strong>Amazon Web Services</strong> hosts the platform and its backups in Mumbai, India.</li>'
+    '<li><strong>AI providers.</strong> When you ask for a script based on an idea from your posts, the request can include a few words from a caption and simple counts such as likes and comments. It goes to Anthropic, to OpenAI if you add your own OpenAI key, or to another AI service whose address you add yourself. The platform does not put your comments, messages or access tokens in these requests.</li>'
+    '<li><strong>An AI assistant you connect.</strong> If you connect an assistant such as Claude and allow it, it can read your account results, comments and messages. The company behind that assistant then handles them under its own terms.</li></ul>',
+    '<p><strong>How long we keep it.</strong> We keep it until you disconnect the account or delete your workspace. Disconnecting deletes the access tokens and the data we read from that account. What you made on the platform stays: your scripts and reels, the record of what you posted, the text of replies you sent, and any lead you chose to save. Deleting the whole workspace removes those too. Backup copies are deleted after 30 days.</p>',
+    'The steps are on <a href="/data-deletion">how to delete your data</a>.',
+]
+
+# The steps match the platform's own screens: Settings, Connections and Settings, Account and security.
+DATA_DELETION = [
+    ('Disconnect Instagram or Facebook', ['<ol style="margin:0;padding-left:20px"><li>Sign in at app.nxtlvlsocial.ai as an owner of the workspace.</li><li>Open <strong>Settings</strong>, then <strong>Connections</strong>.</li><li>Next to Instagram or Facebook, choose <strong>Disconnect</strong>, then confirm. Both use one Meta sign-in, so this disconnects both.</li></ol>',
+        'We ask Meta to end our access. We then delete the access tokens and the data we read from the account: its profile, posts, performance numbers, comments and messages, and replies you had not sent.',
+        'Your own scripts and reels stay, with the record of what you posted, the text of replies you sent, and any lead you chose to save. Delete the workspace to remove those too.']),
+    ('Delete your whole account', ['<ol style="margin:0;padding-left:20px"><li>Sign in and open <strong>Settings</strong>, then <strong>Account and security</strong>.</li><li>To keep a copy, download it first. An owner can do this on the same screen.</li><li>Go to <strong>Delete this workspace</strong> or <strong>Delete your account</strong>. The screen says exactly what will be removed.</li><li>Confirm that it is you, then press the button.</li></ol>',
+        'If you are the only owner, this deletes the workspace for everyone in it: its brands, posts, comments, messages, files, connected accounts and sign-ins. If the workspace has other owners, or you are not an owner, it deletes your own sign-in and the workspace stays.',
+        'Deletion happens straight away and cannot be undone. We keep invoices for money paid, because tax law requires it, and a short record that a deletion took place, without names. Backup copies are deleted after 30 days.']),
+    ('Remove the app inside Facebook', ['<ol style="margin:0;padding-left:20px"><li>In Facebook, open <strong>Settings</strong>, then <strong>Business integrations</strong>. On some accounts it is under <strong>Apps and websites</strong>.</li><li>Find <strong>Nxtlvl Platform</strong> and choose <strong>Remove</strong>.</li></ol>',
+        'This ends our access to your accounts. To be sure the data we already hold is deleted, also disconnect in the platform or email us.']),
+    ('Ask us by email', [f'You do not need to sign in for this. Write to <a href="mailto:{EMAIL}?subject=Delete%20my%20data">{EMAIL}</a> with the subject "Delete my data". Send it from the email address you use on the platform, and say whether you want one connected account, your sign-in or the whole workspace deleted.',
+        'We check that the request is really yours, delete the data and confirm by email within 30 days. You can use the same address to have an enquiry you sent through this website deleted.']),
+    ('If you wrote to a business that uses the platform', ['If you commented on or messaged a business on Instagram, ask that business first, because it decides what happens to your message. If you cannot reach it, write to us and we will help.']),
+    ('Contact', [f'{e(WE)}. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. What we collect and why is in our <a href="/privacy">privacy policy</a>.']),
+]
 
 PRIVACY = [
-    ('What this policy covers', [f'This policy explains what {WE} ("we") collects when you use {SITE} or contact us, why, and the choices you have. It is written to meet India\'s Digital Personal Data Protection Act, 2023, and we apply it to everyone who uses the site, wherever they are.']),
-    ('What we collect', ['<ul><li><strong>What you send us.</strong> When you book a call or write to us, we receive the details you enter: your name, business name, work email, what you need and your message. If you email us or message us on Instagram or WhatsApp, we receive what you send and your contact details.</li>'
+    ('What this policy covers', [f'This policy explains what {WE} ("we") collects when you use {SITE} or contact us, why, and the choices you have. It is written to meet India\'s Digital Personal Data Protection Act, 2023, and we apply it to everyone who uses the site, wherever they are.', 'Our software, the Nxtlvl Platform, handles different data. It has <a href="#nxtlvl-platform">its own section below</a>.']),
+    ('What we collect on this website', ['<ul><li><strong>What you send us.</strong> When you book a call or write to us, we receive the details you enter: your name, business name, work email, what you need and your message. If you email us or message us on Instagram or WhatsApp, we receive what you send and your contact details.</li>'
                          '<li><strong>Technical logs.</strong> Our hosting provider, Cloudflare, records standard server logs (IP address, browser type, pages requested, time) to serve the site and protect it from abuse. We do not use these to identify you.</li>'
-                         + ANALYTICS_LI + '<li><strong>Nothing else.</strong> The site sets no cookies and runs no ' + ('advertising pixels or tracking scripts.' if CF_ANALYTICS_TOKEN else 'analytics, advertising pixels or tracking scripts.') + ' Fonts and images are served from our own domain.</li></ul>']),
+                         + ANALYTICS_LI + '<li><strong>Nothing else on this website.</strong> This site sets no cookies and runs no ' + ('advertising pixels or tracking scripts.' if CF_ANALYTICS_TOKEN else 'analytics, advertising pixels or tracking scripts.') + ' Fonts and images are served from our own domain.</li></ul>']),
     ('How we use it', ['<ul><li>To reply to your enquiry, set up the call you asked for and send you the scope and quote you requested.</li><li>To deliver and support services you buy from us, and to invoice you.</li><li>To keep the site secure and working.</li></ul>',
                        'We do not sell personal data, and we do not add you to marketing lists unless you ask to receive updates. If you do, every email will include a way to stop.']),
     ('Who else sees it', ['Form submissions are delivered to our inbox by Resend, an email delivery service, and stored in our business email (Google Workspace). The site is served by Cloudflare. When you contact us on Instagram or WhatsApp, Meta processes those messages under its own terms. If you become a client, we may use tools such as Google Sheets or a CRM to track your project; we will tell you which. Customer messages and content we handle for a client may also be processed by AI model providers (such as OpenAI, Anthropic and Google) to draft content and replies; we use them under their business or API terms and, where a provider offers the choice, with settings that keep the data out of model training. These providers process data on our instructions and may store it outside India under their own safeguards.']),
     ('How long we keep it', ['Enquiries are kept for up to 24 months so we can follow up and answer later questions, then deleted. Client records are kept for the length of the engagement plus the period Indian tax and company law requires (currently eight years for accounting records). You can ask us to delete your enquiry earlier at any time.']),
     ('Your rights', [f'You can ask us for a copy of the personal data we hold about you, ask us to correct or delete it, withdraw consent you gave earlier, or raise a grievance. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> with "Privacy" in the subject line; we reply within 30 days. If you are not satisfied with our response, you may complain to the Data Protection Board of India.']),
     ('Grievance officer', [f'Shubhjeet Singh, Founder &amp; CEO, {e(COMPANY["name"])}, {e(COMPANY["address"])}. Email <a href="mailto:{EMAIL}">{EMAIL}</a> with "Privacy" in the subject. We acknowledge within two business days and respond within 30 days.']),
+    ('Nxtlvl Platform (app.nxtlvlsocial.ai)', PLATFORM_PRIVACY),
     ('Children', ['Our services are for businesses. We do not knowingly collect personal data from anyone under 18; if you believe a child has sent us data, tell us and we will delete it.']),
     ('Changes', ['When we change this policy we update the date at the top. Material changes will be announced on this page before they take effect.']),
     ('Contact', [f'{e(WE)}. Email <a href="mailto:{EMAIL}">{EMAIL}</a>.' + (f' Registered office: {e(COMPANY["address"])}.' if INCORPORATED else '')]),
@@ -963,7 +1002,11 @@ def refund_policy():
 
 def privacy():
     return legal_page('/privacy', 'Privacy Policy | Nxtlvl Social', 'How Nxtlvl Social collects and uses personal data when you use the site or contact us, and the rights you have under India\'s DPDP Act.',
-                      'Privacy policy', 'What we collect, why, and the choices you have. Short version: only what you send us' + (' and anonymous visit counts, no cookies.' if CF_ANALYTICS_TOKEN else ', no cookies, no tracking.'), PRIVACY, updated='15 December 2026')
+                      'Privacy policy', 'What we collect, why, and the choices you have. On this website that is only what you send us' + (' and anonymous visit counts, with no cookies.' if CF_ANALYTICS_TOKEN else ', with no cookies and no tracking.') + ' Our software, the Nxtlvl Platform, has <a href="#nxtlvl-platform">its own section</a>.', PRIVACY, updated='28 December 2026', modified='2026-12-28')
+
+def data_deletion():
+    return legal_page('/data-deletion', 'Delete Your Data | Nxtlvl Social', 'How to disconnect Instagram or Facebook from the Nxtlvl Platform, delete your whole account, remove the app inside Facebook, or ask us by email.',
+                      'Delete your data', 'How to remove what the Nxtlvl Platform (app.nxtlvlsocial.ai) holds about you, in the app or by email.', DATA_DELETION, updated='28 December 2026', modified='2026-12-28')
 
 def terms():
     return legal_page('/terms', 'Terms of Service | Nxtlvl Social', 'The terms for using the Nxtlvl Social website and services: subscriptions, payment, approvals, ownership, results and liability.',
@@ -1379,7 +1422,7 @@ def industries_hub():
 
 # ---------------------------------------------------------------- write
 def main():
-    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub(), 'privacy.html': privacy(), 'terms.html': terms(),
+    pages = {'index.html': home(), 'about.html': about(), 'contact.html': contact(), '404.html': not_found(), 'guides.html': guides_hub(), 'privacy.html': privacy(), 'data-deletion.html': data_deletion(), 'terms.html': terms(),
              'refund-policy.html': refund_policy(), 'technology.html': technology(), 'industries.html': industries_hub()}
     for sub in ('guides', 'industries'):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
@@ -1395,7 +1438,7 @@ def main():
     for asset in ('site.css', 'site.js'):
         shutil.copy(os.path.join(HERE, asset), os.path.join(OUT, asset))
     urls = (['/', '/ai-marketing', '/ai-automation', '/creative-studio', '/website-development', '/software-development', '/industries'] + [f'/industries/{d["slug"]}' for d in INDUSTRIES] +
-            ['/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/technology', '/about', '/contact', '/privacy', '/terms', '/refund-policy'])
+            ['/guides'] + [f'/guides/{g["slug"]}' for g in GUIDES] + ['/technology', '/about', '/contact', '/privacy', '/data-deletion', '/terms', '/refund-policy'])
     with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:   # lastmod is each page's own date, so it only moves when that page changes
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                 ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD[u]}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -1473,6 +1516,7 @@ Nxtlvl Social is not a traditional agency. AI agents do the research, first draf
 - [About]({SITE}/about)
 - [Contact]({SITE}/contact)
 - [Privacy policy]({SITE}/privacy)
+- [Delete your data]({SITE}/data-deletion): how to disconnect an account or delete everything the Nxtlvl Platform holds
 - [Terms of service]({SITE}/terms)
 - [Refund and cancellation policy]({SITE}/refund-policy)
 """
