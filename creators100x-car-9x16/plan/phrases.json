@@ -1,15 +1,15 @@
 [
 {
-"line": "a",
-"text": "Make two clips look like one!",
-"s": 0.0,
-"e": 1.99
-},
-{
 "line": "b",
 "text": "No, not like this!",
-"s": 2.0,
-"e": 3.81
+"s": 0.0,
+"e": 1.81
+},
+{
+"line": "a",
+"text": "Make two clips look like one!",
+"s": 1.95,
+"e": 3.94
 },
 {
 "line": "c",

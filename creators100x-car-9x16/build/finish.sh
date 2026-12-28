@@ -1,7 +1,7 @@
 #!/bin/bash
 # finish.sh <frames dir> <out.mp4> <width> <height> <crf>: picture + clip cards + captions + mix, then the checks. Run from the project folder.
 # plan/cards.mkv (frames 200-333) and plan/overlay.mkv: colour on top, transparency below (overlay_pack.sh)
-set -e; F=${1:-frames}; O=${2:-renders/nxtlvl_car_reels_9x16_v5.mp4}; W=${3:-1080}; H=${4:-1920}; Q=${5:-14}; NF=605; mkdir -p renders
+set -e; F=${1:-frames}; O=${2:-renders/nxtlvl_car_reels_9x16_v6.mp4}; W=${3:-1080}; H=${4:-1920}; Q=${5:-14}; NF=605; mkdir -p renders
 PY=python3; $PY -c "" 2>/dev/null || PY=python; $PY build/match.py "$F"
 rm -rf "${F:?}/j"; mkdir -p "$F/j"; cp -l "$F"/f_????.png "$F/j/"; cp -f --remove-destination "$F"/m/f_????.png "$F/j/"     # j = all frames, with the matched ones swapped in
 $PY build/timeline.py "$F"                                                                                                 # v3 = the edit, 605 frames

@@ -1,5 +1,5 @@
-// v5 graphics, drawn as transparent frames. Usage: node build/overlay.cjs text|cards [frames...]   -> overlay/text/o_0001.png ... or overlay/cards/...
-//   text : captions, the "Clip 1 / Clip 2" badge, the visible-cut timeline, what else works instead of a mug
+// v6 graphics, drawn as transparent frames. Usage: node build/overlay.cjs text|cards [frames...]   -> overlay/text/o_0001.png ... or overlay/cards/...
+//   text : captions, the "Clip 1 / Clip 2" badge, the wrong way and the right way, what else works instead of a mug
 //   cards: the two clips side by side, put together, then full screen (needs SRC = folder with the final frames f_0113 ... f_0178)
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),P=path.join(__dirname,'..')+'/';
 const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(f[0]=='/'?f:P+f).toString('base64')}`,ph=Object.fromEntries(JSON.parse(fs.readFileSync(P+'plan/phrases.json')).map(p=>[p.line,p]));
@@ -9,14 +9,14 @@ const LAYER=process.argv[2],NF=605;
 const HW=JSON.parse(fs.readFileSync(P+'plan/heard.json'));let hi=0;
 // recognition can put the first word of a line too early, into the pause before it: never show a word before its line starts
 {let k=0;for(const p of JSON.parse(fs.readFileSync(P+'plan/phrases.json'))){for(const _ of p.text.split(' ')){HW[k].s=Math.max(HW[k].s,p.s);k++}}}
-const C=[[67,1.97,'Make two clips look like *one.'],[88,3.90,'No, not like *this!'],[88,0,'Film *clip *1'],[88,0,'until the *mug'],[88,6.56,'covers the *camera.'],[88,0,'Then start *clip *2'],[84,9.42,'behind that *same *mug.'],
+const C=[[88,1.80,'No, not like *this!'],[67,3.93,'Make two clips look like *one!'],[88,0,'Film *clip *1'],[88,0,'until the *mug'],[88,6.56,'covers the *camera.'],[88,0,'Then start *clip *2'],[84,9.42,'behind that *same *mug.'],
 [80,11.3,'Now put them *together'],[74,13.74,'and it looks like *one *shot!'],[88,0,'Do it again,'],[72,16.28,"and you're on the *moon!"],[84,17.53,'Even your *hand works.']];
 const lines=C.map(([z,end,x])=>({z,end,w:x.split(' ').map(t=>({t:t.replace('*',''),key:t[0]=='*',s:HW[hi++].s-.03}))})),CTA=lines.length;
 if(!/comment/i.test(HW[hi].w)||!/car/i.test(HW[hi+1].w))throw Error('captions and voice do not match at '+HW[hi].w);const cs=HW[hi].s-.03,car=HW[hi+1].s-.03;
 lines.push({z:84,end:99,w:[{t:'Comment',s:cs},{t:'CAR',key:1,s:car}]});lines.forEach((l,i)=>{const n=lines[i+1]?lines[i+1].w[0].s-.03:99;l.end=Math.min(l.end||n,n)});   // two lines are never up together
 
 // badge: [from, to, text, amber]
-const B=[[-1,1.0,'Clip 1',0],[1.0,1.80,'Clip 2',1],[4.02,6.60,'Clip 1',0],[11.107,11.883,'Clip 1',0],[11.883,14.833,'Clip 2',1],[14.833,17.133,'Clip 3',0]];
+const B=[[-1,.833,'Clip 1',0],[.833,1.80,'Clip 2',1],[1.967,3.167,'Clip 1',0],[3.167,3.90,'Clip 2',1],[4.02,6.60,'Clip 1',0],[11.107,11.883,'Clip 1',0],[11.883,14.833,'Clip 2',1],[14.833,17.133,'Clip 3',0]];
 const th=n=>`background-image:url(${b64('plan/'+n+'.png','image/png')});background-position:50% 50%`,INK='text-shadow:0 3px 6px rgba(30,16,6,.85),0 0 24px rgba(30,16,6,.6),0 0 60px rgba(30,16,6,.75)';
 const html=`<style>@font-face{font-family:Inter;font-weight:800;src:url(${b64('assets/fonts/inter-latin-800-normal.woff2','font/woff2')})}*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter;font-weight:800}
 .cap{position:absolute;left:40px;right:40px;top:1408px;height:112px;display:flex;justify-content:center;align-items:center;gap:.25em;letter-spacing:-.028em;color:#fff;white-space:nowrap;${INK}}.cap span{display:inline-block}.k{color:#FFD15C}#c${CTA}{top:1384px;height:86px}
@@ -24,12 +24,11 @@ const html=`<style>@font-face{font-family:Inter;font-weight:800;src:url(${b64('a
 .pill{position:absolute;height:84px;line-height:82px;border-radius:42px;padding:0 38px;font-size:52px;letter-spacing:-1.6px;white-space:nowrap;box-shadow:0 12px 30px rgba(30,18,8,.35);background:#fff;color:#2A1A10}.pill.y{background:#FFD15C}
 #badge{left:0;right:0;margin:auto;width:max-content;top:290px}#badge.rec:before{content:"";display:inline-block;width:26px;height:26px;border-radius:50%;background:#FF4D2E;margin-right:16px;vertical-align:2px;opacity:var(--o,1);scale:var(--s,1)}
 #chips{position:absolute;left:0;right:0;top:290px;display:flex;justify-content:center;gap:20px}#chips .pill{position:static;font-size:50px;padding:0 32px}
-#strip{position:absolute;left:0;top:264px;width:1080px;height:170px}.seg{position:absolute;top:0;height:170px;border-radius:22px;overflow:hidden;display:flex;box-shadow:0 14px 34px rgba(30,18,8,.42)}.seg i{flex:1;background-size:cover;border-right:3px solid rgba(20,14,10,.5)}.seg i:last-child{border:0}
-#ph{position:absolute;top:-16px;width:8px;height:202px;border-radius:4px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.55)}#ph:before{content:"";position:absolute;left:-11px;top:-6px;width:30px;height:30px;border-radius:50%;background:#fff}
-#cl{position:absolute;left:536px;top:-18px;width:8px;height:206px;border-radius:4px;background:#FF4D2E}#tag{position:absolute;left:330px;width:420px;top:196px;height:62px;line-height:60px;border-radius:31px;text-align:center;font-size:42px;letter-spacing:-1.2px;white-space:nowrap;background:#FF4D2E;color:#fff}
+#head{position:absolute;left:40px;right:40px;top:262px;text-align:center;font-size:92px;line-height:98px;letter-spacing:-3.4px;color:#fff;${INK}}#head div{position:absolute;left:0;right:0}#head i{font-style:normal;background:#E5311B;border-radius:18px;padding:0 20px 4px;text-shadow:none;letter-spacing:-2px}#head .g{background:#1E9E52}
+#x{position:absolute;left:350px;top:586px;width:380px;height:380px;border-radius:50%;background:#E5311B;box-shadow:0 20px 60px rgba(40,10,4,.5)}#x:before,#x:after{content:"";position:absolute;left:75px;top:162px;width:230px;height:56px;border-radius:28px;background:#fff;transform:rotate(45deg)}#x:after{transform:rotate(-45deg)}
 .card{position:absolute;width:432px;height:768px;top:470px;border-radius:34px;overflow:hidden;background:#d8d0c8;box-shadow:0 26px 60px rgba(40,24,10,.45)}.card canvas{position:absolute;inset:0;width:100%;height:100%}.card b{position:absolute;inset:0;border-radius:inherit;border:12px solid #fff}
 .card u{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:3/4;translate:-50% -50%;border-radius:26px;${th('thumb_m')};background-size:cover;box-shadow:0 12px 30px rgba(40,24,10,.35)}.lab{top:362px;width:max-content;translate:-50% 0}#l1{left:292px}#l2{left:788px}</style>
-${LAYER=='text'?`<div id=strip><div class=seg id=s1 style="left:70px;width:466px">${`<i style="${th('thumb_k')}"></i>`.repeat(4)}</div><div class=seg id=s2 style="left:544px;width:466px">${`<i style="${th('thumb_d')}"></i>`.repeat(4)}</div><div id=cl></div><div id=tag>you can see the cut</div><div id=ph></div></div>
+${LAYER=='text'?`<div id=x></div><div id=head><div id=h1>This is <i>NOT</i> how<br>you join 2 clips</div><div id=h2><i class=g>Do this</i> instead</div></div>
 <div class=pill id=badge></div><div id=chips>${['Hand','Door','Wall','Tree'].map((x,i)=>`<div class="pill${i?'':' y'}">${x}</div>`).join('')}</div>
 ${lines.map((l,i)=>`<div class=cap id=c${i} style="font-size:${l.z}px">${l.w.map(w=>`<span class="${w.key?'k':''}">${w.t}</span>`).join('')}</div>`).join('')}<div id=sub>20 things you can use instead of a mug</div>`:
 `<div class=card id=k1><canvas width=1080 height=1920></canvas><u></u><b></b></div><div class=card id=k2><canvas width=1080 height=1920></canvas><u></u><b></b></div><div class="pill lab" id=l1>Clip 1</div><div class="pill lab y" id=l2>Clip 2</div>`}`;
@@ -37,11 +36,13 @@ const H=`const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),o3=x=>1-(1-x)**3,io=x=>
 const text=new Function('{lines,CTA,B,t}',H+`
  lines.forEach((l,i)=>{const w=l.w,s0=i?w[0].s-.03:-1,on=t>=s0&&t<l.end,c=$('#c'+i);st(c,{display:on?'flex':'none'});if(!on)return;[...c.children].forEach((e,j)=>{const x=i==0?1:cl((t-w[j].s+.05)/.14),q=back(x);let k=q;if(i==0&&w[j].key)k=1+.10*Math.exp(-Math.max(0,t-w[j].s)*7)*(t>=w[j].s?1:0);st(e,{opacity:x>0?1:0,transform:'translateY('+(1-q)*34+'px) scale('+(.72+.28*k)+')'})})});
  const u=cl((t-lines[CTA].w[0].s-.18)/.2);st($('#sub'),{opacity:u,transform:'translateY('+(1-o3(u))*18+'px)'});
- const b=B.find(q=>t>=q[0]-1e-4&&t<q[1]-1e-4),bg=$('#badge');st(bg,{display:b?'block':'none'});if(b){bg.textContent=b[2];bg.style.setProperty('--o',.62+.38*Math.cos((t-4.02)*Math.PI*4));bg.style.setProperty('--s',.9+.14*Math.cos((t-4.02)*Math.PI*4));bg.className='pill'+(b[3]?' y':'')+(b[0]==4.02?' rec':'');const x=b[0]<0?1:cl((t-b[0])/.16),z=cl((b[1]-t)/.08);st(bg,{transform:'scale('+(.6+.4*back(x))+')',opacity:b[1]==1.80||b[1]==6.60||b[1]==17.133?z:1})}
+ const b=B.find(q=>t>=q[0]-1e-4&&t<q[1]-1e-4),bg=$('#badge');st(bg,{display:b?'block':'none'});if(b){bg.textContent=b[2];bg.style.setProperty('--o',.62+.38*Math.cos((t-4.02)*Math.PI*4));bg.style.setProperty('--s',.9+.14*Math.cos((t-4.02)*Math.PI*4));bg.className='pill'+(b[3]?' y':'')+(b[0]==4.02?' rec':'');const x=b[0]<0?1:cl((t-b[0])/.16),z=cl((b[1]-t)/.08);st(bg,{transform:'scale('+(.6+.4*back(x))+')',opacity:b[1]==1.80||b[1]==3.90||b[1]==6.60||b[1]==17.133?z:1})}
  [...$('#chips').children].forEach((e,i)=>{const x=cl((t-17.18-i*.12)/.16),z=cl((18.05-t)/.10);st(e,{opacity:x>0?z:0,transform:'scale('+(.6+.4*back(x))+')'})});
- // n = frame, s = rendered frame on screen (build/timeline.py): the playhead follows the picture, also through the quick rewind
- const n=Math.round(t*30)+1,s=n<92?n-5:n<97?84-3*(n-92):n-26,C=2.7333,C2=3.4333,k2=t>=C2?t-C2:9,a=cl((t-2.1667)/.24),out=cl((t-3.8667)/.2),show=a>0&&out<1;st($('#strip'),{display:show?'block':'none',transform:'translateY('+(1-back(a))*-150+'px) scale('+(1-.2*out)+')',opacity:o3(a)*(1-out)});
- if(show){const px=s<78?78+462*(s-61)/17:540+8.67*(s-78),hit=cl((t-C)/.10),q=Math.min(k2,t-C),sh=t>=C?Math.exp(-q*11)*Math.sin(q*70)*12:0,g=cl((t-C)/.16);st($('#ph'),{left:px-4+'px'});st($('#s1'),{transform:'translateX('+(sh-6*hit)+'px)'});st($('#s2'),{transform:'translateX('+(6*hit-sh)+'px)'});st($('#cl'),{opacity:hit,transform:'scaleY('+(1+.25*Math.exp(-Math.max(0,q)*9))+')'});st($('#tag'),{display:g>0?'block':'none',transform:'scale('+(.6+.4*back(g))*(1+.14*Math.exp(-k2*9))+')',opacity:g})}`);
+ // the wrong way: headline from frame one, red cross when the clip stops; it leaves with the picture (build/timeline.py: 1.8 - 1.967). Then the right way
+ const go=t>=1.8?1-Math.pow(1-Math.min(6,(t-1.8)*30+1)/6,2):0,x=cl((t-1.333)/.16),hit=Math.exp(-Math.max(0,t-1.333)*12)*Math.sin((t-1.333)*75)*14*(t>=1.333?1:0),y=cl((t-1.967)/.18),out=cl((3.96-t)/.1);
+ st($('#h1'),{display:t<1.96?'block':'none',transform:'translateX('+(-1080*go+hit)+'px)'});st($('#x'),{display:x>0&&t<1.96?'block':'none',transform:'translateX('+(-1080*go)+'px) scale('+(2.2-1.2*back(x))+')',opacity:Math.min(1,x*2.5)});
+ st($('#h2'),{display:y>0&&out>0?'block':'none',opacity:Math.min(1,y*3)*out,transform:'scale('+(.7+.3*back(y))+')'});
+ bg.style.top=t<1.96?'480px':t<3.95?'392px':'290px';if(t>=1.8&&t<1.96)bg.style.display='none'`);
 // cards. clip 1 plays 116 -> 148 and stops on the mug; clip 2 waits on the mug (150), shows the desert, goes back; snap on "together"; the joined clip plays from 113 and grows to full screen at 11.1
 const f1=t=>t<10.6666?Math.min(148,116+Math.floor((t-6.62)*30+.01)):113+Math.round((t-10.6667)*30),f2=t=>t<8.85?150:t<9.8?Math.min(178,150+Math.round((t-8.85)*30)):Math.max(150,178-Math.round((t-9.8)*90));
 const cards=new Function('{t}',H+`

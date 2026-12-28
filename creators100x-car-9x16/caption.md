@@ -1,6 +1,6 @@
 # Make two clips look like one: caption and SEO description
 
-Keyword: CAR. Creators funnel, for @creators.100x. Final video: v5 (the owner's ElevenLabs recording, Eryn), 20 s, runs straight back into frame one. Cover: v2.
+Keyword: CAR. Creators funnel, for @creators.100x. Final video: v6 (opens on the wrong way, then the right way; the owner's ElevenLabs recording, Eryn), 20 s, runs straight back into frame one. Cover: v2.
 No Creedom on screen; the PDF has the Creedom partner pages.
 
 ## Instagram description (starts with the CTA, no emojis)
@@ -38,6 +38,6 @@ What would you use?
 
 ## Notes
 
-- Voice: the owner's ElevenLabs recording (Eryn, assets/vo/eryn_v5.mp3), used exactly as recorded; only the silences between lines change (build/vo_eryn.py). No music. v4's open-source voice: build/vo.py; v3's: build/vo_kokoro_v3.py.
+- Voice: the owner's ElevenLabs recording (Eryn, assets/vo/eryn_v5.mp3), used exactly as recorded; only the silences between lines change, and "No, not like this!" comes first (build/vo_eryn.py). No music. v4's open-source voice: build/vo.py; v3's: build/vo_kokoro_v3.py.
 - Picture: Blender Cycles. Car, mug, toaster, moon and earth modelled in build/scene.py; plants, rocks, croissant, limes, board, wood, sand and light from Poly Haven (CC0).
-- Sounds: 33 Epidemic Sound effects via Higgsfield, downloaded again for v5 and for v5 only; placed in build/mix.py. The engine is one 1979 small-car recording, sped up and slowed down with the car.
+- Sounds: 33 Epidemic Sound effects via Higgsfield, downloaded again for v6 and for v6 only; placed in build/mix.py. The engine is one 1979 small-car recording, sped up and slowed down with the car.
