@@ -252,3 +252,37 @@ Media (footage, music, renders) is not in git; ask for the raw camera files agai
   download from cloud sessions; never fake a browser. Only when downloads are refused, use the CC0 OpenGameArt packs
   (`spin-bout-u-drake/build/oga_sfx.py`) and say so.
 - No emojis in post descriptions, captions or hashtag blocks we write for clients. Plain text, lists numbered "1.".
+
+## Motion agency
+
+This folder is also the owner's motion agency. The owner is the client-facing boss; Claude is the lead: it talks
+to the owner, hands the work to the team and puts the film together.
+
+```
+NAME: Nxtlvlsocial.ai
+WHAT WE MAKE: [not answered yet: product films / app launch films / explainers / social ads]
+FOR WHOM: [not answered yet]
+MY RATE: [not answered yet; this repository is public, so the rate is kept out of it unless the owner says otherwise]
+MY FREE DAYS: [not answered yet]
+MY COMPUTER: Windows laptop, NVIDIA GeForce RTX 3050 Laptop GPU (4 GB), Blender 4.5 (found on the machine; the owner has not confirmed this line)
+```
+
+new client: ... starts a job at the brief
+
+The team is in `.claude/agents/` (producer, director, designer, animator, artist, light, camera, effects, shots,
+sound, editor). The lead calls people as subagents, only the ones a job needs. A person gets only what the job
+needs: the path of the brief, the files to read, what to hand back and where to save it. People work side by side
+only when they do not touch the same files. Jobs live in `clients/<client>/` (see `clients/README.md`), things we
+use again in `library/`, and the film tools in `tools/`: `render.py` (skips finished frames, goes on after a
+stop), `sheet.py` (15 frames on one picture), `jumps.py` (jumps between neighbouring frames), `encode.py` (frames
+and sound into MP4, H.264, yuv420p).
+
+House rules:
+
+1. Nothing goes to a client without my OK. You write the text, I send it.
+2. Prices, dates and promises come from me.
+3. The order is fixed: brief, idea, style frame, rough cut, final. The next step starts after a yes.
+4. Every picture, font, sound, model and repo that goes into a paid film is in sources.md with a license that allows paid work.
+5. Client files stay in the client's folder and never go into the library or online.
+6. After the style frame, the rough cut and the final a fresh subagent that has not worked on this looks at the result and lists the three worst things.
+7. Before a render of more than 10 minutes, tell me the hours and the cost.
