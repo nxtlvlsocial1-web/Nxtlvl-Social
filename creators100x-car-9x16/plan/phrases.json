@@ -1,56 +1,56 @@
 [
 {
 "line": "a",
-"text": "Make two clips look like [one](+1).",
-"s": 0.06,
-"e": 1.498
+"text": "Make two clips look like one.",
+"s": 0.04,
+"e": 1.483
 },
 {
 "line": "b",
-"text": "Not like [this](+1).",
+"text": "No, not like this!",
 "s": 1.76,
-"e": 2.638
+"e": 2.825
 },
 {
 "line": "c",
-"text": "Film clip one until the mug covers the [camera](+1).",
-"s": 3.18,
-"e": 5.888
+"text": "Film clip one until the mug covers the camera.",
+"s": 3.16,
+"e": 5.353
 },
 {
 "line": "d",
-"text": "Start clip two behind the [same](+1) mug.",
-"s": 6.05,
-"e": 7.869
+"text": "Then start clip two behind that same mug.",
+"s": 6.02,
+"e": 8.06
 },
 {
 "line": "e",
-"text": "Now put them [together](+1).",
-"s": 8.42,
-"e": 9.557
+"text": "Now put them together",
+"s": 8.4,
+"e": 9.456
 },
 {
 "line": "f",
-"text": "And it looks like one [shot](+1).",
-"s": 10.72,
-"e": 12.078
+"text": "and it looks like one shot!",
+"s": 10.7,
+"e": 12.196
 },
 {
 "line": "g",
-"text": "Do it again for the [moon](+1).",
-"s": 12.9,
-"e": 14.072
+"text": "Do it again, and you're on the moon!",
+"s": 12.86,
+"e": 15.139
 },
 {
 "line": "h",
-"text": "Your [hand](+1) works too.",
-"s": 15.98,
-"e": 17.156
+"text": "Even your hand works.",
+"s": 15.8,
+"e": 16.947
 },
 {
 "line": "i",
-"text": "Comment [car](+1) for the full list.",
-"s": 17.28,
-"e": 18.796
+"text": "Comment car, and I'll send you the full list!",
+"s": 17.02,
+"e": 18.866
 }
 ]

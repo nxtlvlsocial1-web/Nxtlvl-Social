@@ -5,12 +5,13 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),P=p
 const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(f[0]=='/'?f:P+f).toString('base64')}`,ph=Object.fromEntries(JSON.parse(fs.readFileSync(P+'plan/phrases.json')).map(p=>[p.line,p]));
 const LAYER=process.argv[2],NF=569;
 // captions: [line, when it goes, size, [share of the line, word]...]; * = key word
-const C=[['a',1.66,67,[0,'Make'],[.15,'two'],[.29,'clips'],[.46,'look'],[.60,'like'],[.72,'*one.']],['b',3.06,88,[0,'Not'],[.24,'like'],[.48,'*this.']],
-['c',0,88,[0,'Film'],[.12,'*clip'],[.20,'*1']],['c',0,88,[.30,'until'],[.47,'the'],[.53,'*mug']],['c',5.98,88,[.62,'covers'],[.75,'the'],[.81,'*camera.']],
-['d',0,88,[0,'Start'],[.10,'*clip'],[.23,'*2']],['d',8.20,84,[.38,'behind'],[.55,'the'],[.66,'*same'],[.76,'*mug.']],['e',9.9,80,[0,'Now'],[.20,'put'],[.36,'them'],[.50,'*together.']],
-['f',12.5,74,[0,'And'],[.08,'it'],[.16,'looks'],[.29,'like'],[.46,'*one'],[.64,'*shot.']],['g',15.0,78,[0,'Do'],[.12,'it'],[.20,'again'],[.38,'for'],[.54,'the'],[.62,'*moon.']],['h',17.18,88,[0,'Your'],[.17,'*hand'],[.42,'works'],[.62,'too.']]];
-const lines=C.map(([l,e,z,...w])=>({z,end:e,w:w.map(([k,t])=>({t:t.replace('*',''),key:t[0]=='*',s:ph[l].s+k*(ph[l].e-ph[l].s)}))})),CTA=lines.length;
-lines.push({z:84,end:99,w:[{t:'Comment',s:ph.i.s},{t:'CAR',key:1,s:ph.i.s+.42}]});lines.forEach((l,i)=>{if(!l.end)l.end=lines[i+1].w[0].s-.03});
+// captions: every word appears when it is spoken (plan/heard.json, in script order); * = yellow; number = size; second number = stays until
+const HW=JSON.parse(fs.readFileSync(P+'plan/heard.json'));let hi=0;
+const C=[[67,1.66,'Make two clips look like *one.'],[88,3.04,'No, not like *this!'],[88,0,'Film *clip *1'],[88,0,'until the *mug'],[88,5.98,'covers the *camera.'],[88,0,'Then start *clip *2'],[84,8.20,'behind that *same *mug.'],
+[80,9.9,'Now put them *together'],[74,12.5,'and it looks like *one *shot!'],[88,0,'Do it again,'],[72,15.0,"and you're on the *moon!"],[84,17.0,'Even your *hand works.']];
+const lines=C.map(([z,end,x])=>({z,end,w:x.split(' ').map(t=>({t:t.replace('*',''),key:t[0]=='*',s:HW[hi++].s-.03}))})),CTA=lines.length;
+if(!/comment/i.test(HW[hi].w)||!/car/i.test(HW[hi+1].w))throw Error('captions and voice do not match at '+HW[hi].w);const cs=HW[hi].s-.03,car=HW[hi+1].s-.03;
+lines.push({z:84,end:99,w:[{t:'Comment',s:cs},{t:'CAR',key:1,s:car}]});lines.forEach((l,i)=>{if(!l.end)l.end=lines[i+1].w[0].s-.03});
 // badge: [from, to, text, amber]
 const B=[[-1,.83,'Clip 1',0],[.83,1.60,'Clip 2',1],[3.16,5.92,'Clip 1',0],[9.74,10.517,'Clip 1',0],[10.517,13.467,'Clip 2',1],[13.467,15.767,'Clip 3',0]];
 const th=n=>`background-image:url(${b64('plan/'+n+'.png','image/png')});background-position:50% 50%`,INK='text-shadow:0 3px 6px rgba(30,16,6,.85),0 0 24px rgba(30,16,6,.6),0 0 60px rgba(30,16,6,.75)';

@@ -1,6 +1,6 @@
 # Make two clips look like one: caption and SEO description
 
-Keyword: CAR. Creators funnel, for @creators.100x. Final video: v3 (explained step by step for beginners), 19 s, runs straight back into frame one. Cover: v2.
+Keyword: CAR. Creators funnel, for @creators.100x. Final video: v4 (v3 with a livelier voice), 19 s, runs straight back into frame one. Cover: v2.
 No Creedom on screen; the PDF has the Creedom partner pages.
 
 ## Instagram description (starts with the CTA, no emojis)
@@ -38,6 +38,6 @@ What would you use?
 
 ## Notes
 
-- Voice: Kokoro-82M af_heart (hexgrad, Apache 2.0), build/vo_kokoro.py. AI-generated. No music.
+- Voice: Chatterbox (Resemble AI, MIT), emotion turned up, on a synthetic sample of the house voice (Kokoro af_heart). Recorded as whole takes (build/vo_takes.py), best delivery of each line placed by build/vo.py. AI-generated. No music. v3's voice: build/vo_kokoro_v3.py.
 - Picture: Blender Cycles. Car, mug, toaster, moon and earth modelled in build/scene.py; plants, rocks, croissant, limes, board, wood, sand and light from Poly Haven (CC0).
-- Sounds: 33 Epidemic Sound effects via Higgsfield, downloaded again for v3 and for v3 only; placed in build/mix.py. The engine is one 1979 small-car recording, sped up and slowed down with the car.
+- Sounds: 33 Epidemic Sound effects via Higgsfield, downloaded again for v4 and for v4 only; placed in build/mix.py. The engine is one 1979 small-car recording, sped up and slowed down with the car.

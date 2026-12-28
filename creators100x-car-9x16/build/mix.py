@@ -1,4 +1,4 @@
-"""CAR mix v3: the voice exactly as generated, no music. A car engine whose revs follow the car on screen, and an effect for every event.
+"""CAR mix v4: the voice exactly as generated, no music. A car engine whose revs follow the car on screen, and an effect for every event.
 All sounds are Epidemic Sound, downloaded for this version. -14 LUFS, under -1 dBTP -> assets/final_mix.m4a (and plan/mix_check.json)"""
 import pathlib, subprocess, json
 import numpy as np
@@ -66,7 +66,7 @@ add(c("land", 0., .30), DOWN - .01, 5, .05, what="landing"); add(c("hit", 0, .35
 add(c("pass", .75, 2.1), C4 - 1.33 + .75, -1.5, 0, .03, .12, "mug whooshes past"); snip(C4, 0); add(c("roll", 1.6, 3.4), C4 + .05, -5, 0, .10, .5, "wheels on wood"); birds(C4 + .1, DUR, -11)
 [add(c("pop", .02, .2), 16.13 + n * .16, 1 - n * .5, -.3 + n * .2, .002, .03, "hand, door, wall, tree") for n in range(4)]
 add(c("toaster", .04, .5), 16.98, 1, .3, .003, .1, "toaster pops")
-add(c("type", 0, .98), 17.34, -3, -.15, .003, .1, "typing the comment"); add(c("pop", .02, .2), 17.68, 0, 0, .002, .03, "CAR pops in"); add(speed(c("horn", 0, .55), 1.5), 18.56, 0, 0, .003, .04, "beep beep")
+add(c("type", 0, .98), 17.10, -3, -.15, .003, .1, "typing the comment"); add(c("pop", .02, .2), 17.26, -1, 0, .002, .03, "CAR pops in"); add(speed(c("horn", 0, .55), 1.5), 18.60, -2, 0, .003, .04, "beep beep")
 add(c("roll", 1.0, 1.95), DUR - .95, -5, 0, .45, .004, "wheels on wood")
 
 d = np.zeros(N)      # everything steps back while the voice speaks
