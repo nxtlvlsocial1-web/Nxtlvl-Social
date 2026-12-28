@@ -1,21 +1,21 @@
-// v3 graphics, drawn as transparent frames. Usage: node build/overlay.cjs text|cards [frames...]   -> overlay/text/o_0001.png ... or overlay/cards/...
+// v5 graphics, drawn as transparent frames. Usage: node build/overlay.cjs text|cards [frames...]   -> overlay/text/o_0001.png ... or overlay/cards/...
 //   text : captions, the "Clip 1 / Clip 2" badge, the visible-cut timeline, what else works instead of a mug
 //   cards: the two clips side by side, put together, then full screen (needs SRC = folder with the final frames f_0113 ... f_0178)
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),P=path.join(__dirname,'..')+'/';
 const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(f[0]=='/'?f:P+f).toString('base64')}`,ph=Object.fromEntries(JSON.parse(fs.readFileSync(P+'plan/phrases.json')).map(p=>[p.line,p]));
-const LAYER=process.argv[2],NF=569;
+const LAYER=process.argv[2],NF=610;
 // captions: [line, when it goes, size, [share of the line, word]...]; * = key word
 // captions: every word appears when it is spoken (plan/heard.json, in script order); * = yellow; number = size; second number = stays until
 const HW=JSON.parse(fs.readFileSync(P+'plan/heard.json'));let hi=0;
 // recognition can put the first word of a line too early, into the pause before it: never show a word before its line starts
 {let k=0;for(const p of JSON.parse(fs.readFileSync(P+'plan/phrases.json'))){for(const _ of p.text.split(' ')){HW[k].s=Math.max(HW[k].s,p.s);k++}}}
-const C=[[67,1.66,'Make two clips look like *one.'],[88,3.04,'No, not like *this!'],[88,0,'Film *clip *1'],[88,0,'until the *mug'],[88,5.98,'covers the *camera.'],[88,0,'Then start *clip *2'],[84,8.20,'behind that *same *mug.'],
-[80,9.9,'Now put them *together'],[74,12.5,'and it looks like *one *shot!'],[88,0,'Do it again,'],[72,15.0,"and you're on the *moon!"],[84,17.0,'Even your *hand works.']];
+const C=[[67,1.97,'Make two clips look like *one.'],[88,3.90,'No, not like *this!'],[88,0,'Film *clip *1'],[88,0,'until the *mug'],[88,6.56,'covers the *camera.'],[88,0,'Then start *clip *2'],[84,9.42,'behind that *same *mug.'],
+[80,11.3,'Now put them *together'],[74,13.74,'and it looks like *one *shot!'],[88,0,'Do it again,'],[72,16.38,"and you're on the *moon!"],[84,17.64,'Even your *hand works.']];
 const lines=C.map(([z,end,x])=>({z,end,w:x.split(' ').map(t=>({t:t.replace('*',''),key:t[0]=='*',s:HW[hi++].s-.03}))})),CTA=lines.length;
 if(!/comment/i.test(HW[hi].w)||!/car/i.test(HW[hi+1].w))throw Error('captions and voice do not match at '+HW[hi].w);const cs=HW[hi].s-.03,car=HW[hi+1].s-.03;
 lines.push({z:84,end:99,w:[{t:'Comment',s:cs},{t:'CAR',key:1,s:car}]});lines.forEach((l,i)=>{if(!l.end)l.end=lines[i+1].w[0].s-.03});
 // badge: [from, to, text, amber]
-const B=[[-1,.83,'Clip 1',0],[.83,1.60,'Clip 2',1],[3.16,5.92,'Clip 1',0],[9.74,10.517,'Clip 1',0],[10.517,13.467,'Clip 2',1],[13.467,15.767,'Clip 3',0]];
+const B=[[-1,.83,'Clip 1',0],[.83,1.80,'Clip 2',1],[4.02,6.60,'Clip 1',0],[11.107,11.883,'Clip 1',0],[11.883,14.833,'Clip 2',1],[14.833,17.133,'Clip 3',0]];
 const th=n=>`background-image:url(${b64('plan/'+n+'.png','image/png')});background-position:50% 50%`,INK='text-shadow:0 3px 6px rgba(30,16,6,.85),0 0 24px rgba(30,16,6,.6),0 0 60px rgba(30,16,6,.75)';
 const html=`<style>@font-face{font-family:Inter;font-weight:800;src:url(${b64('assets/fonts/inter-latin-800-normal.woff2','font/woff2')})}*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter;font-weight:800}
 .cap{position:absolute;left:40px;right:40px;top:1408px;height:112px;display:flex;justify-content:center;align-items:center;gap:.25em;letter-spacing:-.028em;color:#fff;white-space:nowrap;${INK}}.cap span{display:inline-block}.k{color:#FFD15C}#c${CTA}{top:1384px;height:86px}
@@ -36,22 +36,23 @@ const H=`const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),o3=x=>1-(1-x)**3,io=x=>
 const text=new Function('{lines,CTA,B,t}',H+`
  lines.forEach((l,i)=>{const w=l.w,s0=i?w[0].s-.03:-1,on=t>=s0&&t<l.end,c=$('#c'+i);st(c,{display:on?'flex':'none'});if(!on)return;[...c.children].forEach((e,j)=>{const x=i==0?1:cl((t-w[j].s+.05)/.14),q=back(x);let k=q;if(i==0&&w[j].key)k=1+.10*Math.exp(-Math.max(0,t-w[j].s)*7)*(t>=w[j].s?1:0);st(e,{opacity:x>0?1:0,transform:'translateY('+(1-q)*34+'px) scale('+(.72+.28*k)+')'})})});
  const u=cl((t-lines[CTA].w[0].s-.18)/.2);st($('#sub'),{opacity:u,transform:'translateY('+(1-o3(u))*18+'px)'});
- const b=B.find(q=>t>=q[0]-1e-4&&t<q[1]-1e-4),bg=$('#badge');st(bg,{display:b?'block':'none'});if(b){bg.textContent=b[2];bg.style.setProperty('--o',.62+.38*Math.cos((t-3.16)*Math.PI*4));bg.style.setProperty('--s',.9+.14*Math.cos((t-3.16)*Math.PI*4));bg.className='pill'+(b[3]?' y':'')+(b[0]==3.16?' rec':'');const x=b[0]<0?1:cl((t-b[0])/.16),z=cl((b[1]-t)/.08);st(bg,{transform:'scale('+(.6+.4*back(x))+')',opacity:b[1]==1.60||b[1]==5.92||b[1]==15.767?z:1})}
- [...$('#chips').children].forEach((e,i)=>{const x=cl((t-16.12-i*.16)/.16),z=cl((17.24-t)/.10);st(e,{opacity:x>0?z:0,transform:'scale('+(.6+.4*back(x))+')'})});
- const C=2.5667,a=cl((t-2.0)/.24),out=cl((t-3.0)/.2),show=a>0&&out<1;st($('#strip'),{display:show?'block':'none',transform:'translateY('+(1-back(a))*-150+'px) scale('+(1-.2*out)+')',opacity:o3(a)*(1-out)});
- if(show){const px=78+462*((t-2.0)/(C-2.0)),hit=cl((t-C)/.10),sh=Math.exp(-Math.max(0,t-C)*11)*Math.sin((t-C)*70)*12*(t>=C?1:0),g=cl((t-C)/.16);st($('#ph'),{left:Math.min(1000,(t<C?px:540+260*(t-C))-4)+'px'});st($('#s1'),{transform:'translateX('+(sh-6*hit)+'px)'});st($('#s2'),{transform:'translateX('+(6*hit-sh)+'px)'});st($('#cl'),{opacity:hit,transform:'scaleY('+(1+.25*Math.exp(-Math.max(0,t-C)*9))+')'});st($('#tag'),{display:g>0?'block':'none',transform:'scale('+(.6+.4*back(g))+')',opacity:g})}`);
-// cards. clip 1 plays 116 -> 148 and stops on the mug; clip 2 waits on the mug (150), shows the desert, goes back; snap; the joined clip plays from 113 and grows to full screen at 9.733
-const f1=t=>t<9.2999?Math.min(148,116+Math.floor((t-5.95)*30+.01)):113+Math.round((t-9.3)*30),f2=t=>t<7.55?150:t<8.5?Math.min(178,150+Math.round((t-7.55)*30)):Math.max(150,178-Math.round((t-8.5)*90));
+ const b=B.find(q=>t>=q[0]-1e-4&&t<q[1]-1e-4),bg=$('#badge');st(bg,{display:b?'block':'none'});if(b){bg.textContent=b[2];bg.style.setProperty('--o',.62+.38*Math.cos((t-4.02)*Math.PI*4));bg.style.setProperty('--s',.9+.14*Math.cos((t-4.02)*Math.PI*4));bg.className='pill'+(b[3]?' y':'')+(b[0]==4.02?' rec':'');const x=b[0]<0?1:cl((t-b[0])/.16),z=cl((b[1]-t)/.08);st(bg,{transform:'scale('+(.6+.4*back(x))+')',opacity:b[1]==1.80||b[1]==6.60||b[1]==17.133?z:1})}
+ [...$('#chips').children].forEach((e,i)=>{const x=cl((t-17.18-i*.12)/.16),z=cl((18.15-t)/.10);st(e,{opacity:x>0?z:0,transform:'scale('+(.6+.4*back(x))+')'})});
+ // n = frame, s = rendered frame on screen (build/timeline.py): the playhead follows the picture, also through the quick rewind
+ const n=Math.round(t*30)+1,s=n<92?n-5:n<97?84-3*(n-92):n-26,C=2.7333,C2=3.4333,k2=t>=C2?t-C2:9,a=cl((t-2.1667)/.24),out=cl((t-3.8667)/.2),show=a>0&&out<1;st($('#strip'),{display:show?'block':'none',transform:'translateY('+(1-back(a))*-150+'px) scale('+(1-.2*out)+')',opacity:o3(a)*(1-out)});
+ if(show){const px=s<78?78+462*(s-61)/17:540+8.67*(s-78),hit=cl((t-C)/.10),q=Math.min(k2,t-C),sh=t>=C?Math.exp(-q*11)*Math.sin(q*70)*12:0,g=cl((t-C)/.16);st($('#ph'),{left:px-4+'px'});st($('#s1'),{transform:'translateX('+(sh-6*hit)+'px)'});st($('#s2'),{transform:'translateX('+(6*hit-sh)+'px)'});st($('#cl'),{opacity:hit,transform:'scaleY('+(1+.25*Math.exp(-Math.max(0,q)*9))+')'});st($('#tag'),{display:g>0?'block':'none',transform:'scale('+(.6+.4*back(g))*(1+.14*Math.exp(-k2*9))+')',opacity:g})}`);
+// cards. clip 1 plays 116 -> 148 and stops on the mug; clip 2 waits on the mug (150), shows the desert, goes back; snap on "together"; the joined clip plays from 113 and grows to full screen at 11.1
+const f1=t=>t<10.6666?Math.min(148,116+Math.floor((t-6.62)*30+.01)):113+Math.round((t-10.6667)*30),f2=t=>t<8.85?150:t<9.8?Math.min(178,150+Math.round((t-8.85)*30)):Math.max(150,178-Math.round((t-9.8)*90));
 const cards=new Function('{t}',H+`
- const p1=cl((t-5.95)/.24),p2=cl((t-6.24)/.24),j=cl((t-8.86)/.30),q=j*j*(3-2*j)*(j<1?1:1),sn=t>=9.14?Math.exp(-(t-9.14)*9)*Math.cos((t-9.14)*26):0,g=io(cl((t-9.34)/.393)),same=cl((t-7.16)/.12)*(1-cl((t-7.60)/.2))+cl((t-8.72)/.12)*(1-cl((t-9.36)/.15));
- const w=L(432,1080,g),h=w*16/9,x1=L(L(76,324,q),0,g),x2=L(572,324,q),y=L(470,0,g),one=t>=9.18;
+ const p1=cl((t-6.62)/.24),p2=cl((t-7.30)/.24),j=cl((t-10.227)/.30),q=j*j*(3-2*j)*(j<1?1:1),sn=t>=10.507?Math.exp(-(t-10.507)*9)*Math.cos((t-10.507)*26):0,g=io(cl((t-10.707)/.393)),same=cl((t-8.46)/.12)*(1-cl((t-8.90)/.2))+cl((t-10.087)/.12)*(1-cl((t-10.727)/.15));
+ const w=L(432,1080,g),h=w*16/9,x1=L(L(76,324,q),0,g),x2=L(572,324,q),y=L(470,0,g),one=t>=10.547;
  st($('#k1'),{display:p1>0?'block':'none',left:x1+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:L(34,0,g)+'px',opacity:cl(p1*3),transform:'scale('+((.7+.3*back(p1))*(1+.05*sn))+')'});
  st($('#k2'),{display:p2>0&&!one?'block':'none',left:x2+'px',opacity:cl(p2*3),transform:'scale('+(.7+.3*back(p2))*(1+.05*sn)+')'});
  for(const k of ['#k1','#k2']){const c=same;st($(k+' b'),{borderWidth:L(12+8*c,0,g)+'px',borderColor:'rgb('+[255,L(255,209,c),L(255,92,c)].map(Math.round)+')'})}
- const m1=t<9.29?back(cl((t-6.98)/.18)):0,m2=t<7.62?back(cl((t-6.40)/.18))*(1-cl((t-7.52)/.10)):back(cl((t-8.72)/.14));st($('#k1 u'),{scale:m1,opacity:m1>.02?1:0});st($('#k2 u'),{scale:m2,opacity:m2>.02?1:0});
- const lo=1-cl((t-8.86)/.14);st($('#l1'),{display:p1>0&&lo>0?'block':'none',opacity:cl(p1*3)*lo,transform:'scale('+(.7+.3*back(p1))+')'});st($('#l2'),{display:p2>0&&lo>0?'block':'none',opacity:cl(p2*3)*lo,transform:'scale('+(.7+.3*back(p2))+')'})`);
-(async()=>{const b=await chromium.launch(),want=process.argv.slice(3).map(Number),all=LAYER=='text'?Array.from({length:NF},(_,i)=>i+1):Array.from({length:114},(_,i)=>i+179),F=want.length?want:all,OUT=P+'overlay/'+LAYER+'/';fs.mkdirSync(OUT,{recursive:true});
+ const m1=t<10.657?back(cl((t-7.98)/.18)):0,m2=t<8.92?back(cl((t-7.46)/.18))*(1-cl((t-8.82)/.10)):back(cl((t-10.087)/.14));st($('#k1 u'),{scale:m1,opacity:m1>.02?1:0});st($('#k2 u'),{scale:m2,opacity:m2>.02?1:0});
+ const lo=1-cl((t-10.227)/.14);st($('#l1'),{display:p1>0&&lo>0?'block':'none',opacity:cl(p1*3)*lo,transform:'scale('+(.7+.3*back(p1))+')'});st($('#l2'),{display:p2>0&&lo>0?'block':'none',opacity:cl(p2*3)*lo,transform:'scale('+(.7+.3*back(p2))+')'})`);
+(async()=>{const b=await chromium.launch(),want=process.argv.slice(3).map(Number),all=LAYER=='text'?Array.from({length:NF},(_,i)=>i+1):Array.from({length:134},(_,i)=>i+200),F=want.length?want:all,OUT=P+'overlay/'+LAYER+'/';fs.mkdirSync(OUT,{recursive:true});
  const src=n=>{for(const e of ['jpg','png']){const f=`${process.env.SRC}/f_${String(n).padStart(4,'0')}.${e}`;if(fs.existsSync(f))return b64(path.resolve(f),e=='jpg'?'image/jpeg':'image/png')}throw Error('no frame '+n)};
  await Promise.all([0,1,2].map(async m=>{const pg=await b.newPage({viewport:{width:1080,height:1920}});await pg.setContent(html);await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(200);
-  for(let i=m;i<F.length;i+=3){const t=(F[i]-1)/30;if(LAYER=='cards'){const a=t<5.95?null:src(f1(t)),c=t<6.24||t>9.2?null:src(f2(t));await pg.evaluate(async q=>{for(const [s,u] of q)if(u){const im=new Image();im.src=u;await im.decode();const x=document.querySelector(s+' canvas').getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,1080,1920)}},[['#k1',a],['#k2',c]]);await pg.evaluate(cards,{t})}else await pg.evaluate(text,{lines,CTA,B,t});
+  for(let i=m;i<F.length;i+=3){const t=(F[i]-1)/30;if(LAYER=='cards'){const a=t<6.62?null:src(f1(t)),c=t<7.30||t>10.57?null:src(f2(t));await pg.evaluate(async q=>{for(const [s,u] of q)if(u){const im=new Image();im.src=u;await im.decode();const x=document.querySelector(s+' canvas').getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,1080,1920)}},[['#k1',a],['#k2',c]]);await pg.evaluate(cards,{t})}else await pg.evaluate(text,{lines,CTA,B,t});
    await pg.screenshot({path:OUT+`o_${String(F[i]).padStart(4,'0')}.png`,omitBackground:true})}}));await b.close()})()

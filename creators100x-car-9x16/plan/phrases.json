@@ -1,56 +1,56 @@
 [
 {
 "line": "a",
-"text": "Make two clips look like one.",
-"s": 0.04,
-"e": 1.483
+"text": "Make two clips look like one!",
+"s": 0.0,
+"e": 1.99
 },
 {
 "line": "b",
 "text": "No, not like this!",
-"s": 1.76,
-"e": 2.825
+"s": 2.0,
+"e": 3.81
 },
 {
 "line": "c",
 "text": "Film clip one until the mug covers the camera.",
-"s": 3.16,
-"e": 5.353
+"s": 3.98,
+"e": 6.514
 },
 {
 "line": "d",
 "text": "Then start clip two behind that same mug.",
-"s": 6.02,
-"e": 8.06
+"s": 6.58,
+"e": 9.406
 },
 {
 "line": "e",
 "text": "Now put them together",
-"s": 8.4,
-"e": 9.456
+"s": 9.46,
+"e": 10.926
 },
 {
 "line": "f",
 "text": "and it looks like one shot!",
-"s": 10.7,
-"e": 12.196
+"s": 11.95,
+"e": 13.62
 },
 {
 "line": "g",
 "text": "Do it again, and you're on the moon!",
-"s": 12.86,
-"e": 15.139
+"s": 13.78,
+"e": 16.098
 },
 {
 "line": "h",
 "text": "Even your hand works.",
-"s": 15.8,
-"e": 16.947
+"s": 16.45,
+"e": 17.636
 },
 {
 "line": "i",
 "text": "Comment car, and I'll send you the full list!",
-"s": 17.02,
-"e": 18.866
+"s": 17.7,
+"e": 19.925
 }
 ]
