@@ -6,8 +6,8 @@ y = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(P / "assets
 # (line, heard from, heard to, second it starts at, text)
 CUT = [("a", 0.0, 1.99, 0.0, "Make two clips look like one!"), ("b", 2.267, 4.077, 2.0, "No, not like this!"), ("c", 4.518, 7.052, 3.98, "Film clip one until the mug covers the camera."),
        ("d", 7.403, 10.229, 6.58, "Then start clip two behind that same mug."), ("e", 10.574, 12.04, 9.46, "Now put them together"), ("f", 12.262, 13.932, 11.95, "and it looks like one shot!"),
-       ("g", 14.198, 16.516, 13.78, "Do it again, and you're on the moon!"), ("h", 16.922, 18.108, 16.45, "Even your hand works."), ("i", 18.455, 20.68, 17.70, "Comment car, and I'll send you the full list!")]
-o = np.zeros(int(610 / 30 * SR), np.float32); ph = []
+       ("g", 14.198, 16.516, 13.78, "Do it again, and you're on the moon!"), ("h", 16.922, 18.108, 16.35, "Even your hand works."), ("i", 18.455, 20.68, 17.56, "Comment car, and I'll send you the full list!")]
+o = np.zeros(int(605 / 30 * SR), np.float32); ph = []
 for l, s, e, at, tx in CUT:
     pre = min(.06, s, at); a = y[int((s - pre) * SR):int((e + .08) * SR)].copy(); n = int(.02 * SR); m = int(.05 * SR); a[-m:] *= np.linspace(1, 0, m)
     if s: a[:n] *= np.linspace(0, 1, n)

@@ -3,19 +3,20 @@
 //   cards: the two clips side by side, put together, then full screen (needs SRC = folder with the final frames f_0113 ... f_0178)
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),P=path.join(__dirname,'..')+'/';
 const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(f[0]=='/'?f:P+f).toString('base64')}`,ph=Object.fromEntries(JSON.parse(fs.readFileSync(P+'plan/phrases.json')).map(p=>[p.line,p]));
-const LAYER=process.argv[2],NF=610;
+const LAYER=process.argv[2],NF=605;
 // captions: [line, when it goes, size, [share of the line, word]...]; * = key word
 // captions: every word appears when it is spoken (plan/heard.json, in script order); * = yellow; number = size; second number = stays until
 const HW=JSON.parse(fs.readFileSync(P+'plan/heard.json'));let hi=0;
 // recognition can put the first word of a line too early, into the pause before it: never show a word before its line starts
 {let k=0;for(const p of JSON.parse(fs.readFileSync(P+'plan/phrases.json'))){for(const _ of p.text.split(' ')){HW[k].s=Math.max(HW[k].s,p.s);k++}}}
 const C=[[67,1.97,'Make two clips look like *one.'],[88,3.90,'No, not like *this!'],[88,0,'Film *clip *1'],[88,0,'until the *mug'],[88,6.56,'covers the *camera.'],[88,0,'Then start *clip *2'],[84,9.42,'behind that *same *mug.'],
-[80,11.3,'Now put them *together'],[74,13.74,'and it looks like *one *shot!'],[88,0,'Do it again,'],[72,16.38,"and you're on the *moon!"],[84,17.64,'Even your *hand works.']];
+[80,11.3,'Now put them *together'],[74,13.74,'and it looks like *one *shot!'],[88,0,'Do it again,'],[72,16.28,"and you're on the *moon!"],[84,17.53,'Even your *hand works.']];
 const lines=C.map(([z,end,x])=>({z,end,w:x.split(' ').map(t=>({t:t.replace('*',''),key:t[0]=='*',s:HW[hi++].s-.03}))})),CTA=lines.length;
 if(!/comment/i.test(HW[hi].w)||!/car/i.test(HW[hi+1].w))throw Error('captions and voice do not match at '+HW[hi].w);const cs=HW[hi].s-.03,car=HW[hi+1].s-.03;
-lines.push({z:84,end:99,w:[{t:'Comment',s:cs},{t:'CAR',key:1,s:car}]});lines.forEach((l,i)=>{if(!l.end)l.end=lines[i+1].w[0].s-.03});
+lines.push({z:84,end:99,w:[{t:'Comment',s:cs},{t:'CAR',key:1,s:car}]});lines.forEach((l,i)=>{const n=lines[i+1]?lines[i+1].w[0].s-.03:99;l.end=Math.min(l.end||n,n)});   // two lines are never up together
+
 // badge: [from, to, text, amber]
-const B=[[-1,.83,'Clip 1',0],[.83,1.80,'Clip 2',1],[4.02,6.60,'Clip 1',0],[11.107,11.883,'Clip 1',0],[11.883,14.833,'Clip 2',1],[14.833,17.133,'Clip 3',0]];
+const B=[[-1,1.0,'Clip 1',0],[1.0,1.80,'Clip 2',1],[4.02,6.60,'Clip 1',0],[11.107,11.883,'Clip 1',0],[11.883,14.833,'Clip 2',1],[14.833,17.133,'Clip 3',0]];
 const th=n=>`background-image:url(${b64('plan/'+n+'.png','image/png')});background-position:50% 50%`,INK='text-shadow:0 3px 6px rgba(30,16,6,.85),0 0 24px rgba(30,16,6,.6),0 0 60px rgba(30,16,6,.75)';
 const html=`<style>@font-face{font-family:Inter;font-weight:800;src:url(${b64('assets/fonts/inter-latin-800-normal.woff2','font/woff2')})}*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Inter;font-weight:800}
 .cap{position:absolute;left:40px;right:40px;top:1408px;height:112px;display:flex;justify-content:center;align-items:center;gap:.25em;letter-spacing:-.028em;color:#fff;white-space:nowrap;${INK}}.cap span{display:inline-block}.k{color:#FFD15C}#c${CTA}{top:1384px;height:86px}
@@ -37,7 +38,7 @@ const text=new Function('{lines,CTA,B,t}',H+`
  lines.forEach((l,i)=>{const w=l.w,s0=i?w[0].s-.03:-1,on=t>=s0&&t<l.end,c=$('#c'+i);st(c,{display:on?'flex':'none'});if(!on)return;[...c.children].forEach((e,j)=>{const x=i==0?1:cl((t-w[j].s+.05)/.14),q=back(x);let k=q;if(i==0&&w[j].key)k=1+.10*Math.exp(-Math.max(0,t-w[j].s)*7)*(t>=w[j].s?1:0);st(e,{opacity:x>0?1:0,transform:'translateY('+(1-q)*34+'px) scale('+(.72+.28*k)+')'})})});
  const u=cl((t-lines[CTA].w[0].s-.18)/.2);st($('#sub'),{opacity:u,transform:'translateY('+(1-o3(u))*18+'px)'});
  const b=B.find(q=>t>=q[0]-1e-4&&t<q[1]-1e-4),bg=$('#badge');st(bg,{display:b?'block':'none'});if(b){bg.textContent=b[2];bg.style.setProperty('--o',.62+.38*Math.cos((t-4.02)*Math.PI*4));bg.style.setProperty('--s',.9+.14*Math.cos((t-4.02)*Math.PI*4));bg.className='pill'+(b[3]?' y':'')+(b[0]==4.02?' rec':'');const x=b[0]<0?1:cl((t-b[0])/.16),z=cl((b[1]-t)/.08);st(bg,{transform:'scale('+(.6+.4*back(x))+')',opacity:b[1]==1.80||b[1]==6.60||b[1]==17.133?z:1})}
- [...$('#chips').children].forEach((e,i)=>{const x=cl((t-17.18-i*.12)/.16),z=cl((18.15-t)/.10);st(e,{opacity:x>0?z:0,transform:'scale('+(.6+.4*back(x))+')'})});
+ [...$('#chips').children].forEach((e,i)=>{const x=cl((t-17.18-i*.12)/.16),z=cl((18.05-t)/.10);st(e,{opacity:x>0?z:0,transform:'scale('+(.6+.4*back(x))+')'})});
  // n = frame, s = rendered frame on screen (build/timeline.py): the playhead follows the picture, also through the quick rewind
  const n=Math.round(t*30)+1,s=n<92?n-5:n<97?84-3*(n-92):n-26,C=2.7333,C2=3.4333,k2=t>=C2?t-C2:9,a=cl((t-2.1667)/.24),out=cl((t-3.8667)/.2),show=a>0&&out<1;st($('#strip'),{display:show?'block':'none',transform:'translateY('+(1-back(a))*-150+'px) scale('+(1-.2*out)+')',opacity:o3(a)*(1-out)});
  if(show){const px=s<78?78+462*(s-61)/17:540+8.67*(s-78),hit=cl((t-C)/.10),q=Math.min(k2,t-C),sh=t>=C?Math.exp(-q*11)*Math.sin(q*70)*12:0,g=cl((t-C)/.16);st($('#ph'),{left:px-4+'px'});st($('#s1'),{transform:'translateX('+(sh-6*hit)+'px)'});st($('#s2'),{transform:'translateX('+(6*hit-sh)+'px)'});st($('#cl'),{opacity:hit,transform:'scaleY('+(1+.25*Math.exp(-Math.max(0,q)*9))+')'});st($('#tag'),{display:g>0?'block':'none',transform:'scale('+(.6+.4*back(g))*(1+.14*Math.exp(-k2*9))+')',opacity:g})}`);
