@@ -1,0 +1,5 @@
+// node part.cjs FROM TO FPS OUT   one stretch of the film
+const { chromium } = require('playwright'), { spawn } = require('child_process');
+(async () => { const [, , a, z, fps, o] = process.argv; const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 }); p.on('pageerror', e => { console.log('ERR', e.message); process.exit(1); }); await p.goto('file://' + __dirname + '/street.html?t=0'); await p.waitForFunction(() => window.ready);
+const f = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', fps, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', o], { stdio: ['pipe', 'inherit', 'inherit'] });
+for (let i = +a; i < +z; i++) { await p.evaluate(t => draw(t), i / fps); const s = await p.screenshot({ type: 'jpeg', quality: 96 }); if (!f.stdin.write(s)) await new Promise(r => f.stdin.once('drain', r)); } f.stdin.end(); await new Promise(r => f.on('close', r)); await b.close(); console.log(o, 'done'); })()

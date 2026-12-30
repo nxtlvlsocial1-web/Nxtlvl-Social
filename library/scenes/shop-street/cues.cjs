@@ -1,0 +1,1 @@
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(), p = await b.newPage(); await p.goto('file://' + __dirname + '/street.html?t=0'); await p.waitForFunction(() => window.ready); require('fs').writeFileSync('cues.json', JSON.stringify(await p.evaluate(() => ({ steps: steps(), T: TIMES })))); await b.close(); })()

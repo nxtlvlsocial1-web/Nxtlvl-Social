@@ -1,0 +1,155 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:NP;src:url(NationalPark-Bold.ttf)}html,body{margin:0;background:#FFC83D}svg{display:block;width:1080px;height:1920px}text{font-family:NP;font-weight:700}</style>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// One street, one shop, five reasons. Everything is a pure function of the time t, so any frame can be drawn alone.
+const C = { sun: '#FFC83D', ink: '#14233B', sky: '#1D3A60', far: '#28497A', far2: '#22416C', brick: '#EA5A40', brickD: '#C9452E', cream: '#FFF3DF', pave: '#3B5E8E', road: '#152B4A', glass: '#173151', dark: '#0F2038', wood: '#8A4B2F' };
+const HOOK = 2.9, STEP = 4.1, N = 5, OUT = HOOK + STEP * N, END = OUT + 3.5, at0 = k => HOOK + STEP * k;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, p) => a + (b - a) * p;
+const ease = (t, a, d) => { const p = clamp((t - a) / d); return p * p * p * (p * (p * 6 - 15) + 10); };            // smooth start and stop
+const out = (t, a, d) => 1 - (1 - clamp((t - a) / d)) ** 4;                                                       // quick start, long stop
+const spring = (t, a, w = 13, z = .55) => { const u = t - a; if (u <= 0) return 0; const q = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * u) * (Math.cos(q * u) + z * w / q * Math.sin(q * u)); };
+const tr = (x, y, s = 1, sy = s, r = 0) => `transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(4)} ${sy.toFixed(4)})"`;
+const g = (a, s) => `<g ${a}>${s}</g>`, rect = (x, y, w, h, f, r = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const text = (s, x, y, z, f, a = 'start', e = '') => `<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="${a}" ${e}>${s}</text>`;
+
+// ---------- people ----------
+const FOLK = [
+  { coat: '#53C7AE', coatD: '#37A890', legs: '#E8F0F7', skin: '#8D5B3E', hair: '#1B1B22', cut: 'bun' },
+  { coat: '#8CCB6E', coatD: '#64A94A', legs: '#FFF3DF', skin: '#C58B62', hair: '#2A1A14', cut: 'short' },
+  { coat: '#F7A8B8', coatD: '#E5839A', legs: '#FFF3DF', skin: '#6E432D', hair: '#101018', cut: 'long' },
+  { coat: '#FFF3DF', coatD: '#E2CFAF', legs: '#53C7AE', skin: '#D9A77F', hair: '#7A3B1E', cut: 'cap' },
+  { coat: '#8FB8F2', coatD: '#6A98DB', legs: '#FFF3DF', skin: '#A56C48', hair: '#23150F', cut: 'curly' },
+];
+const hairOf = p => ({
+  bun: `<circle cx="-24" cy="-322" r="19" fill="${p.hair}"/><path d="M-38-284C-44-330 0-334 22-316 34-306 30-300 14-304-4-308-12-296-14-276Z" fill="${p.hair}"/>`,
+  short: `<path d="M-36-274C-46-330 6-336 28-314 36-304 30-298 12-304-6-308-14-298-16-280Z" fill="${p.hair}"/>`,
+  long: `<path d="M-30-216C-56-250-50-334 4-328 34-322 34-304 14-306-4-306-10-286-8-262-6-240-12-222-30-216Z" fill="${p.hair}"/>`,
+  cap: `<path d="M-36-282C-40-330 24-336 34-300L54-296C58-288 50-286 40-287L-34-284Z" fill="${C.brick}"/><path d="M-36-282-34-262-20-272-16-284Z" fill="${p.hair}"/>`,
+  curly: `<g fill="${p.hair}"><circle cx="-24" cy="-300" r="20"/><circle cx="-6" cy="-318" r="21"/><circle cx="16" cy="-314" r="17"/><circle cx="-30" cy="-278" r="15"/><circle cx="28" cy="-304" r="10"/></g>`,
+})[p.cut];
+const head = (p, mood = 0, tilt = 0) => g(`transform="rotate(${tilt} 0 -250)"`, `<circle cx="0" cy="-286" r="36" fill="${p.skin}"/><path d="M30-296Q46-284 32-276Z" fill="${p.skin}"/><circle cx="17" cy="-290" r="4.2" fill="${C.ink}"/><path d="M12 ${-266 + (mood < 0 ? 2 : 0)}Q20 ${-266 + mood * 8} 29 ${-268 - (mood < 0 ? 0 : 1)}" stroke="${C.ink}" stroke-width="4" fill="none" stroke-linecap="round"/>` + hairOf(p));
+const limb = (a, l1, k, l2) => { const x1 = Math.sin(a) * l1, y1 = Math.cos(a) * l1; return [x1, y1, x1 + Math.sin(a - k) * l2, y1 + Math.cos(a - k) * l2]; };
+/** x, y are the feet. `way` 1 looks right and -1 left; `go` is how much of a walk there is; `arm` lifts the near arm. */
+function person(p, x, y, { way = 1, go = 0, arm = 0, mood = 0, tilt = 0, s = 1, o = 1, hold = '' } = {}) {
+  const f = x / 178 * Math.PI * 2 * Math.sign(way || 1), up = go * (Math.abs(Math.cos(f)) * 7 - 5);
+  const leg = (ph, c) => { const a = Math.sin(f + ph) * .44 * go, k = (Math.max(0, Math.cos(f + ph)) * .85 + .04) * go, [x1, y1, x2, y2] = limb(a, 54, k, 50); const heel = (a - k) * 40;
+    return g(`transform="translate(${(ph ? 9 : -5) * (1 - go)} ${-118 - up})"`, `<path d="M0 0L${x1.toFixed(1)} ${y1.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + g(`transform="translate(${x2.toFixed(1)} ${y2.toFixed(1)}) rotate(${(-heel).toFixed(1)})"`, `<path d="M-16 14V-10H12C24-10 37 2 37 14Z" fill="${C.ink}"/>`)); };
+  const swing = (ph, lift) => { const a = Math.sin(f + ph) * .5 * go * (1 - lift) + lift * 1.35, [x1, y1, x2, y2] = limb(a, 50, -(.25 + lift * .95), 46); return [x1, y1, x2, y2]; };
+  const hand = (v, c) => `<path d="M0 0L${v[0].toFixed(1)} ${v[1].toFixed(1)} ${v[2].toFixed(1)} ${v[3].toFixed(1)}" stroke="${c}" stroke-width="23" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${v[2].toFixed(1)}" cy="${v[3].toFixed(1)}" r="11.5" fill="${p.skin}"/>`;
+  const back = swing(0, 0), near = swing(Math.PI, arm);
+  return g(`${tr(x, y, s * way, s)} opacity="${o}"`, leg(Math.PI, p.coatD === '#E2CFAF' ? '#37A890' : p.legs) + leg(0, p.legs)
+    + g(`transform="translate(0 ${-up})"`, g('transform="translate(-6 -220)"', hand(back, p.coatD)) + `<path d="M-13-262H13V-236H-13Z" fill="${p.skin}"/><path d="M-26-244C-10-250 12-250 26-244 38-238 40-214 41-196L48-92Q0-82-48-92L-41-196C-40-214-38-238-26-244Z" fill="${p.coat}"/><path d="M8-246 12-88" stroke="${p.coatD}" stroke-width="4"/>` + head(p, mood, tilt)
+      + g('transform="translate(4 -220)"', hand(near, p.coatD) + (hold ? g(`transform="translate(${near[2].toFixed(1)} ${near[3].toFixed(1)})"`, hold) : ''))));
+}
+/** Where somebody is at time t, from stops [time, x]; the walk fades in and out with the speed, so feet do not slide. */
+function walk(t, stops) {
+  const X = u => { if (u <= stops[0][0]) return stops[0][1] + (u - stops[0][0]) * (stops[0][2] ?? 0); for (let i = 1; i < stops.length; i++) if (u < stops[i][0]) { const [a, x] = stops[i - 1], [b, y] = stops[i], p = (u - a) / (b - a), e = .16; const q = p < e ? p * p / (2 * e) : p > 1 - e ? 1 - e - (1 - p) ** 2 / (2 * e) : p - e / 2; return mix(x, y, q / (1 - e)); } return stops[stops.length - 1][1]; };
+  const x = X(t), v = (X(t + .02) - X(t - .02)) / .04; return { x, v, go: clamp(Math.abs(v) / 260) };
+}
+const bubble = (x, y, s, p, { fill = C.cream, ink = C.ink, size = 38, tail = 1, w = s.length * size * .53 + 56 } = {}) => p <= 0 ? '' : g(tr(x, y, p), `<path d="M${tail > 0 ? 18 : -18} -10 L${tail > 0 ? -4 : 4} 26 L${tail > 0 ? 52 : -52} -12Z" fill="${fill}"/>` + rect(tail > 0 ? -30 : 30 - w, -92, w, 84, fill, 26) + text(s, tail > 0 ? -30 + w / 2 : 30 - w / 2, -50 + size * .34, size, ink, 'middle'));
+
+// ---------- the street ----------
+const houses = (x0, f, seed, base) => { let s = '', x = x0; for (let i = 0; i < 16; i++) { const r = Math.abs(Math.sin(seed + i * 12.9898) * 43758.5453) % 1, w = 120 + r * 130, h = 330 + (r * 7 % 1) * 330; s += `<path d="M${x} ${base}V${base - h}${i % 3 === 1 ? `L${x + w / 2} ${base - h - 70}L${x + w} ${base - h}` : `H${x + w}`}V${base}Z" fill="${f}"/>`; x += w + 6; } return s; };
+const FAR = houses(-900, C.far2, 3, 1440), MID = houses(-960, C.far, 8, 1440);
+const bread = (x, y, s = 1) => g(tr(x, y, s), `<path d="M-52 0C-62-44-34-58 0-58S62-44 52 0Z" fill="#E8A552"/><path d="M-30-50-20-26M-4-56 4-30M24-52 30-28" stroke="#B8722B" stroke-width="7" stroke-linecap="round"/>`);
+function flip(p, a, b) { const c = Math.cos(clamp(p) * Math.PI); return [c > 0 ? a : b, Math.abs(c)]; }
+const LIT = k => at0(k) + 3.42, FIX = k => at0(k) + 1.78;
+
+function shop(t) {
+  let s = '';
+  s += rect(150, 720, 780, 720, C.brick) + rect(128, 690, 824, 40, C.cream, 4) + rect(150, 730, 780, 12, C.brickD);
+  for (let r = 0; r < 5; r++) for (const [x, w] of [[166, 34], [886, 34], [170, 26]]) s += rect(x, 770 + r * 37 + (x === 170 ? 0 : 0), w, 9, C.brickD, 3);
+  // Five windows upstairs: one lights up for each customer who stays.
+  for (let k = 0; k < 5; k++) { const x = 222 + k * 132, on = t >= LIT(k), p = spring(t, LIT(k) + .06, 15, .6), wob = Math.sin((t + k) * 2.1) * 2.2;
+    s += rect(x - 8, 772, 116, 146, C.cream, 6) + rect(x, 780, 100, 130, on ? C.sun : C.glass, 3);
+    if (on) s += g(`clip-path="url(#w${k})"`, g(tr(x + 50, 780 + 130 + 196 + (1 - p) * 150, .98, .98, wob), `<path d="M-26-244C-10-250 12-250 26-244 40-238 42-200 44-150H-44C-42-200-40-238-26-244Z" fill="${FOLK[k].coat}"/><path d="M-13-262H13V-236H-13Z" fill="${FOLK[k].skin}"/>` + head(FOLK[k], 1)));
+    s += on ? '' : `<path d="M${x + 14} 890 ${x + 62} 796" stroke="#2A4A74" stroke-width="10" stroke-linecap="round"/>`;
+    s += rect(x - 14, 912, 128, 14, C.cream, 4); }
+  // The sign.
+  { const [w, sy] = flip(ease(t, FIX(0), .42), 0, 1); s += rect(150, 962, 780, 14, C.brickD) + g(tr(540, 1022, 1, Math.max(sy, .02)), rect(-370, -48, 740, 96, w ? C.cream : '#C6D3E2', 8) + text(w ? 'Hot bread, 7 am' : 'Innovative solutions', 0, 22, w ? 70 : 60, w ? C.ink : '#5B7089', 'middle')); }
+  // Shop window, with the bread and its price.
+  const warm = clamp(ease(t, FIX(0), .5)), g1 = t >= FIX(0) ? '#FFDF8E' : '#2B4A72';
+  s += rect(186, 1096, 440, 300, C.cream, 6) + rect(200, 1110, 412, 272, g1, 3) + rect(200, 1346, 412, 36, C.wood);
+  s += bread(276, 1346, 1.05) + bread(540, 1346, 1.05) + bread(408, 1346, 1.2);
+  { const [w, sx] = flip(ease(t, FIX(2), .4), 0, 1), b = 1 + .16 * (spring(t, FIX(2) + .3, 16, .35) - ease(t, FIX(2) + .3, .6)); s += `<path d="M408 1114V1186" stroke="${C.ink}" stroke-width="4"/>` + g(tr(408, 1222, Math.max(sx, .02) * b, b), rect(-88, -44, 176, 88, w ? C.brick : C.cream, 10) + (w ? text('₹60', 0, 23, 66, '#fff', 'middle') : text('Ask inside', 0, 12, 36, C.ink, 'middle'))); }
+  s += `<path d="M226 1300 330 1126" stroke="#fff" stroke-width="16" opacity=".22" stroke-linecap="round"/><path d="M262 1310 340 1180" stroke="#fff" stroke-width="8" opacity=".22" stroke-linecap="round"/>`;
+  for (let i = 0; i < 9; i++) s += `<path d="M${180 + i * 50.4} 1076H${230.4 + i * 50.4}V1124A25.2 25.2 0 0 1 ${180 + i * 50.4} 1124Z" fill="${i % 2 ? C.cream : C.brickD}"/>`;
+  // The door: it opens for each one who stays, and for good at the end.
+  const doors = [0, 1, 2, 3].map(k => ease(t, at0(k) + 2.72, .3) - ease(t, at0(k) + 3.42, .3)), open = Math.max(...doors, ease(t, FIX(4) + .1, .55));
+  s += rect(668, 1090, 208, 350, C.cream, 6) + rect(684, 1106, 176, 334, open > .01 ? C.sun : C.dark);
+  return { s, open };
+}
+function door(t, open) {   // drawn over whoever goes in
+  const w = 176 * (1 - open * .8), skew = open * 26; let s = `<path d="M684 1106L${684 + w} ${1106 + skew * .5}V${1440 + skew}L684 1440Z" fill="${C.ink}"/><path d="M${684 + w * .14} ${1128 + skew * .06}L${684 + w * .86} ${1128 + skew * .45}V${1300 + skew * .7}L${684 + w * .14} ${1300 + skew * .2}Z" fill="${t >= FIX(0) ? '#FFDF8E' : '#2B4A72'}"/>`;
+  s += `<circle cx="${684 + w * .86}" cy="${1346 + skew * .8}" r="8" fill="${C.sun}"/>`;
+  const p = spring(t, FIX(4) - .12, 14, .42); if (p > 0) s += g(tr(684 + 88 * (1 - open * .8), 1214 + skew * .3, p * (1 - open * .55), p, (1 - clamp(p)) * -20), rect(-72, -38, 144, 76, C.brick, 12) + text('Come in', 0, 12, 33, '#fff', 'middle'));
+  return s;
+}
+function clock(t) {
+  const u = t - at0(1), turn = 30 + clamp((u - .55) / 1.2) ** 1.2 * 1500 * (u > 0 ? 1 : 0), jig = u > .55 && u < 1.75 ? Math.sin(t * 60) * 1.6 : 0;
+  return g(`transform="rotate(${jig} 930 1010)"`, `<path d="M930 1010H962" stroke="${C.cream}" stroke-width="12"/><circle cx="1000" cy="1010" r="54" fill="${C.cream}"/><circle cx="1000" cy="1010" r="43" fill="#fff"/><g stroke="${C.ink}" stroke-width="8" stroke-linecap="round">` + `<path d="M1000 1010V982" transform="rotate(${turn / 12 + 210} 1000 1010)"/><path d="M1000 1010V972" transform="rotate(${turn} 1000 1010)" stroke-width="6"/></g><circle cx="1000" cy="1010" r="6" fill="${C.brick}"/>`);
+}
+
+// ---------- who does what ----------
+const PHONE = `<rect x="-11" y="-40" width="26" height="46" rx="5" fill="${C.ink}"/><rect x="-7" y="-35" width="18" height="34" rx="2" fill="#BFE3FF"/>`;
+const STAND = [430, 372, 296, 560, 596], BACK = [330, 262, 214, 450, 500];
+function crowd(t) {
+  let s = '', inside = '', top = '';
+  // The opening: someone looks and leaves.
+  if (t < HOOK + .6) { const w = walk(t, [[0, 300, 240], [.55, 412], [1.35, 412], [3.3, 1290]]), looks = t < 1.42; s += person(FOLK[4], w.x, 1492, { go: w.go, mood: t > 1 ? -1 : 0, tilt: looks ? -8 * ease(t, .4, .3) : 0 }); if (t > .75 && t < 1.7) top += bubble(w.x + 62, 1180, '?', spring(t, .75, 14, .5) * (1 - ease(t, 1.45, .16)), { size: 62, w: 92, fill: C.sun }); }
+  for (let k = 0; k < 5; k++) { const a = at0(k), u = t - a; if (u < -.75 || u > 3.7 && k < 4 || k === 4 && u > 3.4) continue;
+    const w = walk(u, [[-.7, -60 - (k > 2 ? -120 : 0), 300], [.62, STAND[k]], [1.3, STAND[k]], [1.72, BACK[k]], [2.12, BACK[k]], [3.0, 768], [4, 768]]);
+    const turned = ease(u, 1.18, .14) - ease(u, 2.0, .16), way = 1 - 2 * turned, inn = ease(u, 2.98, .34), glad = u > 1.95;
+    const looks = [-16, 14, 2, -14, 0][k] * (ease(u, .5, .25) - ease(u, 1.15, .15));
+    const arm = k === 1 ? ease(u, .35, .25) * (1 - ease(u, 2.5, .3)) : k === 4 ? ease(u, .6, .25) * (1 - ease(u, 1.1, .15)) * .9 : 0;
+    const one = person(FOLK[k], w.x, 1492 - inn * 46, { way: Math.abs(way) < .12 ? .12 * Math.sign(way || 1) : way, go: w.go * (1 - inn) + inn * .5, arm, tilt: looks, mood: glad ? 1 : u > .7 ? -1 : 0, s: 1 - inn * .1, o: 1 - ease(u, 3.2, .18), hold: k === 1 && arm > .5 ? PHONE : '' });
+    if (u > 2.98) inside += one; else s += one;
+    if (k === 0 && u > .62 && u < 1.6) top += bubble(w.x + 66, 1180, '?', spring(u, .62, 14, .5) * (1 - ease(u, 1.18, .14)), { size: 62, w: 92, fill: C.sun });
+    if (k === 1) { top += bubble(w.x + 70, 1172, 'Open on Sunday?', spring(u, .5, 14, .6) * (1 - ease(u, 1.62, .16)), { tail: 1 }); top += bubble(806, 1164, 'Yes, 8 to 1!', spring(u, FIX(1) - a, 15, .5) * (1 - ease(u, 2.72, .18)), { tail: -1, fill: C.sun, size: 46 }); }
+    if (k === 3) { top += bubble(262, 782, 'Still warm!', spring(u, FIX(3) - a, 15, .5) * (1 - ease(u, 3.2, .2)), { size: 37, fill: C.sun }); top += bubble(566, 782, 'Go on in!', spring(u, FIX(3) - a + .22, 15, .5) * (1 - ease(u, 3.2, .2)), { size: 37, fill: C.sun }); }
+  }
+  // The end: more people come.
+  if (t > OUT - .8) for (let i = 2; i >= 0; i--) { const u = t - OUT + .8 - i * .42, f = FOLK[[1, 3, 0][i]], w = walk(u, [[0, -110, 330], [1.75 - i * .28, 600 - i * 150], [2.5 - i * .42 + i * .16, 600 - i * 150], [3.0 - i * .42 + i * .16, i ? 740 - i * 150 : 768], [9, i ? 740 - i * 150 : 768]]), inn = i ? 0 : ease(u, 3.0, .34); const one = person({ ...f, coat: ['#F7A8B8', '#53C7AE', '#FFF3DF'][i], coatD: ['#E5839A', '#37A890', '#E2CFAF'][i], cut: ['short', 'long', 'bun'][i] }, w.x, 1492 + i * 5 - inn * 46, { go: w.go * (1 - inn) + inn * .5, mood: 1, s: 1 - inn * .1, o: 1 - ease(u, 3.24, .18) * (i ? 0 : 1) }); if (inn > 0) inside += one; else s += one; }
+  return { s, inside, top };
+}
+
+// ---------- the camera ----------  [time, zoom, left edge x or centre x, world y at the top edge of the picture]
+const WIDE = [1, 540, 652], NEAR = [[1.34, 540, 940], [1.24, 620, 916], [1.86, 424, 1072], [1.13, 530, 662], [1.76, 688, 1074]];
+const KEYS = [[0, 1.06, 540, 690], [HOOK - .35, ...WIDE]]; for (let k = 0; k < 5; k++) { KEYS.push([at0(k) + .45, ...NEAR[k]], [FIX(k) + .75, NEAR[k][0] * 1.05, NEAR[k][1] + 8, NEAR[k][2] + 6]); KEYS.push([at0(k) + 3.42, ...WIDE]); if (k < 4) KEYS.push([at0(k + 1) - .32, 1.012, 540, 655]); } KEYS.push([END, 1.05, 540, 682]);
+function camera(t) { let i = 1; while (i < KEYS.length - 1 && t > KEYS[i][0]) i++; const a = KEYS[i - 1], b = KEYS[i], p = ease(t, a[0], Math.max(.01, b[0] - a[0])); return [1, 2, 3].map(j => mix(a[j], b[j], p)); }
+
+// ---------- the words ----------
+const LINES = [['They can’t tell', 'what you sell.', 'Say it on the sign.'], ['You answer', 'too late.', 'Reply while they wait.'], ['The price', 'is a secret.', 'Write it down.'], ['Nobody says', 'you’re good.', 'Let happy customers talk.'], ['There’s no', 'next step.', 'Ask them to come in.']];
+const EDGE = 652, M = 72, IN = 236, rise = (s, x, y, z, f, p, id) => p <= 0 ? '' : g(`clip-path="url(#${id})"`, text(s, x, (y + (1 - p) * z * 1.15).toFixed(1), z, f, 'start', 'letter-spacing="-2"'));
+let W = null; const ctx = document.createElement('canvas').getContext('2d'); const wide = (s, z) => { ctx.font = `700 ${z}px NP`; return ctx.measureText(s).width - 2 * s.length; };
+function words(t) {
+  let s = rect(0, 0, 1080, EDGE, C.sun);
+  if (t < HOOK) { const o = out(t, HOOK - .22, .22); return s + g(`transform="translate(0 ${-o * 60})" opacity="${1 - o}"`, text('5 reasons people', M, 356, 124, C.ink, 'start', 'letter-spacing="-3"') + text('look, then leave.', M, 484, 124, C.ink, 'start', 'letter-spacing="-3"') + g(`clip-path="url(#l3)"`, text('Number 5 takes one minute to fix.', M, 582 + (1 - out(t, .9, .5)) * 70, 56, C.brickD))); }
+  if (t >= OUT) { return s + rise('Fix one', M, 356, 124, C.ink, out(t, OUT + .05, .45), 'l1') + rise('this week.', M, 484, 124, C.ink, out(t, OUT + .15, .45), 'l2') + rise('Save this for later.', M, 582, 56, C.brickD, out(t, OUT + .75, .45), 'l3'); }
+  const k = Math.min(4, Math.floor((t - HOOK) / STEP)), a = at0(k), u = t - a, L = LINES[k], gone = ease(u, STEP - .2, .2), f = FIX(k) - a;
+  const num = spring(u, 0, 14, .6);
+  let b = g(`clip-path="url(#num)"`, text(String(k + 1), M - 6, 474 + (1 - num) * 260, 292, C.brick, 'start', 'letter-spacing="-8"')) + rise(L[0], IN + 20, 348, 112, C.ink, out(u, .05, .42), 'l1') + rise(L[1], IN + 20, 464, 112, C.ink, out(u, .14, .42), 'l2');
+  // The reason is struck out by hand, and what to do comes under it.
+  const st = [[L[0], 313], [L[1], 429]].map(([x, y], i) => { const w = wide(x, 112) + 26, p = clamp((u - f - i * .13) / .2); return p <= 0 ? '' : `<path d="M${IN + 6} ${y + 8}C${IN + w * .3} ${y - 12} ${IN + w * .7} ${y + 16} ${IN + 14 + w} ${y - 6}" stroke="${C.brick}" stroke-width="15" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${(1 - p).toFixed(3)}"/>`; }).join('');
+  b += st + rise(L[2], M, 584, 74, C.ink, out(u, f + .22, .42), 'l3');
+  return s + g(`opacity="${1 - gone}" transform="translate(0 ${-gone * 40})"`, b);
+}
+const CLIPS = `<clipPath id="pic"><rect x="0" y="${EDGE}" width="1080" height="${1920 - EDGE}"/></clipPath><clipPath id="num"><rect x="0" y="220" width="${IN + 12}" height="270"/></clipPath><clipPath id="l1"><rect x="0" y="240" width="1080" height="142"/></clipPath><clipPath id="l2"><rect x="0" y="372" width="1080" height="146"/></clipPath><clipPath id="l3"><rect x="0" y="516" width="1080" height="92"/></clipPath><clipPath id="dr"><rect x="684" y="1106" width="176" height="352"/></clipPath>` + [0, 1, 2, 3, 4].map(k => `<clipPath id="w${k}"><rect x="${222 + k * 132}" y="780" width="100" height="130"/></clipPath>`).join('');
+function draw(t) {
+  const [z, cx, ty] = camera(t), { s, open } = shop(t), who = crowd(t), P = (d, inner) => g(`transform="translate(540 ${EDGE}) scale(${(1 + (z - 1) * d).toFixed(4)}) translate(${(-(540 + (cx - 540) * d)).toFixed(2)} ${(-(652 + (ty - 652) * d)).toFixed(2)})"`, inner);
+  const light = open > .01 ? `<path d="M684 1440H860L${900 + open * 40} 1600H${650 - open * 30}Z" fill="${C.sun}" opacity="${(open * .9).toFixed(2)}"/>` : '';
+  const spill = t >= FIX(0) ? `<path d="M200 1440H612L660 1545H150Z" fill="${C.sun}" opacity="${(.22 * ease(t, FIX(0), .5)).toFixed(3)}"/>` : '';
+  document.getElementById('s').innerHTML = `<defs>${CLIPS}</defs>` + rect(0, 0, 1080, 1920, C.sky) + g('clip-path="url(#pic)"',
+    P(.35, FAR) + P(.62, MID)
+    + P(1, rect(-900, 1440, 2900, 130, C.pave) + rect(-900, 1570, 2900, 22, '#2C4B76') + rect(-900, 1592, 2900, 900, C.road) + Array.from({ length: 14 }, (_, i) => rect(-860 + i * 210, 1716, 120, 14, C.sun, 4, 'opacity=".85"')).join('')
+      + s + spill + light + g('clip-path="url(#dr)"', who.inside) + door(t, open) + clock(t)
+      + rect(36, 1010, 14, 482, C.ink) + rect(22, 1480, 42, 14, C.ink, 4) + `<path d="M16 1010H70L60 940H26Z" fill="${C.sun}"/>` + rect(12, 926, 62, 14, C.ink, 4)
+      + who.s + who.top)) + words(t);
+}
+/** When feet touch the ground, for the sound. */
+window.steps = () => { const o = [], add = (stops, t0, a, b, x0 = 0) => { let last = null; for (let u = a; u < b; u += 1 / 120) { const w = walk(u, stops), n = Math.floor(w.x / 89); if (last !== null && n !== last && w.go > .35 && w.x > -40 && w.x < 1120) o.push([+(u + t0).toFixed(3), Math.round(w.x)]); last = n; } };
+  add([[0, 300, 240], [.55, 412], [1.35, 412], [3.3, 1290]], 0, 0, HOOK + .5); for (let k = 0; k < 5; k++) add([[-.7, -60 - (k > 2 ? -120 : 0), 300], [.62, STAND[k]], [1.3, STAND[k]], [1.72, BACK[k]], [2.12, BACK[k]], [3.0, 768], [4, 768]], at0(k), -.7, 3.1); for (let i = 0; i < 3; i++) add([[0, -110, 330], [1.75 - i * .28, 600 - i * 150], [2.5 - i * .42 + i * .16, 600 - i * 150], [3.0 - i * .42 + i * .16, i ? 740 - i * 150 : 768], [9, i ? 740 - i * 150 : 768]], OUT - .8 + i * .42, 0, 4); return o.sort((a, b) => a[0] - b[0]); };
+window.draw = draw; window.END = END; window.TIMES = { HOOK, STEP, OUT, END, FIX: [0, 1, 2, 3, 4].map(FIX), LIT: [0, 1, 2, 3, 4].map(LIT), at: [0, 1, 2, 3, 4].map(at0) };
+document.fonts.load('700 100px NP').then(() => { window.ready = true; draw(+(new URLSearchParams(location.search).get('t') ?? 0)); if (!location.search) { const b = performance.now(); (function f() { draw((performance.now() - b) / 1000 % END); requestAnimationFrame(f); })(); } });
+</script>
