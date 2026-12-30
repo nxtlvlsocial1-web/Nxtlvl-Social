@@ -45,7 +45,7 @@ DPIIT_FULL = ('the Department for Promotion of Industry and Internal Trade (DPII
 COMPANY['address'] = f"{COMPANY['street']}, {COMPANY['locality']}, {COMPANY['region']} {COMPANY['postcode']}"
 MAPS = 'https://www.google.com/maps/search/?api=1&query=' + __import__('urllib.parse').parse.quote('DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020')
 FOUNDERS = [('Shubhjeet Singh', 'Founder & CEO', 'Founder and Chief Executive Officer'), ('Rishabh Rana', 'Co-founder & CMO', 'Co-founder and Chief Marketing Officer')]
-TEAM = [('Lorenzo Plaza', 'CTO', 'Chief Technology Officer')]  # leadership who are not founders
+TEAM = [('Lorenzo Plazas', 'CTO', 'Chief Technology Officer')]  # leadership who are not founders
 INCORPORATED = bool(COMPANY['cin'])
 LEGAL_NAME = COMPANY['name'] if INCORPORATED else 'Nxtlvl Social'
 WE = f"{COMPANY['name']}, trading as Nxtlvl Social" if INCORPORATED else 'Nxtlvl Social'
@@ -809,7 +809,7 @@ def about():
     body = f'''
 <section class="frame" data-sec aria-labelledby="ph-h"><div class="ph">
   <div class="tile main" data-rise>{crumbs_html(crumbs)}<h1 id="ph-h">An AI startup from New Delhi</h1>
-    <p class="lead soft">Nxtlvl Social (Next Level Social) is an AI startup in New Delhi, a brand of Nxtlvl AI Private Limited, incorporated on 8 December 2026 and recognised as a startup by DPIIT, Government of India, the same month. Six AI agents and a senior team led by founder and CEO Shubhjeet Singh, co-founder and CMO Rishabh Rana and CTO Lorenzo Plaza run marketing, automation, creative, websites and software on one monthly plan.</p></div>
+    <p class="lead soft">Nxtlvl Social (Next Level Social) is an AI startup in New Delhi, a brand of Nxtlvl AI Private Limited, incorporated on 8 December 2026 and recognised as a startup by DPIIT, Government of India, the same month. Six AI agents and a senior team led by founder and CEO Shubhjeet Singh, co-founder and CMO Rishabh Rana and CTO Lorenzo Plazas run marketing, automation, creative, websites and software on one monthly plan.</p></div>
   <aside class="tile night aside" data-rise aria-labelledby="glance-h"><h2 id="glance-h">In short</h2><dl>
     <div><dt>What we are</dt><dd>An AI startup, founded in December 2026</dd></div><div><dt>What we do</dt><dd>Marketing, automation, creative production, websites and custom software</dd></div>
     <div><dt>How we work</dt><dd>Six AI agents do the volume work; people check it</dd></div><div><dt>How you pay</dt><dd>A monthly plan; cancel at the end of any month</dd></div>
@@ -845,7 +845,7 @@ def about():
         <p>Leads strategy, product and client work across Nxtlvl Social and nxtlvl.ai, and runs <a href="https://www.instagram.com/ai.nxtlvl/" rel="noopener" target="_blank">@ai.nxtlvl</a>, our page about AI tools: 13.7K followers in 42 posts, with collaborations with Klap, Creedom AI, YepAPI and FavStash.</p></div></div>
       <div class="tile founder" id="rishabh"><span class="fi" aria-hidden="true">RR</span><div><h3>Rishabh Rana</h3><p class="role">Co-founder &amp; CMO, Director, Nxtlvl AI Private Limited</p>
         <p>Leads marketing, brand and creative: campaigns, content and the edits we make for clients.</p></div></div>
-      <div class="tile founder" id="lorenzo"><span class="fi" aria-hidden="true">LP</span><div><h3>Lorenzo Plaza</h3><p class="role">Chief Technology Officer, Nxtlvl AI Private Limited</p>
+      <div class="tile founder" id="lorenzo"><span class="fi" aria-hidden="true">LP</span><div><h3>Lorenzo Plazas</h3><p class="role">Chief Technology Officer, Nxtlvl AI Private Limited</p>
         <p>Leads technology: the AI agent system, automation flows, integrations and the websites and software we build for clients.</p></div></div>
     </div>
     <p>Nxtlvl Social and nxtlvl.ai are brands of <strong>{e(COMPANY["name"])}</strong>, incorporated on 8 December 2026 under the Companies Act, 2013 (CIN {COMPANY["cin"]}), in the information technology sector, and is recognised as a startup by DPIIT, Government of India. Registered office: {e(COMPANY["address"])}. <a href="/guides/meet-the-founders-of-nxtlvl-social">Read more about the team</a>.</p>
@@ -865,7 +865,7 @@ def about():
 
 ABOUT_FAQ = [
     AGENCY_FAQ,
-    ('Who founded Nxtlvl Social?', ['Shubhjeet Singh (Founder and CEO) and Rishabh Rana (Co-founder and CMO) founded Nxtlvl Social; both are directors of Nxtlvl AI Private Limited. Lorenzo Plaza is Chief Technology Officer. The company was incorporated in New Delhi on 8 December 2026 (CIN ' + COMPANY['cin'] + ').']),
+    ('Who founded Nxtlvl Social?', ['Shubhjeet Singh (Founder and CEO) and Rishabh Rana (Co-founder and CMO) founded Nxtlvl Social; both are directors of Nxtlvl AI Private Limited. Lorenzo Plazas is Chief Technology Officer. The company was incorporated in New Delhi on 8 December 2026 (CIN ' + COMPANY['cin'] + ').']),
     ('Is Nxtlvl Social a DPIIT-recognised startup?', ['Yes. Nxtlvl AI Private Limited, the company behind Nxtlvl Social, was recognised as a startup by ' + DPIIT_FULL + ' in ' + COMPANY['dpiit'] + '. Recognition is given to young companies working on an innovative product or a scalable business model. Ours is the six-agent AI system and the Nxtlvl growth platform built on it.']),
     ('Where is Nxtlvl Social based?', ['The registered office is at DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020. The team works remote-first, with businesses across Delhi NCR, the rest of India and abroad, and shoots on location.']),
     ('Is Nxtlvl Social a product company or a service company?', ['Both, in that order. The product is the AI agent system: the workflows, the brand memory, the review loop and the integrations. Today we run it for clients as a monthly plan, which is how most businesses meet us. The same system is being built into the Nxtlvl growth platform, a self-serve AI tool a business will run on its own.']),
@@ -1496,7 +1496,7 @@ Nxtlvl Social is not a traditional agency. AI agents do the research, first draf
 - Bootstrapped: funded by its founders and by client revenue.
 - Registered office: {COMPANY['address']}.
 - Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers in December 2026) and Rishabh Rana (Co-founder & CMO).
-- Technology: Lorenzo Plaza, Chief Technology Officer, leads the AI agent system, automation and software builds.
+- Technology: Lorenzo Plazas, Chief Technology Officer, leads the AI agent system, automation and software builds.
 - In development: the Nxtlvl growth platform, an all-in-one AI workspace for social growth (trends, account audit, scripts, reel creation, scheduling, comment and DM automation) that also connects to AI assistants such as Claude through MCP; subscribers get early access.
 
 ## Work and collaborations

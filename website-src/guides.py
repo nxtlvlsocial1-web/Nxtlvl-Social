@@ -469,7 +469,7 @@ GUIDES = [
                 'The page is where the team tries hooks, formats and automations before using them in client work.']),
             ('Rishabh Rana, co-founder and CMO', [
                 'Rishabh is co-founder, Chief Marketing Officer and a director of the company. He leads marketing, brand and creative work: campaigns, content plans and the edits the studio produces for clients.']),
-            ('Lorenzo Plaza, CTO', [
+            ('Lorenzo Plazas, CTO', [
                 'Lorenzo is the company\'s Chief Technology Officer. He leads technology: the AI agent system, the automation flows and integrations with WhatsApp, Instagram, Meta and Google, and the websites and custom software the team builds for clients.']),
             ('What they are building', [
                 'Nxtlvl Social runs marketing, automation, creative, websites and software for businesses on one monthly plan. Six specialist AI agents (Content, Reply, Ads, Edit, SEO and Report) handle research, drafts, first replies and reporting. People set the strategy, direct the creative and check content, campaigns and reports before they go out. Because the agents do the hours-heavy work, the same scope needs fewer paid hours, and every quote comes in writing after a free 20-minute call. <a href="/technology">How the system works</a>.',
@@ -480,7 +480,7 @@ GUIDES = [
         faqs=[
             ('Who is the founder of Nxtlvl Social?', ['Shubhjeet Singh is the founder and CEO of Nxtlvl Social and nxtlvl.ai.']),
             ('Who is the CMO of Nxtlvl Social?', ['Rishabh Rana is co-founder and Chief Marketing Officer, and a director of Nxtlvl AI Private Limited.']),
-            ('Who is the CTO of Nxtlvl Social?', ['Lorenzo Plaza is the Chief Technology Officer of Nxtlvl AI Private Limited, the company behind Nxtlvl Social. He leads the AI agent system, automation and software builds.']),
+            ('Who is the CTO of Nxtlvl Social?', ['Lorenzo Plazas is the Chief Technology Officer of Nxtlvl AI Private Limited, the company behind Nxtlvl Social. He leads the AI agent system, automation and software builds.']),
             ('Is Nxtlvl Social a registered company?', ['Nxtlvl Social is a brand of Nxtlvl AI Private Limited, incorporated in India on 8 December 2026, CIN U62011DL2026PTC473248. The company is recognised as a startup by DPIIT, Government of India.']),
             ('Where is Nxtlvl Social based?', ['The registered office is at DLF Prime Tower, Okhla Industrial Area Phase I, New Delhi 110020. The team works remote-first across India.']),
         ],

@@ -19,7 +19,7 @@ compares us with.
 | Specialties | 13, with no automation, WhatsApp, SEO/AEO or software | These are the words LinkedIn search matches. The services we most want to sell are missing. | The 20 in section 2 |
 | Page name | Nxtlvlsocial.AI | Reads as a web address. The website, Instagram and the schema Google reads all say "Nxtlvl Social". | Your call: see the note below |
 | Posts | Last post 8 to 9 months ago, 2 to 4 reactions each | A buyer who checks the page sees a company that looks inactive. | Section 5 and the ready posts in section 6 |
-| People | 2 employees listed | Lorenzo Plaza (CTO) is not linked to the page. | Section 4 |
+| People | 2 employees listed | Lorenzo Plazas (CTO) is not linked to the page. | Section 4 |
 | Followers | 399 | Small, and a page cannot grow from posting alone. | Section 5: founder-led posting and monthly invitations |
 | Industry | Technology, Information and Internet | Correct for an AI startup. | Keep |
 | Size, founded | 2 to 10 employees, 2026 | Correct. | Keep |
@@ -234,7 +234,7 @@ An agency charges for people's hours. Research, first drafts, first replies and 
 Three of us run it:
 1. Shubhjeet Singh, Founder & CEO
 2. Rishabh Rana, Co-founder & CMO
-3. Lorenzo Plaza, CTO
+3. Lorenzo Plazas, CTO
 
 Next we are building the Nxtlvl growth platform: one workspace for trends, scripts, reels, scheduling and DM automation. It is in development.
 

@@ -26,7 +26,7 @@ Reference for anyone working on Nxtlvl material.
 | --- | --- |
 | Shubhjeet Singh | Founder & CEO |
 | Rishabh Rana | Co-founder & CMO |
-| Lorenzo Plaza | CTO |
+| Lorenzo Plazas | CTO |
 
 General inbox: connect@nxtlvlsocial.ai. Personal contact details stay out of this public repo.
 
