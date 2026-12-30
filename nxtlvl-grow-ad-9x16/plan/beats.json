@@ -1,3 +1,20 @@
-{"cut": 4.6, "caption": 5.05, "motion": 5.6, "d3": 6.15, "colour": 6.75, "ribbon": 8.0, "growth": 9.3, "auto": 10.3,
- "creators": 13.55, "businesses": 14.15, "agencies": 14.85, "block": 15.75, "shrink": 16.7, "badge": 16.95,
- "dm": 18.15, "type": 18.6, "send": 19.7, "logo": 20.5}
+{
+ "cut": 4.15,
+ "caption": 4.82,
+ "motion": 5.36,
+ "d3": 5.95,
+ "colour": 6.65,
+ "ribbon": 8.0,
+ "growth": 9.25,
+ "auto": 10.1,
+ "creators": 13.3,
+ "businesses": 14.05,
+ "agencies": 14.72,
+ "block": 15.7,
+ "shrink": 16.55,
+ "badge": 16.98,
+ "dm": 17.98,
+ "type": 18.75,
+ "send": 19.75,
+ "logo": 20.5
+}

@@ -25,6 +25,7 @@ ap.add_argument("--frames", default="1-660")
 ap.add_argument("--pct", type=int, default=100)
 ap.add_argument("--samples", type=int, default=48)
 ap.add_argument("--noblur", action="store_true")
+ap.add_argument("--cpu", action="store_true", help="CPU layout stills on a machine without a GPU")
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 
@@ -88,10 +89,11 @@ def bake(idb, dpath, vals, interp=1):
         raise ValueError(dpath)
     setattr(tgt, prop, setv)
     idb.keyframe_insert(dpath, frame=1)
-    ad = idb.animation_data
+    ad = idb.animation_data  # an object and its data share one action in 4.5: use this slot's own curves
+    curves = ad.action.layers[0].strips[0].channelbag(ad.action_slot).fcurves
     for i in range(len(setv) if multi else 1):
         ch = [v[i] for v in vals] if multi else [float(v) for v in vals]
-        fc = next(c for c in ad.action.fcurves if c.data_path == dpath and (not multi or c.array_index == i))
+        fc = next(c for c in curves if c.data_path == dpath and (not multi or c.array_index == i))
         if max(ch) - min(ch) < 1e-7:
             continue
         kp = fc.keyframe_points
@@ -247,7 +249,7 @@ FONT = None
 def text(name, s, size, m, parent=None, ext=.012, align="CENTER", loc=(0, 0, 0)):
     c = bpy.data.curves.new(name, "FONT")
     c.body, c.font, c.size, c.extrude, c.bevel_depth, c.bevel_resolution = s, FONT, size, ext, .0025, 2
-    c.align_x, c.align_y, c.space_character = align, "CENTER", .97
+    c.align_x, c.align_y, c.space_character = align, "CENTER", 1.035
     ob = bpy.data.objects.new(name, c)
     bpy.context.collection.objects.link(ob)
     c.materials.append(m)
@@ -307,7 +309,8 @@ WHITE = mat("White", "#eef1f8", .35, coat=.3)
 DARK = mat("Dark", "#0b1024", .3, .1)
 METAL = mat("Metal", "#39415c", .28, .9)
 GLASS = mat("Glass", "#04060d", .06, coat=1)
-OR = mat("Orange", ORANGE, .35, emit=ORANGE, strength=.85, coat=.4)
+ODK = "#7a3405"
+OR = mat("Orange", ODK, .35, emit=ORANGE, strength=.82, coat=.3)
 NAVYT = mat("NavyText", "#0c1430", .5)
 WHITET = mat("WhiteText", "#ffffff", .5, emit="#ffffff", strength=.8)
 
@@ -327,23 +330,28 @@ nt = STUDIO.node_tree
 geo, sub, ln, rmp = (nt.nodes.new(x) for x in ("ShaderNodeNewGeometry", "ShaderNodeVectorMath", "ShaderNodeVectorMath", "ShaderNodeMapRange"))
 sub.operation, ln.operation = "SUBTRACT", "LENGTH"
 rmp.inputs["From Min"].default_value, rmp.inputs["From Max"].default_value = 0, 5.5
-rmp.inputs["To Min"].default_value, rmp.inputs["To Max"].default_value = .62, .16
+rmp.inputs["To Min"].default_value, rmp.inputs["To Max"].default_value = 1.05, .52
 rmp.interpolation_type = "SMOOTHERSTEP"
 nt.links.new(geo.outputs["Position"], sub.inputs[0])
 nt.links.new(sub.outputs[0], ln.inputs[0])
 nt.links.new(ln.outputs["Value"], rmp.inputs["Value"])
 pb = nt.nodes["Principled BSDF"]
 pb.inputs["Emission Color"].default_value = lin("#1c2c66")
+sepn, msp = nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeMath")  # sheen on the floor, none on the wall
+msp.operation, msp.inputs[1].default_value = "MULTIPLY", .3
+nt.links.new(geo.outputs["Normal"], sepn.inputs[0])
+nt.links.new(sepn.outputs["Z"], msp.inputs[0])
+nt.links.new(msp.outputs[0], pb.inputs["Specular IOR Level"])
 nt.links.new(rmp.outputs["Result"], pb.inputs["Emission Strength"])
 
 
 # ---------- camera ----------
 def cam_state(t):
     pos = path(t, [(0, (.34, -5.15, .16)), (3.0, (.06, -4.5, .06)), (3.9, (-.12, -5.25, .02)), (7.9, (.16, -5.0, -.02)), (8.55, (.1, -4.95, .1)),
-                   (10.3, (-.12, -5.0, 2.0)), (12.9, (.12, -4.7, 1.98)), (13.75, (-.1, -7.7, .5)), (17.75, (.12, -7.2, .34)),
-                   (18.4, (.1, -5.1, 7.02)), (21.0, (0, -4.75, 7.0))])
+                   (10.3, (-.12, -5.0, 2.0)), (12.55, (.12, -4.7, 1.98)), (13.4, (-.1, -7.7, .5)), (17.65, (.12, -7.2, .34)),
+                   (18.25, (.1, -5.1, 7.02)), (21.0, (0, -4.75, 7.0))])
     aim = path(t, [(0, (0, 0, .02)), (3.0, (0, 0, .03)), (3.9, (0, 0, -.2)), (7.9, (0, 0, -.2)), (8.55, (0, 0, -.05)), (10.3, (0, 0, 2.0)),
-                   (12.9, (0, 0, 1.95)), (13.75, (0, 0, .13)), (17.75, (0, 0, .1)), (18.4, (0, 0, 7.0)), (21.0, (0, 0, 7.0))])
+                   (12.55, (0, 0, 1.95)), (13.4, (0, 0, .13)), (17.65, (0, 0, .1)), (18.25, (0, 0, 7.0)), (21.0, (0, 0, 7.0))])
     s = B["block"] + .3  # the grey block lands: a short, heavy shake
     if t > s:
         a = .05 * math.exp(-(t - s) * 7) * math.sin((t - s) * 62)
@@ -382,7 +390,7 @@ def area(name, loc, size, energy, col):
 
 
 area("Key", (-3.4, -4.4, 3.0), 3.6, 330, "#eef2ff")
-area("Rim", (2.7, 2.6, 1.9), 2.2, 420, ORANGE)
+area("Rim", (2.7, 2.6, 1.9), 2.2, 260, ORANGE)
 area("RimL", (-3.0, 2.8, .8), 1.6, 130, ORANGE)
 
 
@@ -417,10 +425,10 @@ def fl(t, p=0, a=.018):
 
 
 anim(hero,
-     loc=lambda t: (0, 0, fl(t) * (1 - seg(t, 12.7, 13.2)) + path(t, [(3.0, 0.), (3.7, .13), (7.9, .13), (8.5, 0.), (12.7, 0.), (13.1, -.02)]) + hop(t, B["businesses"])),
+     loc=lambda t: (0, 0, fl(t) * (1 - seg(t, 12.55, 13.0)) + path(t, [(3.0, 0.), (3.7, .13), (7.9, .13), (8.5, 0.), (12.55, 0.), (12.95, -.02)]) + hop(t, B["businesses"])),
      rot=lambda t: (path(t, [(0, 4.), (3, 1.), (3.7, -3.), (8, 0.)]), 0,
                     path(t, [(0, 17.), (3, 8.), (4.0, -7.), (7.9, 6.), (8.6, -5.), (10.3, 6.), (13.0, 0.)]) + 5 * math.exp(-max(0, t - B["colour"]) * 6) * math.sin(max(0, t - B["colour"]) * 22)))
-msock(hero_m, "Emission Strength", lambda t: .95 + .5 * math.exp(-max(0, t - B["colour"] - .2) * 5) * (t > B["colour"] + .2) - .75 * (seg(t, 12.9, 13.1) - seg(t, B["businesses"] - .05, B["businesses"] + .12)))
+msock(hero_m, "Emission Strength", lambda t: .95 + .5 * math.exp(-max(0, t - B["colour"] - .2) * 5) * (t > B["colour"] + .2) - .75 * (seg(t, 12.7, 12.95) - seg(t, B["businesses"] - .05, B["businesses"] + .12)))
 
 # ---------- shot 1 and 3: the graph line, the counter, the growth ribbon ----------
 gl = [(-.8, 0, -.985), (-.55, 0, -.975), (-.35, 0, -.992), (-.1, 0, -.98), (.15, 0, -.99), (.4, 0, -.98), (.62, 0, -.985), (.8, 0, -.985)]
@@ -441,7 +449,7 @@ sp.use_cyclic_u = True
 profo = bpy.data.objects.new("prof", pr)
 bpy.context.collection.objects.link(profo)
 profo.hide_render = True
-RIB = mat("Ribbon", ORANGE, .25, emit=ORANGE, strength=1.15, coat=.6)
+RIB = mat("Ribbon", ODK, .25, emit=ORANGE, strength=.95, coat=.5)
 RP = [(-.85, 0, -.985), (-.4, 0, -.985), (.1, 0, -.985), (.62, 0, -.985), (1.0, .02, -.8), (.98, .3, -.2), (.55, .62, .55), (-.3, .62, 1.0),
       (-.85, .3, 1.35), (-.6, .1, 1.85), (.1, .05, 2.02), (.5, 0, 2.3), (.62, 0, 2.62), (.66, 0, 2.8)]
 rib = curve("Ribbon", RP, RIB, prof=profo, res=40)
@@ -452,14 +460,14 @@ def rib_end(t):
 
 
 bake(rib.data, "bevel_factor_end", [rib_end(t) for t in T])
-bake(rib.data, "bevel_factor_start", [io(seg(t, 12.75, 13.25)) for t in T])
+bake(rib.data, "bevel_factor_start", [path(t, [(B["auto"] - .35, 0.), (B["auto"] + .45, .86), (12.5, .86), (12.85, 1.)]) for t in T])
 vis(rib, B["ribbon"], 13.25)
 
 cnt = empty("Counter")
 CM = mat("CounterM", "#9aa3b8", .4, emit="#9aa3b8", strength=.35)
 for sock in ("Base Color", "Emission Color"):
-    msock(CM, sock, lambda t: mix(lin("#aab2c6"), lin(ORANGE), io(seg(t, B["ribbon"] + .1, B["ribbon"] + .5))))
-msock(CM, "Emission Strength", lambda t: lerp(.45, 1.1, io(seg(t, B["ribbon"] + .1, B["ribbon"] + .5))))
+    msock(CM, sock, lambda t, sock=sock: mix(lin("#aab2c6"), lin(ORANGE if sock[0] == "E" else ODK), io(seg(t, B["ribbon"] + .1, B["ribbon"] + .5))))
+msock(CM, "Emission Strength", lambda t: lerp(.45, .9, io(seg(t, B["ribbon"] + .1, B["ribbon"] + .5))))
 
 
 def count(t):
@@ -475,16 +483,16 @@ while f < N:
     bake(o, "hide_render", [not (f <= i < g) or T[i] > 13.0 or 3.35 < T[i] < 7.75 for i in range(N)], interp=0)
     f = g
 anim(cnt,
-     loc=lambda t: mix((.53, -.06, -.82 - 1.2 * (io(seg(t, 3.0, 3.5)) - io(seg(t, 7.6, 8.0)))), (-.42, -.12, 2.5), io(seg(t, B["ribbon"] + .45, B["growth"] + .85))),
-     scale=lambda t: lerp(1, 1.5, io(seg(t, B["ribbon"] + .45, B["growth"] + .85))) * (1 - io(seg(t, 12.6, 12.95))) + 1e-4)
+     loc=lambda t: (.53, -.06, -.82 - 1.2 * (io(seg(t, 3.0, 3.5)) - io(seg(t, 7.6, 8.0)))) if t < B["growth"] else (-.4, -.12, 2.5),
+     scale=lambda t: (1 - io(seg(t, B["ribbon"] + .4, B["ribbon"] + .6)) if t < B["growth"] else 1.5 * back(seg(t, B["growth"] + .3, B["growth"] + .65), 1.8)) * (1 - io(seg(t, 12.6, 12.85))) + 1e-4)
 
 # hearts and comments rising from the phone
 rnd = random.Random(4)
-for i in range(16):
+for i in range(15):
     h = i % 3 != 2
     ob = slab(f"up{i}", heart_pts(rnd.uniform(.05, .085)) if h else bubble_pts(.17, .11, .045, -1), .035, OR if h else WHITE, None, .01)
-    t0 = B["ribbon"] + .45 + i * .15
-    x0, x1, y0, ph, life = rnd.uniform(-.25, .25), rnd.uniform(-.8, .8), rnd.uniform(-.5, -.18), rnd.uniform(0, 6), rnd.uniform(1.5, 2.0)
+    t0 = B["ribbon"] + .4 + i * .09
+    x0, x1, y0, ph, life = rnd.uniform(-.25, .25), rnd.uniform(-.8, .8), rnd.uniform(-.5, -.18), rnd.uniform(0, 6), rnd.uniform(1.05, 1.35)
     anim(ob, loc=lambda t, t0=t0, x0=x0, x1=x1, y0=y0, ph=ph, life=life: (lerp(x0, x1, out3(seg(t, t0, t0 + life))) + .05 * math.sin(3 * t + ph), y0, lerp(-.3, 1.75, seg(t, t0, t0 + life) ** 1.25)),
          rot=lambda t, ph=ph: (0, 16 * math.sin(2.4 * t + ph), 28 * math.sin(1.9 * t + ph)),
          scale=lambda t, t0=t0, life=life: back(seg(t, t0, t0 + .3)) * (1 - io(seg(t, t0 + life - .35, t0 + life))) + 1e-4)
@@ -495,40 +503,41 @@ LINE = mat("Line", ORANGE, .5, emit=ORANGE, strength=.9)
 SK = mat("Sk", "#a3abc0", .6)
 CHK = image_mat("Chk", os.path.join(IMG, "ic_check.png"), 1., tint="#0c1430")
 ROWS = [B["auto"] + .38 * i for i in range(3)]
+go = lambda t, i: 1 - io(seg(t, 12.45 + .05 * i, 12.7 + .05 * i))
 for i, t0 in enumerate(ROWS):
-    z = 1.86 - .43 * i
-    inn = slab(f"in{i}", bubble_pts(.66, .28, .1, -1), .06, WHITE, None, .02)
-    prim("primitive_uv_sphere_add", "av", GREY, inn, radius=.062, location=(-.21, -.03, 0), scale=(1, .35, 1))
-    for q, (ln_, dz) in enumerate(((.3, .045), (.2, -.045))):
+    z = 1.9 - .4 * i
+    inn = slab(f"in{i}", bubble_pts(.56, .27, .1, -1), .06, WHITE, None, .02)
+    prim("primitive_uv_sphere_add", "av", GREY, inn, radius=.062, location=(-.17, -.03, 0), scale=(1, .35, 1))
+    for q, (ln_, dz) in enumerate(((.27, .045), (.17, -.045))):
         b = box("sk", ln_, .034, .012, .016, SK, inn, .003)
-        b.location = (-.105 + ln_ / 2, -.034, dz)
-    anim(inn, loc=lambda t, t0=t0, z=z: (lerp(-1.7, -.6, back(seg(t, t0, t0 + .36), 1.1)), -.32, z + fl(t, z * 5, .012)),
-         rot=lambda t, t0=t0: (0, 0, 24 * (1 - out3(seg(t, t0, t0 + .45)))))
+        b.location = (-.075 + ln_ / 2, -.034, dz)
+    anim(inn, loc=lambda t, t0=t0, z=z: (lerp(-1.7, -.5, back(seg(t, t0, t0 + .36), 1.1)), -.32, z + fl(t, z * 5, .012)),
+         rot=lambda t, t0=t0: (0, 0, 24 * (1 - out3(seg(t, t0, t0 + .45)))), scale=lambda t, i=i: go(t, i) + 1e-4)
     ta = t0 + .32
     nd = prim("primitive_uv_sphere_add", f"node{i}", OR, None, radius=.065, segments=40, ring_count=20)
-    anim(nd, loc=lambda t, z=z: (-.08, -.32, z), scale=lambda t, ta=ta: back(seg(t, ta - .2, ta), 2.4) * (1 + .55 * math.exp(-max(0, t - ta) * 9) * (t > ta)) + 1e-4)
+    anim(nd, loc=lambda t, z=z: (-.02, -.32, z), scale=lambda t, ta=ta, i=i: go(t, i) * back(seg(t, ta - .2, ta), 2.4) * (1 + .55 * math.exp(-max(0, t - ta) * 9) * (t > ta)) + 1e-4)
     rg = prim("primitive_torus_add", f"ring{i}", LINE, None, major_radius=.12, minor_radius=.007, rotation=(math.radians(90), 0, 0))
-    bake(rg, "location", [(-.08, -.32, z) for t in T])
+    bake(rg, "location", [(-.02, -.32, z) for t in T])
     anim(rg, scale=lambda t, ta=ta: lerp(.4, 1.5, out3(seg(t, ta, ta + .5))) * (seg(t, ta, ta + .02)) * (1 - seg(t, ta + .42, ta + .5)) + 1e-4)
-    for a, b, s0 in ((-.27, -.145, ta - .15), (-.015, .13, ta + .02)):
+    for a, b, s0 in ((-.215, -.09, ta - .15), (.05, .19, ta + .02)):
         ln2 = box("ln", 1, .012, .012, .004, LINE, None, .001)
         anim(ln2, loc=lambda t, a=a, b=b, z=z, s0=s0: (lerp(a, (a + b) / 2, seg(t, s0, s0 + .1)), -.32, z),
              scale=lambda t, a=a, b=b, s0=s0: ((b - a) * seg(t, s0, s0 + .1) + 1e-4, 1, 1 if t > s0 else 1e-4))
-        vis(ln2, s0, 13)
-    rep = slab(f"rep{i}", bubble_pts(.6, .28, .1, 1), .06, OR, None, .02)
-    for q, (ln_, dz) in enumerate(((.27, .045), (.18, -.045))):
+        vis(ln2, s0, 12.5 + .05 * i)
+    rep = slab(f"rep{i}", bubble_pts(.55, .27, .1, 1), .06, OR, None, .02)
+    for q, (ln_, dz) in enumerate(((.23, .045), (.15, -.045))):
         b = box("sk", ln_, .034, .012, .016, NAVYT, rep, .003)
-        b.location = (-.21 + ln_ / 2, -.034, dz)
+        b.location = (-.2 + ln_ / 2, -.034, dz)
     c = slab("chk", rr_pts(.17, .17, .01), 0, CHK, rep)
-    c.location = (.19, -.034, 0)
-    anim(rep, loc=lambda t, z=z, ta=ta: (lerp(.15, .47, out3(seg(t, ta + .08, ta + .36))), -.32, z + fl(t, z * 5, .012)),
-         scale=lambda t, ta=ta: back(seg(t, ta + .08, ta + .36), 2.2) + 1e-4)
+    c.location = (.165, -.034, 0)
+    anim(rep, loc=lambda t, z=z, ta=ta: (lerp(.2, .48, out3(seg(t, ta + .08, ta + .36))), -.32, z + fl(t, z * 5, .012)),
+         scale=lambda t, ta=ta, i=i: go(t, i) * back(seg(t, ta + .08, ta + .36), 2.2) + 1e-4)
     for o in (inn, nd, rg, rep):
         vis(o, t0 - .02, 13.0)
 
 # ---------- shot 2: the clip unrolls into a glowing timeline ----------
 tl = empty("TL")
-anim(tl, loc=lambda t: (0, -.5, path(t, [(3.05, -2.1), (3.6, -.93), (7.75, -.93), (8.2, -2.3)]) + fl(t, 2, .008)), rot=lambda t: (-17, 0, path(t, [(3.0, 9.), (7.9, -6.)])))
+anim(tl, loc=lambda t: (0, -.5, path(t, [(3.0, -2.1), (3.5, -.95), (7.75, -.93), (8.2, -2.3)]) + fl(t, 2, .008)), rot=lambda t: (-17, 0, path(t, [(3.0, 9.), (7.9, -6.)])))
 panel = box("Panel", 1.74, .74, .05, .07, mat("Panel", "#18244d", .38, coat=.3), tl, .014)
 for i in range(25):
     b = box("tick", .006, .05 if i % 4 == 0 else .026, .004, .002, GREY, tl, .0005)
@@ -539,9 +548,9 @@ BX = [-.6 + i * (BW + GAP) for i in range(4)]
 for i, (key, ic) in enumerate(zip(("cut", "caption", "motion", "d3"), ("scissors", "captions", "spline", "box"))):
     g = box("ghost", BW, .27, .012, .045, GH, tl, .003)
     g.location = (BX[i], -.028, .125)
-    bm_ = mat("Blk" + key, ORANGE, .32, emit=ORANGE, strength=.8, coat=.5)
+    bm_ = mat("Blk" + key, ODK, .32, emit=ORANGE, strength=.8, coat=.4)
     hit = B[key]
-    msock(bm_, "Emission Strength", lambda t, hit=hit: .8 + 1.5 * math.exp(-max(0, t - hit) * 8) * (t >= hit))
+    msock(bm_, "Emission Strength", lambda t, hit=hit: .8 + .3 * math.exp(-max(0, t - hit) * 6) * (t >= hit))
     bl = box("block" + key, BW, .27, .11, .05, bm_, tl, .02)
     im = image_mat("ic" + ic, os.path.join(IMG, f"ic_{ic}.png"), 1., tint="#ffffff")
     p = slab("icp", rr_pts(.225, .225, .01), 0, im, bl)
@@ -593,12 +602,12 @@ ks.use_relative = False
 for kb in ks.key_blocks:
     kb.interpolation = "KEY_LINEAR"
 fr0, fr1 = ks.key_blocks[0].frame, ks.key_blocks[-1].frame
-bake(ks, "eval_time", [lerp(fr0, fr1, io(seg(t, 3.45, 4.4))) for t in T])
+bake(ks, "eval_time", [lerp(fr0, fr1, io(seg(t, 3.3, 4.05))) for t in T])
 anim(st, loc=lambda t: mix((.8, .35, 1.0), (0, -.045, -.185), io(seg(t, 3.0, 3.5))),
      scale=lambda t: lerp(.3, 1, io(seg(t, 3.0, 3.4))), rot=lambda t: (0, 0, 0))
 vis(st, 3.0, 8.25)
 ph_ = box("Playhead", .012, .76, .02, .005, WHITET, tl, .003)
-anim(ph_, loc=lambda t: (lerp(-.8, .8, io(seg(t, 4.3, 7.7))), -.16, 0))
+anim(ph_, loc=lambda t: (lerp(-.8, .8, io(seg(t, 4.0, 7.7))), -.16, 0))
 phc = box("PlayCap", .06, .07, .03, .018, WHITET, ph_, .006)
 phc.location = (0, 0, .37)
 for o in tl.children:
@@ -610,21 +619,21 @@ PED = mat("Ped", "#1d2a57", .75)
 left, left_m = phone("PLeft", os.path.join(SD, "left", "0380.jpg"), (380, 181))
 right, right_m = phone("PRight", os.path.join(SD, "right", "0380.jpg"), (380, 181))
 for e, m_, x, key, yaw in ((left, left_m, -.96, "creators", 11), (right, right_m, .96, "agencies", -11)):
-    anim(e, loc=lambda t, x=x, key=key: (x, .3, -.13 + hop(t, B[key]) - 2.2 * (1 - io(seg(t, 12.7, 13.3)))), rot=lambda t, yaw=yaw: (0, 0, yaw))
+    anim(e, loc=lambda t, x=x, key=key: (x, .3, -.13 + hop(t, B[key]) - 2.2 * (1 - io(seg(t, 12.55, 13.15)))), rot=lambda t, yaw=yaw: (0, 0, yaw))
     msock(m_, "Emission Strength", lambda t, key=key: lerp(.12, 1.0, seg(t, B[key] - .05, B[key] + .12)))
-    vis(e, 12.7, 18.35)
+    vis(e, 12.55, 18.35)
 for x, y, top in ((-.96, .3, -.92), (0, 0, -.81), (.96, .3, -.92)):
     c = prim("primitive_cylinder_add", "ped", PED, None, False, radius=.43, depth=1.2, vertices=96)
     b = c.modifiers.new("b", "BEVEL")
     b.width, b.segments, b.limit_method = .025, 4, "ANGLE"
     for p in c.data.polygons:
         p.use_smooth = len(p.vertices) == 4
-    anim(c, loc=lambda t, x=x, y=y, top=top: (x, y, top - .6 - 1.3 * (1 - io(seg(t, 12.6, 13.2)))))
-    vis(c, 12.6, 18.35)
+    anim(c, loc=lambda t, x=x, y=y, top=top: (x, y, top - .6 - 1.3 * (1 - io(seg(t, 12.45, 13.05)))))
+    vis(c, 12.45, 18.35)
 
 
 def pop(t, b):
-    return back(seg(t, b - .08, b + .3), 2.3) * (1 - io(seg(t, 17.6, 17.85))) + 1e-4
+    return back(seg(t, b - .08, b + .3), 2.3) * (1 - io(seg(t, 17.75, 17.95))) + 1e-4
 
 
 rl = empty("RingLight", None, (-.96, .5, .72))
@@ -663,33 +672,33 @@ vis(fo, B["agencies"] - .1, 18.35)
 
 # the heavy grey block, then the light orange badge
 bk = box("Big", 1.62, .82, .75, .05, mat("Concrete", "#6b7180", .85), None, .03)
-text("BigT", "Big agency", .235, mat("BigTx", "#2a2f3d", .7), bk, .012, loc=(0, -.385, 0))
+text("BigT", "Big agency", .235, mat("BigTx", "#e9ecf4", .6, emit="#e9ecf4", strength=.25), bk, .012, loc=(0, -.385, 0))
 land = B["block"] + .3
 anim(bk, loc=lambda t: (0, -1.75, lerp(3.6, FLOOR + .41, seg(t, B["block"], land) ** 2.2) + .28 * io(seg(t, B["shrink"], B["badge"]))),
      rot=lambda t: (0, 0, lerp(0, 90, io(seg(t, B["shrink"], B["badge"] + .05)))),
      scale=lambda t: 1 - .9 * io(seg(t, B["shrink"], B["badge"] + .02)))
 vis(bk, B["block"], B["badge"] + .02)
-bd = box("Badge", 1.72, .4, .1, .195, mat("BadgeM", ORANGE, .3, emit=ORANGE, strength=1.0, coat=.6), None, .03)
-text("BadgeT", "Budget-friendly", .2, NAVYT, bd, .008, loc=(0, -.055, 0))
-anim(bd, loc=lambda t: (0, -1.85, lerp(-.95, -.74, back(seg(t, B["badge"], B["badge"] + .4), 1.5)) + .03 * math.sin((t - B["badge"]) * 3)),
+bd = box("Badge", 1.5, .36, .1, .175, mat("BadgeM", ODK, .3, emit=ORANGE, strength=.9, coat=.4), None, .03)
+text("BadgeT", "Budget-friendly", .18, NAVYT, bd, .008, loc=(0, -.055, 0))
+anim(bd, loc=lambda t: (0, -1.85, lerp(-1.1, -.9, back(seg(t, B["badge"], B["badge"] + .4), 1.5)) + .03 * math.sin((t - B["badge"]) * 3)),
      rot=lambda t: (0, 3 * math.sin((t - B["badge"]) * 2.2), 7 * math.sin((t - B["badge"]) * 1.7)),
      scale=lambda t: back(seg(t, B["badge"], B["badge"] + .34), 2.4) + 1e-4)
 vis(bd, B["badge"], 18.35)
 
 # ---------- shot 5: DM box, ribbon, logo ----------
 Z5 = 7.0
-dm = box("DM", 1.62, .42, .11, .205, mat("DMm", ORANGE, .3, emit=ORANGE, strength=.95, coat=.6), None, .03)
+dm = box("DM", 1.62, .42, .11, .205, mat("DMm", ODK, .3, emit=ORANGE, strength=.88, coat=.3), None, .03)
 send = B["send"]
 anim(dm, loc=lambda t: (lerp(2.4, 0, back(seg(t, B["dm"], B["dm"] + .5), 1.1)), 0, Z5 - .12 + fl(t, 0, .01)),
-     rot=lambda t: (0, 0, -35 * (1 - out3(seg(t, B["dm"], B["dm"] + .6)))),
+     rot=lambda t: (0, 0, -20 * (1 - out3(seg(t, B["dm"], B["dm"] + .6)))),
      scale=lambda t: (1 - .06 * math.sin(math.pi * seg(t, send - .14, send + .02))) * (1 - io(seg(t, send + .02, send + .3))) + 1e-4)
-xs = [-.6, -.375, -.15, .1]
+xs = [-0.559, -0.359, -0.158, 0.087]
 for i, chh in enumerate("GROW"):
-    o = text("ltr" + chh, chh, .275, NAVYT, dm, .008, loc=(0, 0, 0))
+    o = text("ltr" + chh, chh, .29, NAVYT, dm, .008, loc=(0, 0, 0))
     ti = B["type"] + i * .11
     anim(o, loc=lambda t, i=i: (xs[i], -.06, 0), rot=lambda t: (90, 0, 0), scale=lambda t, ti=ti: back(seg(t, ti, ti + .16), 2.4) + 1e-4)
 cu = box("cur", .018, .24, .01, .006, NAVYT, dm, .002)
-anim(cu, loc=lambda t: (-.7 + (0 if t < B["type"] else [.23, .445, .68, .96][min(3, int((t - B["type"]) / .11))]), -.058, 0),
+anim(cu, loc=lambda t: (-.68 if t < B["type"] else [-0.434, -0.239, -0.033, 0.253][min(3, int((t - B["type"]) / .11))], -.058, 0),
      scale=lambda t: 1e-4 if (t > B["type"] + .5 and (t - B["type"]) % .5 > .25) or t > send - .1 else 1)
 sb = prim("primitive_cylinder_add", "sb", NAVYT, dm, True, radius=.145, depth=.03, vertices=72, rotation=(math.radians(90), 0, 0), location=(.6, -.055, 0))
 anim(sb, scale=lambda t: 1 - .2 * math.sin(math.pi * seg(t, send - .16, send + .02)))
@@ -698,7 +707,7 @@ sa.location = (.6, -.073, 0)
 vis(dm, B["dm"], send + .32)
 
 LG = json.load(open(os.path.join(IMG, "logo_polys.json")))
-LS, LC = .66, (.03, Z5 - .12)
+LS, LC = .7, (-.07, Z5 - .12)
 
 
 def lg(p):
@@ -717,7 +726,7 @@ vis(r2, send + .06, t1 + .24)
 
 def fade_mat(name, col, strength):
     """Logo trail: solid at the star end, fading to nothing at the tail (mesh UVs run along the diagonal)."""
-    m = mat(name, col, .35, emit=col, strength=strength)
+    m = mat(name, "#000000", .6, emit=col, strength=strength)
     nt = m.node_tree
     uvn, sepx, add, mr = (nt.nodes.new(x) for x in ("ShaderNodeUVMap", "ShaderNodeSeparateXYZ", "ShaderNodeMath", "ShaderNodeMapRange"))
     nt.links.new(uvn.outputs[0], sepx.inputs[0])
@@ -746,7 +755,8 @@ vis(so, t1 - .05, 23)
 
 # ---------- render ----------
 r = sc.render
-r.engine = "BLENDER_EEVEE_NEXT"
+r.engine = "CYCLES" if A.cpu else "BLENDER_EEVEE_NEXT"
+sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces = A.samples, True, 4
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, A.pct
 r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.compression = "PNG", "RGB", 40
 sc.view_settings.view_transform, sc.view_settings.look = "Standard", "None"
