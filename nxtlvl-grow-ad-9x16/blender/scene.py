@@ -295,7 +295,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.frame_start, sc.frame_end = 1, N
 sc.render.fps = FPS
-FONT = bpy.data.fonts.load(os.path.join(HERE, "assets", "fonts", "Archivo-ExtraBold-112.ttf"))
+FONT = bpy.data.fonts.load(os.path.join(HERE, "assets", "fonts", "Bricolage-ExtraBold.ttf"))
 w = bpy.data.worlds.new("W")
 sc.world = w
 w.use_nodes = True
@@ -361,7 +361,10 @@ bake(cam, "location", [tuple(p) for p, _ in S])
 bake(cam, "rotation_euler", [tuple((a - p).to_track_quat("-Z", "Y").to_euler()) for p, a in S])
 cd.dof.use_dof = True
 cd.dof.aperture_fstop = .9  # f/2.8 at phone scale (1 unit = about 10 cm)
-bake(cd, "dof.focus_distance", [(a - p).length - (.35 if B["block"] < t < 18 else .05) * (3 if B["block"] < t < 18 else 1) for (p, a), t in zip(S, T)])
+foc = empty("Focus")
+_near = lambda t: -1.0 * (io(seg(t, B["block"], B["block"] + .3)) - io(seg(t, 17.7, 18.2)))  # onto the block and badge in shot 4
+bake(foc, "location", [(0, _near(t), a.z) for (p, a), t in zip(S, T)])
+cd.dof.focus_object = foc
 
 # ---------- light: one big soft key front left, one orange rim behind ----------
 rig = empty("Rig")
