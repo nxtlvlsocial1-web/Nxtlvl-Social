@@ -1,5 +1,5 @@
 """GROW ad voiceover, open-source models only. A Kokoro-82M (Apache-2.0) blend reads a calm line as the reference voice;
-Chatterbox (MIT) performs every line five times; faster-whisper checks the words and gives word timings.
+Chatterbox (MIT) performs every line five times; check_takes.py then checks the words and gives word timings.
 Run on the laptop:  .venv-voice\\Scripts\\python.exe build\\voice_takes.py OUTDIR
 Chatterbox output carries Resemble's inaudible Perth watermark."""
 import json
@@ -52,17 +52,4 @@ for lid, text, ex, cfg in LINES:
         w = m.generate(text, audio_prompt_path=REF, exaggeration=ex + (.08 if k % 2 else 0), cfg_weight=cfg)
         sf.write(f, w.squeeze(0).cpu().numpy(), m.sr)
         print(lid, k, round(w.shape[-1] / m.sr, 2), flush=True)
-del m
-from faster_whisper import WhisperModel  # noqa: E402
-
-wm = WhisperModel("small.en", device="cpu", compute_type="int8")
-log = {}
-for lid, text, *_ in LINES:
-    for k in range(5):
-        seg, _ = wm.transcribe(os.path.join(OUT, f"{lid}_{k}.wav"), word_timestamps=True, beam_size=5)
-        ws = [[w.word.strip(), round(w.start, 3), round(w.end, 3), round(w.probability, 2)] for s in seg for w in s.words]
-        a, sr = sf.read(os.path.join(OUT, f"{lid}_{k}.wav"))
-        log[f"{lid}_{k}"] = {"want": text, "words": ws, "sec": round(len(a) / sr, 2)}
-        print(f"{lid}_{k}", " ".join(w[0] for w in ws), flush=True)
-json.dump(log, open(os.path.join(OUT, "takes.json"), "w"), indent=1)
 print("VOICE DONE", flush=True)
