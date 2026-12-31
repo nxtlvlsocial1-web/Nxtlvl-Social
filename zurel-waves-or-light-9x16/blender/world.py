@@ -290,19 +290,26 @@ def glass_core(length=150, t=0.0, R=1.0, n=15, seed=4):
         for j in range(k): a = 2 * pi * j / k; v.append(p + q @ V((R * math.cos(a), R * math.sin(a), 0))); uv.append((j / k, x))
     f = np.array([(i * k + j, (i + 1) * k + j, (i + 1) * k + (j + 1) % k, i * k + (j + 1) % k) for i in range(m_ - 1) for j in range(k)])
     m = P("corewall", (.004, .010, .026), .06, spec=.5, coat=.4); b = bsdf(m); po = N(m, "NewGeometry").outputs["Position"]; mp = N(m, "Mapping"); mp.inputs["Scale"].default_value = (.045, 7, 7); mp.inputs["Location"].default_value = (-t * .9, 0, 0); L(m, po, mp.inputs[0]); s1 = noi(m, mp.outputs[0], 1.0, 6, .62); s2 = noi(m, mp.outputs[0], 3.1, 5, .6); st = mt(m, "ADD", rng(m, s1, .56, .74, 0, 1), mt(m, "MULTIPLY", rng(m, s2, .60, .74, 0, 1), .5))
-    b.inputs["Emission Color"].default_value = (.10, .36, 1, 1); L(m, mt(m, "MULTIPLY", st, .16), b.inputs["Emission Strength"]); L(m, rng(m, s1, .3, .7, .03, .22), b.inputs["Roughness"]); H["wall"] = mp.inputs["Location"]; mesh("core", [tuple(x) for x in v], f, m); g = random.Random(seed); H["rays"] = []
+    b.inputs["Emission Color"].default_value = (.10, .36, 1, 1); L(m, mt(m, "MULTIPLY", st, .30), b.inputs["Emission Strength"]); L(m, rng(m, s1, .3, .7, .03, .22), b.inputs["Roughness"]); H["wall"] = mp.inputs["Location"]; mesh("core", [tuple(x) for x in v], f, m); g = random.Random(seed); H["rays"] = []
     for i in range(n):   # each ray: straight runs from wall to wall
         a, da, x = g.uniform(0, 2 * pi), g.uniform(2.2, 3.6) * g.choice((-1, 1)), -4 + g.uniform(0, 6); pts = []; step = g.uniform(5, 13)
         while x < length: q = frame((path(x + .1) - path(x)).normalized()); pts.append(path(x) + q @ V((R * .985 * math.cos(a), R * .985 * math.sin(a), 0))); x += step; a += da
-        tube(pts, .0010, glow("ray", (.08, .32, 1.0), 1.1), res=2, smooth=False); u = [(pts[j + 1] - pts[j]).length for j in range(len(pts) - 1)]; H["rays"].append((pts, u, np.concatenate([[0], np.cumsum(u)]), g.uniform(17, 23), g.uniform(0, 30)))
+        tube(pts, .0015, beam(glow("ray", (.08, .32, 1.0), 2.4), .4, 2.2, 1.0), res=3); u = [(pts[j + 1] - pts[j]).length for j in range(len(pts) - 1)]; H["rays"].append((pts, u, np.concatenate([[0], np.cumsum(u)]), g.uniform(17, 23), g.uniform(0, 30)))
     pulses(t)
     e = path(length); box((.2, 3, 3), glow("end", (.62, .82, 1), 9), e, bev=0); light("AREA", path(length - 1), 500, path(0), 1.6, (.55, .78, 1)); return path
+
+
+def beam(m, near=.6, far=4.4, k=2.0):
+    """A beam of light, not a tube: soft at its edges, and gone before it touches the lens."""
+    if "beam" in m: return m
+    m["beam"] = 1; nt = m.node_tree; o = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"); w = N(m, "LayerWeight"); w.inputs["Blend"].default_value = .5; d = N(m, "CameraData").outputs["View Distance"]
+    f = mt(m, "MULTIPLY", rng(m, w.outputs["Facing"], .05, .85, 1, 0), mt(m, "POWER", rng(m, d, near, far, 0, 1), k)); x = N(m, "MixShader"); L(m, f, x.inputs[0]); L(m, N(m, "BsdfTransparent").outputs[0], x.inputs[1]); L(m, bsdf(m).outputs[0], x.inputs[2]); L(m, x.outputs[0], o.inputs["Surface"]); return m
 
 
 def pulses(t, back=0.0, x0=-1e9, x1=1e9):
     """Pulses of light at time t. back > 0 adds the commands coming the other way."""
     for o in H.get("pulse", []): d = o.data; bpy.data.objects.remove(o); bpy.data.curves.remove(d)
-    out = H["pulse"] = []; hot, tail, cmd, ctail = glow("pulse", (.45, .72, 1.0), 40), glow("tail", (.14, .44, 1.0), 6), glow("cmd", (.92, .97, 1.0), 60), glow("ctail", (.70, .84, 1.0), 9)
+    out = H["pulse"] = []; hot, tail, cmd, ctail = (beam(m) for m in (glow("pulse", (.45, .72, 1.0), 40), glow("tail", (.14, .44, 1.0), 15), glow("cmd", (.78, .90, 1.0), 60), glow("ctail", (.50, .74, 1.0), 9)))
     for i, (pts, u, cu, sp, ph) in enumerate(H["rays"]):
         at = lambda s: (lambda j: pts[j].lerp(pts[j + 1], (s - cu[j]) / max(1e-6, u[j])))(min(len(u) - 1, max(0, int(np.searchsorted(cu, s, "right")) - 1)))
         for way, m1, m2 in ((1, hot, tail), (-1, cmd, ctail)):
@@ -312,4 +319,4 @@ def pulses(t, back=0.0, x0=-1e9, x1=1e9):
                     if way < 0: a0, a1 = -a1, -a0; r *= back
                     s0, s1 = max(0, c + a0), min(cu[-1], c + a1)
                     if s1 - s0 < .05 or s1 < x0 or s0 > x1: continue
-                    out.append(tube([at(s) for s in [s0, *[c_ for c_ in cu if s0 < c_ < s1], s1]], r, m, res=2, smooth=False))
+                    out.append(tube([at(s) for s in [s0, *[c_ for c_ in cu if s0 < c_ < s1], s1]], r * 1.35, m, res=3))
