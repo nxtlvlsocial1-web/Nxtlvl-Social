@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# film.sh OUT.mp4 [FRAMES]: the finished reel from frames/: halo, grade, grain, flashes at the cuts, captions, end logo, sound. Run from the project folder.
+n=${2:-1710}
+ffmpeg -v error -stats -y -framerate 30 -start_number 0 -i frames/%04d.png -i assets/audio/mix.flac -loop 1 -framerate 30 -t 57 -i assets/tex/end.png -frames:v "$n" -filter_complex "$(cat tools/look.txt),$(cat tools/flash.txt)[g];[2:v]format=rgba,fade=in:st=54.62:d=0.35:alpha=1[l];[g][l]overlay=0:0:enable='gte(t,54.6)',ass=captions.ass:fontsdir=assets/fonts,format=yuv420p[v]" -map "[v]" -map 1:a -t "$(awk "BEGIN{print $n/30}")" -c:v libx264 -preset slow -crf 17 -profile:v high -maxrate 13.2M -bufsize 26M -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -ar 48000 -movflags +faststart "$1"

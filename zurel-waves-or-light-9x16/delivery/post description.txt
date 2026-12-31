@@ -1,0 +1,19 @@
+Follow ZUREL for more systems breakdowns.
+
+Two drones. Same storm. Same motors. Same battery. One big difference: how they talk.
+
+A radio drone sends commands and video through the open air as invisible waves. Nothing is attached to it, so it is free to roam. But walls absorb and reflect those waves, distance weakens them, and other signals compete for the same space.
+
+A fiber optic drone unwinds a strand of glass behind it, about as thin as a hair. Video travels back to the pilot as pulses of light, and commands travel the other way. Walls and radio noise do not touch that light. The trade off is physical: it can only fly as far as its spool allows, and the strand can snag or break.
+
+It is the same idea that carries the internet across cities and oceans.
+
+Neither link is better every time. The right one depends on the mission.
+
+Which would you pick for a long tunnel: waves or light?
+
+Fiber optic drone vs radio drone explained: how each one sends video and commands, and where each one struggles.
+
+This reel is a 3D illustration made for education. The drones, waves and light pulses are illustrative and not to scale.
+
+#fiberoptic #drone #dronetechnology #engineering #uav

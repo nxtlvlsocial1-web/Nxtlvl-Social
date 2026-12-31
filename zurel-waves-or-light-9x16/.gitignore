@@ -1,0 +1,11 @@
+assets/tex/*.jpg
+assets/sky/
+assets/models/
+frames*/
+renders/
+__pycache__/
+stills/
+assets/audio/mix*
+*.mp4
+build/
+*.log
