@@ -48,7 +48,7 @@ Nxtlvl Social is not a traditional agency. AI agents do the research, first draf
 - Bootstrapped: funded by its founders and by client revenue.
 - Registered office: DPT 808B, 8th Floor, DLF Prime Tower, F-79 & 80, Okhla Industrial Area Phase I, New Delhi, Delhi 110020.
 - Founders: Shubhjeet Singh (Founder & CEO; runs @ai.nxtlvl, 13.7K followers in December 2026) and Rishabh Rana (Co-founder & CMO).
-- Technology: Lorenzo Plaza, Chief Technology Officer, leads the AI agent system, automation and software builds.
+- Technology: Lorenzo Plazas, Chief Technology Officer, leads the AI agent system, automation and software builds.
 - In development: the Nxtlvl growth platform, an all-in-one AI workspace for social growth (trends, account audit, scripts, reel creation, scheduling, comment and DM automation) that also connects to AI assistants such as Claude through MCP; subscribers get early access.
 
 ## Work and collaborations
