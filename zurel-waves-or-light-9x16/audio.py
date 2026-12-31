@@ -62,6 +62,8 @@ put('swooshwind', 36.35, 1.0, 0, -19, .6, .1, .4, pan2=-.6); put('whooshdeep3', 
 # 8 the city in the storm
 put('impactsoft', 38.45, 1.8, 0, -13, fo=1.3); thunder(39.0, -11, 'th06', 2, 3.4); rain(38.45, 42.7, -26, 10); wind(38.45, 42.7, -24, 40); thunder(40.8, -12.5, 'th07', 2, 2.8, hi=3000)
 for q in range(6): put('whooshair', 38.7 + q * .62, .7, 0, -27, 0, .1, .4, hi=2600)
+for q, t in enumerate((39.75, 40.15, 40.50, 40.80, 41.05, 41.27)): put('swooshwind', t - .22, .5, 0, -24 + q * .7, (.8, -.8)[q % 2], .1, .25, lo=180, rate=1.3, pan2=(.95, -.95)[q % 2])   # towers going past
+put('whooshdeep3', 40.85, .8, 0, -15, fi=.5, fo=.25); put('impactsoft', 41.48, 1.6, 0, -16, hi=500, fo=1.2); wind(41.4, 42.7, -20, 14)   # and out over the sea
 put('whooshdeep', 42.1, .6, 0, -20, fi=.3, fo=.1)
 # 9 limits
 tun(42.65, 48.2, -32); drone(42.65, 46.3, -29, .92, 2600); put('motor', 42.7, 3.5, 2, -26, 0, .1, .1, lo=500, hi=6500, rate=1.7); put('cricket', 45.55, None, 0, -26, .2)
