@@ -11,11 +11,19 @@ SEG = []; t = 0
 for n, L in (("main", K["main"]), ("end", E)):
     for a, b in L: SEG.append((t, t + b - a, n, a, 1.0)); t += b - a
 SPEECH = t; SEG.append((t, t + CLOSE[2], "end", CLOSE[0], (CLOSE[1] - CLOSE[0]) / CLOSE[2])); DUR = t + CLOSE[2]; NF = int(round(DUR * FPS))
-# (clip, in, out on our timeline, start in clip, crop centre 0..1, brightness)
-BR = [("7984157", 8.17, 10.38, 4, .52, 1.7), ("7989389", 21.62, 25.66, 3, .50, 1.5), ("20689035", 28.2, 31.28, 12, .45, 1.12), ("7986786", 36.75, 39.75, 5, .47, 1.25),
-      ("9810156", 86.42, 89.66, 1.2, .48, .72), ("6899905", 181.62, 185.9, 6.0, .52, 1.15), ("6896352", 201.3, 205.6, 31, .50, 1.1),
-      ("4927963", 229.62, 232.85, 1, .47, 1.0), ("6583820", 265.05, 267.45, 1, .53, .95), ("6550671", 267.45, 269.98, 3, .56, 1.1),
-      ("6899948", 277.0, 280.05, 5, .56, 1.25), ("6899904", 306.05, 308.5, 3, .52, 1.25), ("6899906", 318.6, 321.3, 44, .42, 1.2), ("4763912", 344.15, 346.05, 14, .55, 1.0)]
+# (source, in, out on our timeline, start in source, crop centre 0..1, brightness, kind); full = upright cutaway, film = archive picture in a
+# mount, photo = slow push on a still, hall = the archive film on a cinema screen
+BR = [("a_title", 8.17, 10.38, 0, .5, 1.5, "film"), ("7989632", 21.62, 25.73, 1, .5, 1.0, "hall"), ("28002581", 28.46, 31.32, .5, .62, 1.0, "full"), ("a_court", 31.32, 33.74, 1, .5, 1.0, "film"),
+      ("com/Phalke.jpg", 36.75, 39.76, 0, .5, .95, "photo"), ("31700496", 39.76, 41.78, 3, .62, .95, "full"), ("30400506", 43.91, 46.60, 2, .55, .95, "full"),
+      ("com/Ardeshir_Irani_recording_Alam_Ara,_1931.jpg", 52.40, 54.41, 0, .52, .85, "photo"), ("31005821", 74.50, 76.94, 1, .66, .92, "full"), ("18826246", 77.74, 81.09, 1, .5, .95, "full"),
+      ("a_mother", 85.28, 87.61, 1.5, .5, 1.0, "film"), ("19847790", 89.71, 91.74, 32, .54, .95, "full"), ("3978636", 101.20, 103.37, .2, .27, .92, "full"), ("a_crowd", 111.17, 115.20, 1.5, .5, 1.25, "film"),
+      ("20613696", 118.29, 121.25, 2, .60, .9, "full"), ("12851353", 128.20, 130.84, 0, .56, .92, "full"), ("a_father", 133.57, 136.45, 1, .5, 1.25, "film"),
+      ("36604691", 173.51, 176.39, 1.2, .50, 1.35, "full"), ("ph/29451109.jpg", 181.64, 185.90, 0, .5, .95, "photo"),
+      ("28212383", 191.48, 193.83, 1, .5, .92, "full"), ("a_play1", 201.31, 205.63, .5, .5, 1.0, "film"), ("18294277", 228.90, 231.77, 2, .5, .95, "full"), ("19847790", 236.58, 239.27, 5, .40, .92, "full"),
+      ("36604692", 261.66, 264.95, .8, .55, 1.4, "full"), ("27998523", 265.08, 267.53, 1, .5, .95, "full"), ("32244980", 267.53, 270.03, 1, .5, .95, "full"), ("ph/31843397.jpg", 276.19, 279.90, 0, .52, .9, "photo"),
+      ("31577887", 284.15, 287.39, 14, .5, .95, "full"), ("20038088", 293.95, 296.04, 1, .55, .95, "full"), ("35429370", 296.04, 298.34, 2, .5, .95, "full"), ("38492077", 306.06, 308.59, 1, .50, 1.1, "full"),
+      ("32203348", 313.20, 316.75, 1, .55, 1.0, "full"), ("a_court", 318.62, 320.25, 0, .5, 1.0, "film"), ("a_play2", 320.25, 321.95, 2.5, .5, 1.0, "film"), ("a_play3", 321.95, 323.68, 1.5, .5, 1.0, "film"),
+      ("36879537", 327.10, 330.60, 1, .62, .92, "full"), ("31700496", 352.28, 354.13, 8, .62, .95, "full")]
 CARDS = json.load(open(f"{ROOT}/plan/cards.json")) if os.path.exists(f"{ROOT}/plan/cards.json") else []
 def has_card(a, b): return any(c[0] < b and c[1] > a for c in CARDS)
 # framing changes: on a cut that sits at a caption start, every 3 to 6 s, so a jump cut reads as a change of angle
@@ -57,19 +65,54 @@ def speaker(fr, sh, tt):
     return cv2.multiply(im, speaker.s, scale=1 / 128)
 speaker.k = None
 BS = (1 - .30 * np.clip((yy - .58) / .14, 0, 1) - .22 * np.clip((.30 - yy) / .30, 0, 1)).repeat(1080, 1)[..., None].repeat(3, 2).astype(np.float32)
+MX, MY, MW, MH = 40, 500, 1000, 750                           # the archive picture's mount
+def rounded(w, h, r):
+    m = np.zeros((h, w), np.uint8); cv2.rectangle(m, (r, 0), (w - r, h), 255, -1); cv2.rectangle(m, (0, r), (w, h - r), 255, -1)
+    for q in ((r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)): cv2.circle(m, q, r, 255, -1, cv2.LINE_AA)
+    return (m / 255.0).astype(np.float32)[..., None]
+MASK = rounded(MW, MH, 14); WARM = np.float32([.90, .97, 1.0])
 class Clip:
-    def __init__(s, b): s.b = b; s.c = None; s.last = -1; s.im = None
-    def at(s, tt):
-        n, a, b, ss, cx, br = s.b
-        if s.c is None: s.c = cv2.VideoCapture(f"{RAW}/px/{n}.mp4"); s.fps = s.c.get(5); s.c.set(cv2.CAP_PROP_POS_MSEC, (ss + max(0, tt - a + .2)) * 1000); s.n = int((ss + max(0, tt - a + .2)) * s.fps)
-        want = int((ss + tt - a + .2) * s.fps)
-        while s.im is None or s.n < want:
+    """one cutaway; reads forward only"""
+    def __init__(s, b): s.b = b; s.c = None; s.im = None; s.sf = None
+    def read(s, u):
+        if s.c is None: s.c = cv2.VideoCapture(f"{RAW}/px/{s.b[0]}.mp4"); s.fps = s.c.get(5); s.c.set(cv2.CAP_PROP_POS_MSEC, u * 1000); s.n = int(u * s.fps)
+        while s.im is None or s.n < int(u * s.fps):
             ok, im = s.c.read(); s.n += 1
             if not ok: break
             s.im = im
-        im = s.im; H, W = im.shape[:2]; z = 1 + .05 * (tt - a) / (b - a); h = H / z; w = h * 9 / 16; X = np.clip(cx * W - w / 2, 0, W - w); Y = (H - h) / 2
-        im = cv2.warpAffine(im, np.float32([[1080 / w, 0, -X * 1080 / w], [0, 1920 / h, -Y * 1920 / h]]), (1080, 1920), flags=cv2.INTER_CUBIC)
+        return s.im
+    def at(s, tt):
+        n, a, b, ss, cx, br, kind = s.b; q = (tt - a + .1) / (b - a + .2); u = ss + tt - a + .1
+        if kind == "photo":
+            if s.im is None: s.im = cv2.imread(f"{RAW}/{n}")
+        elif s.read(u) is None: raise SystemExit(f"no picture from {n} at {u}")
+        return getattr(s, kind)(s.im, q, cx, br, tt)
+    def full(s, im, q, cx, br, tt, z0=1.0, dz=.05):
+        H, W = im.shape[:2]; z = z0 + dz * q; h = H / z; w = h * 9 / 16
+        if w > W: w = W / z; h = w * 16 / 9
+        X = np.clip(cx * W - w / 2, 0, W - w); Y = (H - h) / 2
+        im = cv2.warpAffine(im, np.float32([[1080 / w, 0, -X * 1080 / w], [0, 1920 / h, -Y * 1920 / h]]), (1080, 1920), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         return cv2.multiply(im, BS * br, dtype=cv2.CV_8U)
+    def photo(s, im, q, cx, br, tt): return s.full(im, q, cx, br, tt, 1.02, .09)
+    def film(s, im, q, cx, br, tt):
+        g = cv2.GaussianBlur(cv2.resize(im[:, 290:710], (54, 96), interpolation=cv2.INTER_AREA), (0, 0), 7); bg = cv2.resize(g, (1080, 1920), interpolation=cv2.INTER_CUBIC).astype(np.float32) * (.34 * br) * WARM + 9
+        z = 1.0 + .045 * q; w, h = MW / z, MH / z
+        p = cv2.warpAffine(im, np.float32([[z, 0, -(MW - w) / 2 * z], [0, z, -(MH - h) / 2 * z]]), (MW, MH), flags=cv2.INTER_CUBIC).astype(np.float32) * br * WARM
+        r = bg[MY:MY + MH, MX:MX + MW]; r[:] = r * (1 - MASK) + p * MASK
+        return np.clip(bg, 0, 255).astype(np.uint8)
+    def hall(s, im, q, cx, br, tt):
+        """the family's cinema: Raja Harishchandra on the screen of an empty hall"""
+        if s.sf is None: s.sf = Clip(("a_mother", s.b[1], s.b[2], .5, .5, 1, "film"))
+        f = s.sf.read(.5 + tt - s.b[1] + .1); H, W = im.shape[:2]
+        g = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 2); sub = g[int(H * .36):int(H * .60)] > 26
+        ys, xs = np.where(sub & (cv2.erode(sub.astype(np.uint8), np.ones((9, 41))) > 0)); x0, x1 = np.percentile(xs, [.2, 99.8]); y0, y1 = np.percentile(ys, [.2, 99.8]) + int(H * .36)
+        x0 -= 21; x1 += 21; y0 -= 5; y1 += 5; box = np.array([x0, y0, x1, y1]); s.box = box if getattr(s, "box", None) is None else s.box * .8 + box * .2; x0, y0, x1, y1 = s.box
+        w, h = x1 - x0, y1 - y0; fh = 1000 * h / w; fy = 750 * .60 - fh / 2; o = im.astype(np.float32)
+        p = cv2.warpAffine(f, np.float32([[w / 1000, 0, x0], [0, w / 1000, y0 - fy * w / 1000]]), (W, H), flags=cv2.INTER_AREA).astype(np.float32) * WARM * 1.12
+        m = np.zeros((H, W), np.float32); cv2.rectangle(m, (int(x0), int(y0)), (int(x1), int(y1)), 1, -1); m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
+        glow = cv2.GaussianBlur(cv2.resize(m, (W // 8, H // 8)), (0, 0), 16); o = o * 1.25 + cv2.resize(glow, (W, H))[..., None] * np.float32([14, 17, 19]); o = np.clip(o * (1 - m) + p * m, 0, 255).astype(np.uint8)
+        z = 1.42 + .10 * q; w9 = W / z; h9 = w9 * 16 / 9; X = np.clip((x0 + x1) / 2 - w9 / 2, 0, W - w9); Y = np.clip((y0 + y1) / 2 - h9 * .46, 0, H - h9)
+        return cv2.warpAffine(o, np.float32([[1080 / w9, 0, -X * 1080 / w9], [0, 1920 / h9, -Y * 1920 / h9]]), (1080, 1920), flags=cv2.INTER_CUBIC)
 class Src:
     def __init__(s): s.p = None; s.key = None
     def at(s, n, u):
