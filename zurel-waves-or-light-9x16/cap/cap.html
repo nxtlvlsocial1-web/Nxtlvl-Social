@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Jost;font-weight:300;src:url(fonts/jost-latin-300-normal.woff2)}@font-face{font-family:Jost;font-weight:500;src:url(fonts/jost-latin-500-normal.woff2)}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-normal.woff2)}@font-face{font-family:IS;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:Man;font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2)}@font-face{font-family:Man;font-weight:700;src:url(fonts/manrope-latin-700-normal.woff2)}
+@font-face{font-family:BC;font-weight:500;src:url(fonts/barlow-condensed-latin-500-normal.woff2)}@font-face{font-family:BC;font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{background:transparent;width:1080px;height:760px;overflow:hidden}
+#c{position:absolute;left:60px;right:60px;top:250px;height:400px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#F5F7FA}
+.l{display:block;white-space:nowrap}.w{display:inline-block;will-change:transform,filter,opacity}
+#c{text-shadow:0 2px 6px rgba(3,8,16,.45),0 0 38px rgba(3,8,16,.75)}
+/* 1 film title: fine tracked capitals, one large airy word */
+.s1 .l{font:500 48px/1.25 Jost;letter-spacing:.28em;text-transform:uppercase;margin-right:-.28em}.s1 .w{margin:0 .22em}
+.s1 .l.big{font:300 128px/1.12 Jost;letter-spacing:.14em;margin-right:-.14em}
+/* 2 editorial serif: quiet roman, the key word in blue italic */
+.s2 .l{font:400 104px/1.0 IS;letter-spacing:-.012em}.s2 .w{margin:0 .115em}.s2 .k{font-style:italic;color:#9FCDFF}
+/* 3 monument: a huge metal word under a small line */
+.s3 .l{font:500 46px/1.25 BC;letter-spacing:.26em;text-transform:uppercase;margin-right:-.26em}.s3 .w{margin:0 .16em}
+.s3 .l.big{font:700 232px/.92 BC;letter-spacing:-.005em;margin-right:0;text-shadow:none}.s3 .big .w{margin:0 .07em;background:linear-gradient(180deg,#fff 12%,#D9E8FA 42%,#6E93BD 60%,#CFE3FB 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 4 quiet subtitle: the sentence waits dim, each word lights as it is said */
+.s4 .l{font:500 66px/1.22 Man;letter-spacing:-.022em}.s4 .w{margin:0 .13em}.s4 .k{font-weight:700}
+/* 5 instrument: left, ruled, engineered */
+#c.s5{align-items:flex-start;text-align:left;left:96px}.s5 .l{font:500 92px/1.04 BC;text-transform:uppercase;letter-spacing:.012em}.s5 .w{margin-right:.22em;position:relative}.s5 .k{font-weight:700;color:#8CC5FF}
+#h{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 560px 250px at 540px 450px,rgba(3,8,16,.62),rgba(3,8,16,.34) 55%,transparent)}
+#r{position:absolute;left:66px;width:4px;background:#73B7FF;display:none}
+</style><div id="h"></div><div id="r"></div><div id="c"></div><script>
+const E=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3.2)},q=new URLSearchParams(location.search);let B=[],st=+(q.get('s')||1),cur=-1,ws=[];const c=document.getElementById('c'),r=document.getElementById('r');
+function rows(b){ // styles 1 and 3 put the key words on a row of their own
+  if(st!=1&&st!=3)return b.lines.map(g=>({g}));const a=b.lines.flat(),i=a.findIndex(w=>w.k);if(i<0)return[{g:a}];let j=i;while(j<a.length&&a[j].k)j++;const o=[];
+  const sp=x=>{const t=x.map(w=>w.w).join(' ');if(t.length<=21)return[x];let h=0,n=0;const L=t.length/2;for(;h<x.length&&n<L;h++)n+=x[h].w.length+1;return[x.slice(0,h),x.slice(h)]};
+  if(i)sp(a.slice(0,i)).forEach(g=>o.push({g}));o.push({g:a.slice(i,j),big:1});if(j<a.length)sp(a.slice(j)).forEach(g=>o.push({g}));return o}
+function build(i){cur=i;c.className='s'+st;c.innerHTML='';ws=[];r.style.display='none';if(i<0)return;for(const x of rows(B[i])){const l=document.createElement('div');l.className='l'+(x.big?' big':'');for(const w of x.g){const e=document.createElement('span');e.className='w'+(w.k?' k':'');e.textContent=(st==1||st==3)&&x.big?w.w.replace(/[.,:]+$/,''):w.w.replace(/,$/,'');l.append(e);ws.push([e,w,x.big])}c.append(l);const m=960,wd=l.scrollWidth>m?l.scrollWidth:l.getBoundingClientRect().width;if(wd>m){const f=parseFloat(getComputedStyle(l).fontSize);l.style.fontSize=f*m/wd+'px'}}
+  if(st==5){const h=c.scrollHeight;let t=1e9,b=0;for(const l of c.children){const k=l.getBoundingClientRect();t=Math.min(t,k.top);b=Math.max(b,k.bottom)}r.style.display='block';r.style.top=t+8+'px';r.dataset.h=b-t-16}}
+window.seek=t=>{let i=B.findIndex(b=>t>=b.a-.05&&t<b.z);if(i!=cur)build(i);if(i<0){document.getElementById('h').style.opacity=0;return}const b=B[i],out=E((t-(b.z-.16))/.16);c.style.opacity=1-out;document.getElementById('h').style.opacity=(st==3?.45:.85)*E((t-b.a+.05)/.4)*(1-out);r.style.opacity=1-out;
+  for(const[e,w,big]of ws){const d=t-w.s+.05,s=e.style;let p;
+    if(st==1){p=E(d/(big?.75:.5));s.opacity=p;s.filter=p<1?`blur(${(1-p)*(big?22:10)}px)`:'none';if(big){e.parentNode.style.letterSpacing=.06+.08*E((t-w.s)/1.6)+'em';e.style.textShadow=`0 0 ${18+26*p}px rgba(115,183,255,.60),0 2px 8px rgba(3,8,16,.5)`;s.color='#fff'}}
+    if(st==2){p=E(d/.55);s.opacity=p;s.transform=`translateY(${(1-p)*34}px)`;s.filter=p<1?`blur(${(1-p)*9}px)`:'none'}
+    if(st==3){p=E(d/(big?.42:.4));s.opacity=p;if(big){s.transform=`scale(${1.22-.22*p})`;s.filter=`${p<1?`blur(${(1-p)*14}px) `:''}drop-shadow(0 6px 26px rgba(3,8,16,.7))`;s.backgroundImage=`linear-gradient(105deg,transparent ${E(d/1.0)*160-45}%,rgba(255,255,255,.95) ${E(d/1.0)*160-30}%,transparent ${E(d/1.0)*160-15}%),linear-gradient(180deg,#fff 12%,#D9E8FA 42%,#6E93BD 60%,#CFE3FB 88%)`}}
+    if(st==4){p=E(d/.22);const q0=E((t-b.a+.05)/.25);s.opacity=q0*(.26+.74*p);if(w.k){const m=(x,y)=>Math.round(x+(y-x)*p);s.color=`rgb(${m(245,125)},${m(247,190)},${m(250,255)})`;s.textShadow=`0 0 ${30*p}px rgba(115,183,255,${.55*p}),0 2px 8px rgba(3,8,16,.55)`}}
+    if(st==5){p=E(d/.32);s.opacity=p;s.clipPath=p<1?`inset(-10% ${(1-p)*100}% -10% 0)`:'none';s.transform=`translateX(${(1-p)*-18}px)`;r.style.height=r.dataset.h*E((t-b.a+.05)/.5)+'px'}}};
+window.ready=fetch('blocks.json').then(x=>x.json()).then(async x=>{B=x;await Promise.all([...document.fonts].map(f=>f.load()))});
+</script>

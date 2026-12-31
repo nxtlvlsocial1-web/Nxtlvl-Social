@@ -116,8 +116,9 @@ def dive(s):   # down the face of the dam and into the mountain, the portal alwa
         return f
     a, b = pose(1.62, .12, -.20, 1), pose(2.75, -.46, .02, 5); s.craft("fiber", a, spl=1500); s.craft("radio", b, 9, 1800, 1000)
     for o, e, z in (((-.6, 1.3, 1.5), 34, .8), ((-.9, -1.6, .7), 22, .7), ((1.6, .2, 1.0), 9, .8)): l = Lm("AREA", (0, 0, 0), e, None, z, (.66, .82, 1)); l.rotation_mode = "QUATERNION"; s.keys.append((l, lambda t, o=o: (a(t)[0] + V(o), (-V(o)).to_track_quat("-Z", "Y"))))
-    s.camera(lambda t: (P0(t), look(t), math.radians(7 * math.sin(1.5 * t + .5) * (1 - ramp(t, 1.8, 2.8)))), 20, 4, lambda t: a(t)[0], .006); s.rain(n=(1800, 4200, 5200), speed=7, wind=(.2, .1)); st = lambda t: .30 * strike(t, .20) + .22 * strike(t, 1.35) + .08; bb = W.bolt((-240, 60, 520), (-160, 40, 90), 31, .16, 2200); s.flash(st, [(bb, lambda t: st(t) - .08)], [(mo, .22, 1.1)]); s.water()
+    s.camera(lambda t: (P0(t), look(t), math.radians(7 * math.sin(1.5 * t + .5) * (1 - ramp(t, 1.8, 2.8)))), 20, 4, lambda t: a(t)[0], .006); s.rain(n=(1800, 4200, 5200), speed=7, wind=(.2, .1)); st = lambda t: .30 * strike(t, .20) + .22 * strike(t, 1.35) + .14; bb = W.bolt((-240, 60, 520), (-160, 40, 90), 31, .16, 2200); s.flash(st, [(bb, lambda t: st(t) - .14)], [(mo, .22, 1.1)]); s.water()
     s.ups.append(lambda t: [setattr(l, "energy", e * lerp(1, .17, ez(ramp(-P0(t).x, -9, 1)))) for l, e in tl])
+    rn = [o for o in bpy.data.objects if o.name.startswith("rain")]; print("RAIN", len(rn)); s.ups.append(lambda t: [setattr(o, "hide_render", P0(t).x < -1.5) for o in rn])   # no rain under the mountain
 
 
 def tunnel_base(dim=.30, x0=44, length=130, fogd=.010): W.sky(0, 0); W.tunnel(length, x0=x0, dim=dim); W.fog((length + 20, 4.6, 5.0), (x0 - length / 2, 0, 2.5), fogd, .5)
@@ -214,10 +215,10 @@ def final(s):   # out of the mist, the storm behind it
     storm(0, (-1, .10, .78), 24, .022); b1 = W.bolt((-330, 60, 620), (-300, 26, 40), 21, .20, 2600); b2 = W.bolt((-380, -120, 620), (-340, -70, 60), 15, .12, 1200, 2); z = -34; z0 = V((0, 0, z)); la = clear([Lm("AREA", z0 + V((-2.0, 1.2, 2.2)), 1, z0, 1.0, (.70, .83, 1)), Lm("AREA", z0 + V((-1.6, -2.0, .6)), 1, z0, .9, (.5, .72, 1)), Lm("AREA", z0 + V((1.6, -1.2, .7)), 9, z0, .8, (.7, .84, 1)), Lm("AREA", z0 + V((1.2, .5, -1.4)), 5, z0, .8, (.4, .66, 1))])
     f1, f2, f3 = (lambda t: .36 * strike(t, 1.05)), (lambda t: .34 * strike(t, 2.35)), (lambda t: .16 * strike(t, 3.9)); s.flash(lambda t: f1(t) + f2(t) + f3(t) + .032, [(b1, f1), (b2, f2)], [(la[0], 200, 240), (la[1], 120, 90), (moon(.3), .09, .50)]); rise = lambda t: -.62 * (1 - ez(ramp(t, -.35, 2.3))); h = lambda t: hov(t, 1, .6)
     f = lambda t: (z0 + V((0, 0, rise(t))) + h(t)[0], 6 + h(t)[1].z, -4 * ez(ramp(t, 1, 2.5)) + h(t)[1].y, 3 + h(t)[1].x); d = s.craft("fiber", f, 3, 3200, 1600); pts = lambda t: (lambda q: [q, q + V((-.2, 0, -.03)), q + V((-1.2, .25, -.6)), q + V((-3.5, .3, -2.4)), q + V((-8, -.4, -5))])(d["tail"](t)); s.strand(pts, .0006, 14); s.pulse(pts, .0013, 3.5, .6, .10, 50)
-    W.fog((14, 16, 5), (-2, 0, z - 2.6), .13, .5, noise_=(.5, .38, .64), falloff=((-1.5, 0, z - 2.9), (4.5, 6, 1.9), 1.0), name="low"); s.camera(lambda t: (z0 + V((1.12 + .05 * t, .05 - .02 * t, -.34 + .02 * t)), z0 + V((-.6, 0, .20 + .02 * t)), 0), 23, 6.3, lambda t: f(t)[0], .0025); s.rain(); s.water()
+    s.camera(lambda t: (z0 + V((1.12 + .05 * t, .05 - .02 * t, -.34 + .02 * t)), z0 + V((-.6, 0, .20 + .02 * t)), 0), 23, 6.3, lambda t: f(t)[0], .0025); s.rain(); s.water()
 
 
-STALE = dict(final=1798702412)   # shots changed at this time: older frames are rendered again
+STALE = dict(final=1798702454, dive=1798702522)   # shots changed at this time: older frames are rendered again
 
 
 def run(out, w, spp, spec):

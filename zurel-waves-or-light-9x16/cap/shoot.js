@@ -1,0 +1,5 @@
+// node cap/shoot.js STYLE FIRST LAST OUTDIR [PORT]: caption layer, one transparent picture a frame (30 fps), top 760 px of the frame
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const [s,a,b,o]=process.argv.slice(2);
+(async()=>{fs.mkdirSync(o,{recursive:true});const sv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':f.endsWith('html')?'text/html':f.endsWith('json')?'application/json':'font/woff2'});r.end(d)})}).listen(0,'127.0.0.1');await new Promise(r=>sv.on('listening',r));
+const br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:760},deviceScaleFactor:1});await p.goto(`http://127.0.0.1:${sv.address().port}/cap.html?s=${s}`);await p.evaluate(()=>window.ready);
+for(let f=+a;f<=+b;f++){await p.evaluate(t=>window.seek(t),f/30);await p.screenshot({path:`${o}/${String(f).padStart(4,'0')}.png`,omitBackground:true})}await br.close();sv.close()})();

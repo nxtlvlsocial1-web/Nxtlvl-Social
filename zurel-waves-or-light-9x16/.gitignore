@@ -9,3 +9,4 @@ assets/audio/mix*
 *.mp4
 build/
 *.log
+samples/

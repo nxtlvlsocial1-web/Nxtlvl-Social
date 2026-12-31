@@ -1,3 +1,3 @@
-"""python logo.py: the end logo as a full-frame transparent picture -> assets/tex/end.png"""
-import os; from PIL import Image
-H = os.path.dirname(os.path.abspath(__file__)); l = Image.open(f'{H}/assets/tex/zurel_white.png').convert('RGBA'); l = l.crop(l.getbbox()); w = 640; l = l.resize((w, round(l.height * w / l.width)), 1); im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); im.alpha_composite(l, ((1080 - w) // 2, 1290 - l.height // 2)); im.save(f'{H}/assets/tex/end.png'); print(l.size)
+"""python logo.py: the end logo with a soft shade behind it, as a full-frame transparent picture -> assets/tex/end.png"""
+import os; from PIL import Image, ImageDraw, ImageFilter
+H = os.path.dirname(os.path.abspath(__file__)); l = Image.open(f'{H}/assets/tex/zurel_white.png').convert('RGBA'); l = l.crop(l.getbbox()); w = 640; l = l.resize((w, round(l.height * w / l.width)), 1); m = Image.new('L', (1080, 1920), 0); ImageDraw.Draw(m).ellipse((60, 1150, 1020, 1560), fill=205); m = m.filter(ImageFilter.GaussianBlur(90)); im = Image.new('RGBA', (1080, 1920), (3, 6, 11, 0)); im.putalpha(m); im.alpha_composite(l, ((1080 - w) // 2, 1290 - l.height // 2)); im.save(f'{H}/assets/tex/end.png'); print(l.size)
