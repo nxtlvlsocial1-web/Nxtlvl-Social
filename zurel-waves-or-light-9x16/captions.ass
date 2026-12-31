@@ -26,7 +26,7 @@ Dialogue: 1,0:00:27.10,0:00:31.00,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}G
 Dialogue: 1,0:00:32.90,0:00:36.15,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}VIDEO  TO  PILOT
 Dialogue: 1,0:00:36.55,0:00:38.30,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}COMMANDS  TO  DRONE
 Dialogue: 1,0:00:38.70,0:00:42.50,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}FIBER NETWORK  /  ILLUSTRATIVE
-Dialogue: 1,0:00:43.90,0:00:46.15,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}LIMIT  /  SPOOL LENGTH
+Dialogue: 1,0:00:43.90,0:00:45.50,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}LIMIT  /  SPOOL LENGTH
 Dialogue: 1,0:00:46.40,0:00:48.10,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}LIMIT  /  SNAGGING
 Dialogue: 1,0:00:48.40,0:00:49.95,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}RADIO
 Dialogue: 1,0:00:50.25,0:00:51.85,Tag,,0,0,0,,{\an5\pos(540,1448)\fad(140,140)}FIBER OPTIC

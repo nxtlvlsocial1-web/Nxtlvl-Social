@@ -194,6 +194,7 @@ def city(s):   # out of the street and over a city wired with light, to the sea
 
 
 def spool(s):   # the line is only as long as the spool
+    s.ups.append(lambda t: setattr(s.cam.data, "shift_y", .112 * (lambda x: x * x * (3 - 2 * x))(ramp(t, 1.2, 3.9))))   # the view drifts up, so the logo stays clear of the caption
     tunnel_base(dim=.30); h = lambda t: hov(t, 2, .35); f = lambda t: (V((-18 + .5 * t, 0, 1.62)) + h(t)[0], 2 + h(t)[1].z, 4 + h(t)[1].y, -3 + h(t)[1].x); d = s.craft("fiber", f, 3, 3200); w = d["wind"]; c0 = V((-.052, 0, -.056)); up0 = lambda t: lerp(1.0, .56, ramp(t, 0, 3.4))
     def sh(t): k = up0(t); w.scale = (1, k, k); w.location = V((0, 0, c0.z * (1 - k)))
     s.ups.append(sh); pts = lambda t: [d["tail"](t), d["tail"](t) + V((-.09, .006 * math.sin(30 * t), -.01 + .006 * math.cos(30 * t))), d["tail"](t) + V((-.45, .02, -.07)), d["tail"](t) + V((-1.6, .1, -.28)), (-26, .1, 1.1)]; s.strand(pts, .0005, 7); s.pulse(pts, .0010, 3.0, .5, .08, 34); lights_on(s, lambda t: f(t)[0], [((-1.0, -1.1, .5), 26, .4, (.80, .90, 1)), ((.7, -1.3, -.5), 12, .35, (.45, .70, 1)), ((-.6, 1.2, 1.2), 44, .5, (.62, .80, 1)), ((-.2, -.5, -.9), 6, .3, (.7, .85, 1))]); s.camera(lambda t: (f(t)[0] + V((-.26 + .05 * t, -.29 + .012 * t, -.085 + .006 * t)), f(t)[0] + V((-.060 + .008 * t, 0, -.040)), math.radians(-5 + 2 * t)), 30, 6.3, lambda t: f(t)[0] + V((-.055, -.034, -.05)), .0008)

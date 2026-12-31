@@ -71,7 +71,7 @@ for i, g in enumerate(G):
 def tag(a, b, s, y=1448, st='Tag'): out.append(f"Dialogue: 1,{ts(a)},{ts(b)},{st},,0,0,0,,{{\\an5\\pos(540,{y})\\fad(140,{0 if st == 'End' else 140})}}{s}")
 tag(9.3, 12.2, 'RADIO LINK'); tag(12.4, 15.45, 'RADIO WAVES  /  ILLUSTRATIVE'); tag(15.75, 17.35, 'CONCRETE'); tag(17.75, 19.2, 'DISTANCE'); tag(19.45, 21.0, 'INTERFERENCE')
 tag(23.3, 26.2, 'FIBER OPTIC LINK'); tag(27.1, 31.0, 'GLASS FIBER  /  ILLUSTRATIVE'); tag(32.9, 36.15, 'VIDEO  TO  PILOT'); tag(36.55, 38.3, 'COMMANDS  TO  DRONE'); tag(38.7, 42.5, 'FIBER NETWORK  /  ILLUSTRATIVE')
-tag(43.9, 46.15, 'LIMIT  /  SPOOL LENGTH'); tag(46.4, 48.1, 'LIMIT  /  SNAGGING'); tag(48.4, 49.95, 'RADIO'); tag(50.25, 51.85, 'FIBER OPTIC'); tag(55.0, 57.0, 'ENGINEERED FOR THE MISSION', 1420, 'End')
+tag(43.9, 45.5, 'LIMIT  /  SPOOL LENGTH'); tag(46.4, 48.1, 'LIMIT  /  SNAGGING'); tag(48.4, 49.95, 'RADIO'); tag(50.25, 51.85, 'FIBER OPTIC'); tag(55.0, 57.0, 'ENGINEERED FOR THE MISSION', 1420, 'End')
 open(f'{H}/captions.ass', 'w', encoding='utf-8').write(f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
