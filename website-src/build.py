@@ -64,7 +64,7 @@ CF_ANALYTICS_TOKEN = ''  # Cloudflare Web Analytics site token (cookieless visit
 ANALYTICS_TAG = (f'\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>' if CF_ANALYTICS_TOKEN else '')
 ANALYTICS_LI = ('<li><strong>Visit counts.</strong> We use Cloudflare Web Analytics to count visits: which pages are viewed, the referring site, country, and browser and device type. It sets no cookies, does not use your IP address to identify you and does not follow you across other sites.</li>' if CF_ANALYTICS_TOKEN else '')
 INSTAGRAM = [('Instagram · @ai.nxtlvl', 'https://www.instagram.com/ai.nxtlvl/')] + ([('LinkedIn · LinkedIn', LINKEDIN)] if LINKEDIN else [])
-STAR = json.load(open(os.path.join(HERE, 'star.json')))
+LOGO = json.load(open(os.path.join(HERE, 'logo.json')))
 e = html.escape
 
 # ---------------------------------------------------------------- icons (24px line icons, stroke = currentColor)
@@ -108,23 +108,18 @@ def icon(name, cls=''):
         return brand(name[2:])
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{(' class="' + cls + '"') if cls else ''}>{P[name]}</svg>'
 
-def star_svg(uid='s', dark=False):
-    main = '#0B0816' if dark else '#FFFFFF'
-    g = lambda gid, col, x1, y1, x2, y2: (f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'
-        f'<stop offset="0" stop-color="{col}" stop-opacity="0"/><stop offset=".55" stop-color="{col}" stop-opacity=".9"/><stop offset="1" stop-color="{col}"/></linearGradient>')
-    return (f'<svg viewBox="20.6 31.6 147.8 147.8" aria-hidden="true"><defs>{g(uid + "a", main, 28.3, 171.7, 121.6, 78.4)}{g(uid + "b", "#A95CFF", 69.3, 164.7, 121.6, 112.3)}'
-            f'{g(uid + "c", "#7D18FC" if dark else "#B98AFF", 43.8, 122.2, 82.0, 84.0)}</defs><path d="{STAR["t0"]}" fill="url(#{uid}a)"/><path d="{STAR["t1"]}" fill="url(#{uid}b)"/>'
-            f'<path d="{STAR["t2"]}" fill="url(#{uid}c)"/><path d="{STAR["s"]}" fill="{main}"/></svg>')
+def climber_svg(uid='c', eyes='#090512'):
+    """The logo: an n with two eyes that climbs a step. The eyes take the colour of the ground behind them."""
+    return (f'<svg class="lg-mark" viewBox="72 48 368 416" aria-hidden="true"><defs><linearGradient id="{uid}" gradientUnits="userSpaceOnUse" x1="0" y1="440" x2="0" y2="72">{LOGO["stops"]}</linearGradient></defs>'
+            f'<g class="lg-n"><path fill="url(#{uid})" d="{LOGO["n"]}"/><g fill="{eyes}"><ellipse cx="252" cy="168" rx="23" ry="31"/><ellipse cx="332" cy="168" rx="23" ry="31"/></g></g>'
+            f'<rect x="300" y="362" width="116" height="78" rx="18" fill="#FF9DC0"/></svg>')
 
-
-WORD = json.load(open(os.path.join(HERE, 'wordmark.json')))['paths']   # "nxtlvl social" from brands/nxtlvl/logo-white.svg
-def wordmark_svg(label=False):
-    lab = ' role="img" aria-label="Nxtlvl Social"' if label else ' aria-hidden="true"'
-    return f'<svg class="lg-word" viewBox="118 24 313 54"{lab}><path d="{WORD[0][0]}" fill="#FFFFFF"/><path d="{WORD[1][0]}" fill="#D8BBFF"/></svg>'
+def wordmark_svg():
+    return f'<svg class="lg-word" viewBox="{LOGO["word_box"]}" aria-hidden="true"><path d="{LOGO["word"]}" fill="#FFFFFF"/></svg>'
 
 def logo_html(uid='lg', by='by Nxtlvl AI'):
-    """Nxtlvl Social logo: the shooting star on its violet gradient tile, the wordmark, and the company it belongs to."""
-    return f'<span class="lg-tile">{star_svg(uid)}</span><span class="lg-stack">{wordmark_svg()}<span class="lg-by">{by}</span></span>'
+    """The climber, the name Nxtlvlsocial.ai, and the company it belongs to."""
+    return f'{climber_svg(uid)}<span class="lg-stack">{wordmark_svg()}<span class="lg-by">{by}</span></span>'
 
 # ---------------------------------------------------------------- shared blocks
 NAV = [('/ai-marketing', 'Marketing'), ('/ai-automation', 'Automation'), ('/creative-studio', 'Creative'), ('/website-development', 'Websites'), ('/software-development', 'Software'), ('/industries', 'Industries'), ('/about', 'About')]
@@ -142,7 +137,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="bar frame" style="max-width:none">
   <div class="in">
-    <a class="logo" href="/" aria-label="Nxtlvl Social by Nxtlvl AI, home">{logo_html("lg")}</a>
+    <a class="logo" href="/" aria-label="Nxtlvlsocial.ai by Nxtlvl AI, home">{logo_html("lg")}</a>
     <nav class="menu" aria-label="Main">{links}</nav>
     <span class="sp"></span>
     <a class="btn btn-primary hide-m" href="/contact">Book a free call</a>
@@ -157,7 +152,7 @@ def footer():
     ind = ''.join(f'<li><a href="/industries/{x["slug"]}">{e(x["name"])}</a></li>' for x in INDUSTRIES)
     return f'''<footer class="frame">
   <div class="fcols">
-    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvl Social by Nxtlvl AI Private Limited, home">{logo_html("fl", "by Nxtlvl AI Private Limited")}</a><p>A DPIIT-recognised AI startup from New Delhi. Six AI agents and a senior team run your marketing, automation, creative, websites and software on one monthly plan.</p></div>
+    <div class="brand-f"><a class="logo" href="/" aria-label="Nxtlvlsocial.ai by Nxtlvl AI Private Limited, home">{logo_html("fl", "by Nxtlvl AI Private Limited")}</a><p>A DPIIT-recognised AI startup from New Delhi. Six AI agents and a senior team run your marketing, automation, creative, websites and software on one monthly plan.</p></div>
     <div><h2>Services</h2><ul>{svc}</ul></div>
     <div><h2>Industries</h2><ul>{ind}<li><a href="/industries">All industries</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="/technology">Technology</a></li><li><a href="/about">About</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/refund-policy">Refunds and cancellation</a></li></ul></div>
@@ -329,7 +324,7 @@ def ig_card():
     """The @ai.nxtlvl profile as live HTML (numbers as of the date shown), instead of a screenshot that goes stale."""
     hl = ''.join(f'<li><span><img src="/img/clients/{f}" width="40" height="40" alt="" loading="lazy" decoding="async"></span>{e(n)}</li>' for n, f in COLLABS)
     return f'''<div class="tile igcard" data-rise>
-      <div class="ig-top"><span class="ig-av" aria-hidden="true">{star_svg("ig")}</span>
+      <div class="ig-top"><span class="ig-av" aria-hidden="true">{climber_svg("ig")}</span>
         <div class="ig-id"><p class="ig-name">ai.nxtlvl {VERIFIED}</p><p class="ig-sub">Nxtlvl.ai · by Shubhjeet Singh</p>
           <ul class="ig-stats"><li><b>42</b> posts</li><li><b>13.7K</b> followers</li><li><b>21</b> following</li></ul></div></div>
       <p class="ig-bio">Discover the world of AI.<br>Tools · Automation · Innovation</p>

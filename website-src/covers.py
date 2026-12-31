@@ -28,8 +28,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..'))
 IMG = os.path.join(ROOT, 'website', 'img')
 FONTS = os.path.join(ROOT, 'website', 'fonts')
 LINKEDIN = os.path.join(ROOT, 'brands', 'nxtlvl', 'linkedin')
-STAR = json.load(open(os.path.join(HERE, 'star.json')))
-WORD = json.load(open(os.path.join(HERE, 'wordmark.json')))['paths']
+LOGO = json.load(open(os.path.join(HERE, 'logo.json')))
 
 # accent: (glow at the bottom right, start of the motif gradient). Every gradient ends in the brand violet.
 ACCENTS = {'green': ('#32B681', '#47D4A0'), 'pink': ('#CE4C8D', '#FF5FAB'), 'blue': ('#3F74D2', '#4D8BFF'),
@@ -59,21 +58,14 @@ COVERS = [
 ]
 
 # ---------------------------------------------------------------- logo (same drawing as build.py)
-def star_svg(uid='s'):
-    g = lambda gid, col, x1, y1, x2, y2: (f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">'
-        f'<stop offset="0" stop-color="{col}" stop-opacity="0"/><stop offset=".55" stop-color="{col}" stop-opacity=".9"/><stop offset="1" stop-color="{col}"/></linearGradient>')
-    return (f'<svg viewBox="20.6 31.6 147.8 147.8"><defs>{g(uid + "a", "#FFFFFF", 28.3, 171.7, 121.6, 78.4)}{g(uid + "b", "#A95CFF", 69.3, 164.7, 121.6, 112.3)}'
-            f'{g(uid + "c", "#B98AFF", 43.8, 122.2, 82.0, 84.0)}</defs><path d="{STAR["t0"]}" fill="url(#{uid}a)"/><path d="{STAR["t1"]}" fill="url(#{uid}b)"/>'
-            f'<path d="{STAR["t2"]}" fill="url(#{uid}c)"/><path d="{STAR["s"]}" fill="#FFFFFF"/></svg>')
+def climber_svg(uid='c', eyes='#0C0717', box='72 48 368 416'):
+    return (f'<svg class="mark" viewBox="{box}"><defs><linearGradient id="{uid}" gradientUnits="userSpaceOnUse" x1="0" y1="440" x2="0" y2="72">{LOGO["stops"]}</linearGradient></defs>'
+            f'<path fill="url(#{uid})" d="{LOGO["n"]}"/><g fill="{eyes}"><ellipse cx="252" cy="168" rx="23" ry="31"/><ellipse cx="332" cy="168" rx="23" ry="31"/></g>'
+            f'<rect x="300" y="362" width="116" height="78" rx="18" fill="#FF9DC0"/></svg>')
 
-def wordmark_svg():
-    return f'<svg class="word" viewBox="118 24 313 54"><path d="{WORD[0][0]}" fill="#FFFFFF"/><path d="{WORD[1][0]}" fill="#D8BBFF"/></svg>'
-
-TILE_BG = ('radial-gradient(70% 70% at 15% 10%, rgba(126,26,246,.95), rgba(126,26,246,0)), '
-           'radial-gradient(70% 70% at 90% 95%, rgba(94,6,242,.9), rgba(94,6,242,0)), #0A0620')
-
-def logo_html(tile=54):
-    return (f'<div class="logo"><span class="tile" style="width:{tile}px;height:{tile}px;border-radius:{tile * .27:.1f}px">{star_svg()}</span>{wordmark_svg()}</div>')
+def logo_html(size=54):
+    """The climber and the name beside it; `size` is the height of the climber."""
+    return (f'<div class="logo" style="--m:{size}px">{climber_svg()}<svg class="word" viewBox="{LOGO["word_box"]}"><path d="{LOGO["word"]}" fill="#FFFFFF"/></svg></div>')
 
 # ---------------------------------------------------------------- motifs (drawn in a 440 x 400 box)
 GLASS = 'fill="url(#glass)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"'
@@ -232,10 +224,9 @@ BASE_CSS = f'''
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 html, body {{ overflow: hidden; background: #0C0717; }}
 body {{ position: relative; font-family: "Satoshi", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }}
-.logo {{ display: flex; align-items: center; gap: 10px; }}
-.tile {{ display: grid; place-items: center; flex: none; background: {TILE_BG}; }}
-.tile svg {{ width: 74%; height: 74%; }}
-.word {{ height: 31px; width: auto; aspect-ratio: 313 / 54; }}
+.logo {{ display: flex; align-items: center; gap: 14px; }}
+.mark {{ height: var(--m); width: auto; flex: none; }}
+.word {{ height: calc(var(--m) * .52); width: auto; margin-top: calc(var(--m) * .06); }}
 .hl {{ font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; letter-spacing: -0.045em; line-height: .96; text-wrap: balance; }}
 .grad {{ background: linear-gradient(95deg, #FFFFFF 0%, #EAD9FF 28%, #C9A6FF 62%, #A95CFF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }}
 '''
@@ -277,21 +268,20 @@ def cover_page(c, w=1280, h=720):
 AGENTS = ['content', 'reply', 'ads', 'edit', 'seo', 'report']
 
 def site_page(c, w=1200, h=630):
-    """The default share image: logo, the positioning line and the mascot from the home page."""
+    """The default share image: the logo, the positioning line and the climber large, on black."""
     css = '''
 .logo { position: absolute; left: 68px; top: 60px; }
 .copy { position: absolute; left: 68px; bottom: 112px; width: 700px; display: grid; gap: 24px; justify-items: start; }
-.eyebrow { height: 44px; padding: 0 18px 0 14px; display: inline-flex; align-items: center; gap: 10px; border-radius: 22px; background: rgba(125,24,252,.2); border: 1px solid rgba(201,177,255,.34); font-weight: 500; font-size: 19px; color: #D9C8FF; }
+.eyebrow { height: 44px; padding: 0 18px 0 14px; display: inline-flex; align-items: center; gap: 10px; border-radius: 22px; background: #141414; border: 1px solid #333; font-weight: 500; font-size: 19px; color: #EDEDED; }
 .eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: #5BE38F; box-shadow: 0 0 0 5px rgba(91,227,143,.18); }
 .hl { font-size: 92px; white-space: nowrap; }
 .sub { font-size: 25px; line-height: 1.36; color: #C9C5D6; max-width: 600px; text-wrap: balance; }
 .foot { position: absolute; left: 68px; bottom: 52px; font-weight: 500; font-size: 19px; color: rgba(255,255,255,.55); }
-.mascot { position: absolute; left: 774px; top: 144px; width: 330px; height: 400px; }
+.big { position: absolute; left: 768px; top: 128px; width: 340px; }
+.big svg { width: 100%; height: auto; display: block; }
 '''
-    # the family lights, a violet halo behind the mascot and its shadow on the floor
-    lights = family_glows(w, h, k=.9375) + [glow(212, 212, 940, 316, '#7D18FC', .55), glow(129, 17, 938, 539, '#000000', .6)]
-    body = (ground(lights) + logo_html(50) + f'<img class="mascot" src="file://{IMG}/mascot.webp" alt="">'
-            + f'<div class="copy"><span class="eyebrow"><i></i>{c["pill"]}</span><div class="hl">{lines(c["headline"], True)}</div><p class="sub">{c["sub"]}</p></div>'
+    body = (ground([], '#000000') + logo_html(50) + f'<div class="big">{climber_svg("big", "#000000", "96 72 320 368")}</div>'
+            + f'<div class="copy"><span class="eyebrow"><i></i>{c["pill"]}</span><div class="hl">{lines(c["headline"])}</div><p class="sub">{c["sub"]}</p></div>'
             + f'<div class="foot">{c["footer"]}</div>')
     return html_page(w, h, css, body)
 
@@ -313,10 +303,9 @@ def banner_page(c, w=1512, h=256):
     return html_page(w, h, css, body)
 
 def logo_page(size=400):
-    """The square page logo: the shooting star on the logo tile's ground (the same two lights as TILE_BG)."""
-    lights = [glow(.7 * size, .7 * size, .9 * size, .95 * size, '#5E06F2', .9), glow(.7 * size, .7 * size, .15 * size, .1 * size, '#7E1AF6', .95)]
+    """The square page logo: the climber on black."""
     css = '.sq { position: absolute; inset: 0; display: grid; place-items: center; } .sq svg { width: 70%; height: 70%; }'
-    return html_page(size, size, css, ground(lights, '#0A0620') + f'<div class="sq">{star_svg()}</div>')
+    return html_page(size, size, css, ground([], '#000000') + f'<div class="sq">{climber_svg("p", "#000000")}</div>')
 
 # ---------------------------------------------------------------- render
 RENDER_JS = r'''
