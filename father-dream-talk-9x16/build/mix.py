@@ -18,13 +18,19 @@ v = load(f"{C}/v0.wav", 1, "highpass=f=80,equalizer=f=280:t=q:w=1:g=-2.5,equaliz
                           "acompressor=threshold=-26dB:ratio=3:attack=6:release=130:makeup=4,acompressor=threshold=-14dB:ratio=4:attack=2:release=60")[:, 0]
 DUR = len(v) / SR + 1.9; N = int(DUR * SR); V = np.zeros(N, np.float32); V[:len(v)] = v[:N]
 act = np.abs(V) > 0; rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); V *= 10 ** ((-18 - rms(V[act])) / 20)
-# music: reflective piano for his own story, then the hopeful piece from "sapna har insaan ko dekhna chahiye"
-X = 226.5; a = load(f"{ROOT}/assets/music/Promises_to_Keep.mp3", 2, "highpass=f=60"); b = load(f"{ROOT}/assets/music/Eternal_Hope.mp3", 2, "highpass=f=60")
-def even(m):                                                    # hold the bed at one level: slow gain ride on a 6 s loudness curve
-    h = SR // 2; e = np.array([rms(m[max(0, i - 3 * SR):i + 3 * SR]) for i in range(0, len(m), h)]); k = np.clip(-26 - e, -12, 12); return m * (10 ** (np.interp(np.arange(len(m)), np.arange(len(e)) * h, k) / 20))[:, None].astype(np.float32)
+# music: reflective piano for his own story, then the hopeful piece from "sapna har insaan ko dekhna chahiye"; it slips in under the first one's own closing rest (226 s)
+X = 222.8; a = load(f"{ROOT}/assets/music/Promises_to_Keep.mp3", 2, "highpass=f=60"); b = load(f"{ROOT}/assets/music/Eternal_Hope.mp3", 2, "highpass=f=60")
+def even(m):                                                    # hold the bed at one level: slow gain ride on a 3 s loudness curve
+    h = SR // 2; e = np.array([rms(m[max(0, i - 3 * SR // 2):i + 3 * SR // 2]) for i in range(0, len(m), h)]); k = np.clip(-26 - e, -12, 22); return m * (10 ** (np.interp(np.arange(len(m)), np.arange(len(e)) * h, k) / 20))[:, None].astype(np.float32)
 nz = lambda m: m[np.argmax(np.abs(m).max(1) > .004):]
-a, b = even(nz(a)), even(nz(b)); M = np.zeros((N, 2), np.float32); xf = 3.0
-na = int((X + xf) * SR); f = np.ones(na, np.float32); f[-int(xf * SR * 1.6):] = np.linspace(1, 0, int(xf * SR * 1.6)) ** 1.3; f[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); M[:na] += a[:na] * f[:, None]
+def hall(m, sec=4.5, wet=.7):                                  # long soft tail so the piano's rests keep ringing instead of dropping out
+    n = int(sec * SR); t = np.arange(n) / SR; rg = np.random.default_rng(3); L2 = 1 << int(np.ceil(np.log2(len(m) + n))); out = m.copy()
+    for c in (0, 1):
+        ir = rg.standard_normal(n) * np.exp(-t * 6.9 / sec) * np.minimum(t / .03, 1); I = np.fft.rfft(ir, L2); f = np.fft.rfftfreq(L2, 1 / SR); I *= 1 / (1 + (f / 2600) ** 2) * (f > 140)
+        w = np.fft.irfft(np.fft.rfft(m[:, c], L2) * I, L2)[:len(m)]; out[:, c] += (w * wet * m[:, c].std() / (w.std() + 1e-9)).astype(np.float32)
+    return out
+a, b = even(hall(nz(a))), even(nz(b)); M = np.zeros((N, 2), np.float32); xf = 3.0
+na = int((X + 5.5) * SR); f = np.ones(na, np.float32); f[-int(xf * SR):] = np.linspace(1, 0, int(xf * SR)) ** 1.3; f[:int(.4 * SR)] *= np.linspace(0, 1, int(.4 * SR)); M[:na] += a[:na] * f[:, None]
 st = int(X * SR); nb = N - st; off = max(0, int(0 * SR)); f = np.ones(nb, np.float32); f[:int(xf * SR)] = np.linspace(0, 1, int(xf * SR)) ** .7; M[st:] += b[off:off + nb] * f[:, None]
 h = 480; e = np.sqrt((V[:N // h * h].reshape(-1, h) ** 2).mean(1)); on = (e > 10 ** (-38 / 20)).astype(np.float32); y = 0; env = np.zeros(len(on))
 for i, o in enumerate(on): y += (o - y) * (.12 if o > y else .012); env[i] = y          # quick dip, slow return
