@@ -29,7 +29,7 @@ def city(nx=26, ny=64, x0=-150, seed=3):
                     for _ in range(3): b(x + r.uniform(-.3, .3) * sx, y + r.uniform(-.3, .3) * sy, h if h < 70 else h, r.uniform(2, 6), r.uniform(2, 6), r.uniform(1.5, 5), s)
     o = big("city", np.array(V8), np.array(F), windows(), smooth=False); at = o.data.attributes.new("seed", "FLOAT", "FACE"); at.data.foreach_set("value", np.array(S_, np.float32))
     g = P("ground", (.010, .011, .013), .18, spec=.6); n = noi(g, N(g, "TexCoord").outputs["Object"], .08, 8, .6); L(g, rng(g, n, .35, .65, .16, .5), bsdf(g).inputs["Roughness"]); X1 = x0 + 40 + nx * BX + 400; mesh("ground", [(x0, -3000, 0), (X1, -3000, 0), (X1, 3000, 0), (x0, 3000, 0)], [(0, 1, 2, 3)], g)
-    sea = P("sea", (.004, .008, .012), .07, spec=.6); co = N(sea, "TexCoord").outputs["Object"]; bump(sea, noi(sea, co, .11, 6, .55), .35, .8); mesh("sea", [(x0 - 9000, -6000, -2), (x0, -6000, -2), (x0, 6000, -2), (x0 - 9000, 6000, -2)], [(0, 1, 2, 3)], sea); box((8, 6000, 5), P("quay", (.05, .052, .055), .6), (x0 - 4, 0, -1.6), bev=.3)
+    sea = P("sea", (.006, .014, .022), .16, spec=.7); co = N(sea, "TexCoord").outputs["Object"]; bump(sea, mt(sea, "ADD", mt(sea, "MULTIPLY", noi(sea, co, .028, 4, .55), 3.0), noi(sea, co, .13, 6, .62)), .75, 1.6); mesh("sea", [(x0 - 9000, -6000, -2), (x0, -6000, -2), (x0, 6000, -2), (x0 - 9000, 6000, -2)], [(0, 1, 2, 3)], sea); box((8, 6000, 5), P("quay", (.05, .052, .055), .6), (x0 - 4, 0, -1.6), bev=.3)
     pts = {"w": [], "r": [], "l": []}   # lamps and traffic on every street
     for i in range(nx + 1):
         x = x0 + 40 + i * BX - ST / 2 + ST / 2 - ST / 2
@@ -43,10 +43,15 @@ def city(nx=26, ny=64, x0=-150, seed=3):
         p = np.array(pts[k]); c = np.array([(i, j, h) for h in (-1, 1) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]) * .5 * np.array(s); v = (p[:, None] + c[None]).reshape(-1, 3); f = np.array([(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)]); big("pts" + k, v, (f[None] + np.arange(len(p))[:, None, None] * 8).reshape(-1, 4), glow("pt" + k, col, es), smooth=False)
 
 
+def sea_y(x):
+    """Where the undersea line runs: straight off the avenue, then in long easy bends."""
+    d = max(0.0, -150 - x); return 62 * math.sin(d / 520) * min(1, d / 700) ** 1.5
+
+
 def network(x0=-150, reach=1.0, es=70, seed=5):
     """Trunk line down the main avenue, branches into the side streets, and one line running out under the sea."""
     r = random.Random(seed); m = glow("net", (.10, .38, 1.0), es); y = 0.0; X = x0 + 26 * BX; tube([(X, y, 1.2), (x0 - 2, y, 2)], 2.0, m, smooth=False)
     for i in range(1, 25):
         x = x0 + 40 + i * BX - ST / 2; s = r.choice((-1, 1)); ln = BY * r.randint(2, 6)
         for q in (s, -s) if r.random() < .5 else (s,): tube([(x, y, 1.2), (x, y + q * ln, 1.2)], .9, m, smooth=False); x2 = x + r.choice((-1, 1)) * BX * r.randint(1, 3); tube([(x, y + q * ln, 1.2), (x2, y + q * ln, 1.2)], .7, m, smooth=False)
-    tube(W.spline([(x0 - 2, 0, 1), (x0 - 300, 20, 1), (x0 - 1200, -90, 1), (x0 - 3000, 160, 1), (x0 - 8000, -300, 1)], 30), 6.0, glow("netsea", (.10, .38, 1.0), es * .6), smooth=False)
+    tube([(x, sea_y(x), 1) for x in np.concatenate([np.arange(x0 - 2, -3000, -40), np.arange(-3000, -9000, -250)])], 1.7, glow("netsea", (.10, .38, 1.0), es * .11), smooth=False)

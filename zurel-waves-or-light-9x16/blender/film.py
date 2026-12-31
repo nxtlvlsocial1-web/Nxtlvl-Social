@@ -186,9 +186,11 @@ def city(s):   # out of the street and over a city wired with light, to the sea
     import city as Y; W.sky(.030, 0, (-1, .25, .22), 26, rot=.6, gain=.62); Y.city(); Y.network(); b1 = W.bolt((-3000, 640, 1500), (-2800, 520, 0), 9, 5.0, 900); b2 = W.bolt((-4200, -500, 1700), (-4000, -380, 0), 19, 4.0, 500, 1); W.haze(3400, (.007, .010, .016), 1.6); f1, f2 = (lambda t: .30 * strike(t, .55)), (lambda t: .34 * strike(t, 2.35)); s.flash(lambda t: f1(t) + f2(t) + .06, [(b1, lambda t: f1(t) + (f2(t) if t > 2.6 else 0)), (b2, f2)]); st = dict(o=[])
     def traffic(t):
         for o in st["o"]: c = o.data; bpy.data.objects.remove(o); bpy.data.curves.remove(c)
-        m = glow("citypulse", (.55, .78, 1.0), 160); st["o"] = []
-        for i, c in enumerate(np.arange(1900 - (t * 620) % 260, -2600, -260)): r = 3.2 if c > -150 else 8; st["o"].append(tube([(c, 0, 3.2), (c - 70, 0, 3.2)], r, m, smooth=False)) if c > -150 else st["o"].append(tube(W.spline([(c, 20 * min(1, (-150 - c) / 300) - 90 * ez((-450 - c) / 900) * 1.2, 3), (c - 110, 20 * min(1, (-40 - c) / 300) - 90 * ez((-340 - c) / 900) * 1.2, 3)], 4), r, m, smooth=False))
-    s.ups.append(traffic); go = lambda t: ez(ramp(t, -.9, 4.9)); s.camera(lambda t: (lerp(V((1230, 3, 128)), V((800, 16, 352)), go(t)), lerp(V((420, 0, 34)), V((-760, 0, 50)), go(t)), math.radians(5 * (1 - go(t)))), 23, None, None, .10); s.rain(n=(1200, 3000, 3000), speed=9, near=.8)
+        m = glow("citypulse", (.55, .78, 1.0), 160); ms = glow("seapulse", (.22, .52, 1.0), 26); st["o"] = []
+        for c in np.arange(1900 - (t * 620) % 260, -4200, -260):
+            L_ = 70 if c > -150 else 120; st["o"].append(tube([(c - k * L_ / 6, Y.sea_y(c - k * L_ / 6), 3.2) for k in range(7)], 3.2 if c > -150 else 2.2, m if c > -150 else ms, smooth=False))
+    sun = bpy.data.lights.new("rim", "SUN"); sun.energy = .07; sun.angle = .5; sun.color = (.62, .78, 1); so = bpy.data.objects.new("rim", sun); bpy.context.scene.collection.objects.link(so); so.rotation_euler = V((1, -.05, -.34)).to_track_quat("-Z", "Y").to_euler()   # low light from behind the horizon, so the waves show
+    s.ups.append(traffic); go = lambda t: ez(ramp(t, -.9, 4.9)); s.camera(lambda t: (V((lerp(1230, -260, go(t)), 3 * (1 - go(t)), lerp(128, 235, go(t)))), lerp(V((420, 0, 34)), V((-2500, 0, -40)), go(t)), math.radians(5 * (1 - go(t)))), 23, None, None, .10); s.rain(n=(1200, 3000, 3000), speed=9, near=.8)
 
 
 def spool(s):   # the line is only as long as the spool

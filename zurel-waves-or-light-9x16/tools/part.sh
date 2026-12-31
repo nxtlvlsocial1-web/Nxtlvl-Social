@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# part.sh FRAMES_DIR A B OUT.mp4: frames A..B-1 of the finished picture (grade, captions, labels, end logo), top quality, no sound; tools/join.sh puts the parts together
+T=$(awk "BEGIN{print $2/30}"); n=$(($3-$2))
+ffmpeg -v error -y -framerate 30 -start_number "$2" -i "$1/%04d.png" -framerate 30 -start_number "$2" -i cap/frames/%04d.png -loop 1 -framerate 30 -i assets/tex/end.png -filter_complex "[0:v]setpts=PTS+$T/TB[z];[1:v]setpts=PTS+$T/TB[cap];[2:v]setpts=PTS+$T/TB,format=rgba,fade=in:st=54.62:d=0.35:alpha=1[logo];$(sed 's/^\[0:v\]/[z]/' tools/look.txt),$(cat tools/flash.txt)[g0];[g0][cap]overlay=0:0[g];[g][logo]overlay=0:0:enable='gte(t,54.6)',ass=captions.ass:fontsdir=assets/fonts,setpts=PTS-$T/TB,format=yuv420p[v]" -map "[v]" -frames:v "$n" -r 30 -c:v libx264 -preset medium -crf 14 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 "$4"
