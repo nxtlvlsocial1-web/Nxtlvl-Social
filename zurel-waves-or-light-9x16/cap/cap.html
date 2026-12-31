@@ -13,7 +13,7 @@
 /* 2 editorial serif: quiet roman, the key word in blue italic */
 .s2 .l{font:400 104px/1.0 IS;letter-spacing:-.012em}.s2 .w{margin:0 .115em}.s2 .k{font-style:italic;color:#9FCDFF}
 /* 3 monument: a huge metal word under a small line */
-.s3 .l{font:500 46px/1.25 BC;letter-spacing:.26em;text-transform:uppercase;margin-right:-.26em}.s3 .w{margin:0 .16em}
+.s3 .l{font:700 54px/1.25 BC;letter-spacing:.20em;text-transform:uppercase;margin-right:-.20em}.s3 .w{margin:0 .16em}
 .s3 .l.big{font:700 232px/.92 BC;letter-spacing:-.005em;margin-right:0;text-shadow:none}.s3 .big .w{margin:0 .07em;background:linear-gradient(180deg,#fff 12%,#D9E8FA 42%,#6E93BD 60%,#CFE3FB 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* 4 quiet subtitle: the sentence waits dim, each word lights as it is said */
 .s4 .l{font:500 66px/1.22 Man;letter-spacing:-.022em}.s4 .w{margin:0 .13em}.s4 .k{font-weight:700}
@@ -27,7 +27,7 @@ function rows(b){ // styles 1 and 3 put the key words on a row of their own
   if(st!=1&&st!=3)return b.lines.map(g=>({g}));const a=b.lines.flat(),i=a.findIndex(w=>w.k);if(i<0)return[{g:a}];let j=i;while(j<a.length&&a[j].k)j++;const o=[];
   const sp=x=>{const t=x.map(w=>w.w).join(' ');if(t.length<=21)return[x];let h=0,n=0;const L=t.length/2;for(;h<x.length&&n<L;h++)n+=x[h].w.length+1;return[x.slice(0,h),x.slice(h)]};
   if(i)sp(a.slice(0,i)).forEach(g=>o.push({g}));o.push({g:a.slice(i,j),big:1});if(j<a.length)sp(a.slice(j)).forEach(g=>o.push({g}));return o}
-function build(i){cur=i;c.className='s'+st;c.innerHTML='';ws=[];r.style.display='none';if(i<0)return;for(const x of rows(B[i])){const l=document.createElement('div');l.className='l'+(x.big?' big':'');for(const w of x.g){const e=document.createElement('span');e.className='w'+(w.k?' k':'');e.textContent=(st==1||st==3)&&x.big?w.w.replace(/[.,:]+$/,''):w.w.replace(/,$/,'');l.append(e);ws.push([e,w,x.big])}c.append(l);const m=960,wd=l.scrollWidth>m?l.scrollWidth:l.getBoundingClientRect().width;if(wd>m){const f=parseFloat(getComputedStyle(l).fontSize);l.style.fontSize=f*m/wd+'px'}}
+function build(i){cur=i;c.className='s'+st;c.innerHTML='';ws=[];r.style.display='none';if(i<0)return;for(const x of rows(B[i])){const l=document.createElement('div');l.className='l'+(x.big?' big':'');for(const w of x.g){const e=document.createElement('span');e.className='w'+(w.k?' k':'');e.textContent=(st==1||st==3)&&(x.big||st==3)?w.w.replace(/[.,:]+$/,''):w.w.replace(/,$/,'');l.append(e);ws.push([e,w,x.big])}c.append(l);const m=960,wd=l.scrollWidth>m?l.scrollWidth:l.getBoundingClientRect().width;if(wd>m){const f=parseFloat(getComputedStyle(l).fontSize);l.style.fontSize=f*m/wd+'px'}}
   if(st==5){const h=c.scrollHeight;let t=1e9,b=0;for(const l of c.children){const k=l.getBoundingClientRect();t=Math.min(t,k.top);b=Math.max(b,k.bottom)}r.style.display='block';r.style.top=t+8+'px';r.dataset.h=b-t-16}}
 window.seek=t=>{let i=B.findIndex(b=>t>=b.a-.05&&t<b.z);if(i!=cur)build(i);if(i<0){document.getElementById('h').style.opacity=0;return}const b=B[i],out=E((t-(b.z-.16))/.16);c.style.opacity=1-out;document.getElementById('h').style.opacity=(st==3?.45:.85)*E((t-b.a+.05)/.4)*(1-out);r.style.opacity=1-out;
   for(const[e,w,big]of ws){const d=t-w.s+.05,s=e.style;let p;

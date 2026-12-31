@@ -15,16 +15,14 @@ Other signals / *crowd *in.
 And the *picture...
 *breaks.
 The second drone / doesn't *talk / through the air.
-Behind it,
-a strand of / *glass *unwinds,
+Behind it, / a strand of / *glass *unwinds,
 about as thin / as a *hair.
-Inside it:
-*light.
+Inside it: / *light.
 Video becomes / *pulses,
 racing back / to the *pilot.
 Commands race / the *other *way.
-It's the same idea / that carries / the *internet
-across *cities
+It's the same *idea
+that carries / the *internet / across cities
 and *oceans.
 It has *limits.
 The drone can only go / as far as its *spool,

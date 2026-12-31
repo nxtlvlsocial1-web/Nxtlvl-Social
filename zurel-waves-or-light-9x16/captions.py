@@ -67,8 +67,7 @@ for i, g in enumerate(G):
     a = 0 if i == 0 else g[0][1] - .05; end = min(g[-1][2] + .40, G[i + 1][0][1] - .05 if i + 1 < len(G) else 54.6); ws = [F.getlength(w.lstrip('*').upper()) for w, _, _ in g]; tot = sum(ws) + GAP * (len(g) - 1); x = 540 - tot / 2; assert tot < 960, (g, tot)
     for (w, s, e), wd in zip(g, ws):
         key = w.startswith('*'); w = w.lstrip('*').upper(); c = x + wd / 2; x += wd + GAP; s = 0 if i == 0 else max(a, s - .04); pop = r'\fscx88\fscy88\t(0,120,\fscx100\fscy100)'
-        if key: out.append(f"Dialogue: 1,{ts(s)},{ts(end)},Box,,0,0,0,,{{\\an5\\pos({c:.0f},{Y + 3}){pop}\\p1}}{rrect(round(wd + PAD * 2), 104)}{{\\p0}}")
-        out.append(f"Dialogue: 2,{ts(s)},{ts(end)},{'Key' if key else 'Cap'},,0,0,0,,{{\\an5\\pos({c:.0f},{Y}){pop}}}{w}")
+        pass   # the spoken words are drawn by cap/ (style 3)
 def tag(a, b, s, y=1448, st='Tag'): out.append(f"Dialogue: 1,{ts(a)},{ts(b)},{st},,0,0,0,,{{\\an5\\pos(540,{y})\\fad(140,{0 if st == 'End' else 140})}}{s}")
 tag(9.3, 12.2, 'RADIO LINK'); tag(12.4, 15.45, 'RADIO WAVES  /  ILLUSTRATIVE'); tag(15.75, 17.35, 'CONCRETE'); tag(17.75, 19.2, 'DISTANCE'); tag(19.45, 21.0, 'INTERFERENCE')
 tag(23.3, 26.2, 'FIBER OPTIC LINK'); tag(27.1, 31.0, 'GLASS FIBER  /  ILLUSTRATIVE'); tag(32.9, 36.15, 'VIDEO  TO  PILOT'); tag(36.55, 38.3, 'COMMANDS  TO  DRONE'); tag(38.7, 42.5, 'FIBER NETWORK  /  ILLUSTRATIVE')
