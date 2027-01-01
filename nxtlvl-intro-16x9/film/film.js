@@ -1,6 +1,6 @@
 // The cut: one shape carries each shot into the next. Nothing cuts hard.
 import { T, frame, canvas, E, seg, clamp, lerp, W, H, place } from './engine.js';
-import * as S from './scenes.js'; import * as N from './more.js'; const C = S.C, full = [W / 2, H / 2, W / 2 + 80, H / 2 + 80], col = c => new T.Color(c);
+import * as S from './scenes.js'; import * as N from './more.js'; import * as O from './open.js'; import * as L from './logos.js'; const C = S.C, full = [W / 2, H / 2, W / 2 + 80, H / 2 + 80], col = c => new T.Color(c);
 /** from, to: functions giving [centre x, centre y, half width, half height]. fill: the colour it wears on the way (two for a change of colour). solid: it is that colour from the start. hold: it keeps the colour to the end. */
 const M = [
   { t: [2.4, 3.75], a: S.helloS, b: S.sayS, from: t => S.stepOf(S.helloPose(t)), to: t => place(S.sayS.view(t), S.sayS.box), r: [27, 32], fill: [C.p, C.p], solid: 1, clear: [.56, .98] },
@@ -25,9 +25,10 @@ function carry(m, t) { const u = seg(t, ...m.t), o = { a: m.a, b: m.b }; if (!m.
   const k = E.move(u), q = E.move(clamp(u * 1.06 - .03)); o.box = mixBox(m.from(t), m.to(t), k, q); o.r = Math.min(lerp(m.r[0], m.r[1], k), o.box[2], o.box[3]); S.live.box = o.box; o.oa = m.back ? 0 : 1 - E.sine(seg(u, ...(m.out ?? [.02, .42]))); o.ob = m.back ? 1 : E.sine(seg(u, ...(m.in ?? [.4, .88]))); if (m.out?.[0] === 1) o.oa = 1; if (m.in?.[0] === 1) o.ob = 0;
   if (m.fill) { const c = m.clear ?? [.5, .95], up = m.solid ? 1 : E.sine(seg(u, 0, .16)); o.fa = m.hold ? 1 : up * (1 - E.sine(seg(u, ...c))); o.pi = m.back ? (u > c[0] ? 1 : 0) : m.solid || u > .16 ? 1 : 0; if (m.back) o.fa *= E.sine(seg(u, .06, .36)); o.fill = m.fill[2] ? col(m.fill[0]).lerp(col(m.fill[2]), E.sine(seg(u, .14, .4))).lerp(col(m.fill[1]), E.sine(seg(u, .44, .7))) : col(m.fill[0]).lerp(col(m.fill[1]), E.sine(seg(u, .15, .7))); } else { o.fa = 0; o.pi = E.sine(seg(u, ...m.melt)); }
   if (m.edge) { o.edge = col(m.edge); o.ea = E.sine(seg(u, .1, .35)) * (1 - E.sine(seg(u, .6, .95))); } return o; }
-/** The first cut was 44 seconds. Two scenes were added: times inside the old scenes stay as they were, moved by 4 and by 8 seconds. */
-const IN = { t: [2.4, 3.3], a: S.helloS, b: N.withS, from: t => S.stepOf(S.helloPose(t)), to: t => N.pill(t), r: [27, 46], fill: [C.p, C.p], solid: 1, hold: 1, out: [.02, .6], in: [.3, .9] };
-const OUT = { t: [6.4, 7.75], a: N.withS, b: S.sayS, from: t => N.pill(t), to: t => place(S.sayS.view(t - 4), S.sayS.box), r: [46, 32], fill: [C.y, C.y], solid: 1, clear: [.56, .98] };
-export function plan(t) { if (t < 2.4) return first(t); if (t < 3.3) return carry(IN, t); if (t < 6.4) return { a: N.withS }; if (t < 7.75) return { ...carry(OUT, t), tb: t - 4 }; if (t < 20.4) return { ...first(t - 4), ta: t - 4, tb: t - 4 }; if (t < 26.35) return { a: N.looksS }; return { ...first(t - 8), ta: t - 8, tb: t - 8 }; }
-await Promise.all(['850 100px Archivo', '800 100px Archivo', '780 100px Archivo', '600 30px Geist'].map(f => document.fonts.load(f)));
+/** The third cut, 60 seconds: a new opening and the wall of logos take the place of the first 6.4 seconds of the second cut, and everything after them comes 8 seconds later. Times inside the older scenes stay as they were. */
+const IN = { t: [5.9, 6.85], a: O.openS, b: L.logosS, from: t => S.stepOf(O.openPose(t)), to: t => L.claudeBox(t), r: [27, 30], fill: [C.p, '#F7F5F8'], solid: 1, clear: [.5, .9], out: [.02, .5], in: [.3, .85] };
+const OUT = { t: [14.4, 15.75], a: L.logosS, b: S.sayS, from: t => L.instaBox(t), to: t => place(S.sayS.view(t - 12), S.sayS.box), r: [30, 32], fill: [C.p, C.y], clear: [.56, .98], out: [.02, .3] };
+const old = t => t < 20.4 ? { ...first(t - 4), ta: t - 4, tb: t - 4 } : t < 26.35 ? { a: N.looksS, ta: t, tb: t } : { ...first(t - 8), ta: t - 8, tb: t - 8 };
+export function plan(t) { if (t < 5.9) return { a: O.openS }; if (t < 6.85) return carry(IN, t); if (t < 14.4) return { a: L.logosS }; if (t < 15.75) return { ...carry(OUT, t), tb: t - 12 }; return old(t - 8); }
+await Promise.all(['850 100px Archivo', '800 100px Archivo', '780 100px Archivo', '600 30px Geist'].map(f => document.fonts.load(f))); await L.ready;
 window.shot = async (f, o) => { await frame(f, plan, o); return canvas.toDataURL('image/jpeg', o?.q ?? .95); }; window.ready = true;

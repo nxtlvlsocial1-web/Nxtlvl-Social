@@ -1,22 +1,7 @@
-// Two scenes added after the owner's first look: the AI tools it works with, and the edit looks at full size.
-import { T, W, H, X, Y, E, F, Pic, Scene, aim, clamp, lerp, seg, mv, font, fit, letters, line, rr } from './engine.js';
+// The four edit looks, each one filling the picture.
+import { X, Y, E, Pic, Scene, aim, clamp, lerp, seg, fit, line } from './engine.js';
 import { C, wallP, WALL } from './scenes.js';
 const say = (g, parts, x, y, size, t, t0, t1, o = {}) => line(g, parts, x, y, size, t - t0, { out: t1 == null ? null : t1 - t0, ...o });
-
-// ---- works with: a wheel of names turns through one coloured shape
-const NAMES = ['Qwen', 'Mistral', 'Codex', 'Claude', 'Gemini', 'ChatGPT', 'Cursor', 'DeepSeek', 'Ollama'], INK = [C.p, C.p, C.p, C.p, C.b, C.t, C.y, C.y, C.y].map(c => new T.Color(c)), SZ = 158, PX = 1010, PITCH = 224, PH = 206;
-const PALE = new T.Color('#F7F5F8'), wide = new Map(), meter = new OffscreenCanvas(8, 8).getContext('2d'), wid = i => { const n = NAMES[i]; if (!wide.has(n)) { font(meter, F.big(SZ), -.03 * SZ); wide.set(n, meter.measureText(n).width + .03 * SZ + 96); } return wide.get(n); };
-const pos = t => mv(t, 3, [4.3, 4.94, 4], [4.8, 5.44, 5], [5.3, 5.94, 6]), mixAt = (p, f) => { const a = clamp(Math.floor(p), 0, NAMES.length - 2); return f(a, a + 1, p - a); };
-export const pill = t => { const w = mixAt(pos(t), (a, b, k) => lerp(wid(a), wid(b), k)); return [PX + w / 2, 540, w / 2, PH / 2]; };
-export const pillInk = t => mixAt(pos(t), (a, b, k) => a === 3 && b === 4 ? (k < .5 ? INK[a].clone().lerp(PALE, k * 2) : PALE.clone().lerp(INK[b], k * 2 - 1)) : INK[a].clone().lerp(INK[b], k)); // pink to blue goes over near-white, never over purple
-export const withS = new Scene('with', function (t, g) { this.only2d = true; const p = pos(t), b = pill(t), on = E.sine(seg(t, 2.95, 3.6)) * (1 - E.sine(seg(t, 5.95, 6.35))), x = PX + 48, base = 540 + SZ * .36;
-  const names = (c, o) => NAMES.forEach((n, i) => { const d = i - p; if (!n || Math.abs(d) > 3) return; g.globalAlpha = o * (o < 1 ? Math.max(.25, 1 - Math.abs(d) * .28) : 1); letters(g, n, x, base + d * PITCH + (o < 1 ? (1 - E.out(seg(t, 2.9 + Math.abs(d) * .06, 3.8))) * 90 * Math.sign(d || 1) : 0), SZ, { color: c }); g.globalAlpha = 1; });
-  if (on > 0) names('#6E6E78', on * .999);
-  if (t >= 3.3) { rr(g, b[0] - b[2], b[1] - b[3], b[2] * 2, b[3] * 2, 46, C.k); rr(g, b[0] - b[2], b[1] - b[3], b[2] * 2, b[3] * 2, 46, '#' + pillInk(t).getHexString()); g.save(); g.beginPath(); g.roundRect(b[0] - b[2], b[1] - b[3], b[2] * 2, b[3] * 2, 46); g.clip(); if (t < 4.3) say(g, [['Claude', C.k]], x, base, SZ, t, 3.2, null, { dur: .6, stagger: .02 }); else if (t < 5.98) names(C.k, 1); else say(g, [['Cursor', C.k]], x, base, SZ, t, 0, 5.98); g.restore(); }
-  // only Claude has been tried, so only Claude gets "Works"; the word turns to "Soon" with the wheel
-  font(g, F.big(SZ), -.03 * SZ); const wx = 120 + g.measureText('Works ').width, sx = wx - g.measureText('Soon ').width;
-  say(g, [['Works', C.w]], 120, base, SZ, t, 2.75, 4.28, { dur: .8 }); say(g, [['with', C.w]], wx, base, SZ, t, 2.834, 5.98, { dur: .8 }); say(g, [['Soon', C.w]], sx, base, SZ, t, 4.52, 5.98, { dur: .55 });
-  const a = E.sine(seg(t, 3.4, 3.9)) * (1 - E.sine(seg(t, 5.9, 6.25))); if (a > 0) { g.globalAlpha = a * .9; font(g, F.ui(34, 550)); g.fillStyle = C.w; g.textBaseline = 'alphabetic'; g.fillText('Claude first. The others are coming.', 120, 1010); g.globalAlpha = 1; } });
 
 // ---- the looks, each one filling the picture, then back to the wall
 const START = { tea: 135, bath: 84, chai: 138, gym: 150, toy: 138, oil: 168 }, LAST = { tea: 485, bath: 395, chai: 474, gym: 449, toy: 419, oil: 395 }, pic = (n, k) => `/cap/st/${n}/${clamp(Math.floor(k), 0, LAST[n])}.jpg`;

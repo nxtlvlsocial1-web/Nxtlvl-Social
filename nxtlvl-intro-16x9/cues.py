@@ -44,6 +44,19 @@ for t, f, n in [(21.0, 'whoosh-soft-low', 'One light'), (22.0, 'whoosh-long-4', 
 c(21.2, 'chime-glass', 'chime', 'One light', -4); c(22.16, 'bloom-22', 'hit', 'On every beat', -5); c(22.5, 'button-heavy-1', 'hit', 'beat', -4); c(23.18, 'card-slide-1', 'paper', 'Cut and paste', 3); c(24.2, 'mallet-2', 'chime', 'One day of light', -3); c(25.3, 'mallet-3', 'chime', 'No two alike', -4)
 UP = {'key': 5, 'cursor places a piece': 5, 'marker': 4, 'line written': 2, 'buttons': 2, 'name settles': -5, 'Claude': -2, 'sent': 3}  # the music under these is fuller now
 for q in Q: q['gain_db'] += UP.get(q['label'], 0)
+# ---- the third cut, 60 seconds: a new opening and the wall of logos; everything after them comes 8 seconds later
+Q = [dict(q, t=round(q['t'] + 8, 3)) for q in Q if q['t'] >= 6.6 and q['label'] not in ('back to the start', 'step is home')]
+JOB = ['Ideas', 'Scripts', 'Reels', 'Calendar', 'Replies', 'Leads']; c(.06, 'bubble-2', 'pop', 'off it goes', -3)
+for i in range(1, 6): t = i * .5; c(t, 'hop-%d' % i, 'pop', 'lands on ' + JOB[i], 0, pan=[0, -.2, -.1, 0, .1, .2][i]); c(t + .01, 'mallet-1', 'chime', JOB[i], -2, pitch=[0, 0, 2, 4, 7, 9][i]); c(t - .22, 'whoosh-breath', 'whoosh', 'in the air', -13, max_dur=.5)
+glide(3.3, 'whoosh-long-2', 'the big leap', -1); glide(3.45, 'whoosh-soft-low', 'the stairs fall away', -4); c(4.0, 'swell-chime', 'riser', 'logo', -8, anchor='end'); c(3.99, 'bloom-40', 'hit', 'logo', -1); c(4.0, 'chime-glass', 'chime', 'logo', -4); c(4.0, 'mallet-1', 'chime', 'logo', 0); glide(4.4, 'whoosh-grains', 'the blocks wave', -7, max_dur=1.2)
+c(4.72, 'bubble-1', 'pop', 'second hop', -4); c(5.0, 'mallet-2', 'chime', 'second landing', -4); glide(5.15, 'whoosh-breath', 'small wave', -9)
+glide(6.35, 'whoosh-long-4', 'the step becomes the Claude panel', -4); c(6.78, 'bloom-small', 'hit', 'panel settles', -7); c(6.95, 'kalimba-E4', 'chime', 'Claude', -2)
+glide(7.68, 'whoosh-long-3', 'the wall opens', -3)
+for i in range(5): c(7.78 + i * .09, 'bubble-%d' % (i % 3 + 1), 'pop', 'marks arrive', -5, pitch=[0, 2, 4, 5, 7][i], pan=[-.5, .5, -.2, .25, 0][i])
+for i, (t, n, p) in enumerate([(8.52, 'OpenAI', -.5), (9.07, 'Qwen and Gemini', -.2), (9.57, 'Mistral', .3)]): glide(t - .02, 'glide-fabric', n + ' grows', -6, pan=p); c(t + .08, 'mallet-%d' % (i + 1), 'chime', n, -3, pan=p)
+for i, n in enumerate(['Instagram', 'Facebook', 'YouTube', 'TikTok', 'LinkedIn']): t = 10.27 + i * .25; c(t, 'card-slide-%d' % (i % 4 + 1), 'paper', n + ' slides in', 3, pan=(i - 2) * .28); c(t + .2, 'mallet-1', 'chime', n, -3, pitch=[0, 2, 4, 7, 9][i], pan=(i - 2) * .28)
+glide(12.5, 'glide-fabric', 'YouTube grows', -6); c(12.62, 'bubble-melt', 'pop', 'YouTube', -4); glide(14.08, 'whoosh-long-1', 'Instagram opens', -2); c(14.42, 'shutter-1', 'click', 'Instagram', 3)
+c(57.7, 'bubble-2', 'pop', 'last hop', -4); c(58.0, 'mallet-1', 'chime', 'last landing', -3)
 BIG = {'yes', 'logo'}
 for q in Q:
     if q['role'] in ('whoosh', 'hit') and q['label'] not in BIG: q['highpass'] = 130

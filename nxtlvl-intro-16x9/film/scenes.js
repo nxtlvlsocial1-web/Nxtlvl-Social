@@ -9,7 +9,7 @@ const note = (g, t, t0, t1, x = 120, y = 1010) => { const a = Math.min(E.sine(se
 const pane = (q, url, [iw, ih, ox = 0, oy = 0], [x, y, w, h], o = {}) => q.set(url, { crop: [(x - ox) / iw, (y - oy) / ih, w / iw, h / ih], w, h, x: X(x + w / 2) + (o.dx ?? 0), y: Y(y + h / 2) - (o.dy ?? 0), ...o });
 const blinkAt = (t, ...l) => Math.max(0, ...l.map(a => 1 - Math.abs(t - a) / .09));
 const you = (g, x, y, press, s = 1) => cursor(g, x, y, 'You', C.w, C.k, s, press);
-const at = (cam, v) => { const q = v.clone().project(cam); return [(q.x * .5 + .5) * W, (.5 - q.y * .5) * H]; };
+export const at = (cam, v) => { const q = v.clone().project(cam); return [(q.x * .5 + .5) * W, (.5 - q.y * .5) * H]; };
 
 // ---- the climber, drawn flat like the logo. hop lifts the body off its step
 const BODY = new Path2D('M112 72H256A160 160 0 0 1 416 232V318A18 18 0 0 1 398 336H318A18 18 0 0 1 300 318V262A44 44 0 0 0 212 262V422A18 18 0 0 1 194 440H114A18 18 0 0 1 96 422V88A16 16 0 0 1 112 72Z');
@@ -17,8 +17,8 @@ export function face(g, { x, y, s }, { lx = 0, ly = 0, blink = 0, hop = 0, sq = 
 export const stepOf = ({ x, y, s }) => [x + (358 - 256) * s, y + (401 - 256) * s, 58 * s, 39 * s];
 
 // ---- hello
-const HOME = { x: 392, y: 540, s: 1.5 }, HEAD = [[['Meet your', C.w]], [['AI marketing', C.w]], [['team.', C.p]]];
-const headline = (g, t, t0, t1) => { HEAD.forEach((p, i) => say(g, p, 790, 388 + i * 150, 154, t, t0 + i * .05, t1 == null ? null : t1 + i * .03, 'left', { dur: t0 > 9 ? .64 : .85 })); say(g, [['Nxtlvlsocial.ai', C.w]], 796, 808, 78, t, t0 + .1, t1 == null ? null : t1 + .09, 'left', { dur: t0 > 9 ? .6 : .85, stagger: .006, weight: 780 }); };
+export const HOME = { x: 392, y: 540, s: 1.5 }, HEAD = [[['Meet your', C.w]], [['AI marketing', C.w]], [['team.', C.p]]];
+export const headline = (g, t, t0, t1) => { HEAD.forEach((p, i) => say(g, p, 790, 388 + i * 150, 154, t, t0 + i * .05, t1 == null ? null : t1 + i * .03, 'left', { dur: t0 > 9 ? .64 : .85 })); say(g, [['Nxtlvlsocial.ai', C.w]], 796, 808, 78, t, t0 + .1, t1 == null ? null : t1 + .09, 'left', { dur: t0 > 9 ? .6 : .85, stagger: .006, weight: 780 }); };
 export const helloPose = t => { const z = 1 + .028 * E.sine(seg(t, 0, 4)); return { x: 960 + (HOME.x - 960) * z - 260 * E.away(seg(t, 2.35, 3.3)), y: HOME.y, s: HOME.s * z }; };
 export const helloS = new Scene('hello', function (t, g) { this.only2d = true; const p = helloPose(t), h = E.sine(seg(t, .5, .84)) - E.soft(seg(t, .84, 1.16)), l = E.sine(seg(t, 1.11, 1.21)) * Math.exp(-Math.max(0, t - 1.21) / .13), look = mv(t, 0, [.08, .45, 7], [1.3, 1.65, 9], [1.95, 2.3, 0]), down = mv(t, 0, [.08, .42, 10], [.55, .85, -3], [1.05, 1.4, 4], [1.95, 2.3, 8]);
   const z = 1 + .028 * E.sine(seg(t, 0, 4)); g.save(); g.translate(960, 540); g.scale(z, z); g.translate(-960, -540); headline(g, t, -3, 2.3); g.restore(); face(g, p, { lx: look, ly: down, blink: Math.min(1, blinkAt(t, 1.75)) * .95, hop: h * 62, sq: l * .9 - h * .25, step: t < 2.4 ? 1 : 0 }); });
@@ -31,13 +31,13 @@ export const sayS = new Scene('say', function (t, g, s, cam) { const q = this.p.
 sayS.view = sayV; sayS.box = BOX; sayS.send = SEND;
 
 // ---- a 3D stage of our own
-const faces = (top, front, side) => [side, side, top, side, front, front].map(c => new T.MeshBasicMaterial({ color: c, transparent: true })), unit = new T.BoxGeometry(1, 1, 1); unit.translate(0, .5, 0);
-const tint = (m, top, front, side) => { const a = [side, side, top, side, front, front]; m.material.forEach((x, i) => x.color.set(a[i])); };
-const view = (cam, p, l, fov = 34) => { cam.fov = fov; cam.near = .1; cam.far = 400; cam.aspect = W / H; cam.up.set(0, 1, 0); cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
-const mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+export const faces = (top, front, side) => [side, side, top, side, front, front].map(c => new T.MeshBasicMaterial({ color: c, transparent: true })), unit = new T.BoxGeometry(1, 1, 1); unit.translate(0, .5, 0);
+export const tint = (m, top, front, side) => { const a = [side, side, top, side, front, front]; m.material.forEach((x, i) => x.color.set(a[i])); };
+export const view = (cam, p, l, fov = 34) => { cam.fov = fov; cam.near = .1; cam.far = 400; cam.aspect = W / H; cam.up.set(0, 1, 0); cam.position.set(...p); cam.lookAt(...l); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
+export const mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 const REACH = [1900, 1850, 1750, 2000, 10400, 2300, 1600, 1700, 2100], PIL = [1.3, 5.6, -1.25];
 const radCam = (cam, t) => { const k = E.soft(seg(t, 6.15, 8.1)), d = E.sine(seg(t, 7, 10)); view(cam, mix3([0, 30, .01], [-7.5 + d * 1.6, 5.4, 17.5 - d * 1.2], k), mix3([0, 0, 0], [-3.5, 2.35, 0], k), 36); };
-const tcam = new T.PerspectiveCamera(34, W / H, .1, 400);
+export const tcam = new T.PerspectiveCamera(34, W / H, .1, 400);
 /** The tall bar's place in the picture. */
 export const pillar = t => { radCam(tcam, t); const [x, y] = at(tcam, new T.Vector3(PIL[0], PIL[1], PIL[2])), [, y2] = at(tcam, new T.Vector3(PIL[0], 0, PIL[2] + .7)), [x0] = at(tcam, new T.Vector3(PIL[0] - .68, 2, PIL[2] + .68)), [x1] = at(tcam, new T.Vector3(PIL[0] + .68, 2, PIL[2] + .68)); return [(x0 + x1) / 2, (y + y2) / 2, (x1 - x0) / 2, (y2 - y) / 2]; };
 const finds = (g, t) => { [['Finds', C.w], ['what', C.t], ['works.', C.t]].forEach(([a, c], i) => say(g, [[a, c]], 120, 408 + i * 180, 184, t, 6.75 + i * .07, 9.72 + i * .03)); note(g, t, 6.9, 9.9); };
@@ -129,7 +129,7 @@ export const skillsS = new Scene('skills', function (t, g) { this.only2d = true;
 // ---- results, then the stairs
 const VIEWS = [2470, 2275, 2080, 2990, 12220, 2730, 2470, 2275], ramp = ['#FF5A3C', '#FF8A37', '#FFB12E', '#FCDB58', '#D7ED80', '#8CE6A0'];
 const gradMat = () => new T.ShaderMaterial({ transparent: true, vertexShader: 'varying vec3 p;varying vec3 n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 p;varying vec3 n;uniform vec3 c[10];void main(){float k=clamp(p.y/368.,0.,1.)*9.;int i=int(floor(k));vec3 a=c[0];vec3 b=c[0];for(int j=0;j<10;j++){if(j==i)a=c[j];if(j==min(i+1,9))b=c[j];}vec3 q=mix(a,b,fract(k));float s=n.z>.5?1.:(n.y>.5?1.12:.62-.12*n.x);gl_FragColor=vec4(q*s,1.);}`, uniforms: { c: { value: STOPS.map(x => new T.Color(x[1])) } } });
-function climber() { const s = new T.Shape(), q = (cx, cy, r, a, b, cw) => s.absarc(cx, cy, r, a * Math.PI / 180, b * Math.PI / 180, cw); s.moveTo(112, 368); s.lineTo(256, 368); q(256, 208, 160, 90, 0, true); s.lineTo(416, 122); q(398, 122, 18, 0, -90, true); s.lineTo(318, 104); q(318, 122, 18, -90, -180, true); s.lineTo(300, 178); q(256, 178, 44, 0, 180, false); s.lineTo(212, 18); q(194, 18, 18, 0, -90, true); s.lineTo(114, 0); q(114, 18, 18, -90, -180, true); s.lineTo(96, 352); q(112, 352, 16, 180, 90, true);
+export function climber() { const s = new T.Shape(), q = (cx, cy, r, a, b, cw) => s.absarc(cx, cy, r, a * Math.PI / 180, b * Math.PI / 180, cw); s.moveTo(112, 368); s.lineTo(256, 368); q(256, 208, 160, 90, 0, true); s.lineTo(416, 122); q(398, 122, 18, 0, -90, true); s.lineTo(318, 104); q(318, 122, 18, -90, -180, true); s.lineTo(300, 178); q(256, 178, 44, 0, 180, false); s.lineTo(212, 18); q(194, 18, 18, 0, -90, true); s.lineTo(114, 0); q(114, 18, 18, -90, -180, true); s.lineTo(96, 352); q(112, 352, 16, 180, 90, true);
   const g = new T.Group(), b = new T.Mesh(new T.ExtrudeGeometry(s, { depth: 90, bevelEnabled: false, curveSegments: 28 }), gradMat()); g.add(b); const st = new T.Shape(); st.moveTo(318, 0); st.lineTo(398, 0); st.absarc(398, 18, 18, -Math.PI / 2, 0, false); st.lineTo(416, 60); st.absarc(398, 60, 18, 0, Math.PI / 2, false); st.lineTo(318, 78); st.absarc(318, 60, 18, Math.PI / 2, Math.PI, false); st.lineTo(300, 18); st.absarc(318, 18, 18, Math.PI, Math.PI * 1.5, false); const sm = new T.ShaderMaterial({ vertexShader: 'varying vec3 n;void main(){n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 n;void main(){gl_FragColor=vec4(vec3(1.,.616,.753)*(n.z>.5?1.:n.y>.5?1.1:.66),1.);}' }); g.add(new T.Mesh(new T.ExtrudeGeometry(st, { depth: 90, bevelEnabled: false }), sm));
   g.eyes = [252, 332].map(x => { const e = new T.Mesh(new T.CircleGeometry(1, 48), new T.MeshBasicMaterial({ color: '#0B0B0D' })); e.position.set(x, 272, 91); e.scale.set(23, 31, 1); g.add(e); return e; }); const o = new T.Group(); g.position.set(-256, 0, -45); o.add(g); o.eyes = g.eyes; return o; }
 const CS = 1.55 / 320, top = i => 1.0 + i * 1.02, sx = i => (i - 4) * 1.95, go = t => E.soft(seg(t, 38.15, 38.95));
@@ -145,7 +145,8 @@ const LAND = { x: 960, y: 292, s: .98 }; let from = null;
 function jump(g, t) { if (t < 39.54 || t >= 40.02) return; if (!from) { resCam(tcam, 39.54); const c = climb(39.54), [x0, y0] = at(tcam, new T.Vector3(c.x, c.y, .7)), [, y1] = at(tcam, new T.Vector3(c.x, c.y + 368 * CS, .7)); from = { x: x0, y: (y0 + y1) / 2, s: (y0 - y1) / 368 }; } const k = E.soft(seg(t, 39.5, 40.0)), a = Math.sin(seg(t, 39.54, 40.0) * Math.PI); face(g, { x: lerp(from.x, LAND.x, k), y: lerp(from.y, LAND.y, k) - a * 90, s: lerp(from.s, LAND.s, k) }, { sq: -a * .25 }); }
 
 // ---- the end card, which melts back into the first frame
-export const endS = new Scene('end', function (t, g) { this.only2d = true; if (t < 40.02) { jump(g, t); } const m = E.soft(seg(t, 42.7, 43.42)), l = E.sine(seg(t, 39.95, 40.05)) * Math.exp(-Math.max(0, t - 40.05) / .12), pose = { x: lerp(LAND.x, HOME.x, m), y: lerp(LAND.y, HOME.y, m), s: lerp(LAND.s, HOME.s, m) };
-  say(g, [['Nxtlvlsocial.ai', C.w]], 960, 690, 206, t, 39.92, 42.36, 'center', { stagger: .018 }); say(g, [['Your AI marketing team.', C.w]], 960, 806, 92, t, 40.14, 42.36, 'center', { stagger: .008, weight: 780 });
-  const k = E.move(seg(t, 40.28, 40.95)), b = E.move(seg(t, 42.68, 43.42)), st = stepOf(pose), full = 800, w = lerp(lerp(104, full, k), st[2] * 2, b), h = lerp(104, st[3] * 2, b), cx = lerp(960, st[0], b), cy = lerp(922, st[1], b), o = E.sine(seg(t, 40.24, 40.42)) * (t > 43.7 ? 0 : 1); if (o > 0) { g.save(); g.globalAlpha = o; rr(g, cx - w / 2, cy - h / 2, w, h, lerp(30, 18 * pose.s, b), C.p); g.clip(); say(g, [['Opening soon. Follow along.', C.k]], 960, 942, 56, t, 40.5, 42.34, 'center', { stagger: .006, weight: 800 }); g.restore(); }
-  if (t >= 40.02) face(g, pose, { sq: l * .9, blink: Math.min(1, blinkAt(t, 41.4, 42.6)) * .95, ly: mv(t, 0, [41.1, 41.5, 9], [42.4, 42.8, 0]) }); headline(g, t, 43.12, null); });
+export const endS = new Scene('end', function (t, g) { this.only2d = true; if (t < 40.02) { jump(g, t); } const near = 1 + .035 * E.sine(seg(t, 40.3, 46)); g.save(); g.translate(960, 540); g.scale(near, near); g.translate(-960, -540); const m = 0, l = E.sine(seg(t, 39.95, 40.05)) * Math.exp(-Math.max(0, t - 40.05) / .12), pose = { x: lerp(LAND.x, HOME.x, m), y: lerp(LAND.y, HOME.y, m), s: lerp(LAND.s, HOME.s, m) };
+  say(g, [['Nxtlvlsocial.ai', C.w]], 960, 690, 206, t, 39.92, null, 'center', { stagger: .018 }); say(g, [['Your AI marketing team.', C.w]], 960, 806, 92, t, 40.14, null, 'center', { stagger: .008, weight: 780 });
+  const k = E.move(seg(t, 40.28, 40.95)), b = 0, st = stepOf(pose), full = 900, w = lerp(lerp(104, full, k), st[2] * 2, b), h = lerp(104, st[3] * 2, b), cx = lerp(960, st[0], b), cy = lerp(922, st[1], b), o = E.sine(seg(t, 40.24, 40.42)); if (o > 0) { g.save(); g.globalAlpha = o; rr(g, cx - w / 2, cy - h / 2, w, h, lerp(30, 18 * pose.s, b), C.p); g.clip(); say(g, [['Follow along for the launch.', C.k]], 960, 942, 58, t, 40.5, null, 'center', { stagger: .006, weight: 800 }); g.restore(); }
+  const hop = E.sine(seg(t, 41.66, 41.84)) - E.soft(seg(t, 41.84, 42.0)), l2 = E.sine(seg(t, 41.96, 42.04)) * Math.exp(-Math.max(0, t - 42.04) / .1);
+  if (t >= 40.02) face(g, pose, { hop: hop * 62, sq: l * .9 + l2 * .8 - hop * .25, blink: Math.min(1, blinkAt(t, 41.3, 43.2)) * .95, ly: mv(t, 0, [41.1, 41.5, 9], [42.9, 43.3, 0]) }); g.restore(); });

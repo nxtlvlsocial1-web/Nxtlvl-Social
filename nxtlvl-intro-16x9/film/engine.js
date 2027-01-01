@@ -1,6 +1,6 @@
 // The drawing engine of the wide film: textures on demand, pictures as planes, type on a canvas, and motion blur made from sub-frames. No effects pass: nothing shakes, splits or flashes.
 import * as T from 'three'; T.ColorManagement.enabled = false;
-export { T }; export const W = 1920, H = 1080, FPS = 60, DUR = 44, LEN = 52, D = H / 2 / Math.tan(Math.PI / 12);
+export { T }; export const W = 1920, H = 1080, FPS = 60, DUR = 44, LEN = 60, D = H / 2 / Math.tan(Math.PI / 12);
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
 const bez = (x1, y1, x2, y2) => k => { if (k <= 0) return 0; if (k >= 1) return 1; let u = k; for (let i = 0; i < 7; i++) { const x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u * u * x2 + u ** 3 - k, d = 3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2); if (Math.abs(x) < 1e-5 || Math.abs(d) < 1e-6) break; u = clamp(u - x / d); } return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u * u * y2 + u ** 3; };
 /** move: leaves softly, arrives very softly. out: arrives softly. soft: even. away: leaves. */
