@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>AI.NXTLVL: no camera, no actors, no shoot</title>
+    <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Bricolage"; font-weight: 200 800; src: url("assets/fonts/Bricolage-VF.woff2"); }
+@font-face { font-family: "SerifI"; font-style: italic; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 100 900; src: url("assets/fonts/montserrat.ttf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D012E; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D012E; }
+.clip { position: absolute; inset: 0; }
+#gl { width: 1080px; height: 1920px; display: block; }
+.h { position: absolute; left: 60px; right: 60px; top: 268px; text-align: center; font: 800 118px/1 "Bricolage"; letter-spacing: -4px; color: #fff; }
+.h i { font: italic 400 128px/1 "SerifI"; letter-spacing: -2px; color: #E3AEFE; }
+.h .ln { display: block; overflow: hidden; padding: 4px 0 22px; margin-bottom: -14px; }
+.h .in { display: inline-block; }
+#logo { position: absolute; left: 190px; top: 740px; width: 700px; }
+#cta { top: 1022px; }
+.sub { position: absolute; left: 90px; right: 90px; top: 1352px; text-align: center; font: 700 56px/1.22 "Montserrat"; letter-spacing: -1px; color: #fff; text-wrap: balance; text-shadow: 0 2px 18px rgba(8,2,28,.85), 0 0 4px rgba(8,2,28,.6); }
+.sub span { display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+      <div class="clip" id="world" data-start="0" data-duration="25" data-track-index="0"><canvas id="gl"></canvas></div>
+      <div class="clip" id="heads" data-start="0" data-duration="25" data-track-index="1">
+        <div class="h" id="h1"><span class="ln"><span class="in">No <i>camera.</i></span></span></div>
+        <div class="h" id="h2"><span class="ln"><span class="in">No <i>actors.</i></span></span></div>
+        <div class="h" id="h3"><span class="ln"><span class="in">No <i>shoot.</i></span></span></div>
+        <div class="h" id="h6"><span class="ln"><span class="in">One team.</span></span><span class="ln"><span class="in"><i>Everything.</i></span></span></div>
+        <img id="logo" src="assets/img/logo-letters.png" alt="nxtlvl" />
+        <div class="h" id="cta"><span class="ln"><span class="in">Send us</span></span><span class="ln"><span class="in"><i>your idea.</i></span></span></div>
+      </div>
+      <div class="clip" id="subs" data-start="0" data-duration="25" data-track-index="2"></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="25" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+// Subtitles: [start, end, words, seconds over which the words light up, optional word times]
+const SUBS = [
+  [0.0, 2.92, "This ad has no camera, no actors and no shoot.", 2.0],
+  [3.5, 4.62, "You're still watching.", 0.6],
+  [4.7, 6.88, "Would people stop for your videos?", 1.2],
+  [7.15, 9.85, "We take a plain idea and build it", 1.7],
+  [9.95, 13.7, "into a video people want to finish.", 2.0],
+  [14.0, 17.2, "Script, design, editing and animation,", 0, [14.2, 15.0, 15.8, 16.3, 16.5]],
+  [17.35, 19.95, "all done by one team.", 1.1],
+  [22.75, 25.1, "And we'll make it next.", 0.9],
+];
+const tl = gsap.timeline({ paused: true });
+const box = document.getElementById("subs");
+SUBS.forEach(([a, b, s, d, at], i) => {
+  const el = document.createElement("div"); el.className = "sub"; el.id = "s" + i;
+  el.innerHTML = s.split(" ").map((w) => `<span>${w}</span>`).join(" "); box.appendChild(el);
+  const ws = el.querySelectorAll("span"), first = a === 0;
+  gsap.set(el, { autoAlpha: first ? 1 : 0 }); gsap.set(ws, { opacity: 0.46 });
+  if (!first) tl.set(el, { autoAlpha: 1 }, a).fromTo(el, { y: 18 }, { y: 0, duration: 0.3, ease: "power3.out" }, a);
+  ws.forEach((w, j) => tl.to(w, { opacity: 1, duration: 0.14, ease: "none" }, at ? at[j] : a + (d * j) / ws.length));
+  if (b < 25) tl.set(el, { autoAlpha: 0 }, b);
+});
+const head = (id, a, b) => {
+  const ins = document.querySelectorAll(id + " .in"), first = a === 0;
+  gsap.set(id, { autoAlpha: first ? 1 : 0 });
+  if (!first) { tl.set(id, { autoAlpha: 1 }, a); tl.fromTo(ins, { yPercent: 118 }, { yPercent: 0, duration: 0.5, ease: "power4.out", stagger: 0.09 }, a); }
+  if (b) { tl.to(ins, { yPercent: -125, duration: 0.2, ease: "power2.in" }, b - 0.2); tl.set(id, { autoAlpha: 0 }, b); }
+};
+head("#h1", 0, 0.98); head("#h2", 0.98, 1.74); head("#h3", 1.74, 2.92); head("#h6", 17.45, 20.1); head("#cta", 21.95, 0);
+gsap.set("#logo", { autoAlpha: 0 });
+tl.set("#logo", { autoAlpha: 1 }, 21.22).fromTo("#logo", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.6, ease: "power3.out" }, 21.22);
+tl.to({}, { duration: 0.01 }, 24.99);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="assets/scene.js"></script>
+  </body>
+</html>
