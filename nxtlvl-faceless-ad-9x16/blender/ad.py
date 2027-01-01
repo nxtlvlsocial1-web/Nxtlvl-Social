@@ -8,7 +8,7 @@ A=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:]
 OUT,F0,F1,PCT,SPP=A[0],int(A[1]),int(A[2]),int(A[3]),int(A[4]); STEP=int(A[5]) if len(A)>5 else 1; DEV=A[6] if len(A)>6 else "cpu"; TH=int(A[7]) if len(A)>7 else 0
 FPS=30; V=lambda *a:Vector(a); I4=Quaternion(); R_=random.Random(11)
 # ---------- timing ----------
-HIT=dict(cam=1.2,chair=1.9,light=2.6); SWIRL=3.35; PHONE=4.6; SWIPE=(5.3,5.95,6.5); DIVE=7.5; CUP=7.72; WAKE=9.1; D0=13.5; STN=(13.5,14.5,15.5,16.5); RING=17.5; PULL=19.5; LAND=20.35
+HIT=dict(cam=1.2,chair=1.9,light=2.6); SWIRL=3.35; PHONE=4.6; SWIPE=(5.3,5.95,6.5); DIVE=7.5; CUP=7.72; WAKE=9.1; D0=13.5; STN=(13.5,14.5,15.5,16.5); RING=17.5; PULL=19.5; LAND=20.35; BACK=21.45
 cl=lambda x,a=0.,b=1.:max(a,min(b,x)); ss=lambda a,b,x:(lambda k:k*k*(3-2*k))(cl((x-a)/(b-a))); mix=lambda a,b,k:a+(b-a)*k
 out3=lambda k:1-(1-cl(k))**3; in3=lambda k:cl(k)**3
 def spring(x,f=2.3,d=5.5): return 0 if x<=0 else 1-math.exp(-d*x)*math.cos(2*math.pi*f*x)      # pops past 1, then settles
@@ -73,7 +73,7 @@ lamp(area((2.0,.9,2.4),(1.4,2.3,1.9),.9,.4,1,"#9410FF"),12,("#9410FF","#FF6A70",
 val(bg.inputs[1],"default_value",lambda t:.018*(.35+.65*wall(t)))
 side=lambda t:max(.28,wall(t)); lamp(area((-2.1,-1.6,1.9),(-.4,.0,.8),.5,1.5,1,"#B040FF"),36,("#B040FF","#E020F0","#8A5CFF"),side); lamp(area((2.1,-1.4,1.0),(.1,0,.8),.4,1.4,1,"#D070FF"),15,("#D070FF","#FF9A8C","#D070FF"),side)
 top=area((-.2,1.5,2.6),(0,0,.7),1.6,.3,1,"#DC9CFF"); val(top.data,"energy",lambda t:34*side(t))
-key=area((1.7,-2.3,3.3),(0,-.1,.85),.8,1.1,1,"#FFEFE6"); val(key.data,"energy",lambda t:(330*(1-ss(.6,1.1,t))+18)*(t<HIT["light"])+ (6*ss(PHONE,PHONE+.5,t) if t<DIVE else 118*ss(DIVE,DIVE+.35,t)*(1-.55*ss(PULL,PULL+.6,t))))
+key=area((1.7,-2.3,3.3),(0,-.1,.85),.8,1.1,1,"#FFEFE6"); val(key.data,"energy",lambda t:(330*(1-ss(.6,1.1,t))+18)*(t<HIT["light"])+ (6*ss(PHONE,PHONE+.5,t) if t<DIVE else 118*ss(DIVE,DIVE+.35,t)*(1-.55*ss(PULL,PULL+.6,t)+.25*ss(BACK-.2,BACK+.3,t))))
 # ---------- the star's route ----------
 CP=V(0,-.55,.66); HOV=V(0,-.55,1.02); LC=V(0,-.3,1.12); LS=1.28/790; STARL=LC+V((734-395)*LS,-.01,(144-59)*LS)
 starP=path([(0,(1.7,-1.2,2.0)),(.85,(1.5,-1.0,1.9)),(HIT["cam"],(-.50,.12,1.15)),(1.5,(-1.0,-.7,1.6)),(HIT["chair"],(.06,-.05,.74)),(2.2,(.75,-.9,.75)),(HIT["light"],(.50,.25,1.48)),(2.95,(.18,-.5,1.3)),(3.3,HOV),(4.3,HOV+V(0,0,.0)),(PHONE,(0,-.2,1.0)),(6.7,(.9,-4.0,1.9)),(7.0,(.55,-3.2,1.55)),(DIVE,(0,.06,.92)),
@@ -275,6 +275,9 @@ def station(i,build):
         x=t-T0; o=in3((t-T1+.13)/.16)
         if t<(RING-.18+.05*i) and t<T1+.03: 
             sgn=(-1,1)[i%2]; return V(0,-.45,.90+.015*math.sin(t*2)),Euler((.02,sgn*.9*o,sgn*(-.26+.34*(x/1.0))+(1-min(1.05,spring(x+.10,2.1,7)))*1.5*sgn)).to_quaternion(),max(.001,1.1*spring(x+.10,2.1,7)*(1-o)),-.09<x<T1-T0+.03
+        if t>=BACK-.2:                                                                 # the four tools come back in an arc over the logo, hopping in turn
+            n=(0,1,2,3)[i]; h=t-BACK-.11*n; k=spring(h,2.1,5) if h>0 else 0; w=(t-BACK-.9-.16*n)%1.5; hop=math.sin(math.pi*cl(w/.36))*(t>BACK+.9+.16*n)*(t<24.6)
+            return V((-.43,-.15,.14,.405)[n]*min(1,k),-.45,LC.z+((.41,.50,.50,.475)[n])*min(1,.2+.8*k)+.018*math.sin(t*1.9+n)+.05*hop),Euler((0,.06*math.sin(t*1.5+n*1.3),.30*math.sin(t*1.2+n))).to_quaternion(),max(.001,.235*k),h>0
         g=ss(PULL,LAND-.12,t); a=i*math.pi/2+1.25*(t-RING)+.55+in3((t-PULL)/(LAND-PULL))*7; rad=.50*(1+.10*math.sin(math.pi*cl((t-PULL)/.3)))*(1-g**1.5)
         p=V(rad*math.cos(a),-.30-.30*math.sin(a)*1.0*(1-g),.98+.60*rad/.50*math.sin(a)*.92); return p,Euler((0,0,.18*math.sin(t*1.4+i))).to_quaternion(),max(.001,.37*spring(t-RING+.18-.05*i,2.1,6)*(1-g)),RING-.18+.05*i<t<LAND-.1
     anim(e,f); child_vis(e,f); return e
@@ -301,7 +304,7 @@ def b_edit(e):
         for j,(x,wd,m) in enumerate(row):
             o=hang(card(wd,.20,.05,.03,m,.013),e)
             def f(t,r=r,j=j,x=x): q=loc(2,t)-.05-.05*j-.04*r; k=min(1.04,spring(q,1.7,8)); cut=.035*ss(.52,.60,loc(2,t))*(-1 if j==0 else 1)*(r==1); return V(x+(1-k)*(1.1,-1.1,1.1)[r]+cut-(.0),-.045-.05*(1-k),.27-.26*r),I4,1,q>0
-            anim(o,f); val(o,"hide_render",lambda t,f=f:not(f(t)[3] and -.09<t-STN[2]<(1.03 if t<RING-.18 else 99) and t<LAND-.1))
+            anim(o,f); val(o,"hide_render",lambda t,f=f:not(f(t)[3] and -.09<t-STN[2]<(1.03 if t<RING-.18 else 99) and (t<LAND-.1 or t>BACK+.22)))
     o=hang(card(.014,.94,.03,.005,emis("head","#ffffff",6),.002),e); anim(o,lambda t:(V(mix(-.46,.44,(lambda k:k*k*(3-2*k))(cl((loc(2,t)-.15)/.75))),-.10,0),I4,1,True)); tr=hang(tri(.09,.03,wht),e); anim(tr,lambda t:(V(mix(-.46,.44,(lambda k:k*k*(3-2*k))(cl((loc(2,t)-.15)/.75))),-.10,.49),Quaternion((0,1,0),math.pi/2),1,True))
 def b_anim(e):
     X=(-.40,-.13,.14,.41); TOP=(-.34,-.10,-.26,.06); TB=(0,.32,.62,.90); Hh=(.44,.40,.52); BR=.115

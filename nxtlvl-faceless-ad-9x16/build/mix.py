@@ -41,12 +41,14 @@ def bar(t0,i,lvl,d=2.0,stop=99):
     if lvl>2:
         for k in(1,3):
             if t0+k*.5<stop: put(L,clap(),t0+k*.5,.3)
-put(L,pad(CH[0],2.15,900),0,.2); [put(L,pluck(n),t,.1) for n,t in((69,0),(72,.5),(76,1.0),(71,1.5))]
-put(L,pad(CH[0],4.0,330),3.0,.2)                      # dull feed: muffled
-for t in np.arange(3,6.6,.5): put(L,lp(kick(),160),t,.25)
-bar(7,0,1); bar(9,1,2); bar(11,2,3); bar(13,3,3,1.0); bar(14,0,2); bar(16,1,3); bar(18,2,3); bar(20,3,1,.8,20.75)
-put(L,pad([57,64,69,72,76],4.1,1900),20.9,.3); [put(L,pluck(n,1.2),t,.1,p) for n,t,p in((81,21.55,0),(76,21.8,-.4),(84,22.05,.4),(88,22.6,0))]
-put(L,bass(33,1.6),20.9,.3)
+# 120 bpm with the grid starting on the drop at 7.5: cup colours, tools and the logo all sit on it
+put(L,pad(CH[0],3.3,800),0,.22); [put(L,kick(),t,.6) for t in(0,.6,1.2,1.9,2.6)]; put(L,bass(33,1.1),0,.3)
+for t,n in((1.2,29),(1.9,31),(2.6,33)): put(L,bass(n,.6),t,.34)
+put(L,pad(CH[0],3.6,330),4.0,.2)                      # dull feed: muffled
+for t in np.arange(4.5,7.2,.5): put(L,lp(kick(),160),t,.3)
+bar(7.5,0,2); bar(9.5,1,3); bar(11.5,2,3); bar(13.5,3,3); bar(15.5,0,3); bar(17.5,1,3); bar(19.5,3,1,.8,20.3)
+put(L,pad([57,64,69,72,76],4.7,1900),20.35,.3); [put(L,pluck(n,1.2),t,.1,p) for n,t,p in((81,21.0,0),(76,21.25,-.4),(84,21.5,.4),(88,22.0,0))]
+put(L,bass(33,1.8),20.35,.34)
 # duck under the kick hits is left out: this is a draft bed
 def fx(name,t,g,pan=0,end=None,rate=1):
     raw=subprocess.run(["ffmpeg","-v","error","-i",f"{P}/assets/sfx/{name}.mp3","-af",f"asetrate=48000*{rate},aresample=48000" if rate!=1 else "anull","-ar","48000","-ac","1","-f","f32le","-"],capture_output=True).stdout
@@ -55,18 +57,29 @@ def fx(name,t,g,pan=0,end=None,rate=1):
         n=int(end*SR); x=x[-n:] if len(x)>n else x; t=t-len(x)/SR
         if t<0: x=x[int(-t*SR):]; t=0
     f=int(.02*SR); x[-f:]*=np.linspace(1,0,f); put(FX,x,t,g,pan)
-fx("whoosh-short",.3,.35,-.5); fx("chime",.62,.16,-.5); fx("whoosh-short",1.02,.35,0); fx("chime",1.32,.16,0,rate=1.12); fx("whoosh-short",1.8,.35,.5); fx("impact-bass-2",2.08,.5,.3); 
-fx("whoosh",2.95,.45)
-for t in(4.15,4.9,6.35): fx("whoosh-short",t,.3,rate=.85)
-fx("riser",6.98,.45,end=1.6); fx("impact-bass-1",7.0,.75); fx("chime",7.03,.2)
-fx("click",8,.35); fx("click",8.5,.35); fx("whoosh",8.95,.4); fx("ping",9.5,.16); fx("pop",10.0,.35); fx("pop",10.16,.3,rate=1.15)
-fx("whoosh-cinematic",10.7,.4); fx("impact-bass-2",11.0,.6); fx("pop",12.0,.35); fx("ping",13.6,.3)
-for i,t in enumerate((14.3,15.05,15.85,16.6)): fx("whoosh-short",t-.2,.28,(-.4,.4)[i%2]); fx(("key-press","pop","click","pop")[i],t,.3)
-for k in range(9): fx("key-press",14.4+k*.07,.1,rate=1+.05*(k%3))
-fx("whoosh",17.1,.45); fx("whoosh-cinematic",20.0,.55); fx("impact-bass-1",20.85,.75); fx("chime",21.55,.34)
+fx("shutter",0,.45); fx("whooshdeep",.5,.4)                          # shutter, then the pull back
+for t,g,p in((1.2,"glass-1",-.5),(1.9,"wood-crash",0),(2.6,"glass-2",.5)):
+    fx("whoosh-short",t-.2,.35,p); fx("impact-bass-1",t,.62,p*.4); fx(g,t,.85,p)
+fx("glass-fall",2.95,.3,.2)
+fx("glass-rebuild",4.55,.5,end=1.25); fx("riser",4.55,.28,end=1.1); fx("impactsoft",4.58,.5); fx("whooshair",4.7,.25)
+for i,t in enumerate((5.3,5.95,6.5)): fx("swipe",t-.06,.5,(-.3,.3,-.3)[i],rate=1+.06*i); fx("click-soft",t,.3)
+fx("riser",7.5,.45,end=1.3); fx("impact-bass-1",7.5,.75); fx("chime",7.53,.2); fx("whoosh",7.68,.4); fx("impactsoft",8.0,.3)
+fx("whoosh-cinematic",8.75,.34); fx("chime",9.3,.24,rate=1.1); fx("impact-bass-2",9.3,.5)
+for i in range(9): fx("drop",9.55+.17*i,.22,(-.3,.2,0)[i%3],rate=.85+.07*(i%4))
+for i in range(7): fx("click-soft",9.5+.11*i,.12,(-.6,.6)[i%2],rate=.8+.1*(i%3))      # beans
+for t,r in((10.2,1),(10.7,1.1),(11.1,1.2)): fx("pop",t,.3,rate=r)
+for t,r in((11.5,1),(12.25,1.12),(13.0,1.25)): fx("whoosh-short",t-.16,.22,rate=r); fx("ping",t,.24,rate=r)
+fx("whoosh",13.3,.35)
+for k in range(9): fx("key-press",13.55+k*.07,.14,rate=1+.05*(k%3))                    # script
+fx("swipe",14.55,.35); [fx("click-soft",14.66+.05*k,.16,rate=1+.08*k) for k in range(5)]  # swatches fan out
+fx("whoosh-short",15.4,.28); [fx("click",15.62+.07*k,.24,(-.4,.4)[k%2],rate=.9+.05*k) for k in range(6)]  # clips snap in
+fx("whoosh-short",16.4,.28); [fx("pop",t,.3,rate=r) for t,r in((16.6,.8),(16.87,.95),(17.1,1.1),(17.3,1.25))]  # ball
+fx("whooshair",17.35,.35); fx("impact-bass-2",17.55,.42); fx("chime",18.5,.16)
+fx("whoosh-cinematic",19.45,.5); fx("riser",20.35,.4,end=.85); fx("impact-bass-1",20.35,.8); fx("glass-3",20.35,.3); fx("chime",21.0,.34)
+for i in range(6): fx("click-soft",20.55+.06*i,.14,rate=1+.06*i)
 mix=L*.72+FX*.62
-mix[int(2.3*SR):int(2.93*SR)]*=.25                      # the quiet before the star moves on
-mix[int(6.9*SR):int(6.985*SR)]*=.08
+mix[int(3.35*SR):int(3.5*SR)]*=.3                       # a breath before the pieces move
+mix[int(7.4*SR):int(7.485*SR)]*=.08
 mix*=np.minimum(1,(D-tt)/.6)[:,None]; mix=np.tanh(mix*1.15)
-sf.write("/tmp/ad_raw.wav",mix,SR)
-subprocess.run(["ffmpeg","-v","error","-y","-i","/tmp/ad_raw.wav","-af","loudnorm=I=-15:TP=-1.5:LRA=9","-ar","48000",f"{P}/assets/audio/mix.wav"],check=True)
+sf.write("/dev/shm/ad_raw.wav",mix,SR)
+subprocess.run(["ffmpeg","-v","error","-y","-i","/dev/shm/ad_raw.wav","-af","loudnorm=I=-15:TP=-1.5:LRA=9","-ar","48000",f"{P}/assets/audio/mix.wav"],check=True)

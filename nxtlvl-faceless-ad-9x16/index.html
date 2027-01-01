@@ -3,77 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>AI.NXTLVL: no camera, no actors, no shoot</title>
-    <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+    <title>AI.NXTLVL: none of this is real</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
-@font-face { font-family: "Bricolage"; font-weight: 200 800; src: url("assets/fonts/Bricolage-VF.woff2"); }
-@font-face { font-family: "SerifI"; font-style: italic; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); }
+@font-face { font-family: "Syne"; font-weight: 800; src: url("assets/fonts/Syne-800.woff2"); }
 @font-face { font-family: "Montserrat"; font-weight: 100 900; src: url("assets/fonts/montserrat.ttf"); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D012E; }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D012E; }
 .clip { position: absolute; inset: 0; }
-#gl { width: 1080px; height: 1920px; display: block; }
-.h { position: absolute; left: 60px; right: 60px; top: 268px; text-align: center; font: 800 118px/1 "Bricolage"; letter-spacing: -4px; color: #fff; }
-.h i { font: italic 400 128px/1 "SerifI"; letter-spacing: -2px; color: #E3AEFE; }
-.h .ln { display: block; overflow: hidden; padding: 4px 0 22px; margin-bottom: -14px; }
-.h .in { display: inline-block; }
-#logo { position: absolute; left: 190px; top: 740px; width: 700px; }
-#cta { top: 1022px; }
-.sub { position: absolute; left: 90px; right: 90px; top: 1352px; text-align: center; font: 700 56px/1.22 "Montserrat"; letter-spacing: -1px; color: #fff; text-wrap: balance; text-shadow: 0 2px 18px rgba(8,2,28,.85), 0 0 4px rgba(8,2,28,.6); }
+#film { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+#shade { background: linear-gradient(#0a0124b8 0, #0a012470 420px, #0a012400 680px); }
+.h { position: absolute; left: 0; width: 1080px; top: 262px; text-align: center; font: 800 150px/.94 "Syne"; letter-spacing: -.045em; color: #fff; perspective: 900px; white-space: nowrap; }
+.h .ln { display: block; transform-style: preserve-3d; }
+.h .l2 { color: #E3AEFE; }
+.h b { display: inline-block; font-weight: 800; transform-origin: 50% 85%; text-shadow: 0 6px 34px rgba(10,1,40,.55); }
+.h .sp { display: inline-block; width: .24em; }
+.sub { position: absolute; left: 90px; right: 90px; top: 1392px; text-align: center; font: 700 56px/1.2 "Montserrat"; letter-spacing: -1px; color: #fff; text-wrap: balance; text-shadow: 0 2px 18px rgba(8,2,28,.9), 0 0 4px rgba(8,2,28,.7); }
 .sub span { display: inline-block; }
+.cr { position: absolute; width: 74px; height: 74px; border: 0 solid #ffffffd9; }
+#c1 { left: 60px; top: 232px; border-width: 6px 0 0 6px; } #c2 { right: 60px; top: 232px; border-width: 6px 6px 0 0; }
+#c3 { left: 60px; top: 1446px; border-width: 0 0 6px 6px; } #c4 { right: 60px; top: 1446px; border-width: 0 6px 6px 0; }
+#flash { background: radial-gradient(circle at 50% 50%, #f4e6ff 0, #b06cff 45%, #6a10f500 78%); opacity: 0; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
-      <div class="clip" id="world" data-start="0" data-duration="25" data-track-index="0"><canvas id="gl"></canvas></div>
-      <div class="clip" id="heads" data-start="0" data-duration="25" data-track-index="1">
-        <div class="h" id="h1"><span class="ln"><span class="in">No <i>camera.</i></span></span></div>
-        <div class="h" id="h2"><span class="ln"><span class="in">No <i>actors.</i></span></span></div>
-        <div class="h" id="h3"><span class="ln"><span class="in">No <i>shoot.</i></span></span></div>
-        <div class="h" id="h6"><span class="ln"><span class="in">One team.</span></span><span class="ln"><span class="in"><i>Everything.</i></span></span></div>
-        <img id="logo" src="assets/img/logo-letters.png" alt="nxtlvl" />
-        <div class="h" id="cta"><span class="ln"><span class="in">Send us</span></span><span class="ln"><span class="in"><i>your idea.</i></span></span></div>
+      <video id="film" class="clip" src="assets/video/film.mp4" muted playsinline data-start="0" data-duration="25" data-track-index="0"></video>
+      <div class="clip" id="fx" data-start="0" data-duration="25" data-track-index="1">
+        <div class="clip" id="shade"></div>
+        <div class="clip" id="flash"></div>
+        <div id="finder"><div class="cr" id="c1"></div><div class="cr" id="c2"></div><div class="cr" id="c3"></div><div class="cr" id="c4"></div></div>
       </div>
-      <div class="clip" id="subs" data-start="0" data-duration="25" data-track-index="2"></div>
+      <div class="clip" id="heads" data-start="0" data-duration="25" data-track-index="2"></div>
+      <div class="clip" id="subs" data-start="0" data-duration="25" data-track-index="3"></div>
       <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="25" data-track-index="5" data-volume="1"></audio>
     </div>
     <script>
-// Subtitles: [start, end, words, seconds over which the words light up, optional word times]
+// Headlines: [start, end, lines, font size, how they come in, how they leave, where (px from the top)]
+const HEADS = [
+  [0, 1.2, ["None of this", "is real."], [112, 184], "hook", "blast"],
+  [1.24, 1.9, ["No", "camera."], [150, 164], "slam", "blast"],
+  [1.94, 2.6, ["No", "actors."], [150, 176], "slam", "blast"],
+  [2.64, 3.42, ["No", "shoot."], [150, 188], "slam", "suck"],
+  [5.3, 5.9, ["Skip."], 176, "slam", "swipeL"],
+  [5.95, 6.45, ["Skip."], 176, "slam", "swipeR"],
+  [6.5, 7.15, ["Skip."], 176, "slam", "swipeL"],
+  [7.85, 9.08, ["Plain idea."], 118, "rise", "drop"],
+  [9.3, 13.25, ["Finished."], 140, "flip", "suck"],
+  [13.5, 14.42, ["Script."], 172, "type", "swipeL"],
+  [14.5, 15.42, ["Design."], 164, "flip", "swipeR"],
+  [15.5, 16.42, ["Editing."], 164, "cut", "swipeL"],
+  [16.5, 17.38, ["Animation."], 118, "bounce", "swipeR"],
+  [17.55, 18.45, ["One team."], 124, "slam", "drop"],
+  [18.5, 19.5, ["Everything."], 116, "flip", "suck"],
+  [21.7, 25.1, ["Send us", "your idea."], [128, 138], "flip", "", 1068],
+];
+// Subtitles: [start, end, words, seconds over which the words light up]
 const SUBS = [
-  [0.0, 2.92, "This ad has no camera, no actors and no shoot.", 2.0],
-  [3.5, 4.62, "You're still watching.", 0.6],
-  [4.7, 6.88, "Would people stop for your videos?", 1.2],
-  [7.15, 9.85, "We take a plain idea and build it", 1.7],
-  [9.95, 13.7, "into a video people want to finish.", 2.0],
-  [14.0, 17.2, "Script, design, editing and animation,", 0, [14.2, 15.0, 15.8, 16.3, 16.5]],
-  [17.35, 19.95, "all done by one team.", 1.1],
-  [22.75, 25.1, "And we'll make it next.", 0.9],
+  [3.5, 4.66, "You're still watching.", 0.6],
+  [4.76, 7.1, "Would people stop for your videos?", 1.1],
+  [7.6, 9.85, "We take a plain idea and build it", 1.5],
+  [9.95, 13.15, "into a video people want to finish.", 1.7],
+  [22.9, 25.1, "And we'll make it next.", 0.9],
 ];
 const tl = gsap.timeline({ paused: true });
-const box = document.getElementById("subs");
-SUBS.forEach(([a, b, s, d, at], i) => {
+const rnd = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
+const hb = document.getElementById("heads"), sb = document.getElementById("subs");
+HEADS.forEach(([a, b, lines, size, inn, out, top], i) => {
+  const el = document.createElement("div"); el.className = "h"; el.id = "h" + i; if (top) el.style.top = top + "px";
+  el.innerHTML = lines.map((l, k) => { const w = l.split(" "); return `<span class="ln" style="font-size:${size[k] || size}px">` + w.map((x, n) => `<span class="${k || (lines.length === 1 && n === w.length - 1) ? "l2" : ""}">` + [...x].map((c) => `<b>${c}</b>`).join("") + "</span>").join(`<span class="sp"></span>`) + "</span>"; }).join("");
+  hb.appendChild(el);
+  const L = [...el.querySelectorAll("b")], n = L.length, first = a === 0;
+  gsap.set(el, { autoAlpha: first ? 1 : 0 }); if (!first) tl.set(el, { autoAlpha: 1 }, a);
+  const st = (d) => ({ each: d / n });
+  if (inn === "hook") { tl.fromTo(el, { scale: 1.05 }, { scale: 1, duration: 0.5, ease: "power4.out" }, 0);
+    tl.fromTo(el.querySelectorAll(".l2 b"), { y: 0 }, { keyframes: [{ y: -46, rotationX: 38, duration: 0.12, ease: "power2.out" }, { y: 0, rotationX: 0, duration: 0.3, ease: "back.out(3)" }], stagger: 0.035 }, 0.22); }
+  if (inn === "slam") tl.fromTo(el, { scale: 1.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "power4.in" }, a - 0.04).fromTo(el, { y: -10 }, { y: 0, duration: 0.35, ease: "elastic.out(1.1,0.35)" }, a + 0.11);
+  if (inn === "rise") tl.fromTo(L, { y: 90, opacity: 0 }, { y: 0, opacity: 0.94, duration: 0.45, ease: "power3.out", stagger: st(0.3) }, a);
+  if (inn === "flip") tl.fromTo(L, { rotationX: -95, y: 60, opacity: 0 }, { rotationX: 0, y: 0, opacity: 1, duration: 0.5, ease: "back.out(2.2)", stagger: st(0.3) }, a);
+  if (inn === "type") tl.fromTo(L, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: st(0.38) }, a + 0.02);
+  if (inn === "cut") L.forEach((c, j) => tl.fromTo(c, { y: j % 2 ? 150 : -150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, a + 0.03 * j));
+  if (inn === "bounce") L.forEach((c, j) => { tl.fromTo(c, { y: -170, scaleY: 1.25, opacity: 0 }, { y: 0, scaleY: 1, opacity: 1, duration: 0.24, ease: "power2.in" }, a - 0.05 + 0.028 * j)
+      .to(c, { scaleY: 0.62, scaleX: 1.18, duration: 0.06, ease: "power2.out" }, a + 0.19 + 0.028 * j).to(c, { scaleY: 1, scaleX: 1, duration: 0.4, ease: "elastic.out(1.2,0.4)" }, a + 0.25 + 0.028 * j); });
+  if (b >= 25) return;
+  if (out === "blast") L.forEach((c, j) => { const s = (j + 0.5) / n - 0.5; // knocked apart by the hit
+      tl.to(c, { x: s * 700 + 260 * (rnd(i, j) - 0.5), y: -260 + 620 * rnd(j, i), rotation: 320 * (rnd(i + 3, j) - 0.5), scale: 0.5 + rnd(j, i + 7), duration: 0.3, ease: "power2.out" }, b - 0.02).to(c, { opacity: 0, duration: 0.14 }, b + 0.1); });
+  if (out === "suck") L.forEach((c, j) => tl.to(c, { x: (n / 2 - j) * 60, y: 560, scale: 0, rotation: 200 * (rnd(i, j) - 0.5), duration: 0.3, ease: "power3.in" }, b - 0.24 + 0.1 * rnd(j, i)));
+  if (out === "swipeL" || out === "swipeR") tl.to(el, { x: out === "swipeL" ? -1100 : 1100, rotation: out === "swipeL" ? -9 : 9, duration: 0.17, ease: "power3.in" }, b - 0.13);
+  if (out === "drop") tl.to(L, { y: 130, rotation: (j) => 30 * (rnd(i, j) - 0.5), opacity: 0, duration: 0.2, ease: "power2.in", stagger: st(0.08) }, b - 0.22);
+  tl.set(el, { autoAlpha: 0 }, out === "blast" ? b + 0.26 : b + 0.06);
+});
+SUBS.forEach(([a, b, s, d], i) => {
   const el = document.createElement("div"); el.className = "sub"; el.id = "s" + i;
-  el.innerHTML = s.split(" ").map((w) => `<span>${w}</span>`).join(" "); box.appendChild(el);
-  const ws = el.querySelectorAll("span"), first = a === 0;
-  gsap.set(el, { autoAlpha: first ? 1 : 0 }); gsap.set(ws, { opacity: 0.46 });
-  if (!first) tl.set(el, { autoAlpha: 1 }, a).fromTo(el, { y: 18 }, { y: 0, duration: 0.3, ease: "power3.out" }, a);
-  ws.forEach((w, j) => tl.to(w, { opacity: 1, duration: 0.14, ease: "none" }, at ? at[j] : a + (d * j) / ws.length));
+  el.innerHTML = s.split(" ").map((w) => `<span>${w}</span>`).join(" "); sb.appendChild(el);
+  const ws = el.querySelectorAll("span"); gsap.set(el, { autoAlpha: 0 }); gsap.set(ws, { opacity: 0.5 });
+  tl.set(el, { autoAlpha: 1 }, a).fromTo(el, { y: 18 }, { y: 0, duration: 0.3, ease: "power3.out" }, a);
+  ws.forEach((w, j) => tl.to(w, { opacity: 1, duration: 0.14, ease: "none" }, a + (d * j) / ws.length));
   if (b < 25) tl.set(el, { autoAlpha: 0 }, b);
 });
-const head = (id, a, b) => {
-  const ins = document.querySelectorAll(id + " .in"), first = a === 0;
-  gsap.set(id, { autoAlpha: first ? 1 : 0 });
-  if (!first) { tl.set(id, { autoAlpha: 1 }, a); tl.fromTo(ins, { yPercent: 118 }, { yPercent: 0, duration: 0.5, ease: "power4.out", stagger: 0.09 }, a); }
-  if (b) { tl.to(ins, { yPercent: -125, duration: 0.2, ease: "power2.in" }, b - 0.2); tl.set(id, { autoAlpha: 0 }, b); }
-};
-head("#h1", 0, 0.98); head("#h2", 0.98, 1.74); head("#h3", 1.74, 2.92); head("#h6", 17.45, 20.1); head("#cta", 21.95, 0);
-gsap.set("#logo", { autoAlpha: 0 });
-tl.set("#logo", { autoAlpha: 1 }, 21.22).fromTo("#logo", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.6, ease: "power3.out" }, 21.22);
+// viewfinder corners: on the opening shot, smashed off by the first hit
+tl.fromTo(".cr", { scale: 1.5 }, { scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+[["#c1", -260, -300, -140], ["#c2", 260, -340, 150], ["#c3", -280, 420, 120], ["#c4", 280, 460, -130]].forEach(([q, x, y, r]) => tl.to(q, { x, y, rotation: r, opacity: 0, duration: 0.34, ease: "power2.out" }, 1.19));
+// light bursts on the hits
+[[1.2, 0.5], [1.9, 0.5], [2.6, 0.62], [4.6, 0.5], [7.5, 0.6], [9.3, 0.3], [20.35, 0.62]].forEach(([t, o]) => tl.fromTo("#flash", { opacity: 0 }, { opacity: o, duration: 0.034, ease: "none", immediateRender: false }, t - 0.02).to("#flash", { opacity: 0, duration: 0.24, ease: "power2.out" }, t + 0.03));
+// the top shade is only there while a headline is
+gsap.set("#shade", { opacity: 1 }); [[3.45, 0], [5.2, 1], [7.2, 0], [7.8, 1], [19.5, 0]].forEach(([t, o]) => tl.to("#shade", { opacity: o, duration: 0.25, ease: "none" }, t));
 tl.to({}, { duration: 0.01 }, 24.99);
 window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
     </script>
-    <script type="module" src="assets/scene.js"></script>
   </body>
 </html>
