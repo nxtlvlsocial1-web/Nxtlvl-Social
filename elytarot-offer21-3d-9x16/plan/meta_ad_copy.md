@@ -19,3 +19,19 @@ Love life, shaadi ya career, apna sawaal poochhiye aur ghar baithe saaf jawaab p
 Offer seemit samay ke liye hai.
 
 Note: tarot readings are for reflection and entertainment; keep claims to that (no guaranteed outcomes).
+
+## Instagram / Facebook Reel caption (organic post of the same video)
+
+₹199 की टैरो रीडिंग, अब सिर्फ़ ₹21 में।
+
+लव लाइफ़, शादी या करियर, कोई सवाल जो दिमाग़ से जा ही नहीं रहा?
+Ely Tarot का बेसिक टैरो रीडिंग प्लान:
+1. अपना सवाल पूछिए
+2. साफ़ और सटीक जवाब पाइए
+3. घर बैठे, सिर्फ़ ₹21 में
+
+यह ऑफ़र सीमित समय के लिए है। अभी बुक करें: elytarot.com/reading (लिंक बायो में)
+
+Tarot readings are for reflection and entertainment.
+
+#ElyTarot #TarotReading #TarotHindi #LoveTarot #CareerTarot #MarriageTarot #TarotIndia #Tarot2027 #OnlineTarot #TarotOffer
