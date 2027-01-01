@@ -16,9 +16,9 @@ All twelve are museum photos of old objects, marked public domain / CC0 in the m
 | b1 | Marble portrait bust of a man | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/248118 | scenes 6 and 7, base cut off |
 | b2 | Marble portrait bust of a woman | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/253055 | scene 6, base cut off |
 | b3 | Marble bust of a youth | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/249049 | scene 6, base cut off |
-| b4 | Marble Portrait Bust of a Woman wi | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/468716 | scene 6 |
+| b7 | Portrait Bust of an Aristocratic Woman | Cleveland Museum of Art | https://clevelandart.org/art/1965.246 | scene 6, base cut off |
 | tablet | Cuneiform tablet: private letter | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/325849 | scene 8 |
-| hand | Girl's hand | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/204714 | scene 9, loose broken fingertip left out |
+| key | Key | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/468908 | scene 9 |
 | lock | Padlock | The Metropolitan Museum of Art | https://www.metmuseum.org/art/collection/search/186848 | scene 10 |
 | logo | Our own logo | Nxtlvlsocial.ai | `web/img/logo/climber-dark.svg` in the product repository | scene 11, the one colour picture |
 
@@ -43,6 +43,7 @@ Real recordings by Nicholas A. Judy (The Designer's Choice UCS Collection, CC0 1
 | swap | whoosh-breath |
 | shimmer | whoosh-grains and swell-chime |
 | tick | bubble-1 |
+| chime | chime-glass and mallet-2 |
 
 No music.
 

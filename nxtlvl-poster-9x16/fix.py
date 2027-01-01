@@ -19,3 +19,14 @@ n=['head2','camera2','s42','scribe2','mask2','b12','b22','b32','b42','tablet2','
 for k,x in enumerate(n):
     t=O(x);print(x,t.size,end=' ');t.thumbnail((390,410));sh.paste(t,(k%4*400,k//4*420),t)
 sh.save('x/cut2.png')
+
+l=O('lock2');r,g,b,a=l.split();f=lambda c:c.point(lambda v:int(255*(v/255)**.62));Image.merge('RGBA',(f(r),f(g),f(b),a)).save('cut/lock2.png')
+# second round: key for "you say yes", a bust with a whole nose, lighter mask, cleaner bust edge
+i=O('k1');w,h=i.size;x=np.asarray(i).astype('int16').copy();L=x[...,:3].mean(2);hole=(L>138);reg=np.zeros_like(hole);reg[int(h*.60):int(h*.93),int(w*.61):int(w*.985)]=1
+m=Image.fromarray(((hole&reg)*255).astype('uint8')).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.1));a=np.minimum(np.asarray(i.getchannel('A')),255-np.asarray(m));i.putalpha(Image.fromarray(a.astype('uint8')))
+g=lambda im,q:Image.merge('RGBA',tuple(c.point(lambda v:int(255*(v/255)**q)) for c in im.split()[:3])+(im.getchannel('A'),))
+g(crop(clean(i)),.8).save('cut/key2.png')
+i=O('b7');w,h=i.size;crop(clean(i.crop((0,0,w,int(h*.782))))).save('cut/b72.png')
+i=O('b2');w,h=i.size;crop(clean(i.crop((0,0,w,int(h*.80))))).save('cut/b22.png')
+g(O('mask2'),.52).save('cut/mask2.png')
+for n in('b12','b22','b32','b72','key2'):print(n,O(n).size)
