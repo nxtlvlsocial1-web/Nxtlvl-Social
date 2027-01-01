@@ -82,4 +82,4 @@ mix[int(3.35*SR):int(3.5*SR)]*=.3                       # a breath before the pi
 mix[int(7.4*SR):int(7.485*SR)]*=.08
 mix*=np.minimum(1,(D-tt)/.6)[:,None]; mix=np.tanh(mix*1.15)
 sf.write("/dev/shm/ad_raw.wav",mix,SR)
-subprocess.run(["ffmpeg","-v","error","-y","-i","/dev/shm/ad_raw.wav","-af","loudnorm=I=-15:TP=-1.5:LRA=9","-ar","48000",f"{P}/assets/audio/mix.wav"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i","/dev/shm/ad_raw.wav","-af","loudnorm=I=-15:TP=-1.5:LRA=9,volume=1.6dB,alimiter=limit=0.82:level=0","-ar","48000",f"{P}/assets/audio/mix.wav"],check=True)
