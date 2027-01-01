@@ -2,7 +2,7 @@
 
 44 seconds, 1920 x 1080, 60 frames a second, on a grid of 120 beats a minute. For YouTube, LinkedIn and X. It introduces Nxtlvlsocial.ai with calm, flowing motion and loops: the last frame is the first one.
 
-Status: first version, waiting for the owner's yes. Not posted anywhere.
+Status: first version sent to the owner, waiting for their yes. Not posted anywhere. A fresh reviewer looked at the cut before this one; the name in the first and last frame, the large approval screen and the reply scene come from that review.
 
 ## The idea
 
@@ -21,6 +21,7 @@ The pictures of the app are not in this repository. They are recordings of the r
 ## What is real and what is not
 
 - Every app screen is the real app. "Tembu Hill Tea", its people, its numbers and the other brands are made up. The film says "Example brand and numbers" where numbers are shown.
+- The reply in the replies scene is the app's own "Reply rules" screen: a rule a person approved writes a draft, and a person presses Send.
 - "27 skills" counts the four looks on the product branch `agent/stage`. Post the film only after that branch is released.
 
 ## Sources

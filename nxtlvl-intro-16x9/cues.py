@@ -10,10 +10,10 @@ def typing(a, b, n, g=-1):
 def press(t, label): c(t, 'button-heavy-1', 'click', label, 7)
 glide = lambda t, f, label, g=-5, **k: c(t, f, 'whoosh', label, g, **k)
 # hello
-c(1.5, 'bubble-2', 'pop', 'climber hops', -3); c(2.0, 'mallet-1', 'chime', 'lands on its step', -4); glide(2.9, 'whoosh-long-1', 'step becomes the box', -8); c(3.3, 'bubble-melt', 'pop', 'box settles', -9)
+c(.66, 'bubble-2', 'pop', 'climber hops', -3); c(1.16, 'mallet-1', 'chime', 'lands on its step', -4); glide(2.9, 'whoosh-long-1', 'step becomes the box', -8); c(3.3, 'bubble-melt', 'pop', 'box settles', -9)
 typing(3.78, 5.18, 20); press(5.95, 'sent'); glide(6.5, 'whoosh-soft-low', 'circle opens', -5); c(7.0, 'kalimba-E4', 'chime', 'radar', -8)
 # radar, finding
-glide(7.8, 'whoosh-grains', 'tall bar rises', -9, max_dur=1.6); c(8.0, 'mallet-2', 'chime', '5.5x', -2); glide(8.8, 'glide-paper', 'bar becomes the finding', -4); c(9.15, 'bloom-small', 'hit', 'finding settles', -9); press(9.85, 'make my version'); glide(10.2, 'whoosh-breath', 'button becomes the caret', -5)
+glide(7.8, 'whoosh-grains', 'tall bar rises', -9, max_dur=1.6); c(7.75, 'mallet-2', 'chime', '5.5x', -2); glide(8.98, 'glide-paper', 'bar becomes the finding', -4); c(9.36, 'bloom-small', 'hit', 'finding settles', -9); press(9.85, 'make my version'); glide(10.2, 'whoosh-breath', 'button becomes the caret', -5)
 # script
 for a, f in [(10.98, 'glide-fabric'), (11.62, 'glide-fabric'), (12.19, 'glide-fabric')]: glide(a, f, 'line written', -6, pitch=[0, 1, 2][[10.98, 11.62, 12.19].index(a)])
 glide(12.6, 'glide-paper', 'marker', -7, max_dur=.8, pitch=3); glide(13.08, 'whoosh-long-2', 'lines fly into the editor', -3); c(13.58, 'bubble-1', 'pop', 'line lands', -2); c(13.66, 'bubble-3', 'pop', 'line lands', -3)
@@ -25,17 +25,17 @@ press(21.47, 'Approve'); c(22.0, 'swell-warm', 'riser', 'yes', -7, anchor='end')
 # month
 glide(23.4, 'whoosh-long-1', 'green becomes a day', -4)
 for i in range(9): c(23.98 + i * .11, 'bubble-%d' % (i % 3 + 1), 'pop', 'post on a day', -4, pitch=[0, 1, 2, 2, 3, 4, 4, 5, 6][i], pan=[-.4, 0, .4][i % 3])
-glide(26.1, 'whoosh-breath', 'day becomes a comment', -4); typing(26.98, 28.08, 16); c(28.47, 'button-heavy-1', 'click', 'Send', 11); glide(28.97, 'whoosh-soft-low', 'send becomes a lead', -4); c(29.5, 'bubble-1', 'pop', 'lead is in', -2)
+glide(26.1, 'whoosh-breath', 'day becomes a comment', -4); c(27.0, 'bubble-3', 'pop', 'draft begins', -2); c(27.34, 'bubble-melt', 'pop', 'draft is there', -3); c(27.4, 'kalimba-E4', 'chime', 'draft is there', -5); c(27.62, 'bubble-1', 'pop', 'buttons', -6); c(28.47, 'button-heavy-1', 'click', 'Send', 11); glide(28.97, 'whoosh-soft-low', 'send becomes a lead', -4); c(29.5, 'bubble-1', 'pop', 'lead is in', -2)
 # leads
 c(29.95, 'card-slide-1', 'paper', 'card lifts', 2); glide(30.5, 'glide-fabric', 'card travels', -5, pan=.15); c(31.08, 'bloom-small', 'hit', 'lands in Won', -7); c(31.08, 'mallet-2', 'chime', 'won', -1); c(31.1, 'chime-glass', 'chime', 'won', -8)
 glide(32.0, 'whoosh-long-3', 'lead becomes a creator', -5); c(32.55, 'glide-paper', 'paper', 'list comes in', -5, max_dur=1.0); c(33.2, 'mallet-3', 'chime', '94', -2)
 # skills
-glide(34.05, 'whoosh-long-2', 'yellow opens', -3); c(34.45, 'bloom-small', 'hit', '27 skills', -10); c(34.5, 'kalimba-E4', 'chime', '27 skills', -6); glide(36.1, 'whoosh-windy', 'band opens', -5)
+glide(34.05, 'whoosh-long-2', 'yellow opens', -3); c(34.45, 'bloom-small', 'hit', '27 skills', -10); c(34.5, 'kalimba-E4', 'chime', '27 skills', -6); glide(35.98, 'whoosh-windy', 'band opens', -5)
 # results
 glide(36.85, 'whoosh-grains', 'tall bar rises', -9, max_dur=1.5); c(36.95, 'mallet-1', 'chime', 'views', -2); c(37.3, 'mallet-2', 'chime', 'leads', -2); c(37.65, 'mallet-3', 'chime', 'sales', -1); glide(38.5, 'whoosh-soft-low', 'bars become steps', -3)
 c(39.0, 'hop-1', 'pop', 'step', -2); c(39.27, 'hop-2', 'pop', 'step', -2, pitch=2); c(39.54, 'hop-3', 'pop', 'step', -1, pitch=4); c(40.0, 'swell-chime', 'riser', 'logo', -8, anchor='end'); c(39.98, 'bloom-40', 'hit', 'logo', -1); c(40.0, 'chime-glass', 'chime', 'logo', -3)
 # end
-glide(40.75, 'glide-fabric', 'invitation opens', -5); c(41.15, 'bubble-melt', 'pop', 'invitation', -3); glide(42.98, 'whoosh-long-4', 'back to the start', -7); c(43.38, 'bubble-2', 'pop', 'step is home', -12)
+glide(40.58, 'glide-fabric', 'invitation opens', -5); c(40.93, 'bubble-melt', 'pop', 'invitation', -3); glide(43.04, 'whoosh-long-4', 'back to the start', -7); c(43.38, 'bubble-2', 'pop', 'step is home', -12)
 BIG = {'yes', 'logo'}
 for q in Q:
     if q['role'] in ('whoosh', 'hit') and q['label'] not in BIG: q['highpass'] = 130
