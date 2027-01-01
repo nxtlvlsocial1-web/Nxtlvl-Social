@@ -54,7 +54,7 @@ def star(loc,R,rot,strength=5):
             for i in range(N):
                 f.append((T(j,i),T(j+1,i),T(j+1,i+1)) if j==0 else (T(j,i),T(j+1,i),T(j+1,i+1),T(j,i+1))); f.append((B(j,i),B(j+1,i+1),B(j+1,i)) if j==0 else (B(j,i),B(j,i+1),B(j+1,i+1),B(j+1,i)))
         return v,f
-    g=mat("glass","#d4a0ff",.015,0,Transmission_Weight=1,IOR=1.46,Coat_Weight=.3); e=mat("core","#6a1cff",.3,0,Emission_Color=lin("#6a14ff"),Emission_Strength=strength)
+    g=mat("glass","#d08cff",.015,0,Transmission_Weight=1,IOR=1.46,Coat_Weight=.3); e=mat("core","#6a1cff",.3,0,Emission_Color=lin("#9408ff"),Emission_Strength=strength)
     o=obj("star",*geo(R,.34),g); i=obj("starcore",*geo(R*.70,.24),e)
     for q in(o,i): q.location=loc; q.rotation_euler=rot
     l=bpy.data.lights.new("p","POINT"); l.energy=strength*R*(1.6 if R>.05 else .03); l.color=lin("#9A3EFB")[:3]; l.shadow_soft_size=R*.4; lo=bpy.data.objects.new("p",l); col.objects.link(lo); lo.location=Vector(loc)+Vector((0,-R*.9,0)); return o,i,lo

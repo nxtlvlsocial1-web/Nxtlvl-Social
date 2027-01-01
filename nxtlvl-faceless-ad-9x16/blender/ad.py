@@ -51,7 +51,7 @@ flutes(2.3,.21,10,6)
 w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; e=w.node_tree.nodes.new("ShaderNodeTexEnvironment"); e.image=bpy.data.images.load(D+"studio.hdr"); bg=w.node_tree.nodes["Background"]; w.node_tree.links.new(e.outputs[0],bg.inputs[0])
 # wall light: [dark .. full], dims when the lamp is smashed, comes alive with colour when the star dives in
 def wall(t):
-    k=1.-.80*ss(HIT["light"],HIT["light"]+.5,t); k+=.10*ss(PHONE-.1,PHONE+.4,t); k+=.62*ss(DIVE-.03,DIVE+.3,t); k-=.50*ss(PULL,LAND-.1,t); k-=.20*ss(LAND,LAND+.9,t)
+    k=1.-.42*(1-ss(.6,1.1,t))-.80*ss(HIT["light"],HIT["light"]+.5,t); k+=.10*ss(PHONE-.1,PHONE+.4,t); k+=.62*ss(DIVE-.03,DIVE+.3,t); k-=.50*ss(PULL,LAND-.1,t); k-=.20*ss(LAND,LAND+.9,t)
     if HIT["light"]<t<HIT["light"]+.35: k*=1 if int(t*30)%3 else .45                                                   # lamp flicker
     return k
 HUE=[(0,0),(7.45,0),(7.9,1),(13.4,1),(13.7,0),(14.4,0),(14.7,1),(15.4,1),(15.7,2),(16.4,2),(16.7,1),(17.4,1),(17.9,0),(25,0)]
@@ -82,7 +82,7 @@ def starS(t):
 def spin(t): return .35*math.sin(t*1.3)*(1-ss(LAND,LAND+.5,t))+sum(2*math.pi*ss(a-.3,a+.3,t) for a in(*HIT.values(),WAKE,*STN))*.25-2*math.pi*out3((t-LAND+.1)/.9)*(t>LAND-.1)
 face_q=Matrix.Rotation(math.pi/2,3,'X').to_quaternion()
 def starQ(t): return Quaternion((0,1,0),spin(t))@Quaternion((0,0,1),.45*math.sin(t*.9)*(1-ss(LAND,LAND+.5,t)))@face_q
-so,sc_,sl=star((0,0,0),1.,(0,0,0),2.6)
+so,sc_,sl=star((0,0,0),1.,(0,0,0),1.9)
 for q in(so,sc_): anim(q,lambda t:(starP(t),starQ(t),starS(t),starS(t)>.002)); q.location=(0,0,0)
 sl.location=(0,0,0); anim(sl,lambda t:(starP(t)+V(0,-.16,0),I4,1,True)); sl.data.shadow_soft_size=.06
 val(sl.data,"energy",lambda t:(1.6+6*ss(2.6,3.2,t)*(1-ss(7.5,8,t)))*min(1,starS(t)/.1)+sum(60*math.exp(-max(0,t-h)*11)*(t>=h) for h in(*HIT.values(),PHONE,DIVE,WAKE,LAND)))
@@ -137,7 +137,7 @@ def light():
     rod(P(0,0,-.40),P(0,0,-.24),.06,black); hx=Vector(P(0,0,-.34)); rod((hx.x,hx.y,.25),(hx.x,hx.y,hx.z),.013,steel); rod((hx.x,hx.y,.2),(hx.x,hx.y,.9),.018,black)
     for i in range(3): a=i*2.094+.4; rod((hx.x,hx.y,.42),(hx.x+math.sin(a)*.36,hx.y+math.cos(a)*.36,.015),.010,black)
 la=area(tuple(LP+aim*.06),tuple(LP+aim),.55,.55,1,"#FFF0F4"); val(la.data,"energy",lambda t:34 if t<HIT["light"] else (26 if int(t*30)%2 and t<HIT["light"]+.3 else 0))
-inner=emis("inner","#7410FF",4); val(bs(inner)["Emission Strength"],"default_value",lambda t:3.4*(.45+.55*math.exp(-max(0,t-2.6)*1.2))+4*ss(3.6,4.4,t))
+inner=emis("inner","#9A08FF",4); val(bs(inner)["Emission Strength"],"default_value",lambda t:2.3*(.45+.55*math.exp(-max(0,t-2.6)*1.2))+3*ss(3.6,4.4,t))
 def shatter(objs,n,seed):
     """Cut the real models into solid pieces; the cut faces glow violet: inside, it was never real."""
     rng=random.Random(seed); dg=bpy.context.evaluated_depsgraph_get(); big=bmesh.new(); mats=[]; uvn="u"
@@ -308,7 +308,7 @@ def b_anim(e):
         anim(d,g)
 SE=[station(i,b) for i,b in enumerate((b_script,b_design,b_edit,b_anim))]
 # ---------- logo ----------
-J=json.load(open(HERE+"/logo.json")); lm=mat("logo","#ffffff",.22,0,Coat_Weight=.6,Coat_Roughness=.06,Emission_Color=lin("#FBF6FF"),Emission_Strength=1.5)
+J=json.load(open(HERE+"/logo.json")); lm=mat("logo","#ffffff",.22,0,Coat_Weight=.6,Coat_Roughness=.06,Emission_Color=lin("#FBF6FF"),Emission_Strength=3.2)
 for n,c in enumerate(sorted(J["contours"],key=lambda c:min(p[0] for p in c["pts"]))):
     xs=[p[0] for p in c["pts"]]; zs=[p[1] for p in c["pts"]]; cx,cz=(min(xs)+max(xs))/2,(min(zs)+max(zs))/2
     cu=bpy.data.curves.new("l","CURVE"); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=.030; cu.bevel_depth=.0035; cu.bevel_resolution=2; cu.offset=-.0035; s=cu.splines.new("POLY"); s.points.add(len(xs)-1); s.use_cyclic_u=True
