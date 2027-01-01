@@ -56,8 +56,8 @@ const HEADS = [
   [6.5, 7.15, ["Skip."], 150, "slam", "swipeL"],
   [7.85, 9.08, ["Plain idea."], 118, "rise", "drop"],
   [9.3, 10.9, ["Finished."], 140, "flip", "suck"],
-  [11.0, 13.3, ["Any product."], 108, "slam", "suck"],
-  [13.6, 16.3, ["These are real."], 96, "flip", "suck"],
+  [11.0, 13.3, ["Any product."], 101, "slam", "suck"],
+  [13.6, 16.3, ["These are real."], 90, "flip", "suck"],
   [16.5, 17.42, ["Script."], 172, "type", "swipeL"],
   [17.5, 18.42, ["Design."], 164, "flip", "swipeR"],
   [18.5, 19.42, ["Editing."], 164, "cut", "swipeL"],
@@ -65,14 +65,15 @@ const HEADS = [
   [20.55, 22.5, ["All done by", "one team."], [104, 128], "flip", "suck"],
   [24.7, 28.1, ["Send us", "your idea."], [126, 133], "flip", "", 1068],
 ];
-// Subtitles: [start, end, words, seconds over which the words light up]
+// Subtitles: [start, end, words, when each word is spoken (from build/voice_cut.py)]
 const SUBS = [
-  [3.5, 4.66, "And you're still watching.", 0.7],
-  [4.76, 7.1, "Would people stop for your videos?", 1.1],
-  [7.6, 9.85, "We take a plain idea and build it", 1.5],
-  [9.95, 13.15, "into a video people want to finish.", 1.7],
-  [14.55, 16.4, "We made them for our clients.", 1.1],
-  [25.9, 28.1, "And we'll make it next.", 0.9],
+  [3.5, 4.66, "And you're still watching.", [3.55, 3.63, 3.83, 3.93]],
+  [4.76, 7.1, "Would people stop for your videos?", [4.85, 4.95, 5.21, 5.61, 5.77, 5.91]],
+  [7.75, 9.04, "We take a plain idea", [7.85, 7.95, 8.09, 8.23, 8.43]],
+  [9.08, 10.3, "and build it into a video", [9.12, 9.24, 9.48, 9.66, 9.92, 10.1]],
+  [10.34, 12.9, "people want to finish.", [10.36, 10.7, 10.96, 11.14]],
+  [14.5, 16.4, "We made them for our clients.", [14.55, 14.66, 14.94, 15.16, 15.34, 15.48]],
+  [25.9, 28.1, "And we'll make it next.", [25.95, 26.06, 26.18, 26.34, 26.48]],
 ];
 const tl = gsap.timeline({ paused: true });
 const rnd = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -106,7 +107,7 @@ SUBS.forEach(([a, b, s, d], i) => {
   el.innerHTML = s.split(" ").map((w) => `<span>${w}</span>`).join(" "); sb.appendChild(el);
   const ws = el.querySelectorAll("span"); gsap.set(el, { autoAlpha: 0 }); gsap.set(ws, { opacity: 0.5 });
   tl.set(el, { autoAlpha: 1 }, a).fromTo(el, { y: 18 }, { y: 0, duration: 0.3, ease: "power3.out" }, a);
-  ws.forEach((w, j) => tl.to(w, { opacity: 1, duration: 0.14, ease: "none" }, a + (d * j) / ws.length));
+  ws.forEach((w, j) => tl.to(w, { opacity: 1, duration: 0.14, ease: "none" }, d[j]));
   if (b < 28) tl.set(el, { autoAlpha: 0 }, b);
 });
 // viewfinder corners: on the opening shot, smashed off by the first hit

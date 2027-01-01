@@ -1,6 +1,6 @@
 """Music bed (made here from scratch) plus sound effects, 28 s, 120 bpm. Usage: python mix.py <project>"""
 import sys, subprocess, numpy as np, soundfile as sf
-P=sys.argv[1]; SR=48000; D=28; N=SR*D; rng=np.random.default_rng(3); tt=np.arange(N)/SR
+P=sys.argv[1]; SR=48000; D=28; VG=2.0; N=SR*D; rng=np.random.default_rng(3); tt=np.arange(N)/SR
 L=np.zeros((N,2)); FX=np.zeros((N,2))
 def put(buf,x,t,g=1,pan=0):
     i=int(t*SR)
@@ -80,9 +80,12 @@ fx("whoosh-short",19.4,.28); [fx("pop",t,.3,rate=r) for t,r in((19.6,.8),(19.87,
 fx("whooshair",20.35,.35); fx("impact-bass-2",20.55,.42); fx("chime",21.5,.16)
 fx("whoosh-cinematic",22.45,.5); fx("riser",23.35,.4,end=.85); fx("impact-bass-1",23.35,.8); fx("glass-3",23.35,.3); fx("chime",24,.34)
 for i in range(6): fx("click-soft",23.55+.06*i,.14,rate=1+.06*i)
-mix=L*.72+FX*.62
+vo,_=sf.read(f"{P}/assets/audio/vo.wav"); vo=vo[:N]                                   # the voice sits on top: music and effects step back under it
+e=np.sqrt(np.convolve(vo**2,np.ones(int(.05*SR))/int(.05*SR),"same")); on=(e>.01).astype(float); k=np.ones(int(.22*SR))/int(.22*SR); duck=np.clip(np.convolve(on,k,"same")*1.6,0,1)[:,None]
+bed=L*.72*(1-.76*duck)+FX*.62*(1-.66*duck); mix=bed.copy()
 mix[int(3.35*SR):int(3.5*SR)]*=.3                       # a breath before the pieces move
 mix[int(7.4*SR):int(7.485*SR)]*=.08
-mix*=np.minimum(1,(D-tt)/.6)[:,None]; mix=np.tanh(mix*1.15)
+mix*=np.minimum(1,(D-tt)/.6)[:,None]; mix=np.tanh(mix*1.15)*.9+vo[:,None]*VG; b=np.tanh(bed*1.15)*.9
+z=on>0; db=lambda x:20*np.log10(np.sqrt((x**2).mean())); print(f"voice {db(vo[z]*VG):.1f} dB over bed {db(b[z]):.1f} dB while speaking, bed alone {db(b[~z]):.1f} dB")
 sf.write("/dev/shm/ad_raw.wav",mix,SR)
-subprocess.run(["ffmpeg","-v","error","-y","-i","/dev/shm/ad_raw.wav","-af","loudnorm=I=-15:TP=-1.5:LRA=9,volume=1.6dB,alimiter=limit=0.82:level=0","-ar","48000",f"{P}/assets/audio/mix.wav"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i","/dev/shm/ad_raw.wav","-af","loudnorm=I=-15.6:TP=-1.5:LRA=9,volume=1.6dB,alimiter=limit=0.82:level=0","-ar","48000",f"{P}/assets/audio/mix.wav"],check=True)

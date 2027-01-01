@@ -9,7 +9,7 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 D = sys.argv[1]
-wm = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=10)
+wm = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
 log = {}
 for f in sorted(glob.glob(os.path.join(D, "*_[0-4].wav"))):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
