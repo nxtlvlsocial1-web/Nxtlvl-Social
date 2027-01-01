@@ -1,0 +1,1 @@
+curves=all='0/0 0.22/0.165 0.55/0.57 0.85/0.93 1/1',eq=saturation=1.2,vignette=PI/6.5
