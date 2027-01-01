@@ -1,6 +1,6 @@
-"""Music bed (made here from scratch) plus sound effects, 25 s, 120 bpm. Usage: python mix.py <project>"""
+"""Music bed (made here from scratch) plus sound effects, 28 s, 120 bpm. Usage: python mix.py <project>"""
 import sys, subprocess, numpy as np, soundfile as sf
-P=sys.argv[1]; SR=48000; D=25; N=SR*D; rng=np.random.default_rng(3); tt=np.arange(N)/SR
+P=sys.argv[1]; SR=48000; D=28; N=SR*D; rng=np.random.default_rng(3); tt=np.arange(N)/SR
 L=np.zeros((N,2)); FX=np.zeros((N,2))
 def put(buf,x,t,g=1,pan=0):
     i=int(t*SR)
@@ -46,9 +46,9 @@ put(L,pad(CH[0],3.3,800),0,.22); [put(L,kick(),t,.6) for t in(0,.6,1.2,1.9,2.6)]
 for t,n in((1.2,29),(1.9,31),(2.6,33)): put(L,bass(n,.6),t,.34)
 put(L,pad(CH[0],3.6,330),4.0,.2)                      # dull feed: muffled
 for t in np.arange(4.5,7.2,.5): put(L,lp(kick(),160),t,.3)
-bar(7.5,0,2); bar(9.5,1,3); bar(11.5,2,3); bar(13.5,3,3); bar(15.5,0,3); bar(17.5,1,3); bar(19.5,3,1,.8,20.3)
-put(L,pad([57,64,69,72,76],4.7,1900),20.35,.3); [put(L,pluck(n,1.2),t,.1,p) for n,t,p in((81,21.0,0),(76,21.25,-.4),(84,21.5,.4),(88,22.0,0))]
-put(L,bass(33,1.8),20.35,.34)
+bar(7.5,0,2); bar(9.5,1,3); bar(11.5,2,3); bar(13.5,3,3); bar(15.5,0,3); bar(17.5,1,3); bar(19.5,2,3); bar(21.5,3,3,1.0,22.5); bar(22.5,3,1,.8,23.3)
+put(L,pad([57,64,69,72,76],4.7,1900),23.35,.3); [put(L,pluck(n,1.2),t,.1,p) for n,t,p in((81,24,0),(76,24.25,-.4),(84,24.5,.4),(88,25,0))]
+put(L,bass(33,1.8),23.35,.34)
 # duck under the kick hits is left out: this is a draft bed
 def fx(name,t,g,pan=0,end=None,rate=1):
     raw=subprocess.run(["ffmpeg","-v","error","-i",f"{P}/assets/sfx/{name}.mp3","-af",f"asetrate=48000*{rate},aresample=48000" if rate!=1 else "anull","-ar","48000","-ac","1","-f","f32le","-"],capture_output=True).stdout
@@ -67,16 +67,19 @@ fx("riser",7.5,.45,end=1.3); fx("impact-bass-1",7.5,.75); fx("chime",7.53,.2); f
 fx("whoosh-cinematic",8.75,.34); fx("chime",9.3,.24,rate=1.1); fx("impact-bass-2",9.3,.5)
 for i in range(9): fx("drop",9.55+.17*i,.22,(-.3,.2,0)[i%3],rate=.85+.07*(i%4))
 for i in range(7): fx("click-soft",9.5+.11*i,.12,(-.6,.6)[i%2],rate=.8+.1*(i%3))      # beans
-for t,r in((10.2,1),(10.7,1.1),(11.1,1.2)): fx("pop",t,.3,rate=r)
-for t,r in((11.5,1),(12.25,1.12),(13.0,1.25)): fx("whoosh-short",t-.16,.22,rate=r); fx("ping",t,.24,rate=r)
-fx("whoosh",13.3,.35)
-for k in range(9): fx("key-press",13.55+k*.07,.14,rate=1+.05*(k%3))                    # script
-fx("swipe",14.55,.35); [fx("click-soft",14.66+.05*k,.16,rate=1+.08*k) for k in range(5)]  # swatches fan out
-fx("whoosh-short",15.4,.28); [fx("click",15.62+.07*k,.24,(-.4,.4)[k%2],rate=.9+.05*k) for k in range(6)]  # clips snap in
-fx("whoosh-short",16.4,.28); [fx("pop",t,.3,rate=r) for t,r in((16.6,.8),(16.87,.95),(17.1,1.1),(17.3,1.25))]  # ball
-fx("whooshair",17.35,.35); fx("impact-bass-2",17.55,.42); fx("chime",18.5,.16)
-fx("whoosh-cinematic",19.45,.5); fx("riser",20.35,.4,end=.85); fx("impact-bass-1",20.35,.8); fx("glass-3",20.35,.3); fx("chime",21.0,.34)
-for i in range(6): fx("click-soft",20.55+.06*i,.14,rate=1+.06*i)
+for t,r in((10.2,1),(10.6,1.1)): fx("pop",t,.3,rate=r)
+for t,r in((11.0,1),(11.75,1.12),(12.5,1.25)): fx("whoosh-short",t-.16,.34,rate=r); fx("pop",t,.34,rate=r); fx("ping",t+.03,.2,rate=r)
+fx("whoosh-cinematic",13.25,.4); fx("impact-bass-2",13.5,.5); fx("chime",13.55,.2)                          # our reels arrive
+for i,t in enumerate((14.25,15.0,15.75)): fx("whooshair",t-.22,.3,(.3,-.3,.3)[i],rate=1+.06*i); fx("click-soft",t,.3)
+for i in range(5): fx("pop",24.47+.1*i,.22,(-.5,-.25,0,.25,.5)[i],rate=.85+.09*i)                          # end card screens
+fx("whoosh",16.3,.35)
+for k in range(9): fx("key-press",16.55+k*.07,.14,rate=1+.05*(k%3))                    # script
+fx("swipe",17.55,.35); [fx("click-soft",17.66+.05*k,.16,rate=1+.08*k) for k in range(5)]  # swatches fan out
+fx("whoosh-short",18.4,.28); [fx("click",18.62+.07*k,.24,(-.4,.4)[k%2],rate=.9+.05*k) for k in range(6)]  # clips snap in
+fx("whoosh-short",19.4,.28); [fx("pop",t,.3,rate=r) for t,r in((19.6,.8),(19.87,.95),(20.1,1.1),(20.3,1.25))]  # ball
+fx("whooshair",20.35,.35); fx("impact-bass-2",20.55,.42); fx("chime",21.5,.16)
+fx("whoosh-cinematic",22.45,.5); fx("riser",23.35,.4,end=.85); fx("impact-bass-1",23.35,.8); fx("glass-3",23.35,.3); fx("chime",24,.34)
+for i in range(6): fx("click-soft",23.55+.06*i,.14,rate=1+.06*i)
 mix=L*.72+FX*.62
 mix[int(3.35*SR):int(3.5*SR)]*=.3                       # a breath before the pieces move
 mix[int(7.4*SR):int(7.485*SR)]*=.08

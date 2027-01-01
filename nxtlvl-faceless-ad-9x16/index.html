@@ -24,20 +24,25 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0D012
 .cr { position: absolute; width: 74px; height: 74px; border: 0 solid #ffffffd9; }
 #c1 { left: 60px; top: 232px; border-width: 6px 0 0 6px; } #c2 { right: 60px; top: 232px; border-width: 6px 6px 0 0; }
 #c3 { left: 60px; top: 1446px; border-width: 0 0 6px 6px; } #c4 { right: 60px; top: 1446px; border-width: 0 6px 6px 0; }
+#player { position: absolute; left: 150px; width: 780px; top: 1338px; height: 8px; border-radius: 4px; background: #ffffff47; }
+#player i { position: absolute; left: 0; top: 0; width: 780px; height: 8px; border-radius: 4px; background: #fff; transform-origin: 0 50%; }
+#player u { position: absolute; left: -14px; top: -10px; width: 28px; height: 28px; border-radius: 50%; background: #E3AEFE; }
+#player b { position: absolute; top: -50px; font: 700 30px/1 "Montserrat"; color: #fff; text-shadow: 0 2px 12px rgba(8,2,28,.9); } #player b + b { right: 0; }
 #flash { background: radial-gradient(circle at 50% 50%, #f4e6ff 0, #b06cff 45%, #6a10f500 78%); opacity: 0; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
-      <video id="film" class="clip" src="assets/video/film.mp4" muted playsinline data-start="0" data-duration="25" data-track-index="0"></video>
-      <div class="clip" id="fx" data-start="0" data-duration="25" data-track-index="1">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1080" data-height="1920">
+      <video id="film" class="clip" src="assets/video/film.mp4" muted playsinline data-start="0" data-duration="28" data-track-index="0"></video>
+      <div class="clip" id="fx" data-start="0" data-duration="28" data-track-index="1">
         <div class="clip" id="shade"></div>
         <div class="clip" id="flash"></div>
+        <div id="player"><i></i><u></u><b id="now">0:03</b><b>0:28</b></div>
         <div id="finder"><div class="cr" id="c1"></div><div class="cr" id="c2"></div><div class="cr" id="c3"></div><div class="cr" id="c4"></div></div>
       </div>
-      <div class="clip" id="heads" data-start="0" data-duration="25" data-track-index="2"></div>
-      <div class="clip" id="subs" data-start="0" data-duration="25" data-track-index="3"></div>
-      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="25" data-track-index="5" data-volume="1"></audio>
+      <div class="clip" id="heads" data-start="0" data-duration="28" data-track-index="2"></div>
+      <div class="clip" id="subs" data-start="0" data-duration="28" data-track-index="3"></div>
+      <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="28" data-track-index="5" data-volume="1"></audio>
     </div>
     <script>
 // Headlines: [start, end, lines, font size, how they come in, how they leave, where (px from the top)]
@@ -50,22 +55,24 @@ const HEADS = [
   [5.95, 6.45, ["Skip."], 150, "slam", "swipeR"],
   [6.5, 7.15, ["Skip."], 150, "slam", "swipeL"],
   [7.85, 9.08, ["Plain idea."], 118, "rise", "drop"],
-  [9.3, 13.25, ["Finished."], 140, "flip", "suck"],
-  [13.5, 14.42, ["Script."], 172, "type", "swipeL"],
-  [14.5, 15.42, ["Design."], 164, "flip", "swipeR"],
-  [15.5, 16.42, ["Editing."], 164, "cut", "swipeL"],
-  [16.5, 17.38, ["Animation."], 118, "bounce", "swipeR"],
-  [17.55, 18.45, ["One team."], 120, "slam", "drop"],
-  [18.5, 19.5, ["Everything."], 116, "flip", "suck"],
-  [21.7, 25.1, ["Send us", "your idea."], [126, 133], "flip", "", 1068],
+  [9.3, 10.9, ["Finished."], 140, "flip", "suck"],
+  [11.0, 13.3, ["Any product."], 108, "slam", "suck"],
+  [13.6, 16.3, ["These are real."], 96, "flip", "suck"],
+  [16.5, 17.42, ["Script."], 172, "type", "swipeL"],
+  [17.5, 18.42, ["Design."], 164, "flip", "swipeR"],
+  [18.5, 19.42, ["Editing."], 164, "cut", "swipeL"],
+  [19.5, 20.38, ["Animation."], 118, "bounce", "swipeR"],
+  [20.55, 22.5, ["All done by", "one team."], [104, 128], "flip", "suck"],
+  [24.7, 28.1, ["Send us", "your idea."], [126, 133], "flip", "", 1068],
 ];
 // Subtitles: [start, end, words, seconds over which the words light up]
 const SUBS = [
-  [3.5, 4.66, "You're still watching.", 0.6],
+  [3.5, 4.66, "And you're still watching.", 0.7],
   [4.76, 7.1, "Would people stop for your videos?", 1.1],
   [7.6, 9.85, "We take a plain idea and build it", 1.5],
   [9.95, 13.15, "into a video people want to finish.", 1.7],
-  [22.9, 25.1, "And we'll make it next.", 0.9],
+  [14.55, 16.4, "We made them for our clients.", 1.1],
+  [25.9, 28.1, "And we'll make it next.", 0.9],
 ];
 const tl = gsap.timeline({ paused: true });
 const rnd = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -86,7 +93,7 @@ HEADS.forEach(([a, b, lines, size, inn, out, top], i) => {
   if (inn === "cut") L.forEach((c, j) => tl.fromTo(c, { y: j % 2 ? 150 : -150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power4.out" }, a + 0.03 * j));
   if (inn === "bounce") L.forEach((c, j) => { tl.fromTo(c, { y: -170, scaleY: 1.25, opacity: 0 }, { y: 0, scaleY: 1, opacity: 1, duration: 0.24, ease: "power2.in" }, a - 0.05 + 0.028 * j)
       .to(c, { scaleY: 0.62, scaleX: 1.18, duration: 0.06, ease: "power2.out" }, a + 0.19 + 0.028 * j).to(c, { scaleY: 1, scaleX: 1, duration: 0.4, ease: "elastic.out(1.2,0.4)" }, a + 0.25 + 0.028 * j); });
-  if (b >= 25) return;
+  if (b >= 28) return;
   if (out === "blast") L.forEach((c, j) => { const s = (j + 0.5) / n - 0.5; // knocked apart by the hit
       tl.to(c, { x: s * 700 + 260 * (rnd(i, j) - 0.5), y: -260 + 620 * rnd(j, i), rotation: 320 * (rnd(i + 3, j) - 0.5), scale: 0.5 + rnd(j, i + 7), duration: 0.3, ease: "power2.out" }, b - 0.02).to(c, { opacity: 0, duration: 0.14 }, b + 0.1); });
   if (out === "suck") L.forEach((c, j) => tl.to(c, { x: (n / 2 - j) * 60, y: 560, scale: 0, rotation: 200 * (rnd(i, j) - 0.5), duration: 0.3, ease: "power3.in" }, b - 0.24 + 0.1 * rnd(j, i)));
@@ -100,16 +107,20 @@ SUBS.forEach(([a, b, s, d], i) => {
   const ws = el.querySelectorAll("span"); gsap.set(el, { autoAlpha: 0 }); gsap.set(ws, { opacity: 0.5 });
   tl.set(el, { autoAlpha: 1 }, a).fromTo(el, { y: 18 }, { y: 0, duration: 0.3, ease: "power3.out" }, a);
   ws.forEach((w, j) => tl.to(w, { opacity: 1, duration: 0.14, ease: "none" }, a + (d * j) / ws.length));
-  if (b < 25) tl.set(el, { autoAlpha: 0 }, b);
+  if (b < 28) tl.set(el, { autoAlpha: 0 }, b);
 });
 // viewfinder corners: on the opening shot, smashed off by the first hit
 tl.fromTo(".cr", { scale: 1.5 }, { scale: 1, duration: 0.35, ease: "power3.out" }, 0);
 [["#c1", -260, -300, -140], ["#c2", 260, -340, 150], ["#c3", -280, 420, 120], ["#c4", 280, 460, -130]].forEach(([q, x, y, r]) => tl.to(q, { x, y, rotation: r, opacity: 0, duration: 0.34, ease: "power2.out" }, 1.19));
+// a player bar at the real position in the ad, while it says "still watching"
+gsap.set("#player", { autoAlpha: 0 }); tl.set("#player", { autoAlpha: 1 }, 3.5).fromTo("#player", { y: 18 }, { y: 0, duration: 0.3, ease: "power3.out" }, 3.5)
+  .fromTo("#player i", { scaleX: 3.5 / 28 }, { scaleX: 4.6 / 28, duration: 1.1, ease: "none" }, 3.5).fromTo("#player u", { x: (780 * 3.5) / 28 }, { x: (780 * 4.6) / 28, duration: 1.1, ease: "none" }, 3.5)
+  .set("#now", { textContent: "0:04" }, 4).set("#player", { autoAlpha: 0 }, 4.6);
 // light bursts on the hits
-[[1.2, 0.5], [1.9, 0.5], [2.6, 0.62], [4.6, 0.5], [7.5, 0.6], [9.3, 0.3], [20.35, 0.62]].forEach(([t, o]) => tl.fromTo("#flash", { opacity: 0 }, { opacity: o, duration: 0.034, ease: "none", immediateRender: false }, t - 0.02).to("#flash", { opacity: 0, duration: 0.24, ease: "power2.out" }, t + 0.03));
+[[1.2, 0.5], [1.9, 0.5], [2.6, 0.62], [4.6, 0.5], [7.5, 0.6], [9.3, 0.3], [13.5, 0.35], [23.35, 0.62]].forEach(([t, o]) => tl.fromTo("#flash", { opacity: 0 }, { opacity: o, duration: 0.034, ease: "none", immediateRender: false }, t - 0.02).to("#flash", { opacity: 0, duration: 0.24, ease: "power2.out" }, t + 0.03));
 // the top shade is only there while a headline is
-gsap.set("#shade", { opacity: 1 }); [[3.45, 0], [5.2, 1], [7.2, 0], [7.8, 1], [19.5, 0]].forEach(([t, o]) => tl.to("#shade", { opacity: o, duration: 0.25, ease: "none" }, t));
-tl.to({}, { duration: 0.01 }, 24.99);
+gsap.set("#shade", { opacity: 1 }); [[3.45, 0], [5.2, 1], [7.2, 0], [7.8, 1], [22.5, 0]].forEach(([t, o]) => tl.to("#shade", { opacity: o, duration: 0.25, ease: "none" }, t));
+tl.to({}, { duration: 0.01 }, 27.99);
 window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
     </script>
   </body>

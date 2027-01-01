@@ -1,14 +1,14 @@
-# The whole ad as one continuous photoreal take, 25 s at 30 fps.
+# The whole ad as one continuous photoreal take, 28 s at 30 fps.
 #   blender -b -P ad.py -- <outdir> <first> <last> <pct> <samples> [step] [gpu|cpu] [threads]
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from kit import *
+from products import *
 import json, bmesh, numpy as np
 from mathutils import Matrix, Quaternion, Euler
 A=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:]
 OUT,F0,F1,PCT,SPP=A[0],int(A[1]),int(A[2]),int(A[3]),int(A[4]); STEP=int(A[5]) if len(A)>5 else 1; DEV=A[6] if len(A)>6 else "cpu"; TH=int(A[7]) if len(A)>7 else 0
 FPS=30; V=lambda *a:Vector(a); I4=Quaternion(); R_=random.Random(11)
 # ---------- timing ----------
-HIT=dict(cam=1.2,chair=1.9,light=2.6); SWIRL=3.35; PHONE=4.6; SWIPE=(5.3,5.95,6.5); DIVE=7.5; CUP=7.72; WAKE=9.1; D0=13.5; STN=(13.5,14.5,15.5,16.5); RING=17.5; PULL=19.5; LAND=20.35; BACK=21.45
+HIT=dict(cam=1.2,chair=1.9,light=2.6); SWIRL=3.35; PHONE=4.6; SWIPE=(5.3,5.95,6.5); DIVE=7.5; CUP=7.72; WAKE=9.1; SWAP=(11.0,11.75,12.5); PF=13.45; HERO=(13.5,14.25,15.0,15.75); D0=16.5; STN=(16.5,17.5,18.5,19.5); RING=20.5; PULL=22.5; LAND=23.35; BACK=24.45
 cl=lambda x,a=0.,b=1.:max(a,min(b,x)); ss=lambda a,b,x:(lambda k:k*k*(3-2*k))(cl((x-a)/(b-a))); mix=lambda a,b,k:a+(b-a)*k
 out3=lambda k:1-(1-cl(k))**3; in3=lambda k:cl(k)**3
 def spring(x,f=2.3,d=5.5): return 0 if x<=0 else 1-math.exp(-d*x)*math.cos(2*math.pi*f*x)      # pops past 1, then settles
@@ -58,7 +58,7 @@ def wall(t):
     k=1.-.42*(1-ss(.6,1.1,t))-.80*ss(HIT["light"],HIT["light"]+.5,t); k+=.10*ss(PHONE-.1,PHONE+.4,t); k+=.62*ss(DIVE-.03,DIVE+.3,t); k-=.50*ss(PULL,LAND-.1,t); k-=.20*ss(LAND,LAND+.9,t)
     if HIT["light"]<t<HIT["light"]+.35: k*=1 if int(t*30)%3 else .45                                                   # lamp flicker
     return k
-HUE=[(0,0),(7.45,0),(7.9,1),(13.4,1),(13.7,0),(14.4,0),(14.7,1),(15.4,1),(15.7,2),(16.4,2),(16.7,1),(17.4,1),(17.9,0),(25,0)]
+HUE=[(0,0),(7.45,0),(7.9,1),(10.85,1),(11.15,2),(11.65,2),(11.9,1),(12.4,1),(12.65,2),(13.3,2),(13.6,1),(16.3,1),(16.7,0),(17.4,0),(17.7,1),(18.4,1),(18.7,2),(19.4,2),(19.7,1),(20.4,1),(20.9,0),(28.0,0)]
 def hue(t):
     for (a,x),(b,y) in zip(HUE,HUE[1:]):
         if a<=t<=b: k=ss(a,b,t); return [(1-k)*(x==i)+k*(y==i) for i in range(3)]
@@ -73,29 +73,29 @@ lamp(area((2.0,.9,2.4),(1.4,2.3,1.9),.9,.4,1,"#9410FF"),12,("#9410FF","#FF6A70",
 val(bg.inputs[1],"default_value",lambda t:.018*(.35+.65*wall(t)))
 side=lambda t:max(.28,wall(t)); lamp(area((-2.1,-1.6,1.9),(-.4,.0,.8),.5,1.5,1,"#B040FF"),36,("#B040FF","#E020F0","#8A5CFF"),side); lamp(area((2.1,-1.4,1.0),(.1,0,.8),.4,1.4,1,"#D070FF"),15,("#D070FF","#FF9A8C","#D070FF"),side)
 top=area((-.2,1.5,2.6),(0,0,.7),1.6,.3,1,"#DC9CFF"); val(top.data,"energy",lambda t:34*side(t))
-key=area((1.7,-2.3,3.3),(0,-.1,.85),.8,1.1,1,"#FFEFE6"); val(key.data,"energy",lambda t:(330*(1-ss(.6,1.1,t))+18)*(t<HIT["light"])+ (6*ss(PHONE,PHONE+.5,t) if t<DIVE else 118*ss(DIVE,DIVE+.35,t)*(1-.55*ss(PULL,PULL+.6,t)+.25*ss(BACK-.2,BACK+.3,t))))
+key=area((1.7,-2.3,3.3),(0,-.1,.85),.8,1.1,1,"#FFEFE6"); val(key.data,"energy",lambda t:(330*(1-ss(.6,1.1,t))+18)*(t<HIT["light"])+ (6*ss(PHONE,PHONE+.5,t) if t<DIVE else 118*(1+.9*ss(12.45,12.6,t)*(1-ss(13.3,13.5,t)))*ss(DIVE,DIVE+.35,t)*(1-.55*ss(PULL,PULL+.6,t)+.25*ss(BACK-.2,BACK+.3,t))))
 # ---------- the star's route ----------
 CP=V(0,-.55,.66); HOV=V(0,-.55,1.02); LC=V(0,-.3,1.12); LS=1.28/790; STARL=LC+V((734-395)*LS,-.01,(144-59)*LS)
 starP=path([(0,(1.7,-1.2,2.0)),(.85,(1.5,-1.0,1.9)),(HIT["cam"],(-.50,.12,1.15)),(1.5,(-1.0,-.7,1.6)),(HIT["chair"],(.06,-.05,.74)),(2.2,(.75,-.9,.75)),(HIT["light"],(.50,.25,1.48)),(2.95,(.18,-.5,1.3)),(3.3,HOV),(4.3,HOV+V(0,0,.0)),(PHONE,(0,-.2,1.0)),(6.7,(.9,-4.0,1.9)),(7.0,(.55,-3.2,1.55)),(DIVE,(0,.06,.92)),
-  (7.9,(-.5,-.5,1.5)),(8.5,(.56,-.75,1.45)),(WAKE-.15,(.70,-.9,.42)),(WAKE+.12,(0,-1.25,.45)),(WAKE+.4,(-.72,-.8,.75)),(WAKE+.7,(-.1,.1,1.25)),(10.2,(.52,-.45,1.47)),(12.9,(.50,-.45,1.49)),(13.2,(.9,-.9,1.2)),(D0,(0,-.5,.95)),(13.85,(-.9,-.6,1.5)),
-  (14.25,(-1.1,-.6,.8)),(STN[1],(0,-.5,.95)),(14.85,(.95,-.6,1.5)),(15.25,(1.1,-.6,.8)),(STN[2],(0,-.5,.95)),(15.85,(-.9,-.6,1.5)),(16.25,(-1.1,-.6,.8)),(STN[3],(0,-.5,.95)),(16.85,(.95,-.6,1.5)),(17.2,(1.0,-.6,1.2)),(RING+.25,(0,-.3,.98)),(PULL,(0,-.3,.98)),(LAND-.12,(0,-.9,1.02)),(LAND+.45,STARL),(25,STARL)])
+  (7.9,(-.5,-.5,1.5)),(8.5,(.56,-.75,1.45)),(WAKE-.15,(.70,-.9,.42)),(WAKE+.12,(0,-1.25,.45)),(WAKE+.4,(-.72,-.8,.75)),(WAKE+.7,(-.1,.1,1.25)),(10.2,(.52,-.45,1.47)),(10.75,(.52,-.5,1.45)),(11.0,(.05,-1.15,.62)),(11.22,(-.55,-.7,1.1)),(11.5,(.45,-.3,1.50)),(11.75,(-.05,-1.15,.62)),(11.97,(.55,-.7,1.1)),(12.25,(-.40,-.3,1.50)),(12.5,(.05,-1.15,.62)),(12.72,(-.55,-.7,1.1)),(13.0,(.45,-.4,1.48)),(13.25,(.7,-.9,1.3)),(13.55,(.0,-1.25,1.62)),(14.25,(-.55,-1.1,.42)),(15.0,(.58,-1.1,1.38)),(15.75,(-.55,-1.1,.48)),(16.2,(.5,-1.0,1.25)),(D0,(0,-.5,.95)),(16.85,(-.9,-.6,1.5)),
+  (17.25,(-1.1,-.6,.8)),(STN[1],(0,-.5,.95)),(17.85,(.95,-.6,1.5)),(18.25,(1.1,-.6,.8)),(STN[2],(0,-.5,.95)),(18.85,(-.9,-.6,1.5)),(19.25,(-1.1,-.6,.8)),(STN[3],(0,-.5,.95)),(19.85,(.95,-.6,1.5)),(20.2,(1.0,-.6,1.2)),(RING+.25,(0,-.3,.98)),(PULL,(0,-.3,.98)),(LAND-.12,(0,-.9,1.02)),(LAND+.45,STARL),(28.0,STARL)])
 def starS(t):
     k=.155*(1+.07*math.sin(t*3)); k*=ss(PHONE+.0,PHONE-.22,t) if t<5 else (ss(6.68,6.8,t)*ss(DIVE+.02,DIVE-.05,t) if t<7.52 else ss(7.55,7.75,t))
     k*=1+.55*ss(RING,RING+.5,t)*(1-ss(PULL,LAND-.1,t))+1.0*ss(PULL+.3,LAND-.05,t)*(1-ss(LAND,LAND+.4,t)); k*=mix(1,.62,ss(8,9,t)*(1-ss(RING,RING+.3,t)))
     return mix(k,57*LS,ss(LAND,LAND+.5,t))
-def spin(t): return .35*math.sin(t*1.3)*(1-ss(LAND,LAND+.5,t))+sum(2*math.pi*ss(a-.3,a+.3,t) for a in(*HIT.values(),WAKE,*STN))*.25-2*math.pi*out3((t-LAND+.1)/.9)*(t>LAND-.1)
+def spin(t): return .35*math.sin(t*1.3)*(1-ss(LAND,LAND+.5,t))+sum(2*math.pi*ss(a-.3,a+.3,t) for a in(*HIT.values(),WAKE,*SWAP,*STN))*.25-2*math.pi*out3((t-LAND+.1)/.9)*(t>LAND-.1)
 face_q=Matrix.Rotation(math.pi/2,3,'X').to_quaternion()
 def starQ(t): return Quaternion((0,1,0),spin(t))@Quaternion((0,0,1),.45*math.sin(t*.9)*(1-ss(LAND,LAND+.5,t)))@face_q
 so,sc_,sl=star((0,0,0),1.,(0,0,0),1.9)
 for q in(so,sc_): anim(q,lambda t:(starP(t),starQ(t),starS(t),starS(t)>.002)); q.location=(0,0,0)
 sl.location=(0,0,0); anim(sl,lambda t:(starP(t)+V(0,-.16,0),I4,1,True)); sl.data.shadow_soft_size=.06
-val(sl.data,"energy",lambda t:(1.6+6*ss(2.6,3.2,t)*(1-ss(7.5,8,t)))*min(1,starS(t)/.1)+sum(60*math.exp(-max(0,t-h)*11)*(t>=h) for h in(*HIT.values(),PHONE,DIVE,WAKE,LAND)))
+val(sl.data,"energy",lambda t:(1.6+6*ss(2.6,3.2,t)*(1-ss(7.5,8,t)))*min(1,starS(t)/.1)+sum(60*math.exp(-max(0,t-h)*11)*(t>=h) for h in(*HIT.values(),PHONE,DIVE,WAKE,*SWAP,LAND)))
 # sparks shed along the route
 SPK=[]; t=.95
 while t<LAND+.5:
     if (starP(t+.02)-starP(t-.02)).length/.04>1.3: SPK.append((t,None))
     t+=.034
-for h in(*HIT.values(),PHONE,WAKE,LAND): SPK+=[(h+R_.random()*.04,1) for _ in range(20)]
+for h in(*HIT.values(),PHONE,WAKE,*SWAP,LAND): SPK+=[(h+R_.random()*.04,1) for _ in range(20)]
 spm=[emis("spk",c,s) for c,s in(("#B070FF",14),("#FF7AD0",10),("#F3DCFF",16))]; sp0=[ball(1,m,2) for m in spm]; [setattr(o,"hide_render",True) for o in sp0]
 for i,(te,b) in enumerate(SPK):
     o=sp0[i%3].copy(); o.hide_render=False; col.objects.link(o); P0=starP(te); d=V(R_.gauss(0,1),R_.gauss(0,1),R_.gauss(0,1)).normalized()*(R_.uniform(.35,.95) if b else R_.uniform(.03,.14)); L=R_.uniform(.5,1.1) if b else R_.uniform(.3,.7); r=R_.uniform(.003,.008)
@@ -117,6 +117,7 @@ def chair():
             for i in range(nx+1): a,b=i/nx,j/ny; q=(P[0]*(1-a)+P[1]*a)*(1-b)+(P[2]*(1-a)+P[3]*a)*b; v.append(tuple(q-nn*(sag*4*a*(1-a)+.0025*math.sin(a*38+b*9)*math.sin(b*3.14))))
         f=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]; o=obj("cloth",v,f,canvas); o.modifiers.new("t","SOLIDIFY").thickness=t
     cloth((-W,-DP,sh+.016),(W,-DP,sh+.016),(-W,DP,sh+.016),(W,DP,sh+.016),.026); cloth((-W-.005,DP+.018,bh-.17),(W+.005,DP+.018,bh-.17),(-W-.005,DP+.03,bh),(W+.005,DP+.03,bh),-.018)
+    w_=words('CAST',.105,rt((0,DP-.006,bh-.085)),mat('paint','#EDE6F2',.7)); w_.rotation_euler=(math.pi/2,0,ang)
 T=V(-.52,.28,1.0)
 def filmcam():
     bpy.ops.import_scene.gltf(filepath=D+"vintage_video_camera/vintage_video_camera.gltf"); im=[o for o in bpy.context.selected_objects if o.type=='MESH']; bpy.context.view_layer.update()
@@ -191,8 +192,8 @@ sm=mat("scr","#000000",.14,0,Specular_IOR_Level=.25); it=nd(sm,"ShaderNodeTexIma
 val(bs(sm)["Emission Strength"],"default_value",lambda t:.95 if t<DIVE else .95+.25*ss(DIVE,DIVE+.15,t)+2.5*math.exp(-(t-DIVE)*9)); hang(face(PW*.92,PH*.962,PW*.129,sm,-T_/2-.004),ph)
 def phoneF(t):
     k=spring(t-PHONE+.05,2.0,6); sw=sum(math.exp(-((t-s-.10)/.11)**2) for s in SWIPE); g=ss(DIVE+.1,DIVE+.9,t); hitk=math.exp(-max(0,t-DIVE)*7)*(t>=DIVE)
-    p=PC+V(.02*math.sin(t*1.1),.55*g-.02+.25*hitk,.03*math.sin(t*1.7)+.16*g); q=Euler((-.05-.16*sw+.05*math.sin(t*.9)-.30*hitk,0,-.26*math.cos((t-PHONE)*.85)+(6.283*(out3((t-PHONE+.1)/.75)-1) if t<PHONE+.7 else 0))).to_quaternion(); o=ss(D0-.25,D0+.05,t)
-    return p+V(0,1.0*o,0),q,max(.001,(.2+.8*k)*(1-o)),PHONE-.05<=t<D0+.05
+    p=PC+V(.02*math.sin(t*1.1),.55*g-.02+.25*hitk,.03*math.sin(t*1.7)+.16*g); q=Euler((-.05-.16*sw+.05*math.sin(t*.9)-.30*hitk,0,-.26*math.cos((t-PHONE)*.85)+(6.283*(out3((t-PHONE+.1)/.75)-1) if t<PHONE+.7 else 0))).to_quaternion(); o=ss(PF-.25,PF+.05,t)
+    return p+V(0,1.0*o,0),q,max(.001,(.2+.8*k)*(1-o)),PHONE-.05<=t<PF+.05
 anim(ph,phoneF)
 def child_vis(e,fn):
     for c in e.children_recursive: val(c,"hide_render",lambda t:not fn(t)[3])
@@ -214,12 +215,7 @@ def wake(name,real,clay="#77767c"):
     em=nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value=lin("#C070FF"); em.inputs[1].default_value=14; rg=nt.nodes.new("ShaderNodeValToRGB"); E=rg.color_ramp.elements; E[0].position=.0; E[0].color=(0,0,0,1); E[1].position=1; E[1].color=(0,0,0,1); c=rg.color_ramp.elements.new(.5); c.color=(1,1,1,1); m2=nt.nodes.new("ShaderNodeMapRange"); m2.inputs["From Min"].default_value=-.035; m2.inputs["From Max"].default_value=.035; nt.links.new(d.outputs[0],m2.inputs[0]); nt.links.new(m2.outputs[0],rg.inputs[0])
     m3=nt.nodes.new("ShaderNodeMixShader"); nt.links.new(rg.outputs[0],m3.inputs[0]); nt.links.new(mx.outputs[0],m3.inputs[1]); nt.links.new(em.outputs[0],m3.inputs[2]); nt.links.new(m3.outputs[0],outn.inputs[0]); val(v.outputs[0],"default_value",lambda t:mix(.05,1.75,ss(WAKE-.1,WAKE+.65,t))); return real
 cer=mat("ceramic","#f1e9ec",.14,0,Coat_Weight=.6,Coat_Roughness=.05); bump(cer,5,.03,.006); wake("c",cer)
-CC=((11.5,'#7E18FA'),(12.25,'#FD219C'),(13.0,'#f1e9ec'))
-def cupcol(t,i):
-    c=lin('#f1e9ec')[i]
-    for a,h in CC: c=mix(c,lin(h)[i],ss(a-.04,a+.05,t))
-    return c
-for i in range(3): val(bs(cer)['Base Color'],'default_value',lambda t,i=i:cupcol(t,i),i)
+CE=SWAP[0]; CC=()
 cof=mat("coffee","#2a0f05",.05,0,Coat_Weight=1); nz=bump(cof,4,.10,.012); cr=nd(cof,"ShaderNodeValToRGB"); cr.color_ramp.elements[0].position=.42; cr.color_ramp.elements[0].color=lin("#1c0a04"); cr.color_ramp.elements[1].position=.72; cr.color_ramp.elements[1].color=lin("#9a5a26"); link(cof,nz.outputs["Fac"],cr.inputs[0]); link(cof,cr.outputs[0],bs(cof)["Base Color"]); drop=mat("drop","#3a1607",.04,0,Coat_Weight=1); wake("k",cof,"#5c5b61")
 k=K; cupE=empty("cup"); prof=[(0,0),(.50,0),(.56,.02),(.60,.08),(.78,.5),(.93,1.05),(1,1.62),(1.0,1.66),(.975,1.675),(.95,1.655),(.93,1.6),(.86,1.05),(.71,.5),(.5,.14),(0,.12)]
 hang(lathe([(r*k,z*k) for r,z in prof],cer),cupE); hang(lathe([(0,1.42*k),(.5*k,1.42*k),(.88*k,1.42*k),(.903*k,1.435*k)],cof),cupE); hang(lathe([(r*k,z*k) for r,z in[(0,-.10),(.6,-.10),(.66,-.07),(1.1,.0),(1.62,.14),(1.66,.165),(1.62,.185),(1.1,.06),(.7,.0),(0,.0)]],cer),cupE)
@@ -229,9 +225,9 @@ for i in range(N+1):
     for j in range(M): b=2*math.pi*j/M; hv.append(tuple((c+nn*r2*math.cos(b)*.8+V(0,1,0)*r2*1.25*math.sin(b))*k))
 hang(obj("h",hv,[(i*M+j,i*M+(j+1)%M,(i+1)*M+(j+1)%M,(i+1)*M+j) for i in range(N) for j in range(M)],cer),cupE)
 def cupF(t):
-    a=out3((t-CUP)/.7); b=math.sin((t-CUP)*1.5); hop=sum(math.sin(math.pi*cl((t-h+.10)/.34)) for h,_ in CC[:2]); turn=sum(out3((t-h+.10)/.5) for h,_ in CC[:2])*2*math.pi; wob=math.exp(-max(0,t-WAKE)*4)*math.sin((t-WAKE)*17)*(t>=WAKE); o=ss(D0-.18,D0+.02,t)
+    a=out3((t-CUP)/.7); b=math.sin((t-CUP)*1.5); hop=sum(math.sin(math.pi*cl((t-h+.10)/.34)) for h,_ in CC[:2]); turn=sum(out3((t-h+.10)/.5) for h,_ in CC[:2])*2*math.pi; wob=math.exp(-max(0,t-WAKE)*4)*math.sin((t-WAKE)*17)*(t>=WAKE); o=ss(CE-.16,CE+.02,t); turn+=3.2*in3((t-CE+.22)/.24)
     p=PC.lerp(CP+V(0,0,-.16),a)+V(0,-.35*math.sin(math.pi*a),.028*b+.05*wob+.07*hop); q=Euler((mix(1.1,.30,a)+.05*math.sin(t*1.1)+.07*wob,-.13+.05*b,mix(-3.2,-.45,a)+.22*(t-CUP-.7)*(t>CUP+.7)*.55)).to_quaternion()@Quaternion((0,0,1),turn)
-    return p+V(0,0,-.1*o),q,max(.001,mix(.06,1,a)*(1-o)),CUP<=t<D0+.02
+    return p+V(0,0,-.1*o),q,max(.001,mix(.06,1,a)*(1-o)),CUP<=t<CE+.02
 anim(cupE,cupF); child_vis(cupE,cupF)
 mouth=lambda t:cupF(t)[0]+cupF(t)[1]@V(0,0,1.45*K)
 bean=mat("bean","#3a1a0b",.33,0,Coat_Weight=.25,Coat_Roughness=.25); nb=bump(bean,24,.25,.006,5); cr=nd(bean,"ShaderNodeValToRGB"); cr.color_ramp.elements[0].color=lin("#2a1107"); cr.color_ramp.elements[1].color=lin("#6a3416"); link(bean,nb.outputs["Fac"],cr.inputs[0]); link(bean,cr.outputs[0],bs(bean)["Base Color"])
@@ -245,18 +241,35 @@ b0=obj("bean",bv,[(j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i) for j in range(M
 for i in range(30):
     o=b0.copy(); o.hide_render=False; col.objects.link(o); a0=i*2.399; rad=rb.uniform(.58,.84); zz=rb.uniform(.28,1.62); sp=rb.uniform(.5,.95); ax=V(rb.gauss(0,1),rb.gauss(0,1),rb.gauss(0,1)).normalized(); s0=rb.uniform(.040,.058); ph0=rb.random()*6; M0=mouth(WAKE+.2)
     def f(t,a0=a0,rad=rad,zz=zz,sp=sp,ax=ax,s0=s0,ph0=ph0,M0=M0):
-        x=t-WAKE-.18; e=out3(x/.9); a=a0+sp*x+1.6*e; c=V(CP.x+rad*math.cos(a),CP.y+.10+rad*.9*math.sin(a),zz+.03*math.sin(t*1.6+ph0)); o=in3((t-D0+.38)/.38); p=M0.lerp(c,e)+V(0,0,.35*math.sin(math.pi*min(1,e))*(1-e)); return p.lerp(V(0,-.5,.95),o),Quaternion(ax,ph0+2.2*e+.9*x),s0*min(1,e*3)*(1-.9*o),0<x and t<D0
+        x=t-WAKE-.18; e=out3(x/.9); a=a0+sp*x+1.6*e; c=V(CP.x+rad*math.cos(a),CP.y+.10+rad*.9*math.sin(a),zz+.03*math.sin(t*1.6+ph0)); o=in3((t-CE+.30)/.30); p=M0.lerp(c,e)+V(0,0,.35*math.sin(math.pi*min(1,e))*(1-e)); return p.lerp(V(0,-.5,.95),o),Quaternion(ax,ph0+2.2*e+.9*x),s0*min(1,e*3)*(1-.9*o),0<x and t<CE
     anim(o,f)
 for i in range(30):                                 # coffee jumps when the star passes
     o=ball(1,drop,3); a=rb.random()*6.28; vz=rb.uniform(1.0,2.0); vr=rb.uniform(.08,.50); r=rb.uniform(.010,.034)*(1.25 if i<8 else 1); t0=WAKE+.12+rb.random()*.10; M0=mouth(t0); off=V(math.cos(a),math.sin(a),0)
     def f(t,off=off,vz=vz,vr=vr,r=r,t0=t0,M0=M0):
         x=max(0,t-t0)*.80; z=vz*x-1.55*x*x; L=2*vz/3.1+.12; st=1+.5*abs(vz-3.1*x)/2; return M0+off*(.10+vr*x)+V(0,0,z),I4,V(r/st**.5,r/st**.5,r*st)*min(1,max(0,t-t0)*12)*ss(L,L-.14,x),0<t-t0 and x<L
     anim(o,f)
+# ---------- any product: cake, perfume, chair, each finished in its own world ----------
+def show(objs,i,S_,base,tilt,yaw,drift):
+    e=empty(f"prod{i}"); t0=SWAP[i]; t1=SWAP[i+1] if i<2 else PF-.03; [hang(o,e,tuple(o.location),tuple(o.rotation_euler)) for o in objs]
+    def f(t):
+        x=t-t0; k=spring(x+.05,2.0,6.5); o=in3((t-t1+.14)/.16); return V(0,-.50,base+.02*math.sin(t*1.9)-.05*o),Quaternion((1,0,0),tilt+.03*math.sin(t*1.4))@Quaternion((0,0,1),yaw+drift*x-3.0*(1-out3((x+.05)/.55))+2.6*o),max(.001,S_*k*(1-o)),-.05<x<t1-t0+.02
+    anim(e,f); child_vis(e,f); return e
+plate=lathe([(0,-.022),(.30,-.022),(.34,-.016),(.58,.022),(.60,.030),(.58,.036),(.34,.0),(0,.0)],mat("plate","#F6EDFB",.1,0,Coat_Weight=.7,Coat_Roughness=.04))
+show(model("strawberry_chocolate_cake",width=.86)+[plate],0,1.,.62,.42,.5,.5); show(perfume(),1,1.42,.50,.10,.42,-.75); show(model("mid_century_lounge_chair",height=.98),2,1.,.42,.16,-.95,.7)
+def orbit(parts,n,t0,t1,size,seed,rad=(.52,.80),zz=(.34,1.55)):
+    rb=random.Random(seed)
+    for i in range(n):
+        a0=i*2.399; r_=rb.uniform(*rad); z=rb.uniform(*zz); sp=rb.uniform(.6,1.2); ax=V(rb.gauss(0,1),rb.gauss(0,1),rb.gauss(0,1)).normalized(); s0=rb.uniform(*size); ph0=rb.random()*6
+        def f(t,a0=a0,r_=r_,z=z,sp=sp,ax=ax,s0=s0,ph0=ph0):
+            x=t-t0; e=out3((x+.04)/.5); o=in3((t-t1+.14)/.16); a=a0+sp*x+1.3*e; c=V(CP.x+r_*math.cos(a),CP.y+.10+r_*.9*math.sin(a),z+.03*math.sin(t*1.7+ph0)); return V(0,-.5,.8).lerp(c,e*(1-.5*o)),Quaternion(ax,ph0+1.9*e+.8*x),max(.001,s0*min(1,e*2)*(1-o)),-.03<x and t<t1
+        for p in parts: o=p.copy(); col.objects.link(o); anim(o,f)
+    for p in parts: p.hide_render=True
+orbit(strawberry(),13,SWAP[0],SWAP[1],(.055,.085),5); orbit([ball(1,mat("dew","#ffe3ee",.0,0,Transmission_Weight=1,IOR=1.33),4)],34,SWAP[1],SWAP[2],(.008,.042),6,(.42,.78))
 # edit tools pop in around the finished cup
 def glossy(n,c,r=.18,**k): return mat(n,c,r,0,Coat_Weight=.7,Coat_Roughness=.05,**k)
 pink=glossy("pink","#FD219C"); peach=glossy("peach","#FE8985"); vio=glossy("vio","#6A10F5"); lav=glossy("lav","#C77CFA"); wht=glossy("wht","#F6EDFB",.25); ink=glossy("ink","#14052e",.3); blu=glossy("blu","#1E22E0")
 fr=mat("frost","#e9d2ff",.16,0,Transmission_Weight=.9,IOR=1.3,Coat_Weight=.5)
-def pop(e,t0,p,rot=(0,0,0),amp=.02,t1=D0-.45):
+def pop(e,t0,p,rot=(0,0,0),amp=.02,t1=PF-.42):
     def f(t): x=t-t0; o=in3((t-t1)/.3); return Vector(p)+V(amp*math.sin(t*1.3+t0),0,amp*1.3*math.sin(t*1.9+t0*3)),Euler((rot[0]+.08*math.sin(t*1.2),rot[1]+.10*math.sin(t*1.5+t0),rot[2]+(1-min(1,spring(x)))*2.4+.16*math.sin(t*.9+t0))).to_quaternion(),max(.001,spring(x)*(1-o)),0<x<t1-t0+.3
     anim(e,f); child_vis(e,f)
 def tri(s,t,m):
@@ -264,10 +277,31 @@ def tri(s,t,m):
 e=empty("play"); hang(card(.27,.27,.07,.075,vio,.022),e); hang(tri(.125,.05,wht),e,(.006,-.048,0)); pop(e,10.05,(-.53,-.45,1.50),(0,.14,.35))
 e=empty("wave"); hang(card(.40,.20,.05,.06,ink,.016),e)
 for i in range(9): o=hang(card(.020,.13,.03,.0098,lav if i%2 else wht,.004),e,(-.144+i*.036,-.036,0)); o.rotation_mode='QUATERNION'; anim(o,lambda t,i=i:(V(-.144+i*.036,-.036,0),I4,V(1,1,.28+.72*abs(math.sin(t*(5+i%4)+i*1.7))),True))
-pop(e,10.5,(.52,-.45,1.15),(0,-.10,-.30)); child_vis(e,lambda t:(0,0,0,10.5<t<D0-.15))
+pop(e,10.5,(.52,-.45,1.15),(0,-.10,-.30)); child_vis(e,lambda t:(0,0,0,10.5<t<PF-.12))
 e=empty("cut"); 
 for i,(x,w_,m) in enumerate(((-.135,.15,vio),(.022,.14,pink),(.15,.09,lav))): hang(card(w_,.13,.045,.022,m,.012),e,(x,0,0))
 hang(card(.010,.21,.06,.004,emis("ph","#ffffff",4),.002),e,(.10,-.01,0)); pop(e,10.95,(-.50,-.45,1.16),(0,.12,.30))
+# ---------- our own finished reels, playing on glass screens ----------
+def reelmat(i,k=1.5):
+    m=mat(f"reel{i}","#000000",.12,0,Specular_IOR_Level=.3); it=nd(m,"ShaderNodeTexImage"); im=bpy.data.images.load(HERE+f"/screens/r{i}_0001.jpg"); im.source='SEQUENCE'; it.image=im; u=it.image_user; u.frame_duration=444; u.frame_start=396; u.frame_offset=0; u.use_auto_refresh=True; link(m,it.outputs[0],bs(m)["Emission Color"]); bs(m)["Emission Strength"].default_value=k; return m
+RM=[reelmat(i) for i in range(4)]; SW_,SH_=.72,1.28
+def turn(t): return sum((lambda k:k*k*(3-2*k))(cl((t-h+.20)/.34)) for h in HERO[1:])
+for i in range(4):
+    e=empty(f"reel{i}"); hang(card(SW_+.03,SH_+.03,.035,.075,ti,.009),e); hang(face(SW_,SH_,.062,RM[i],-.0195),e)
+    def f(t,i=i):
+        u=i-turn(t); k=spring(t-PF-.05-.05*i,1.9,6); o=in3((t-D0+.20)/.22); c=max(-1.5,min(1.5,u)); p=V(.83*u/(1+.16*abs(u)),-.62+.42*min(2,abs(u)),.95-.45*(1-k)+.015*math.sin(t*1.7+i)); q=Euler((.03*math.sin(t*1.2),0,-.52*c+.05*math.sin(t*1.1)+(1-min(1,k))*1.2+1.8*o)).to_quaternion()
+        return p.lerp(V(0,-.5,.95),o),q,max(.001,k*(1-.16*min(1,abs(u)))*(1-o)),PF<t<D0+.02 and abs(u)<2.6
+    anim(e,f); child_vis(e,f)
+# end card: the reels come back small in a row over the logo, and the last screen is still empty
+plus=emis("plus","#FFFFFF",3.0); rim=emis("rim","#C77CFA",3.0); val(bs(rim)["Emission Strength"],"default_value",lambda t:2.2+1.6*math.sin((t-BACK)*4.2)); dark=mat("slot","#1a0638",.25,0,Coat_Weight=.6)
+for n in range(5):
+    e=empty(f"mini{n}"); w_,h_=.205,.364
+    if n<4: hang(card(w_+.012,h_+.012,.014,.026,ti,.004),e); hang(face(w_,h_,.021,RM[n],-.0085),e)
+    else: hang(card(w_+.018,h_+.018,.012,.028,rim,.004),e); hang(card(w_,h_,.016,.021,dark,.003),e); hang(card(.075,.014,.01,.005,plus,.002),e,(0,-.014,0)); hang(card(.014,.075,.01,.005,plus,.002),e,(0,-.014,0))
+    def f(t,n=n):
+        h=t-BACK-.10*n; k=spring(h,2.1,8.5) if h>0 else 0; w=(t-BACK-1.0-.14*n)%1.8; hop=math.sin(math.pi*cl(w/.34))*(t>BACK+1.0+.14*n)*(t<27.6); x=(-.48,-.24,0,.24,.48)[n]
+        return V(x*min(1.03,k),-.45,LC.z+.49-.05*(abs(x)/.48)**2-.25*(1-min(1,k))+.008*math.sin(t*1.9+n)+(.030+.02*(n==4))*hop),Euler((0,0,.16*math.sin(t*1.1+n*.8))).to_quaternion(),max(.001,k*(1+.05*hop*(n==4))),h>0
+    anim(e,f); child_vis(e,f)
 # ---------- four jobs, one after the other, then together round the star ----------
 def station(i,build):
     e=empty(f"st{i}"); build(e); T0=STN[i]; T1=STN[i+1] if i<3 else RING-.05
@@ -275,23 +309,18 @@ def station(i,build):
         x=t-T0; o=in3((t-T1+.13)/.16)
         if t<(RING-.18+.05*i) and t<T1+.03: 
             sgn=(-1,1)[i%2]; return V(0,-.45,.90+.015*math.sin(t*2)),Euler((.02,sgn*.9*o,sgn*(-.26+.34*(x/1.0))+(1-min(1.05,spring(x+.10,2.1,7)))*1.5*sgn)).to_quaternion(),max(.001,1.1*spring(x+.10,2.1,7)*(1-o)),-.09<x<T1-T0+.03
-        if t>=BACK-.2:                                                                 # the four tools come back in an arc over the logo, hopping in turn
-            n=(0,1,2,3)[i]; h=t-BACK-.11*n; k=spring(h,2.1,5) if h>0 else 0; w=(t-BACK-.9-.16*n)%1.5; hop=math.sin(math.pi*cl(w/.36))*(t>BACK+.9+.16*n)*(t<24.6)
-            return V((-.43,-.15,.14,.405)[n]*min(1,k),-.45,LC.z+((.41,.50,.50,.475)[n])*min(1,.2+.8*k)+.018*math.sin(t*1.9+n)+.05*hop),Euler((0,.06*math.sin(t*1.5+n*1.3),.30*math.sin(t*1.2+n))).to_quaternion(),max(.001,.235*k),h>0
         g=ss(PULL,LAND-.12,t); a=i*math.pi/2+1.25*(t-RING)+.55+in3((t-PULL)/(LAND-PULL))*7; rad=.50*(1+.10*math.sin(math.pi*cl((t-PULL)/.3)))*(1-g**1.5)
         p=V(rad*math.cos(a),-.30-.30*math.sin(a)*1.0*(1-g),.98+.60*rad/.50*math.sin(a)*.92); return p,Euler((0,0,.18*math.sin(t*1.4+i))).to_quaternion(),max(.001,.37*spring(t-RING+.18-.05*i,2.1,6)*(1-g)),RING-.18+.05*i<t<LAND-.1
     anim(e,f); child_vis(e,f); return e
 loc=lambda i,t:(t-STN[i]) if t<RING-.18+.05*i else 1.15
 def b_script(e):
-    paper=mat("paper","#f4eef6",.55); hang(card(.80,1.04,.022,.05,paper,.006),e); w_=[.40,.60,.54,.62,.34,.58,.46]
-    for j,wd in enumerate(w_):
-        z=.38-.125*j; o=hang(card(wd,.050 if j else .075,.014,.022,(vio if j==0 else (pink if j==4 else ink)),.005),e,(0,0,0)); o.rotation_mode='QUATERNION'
-        anim(o,lambda t,j=j,wd=wd,z=z:((lambda k:(V(-.31+wd/2*max(.02,k),-.017,z),I4,V(max(.02,k),1,1),True))(out3((loc(0,t)-.06-.095*j)/.13))))
+    paper=mat("paper","#f4eef6",.55); hang(card(.80,1.04,.022,.05,paper,.006),e); pg=mat("page","#000000",.5); it=nd(pg,"ShaderNodeTexImage"); im=bpy.data.images.load(HERE+"/screens/p_0001.png"); im.source='SEQUENCE'; it.image=im; u=it.image_user; u.frame_duration=31; u.frame_start=int(STN[0]*FPS); u.frame_offset=0; u.use_auto_refresh=True; link(pg,it.outputs[0],bs(pg)["Base Color"]); link(pg,it.outputs[0],bs(pg)["Emission Color"]); bs(pg)["Emission Strength"].default_value=.28
+    hang(face(.78,1.014,.042,pg,-.0125),e); TP=json.load(open(HERE+"/screens/tips.json"))
     pen=empty("pen"); pen.parent=e; 
-    def tip(t): x=(loc(0,t)-.06)/.095; j=int(cl(math.floor(x),0,6)); k=cl(x-j); return V(-.31+w_[j]*k,-.03,.38-.125*j)
+    def tip(t): q=TP[int(cl(round(loc(0,t)*30),0,30))]; return V(q[0]*.78,-.03,q[1]*1.014)
     def put(a,b,r,m,r2=None): o=rod(a,b,r,m,r2); o.parent=pen; return o
     put((0,0,0),(.022,-.03,.055),.002,ink,.016); put((.022,-.03,.055),(.18,-.245,.45),.016,pink); put((.18,-.245,.45),(.195,-.266,.49),.017,steel); put((.195,-.266,.49),(.210,-.286,.53),.016,wht)
-    pen.rotation_mode='QUATERNION'; anim(pen,lambda t:(tip(t) if t<RING else V(.12,-.03,-.35),Quaternion((0,1,0),.10*math.sin(t*26)*(loc(0,t)<.75)),1,True))
+    pen.rotation_mode='QUATERNION'; anim(pen,lambda t:(tip(t) if t<RING else V(.12,-.03,-.35),Quaternion((0,1,0),.10*math.sin(t*26)*(loc(0,t)<.82)),1,True))
 def b_design(e):
     cols=("#0D012E","#2E017E","#5F03D4","#9A3EFB","#FD219C","#FE8985","#FEC49D")
     for j,c in enumerate(cols):
@@ -302,12 +331,12 @@ def b_edit(e):
     hang(card(1.02,.86,.03,.06,ink,.008),e); ROW=(((-.33,.28,vio),(-.02,.30,lav),(.31,.30,peach)),((-.24,.46,pink),(.24,.44,vio)),((-.36,.22,wht),(-.06,.32,blu),(.30,.34,pink)))
     for r,row in enumerate(ROW):
         for j,(x,wd,m) in enumerate(row):
-            o=hang(card(wd,.20,.05,.03,m,.013),e)
+            o=hang(card(wd,.20,.05,.03,m,.013),e); tm=mat(f'th{r}{j}','#000000',.25,0,Coat_Weight=.4); ti_=nd(tm,'ShaderNodeTexImage'); ti_.image=bpy.data.images.load(HERE+f'/pics/clip_{r}{j}.jpg'); link(tm,ti_.outputs[0],bs(tm)['Base Color']); link(tm,ti_.outputs[0],bs(tm)['Emission Color']); bs(tm)['Emission Strength'].default_value=.45; hang(face(wd-.022,.178,.020,tm,-.0262),o)
             def f(t,r=r,j=j,x=x): q=loc(2,t)-.05-.05*j-.04*r; k=min(1.04,spring(q,1.7,8)); cut=.035*ss(.52,.60,loc(2,t))*(-1 if j==0 else 1)*(r==1); return V(x+(1-k)*(1.1,-1.1,1.1)[r]+cut-(.0),-.045-.05*(1-k),.27-.26*r),I4,1,q>0
-            anim(o,f); val(o,"hide_render",lambda t,f=f:not(f(t)[3] and -.09<t-STN[2]<(1.03 if t<RING-.18 else 99) and (t<LAND-.1 or t>BACK+.22)))
+            anim(o,f); [val(q_,"hide_render",lambda t,f=f:not(f(t)[3] and -.09<t-STN[2]<(1.03 if t<RING-.18 else 99) and (t<LAND-.1 or t>BACK+.22))) for q_ in(o,*o.children)]
     o=hang(card(.014,.94,.03,.005,emis("head","#ffffff",6),.002),e); anim(o,lambda t:(V(mix(-.46,.44,(lambda k:k*k*(3-2*k))(cl((loc(2,t)-.15)/.75))),-.10,0),I4,1,True)); tr=hang(tri(.09,.03,wht),e); anim(tr,lambda t:(V(mix(-.46,.44,(lambda k:k*k*(3-2*k))(cl((loc(2,t)-.15)/.75))),-.10,.49),Quaternion((0,1,0),math.pi/2),1,True))
 def b_anim(e):
-    X=(-.40,-.13,.14,.41); TOP=(-.34,-.10,-.26,.06); TB=(0,.32,.62,.90); Hh=(.44,.40,.52); BR=.115
+    X=(-.40,-.13,.14,.41); TOP=(-.30,)*4; TB=(0,.32,.62,.90); Hh=(.72,.50,.62); BR=.115
     def pos(x):
         x=cl(x,0,.9); i=0 if x<TB[1] else(1 if x<TB[2] else 2); k=(x-TB[i])/(TB[i+1]-TB[i]); return V(mix(X[i],X[i+1],k),-.02,mix(TOP[i],TOP[i+1],k)+BR+4*Hh[i]*k*(1-k)),k
     o=hang(ball(BR,wht,5),e)
@@ -316,9 +345,11 @@ def b_anim(e):
     for j in range(24):                                                             # the path it has drawn
         x=.9*j/23; p,_=pos(x); d=hang(ball(.015,lav,2),e); anim(d,lambda t,x=x,p=p:(p+V(0,.05,0),I4,max(.001,ss(0,.06,loc(3,t)-x-.05)),True))
     for j in range(4):                                                              # blocks rise to meet the ball and dip when it lands
-        d=hang(card(.235,1.,.20,.03,(vio,pink,blu,peach)[j],.012),e); H=TOP[j]+.62
+        d=hang(card(.235,1.,.20,.03,(vio,pink,blu,peach)[j],.012),e); H=TOP[j]+.62; km=emis(f'key{j}',('#C77CFA','#FD219C','#6A7CFF','#FE8985')[j],1.); val(bs(km)['Emission Strength'],'default_value',lambda t,j=j:.25+6*math.exp(-max(0,loc(3,t)-TB[j])*1.6)*(loc(3,t)>=TB[j]-.02)); kd=hang(card(.075,.075,.03,.008,km,.006),e,(X[j],-.115,-.46),(0,math.pi/4,0))
         def g(t,j=j,H=H): x=loc(3,t)-TB[j]; k=min(1.03,spring(loc(3,t)+.02-.03*j,1.6,8)); dip=.045*math.exp(-max(0,x)*9)*math.cos(max(0,x)*26)*(x>=0); h=max(.02,(H-dip)*k); return V(X[j],0,-.62+h/2),I4,V(1,1,h),True
         anim(d,g)
+_ba=b_anim
+def b_anim(e): _ba(e); hang(card(1.10,.014,.014,.006,emis("line","#E9D2FF",1.2),.002),e,(0,-.112,-.46))
 SE=[station(i,b) for i,b in enumerate((b_script,b_design,b_edit,b_anim))]
 # ---------- logo ----------
 J=json.load(open(HERE+"/logo.json")); lm=mat("logo","#ffffff",.22,0,Coat_Weight=.6,Coat_Roughness=.06,Emission_Color=lin("#FBF6FF"),Emission_Strength=3.2)
@@ -331,14 +362,14 @@ for n,c in enumerate(sorted(J["contours"],key=lambda c:min(p[0] for p in c["pts"
     anim(o,f)
 # ---------- camera: one take ----------
 LZ=V(-.455,.05,1.12)
-camP=path([(0,(-.27,-.74,1.25)),(.55,(-.25,-.86,1.24)),(1.08,(.0,-5.0,1.0)),(2.2,(.42,-4.95,1.05)),(3.2,(-.05,-4.75,1.0)),(4.4,(-.35,-4.3,.95)),(5.2,(-.14,-4.02,.92)),(6.8,(.24,-3.95,.92)),(7.34,(.10,-3.3,.94)),(7.6,(0,-3.0,.94)),(8.3,(-.45,-5.0,1.25)),(9.1,(.12,-5.05,1.12)),(10.2,(.50,-5.0,1.10)),(12.8,(-.35,-4.7,1.0)),(13.5,(0,-5.0,1.0)),(14.5,(.14,-4.8,1.0)),(15.5,(-.14,-4.8,1.0)),(16.5,(.14,-4.8,1.0)),(17.6,(0,-5.1,1.0)),(19.5,(.12,-4.7,1.0)),(20.3,(0,-4.4,1.0)),(21.2,(0,-5.15,1.0)),(25,(0,-4.95,1.0))],True)
-camT=path([(0,LZ+V(-.02,0,.115)),(.55,LZ+V(-.01,0,.12)),(1.08,(0,0,.90)),(3.2,(0,0,.95)),(4.6,(0,-.05,.84)),(7.0,(0,-.05,.84)),(7.45,(0,0,.90)),(8.3,(0,-.3,.90)),(13.5,(0,-.3,.92)),(17.5,(0,-.3,.93)),(20.3,(0,-.3,1.0)),(21.2,(0,-.3,.93)),(25,(0,-.3,.93))],True)
+camP=path([(0,(-.27,-.74,1.25)),(.55,(-.25,-.86,1.24)),(1.08,(.0,-5.0,1.0)),(2.2,(.42,-4.95,1.05)),(3.2,(-.05,-4.75,1.0)),(4.4,(-.35,-4.3,.95)),(5.2,(-.14,-4.02,.92)),(6.8,(.24,-3.95,.92)),(7.34,(.10,-3.3,.94)),(7.6,(0,-3.0,.94)),(8.3,(-.45,-5.0,1.25)),(9.1,(.12,-5.05,1.12)),(10.2,(.50,-5.0,1.10)),(12.8,(-.35,-4.7,1.0)),(13.6,(.25,-4.95,1.0)),(15.0,(-.18,-4.75,1.0)),(16.5,(0,-5.0,1.0)),(17.5,(.14,-4.8,1.0)),(18.5,(-.14,-4.8,1.0)),(19.5,(.14,-4.8,1.0)),(20.6,(0,-5.1,1.0)),(22.5,(.12,-4.7,1.0)),(23.3,(0,-4.4,1.0)),(24.2,(0,-5.15,1.0)),(28.0,(0,-4.95,1.0))],True)
+camT=path([(0,LZ+V(-.02,0,.115)),(.55,LZ+V(-.01,0,.12)),(1.08,(0,0,.90)),(3.2,(0,0,.95)),(4.6,(0,-.05,.84)),(7.0,(0,-.05,.84)),(7.45,(0,0,.90)),(8.3,(0,-.3,.90)),(16.5,(0,-.3,.92)),(20.5,(0,-.3,.93)),(23.3,(0,-.3,1.0)),(24.2,(0,-.3,.93)),(28.0,(0,-.3,.93))],True)
 def shake(t):
     s=sum(a*math.exp(-(t-h)*9)*(t>=h) for h,a in((HIT["cam"],.030),(HIT["chair"],.030),(HIT["light"],.036),(PHONE,.020),(DIVE,.045),(WAKE,.02),(LAND,.035),*[(s,.016) for s in STN])); return V(math.sin(t*71),0,math.cos(t*83))*s
 def cam_pose(t):
     p=camP(t)+shake(t); q=(camT(t)+shake(t)*.4-p).to_track_quat('-Z','Y'); roll=sum(a*math.exp(-((t-h)/.12)**2) for h,a in zip(STN,(.05,-.05,.05,-.05))); return p,q@Quaternion((0,0,1),roll),1,True
 cam=bpy.data.cameras.new("c"); co=bpy.data.objects.new("c",cam); col.objects.link(co); sc.camera=co; cam.lens=56; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.dof.use_dof=True; cam.dof.aperture_blades=8; anim(co,cam_pose)
-foc=path([(0,LZ),(.6,LZ),(1.0,(0,0,.9)),(4.4,(0,-.1,.9)),(7.5,(0,-.05,.9)),(8.3,(0,-.8,.8)),(13.3,(0,-.85,.8)),(13.6,(0,-.5,.9)),(25,(0,-.32,1))]); val(cam.dof,"focus_distance",lambda t:(foc(t)-camP(t)).length); val(cam.dof,"aperture_fstop",lambda t:mix(6.5,2.6,ss(.5,1.0,t)) if t<8 else mix(2.6,2.0,ss(8,9,t))*mix(1,1.4,ss(13.3,13.6,t)))
+foc=path([(0,LZ),(.6,LZ),(1.0,(0,0,.9)),(4.4,(0,-.1,.9)),(7.5,(0,-.05,.9)),(8.3,(0,-.8,.8)),(13.3,(0,-.85,.8)),(13.6,(0,-.62,.9)),(16.3,(0,-.62,.9)),(16.6,(0,-.5,.9)),(28.0,(0,-.32,1))]); val(cam.dof,"focus_distance",lambda t:(foc(t)-camP(t)).length); val(cam.dof,"aperture_fstop",lambda t:mix(6.5,2.6,ss(.5,1.0,t)) if t<8 else mix(2.6,2.0,ss(8,9,t))*mix(1,1.4,ss(13.3,13.6,t)))
 # ---------- bake and render ----------
 fr_=list(range(F0-1,F1+2)); ts=[f/FPS for f in fr_]; n=len(fr_)
 def curves(idb,tracks):

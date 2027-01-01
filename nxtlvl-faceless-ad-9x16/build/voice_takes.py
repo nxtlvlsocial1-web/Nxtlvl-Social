@@ -28,6 +28,7 @@ LINES = [  # id, text for the ear, exaggeration, cfg weight
     ("b1", "And you're still watching.", .5, .5),
     ("b2", "Would people stop for your videos?", .5, .5),
     ("c1", "We take a plain idea, and build it into a video people want to finish.", .5, .5),
+    ("c2", "These are real. We made them for our clients.", .5, .5),
     ("d1", "Script. Design. Editing. Animation.", .5, .5),
     ("d2", "All done by one team.", .5, .5),
     ("e1", "Send us your idea. And we'll make it next.", .55, .5),
