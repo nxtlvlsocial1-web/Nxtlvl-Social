@@ -13,7 +13,9 @@ export const withS = new Scene('with', function (t, g) { this.only2d = true; con
   const names = (c, o) => NAMES.forEach((n, i) => { const d = i - p; if (!n || Math.abs(d) > 3) return; g.globalAlpha = o * (o < 1 ? Math.max(.25, 1 - Math.abs(d) * .28) : 1); letters(g, n, x, base + d * PITCH + (o < 1 ? (1 - E.out(seg(t, 2.9 + Math.abs(d) * .06, 3.8))) * 90 * Math.sign(d || 1) : 0), SZ, { color: c }); g.globalAlpha = 1; });
   if (on > 0) names('#6E6E78', on * .999);
   if (t >= 3.3) { rr(g, b[0] - b[2], b[1] - b[3], b[2] * 2, b[3] * 2, 46, C.k); rr(g, b[0] - b[2], b[1] - b[3], b[2] * 2, b[3] * 2, 46, '#' + pillInk(t).getHexString()); g.save(); g.beginPath(); g.roundRect(b[0] - b[2], b[1] - b[3], b[2] * 2, b[3] * 2, 46); g.clip(); if (t < 4.3) say(g, [['Claude', C.k]], x, base, SZ, t, 3.2, null, { dur: .6, stagger: .02 }); else if (t < 5.98) names(C.k, 1); else say(g, [['Cursor', C.k]], x, base, SZ, t, 0, 5.98); g.restore(); }
-  say(g, [['Works with', C.w]], 120, base, SZ, t, 2.75, 5.98, { dur: .8 });
+  // only Claude has been tried, so only Claude gets "Works"; the word turns to "Soon" with the wheel
+  font(g, F.big(SZ), -.03 * SZ); const wx = 120 + g.measureText('Works ').width, sx = wx - g.measureText('Soon ').width;
+  say(g, [['Works', C.w]], 120, base, SZ, t, 2.75, 4.28, { dur: .8 }); say(g, [['with', C.w]], wx, base, SZ, t, 2.834, 5.98, { dur: .8 }); say(g, [['Soon', C.w]], sx, base, SZ, t, 4.52, 5.98, { dur: .55 });
   const a = E.sine(seg(t, 3.4, 3.9)) * (1 - E.sine(seg(t, 5.9, 6.25))); if (a > 0) { g.globalAlpha = a * .9; font(g, F.ui(34, 550)); g.fillStyle = C.w; g.textBaseline = 'alphabetic'; g.fillText('Claude first. The others are coming.', 120, 1010); g.globalAlpha = 1; } });
 
 // ---- the looks, each one filling the picture, then back to the wall
@@ -22,7 +24,7 @@ const START = { tea: 135, bath: 84, chai: 138, gym: 150, toy: 138, oil: 168 }, L
 const LOOKS = [
   { at: 20.78, block: 0, bg: '#0F3B2C', ink: ['#F4EFE2', '#F6C95C'], text: ['One', 'light.'], films: [['tea', 214], ['chai', 322]] },
   { at: 21.78, block: 2, bg: '#F2571F', ink: ['#0D0D0F', '#FFFFFF'], text: ['On', 'every', 'beat.'], films: [['gym', 69.6, 75], ['gym', 150]] },
-  { at: 22.78, block: 1, bg: '#F3EBDD', ink: ['#0D0D0F', '#D92B23'], text: ['Cut', 'and', 'paste.'], films: [['toy', 14], ['toy', 196, 211]] },
+  { at: 22.78, block: 1, bg: '#F3EBDD', ink: ['#0D0D0F', '#D92B23'], text: ['Cut', 'and', 'paste.'], films: [['toy', 14], ['toy', 221, 222]] },
   { at: 23.78, block: 0, bg: '#F0C4AE', ink: ['#3B2A23', '#1E3F66'], text: ['One day', 'of light.'], films: [['bath', 14], ['bath', 232]] }], BACK = 24.72, GO = [...LOOKS.map(l => l.at), BACK], DIR = [1, -1, 1];
 const turn = (t, c) => GO.reduce((s, a) => s + E.move(seg(t, a + c * .07, a + c * .07 + .76)), 0);
 export const looksS = new Scene('looks', function (t, g, s, cam) { aim(cam); const P = this.p; P.b ??= WALL.map(([n, i]) => { const q = new Pic(); q.n = n; q.i = i; s.add(q); return q; }); P.c ??= LOOKS.map(() => [0, 1, 2].map(() => { const q = new Pic(); q.renderOrder = 8; s.add(q); return q; }));
