@@ -1,6 +1,6 @@
 // The cut: one shape carries each shot into the next. Nothing cuts hard.
 import { T, frame, canvas, E, seg, clamp, lerp, W, H, place } from './engine.js';
-import * as S from './scenes.js'; const C = S.C, full = [W / 2, H / 2, W / 2 + 80, H / 2 + 80], col = c => new T.Color(c);
+import * as S from './scenes.js'; import * as N from './more.js'; const C = S.C, full = [W / 2, H / 2, W / 2 + 80, H / 2 + 80], col = c => new T.Color(c);
 /** from, to: functions giving [centre x, centre y, half width, half height]. fill: the colour it wears on the way (two for a change of colour). solid: it is that colour from the start. hold: it keeps the colour to the end. */
 const M = [
   { t: [2.4, 3.75], a: S.helloS, b: S.sayS, from: t => S.stepOf(S.helloPose(t)), to: t => place(S.sayS.view(t), S.sayS.box), r: [27, 32], fill: [C.p, C.p], solid: 1, clear: [.56, .98] },
@@ -19,10 +19,15 @@ const M = [
   { t: [39.54, 39.95], a: S.resultsS, b: S.endS }];
 const ON = [[0, S.helloS], [2.4, S.sayS], [6.02, S.radarS], [8.62, S.cardS], [9.92, S.scriptS], [12.95, S.editS], [15.1, S.wallS], [18.35, S.yesS], [22.95, S.planS], [25.65, S.repliesS], [28.52, S.leadsS], [31.55, S.creatorsS], [33.65, S.skillsS], [35.7, S.resultsS], [39.54, S.endS]];
 const mixBox = (a, b, k, q) => [lerp(a[0], b[0], k), lerp(a[1], b[1], q), lerp(a[2], b[2], k), lerp(a[3], b[3], q)];
-export function plan(t) { const m = M.find(x => t >= x.t[0] && t < (x.last ?? x.t[1])); if (!m) { let a; for (const [s, c] of ON) if (t >= s) a = c; return { a }; }
-  const u = seg(t, ...m.t), o = { a: m.a, b: m.b }; if (!m.from) { o.ob = E.sine(u); o.oa = 1 - o.ob; S.live.box = null; return o; }
+function first(t) { const m = M.find(x => t >= x.t[0] && t < (x.last ?? x.t[1])); if (!m) { let a; for (const [s, c] of ON) if (t >= s) a = c; return { a }; }
+  return carry(m, t); }
+function carry(m, t) { const u = seg(t, ...m.t), o = { a: m.a, b: m.b }; if (!m.from) { o.ob = E.sine(u); o.oa = 1 - o.ob; S.live.box = null; return o; }
   const k = E.move(u), q = E.move(clamp(u * 1.06 - .03)); o.box = mixBox(m.from(t), m.to(t), k, q); o.r = Math.min(lerp(m.r[0], m.r[1], k), o.box[2], o.box[3]); S.live.box = o.box; o.oa = m.back ? 0 : 1 - E.sine(seg(u, ...(m.out ?? [.02, .42]))); o.ob = m.back ? 1 : E.sine(seg(u, ...(m.in ?? [.4, .88]))); if (m.out?.[0] === 1) o.oa = 1; if (m.in?.[0] === 1) o.ob = 0;
   if (m.fill) { const c = m.clear ?? [.5, .95], up = m.solid ? 1 : E.sine(seg(u, 0, .16)); o.fa = m.hold ? 1 : up * (1 - E.sine(seg(u, ...c))); o.pi = m.back ? (u > c[0] ? 1 : 0) : m.solid || u > .16 ? 1 : 0; if (m.back) o.fa *= E.sine(seg(u, .06, .36)); o.fill = m.fill[2] ? col(m.fill[0]).lerp(col(m.fill[2]), E.sine(seg(u, .14, .4))).lerp(col(m.fill[1]), E.sine(seg(u, .44, .7))) : col(m.fill[0]).lerp(col(m.fill[1]), E.sine(seg(u, .15, .7))); } else { o.fa = 0; o.pi = E.sine(seg(u, ...m.melt)); }
   if (m.edge) { o.edge = col(m.edge); o.ea = E.sine(seg(u, .1, .35)) * (1 - E.sine(seg(u, .6, .95))); } return o; }
+/** The first cut was 44 seconds. Two scenes were added: times inside the old scenes stay as they were, moved by 4 and by 8 seconds. */
+const IN = { t: [2.4, 3.3], a: S.helloS, b: N.withS, from: t => S.stepOf(S.helloPose(t)), to: t => N.pill(t), r: [27, 46], fill: [C.p, C.p], solid: 1, hold: 1, out: [.02, .6], in: [.3, .9] };
+const OUT = { t: [6.4, 7.75], a: N.withS, b: S.sayS, from: t => N.pill(t), to: t => place(S.sayS.view(t - 4), S.sayS.box), r: [46, 32], fill: [C.y, C.y], solid: 1, clear: [.56, .98] };
+export function plan(t) { if (t < 2.4) return first(t); if (t < 3.3) return carry(IN, t); if (t < 6.4) return { a: N.withS }; if (t < 7.75) return { ...carry(OUT, t), tb: t - 4 }; if (t < 20.4) return { ...first(t - 4), ta: t - 4, tb: t - 4 }; if (t < 26.35) return { a: N.looksS }; return { ...first(t - 8), ta: t - 8, tb: t - 8 }; }
 await Promise.all(['850 100px Archivo', '800 100px Archivo', '780 100px Archivo', '600 30px Geist'].map(f => document.fonts.load(f)));
 window.shot = async (f, o) => { await frame(f, plan, o); return canvas.toDataURL('image/jpeg', o?.q ?? .95); }; window.ready = true;

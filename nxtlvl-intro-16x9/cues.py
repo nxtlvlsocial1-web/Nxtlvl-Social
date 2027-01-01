@@ -36,6 +36,14 @@ glide(36.85, 'whoosh-grains', 'tall bar rises', -9, max_dur=1.5); c(36.95, 'mall
 c(39.0, 'hop-1', 'pop', 'step', -2); c(39.27, 'hop-2', 'pop', 'step', -2, pitch=2); c(39.54, 'hop-3', 'pop', 'step', -1, pitch=4); c(40.0, 'swell-chime', 'riser', 'logo', -8, anchor='end'); c(39.98, 'bloom-40', 'hit', 'logo', -1); c(40.0, 'chime-glass', 'chime', 'logo', -3)
 # end
 glide(40.58, 'glide-fabric', 'invitation opens', -5); c(40.93, 'bubble-melt', 'pop', 'invitation', -3); glide(43.04, 'whoosh-long-4', 'back to the start', -7); c(43.38, 'bubble-2', 'pop', 'step is home', -12)
+# ---- the longer film: what was there moves by 4 and by 8 seconds, and two scenes get their own sounds
+Q = [dict(q, t=round(q['t'] + (0 if q['t'] < 2.4 else 4 if q['t'] < 16.5 else 8), 3)) for q in Q if q['label'] != 'wall glides']
+glide(2.85, 'glide-paper', 'step becomes the name', -6); c(3.3, 'bubble-melt', 'pop', 'name settles', -7); c(3.48, 'kalimba-E4', 'chime', 'Claude', -3)
+for i, (t, n) in enumerate([(4.5, 'Gemini'), (5.0, 'ChatGPT'), (5.5, 'Cursor')]): c(t, 'tick-%d' % (i % 2 + 1), 'click', 'wheel turns', 3); c(t + .07, 'mallet-%d' % (i + 1), 'chime', n, -3)
+for t, f, n in [(21.0, 'whoosh-soft-low', 'One light'), (22.0, 'whoosh-long-4', 'On every beat'), (23.0, 'whoosh-long-2', 'Cut and paste'), (24.0, 'whoosh-long-3', 'One day of light'), (25.0, 'whoosh-long-1', 'back to the wall')]: glide(t, f, n + ' rolls in', -3)
+c(21.2, 'chime-glass', 'chime', 'One light', -4); c(22.16, 'bloom-22', 'hit', 'On every beat', -5); c(22.5, 'button-heavy-1', 'hit', 'beat', -4); c(23.18, 'card-slide-1', 'paper', 'Cut and paste', 3); c(24.2, 'mallet-2', 'chime', 'One day of light', -3); c(25.3, 'mallet-3', 'chime', 'No two alike', -4)
+UP = {'key': 5, 'cursor places a piece': 5, 'marker': 4, 'line written': 2, 'buttons': 2, 'name settles': -5, 'Claude': -2, 'sent': 3}  # the music under these is fuller now
+for q in Q: q['gain_db'] += UP.get(q['label'], 0)
 BIG = {'yes', 'logo'}
 for q in Q:
     if q['role'] in ('whoosh', 'hit') and q['label'] not in BIG: q['highpass'] = 130

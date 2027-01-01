@@ -8,4 +8,4 @@ for q in json.load(open(sys.argv[3]))['cues']:
 v = np.array([o[0] for o in out]); print('middle', np.median(v), 'dB; under -10 dB:', int((v<-10).sum()), 'of', len(v)); big = [o for o in out if o[2] != 'key']
 print('weakest'); [print(' ', o) for o in sorted(big)[:22]]; print('strongest'); [print(' ', o) for o in sorted(big)[-10:]]
 print('keys', round(float(np.median([o[0] for o in out if o[2]=='key'])),1))
-w = lambda x: [round(db(x[i*16000:(i+1)*16000]),1) for i in range(44)]; print('music per second', w(mus)); print('sfx per second  ', w(sfx))
+w = lambda x: [round(db(x[i*16000:(i+1)*16000]),1) for i in range(52)]; print('music per second', w(mus)); print('sfx per second  ', w(sfx))

@@ -74,8 +74,8 @@ editS.view = editV; editS.phone = PHONE;
 // ---- six finished reels
 /** the travelling shape, as the cut works it out for this moment */
 export const live = { box: null };
-const WALL = [['oil', -2], ['bath', -1], ['tea', 0], ['chai', 1], ['gym', 2], ['toy', 3], ['oil', 4]], pick = (n, k) => `/cap/reels/${n}/${clamp(Math.floor(k), 0, 134)}.jpg`;
-const wallP = t => { const z = lerp(1, .745, E.soft(seg(t, 16.0, 17.3))), g = -E.sine(seg(t, 16.2, 19.6)) * 760; return { z, g, w: 607.5 * z, h: 1080 * z, pitch: 607.5 * z + 18, y: lerp(540, 1094 - 540 * .745, E.soft(seg(t, 16.0, 17.3))) }; };
+export const WALL = [['oil', -2], ['bath', -1], ['tea', 0], ['chai', 1], ['gym', 2], ['toy', 3], ['oil', 4]], pick = (n, k) => `/cap/reels/${n}/${clamp(Math.floor(k), 0, 134)}.jpg`;
+export const wallP = t => { const z = lerp(1, .745, E.soft(seg(t, 16.0, 17.3))), g = -E.sine(seg(t, 16.2, 19.6)) * 760; return { z, g, w: 607.5 * z, h: 1080 * z, pitch: 607.5 * z + 18, y: lerp(540, 1094 - 540 * .745, E.soft(seg(t, 16.0, 17.3))) }; };
 export const strip = t => { const p = wallP(t); return [960 + p.g, p.y, p.w / 2, p.h / 2]; };
 export const wallS = new Scene('wall', function (t, g, s, cam) { const P = this.p; P.l ??= WALL.map(([n, i]) => { const q = new Pic(); q.n = n; q.i = i; s.add(q); return q; }); aim(cam); const p = wallP(t), u = t - 15.1; const inn = 1 - E.out(seg(t, 15.3, 16.5)); P.l.forEach(q => { const b = q.i === 0 && live.box && (t < 16.4 || t > 18.35) ? live.box : [960 + p.g + q.i * p.pitch + Math.sign(q.i) * inn * 1100, p.y, p.w / 2, p.h / 2]; q.renderOrder = q.i ? 0 : 5; q.set(pick(q.n, u * 30 + (q.i === 0 ? 0 : 4)), { w: b[2] * 2, h: b[3] * 2, x: X(b[0]), y: Y(b[1]), r: 20 }); }); say(g, [['No two ', C.w], ['alike.', C.o]], 120, 214, 184, t, 16.9, 18.3); });
 
