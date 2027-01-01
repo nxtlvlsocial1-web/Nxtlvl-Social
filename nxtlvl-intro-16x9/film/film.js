@@ -27,7 +27,7 @@ function carry(m, t) { const u = seg(t, ...m.t), o = { a: m.a, b: m.b }; if (!m.
   if (m.edge) { o.edge = col(m.edge); o.ea = E.sine(seg(u, .1, .35)) * (1 - E.sine(seg(u, .6, .95))); } return o; }
 /** The third cut, 60 seconds: a new opening and the wall of logos take the place of the first 6.4 seconds of the second cut, and everything after them comes 8 seconds later. Times inside the older scenes stay as they were. */
 const IN = { t: [5.9, 6.85], a: O.openS, b: L.logosS, from: t => S.stepOf(O.openPose(t)), to: t => L.claudeBox(t), r: [27, 30], fill: [C.p, '#F7F5F8'], solid: 1, clear: [.5, .9], out: [.02, .5], in: [.3, .85] };
-const OUT = { t: [14.4, 15.75], a: L.logosS, b: S.sayS, from: t => L.instaBox(t), to: t => place(S.sayS.view(t - 12), S.sayS.box), r: [30, 32], fill: [C.p, C.y], clear: [.56, .98], out: [.02, .3] };
+const OUT = { t: [14.4, 15.55], a: L.logosS, b: S.sayS, from: t => L.instaBox(t), to: t => place(S.sayS.view(t - 12), S.sayS.box), r: [30, 32], fill: [C.p, C.y], clear: [.36, .8], out: [.02, .3], in: [.26, .7] };
 const old = t => t < 20.4 ? { ...first(t - 4), ta: t - 4, tb: t - 4 } : t < 26.35 ? { a: N.looksS, ta: t, tb: t } : { ...first(t - 8), ta: t - 8, tb: t - 8 };
 export function plan(t) { if (t < 5.9) return { a: O.openS }; if (t < 6.85) return carry(IN, t); if (t < 14.4) return { a: L.logosS }; if (t < 15.75) return { ...carry(OUT, t), tb: t - 12 }; return old(t - 8); }
 await Promise.all(['850 100px Archivo', '800 100px Archivo', '780 100px Archivo', '600 30px Geist'].map(f => document.fonts.load(f))); await L.ready;

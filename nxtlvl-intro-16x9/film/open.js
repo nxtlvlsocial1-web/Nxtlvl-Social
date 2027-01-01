@@ -1,11 +1,11 @@
 // The opening: the climber runs up the work, one job on every beat, leaps, and lands as the logo.
-import { T, W, H, E, F, Scene, clamp, lerp, seg, mv, rnd, font, line } from './engine.js';
+import { T, W, H, E, F, Scene, clamp, lerp, seg, mv, rnd, font, line, set } from './engine.js';
 import { C, face, stepOf, faces, unit, tint, view, mix3, at, tcam, climber, headline, HOME } from './scenes.js';
 
 const JOBS = [['Ideas', C.t], ['Scripts', C.y], ['Reels', C.o], ['Calendar', C.b], ['Replies', '#8CE6A0'], ['Leads', C.p]], BW = 3.7, RISE = 1.5, DEEP = 3.4, TALL = 26, K = 2.7 / 368, BEAT = .5, OFF = 3.02, ON = 4.0;
 const land = i => i * BEAT, dark = ['#3A3A44', '#26262D', '#1A1A20'];
 /** Where the climber is: on the ground for a blink, in the air for most of the beat, flat when it lands. */
-const run = t => { const n = clamp(Math.floor(t / BEAT + 1e-6), 0, 5), u = n < 5 ? (t - n * BEAT) / BEAT : 0, a = seg(u, .2, 1), hit = t - land(n), q = n || t > .02 ? Math.exp(-Math.max(0, hit) / .07) * .9 * (n ? 1 : 0) : 0, crouch = n < 5 ? E.sine(seg(u, .02, .2)) * (1 - E.sine(seg(u, .2, .34))) : E.sine(seg(t, OFF - .24, OFF - .04));
+const run = t => { const n = clamp(Math.floor(t / BEAT + 1e-6), 0, 5), u = n < 5 ? (t - n * BEAT) / BEAT : 0, a = seg(u, .2, 1), hit = t - land(n), q = n || t > .02 ? Math.exp(-Math.max(0, hit) / .07) * .9 * (n ? 1 : 0) : 0, crouch = n < 5 ? E.sine(seg(u, .02, .2)) * (1 - E.sine(seg(u, .2, .34))) : E.sine(seg(t, OFF - .3, OFF - .13)) * (1 - E.sine(seg(t, OFF - .11, OFF)));
   return { x: (n + E.lin(a)) * BW, y: (n + a) * RISE + Math.sin(a * Math.PI) * 1.25, q: q + crouch * .8 - Math.sin(a * Math.PI) * .3, turn: lerp(.42, 0, E.soft(seg(t, 2.0, 2.9))) }; };
 /** The camera goes up at one even speed and comes to rest under the leap. */
 const cam3 = (cam, t) => { const v = t < 2 ? t / BEAT : 4 + 2 * clamp(t - 2) - clamp(t - 2) ** 2, k = E.soft(seg(t, .6, 2.95)), x = v * BW, y = v * RISE, p = mix3([x - 4.7, y + 3.05, 11.6], [x - .35, y + .8, 12.6], k), l = mix3([x + .55, y + .42, 0], [x - .35, y + .8, 0], k); view(cam, p, l, 36); };
@@ -29,4 +29,4 @@ export const openS = new Scene('open', function (t, g, s, cam) { const P = this.
     splash(g, t, ON - .02, 250); splash(g, t, 5.0, 120);
     const k = E.soft(seg(t, OFF, ON)), a = Math.sin(seg(t, OFF, ON) * Math.PI), to = openPose(Math.max(t, ON)), hop = E.sine(seg(t, 4.66, 4.84)) - E.soft(seg(t, 4.84, 5.0)), hit = (x, w) => E.sine(seg(t, x - .04, x + .03)) * Math.exp(-Math.max(0, t - x - .03) / w), blink = Math.max(0, 1 - Math.abs(t - 5.45) / .09);
     const p = t < ON ? { x: lerp(from.x, to.x, k), y: lerp(from.y, to.y, k) - a * 185, s: lerp(from.s, to.s, k) } : to; face(g, p, { hop: hop * 58, sq: (t < ON ? -a * .5 : 0) + hit(ON, .1) * 1.25 + hit(5.0, .09) * .7 - hop * .25, blink: Math.min(1, blink) * .95, lx: mv(t, 0, [4.1, 4.5, 9], [5.4, 5.75, 0]), ly: mv(t, 0, [3.1, 3.4, 12], [3.8, 4.1, 0], [5.4, 5.75, 9]), step: t < 5.9 ? 1 : 0 });
-    const z = 1 + .05 * E.sine(seg(t, 3.9, 7)); g.save(); g.translate(960, 540); g.scale(z, z); g.translate(-960, -540); headline(g, t, 3.47, 5.84); g.restore(); } });
+    const z = 1 + .05 * E.sine(seg(t, 3.9, 7)); g.save(); g.translate(960, 540); g.scale(z, z); g.translate(-960, -540); set.kern = true; headline(g, t, 3.47, 5.84); set.kern = false; g.restore(); } });

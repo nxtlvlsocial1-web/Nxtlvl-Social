@@ -2,7 +2,7 @@
 
 60 seconds, 1920 x 1080, 60 frames a second, on a grid of 120 beats a minute. For YouTube, LinkedIn and X. It introduces Nxtlvlsocial.ai with flowing motion and no hard cuts.
 
-Status: third version. The owner liked the first (44 seconds) and asked for the AI tools and more edits; after the second (52 seconds) they asked for real logos of the AI tools and the channels, no "soon", and a livelier opening. Not posted anywhere.
+Status: third version. The owner liked the first (44 seconds) and asked for the AI tools and more edits; after the second (52 seconds) they asked for real logos of the AI tools and the channels, no "soon", and a livelier opening. A fresh pair of eyes then found two bent logos, loose letter spacing and a restless logo wall; all fixed. Not posted anywhere.
 
 ## The idea
 
@@ -15,7 +15,7 @@ One rounded shape, the pink step of the logo, glides through the whole film and 
 - `film/open.js` is the opening (0 to 6 s): the climber runs up the work, one job on every beat, leaps and lands as the logo.
 - `film/logos.js` is the wall of logos (6 to 15.75 s): Claude, then ten AI marks, then five channels. Its files go into `film/logos/` and are not in this repository; the list is below.
 - `film/more.js` holds the four edit looks at full size (28.4 to 34.35 s). Times inside the older scenes stay as they were; `film.js` moves them.
-- `longer60.py` makes the 60 second music from whole bars of the 44 second one. `draw60.sh` draws only the new frames, `join60.sh` joins them with the second version and adds the sound.
+- `longer60.py` makes the 60 second music from whole bars of the 44 second one. `draw60.sh` draws only the new frames, `join60.sh` joins them with the second version, keeps the "Example brand and numbers" line on screen as long as the finding card, and adds the sound. `set.kern` in the engine puts letters where the whole word puts them; the scenes kept from the second version were drawn without it.
 - `shoot.mjs OUT FROM TO 6` writes frames as JPG, `render.sh OUT 6` writes all 3,600 in three processes (about 20 minutes on 4 cores, no cost); that needs the recordings of the app again. Frames that exist are kept.
 - `smooth.py FOLDER` measures the change from frame to frame and names jumps, still stretches and empty stretches.
 - `cues.py` lists every sound and its moment, `finish.sh NAME` joins frames and sound. `heard.py` measures how far each sound stands over the music.
