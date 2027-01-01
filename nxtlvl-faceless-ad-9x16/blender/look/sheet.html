@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:A;src:url(ff/boldonse.woff2)}@font-face{font-family:B;src:url(ff/syne.woff2)}@font-face{font-family:C;src:url(ff/big-shoulders-display.woff2)}@font-face{font-family:D;src:url(ff/bodoni-moda.woff2)}@font-face{font-family:E;src:url(ff/gloock.woff2)}@font-face{font-family:E2;src:url(ff/pinyon-script.woff2)}@font-face{font-family:F;src:url(ff/michroma.woff2)}@font-face{font-family:I;src:url(ff/instrument-serif.woff2)}@font-face{font-family:N;src:url(ff/newsreader.woff2)}@font-face{font-family:M;font-weight:100 900;src:url(mont.ttf)}
+*{margin:0;box-sizing:border-box}body{width:2160px;background:#0b0618;color:#fff;font-family:M;padding:60px 54px 50px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:54px 36px}.p{position:relative;height:1180px;border-radius:28px;overflow:hidden;background-size:cover;background-position:50% 42%}
+.p:before{content:"";position:absolute;inset:0;background:linear-gradient(#0a0320e6 0,#0a032099 21%,#0a032000 34%,#0a032000 74%,#0a0320c0 100%)}
+.h{position:absolute;left:30px;right:30px;top:36px;text-align:center;height:232px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.s{position:absolute;left:40px;right:40px;bottom:76px;text-align:center;font:700 33px/1.25 M}
+.c{display:flex;gap:20px;align-items:baseline;margin-top:22px}.c b{font:800 46px M;color:#C77CFA}.c div{font:700 34px/1.25 M}.c span{display:block;font:500 25px/1.35 M;letter-spacing:-.3px;color:#cfc3e6;margin-top:4px}
+</style><div class=g id=g></div><script>
+const S=(k)=>`url(out/${k}_g.jpg)`;const L='color:#E3AEFE';const P=[
+["set","Boldonse","Chunky and odd. The strongest stop-scroll look.",`<div style="font:66px/1.55 A;letter-spacing:-2px">No<br><span style="${L}">camera.</span></div>`],
+["cup","Syne ExtraBold","Wide, arty shapes. Feels like a creative studio.",`<div style="font:108px/.95 B;letter-spacing:-5px">Plain<br><span style="${L}">idea.</span></div>`],
+["set","Big Shoulders","Tall film-poster capitals. Fits the most words.",`<div style="font:142px/1 C;letter-spacing:-2px;white-space:nowrap">NO <span style="${L}">CAMERA</span></div>`],
+["cup","Bodoni Moda Italic","Fashion-magazine style. Suits a real photo best.",`<div style="font:124px/.92 D;letter-spacing:-5px">Plain<br><span style="${L}">idea.</span></div>`],
+["set","Gloock + Pinyon Script","Old cinema title card. The most elegant.",`<div style="font:112px/.9 E;letter-spacing:-3px">No</div><div style="font:150px/.8 E2;${L}">camera</div>`],
+["cup","Michroma","Wide and technical. Closest to the nxtlvl logo.",`<div style="font:88px/1.2 F;letter-spacing:-4px">Plain<br><span style="${L}">idea.</span></div>`]];
+g.innerHTML=P.map(([k,n,d,h],i)=>`<div><div class=p style="background-image:${S(k)}"><div class=h>${h}</div><div class=s>${k=="set"?"This ad has no camera,<br>no actors and no shoot.":"We take a plain idea<br>and build it."}</div></div><div class=c><b>${i+1}</b><div>${n}<span>${d}</span></div></div></div>`).join("")
+</script>
