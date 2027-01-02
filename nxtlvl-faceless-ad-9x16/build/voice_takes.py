@@ -22,12 +22,13 @@ if not os.path.exists(REF):
     txt = "Here is the honest answer. Good work deserves to be seen, and we know exactly how to get it there. Let's take it one step at a time."
     sf.write(REF, np.concatenate([np.asarray(r.audio) for r in p(txt, voice=voice, speed=1.0)]), 24000)
 
-LINES = [  # id, text for the ear, exaggeration, cfg weight
-    ("a1", "None of this is real.", .5, .5),
-    ("a2", "No camera. No actors. No shoot.", .55, .5),
-    ("b1", "And you're still watching.", .5, .5),
-    ("b2", "Would people stop for your videos?", .5, .5),
-    ("c1", "We take a plain idea, and build it into a video people want to finish.", .5, .5),
+LINES = [
+    ("f1", "This chai isn't real.", .5, .5),
+    ("f2", "These joomkas aren't real.", .5, .5),  # spelled the way it is said
+    ("f3", "Even this auto isn't real.", .5, .5),
+    ("f4", "But you're still watching.", .5, .5),
+    ("f5", "Now imagine your product here.", .5, .5),
+    ("f6", "We're Next Level. We make video ads for Indian brands.", .5, .5),
     ("c2", "These are real. We made them for our clients.", .5, .5),
     ("d1", "Script. Design. Editing. Animation.", .5, .5),
     ("d2", "All done by one team.", .5, .5),

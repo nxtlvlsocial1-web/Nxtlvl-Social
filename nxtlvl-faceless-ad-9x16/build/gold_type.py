@@ -58,7 +58,7 @@ def flourish():
     return jewel(np.asarray(m,float)/255,70,"gold")
 def boxed():
     """the sign inside the empty product box: three stacked lines on one transparent picture"""
-    L=[("Your",150,"ruby"),("product",126,"ruby"),("here",92,"pearl")]; c=np.zeros((int(430*K),int(620*K),4)); y=0
+    L=[("Your",150,"pearl"),("product",126,"pearl"),("here",92,"pearl")]; c=np.zeros((int(430*K),int(620*K),4)); y=0
     for s,z,f in L:
         im,pad=word(s,z,f); h,w=im.shape[:2]; x=(c.shape[1]-w)//2; y0=int(y*K); t=c[y0:y0+h,x:x+w]; over(t,im[:t.shape[0],:,:3],im[:t.shape[0],:,3]); y+=z*.97
     save(c,"box")
