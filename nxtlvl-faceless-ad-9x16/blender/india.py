@@ -31,6 +31,7 @@ lamp(area((2.0,.9,2.4),(1.4,2.3,1.9),.9,.4,1,"#9410FF"),12,("#9410FF","#FF6A70",
 val(bg.inputs[1],"default_value",lambda t:seg(t,(0,.13),(JH,.75),(AU,.16),(PH0,.10),(STAGE,.06),(10.9,.10),(PF,.018),(17.4,.05),(LAND,.02)))
 side=lambda t:max(.28,wall(t)); lamp(area((-2.1,-1.6,1.9),(-.4,.0,.8),.5,1.5,1,"#B040FF"),36,("#B040FF","#E020F0","#8A5CFF"),side); lamp(area((2.1,-1.4,1.0),(.1,0,.8),.4,1.4,1,"#D070FF"),15,("#D070FF","#FF9A8C","#D070FF"),side)
 top=area((-.2,1.5,2.6),(0,0,.7),1.6,.3,1,"#FFC890"); val(top.data,"energy",lambda t:seg(t,(0,95),(JH,110),(AU,130),(PH0,60),(STAGE,30),(PF,34*side(t))))
+ov=area((-.4,.5,3.4),(0,-.25,0),1.5,1.5,1,'#FFE2BE'); ov.visible_glossy=False; val(ov.data,'energy',lambda t:150*(STAGE-.001<=t<9)*(1-.8*ss(8.1,8.7,t)))
 key=area((1.7,-2.3,3.3),(0,-.1,.85),.8,1.1,1,"#FFEFE0"); val(key.data,"energy",lambda t:seg(t,(0,300),(JH,250),(AU,330),(PH0,190),(STAGE,120),(10.9,190),(PF,118*(1-.55*ss(PULL,PULL+.6,t)+.25*ss(BACK-.2,BACK+.3,t)))))
 # ---------- shared materials ----------
 def glossy(n,c,r=.18,**k): return mat(n,c,r,0,Coat_Weight=.7,Coat_Roughness=.05,**k)
@@ -130,8 +131,20 @@ def ridged(p): return [(r+(.0016*math.sin(z*210) if i<9 and z>.02 else 0),z) for
 def fine(p,k=5): return [(a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k) for a,b in zip(p,p[1:]) for j in range(k)]+[p[-1]]
 def liquid(z,r):                                                                         # a surface with moving rings where the stream lands
     N,M=96,46; v=[(0,0,0)]+[(r*j/M*math.cos(TAU*i/N),r*j/M*math.sin(TAU*i/N),.004*max(0,(j/M-.93)/.07)**2) for j in range(1,M+1) for i in range(N)]; f=[(0,1+i,1+(i+1)%N) for i in range(N)]+[(1+(j-1)*N+i,1+j*N+i,1+j*N+(i+1)%N,1+(j-1)*N+(i+1)%N) for j in range(1,M) for i in range(N)]; return obj("liq",v,f,chai)
+def painted(m,pic,uvn=None,fac=1.0):
+    nt=m.node_tree; L=nt.links.new; b=bs(m)["Base Color"]; it=nt.nodes.new("ShaderNodeTexImage"); it.image=bpy.data.images.load(HERE+"/pics/"+pic,check_existing=True); it.extension='CLIP'; u=nt.nodes.new("ShaderNodeUVMap"); u.uv_map=uvn; L(u.outputs[0],it.inputs[0]); mx=nt.nodes.new("ShaderNodeMixRGB"); mu=nt.nodes.new("ShaderNodeMath"); mu.operation='MULTIPLY'; mu.inputs[1].default_value=fac; L(it.outputs[1],mu.inputs[0]); L(mu.outputs[0],mx.inputs[0])
+    if b.links: L(b.links[0].from_socket,mx.inputs[1])
+    else: mx.inputs[1].default_value=b.default_value
+    L(it.outputs[0],mx.inputs[2]); L(mx.outputs[0],b)
+clayP=clay.copy(); painted(clayP,"clay_paint.png","paint",.90)
+def cup():
+    o=lathe(ridged(fine(kp)),clayP,160); uv=o.data.uv_layers.new(name="paint"); me=o.data
+    for p in me.polygons:
+        a=[(math.atan2(me.vertices[v].co.y,me.vertices[v].co.x)/TAU)%1 for v in p.vertices]; w=max(a)-min(a)>.5; out=p.normal.x*p.center.x+p.normal.y*p.center.y>0
+        for li,v,a_ in zip(p.loop_indices,p.vertices,a): uv.data[li].uv=((a_+(1 if w and a_<.5 else 0))*.9995,(me.vertices[v].co.z-.135)/.128) if out else (-1,-1)
+    return o
 def kulhad(name): 
-    e=empty(name); hang(lathe(ridged(fine(kp)),clay,160),e); q=liquid(0,.1085); hang(q,e,(0,0,.243)); return e,q
+    e=empty(name); hang(cup(),e); q=liquid(0,.1085); hang(q,e,(0,0,.243)); return e,q
 TB=.62; chw=mat("wood","#4a2a18",.3,0,Coat_Weight=.5,Coat_Roughness=.12); nz=bump(chw,7,.15,.0012,8,(1,14,1)); cr=nd(chw,"ShaderNodeValToRGB"); cr.color_ramp.elements[0].color=lin("#1d0e07"); cr.color_ramp.elements[1].color=lin("#6e4024"); link(chw,nz.outputs["Fac"],cr.inputs[0]); link(chw,cr.outputs[0],bs(chw)["Base Color"])
 s1=lambda t:t<JH; kE,kL=kulhad("kulhad")
 wv=kL.modifiers.new("w","WAVE"); wv.use_x=wv.use_y=True; wv.height=.0032; wv.width=.016; wv.narrowness=120; wv.speed=.0045; wv.time_offset=-90; wv.use_normal=False
@@ -236,7 +249,14 @@ scanB=lambda t:9 if t<17 else mix(-.1,1.6,ss(STN[3]-.05,STN[3]+.45,t))          
 yel=mat("a_yellow","#FFB000",.28,0,Coat_Weight=1,Coat_Roughness=.05); blk=mat("a_black","#121014",.38,0,Coat_Weight=.35,Coat_Roughness=.2); bump(blk,90,.12,.002); rub=mat("a_rub","#0c0b0d",.7); hub=mat("a_hub","#c9c6cf",.22,1); chrome=mat("a_chrome","#d8d6dd",.10,1); seat=mat("a_seat","#8E1238",.45,0,Coat_Weight=.3); glas=mat("a_glass","#9fb8d8",.03,0,Alpha=.16,Specular_IOR_Level=1); glas.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value=1
 hl=mat("a_light","#FFF2D8",.1,0,Emission_Color=lin("#FFE2B0"),Emission_Strength=1); val(bs(hl)["Emission Strength"],"default_value",lambda t:seg(t,(0,14),(17,.3+13*ss(20.45,20.6,t)))); plate=mat("a_plate","#ffffff",.4)
 im=nd(plate,"ShaderNodeTexImage"); im.image=bpy.data.images.load(HERE+"/pics/plate.png"); link(plate,im.outputs[0],bs(plate)["Base Color"])
-MM={"body":yel,"Canopy":blk,"conopy_trim":blk,"Metal_trim":chrome,"Tyres":rub,"Driver_controls":blk,"Windscreens":glas,"Visor":yel,"upholstery":seat,"headlight_glass":hl}
+def truckart(m):
+    """two painted belts that follow the body: z picks the belt, x+y runs along it"""
+    nt=m.node_tree; N=nt.nodes.new; L=nt.links.new; tc=N("ShaderNodeTexCoord"); sx=N("ShaderNodeSeparateXYZ"); L(tc.outputs["Object"],sx.inputs[0]); M=lambda op,a,b:(lambda n:[setattr(n,"operation",op),[L(q,n.inputs[i]) if hasattr(q,"links") else setattr(n.inputs[i],"default_value",q) for i,q in enumerate((a,b))],n.outputs[0]][-1])(N("ShaderNodeMath"))
+    al=M('MULTIPLY',M('ADD',sx.outputs[1],M('MULTIPLY',M('ABSOLUTE',sx.outputs[0],0),.0)),1/.30); alx=M('MULTIPLY',sx.outputs[0],1/.30); ge=N("ShaderNodeNewGeometry"); ob=N("ShaderNodeVectorTransform"); ob.vector_type='NORMAL'; ob.convert_from='WORLD'; ob.convert_to='OBJECT'; L(ge.outputs["Normal"],ob.inputs[0]); nx=N("ShaderNodeSeparateXYZ"); L(ob.outputs[0],nx.inputs[0]); side=M('GREATER_THAN',M('ABSOLUTE',nx.outputs[0],0),.32)
+    u=M('ADD',M('MULTIPLY',al,side),M('MULTIPLY',alx,M('SUBTRACT',1,side))); z0,h=BELT; v=M('DIVIDE',M('SUBTRACT',sx.outputs[2],z0),h); cb=N("ShaderNodeCombineXYZ"); L(u,cb.inputs[0]); L(v,cb.inputs[1]); it=N("ShaderNodeTexImage"); it.image=bpy.data.images.load(HERE+"/pics/truck.png"); L(cb.outputs[0],it.inputs[0])
+    k=M('MULTIPLY',M('GREATER_THAN',v,0),M('LESS_THAN',v,1)); k=M('MULTIPLY',k,side); mx=N("ShaderNodeMixRGB"); b=bs(m)["Base Color"]; mx.inputs[1].default_value=b.default_value; L(k,mx.inputs[0]); L(it.outputs[0],mx.inputs[2]); L(mx.outputs[0],b)
+BELT=(.20,.075); bod=yel.copy(); bod.name="a_body"; truckart(bod); ink=mat("a_ink","#84001C",.35,0,Coat_Weight=1)
+MM={"body":bod,"Canopy":blk,"conopy_trim":blk,"Metal_trim":chrome,"Tyres":rub,"Driver_controls":blk,"Windscreens":glas,"Visor":yel,"upholstery":seat,"headlight_glass":hl}
 AS=1/32.42                                                                               # the auto is one unit tall, standing on z=0, facing -y
 def auto(name):
     bpy.ops.import_scene.gltf(filepath=HERE+"/models/auto.glb"); im=[o for o in bpy.context.selected_objects if o.type=='MESH']; bpy.context.view_layer.update(); e=empty(name); W=[]; M=Matrix.Rotation(PI,4,'Z')@Matrix.Scale(AS,4)@Matrix.Translation(V(0,-5.9,4.5991))
@@ -250,12 +270,19 @@ def auto(name):
             for p in o.data.polygons: c_=p.center; p.material_index=1 if math.hypot(c_.y,c_.z)<.072 else 0
             W.append((o,ce))
         o.parent=e
+        if mn=='Visor': vz=o
     pl=card(.262,.125,.012,.014,plate,.003); hang(pl,e,(-.195,-.560,.335),(0,0,-.06)); hang(face(.25,.117,.012,plate,-.0068),pl)
     g1=strand(catenary(V(-.33,-.60,.535),V(.33,-.60,.535),.075,16),.034,e,3); g2=[]
     for x in(-.325,.325): flower(1,(x,-.61,.535),.055,(PI/2,0,0),e); g2+=strand([V(x,-.60,.51),V(x,-.60,.43)],.031,e,3)
+    from mathutils.bvhtree import BVHTree; P=[q.co for q in vz.data.vertices]; tree=BVHTree.FromPolygons([tuple(p) for p in P],[tuple(p.vertices) for p in vz.data.polygons]); zc=(min(p.z for p in P)+max(p.z for p in P))/2
+    print("VISOR",[round(f(p[i] for p in P),3) for i in range(3) for f in(min,max)],flush=True)
+    o=words("HORN OK PLEASE",VSZ,(0,0,0),ink,.0); o.rotation_euler=(0,0,0); o.location=(0,0,0); o.parent=e
+    for q in o.data.vertices:
+        x,z=q.co.x*1.16,q.co.y*.92+zc+VDZ; h=tree.ray_cast(V(x,-3,z),V(0,1,0)); q.co=V(x,(h[0].y if h[0] else -9)-.004,z) if h[0] else V(x,-.30,z)
     return e,W
+VSZ,VDZ=.046,-.001
 au,AW=auto("auto")
-for m in(yel,blk,rub,hub,chrome,seat): scanmat(m)
+for m in(yel,bod,ink,blk,rub,hub,chrome,seat): scanmat(m)
 AP=path([(AU,(1.15,1.75,0)),(AU+.32,(.50,.85,0)),(AU+.62,(.02,.16,0)),(AU+.95,(-.06,.02,0)),(PH0,(-.07,.0,0)),(PH0+1,(-.07,0,0))],True)
 def auYaw(t): x=t-AU; return mix(-1.25,.50,out3(x/.85))+.10*math.exp(-max(0,x-.55)*5)*math.sin((x-.55)*19)*(x>.55)
 AC=V(0,-.35,.84); ASZ=.76
@@ -290,7 +317,7 @@ anim(wi,wireF); child_vis(wi,wireF)
 # ---------- shot 4: all of it was inside a phone ----------
 PC=V(0,-.05,.86); PW,PH=.62,1.30; T_=PW*.107; ph=empty("phone")
 hang(card(PW,PH,T_,PW*.161,ti,.009),ph); hang(face(PW*.954,PH*.978,PW*.144,gl,-T_/2-.002),ph)
-sm=mat("scr","#000000",.14,0,Specular_IOR_Level=.25); it=nd(sm,"ShaderNodeTexImage"); im=bpy.data.images.load(HERE+"/screens/s_0001.jpg"); im.source='SEQUENCE'; it.image=im; u=it.image_user; u.frame_duration=75; u.frame_start=int(round(PH0*FPS)); u.frame_offset=0; u.use_auto_refresh=True; link(sm,it.outputs[0],bs(sm)["Emission Color"]); bs(sm)["Emission Strength"].default_value=1.15; hang(face(PW*.92,PH*.962,PW*.129,sm,-T_/2-.004),ph)
+sm=mat("scr","#000000",.14,0,Specular_IOR_Level=.25); it=nd(sm,"ShaderNodeTexImage"); im=bpy.data.images.load(HERE+"/screens/s_0001.jpg"); im.source='SEQUENCE'; it.image=im; u=it.image_user; u.frame_duration=78; u.frame_start=int(round(PH0*FPS))-3; u.frame_offset=0; u.use_auto_refresh=True; link(sm,it.outputs[0],bs(sm)["Emission Color"]); bs(sm)["Emission Strength"].default_value=1.15; hang(face(PW*.92,PH*.962,PW*.129,sm,-T_/2-.004),ph)
 def phoneF(t):
     x=t-PH0; o=in3((t-STAGE+.22)/.22); return PC+V(0,.10*o,.022*math.sin(x*1.9)+.9*o),Euler((-.03+.03*math.sin(x*1.3),0,-.34*ss(.12,.75,x)+.30*ss(.7,2.3,x)+2.6*o)).to_quaternion(),max(.001,1-.6*o),PH0<=t<STAGE
 anim(ph,phoneF); child_vis(ph,phoneF)
@@ -328,7 +355,7 @@ for i in range(8):
 for o in list(bx.children): q=(0 if abs(o.location.z)<h_/2-1e-4 else 1); d=o.location; ax=('z' if abs(abs(d.x)-w_/2)<1e-4 and abs(abs(d.y)-w_/2)<1e-4 else('y' if abs(abs(d.x)-w_/2)<1e-4 else 'x')); o.rotation_mode='XYZ'; o.rotation_euler={'z':(0,0,0),'y':(PI/2,0,0),'x':(0,PI/2,0)}[ax]
 hang(box(w_*.985,w_*.985,h_*.985,(0,0,0),veil,bev=0),bx)
 tx=emis("yp","#FFFFFF",1.6)
-for s,z,a in(("YOUR",.048,0),("PRODUCT",-.040,0)): o=words(s,(.098,.074)[z<0],(0,0,z),tx,.004); hang(o,bx,(0,-.02,z),(PI/2,0,0))
+sg=mat("sign","#000000",.5); it=nd(sg,"ShaderNodeTexImage"); it.image=bpy.data.images.load(HERE+"/pics/box.png"); link(sg,it.outputs[0],bs(sg)["Emission Color"]); bs(sg)["Emission Strength"].default_value=2.3; link(sg,it.outputs[1],bs(sg)["Alpha"]); hang(face(.64,.64*430/620,.002,sg),bx,(0,-.05,.0))
 def boxF(t):
     k=spring(t-8.25,1.7,6); o=in3((t-SWAP[0]+.14)/.14); return PB+V(0,0,-.35*(1-min(1,k))+.02*math.sin(t*1.8)),Quaternion((0,0,1),.42*math.sin((t-8.6)*1.15)+2.6*(1-out3((t-8.25)/.8))+3*o),max(.001,1.22*k*(1-o)),8.25<t<SWAP[0]+.01
 anim(bx,boxF); child_vis(bx,boxF)
@@ -424,7 +451,7 @@ def station(i,build):                                                           
     anim(e,f); child_vis(e,f); return e
 loc=lambda i,t:(t-STN[i]) if t<RING-.18+.05*i else 1.15
 def b_script(e):
-    paper=mat("paper","#f4eef6",.55); hang(card(.80,1.04,.022,.05,paper,.006),e); pg=mat("page","#000000",.5); it=nd(pg,"ShaderNodeTexImage"); im=bpy.data.images.load(HERE+"/screens/p_0001.png"); im.source='SEQUENCE'; it.image=im; u=it.image_user; u.frame_duration=31; u.frame_start=int(STN[0]*FPS); u.frame_offset=0; u.use_auto_refresh=True; link(pg,it.outputs[0],bs(pg)["Base Color"]); link(pg,it.outputs[0],bs(pg)["Emission Color"]); bs(pg)["Emission Strength"].default_value=.28
+    paper=mat("paper","#f4eef6",.55); hang(card(.80,1.04,.022,.05,paper,.006),e); pg=mat("page","#000000",.5); it=nd(pg,"ShaderNodeTexImage"); im=bpy.data.images.load(HERE+"/screens/p_0001.png"); im.source='SEQUENCE'; it.image=im; u=it.image_user; u.frame_duration=31; u.frame_start=int(STN[0]*FPS)-2; u.frame_offset=0; u.use_auto_refresh=True; link(pg,it.outputs[0],bs(pg)["Base Color"]); link(pg,it.outputs[0],bs(pg)["Emission Color"]); bs(pg)["Emission Strength"].default_value=.28
     hang(face(.78,1.014,.042,pg,-.0125),e); TP=json.load(open(HERE+"/screens/tips.json"))
     pen=empty("pen"); pen.parent=e; 
     def tip(t): q=TP[int(cl(round(loc(0,t)*30),0,30))]; return V(q[0]*.78,-.03,q[1]*1.014)
@@ -479,7 +506,7 @@ SHOTS=[(0,K((0,(.10,-.60,1.16)),(.45,(.085,-.66,1.17)),(JH,(-.16,-1.42,1.20))),K
  (AU,K((AU,(-.35,-3.1,.34)),(AU+.6,(.10,-3.85,.50)),(PH0,(.34,-3.75,.62))),K((AU,(.32,.6,.66)),(AU+.5,(.06,.1,.74)),(PH0,(-.02,0,.74))),K((AU,(.7,.8,.5)),(AU+.5,(0,-.45,.5)),(PH0,(0,-.5,.5))),lambda t:2.6),
  (PH0,K((PH0,(0,-.98,.88)),(PH0+.16,(0,-1.1,.88)),(PH0+.85,(.10,-4.25,1.02)),(STAGE,(-.14,-4.0,1.0))),K((PH0,(0,0,.88)),(PH0+.85,(0,-.1,.99)),(STAGE,(0,-.1,.99))),K((PH0,(0,-.08,.88)),(STAGE,(0,-.25,.9))),lambda t:2.8),
  (STAGE,K((STAGE,(0,-1.55,4.3)),(8.05,(.25,-3.1,3.7)),(8.95,(.10,-5.0,1.25)),(10.9,(-.28,-4.7,1.02)),(12.8,(.25,-4.7,1.0)),(13.6,(.25,-4.95,1.0)),(15.0,(-.18,-4.75,1.0)),(16.5,(0,-5.0,1.0)),(17.5,(.14,-4.6,.98)),(18.5,(-.14,-4.5,.95)),(19.5,(.14,-4.5,.95)),(20.6,(0,-5.0,1.0)),(22.5,(.12,-4.6,1.0)),(23.3,(0,-4.4,1.0)),(24.2,(0,-5.15,1.0)),(28.0,(0,-4.95,1.0))),K((STAGE,(0,SY-.02,0)),(8.05,(0,SY,.30)),(8.95,(0,-.3,.93)),(16.5,(0,-.3,.92)),(20.5,(0,-.3,.93)),(23.3,(0,-.3,1.0)),(24.2,(0,-.3,.93)),(28.0,(0,-.3,.93))),K((STAGE,(0,SY,0)),(8.3,(0,SY-.2,.3)),(8.95,(0,SY-.25,.86)),(13.3,(0,-.55,.8)),(13.6,(0,-.62,.9)),(16.3,(0,-.62,.9)),(16.6,(0,-.5,.9)),(17.6,(0,-.7,.8)),(28.0,(0,-.32,1))),lambda t:mix(2.0,2.7,ss(13.3,13.6,t)))]
-def shot(t): return [s for s in SHOTS if t>=s[0]-1e-4][-1]
+def shot(t): return [s for s in SHOTS if max(t,0)>=s[0]-1e-4][-1]
 camP=lambda t:shot(t)[1](max(t,0)); foc=lambda t:shot(t)[3](max(t,0))
 def shake(t): s=sum(a*math.exp(-(t-h)*9)*(t>=h) for h,a in((JH,.004),(AU+.60,.028),(PH0,.016),(STAGE,.02),(10.72,.018),(LAND,.035),*[(s,.014) for s in(*SWAP,*STN)]))+(.0016 if t<JH else 0); return V(math.sin(t*71),0,math.cos(t*83))*s
 def cam_pose(t):

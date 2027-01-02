@@ -2,7 +2,7 @@
 import os, json, math, numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 H=os.path.dirname(os.path.abspath(__file__))+"/.."; P=H+"/blender/pics/"; SC=H+"/blender/screens/"; os.makedirs(P,exist_ok=True); os.makedirs(SC,exist_ok=True)
-F=lambda z:ImageFont.truetype(H+"/blender/Bricolage-800.ttf",z); rng=np.random.default_rng(5)
+F=lambda z:ImageFont.truetype(H+"/blender/Rozha-One.ttf",z); rng=np.random.default_rng(5)
 # ---------- rangoli: coloured powder, sixteen-fold ----------
 N=2000; im=Image.new("RGBA",(N,N),(0,0,0,0)); d=ImageDraw.Draw(im); C=N/2
 WHT,PNK,ORG,YEL,VIO,MAG=(255,246,236,255),(253,33,156,255),(255,122,20,255),(255,196,40,255),(120,40,255,255),(190,0,140,255)
@@ -35,18 +35,45 @@ B=1100; d.rectangle((0,B-20,W,W),fill=0); d.rectangle((0,B,W,B+18),fill=255); d.
 for i in range(16):
     x=48+96*i; d.polygon([(x-44,B+290),(x,B+70),(x+44,B+290)],fill=0); d.polygon([(x-26,B+286),(x,B+140),(x+26,B+286)],fill=255); d.ellipse((x-9,B+218,x+9,B+250),fill=0); d.ellipse((x+38,B+62,x+58,B+82),fill=0)
 g=np.asarray(m.filter(ImageFilter.GaussianBlur(1))).astype(float)*(.86+.14*np.sin(np.arange(W)*1.9))[None]; Image.fromarray(g.clip(0,255).astype(np.uint8)).save(P+"zari.png")
-# ---------- number plate ----------
-m=Image.new("RGB",(640,300),(250,200,30)); d=ImageDraw.Draw(m); d.rounded_rectangle((10,10,630,290),26,outline=(20,14,10),width=10); d.text((320,98),"NXTLVL",font=F(118),fill=(20,14,10),anchor="mm"); d.text((320,212),"AI",font=F(104),fill=(20,14,10),anchor="mm"); m.save(P+"plate.png")
+# ---------- hand-painted borders: folk bands for the clay cup, truck art for the auto ----------
+def brush(im,amp=2.2,sd=3):
+    a=np.asarray(im); h,w=a.shape[:2]; r=np.random.default_rng(sd); g=[np.asarray(Image.fromarray(r.normal(0,1,(h//14+2,w//14+2)).astype(np.float32)).resize((w,h),Image.BICUBIC))*amp for _ in(0,1)]; yy,xx=np.mgrid[0:h,0:w]; return Image.fromarray(a[np.clip(yy+g[0],0,h-1).astype(int),(xx+g[1]).astype(int)%w])
+def leafp(x,y,a,l,w,k=.8): ca,sa=math.cos(a),math.sin(a); q=[(l*t,w*math.sin(math.pi*t**k)) for t in np.linspace(0,1,22)]; return [(x+ca*u-sa*v,y+sa*u+ca*v) for u,v in q+[(u,-v) for u,v in q[::-1]]]
+W_,H_=3600,620; im=Image.new("RGBA",(W_,H_),(0,0,0,0)); d=ImageDraw.Draw(im); CR,OC=(255,240,214,255),(255,186,60,255)
+for y,w in((16,13),(52,6),(560,6),(590,13)): d.rectangle((0,y,W_,y+w),fill=CR)
+for i in range(72): x=25+50*i; d.ellipse((x-9,82-9,x+9,82+9),fill=OC); d.polygon([(x-25,546),(x,508),(x+25,546)],fill=CR)
+for i in range(12):                                                                       # lotus, and a paisley between each pair
+    x=150+300*i; y=330
+    for a in(-90,-122,-58,-152,-28): d.polygon(leafp(x,y+58,math.radians(a),132 if a==-90 else 118,25),fill=CR); d.polygon(leafp(x,y+44,math.radians(a),92 if a==-90 else 80,11),fill=(168,52,20,255))
+    d.arc((x-74,y+14,x+74,y+104),15,165,fill=CR,width=9); [d.ellipse((x+k*26-6,y+112,x+k*26+6,y+124),fill=OC) for k in(-2,-1,0,1,2)]
+    x+=150; [d.polygon(leafp(x,y+34,math.pi*k/4,62,13),fill=CR) for k in range(8)]; d.ellipse((x-15,y+19,x+15,y+49),fill=OC); d.polygon(leafp(x,y-40,-math.pi/2,62,15),fill=CR); d.ellipse((x-7,y-128,x+7,y-114),fill=OC)
+brush(im,3.0).save(P+"clay_paint.png")
+W_,H_=1600,400; im=Image.new("RGBA",(W_,H_),(176,16,44,255)); d=ImageDraw.Draw(im); IV,GR,BL,YE=(255,246,226,255),(10,122,74,255),(28,66,176,255),(255,196,30,255)
+for y in(0,352): d.rectangle((0,y,W_,y+48),fill=IV)
+for i in range(32): x=25+50*i; c=(BL,GR)[i%2]; d.polygon([(x-25,0),(x+25,0),(x,42)],fill=c); d.polygon([(x-25,400),(x+25,400),(x,358)],fill=c)
+for i in range(4):
+    x=200+400*i; y=200
+    for k in range(12): d.polygon(leafp(x,y,math.pi*k/6,112,23),fill=(IV,YE)[k%2])
+    d.ellipse((x-36,y-36,x+36,y+36),fill=(236,60,20,255)); d.ellipse((x-17,y-17,x+17,y+17),fill=YE)
+    x+=200; [d.polygon(leafp(x+sg*6,y,(0 if sg>0 else math.pi)+b,88,21),fill=c) for sg in(1,-1) for b,c in((-.62,GR),(.62,GR),(0,YE))]; d.ellipse((x-17,y-17,x+17,y+17),fill=IV)
+brush(im,1.6,8).save(P+"truck.png")
+# ---------- number plate, hand-lettered like truck art ----------
+def shade(d,xy,t,f,top,sh,k): [d.text((xy[0]+i,xy[1]+i),t,font=f,fill=sh,anchor="mm") for i in range(k,0,-1)]; d.text(xy,t,font=f,fill=top,anchor="mm",stroke_width=0)
+m=Image.new("RGB",(1280,600),(255,202,26)); d=ImageDraw.Draw(m); d.rounded_rectangle((18,18,1262,582),50,outline=(150,10,36),width=20); d.rounded_rectangle((50,50,1230,550),34,outline=(10,112,66),width=8)
+for x in(150,1130): [d.polygon(leafp(x,418,math.pi*k/4,62,15),fill=((196,16,50),(28,66,176))[k%2]) for k in range(8)]; d.ellipse((x-15,403,x+15,433),fill=(255,246,226))
+shade(d,(640,196),"NXTLVL",F(262),(176,10,40),(40,10,20),9); shade(d,(640,420),"AI  0001",F(190),(20,52,150),(30,12,30),7); m.save(P+"plate.png")
 # ---------- the script page, typed in 0.75 s: this ad's own script ----------
 PW_,PH_=720,936; LN=[("SHOT 1",1),("This chai isn't real.",0),("SHOT 2",1),("These jhumkas",0),("aren't real.",0),("SHOT 3",1),("Even this auto.",0)]; TIPS=[]
+PAPER=Image.new("RGB",(PW_,PH_),(255,246,228)); d=ImageDraw.Draw(PAPER); d.rounded_rectangle((16,16,PW_-16,PH_-16),24,outline=(196,140,40),width=5); d.rounded_rectangle((28,28,PW_-28,PH_-28),18,outline=(176,10,60),width=3)
+for cx,cy,a0 in((28,28,0),(PW_-28,28,90),(PW_-28,PH_-28,180),(28,PH_-28,270)): [d.polygon(leafp(cx,cy,math.radians(a0+b),56,9),fill=(196,140,40) if k%2 else (176,10,60)) for k,b in enumerate((8,30,60,82))]
 def page(q):
-    im=Image.new("RGB",(PW_,PH_),(246,241,248)); d=ImageDraw.Draw(im); left=int(round(q*sum(len(l) for l,_ in LN))); tip=(70,112)
+    im=PAPER.copy(); d=ImageDraw.Draw(im); left=int(round(q*sum(len(l) for l,_ in LN))); tip=(70,112)
     for j,(l,h) in enumerate(LN):
         y=70+j*116
         if left<=0: break
-        g=l[:left]; left-=len(l); f=F(42 if h else 58)
-        if h: d.rounded_rectangle((52,y-4,70+d.textlength(g,f)+18,y+62),16,fill=(106,16,245) if j%4==0 else (253,33,156)); d.text((70,y+2),g,font=f,fill=(255,255,255))
-        else: d.text((58,y-6),g,font=f,fill=(24,8,48))
+        g=l[:left]; left-=len(l); f=F(44 if h else 68)
+        if h: d.rounded_rectangle((52,y-4,70+d.textlength(g,f)+18,y+62),16,fill=(176,10,60) if j%4==0 else (196,120,16)); d.text((70,y+2),g,font=f,fill=(255,255,255))
+        else: d.text((62,y-14),g,font=f,fill=(64,10,40))
         tip=(62+d.textlength(g,f)+(18 if h else 4),y+56)
     TIPS.append([tip[0]/PW_-.5,.5-tip[1]/PH_]); return im
 for i in range(31): page(min(1,max(0,(i/30-.06)/.76))).save(f"{SC}p_{i+1:04d}.png")

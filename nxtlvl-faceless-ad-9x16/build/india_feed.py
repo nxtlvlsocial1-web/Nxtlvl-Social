@@ -3,7 +3,7 @@ python build/india_feed.py FRAMES (f_0000.png ... with 0-151, 345, 365 and 392)"
 import os, sys, glob
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 H=os.path.dirname(os.path.abspath(__file__))+"/.."; I=sys.argv[1]; O=H+"/blender/screens/"; W,HH=360,776; Z=3
-F=lambda z:ImageFont.truetype(H+"/blender/Bricolage-800.ttf",z)
+F=lambda z:ImageFont.truetype(H+"/blender/Rozha-One.ttf",z)
 fr=lambda f:ImageEnhance.Brightness(Image.open(f"{I}/f_{f:04d}.png").convert("RGB")).enhance(1.18)
 def ui():
     im=Image.new("RGBA",(W*Z,HH*Z),(0,0,0,0)); d=ImageDraw.Draw(im); w=(255,255,255,240); z=lambda *q:tuple(int(v*Z) for v in q)
@@ -16,7 +16,7 @@ def ui():
 U=ui(); SEQ=[146]*6+[151]*2+list(range(4,26))+list(range(60,80))+list(range(104,152))      # holds on the auto, then the three shots again
 SEQ=[146+min(5,i//2) for i in range(10)]+list(range(3,25))+list(range(59,79))+list(range(108,131))
 for i in range(75):
-    im=fr(SEQ[i]); w=int(im.width*HH/im.height); im=im.resize((w,HH),Image.LANCZOS).crop(((w-W)//2,0,(w-W)//2+W,HH)); im.paste(U,(0,0),U); d=ImageDraw.Draw(im); x=18+(W-36)*(5.05+i/30)/28; d.rounded_rectangle((18,722,x,727),2,fill=(255,255,255)); d.ellipse((x-6,718,x+6,731),fill=(255,181,71)); im.save(f"{O}s_{i+1:04d}.jpg",quality=92)
+    im=fr(SEQ[i]); w=int(im.width*HH/im.height); im=im.resize((w,HH),Image.LANCZOS).crop(((w-W)//2,0,(w-W)//2+W,HH)); im.paste(U,(0,0),U); d=ImageDraw.Draw(im); x=18+(W-36)*(5.05+i/30)/28; d.rounded_rectangle((18,722,x,727),2,fill=(255,255,255)); d.ellipse((x-6,718,x+6,731),fill=(255,181,71)); [im.save(f"{O}s_{k:04d}.jpg",quality=92) for k in((1,2,3,4) if i==0 else (i+4,))]
 for n,f,(a,b,c) in(("00",24,(.05,.30,.9)),("01",78,(.1,.20,.8)),("02",130,(.05,.34,.9)),("10",345,(.05,.34,.9)),("11",365,(.1,.34,.8))):          # timeline clips: picture, frame, crop (left, top, width)
     im=fr(f); T=f"{H}/blender/pics/clip_{n}.jpg"; w,h=Image.open(T).size; cw=int(im.width*c); im.crop((int(a*im.width),int(b*im.height),int(a*im.width)+cw,int(b*im.height)+int(cw*h/w))).resize((w,h),Image.LANCZOS).save(T,quality=92)
 print("feed done")
