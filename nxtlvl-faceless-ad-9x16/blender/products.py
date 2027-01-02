@@ -11,7 +11,7 @@ def model(name,height=None,width=None):
 def block(w,d,h,z,r,m,seg=8):
     o=box(w,d,h,(0,0,z+h/2),m,bev=0); b=o.modifiers.new("b","BEVEL"); b.width=r; b.segments=seg; b.limit_method='ANGLE'; o.data.polygons.foreach_set("use_smooth",[True]*6); return o
 def words(s,size,loc,m,ext=.0015):
-    bpy.ops.object.text_add(); o=bpy.context.object; o.data.body=s; o.data.font=bpy.data.fonts.load(HERE+"/Syne-800.ttf",check_existing=True); o.data.size=size; o.data.align_x='CENTER'; o.data.align_y='CENTER'; o.data.extrude=ext; o.data.materials.append(m); o.location=loc; o.rotation_euler=(math.pi/2,0,0); bpy.context.view_layer.update()
+    bpy.ops.object.text_add(); o=bpy.context.object; o.data.body=s; o.data.font=bpy.data.fonts.load(HERE+"/Bricolage-800.ttf",check_existing=True); o.data.size=size; o.data.align_x='CENTER'; o.data.align_y='CENTER'; o.data.extrude=ext; o.data.materials.append(m); o.location=loc; o.rotation_euler=(math.pi/2,0,0); bpy.context.view_layer.update()
     me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); n=bpy.data.objects.new("words",me); col.objects.link(n); n.location=loc; n.rotation_euler=(math.pi/2,0,0); bpy.data.objects.remove(o); return n
 def perfume():
     g=mat("pglass","#ffffff",.0,0,Transmission_Weight=1,IOR=1.46,Coat_Weight=.2); liq=mat("pliq","#FF9AB8",.0,0,Transmission_Weight=1,IOR=1.34); gold=mat("gold","#E8B36A",.16,1); cap=mat("pcap","#14052e",.08,0,Coat_Weight=1,Coat_Roughness=.02); ink=mat("pink2","#FFF4EC",.3,0,Emission_Color=lin("#FFF4EC"),Emission_Strength=.5)
